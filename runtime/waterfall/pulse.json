@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-11-05T05:16:30.372932+00:00",
-  "uptime_secs": 780,
+  "timestamp": "2026-11-05T05:21:15.932374+00:00",
+  "uptime_secs": 600,
   "heart": {
-    "total_beats": 530,
-    "bpm": 40.72,
-    "inherited": 510,
-    "this_session": 20
+    "total_beats": 16,
+    "bpm": 1.6,
+    "inherited": 0,
+    "this_session": 16
   },
   "lung": {
-    "total_breaths": 458,
-    "brpm": 35.19,
-    "ratio": 1.2
+    "total_breaths": 9,
+    "brpm": 0.9,
+    "ratio": 1.8
   },
   "sun": {
     "anchor": {
@@ -21,10 +21,10 @@
       "shell": "troposphere",
       "proof": "PHYSICAL HARDWARE AT KNOWN COORDINATES. This is the P."
     },
-    "utc_hour": 5.28,
-    "local_solar_hour": 23.64,
-    "elevation_deg": -63.4,
-    "azimuth_deg": 11.5,
+    "utc_hour": 5.35,
+    "local_solar_hour": 23.72,
+    "elevation_deg": -63.6,
+    "azimuth_deg": 9.0,
     "declination_deg": -16.54,
     "phase": "night",
     "season": "autumn",
@@ -45,7 +45,7 @@
     },
     "orbitals": {
       "mercury": {
-        "angle_deg": 56.1,
+        "angle_deg": 56.2,
         "au": 0.387
       },
       "venus": {
@@ -53,7 +53,7 @@
         "au": 0.723
       },
       "earth": {
-        "angle_deg": 44.2,
+        "angle_deg": 44.3,
         "au": 1.0
       },
       "mars": {
@@ -130,11 +130,11 @@
       }
     }
   },
-  "total_beats": 530,
-  "bpm": 40.72,
+  "total_beats": 16,
+  "bpm": 1.6,
   "total_inferences": 0,
   "total_tokens": 0,
-  "unique_visitors": 2,
+  "unique_visitors": 1,
   "zk": {
     "token": "GAIA:6ed3c05161da5055",
     "did": "did:primal:5b2cb006-b35f-484e-8489-d5527068a8ff",
@@ -150,18 +150,11 @@
   },
   "visitors": {
     "127.0.0.1": {
-      "requests": 18,
+      "requests": 16,
       "trust_level": "neutron",
       "models": [],
-      "first_seen": 1793855012.4004903,
-      "last_seen": 1793855743.0259938
-    },
-    "192.168.4.147": {
-      "requests": 2,
-      "trust_level": "electron",
-      "models": [],
-      "first_seen": 1793855447.945319,
-      "last_seen": 1793855529.145342
+      "first_seen": 1793855696.3295643,
+      "last_seen": 1793856062.3714542
     }
   }
 }
