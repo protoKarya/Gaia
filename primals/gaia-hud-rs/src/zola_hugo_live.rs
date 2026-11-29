@@ -26,18 +26,30 @@ fn digest_flat_zola(dir: &Path, sub: &str) -> Option<(String, String)> {
 }
 
 fn list_section_links(dir: &Path, url_prefix: &str) -> (usize, String) {
+    if url_prefix == "/wateringhole" || url_prefix == "/hugo" || url_prefix == "/zola" {
+        let live = [
+            ("HUD", "/senses"), ("ME", "/resume"), ("Anderson-QS", "/senses#anderson"),
+            ("sporePrint", "/sporeprint"), ("nestgate", "/nestgate"), ("detroit", "/detroit"),
+            ("specs", "/wateringhole/specs"), ("publications", "/wateringhole/publications"),
+        ];
+        let html: String = live.iter().map(|(l, h)| format!("<a class='grx-vbtn' href='{h}'>{l}</a>")).collect();
+        return (live.len(), format!("<div class='phi-cluster' style='display:flex;flex-wrap:wrap;gap:6px;margin-top:12px'>{html}</div>"));
+    }
     let Ok(rd) = std::fs::read_dir(dir) else { return (0, String::new()) };
     let mut entries: Vec<(String, String)> = Vec::new();
     for e in rd.flatten() {
         let (p, name) = (e.path(), e.file_name().to_string_lossy().into_owned());
         if name.starts_with('.') || name == "_index.md" || name == "css" || name == "js" || name == "index.html" { continue; }
-        if p.is_dir() { entries.push((format!("📁 {name}/"), format!("{url_prefix}/{name}"))); }
-        else if let Some(stem) = name.strip_suffix(".md") { entries.push((format!("📄 {stem}"), format!("{url_prefix}/{stem}"))); }
+        if p.is_dir() {
+            if matches!(name.as_str(), "specs" | "publications" | "heads" | "science" | "lab" | "philosophy" | "methodology") {
+                entries.push((format!("📁 {name}/"), format!("{url_prefix}/{name}")));
+            }
+        } else if let Some(stem) = name.strip_suffix(".md") { entries.push((format!("📄 {stem}"), format!("{url_prefix}/{stem}"))); }
     }
     entries.sort_by(|a, b| a.0.cmp(&b.0));
     let cnt = entries.len();
-    let html: Vec<String> = entries.into_iter().take(72).map(|(lbl, href)| format!("<a class='grx-vbtn' href='{}'>{}</a>", esc(&href), esc(&lbl))).collect();
-    (cnt, format!("<div style='display:flex;flex-wrap:wrap;gap:6px;margin-top:12px'>{}</div>", html.join("")))
+    let html: Vec<String> = entries.into_iter().take(12).map(|(lbl, href)| format!("<a class='grx-vbtn' href='{}'>{}</a>", esc(&href), esc(&lbl))).collect();
+    (cnt, format!("<div class='phi-cluster' style='display:flex;flex-wrap:wrap;gap:6px;margin-top:12px'>{}</div>", html.join("")))
 }
 
 pub fn try_render_zola_or_hugo(repo: &Path, host: &str, path: &str) -> Option<String> {
