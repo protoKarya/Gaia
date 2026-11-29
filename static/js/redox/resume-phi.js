@@ -16,13 +16,15 @@ html[data-face=human] .phi-card h3,html[data-face=human] .zh-body h3{color:#86ef
 html[data-face=human] .phi-card p,html[data-face=human] .phi-card li{margin:.382rem 0;color:#dbe7f3}
 html[data-face=human] .zh-body h1{font-size:2.618rem;color:#fde047;margin:0 0 .382rem;letter-spacing:.04em}
 html[data-face=human] .phi-minor{position:sticky;top:calc(var(--rail-t,56px) + 12px)}
+html[data-face=human] .phi-hire{display:flex;flex-wrap:wrap;gap:.618rem;margin:.618rem 0 1rem}
+html[data-face=human] .phi-hire a.grx-vbtn.active{background:#fde047;color:#041008;font-weight:700}
 html[data-face=human] #sn-psi{width:100%;aspect-ratio:1.618/1;display:block;background:#02060e;border:1px solid #fde047;border-radius:10px;cursor:pointer}
 html[data-face=human] #gaia-petal-mic,.sn-horizon{display:none!important}
 @media(max-width:900px){html[data-face=human] .phi-face{grid-template-columns:1fr}html[data-face=human] .phi-minor{order:-1}}`;
     document.head.appendChild(s);
   }
   function cards(art) {
-    const names = ['Education', 'Technical Experience', 'Other Experience', 'Projects', 'Skills', 'Work doors'];
+    const names = ['Hire / funding', 'Education', 'Technical Experience', 'Other Experience', 'Projects', 'Skills', 'Work doors'];
     [...art.children].forEach((n) => {
       const t = (n.textContent || '').trim();
       if (n.tagName === 'P' && names.includes(t)) { const h = document.createElement('h2'); h.textContent = t; n.replaceWith(h); }

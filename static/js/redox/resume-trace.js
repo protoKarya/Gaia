@@ -10,7 +10,7 @@
       <h3><span>📄 ME · first human trace · φ</span><span class="sn-pill">${d.who || 'Kevin Mok'}</span></h3>
       <div class="sn-kv">ORCID ${d.orcid || ''} · living CV <a href="/resume">/resume</a> · click the wave to collapse into Anderson-QS</div>
       ${roles}
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${doors}<a class="grx-vbtn" href="/resume">φ face ↗</a></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><a class="grx-vbtn active" href="${d.mail || 'mailto:eco.primal@pm.me?subject=Hire%20Kevin%20Mok'}">✉ Hire / fund me</a>${doors}<a class="grx-vbtn" href="/resume">φ face ↗</a></div>
     </div><aside class="phi-minor"><canvas id="sn-psi" width="618" height="382"></canvas></aside></div>`;
     if (window.GaiaResumePhi) window.GaiaResumePhi.boot();
     if (window.GaiaNest && window.GaiaNest.seedMe) window.GaiaNest.seedMe();
