@@ -54,6 +54,9 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
 }
 
 pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<String> {
+    if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") {
+        return render_core_shell("nestgate");
+    }
     if let Some(zh) = try_render_zola_or_hugo(repo, host, path) {
         return Some(zh);
     }
