@@ -40,7 +40,7 @@ pub fn mcp_authed(query: &str, authz: &str, loopback: bool) -> bool {
 }
 
 pub fn well_known_mcp() -> String {
-    format!("{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"transport\":\"streamable-http\",\"endpoint\":\"/mcp\",\"protocolVersion\":\"{PROTO}\",\"tools\":[\"gaia_pulse\",\"gaia_systems\",\"gaia_paintings\"]}}")
+    format!("{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"transport\":\"streamable-http\",\"endpoint\":\"/mcp\",\"protocolVersion\":\"{PROTO}\",\"tools\":[\"gaia_pulse\",\"gaia_systems\",\"gaia_paintings\"],\"spine\":\"/rss\",\"pore\":\"onion/mcp\"}}")
 }
 
 pub fn handle_mcp(body: &str, repo: &Path, ua: &str, authed: bool) -> String {

@@ -6,6 +6,7 @@ use crate::bingocube_veil::build_veil_json;
 use crate::chiasm::{apply_post, render_room, ChiasmRoom};
 use crate::ectoderm::eat_all_paintings;
 use crate::geodesic_atlas::build_geodesic_json;
+use crate::gut_sphincter::{build_gut_json, build_spine_rss};
 use crate::gis_gps_anchor::build_gis_anchor_json;
 use crate::json_min::{query_param, str_field};
 use crate::litho_desks::build_litho_desks_json;
@@ -48,6 +49,8 @@ pub fn dispatch_api(
             Some((JSON, render_room(&rid, g.entry(rid.clone()).or_default())))
         }
         ("GET", "/.well-known/mcp.json" | "/mcp.json") => Some((JSON, well_known_mcp())),
+        ("GET", "/rss" | "/feed" | "/rss.xml" | "/feed.xml") => Some(("application/rss+xml; charset=utf-8", build_spine_rss())),
+        ("GET", "/api/gut" | "/api/pore" | "/api/sphincter") => Some((JSON, build_gut_json())),
         ("GET", "/api/qr/svg") => Some((SVG, render_chromatic_qr_svg(&qp("room").unwrap_or_else(|| "house".into()), qf("x", 0.36)))),
         ("GET", "/api/rain" | "/api/thymus/surface") => Some((JSON, build_rain_json(qp("since").and_then(|s| s.parse().ok()).unwrap_or(0)))),
         ("GET", "/api/gate-mesh") => Some((JSON, build_gate_mesh_json(repo))),

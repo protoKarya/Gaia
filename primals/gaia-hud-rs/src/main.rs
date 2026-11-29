@@ -8,6 +8,7 @@ mod bingocube_veil;
 mod chiasm;
 mod ectoderm;
 mod g65_rpc;
+mod gut_sphincter;
 mod geodesic_atlas;
 mod gis_gps_anchor;
 mod http_srv;
@@ -71,7 +72,7 @@ fn main() {
         eprintln!("gaia-hud bind {addr} failed: {e}");
         std::process::exit(1);
     });
-    println!("gaia-hud v0.8.0 [30 <100L Rust Modules · 0 Static HTML · Live petalTongue + Zola + Hugo] on http://{addr}");
+    println!("gaia-hud v0.8.0 [31 <100L Rust Modules · 0 Static HTML · Live petalTongue + Zola + Hugo] on http://{addr}");
     let repo = Arc::new(repo);
     let rooms: Arc<Mutex<HashMap<String, ChiasmRoom>>> = Arc::new(Mutex::new(HashMap::new()));
     for incoming in listener.incoming().flatten() {

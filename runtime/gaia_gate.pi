@@ -217,11 +217,12 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
             urls = ["https://primals.eco/", "https://hud.primals.eco/senses", "https://hud.primals.eco/anchor", "https://sporeprint.primals.eco/", "https://water.primals.eco/", "https://nestgate.io/"]
             xml = "<?xml version='1.0' encoding='UTF-8'?><urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>" + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>"
             return self._send_bytes(200, "application/xml; charset=utf-8", xml.encode("utf-8"), ip)
-        if path in ("/rss", "/feed", "/rss.xml", "/feed.xml"):
-            if os.path.isfile(RSS_FILE):
+        if path in ("/rss", "/feed", "/rss.xml", "/feed.xml", "/full-feed.xml", "/api/gut", "/api/pore", "/api/sphincter"):
+            if self._proxy_gaia_hud("GET", raw_target, None, ip):
+                return
+            if os.path.isfile(RSS_FILE) and path.startswith("/rss"):
                 return self._send_bytes(200, "application/rss+xml; charset=utf-8", open(RSS_FILE, "rb").read(), ip)
-            xml = f"<?xml version='1.0'?><rss version='2.0'><channel><title>Gaia Sovereign Pulse</title><link>https://primals.eco</link><description>Live Meta-Primal Organism</description></channel></rss>"
-            return self._send_bytes(200, "application/rss+xml; charset=utf-8", xml.encode("utf-8"), ip)
+            return self._send_json({"ok": False, "pore": ONION + "/mcp", "anus": "https://water.primals.eco/"}, ip, 502)
         if path in GUT_DATA and _is_machine_json_req(self.headers, path):
             fp = os.path.join(_REPO, GUT_DATA[path])
             if os.path.isfile(fp):
