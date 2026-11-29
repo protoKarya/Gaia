@@ -82,7 +82,7 @@
       if (st.tab === 'resume' || CV.includes(hh)) { st.tab = 'resume'; document.documentElement.dataset.face = 'human'; if (window.hudOne) window.hudOne.show('resume'); return; }
       document.documentElement.dataset.face = 'gis';
       if (window.hudOne) window.hudOne.show(st.tab);
-      if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator');
+      if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('dual');
       if (window.GaiaGisHud) window.GaiaGisHud.zoomGis(/yellowstone|ynp|mammoth|bison/.test(hh) ? 'ynp' : 'world');
       if (window.GaiaSensesViews) window.GaiaSensesViews.mountTrans(document.getElementById('hud-trans'));
     }, 220);

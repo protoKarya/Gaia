@@ -13,19 +13,26 @@
     B.state.gisPins = out;
   }
   function size() {
-    const cv = document.getElementById('ob-merc-cv'); if (!cv) return;
-    const cssW = cv.clientWidth || 820;
-    const cssH = Math.round(cssW / 2.1);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(720, Math.round(cssW * dpr));
-    const h = Math.max(340, Math.round(cssH * dpr));
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const cv = document.getElementById('ob-merc-cv');
+    if (cv) {
+      const cssW = cv.clientWidth || 820;
+      const cssH = Math.round(cssW / 2.1);
+      const w = Math.max(720, Math.round(cssW * dpr));
+      const h = Math.max(340, Math.round(cssH * dpr));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    }
+    const circ = document.getElementById('ob-circle-cv');
+    if (circ) {
+      const side = Math.max(420, Math.round((circ.clientWidth || 520) * dpr));
+      if (circ.width !== side) { circ.width = side; circ.height = side; }
+    }
   }
   function boot() {
     if (document.documentElement.dataset.face !== 'human') document.documentElement.dataset.face = 'gis';
     if (!document.getElementById('sn-earth-css')) {
       const s = document.createElement('style'); s.id = 'sn-earth-css';
-      s.textContent = '#hud-ouroboros .ob-matrix-card,#hud-ouroboros .ob-left-col,#hud-ouroboros .ob-spectrum-strip,#hud-ouroboros .ob-topbar,#hud-ouroboros .ob-geolock-bar,#sn-hubble-lock,#sn-gis-hud,#sn-sky,body::before,#sn-pi-globe,#geo-atlas-stage,#sn-pi-orbit{display:none!important}#hud-one{max-width:none!important;width:calc(100vw - 2*var(--rail,56px))!important}#ob-merc-cv{width:100%!important;height:auto!important;aspect-ratio:2.1/1!important;min-height:220px!important}';
+      s.textContent = '#hud-ouroboros .ob-matrix-card{display:none!important}#hud-one{max-width:none!important;width:calc(100vw - 2*var(--rail,56px))!important}#ob-circle-cv{display:block!important;max-width:none!important}#ob-merc-cv{width:100%!important;min-height:28vh!important}#hud-ouroboros .ob-left-col,#hud-ouroboros .ob-topbar,#sn-pi-orbit,#sn-solar,#sn-polaris,#sn-sky{display:block!important}';
       document.head.appendChild(s);
     }
     size(); window.addEventListener('resize', size);
@@ -47,7 +54,7 @@
         if (earth && earth.land) B.state.earth = earth;
         merge(pins);
         if (window.GaiaOuroborosHUD) {
-          window.GaiaOuroborosHUD.setMode('mercator');
+          window.GaiaOuroborosHUD.setMode('dual');
           if (window.GaiaOuroborosHUD.kick) window.GaiaOuroborosHUD.kick();
         }
         size();

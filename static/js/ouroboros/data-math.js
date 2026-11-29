@@ -108,7 +108,7 @@
   ];
 
   var state = {
-    mode: 'mercator',      // Hubble nadir forefront · 'dual' | 'ouroboros' | 'mercator' | 'matrix'
+    mode: 'dual',          // globe + map + orrery in one space · 'dual' | 'ouroboros' | 'mercator' | 'matrix'
     showCron: true,
     showMeteo: true,
     showSpectrum: true,

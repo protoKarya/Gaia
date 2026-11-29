@@ -38,13 +38,13 @@
 
   function zoomGis(which) {
     const B = window.__GaiaOuroBase; if (!B || !B.state) return;
-    const st = B.state; st.mode = 'mercator';
+    const st = B.state;
     const pin = GIS.concat([SURF]).filter((g) => g.id.toLowerCase() === String(which).toLowerCase())[0];
     if (which === 'world') { st.mercZoom = 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
     else if (which === 'surf' || which === 'surface') { st.mercZoom = 6.4; st.mercCenterLon = SURF.lon; st.mercCenterY = B.latToMercNorm(SURF.lat); }
     else if (pin) { st.mercZoom = /^(syd|ynp)$/i.test(which) ? ( /ynp/i.test(which) ? 5.8 : 3.2 ) : 4.2; st.mercCenterLon = pin.lon; st.mercCenterY = B.latToMercNorm(pin.lat); }
     else { st.mercZoom = 2.15; st.mercCenterLon = 20; st.mercCenterY = 0.42; }
-    if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.setMode) window.GaiaOuroborosHUD.setMode('mercator');
+    if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.setMode) window.GaiaOuroborosHUD.setMode('dual');
   }
 
   function bar() {
@@ -72,13 +72,13 @@
   function boot() {
     if (document.documentElement.dataset.face !== 'human') document.documentElement.dataset.face = 'gis';
     const css = document.createElement('style');
-    css.textContent = `html[data-face=gis] #sn-ygg,html[data-face=gis] #sn-gaia-eye,html[data-face=gis] .sn-iris,html[data-face=gis] .sn-pupil,html[data-face=gis] #sn-pi-orbit,html[data-face=gis] #sn-axis,html[data-face=gis] #sn-polaris,html[data-face=gis] #sn-solar,html[data-face=gis] #gaia-vantage-prism,html[data-face=gis] #gaia-petal-mic{display:none!important}
-html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:20}html[data-face=gis] #hud-stage{display:block!important;position:relative;z-index:30}html[data-face=gis] #ob-merc-cv{width:100%;min-height:42vh;background:#02060e}
+    css.textContent = `html[data-face=gis] #sn-ygg,html[data-face=gis] #gaia-petal-mic{display:none!important}
+html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:20}html[data-face=gis] #hud-stage{display:block!important;position:relative;z-index:30}html[data-face=gis] #ob-circle-cv,html[data-face=gis] #sn-pi-orbit,html[data-face=gis] #sn-solar,html[data-face=gis] #sn-polaris,html[data-face=gis] #sn-sky{display:block!important}html[data-face=gis] #ob-merc-cv{width:100%;min-height:28vh;background:#02060e}
 html.gaia-klein-inverted #ob-merc-cv{transform:rotateY(180deg);transform-origin:center}html.gaia-klein-inverted[data-face=gis]{background:radial-gradient(ellipse at 50% 38%,#16324a,#02060e 72%)}
 html[data-fold=open] #hud-klein-split{display:grid;grid-template-columns:1fr 12px 1fr;min-height:72vh}html[data-fold=open] #hud-klein-fold{background:linear-gradient(180deg,#fde047,#4ade80 50%,#c084fc);box-shadow:0 0 16px #fde04799}html[data-fold=open] #hud-cis{min-width:0;padding-right:8px}html[data-fold=open] #hud-trans{min-width:0;padding-left:8px;background:#120818}html[data-fold=open] #hud-trans .klein-mirror{transform:scaleX(-1)}`;
     document.head.appendChild(css);
     if (!window.GaiaMercGlobe) {
-      const g = document.createElement('script'); g.src = '/static/js/redox/mercator-globe.js?v=58'; document.head.appendChild(g);
+      const g = document.createElement('script'); g.src = '/static/js/redox/mercator-globe.js?v=59'; document.head.appendChild(g);
     }
     bar(); skyTick(); setInterval(skyTick, 8000);
     setTimeout(() => zoomGis('world'), 280);

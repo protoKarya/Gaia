@@ -16,7 +16,7 @@
 
   function mercatorFront() {
     const Ob = window.GaiaOuroborosHUD;
-    if (Ob && typeof Ob.setMode === 'function') Ob.setMode('mercator');
+    if (Ob && typeof Ob.setMode === 'function') Ob.setMode('dual');
     if (window.hudOne && typeof window.hudOne.show === 'function') window.hudOne.show('ouroboros');
   }
 
