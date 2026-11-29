@@ -15,6 +15,7 @@ mod json_min;
 mod living_organs;
 mod living_shells;
 mod md_living;
+mod mcp_agent;
 mod mesh_crosstalk;
 mod neural_rpc;
 mod petal_human_face;

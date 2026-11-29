@@ -8,6 +8,7 @@ use crate::ectoderm::eat_all_paintings;
 use crate::geodesic_atlas::build_geodesic_json;
 use crate::gis_gps_anchor::build_gis_anchor_json;
 use crate::json_min::{query_param, str_field};
+use crate::mcp_agent::{handle_mcp, well_known_mcp};
 use crate::mesh_crosstalk::{build_gate_mesh_json, get_crosstalk_json, post_crosstalk_json};
 use crate::neural_rpc::{call_neural, probe_all_primals};
 use crate::petal_svg::render_vantage_svg;
@@ -38,6 +39,8 @@ pub fn dispatch_api(
             let mut g = rooms.lock().unwrap();
             Some((JSON, render_room(&rid, g.entry(rid.clone()).or_default())))
         }
+        (_, "/mcp" | "/mcp/" | "/api/mcp" | "/api/mcp/") => Some((JSON, handle_mcp(method, body, repo, ua))),
+        ("GET", "/.well-known/mcp.json" | "/mcp.json") => Some((JSON, well_known_mcp())),
         ("GET", "/api/qr/svg") => Some((SVG, render_chromatic_qr_svg(&qp("room").unwrap_or_else(|| "house".into()), qf("x", 0.36)))),
         ("GET", "/api/rain" | "/api/thymus/surface") => Some((JSON, build_rain_json(qp("since").and_then(|s| s.parse().ok()).unwrap_or(0)))),
         ("GET", "/api/gate-mesh") => Some((JSON, build_gate_mesh_json(repo))),

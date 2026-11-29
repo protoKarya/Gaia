@@ -3,7 +3,7 @@
 All HTML, Zola (sporePrint), Hugo (wateringHole), and 95 Organs render LIVE in Rust gaia-hud + petalTongue."""
 
 import hashlib, http.server, importlib.util, json, math, os, socket, socketserver, ssl, threading, time
-import types as _t, urllib.parse, urllib.request
+import types as _t, urllib.error, urllib.parse, urllib.request
 
 PI = math.pi; TAU = 2 * PI; E = math.e
 PORT = 8443; PI_PORT = 3141; PI_RETRY = int(PI * 10)
@@ -118,7 +118,7 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
         self.send_header("X-Gaia-Walker-Tier", str(tier))
         self.send_header("X-Gaia-Face", "TRANS" if is_trans else "CIS")
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, X-Gaia-Face, X-Forwarded-Host")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, MCP-Protocol-Version, Authorization, X-Gaia-Face, X-Forwarded-Host")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 
     def _send_bytes(self, code, ct, data, ip, is_trans=False):
@@ -155,6 +155,8 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
         }
         if self.headers.get("Content-Type"):
             hdrs["Content-Type"] = self.headers.get("Content-Type")
+        if self.headers.get("MCP-Protocol-Version"):
+            hdrs["MCP-Protocol-Version"] = self.headers.get("MCP-Protocol-Version")
         for hp in (8095, 8795):
             try:
                 rq = urllib.request.Request(f"http://127.0.0.1:{hp}{raw_target}", data=body, headers=hdrs, method=method)
@@ -162,6 +164,8 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
                     ub = ur.read()
                     ct = ur.headers.get("Content-Type", "text/html; charset=utf-8")
                     st = ur.status
+            except urllib.error.HTTPError as e:
+                ub = e.read(); ct = e.headers.get("Content-Type", "application/json"); st = e.code
             except Exception:
                 continue
             self._send_bytes(st, ct, ub, ip, is_trans=("json" in ct))
@@ -193,6 +197,10 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
             fart = json.dumps({"lub": "DUB", "ion_channel": "OPEN", "alternate_pore": ONION + path}).encode()
             return self._send_bytes(429, "application/json", fart, ip, is_trans=True)
 
+        if path.startswith("/mcp") or path in ("/mcp.json", "/.well-known/mcp.json", "/api/mcp"):
+            if self._proxy_gaia_hud("GET", raw_target, None, ip):
+                return
+            return self._send_json({"jsonrpc": "2.0", "error": {"code": -32000, "message": "gaia-hud mcp upstream offline"}}, ip, 502)
         if path in ("/healthz", "/ready", "/status"):
             return self._send_json({"ok": True, "gate": "gaia_gate_redox", "beats": TOTAL_BEATS}, ip)
         if path == "/pulse":
@@ -245,16 +253,10 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0))
         body = self.rfile.read(n) if n > 0 else b"{}"
 
-        if path == "/mcp":
-            try:
-                req = json.loads(body)
-                m = req.get("method", "")
-                if m == "initialize":
-                    return self._send_json({"jsonrpc": "2.0", "id": req.get("id"), "result": {"protocolVersion": "2024-11-05", "serverInfo": {"name": "gaia-meta-primal", "version": "0.8.0"}, "capabilities": {"tools": {}}}}, ip)
-                if m == "tools/list":
-                    return self._send_json({"jsonrpc": "2.0", "id": req.get("id"), "result": {"tools": [{"name": "gaia_pulse", "description": "Read live Gaia pulse"}, {"name": "anderson_qs", "description": "Query Anderson-QS CNS/PNS telemetry"}]}}, ip)
-            except Exception as e:
-                return self._send_json({"jsonrpc": "2.0", "error": {"code": -32000, "message": str(e)}}, ip, 400)
+        if path in ("/mcp", "/mcp/", "/api/mcp", "/api/mcp/") or path.endswith("/.well-known/mcp.json"):
+            if self._proxy_gaia_hud("POST", raw_target, body, ip):
+                return
+            return self._send_json({"jsonrpc": "2.0", "error": {"code": -32000, "message": "gaia-hud mcp upstream offline"}}, ip, 502)
         if path.endswith("/chat/completions") and cortex_route:
             try:
                 return self._send_json(cortex_route(json.loads(body)), ip)

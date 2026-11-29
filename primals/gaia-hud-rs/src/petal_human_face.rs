@@ -18,6 +18,7 @@ pub fn is_human_browser_nav(path: &str, req_headers: &str) -> bool {
         }
     }
     if accept_json || fetch_empty || trans_hdr { return false; }
+    if path.starts_with("/mcp") || path.starts_with("/api/mcp") || path.contains(".well-known/mcp") { return false; }
     if path.starts_with("/api/") || path.ends_with(".json") || path == "/chiasm" || path == "/geo-beacons" {
         return accept_html;
     }
