@@ -1,0 +1,18 @@
+[Unit]
+Description=Gaia streamable-HTTP MCP mouth
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/Gaia
+ExecStart=/usr/bin/python3 /opt/Gaia/runtime/gaia_mcp.py --http 127.0.0.1:9471
+Restart=always
+RestartSec=2
+Environment=GAIA_REPO=/opt/Gaia
+Environment=OLLAMA_HOST=http://127.0.0.1:11436
+# Uncomment and set a long random value to enable touch_gaia, lub_dub, and ask_gaia.
+# Leave it unset and those tools are not on the public mouth.
+# Environment=GAIA_MCP_TOKEN=
+
+[Install]
+WantedBy=default.target
