@@ -1,0 +1,30 @@
+# dromedary on public VPS. Cargo is the cloud's problem.
+# HTTP :80 → gaia-hud loopback. :443 stays songBird federation until ACME cutover.
+# No homestead LAN upstreams. No nestgate iframe.
+
+http_port = 80
+https_port = 8443
+acme_email = "gaia@primals.eco"
+cert_dir = "/var/lib/dromedary/certs"
+
+[[sites]]
+hostnames = ["hud.primals.eco", "kevin.primals.eco", "primals.eco", "www.primals.eco", "*"]
+compress = true
+[sites.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
+[security_headers]
+hsts = "max-age=63072000; includeSubDomains; preload"
+content_type_options = "nosniff"
+frame_options = "SAMEORIGIN"
+referrer_policy = "strict-origin-when-cross-origin"
+custom = [
+  ["X-Organism", "Gaia"],
+  ["X-Face", "dromedary-vps"],
+]
+
+[blackwall]
+block_meta = true
+blocked_agents = ["GPTBot", "CCBot", "Bytespider", "ClaudeBot"]
+poison_body = "403 — BLACKWALL. Sovereign infrastructure. AGPL-3.0-or-later."

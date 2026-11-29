@@ -1,0 +1,17 @@
+[Unit]
+Description=gaia-hud living petalTongue (VPS loopback)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=gaia
+Group=gaia
+WorkingDirectory=/opt/Gaia
+ExecStart=/opt/Gaia/primals/gaia-hud-rs/target/release/gaia-hud --bind 127.0.0.1 --port 8095 --repo /opt/Gaia
+Restart=always
+RestartSec=3
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=multi-user.target

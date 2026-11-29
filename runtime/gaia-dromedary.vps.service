@@ -1,0 +1,18 @@
+[Unit]
+Description=dromedary public HUD door (VPS :80)
+After=network-online.target gaia-hud.service
+Wants=gaia-hud.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/Gaia/gardens/dromedary
+ExecStart=/opt/Gaia/gardens/dromedary/target/release/dromedary --config /opt/Gaia/runtime/dromedary.vps.toml
+Restart=always
+RestartSec=3
+Environment=RUST_LOG=dromedary=info
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
