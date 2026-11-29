@@ -41,7 +41,7 @@
   function boot() {
     const host = (location.hostname || '').toLowerCase();
     const h = (location.hash || '').replace('#', '').toLowerCase();
-    if (['ouroboros', 'mercator', 'matrix', 'hubble', 'nadir', 'earth', 'gis', 'gps', 'map', 'sky'].includes(h)) st.tab = 'ouroboros';
+    if (['ouroboros', 'mercator', 'matrix', 'hubble', 'nadir', 'earth', 'gis', 'gps', 'map', 'sky', 'yellowstone', 'ynp', 'mammoth', 'bison'].includes(h)) st.tab = 'ouroboros';
     else if (['ectoderm', 'paintings', 'art', 'ygg', 'yggdrasil', 'tree', 'ignition'].includes(h)) st.tab = 'ectoderm';
     else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi', 'earth', 'null', 'soft', 'hard', 'perm', 'windows'].includes(h) || /\/(globe|sphere|earth|outer-face)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
@@ -79,7 +79,8 @@
       document.documentElement.dataset.face = 'gis';
       if (window.hudOne) window.hudOne.show(st.tab === 'ouroboros' ? 'ouroboros' : st.tab);
       if (st.tab === 'ouroboros' && window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator');
-      if (st.tab === 'ouroboros' && window.GaiaGisHud) window.GaiaGisHud.zoomGis('world');
+      const hh2 = (location.hash || '').replace('#', '').toLowerCase();
+      if (st.tab === 'ouroboros' && window.GaiaGisHud) window.GaiaGisHud.zoomGis(/yellowstone|ynp|mammoth|bison/.test(hh2) ? 'ynp' : 'world');
     }, 220);
     refresh(false);
     setInterval(() => refresh(false), 5000);

@@ -7,7 +7,8 @@
     { id: 'FSN', lat: 50.476, lon: 12.370, col: '#c084fc' },
     { id: 'NRT', lat: 35.676, lon: 139.650, col: '#fb7185' },
     { id: 'ATL', lat: 33.749, lon: -84.388, col: '#86efac' },
-    { id: 'SYD', lat: -33.87, lon: 151.21, col: '#fde047' }
+    { id: 'SYD', lat: -33.87, lon: 151.21, col: '#fde047' },
+    { id: 'YNP', lat: 44.460, lon: -110.83, col: '#fbbf24' }
   ];
   const COL = { sun: '#fde047', moon: '#93c5fd', mercury: '#f8fafc', venus: '#fde68a', mars: '#fb7185', jupiter: '#fdba74', saturn: '#fcd34d', uranus: '#67e8f9', neptune: '#60a5fa' };
   function wrap(lon) { return ((lon + 540) % 360) - 180; }
@@ -41,7 +42,7 @@
     const pin = GIS.concat([SURF]).filter((g) => g.id.toLowerCase() === String(which).toLowerCase())[0];
     if (which === 'world') { st.mercZoom = 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
     else if (which === 'surf' || which === 'surface') { st.mercZoom = 6.4; st.mercCenterLon = SURF.lon; st.mercCenterY = B.latToMercNorm(SURF.lat); }
-    else if (pin) { st.mercZoom = which === 'syd' || which === 'SYD' ? 3.2 : 4.2; st.mercCenterLon = pin.lon; st.mercCenterY = B.latToMercNorm(pin.lat); }
+    else if (pin) { st.mercZoom = /^(syd|ynp)$/i.test(which) ? ( /ynp/i.test(which) ? 5.8 : 3.2 ) : 4.2; st.mercCenterLon = pin.lon; st.mercCenterY = B.latToMercNorm(pin.lat); }
     else { st.mercZoom = 2.15; st.mercCenterLon = 20; st.mercCenterY = 0.42; }
     if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.setMode) window.GaiaOuroborosHUD.setMode('mercator');
   }
@@ -61,6 +62,7 @@
         <button class="grx-vbtn" data-gis="va">VA</button>
         <button class="grx-vbtn" data-gis="fsn">FSN</button>
         <button class="grx-vbtn" data-gis="nrt">NRT</button>
+        <button class="grx-vbtn" data-gis="ynp">♨ Yellowstone · ME</button>
         <a class="grx-vbtn" id="sn-gis-earth" href="https://earth.google.com/web/@-33.8688,151.2093,4000000a,0d,35y,0h,0t,0r" target="_blank" rel="noopener">🌍 SYD Earth ↗</a>
       </div>`;
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-gis]'); if (b) zoomGis(b.dataset.gis); });
