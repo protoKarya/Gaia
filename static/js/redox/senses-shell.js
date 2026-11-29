@@ -64,7 +64,9 @@
       return;
     }
     if (tab === 'resume') {
-      stage.innerHTML = `<div class="sn-box"><h3><span>📄 CV is TRANS surface</span></h3><div class="sn-kv">Pretty HTML resume stays in the inner membrane. HUD keeps the living mesh. kevin.primals.eco is the outer face.</div></div>`;
+      document.documentElement.dataset.face = 'human';
+      stage.innerHTML = `<div id="sn-resume-mount"></div>`;
+      if (window.GaiaResumeTrace) window.GaiaResumeTrace.mount(document.getElementById('sn-resume-mount'));
       return;
     }
     if (tab === 'chipmunk') {

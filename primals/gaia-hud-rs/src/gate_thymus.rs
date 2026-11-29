@@ -38,6 +38,7 @@ pub fn dispatch(method: &str, path: &str, repo: &Path) -> Option<(&'static str, 
         "/pulse" | "/api/pulse" | "/clock" | "/cron" | "/rings" | "/temporal" => Some((JSON, pulse())),
         "/robots.txt" => Some(("text/plain; charset=utf-8", ROBOTS.into())),
         "/heart" | "/home" | "/cascade" | "/barriers" | "/golgi" | "/thymus" => Some((JSON, organ(repo, path))),
+        "/api/resume" | "/resume.json" => Some((JSON, "{\"ok\":true,\"trace\":\"ME\",\"first_human\":true,\"who\":\"Kevin Mok\",\"orcid\":\"0009-0004-2141-0321\",\"site\":\"https://kevin.primals.eco/\",\"cv\":\"/resume\",\"hud\":\"/senses#resume\",\"roles\":[\"MS Data Science · MSU\",\"BS Microbiology · MSU\",\"Sandia research fellow\",\"PFAS research specialist\",\"MSUBI biotechnician\",\"U.S. Army infantryman\"],\"doors\":[{\"id\":\"anderson\",\"href\":\"/senses#anderson\",\"label\":\"Anderson-QS experiments\"},{\"id\":\"spore\",\"href\":\"/sporeprint\",\"label\":\"sporePrint\"},{\"id\":\"p01\",\"href\":\"/sporeprint/science/01_anderson_qs\",\"label\":\"Paper 01 Anderson-QS\"},{\"id\":\"p43\",\"href\":\"/sporeprint/science/43_selective_permeability_anderson\",\"label\":\"Paper 43 permeability\"},{\"id\":\"p46\",\"href\":\"/sporeprint/science/46_inverse_anderson\",\"label\":\"Paper 46 inverse\"},{\"id\":\"p12\",\"href\":\"/sporeprint/science/12_immunological_anderson\",\"label\":\"Paper 12 immunological\"}]}".into())),
         _ => None,
     }
 }

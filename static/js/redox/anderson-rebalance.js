@@ -38,6 +38,7 @@
         <h3>
           <span>⚖️ ANDERSON-QS REBALANCER (Papers 01 · 43 · 46 · 55) ⟂ 🍄 sporePrint &amp; Tailbone Dogfood</span>
           <div style="display:flex;gap:5px">
+            <a class="grx-vbtn" href="/resume">📄 ME</a>
             <button class="grx-mini-btn on" data-rot="-24,0">⟲ θ-24°</button>
             <button class="grx-mini-btn on" data-rot="24,0">⟳ θ+24°</button>
             <button class="grx-mini-btn" data-rot="0,14">↑ φ+14°</button>

@@ -68,7 +68,7 @@
   }
 
   function boot() {
-    document.documentElement.dataset.face = 'gis';
+    if (document.documentElement.dataset.face !== 'human') document.documentElement.dataset.face = 'gis';
     const css = document.createElement('style');
     css.textContent = `html[data-face=gis] #sn-ygg,html[data-face=gis] #sn-gaia-eye,html[data-face=gis] .sn-iris,html[data-face=gis] .sn-pupil,html[data-face=gis] #sn-pi-orbit,html[data-face=gis] #sn-axis,html[data-face=gis] #sn-polaris,html[data-face=gis] #sn-solar,html[data-face=gis] #gaia-vantage-prism,html[data-face=gis] #gaia-petal-mic{display:none!important}
 html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:30}

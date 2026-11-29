@@ -39,6 +39,7 @@
   }
 
   function boot() {
+    const host = (location.hostname || '').toLowerCase();
     const h = (location.hash || '').replace('#', '').toLowerCase();
     if (['ouroboros', 'mercator', 'matrix', 'hubble', 'nadir', 'earth', 'gis', 'gps', 'map', 'sky'].includes(h)) st.tab = 'ouroboros';
     else if (['ectoderm', 'paintings', 'art', 'ygg', 'yggdrasil', 'tree', 'ignition'].includes(h)) st.tab = 'ectoderm';
@@ -49,7 +50,7 @@
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h) || /\/(gonzales|ltee|anderson-lab)/.test(location.pathname)) st.tab = 'anderson';
     else if (['membrane', 'vps', 'periplasm', 'pocketbook', 'diderm'].includes(h) || /\/(neural|neural-api)/.test(location.pathname)) st.tab = 'membrane';
     else if (['research', 'gonzales', 'ltee'].includes(h)) st.tab = 'research';
-    else if (['resume', 'cv'].includes(h) || /\/resume/.test(location.pathname)) st.tab = 'resume';
+    else if (host.startsWith('kevin.') || ['resume', 'cv', 'hire', 'me'].includes(h) || /\/(resume|cv|hire)/.test(location.pathname)) st.tab = 'resume';
     else if (['chipmunk', 'bigband'].includes(h) || /\/chipmunk/.test(location.pathname)) st.tab = 'chipmunk';
 
     document.addEventListener('click', (ev) => {
@@ -61,12 +62,24 @@
       }
       if (ev.target.closest('[data-skunky-pulse]')) refresh(true);
     });
+    window.addEventListener('hashchange', () => {
+      const hh = (location.hash || '').replace('#', '').toLowerCase();
+      if (['resume', 'cv', 'me'].includes(hh)) show('resume');
+      else if (['anderson', 'sporeprint', 'rebalance'].includes(hh)) show('anderson');
+    });
     setTimeout(syncVisibility, 60);
     setTimeout(() => {
+      const hh = (location.hash || '').replace('#', '').toLowerCase();
+      if (st.tab === 'resume' || ['resume', 'cv', 'me'].includes(hh)) {
+        st.tab = 'resume';
+        document.documentElement.dataset.face = 'human';
+        if (window.hudOne) window.hudOne.show('resume');
+        return;
+      }
       document.documentElement.dataset.face = 'gis';
-      if (window.hudOne) window.hudOne.show('ouroboros');
-      if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator');
-      if (window.GaiaGisHud) window.GaiaGisHud.zoomGis('world');
+      if (window.hudOne) window.hudOne.show(st.tab === 'ouroboros' ? 'ouroboros' : st.tab);
+      if (st.tab === 'ouroboros' && window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator');
+      if (st.tab === 'ouroboros' && window.GaiaGisHud) window.GaiaGisHud.zoomGis('world');
     }, 220);
     refresh(false);
     setInterval(() => refresh(false), 5000);

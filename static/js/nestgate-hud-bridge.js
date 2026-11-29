@@ -9,7 +9,7 @@
     '/static/js/redox/hooks.js?v=15',
     '/static/js/redox/desk-io.js?v=1',
     '/static/js/redox/litho-edge.js?v=1',
-    '/static/js/redox/nest-trail.js?v=15',
+    '/static/js/redox/nest-trail.js?v=26',
     '/static/js/redox/cross-fade.js?v=17',
     '/static/js/redox/text-mass.js?v=21',
     '/static/js/redox/round-term.js?v=25',

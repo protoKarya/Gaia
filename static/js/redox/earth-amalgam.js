@@ -22,7 +22,7 @@
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   }
   function boot() {
-    document.documentElement.dataset.face = 'gis';
+    if (document.documentElement.dataset.face !== 'human') document.documentElement.dataset.face = 'gis';
     if (!document.getElementById('sn-earth-css')) {
       const s = document.createElement('style'); s.id = 'sn-earth-css';
       s.textContent = '#hud-ouroboros .ob-matrix-card,#hud-ouroboros .ob-left-col,#hud-ouroboros .ob-spectrum-strip,#hud-ouroboros .ob-topbar,#hud-ouroboros .ob-geolock-bar,#sn-hubble-lock,#sn-gis-hud,#sn-sky,body::before,#sn-pi-globe,#geo-atlas-stage,#sn-pi-orbit{display:none!important}#hud-one{max-width:none!important;width:calc(100vw - 2*var(--rail,56px))!important}#ob-merc-cv{width:100%!important;height:auto!important;aspect-ratio:2.1/1!important;min-height:220px!important}';
