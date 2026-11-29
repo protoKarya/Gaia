@@ -42,3 +42,7 @@ Messy OCR blob through MCP `gaia_admit_roll`:
 | reroll same handle → new fp | PASS |
 
 Treat every real Cloudflare drop as another exam. Reroll freely.
+
+## OVH self re-enroll (before 2026-12-29)
+
+Gaia POSTs `/auth/credential` with `/*` (all methods) to mint a new consumer key. You still click the OVH validation URL once. She then admits the new `ovh.ck` by fingerprint. Do not paste the key into chat.

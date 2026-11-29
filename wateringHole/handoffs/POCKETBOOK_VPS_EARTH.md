@@ -10,12 +10,12 @@
 | TRANS agentic | `/api/*`, `/mcp`, `/rss` | raw JSON / SSE / feed |
 | Inner membrane | `cellMembrane/` diderm | Signal · Relay · Surface · VPS periplasm |
 
-## Next (prep, not yet provisioned)
+## Next (live)
 
-1. VPS lives in **periplasm + outer membrane** (`membrane.toml` topology = diderm).
+1. Golgi periplasm is **OVH US** `vps-011cafea.vps.ovh.us` `40.160.96.29` — Debian 12 rebuilt 2026-11-29 with `golgiEntry`.
 2. Full Earth is already CIS: `/senses#layers` + `/api/gis/anchor` + `/api/pi` globes.
 3. Do not iframe `/gonzales` `/resume` `/chipmunk` `/outer-face` into the HUD — those were pretty-print / blank / catch-release.
-4. Provision later through cellMembrane `provider` — no cloud keys in this pocketbook.
+4. `ovh.ck` re-enroll before 2026-12-29 (Gaia mints, you click once). Cloudflare later. Storage addon later.
 
 ## Pickup
 

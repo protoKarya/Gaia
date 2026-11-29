@@ -9,7 +9,10 @@
   },
   "vps": {
     "role": "periplasm + outer membrane",
-    "status": "prep",
+    "status": "live Debian12 golgiBody",
+    "name": "vps-011cafea.vps.ovh.us",
+    "ip": "40.160.96.29",
+    "ck_expires": "2026-12-29",
     "not": "do not provision keys in git",
     "earth": "https://hud.primals.eco/senses#layers"
   },
