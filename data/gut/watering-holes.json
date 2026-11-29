@@ -1,0 +1,26 @@
+{
+  "ts": "2026-11-29T21:48:00Z",
+  "type": "watering-holes",
+  "thesis": "Alone is always harder than learning from others — gates pour overlapping work into one hole",
+  "equation": "HUD wateringHole ≡ pony ∪ inbox ∪ mesh ∪ gut ∪ handoffs",
+  "holes": {
+    "hud": {
+      "url": "/senses#watering",
+      "api": "/api/wateringhole",
+      "role": "poll ALL gates' live work"
+    },
+    "hugo": {
+      "url": "/wateringhole",
+      "role": "specs · handoffs · publications (deep well)"
+    },
+    "github": {
+      "role": "outer absorb",
+      "note": "Polaris pulls via git"
+    },
+    "forge": {
+      "role": "local absorb",
+      "note": "Forgejo :3000"
+    }
+  },
+  "why": "eastGate + northGate + Pixel work similar overlap — wateringHole lets each drink what the others poured"
+}

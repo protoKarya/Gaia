@@ -7,6 +7,12 @@
     const d = data || {};
     const Vine = window.GaiaVineGossipDeck;
 
+    // wateringHole — poll ALL gates' work (alone is harder than learning from others)
+    if (tab === 'watering' || tab === 'hole' || tab === 'wateringhole' || tab === 'waterhole') {
+      stage.innerHTML = `<div id="sn-watering-mount"></div>`;
+      if (window.GaiaWateringHole) window.GaiaWateringHole.mount(document.getElementById('sn-watering-mount'));
+      return;
+    }
     // DESK INTO HUD — litho desk is the primary IDE surface inside senses
     if (tab === 'desks' || tab === 'desk' || tab === 'litho' || tab === 'ide') {
       stage.innerHTML = `

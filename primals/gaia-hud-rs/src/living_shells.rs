@@ -52,6 +52,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <a class='sn-tri body' href='/anchor'><b>BODY</b><span>Human touches · INTO her+agent</span></a>\
 </div><div id='hud-tabs' class='sn-tabs'>\
 <button class='sn-tab active' data-tab='desks' data-strand='brain'>LITHO · desk</button>\
+<button class='sn-tab' data-tab='watering' data-strand='gut'>wateringHole</button>\
 <button class='sn-tab' data-tab='skunky' data-strand='gut'>GUT · skunky</button>\
 <button class='sn-tab' data-tab='ectoderm' data-strand='gut'>GUT · ectoderm</button>\
 <button class='sn-tab' data-tab='mesh' data-strand='brain'>mesh</button>\
@@ -64,9 +65,10 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <button class='sn-tab' data-tab='research'>research</button>\
 <button class='sn-tab' data-tab='resume'>resume</button>\
 <a class='sn-tab' href='/ide' style='text-decoration:none'>⧉ full litho</a>\
+<a class='sn-tab' href='/wateringhole' style='text-decoration:none'>hugo hole</a>\
 <a class='sn-tab' href='/paintings' style='text-decoration:none'>365</a></div>\
 <section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/watering-hole.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(
             "nestgate.io — OUTER · GUT sees OUT · Trefoil TRANS face",

@@ -1,0 +1,56 @@
+//! watering_hole.rs — HUD wateringHole: poll ALL gates' work so none labor alone (<100L).
+//! Thesis: overlapping work is shared water — drink what others poured.
+
+use crate::json_min::esc;
+use std::path::Path;
+
+fn tail_jsonl(path: &Path, n: usize) -> Vec<String> {
+    let Ok(raw) = std::fs::read_to_string(path) else { return vec![] };
+    raw.lines().filter(|l| !l.trim().is_empty()).rev().take(n).map(|s| s.to_string()).collect()
+}
+
+fn gut_recent(repo: &Path, n: usize) -> Vec<String> {
+    let dir = repo.join("data/gut");
+    let Ok(rd) = std::fs::read_dir(&dir) else { return vec![] };
+    let mut files: Vec<_> = rd.filter_map(|e| e.ok()).filter(|e| {
+        e.path().extension().and_then(|x| x.to_str()) == Some("json")
+    }).collect();
+    files.sort_by_key(|e| std::cmp::Reverse(e.metadata().ok().and_then(|m| m.modified().ok()).unwrap_or(std::time::SystemTime::UNIX_EPOCH)));
+    files.into_iter().take(n).filter_map(|e| {
+        let name = e.file_name().to_string_lossy().to_string();
+        let raw = std::fs::read_to_string(e.path()).ok()?;
+        let ts = crate::json_min::str_field(&raw, "ts").unwrap_or_default();
+        let typ = crate::json_min::str_field(&raw, "type").unwrap_or_else(|| name.clone());
+        Some(format!("{{\"source\":\"gut\",\"gate\":\"eastGate\",\"file\":\"{}\",\"type\":\"{}\",\"ts\":\"{}\"}}", esc(&name), esc(&typ), esc(&ts)))
+    }).collect()
+}
+
+fn handoffs(repo: &Path, n: usize) -> Vec<String> {
+    let dir = repo.join("wateringHole/handoffs");
+    let Ok(rd) = std::fs::read_dir(&dir) else { return vec![] };
+    let mut files: Vec<_> = rd.filter_map(|e| e.ok()).filter(|e| e.path().is_file()).collect();
+    files.sort_by_key(|e| std::cmp::Reverse(e.metadata().ok().and_then(|m| m.modified().ok()).unwrap_or(std::time::SystemTime::UNIX_EPOCH)));
+    files.into_iter().take(n).map(|e| {
+        let name = e.file_name().to_string_lossy().to_string();
+        format!("{{\"source\":\"handoff\",\"gate\":\"shared\",\"file\":\"{}\",\"url\":\"/wateringhole/handoffs/{}\"}}", esc(&name), esc(&name))
+    }).collect()
+}
+
+pub fn build_watering_hole_json(repo: &Path) -> String {
+    let pony = tail_jsonl(&repo.join("data/neutron/pony-express.jsonl"), 12);
+    let notes = tail_jsonl(&repo.join("data/neutron/notes.jsonl"), 8);
+    let inbox = tail_jsonl(&repo.join("data/neutron/inbox.jsonl"), 12);
+    let mesh = tail_jsonl(&repo.join("data/hands/mesh-crosstalk.jsonl"), 12);
+    let gut = gut_recent(repo, 10);
+    let hops = handoffs(repo, 8);
+    let n = pony.len() + notes.len() + inbox.len() + mesh.len() + gut.len() + hops.len();
+    format!(
+        "{{\"ok\":true,\"thesis\":\"wateringHole · poll ALL gates' work · alone is harder than learning from others\",\
+\"equation\":\"HUD wateringHole ≡ pony ∪ inbox ∪ mesh ∪ gut ∪ handoffs\",\
+\"faces\":{{\"hugo\":\"/wateringhole\",\"hud\":\"/senses#watering\",\"api\":\"/api/wateringhole\"}},\
+\"counts\":{{\"pony\":{},\"notes\":{},\"inbox\":{},\"mesh\":{},\"gut\":{},\"handoffs\":{},\"total\":{}}},\
+\"pony\":[{}],\"notes\":[{}],\"inbox\":[{}],\"mesh\":[{}],\"gut\":[{}],\"handoffs\":[{}]}}",
+        pony.len(), notes.len(), inbox.len(), mesh.len(), gut.len(), hops.len(), n,
+        pony.join(","), notes.join(","), inbox.join(","), mesh.join(","), gut.join(","), hops.join(",")
+    )
+}

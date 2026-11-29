@@ -49,9 +49,10 @@
     else if (['ectoderm', 'paintings', 'art', 'ygg', 'yggdrasil', 'tree', 'ignition'].includes(h)) st.tab = 'ectoderm';
     else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi', 'earth', 'null', 'soft', 'hard', 'perm', 'windows'].includes(h) || /\/(globe|sphere|earth|outer-face)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'pixel', 'eyes', 'litho', 'lithodesk'].includes(h)) st.tab = 'desks';
+    else if (['watering', 'hole', 'wateringhole', 'waterhole', 'wh'].includes(h)) st.tab = 'watering';
     else if (['mesh', 'crosstalk', 'spore'].includes(h)) st.tab = 'mesh';
     // /ide /desk /litho /window /pane route to litho organ — not senses mesh
-    else if (['rain', 'thymus', 'water', 'drops'].includes(h)) st.tab = 'rain';
+    else if (['rain', 'thymus', 'drops'].includes(h)) st.tab = 'rain';
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h) || /\/(gonzales|ltee|anderson-lab)/.test(location.pathname)) st.tab = 'anderson';
     else if (['membrane', 'vps', 'periplasm', 'pocketbook', 'diderm'].includes(h) || /\/(neural|neural-api)/.test(location.pathname)) st.tab = 'membrane';
     else if (['research', 'gonzales', 'ltee'].includes(h)) st.tab = 'research';
