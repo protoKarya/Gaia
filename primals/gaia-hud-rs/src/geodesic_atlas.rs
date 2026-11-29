@@ -34,7 +34,7 @@ pub fn build_geodesic_json(ahead_hours: f64) -> String {
     let pins = [
         ("ovh-va", "OVH golgiBody VA", 38.75, -77.67, "#4ade80"),
         ("hetzner-fsn", "Hetzner FSN1", 50.48, 12.37, "#c084fc"),
-        ("vultr-sg", "Vultr Singapore", 1.35, 103.82, "#fb7185"),
+        ("vultr-nrt", "Vultr Tokyo", 35.68, 139.65, "#fb7185"),
         ("greenwich", "Greenwich 0°", 51.48, 0.00, "#60a5fa"),
         ("alexandria", "Alexandria Eratosthenes", 31.20, 29.92, "#fde047"),
     ];

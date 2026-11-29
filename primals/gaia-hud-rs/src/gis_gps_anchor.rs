@@ -20,7 +20,7 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
     let pins: &[(&str, f64, f64, &str)] = &[
         ("OVH VA live", 38.748, -77.675, "#4ade80"),
         ("Hetzner FSN", 50.478, 12.371, "#c084fc"),
-        ("Vultr SG", 1.352, 103.820, "#fb7185"),
+        ("Vultr NRT", 35.676, 139.650, "#fb7185"),
     ];
     let mut legs = Vec::new();
     for i in 0..3 {
@@ -41,6 +41,6 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
         let (px, py) = proj(*lat, *lon);
         svg.push_str(&format!("<circle cx='{px:.1}' cy='{py:.1}' r='5' fill='{col}'/><text x='{px:.1}' y='{:.1}' text-anchor='middle' fill='{col}' font-size='9' font-family='monospace'>{lbl}</text>", py - 8.0));
     }
-    svg.push_str("<text x='14' y='170' fill='#94a3b8' font-size='9' font-family='monospace'>triangle 8.5% of sphere · 181° longitude · live vertex OVH VA until Vultr+Hetzner IPs</text></svg>");
+    svg.push_str("<text x='14' y='170' fill='#94a3b8' font-size='9' font-family='monospace'>triangle 8.2% of sphere · VA+Tokyo live · Hetzner FSN is the Europe vertex</text></svg>");
     format!("{{\"ok\":true,\"visibility\":\"public\",\"lan\":\"private\",\"cloud\":{cloud},\"legs\":[{}],\"svg\":\"{}\"}}", legs.join(","), esc(&svg))
 }

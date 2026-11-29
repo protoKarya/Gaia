@@ -53,17 +53,18 @@
       "dc": "Tokyo",
       "lat": 35.676,
       "lon": 139.650,
-      "status": "live box · IP last-octet clipped in UI",
+      "ip": "202.182.107.135",
+      "status": "live · golgiBodyVultr · :22 open Debian12",
       "os": "Debian 12",
       "role": "periplasm"
     }
   ],
   "triangle": {
     "vertices": ["golgiBody", "golgiHetzner", "golgiVultr"],
-    "legs_km": [6800, 9994, 15554],
-    "spherical_excess_deg": 61.17,
-    "sphere_pct": 8.5,
-    "lon_span_deg": 181.5,
-    "note": "Americas–Europe–Asia belt. Spherical triangle is 8.5% of Earth surface; live vertex is OVH VA until Vultr+Hetzner IPs land. Pick Falkenstein + Singapore or the triangle collapses to the US."
+    "legs_km": [6800, 9134, 10895],
+    "spherical_excess_deg": 59.2,
+    "sphere_pct": 8.2,
+    "lon_span_deg": 217.3,
+    "note": "Americas–Europe–Asia belt. Triangle 8.2% of sphere. Live vertices OVH VA + Vultr Tokyo. Hetzner FSN is the missing Europe vertex."
   }
 }
