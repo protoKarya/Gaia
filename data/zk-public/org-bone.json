@@ -19,7 +19,16 @@
       }
     },
     "sporeGarden": { "url": "https://github.com/sporeGarden", "role": "products · lithoSpore cellMembrane NUCLEUS" },
-    "protoKarya": { "url": "https://github.com/protoKarya", "role": "external works · Gaia tube body · GIS/GPS/game", "not": "a second ecoPrimals" },
+    "protoKarya": {
+      "url": "https://github.com/protoKarya",
+      "role": "external karya · Gaia tube · GIS/GPS/game",
+      "not": "a second ecoPrimals",
+      "karya": {
+        "Gaia": "living HUD tube body",
+        "inkFish": "cephalopod sense · who/where/why on the public surface",
+        "octopus": "distributed arms · each public VPS is an arm"
+      }
+    },
     "syntheticChemistry": { "url": "https://github.com/syntheticChemistry", "role": "springs" },
     "defendDetroit": { "url": "https://github.com/defendDetroit", "role": "civic" },
     "amicusContra": { "url": "https://github.com/amicusContra", "role": "legal/civic" }
@@ -61,6 +70,8 @@
       "re_enroll": "Gaia POST /auth/credential /* before expiry",
       "earth": "/senses#layers",
       "public_gis": "/api/gis/cloud",
+      "nucleus": "cellMembrane + biomeOS = projectNUCLEUS on public VPS",
+      "foundation": "LAN mesh = projectFOUNDATION (private)",
       "fleet": [
         { "id": "golgiBody", "provider": "ovh", "ip": "40.160.96.29", "status": "live", "vis": "public" },
         { "id": "golgiHetzner", "provider": "hetzner", "region": "fsn1", "status": "awaiting-ssh", "vis": "public" },
@@ -71,7 +82,7 @@
   "pocketbook": {
     "path": "/api/orgs",
     "handoff": "wateringHole/handoffs/POCKETBOOK_VPS_EARTH.md",
-    "next": ["paste golgiEntry into Vultr + Hetzner", "public GIS triangle VA–FSN–SG", "self re-enroll ovh.ck before 2026-12-29"]
+    "next": ["Vultr+Hetzner API or public IPs to execute", "thymus WHO/WHERE/WHY on /senses#rain", "CF tunnel after cf.dns admit"]
   },
   "collapse": [
     {"from": "protoKarya/ecoPrimals", "to": "https://github.com/ecoPrimals", "status": "ARCHIVE", "note": "that repo IS the org, not a nested dump"},

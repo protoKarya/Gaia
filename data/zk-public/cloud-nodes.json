@@ -5,6 +5,11 @@
   "earth": "/senses#layers",
   "google_earth_later": true,
   "ssh_key": "golgiEntry",
+  "ssh_names": {
+    "ovh": "golgiEntry",
+    "vultr": "golgiEntry",
+    "hetzner": "beardog-v1.0.0-release"
+  },
   "nodes": [
     {
       "id": "golgiBody",

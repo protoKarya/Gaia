@@ -16,7 +16,9 @@
     "not": "do not provision keys in git",
     "earth": "https://hud.primals.eco/senses#layers",
     "public_gis": "/api/gis/cloud",
-    "lan": "private"
+    "lan": "private",
+    "nucleus": "cellMembrane + biomeOS on public VPS",
+    "foundation": "LAN mesh stays private"
   },
   "pickup": [
     "https://hud.primals.eco/senses#membrane",

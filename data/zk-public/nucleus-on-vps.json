@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "visibility": "public",
+  "lan": "private",
+  "compose": {
+    "vps": {
+      "stack": "projectNUCLEUS",
+      "repos": ["cellMembrane", "biomeOS"],
+      "role": "periplasm + outer membrane · golgi relays",
+      "live": ["golgiBody"],
+      "awaiting": ["golgiHetzner", "golgiVultr"]
+    },
+    "lan": {
+      "stack": "projectFOUNDATION",
+      "role": "private mesh · eastGate forge · Polaris ingress",
+      "not": "never WAN GIS"
+    },
+    "karya": {
+      "org": "protoKarya",
+      "inkFish": "sense who/where/why on the surface (thymus + opson)",
+      "octopus": "arms = public VPS relays"
+    }
+  },
+  "cloudflare": {
+    "tunnel": "next after cf.dns admit",
+    "why": "CF-IPCountry is WHERE · tunnelKeeper already forged",
+    "not_yet": "cf.dns in vault is exam-fp · reroll a real token before tunnelKeeper"
+  },
+  "thymus": {
+    "hud": "/senses#rain",
+    "api": "/api/rain",
+    "feels": ["who", "where", "why"],
+    "opson": "skunky-ingest epitope membrane"
+  }
+}

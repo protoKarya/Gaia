@@ -57,8 +57,10 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let loopback = stream.peer_addr().map(|a| a.ip().is_loopback()).unwrap_or(false);
     let local_host = host.starts_with("127.") || host == "localhost";
     let authed = mcp_authed(query, &hdr_val(hdr_block, "authorization:"), loopback && local_host);
+    let cc = hdr_val(hdr_block, "cf-ipcountry:");
+    let loc = if !cc.is_empty() { cc } else if loopback || host.starts_with("192.168") { "lan".into() } else { "wan".into() };
     observe_request(&path, &ua);
-    record_drop(&veil, &wkind, &host, &path, &ua, tier, thymic);
+    record_drop(&veil, &wkind, &host, &path, &ua, &loc, tier, thymic);
     if path.starts_with("/mcp") && method == "POST" && body.contains("notifications/initialized") {
         return send(stream, 202, "text/plain", b"");
     }

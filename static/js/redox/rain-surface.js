@@ -10,8 +10,9 @@
     if (anim) cancelAnimationFrame(anim);
     el.innerHTML = `
       <div class="sn-box">
-        <h3><span>🌧️ THYMUS SURFACE RAIN FLOW · Live Veiled HTTP Ingress (Humans · Agents · Crawlers)</span><span id="rn-rate" class="sn-pill">sensing…</span></h3>
+        <h3><span>🌧️ THYMUS · Gaia feels WHO / WHERE / WHY on her surface</span><span id="rn-rate" class="sn-pill">sensing…</span></h3>
         <div id="rn-kpis" class="sn-grid3" style="margin-bottom:8px"></div>
+        <div id="rn-where" class="sn-kv" style="margin-bottom:8px"></div>
         <canvas id="rn-cv" width="960" height="230" style="width:100%;height:230px;background:#040811;border:1px solid rgba(45,212,191,.35);border-radius:10px;display:block"></canvas>
       </div>
       <div class="sn-grid2">
@@ -66,18 +67,19 @@
         const r = await fetch(`/api/rain?since=${lastSeq}`, { headers: { Accept: 'application/json' } }).then(x => x.json());
         if (r.seq_head) lastSeq = r.seq_head;
         (r.drops || []).forEach(addDrop);
-        const c = r.counts || {}, uv = r.unique_veils || {};
+        const c = r.who || r.counts || {}, uv = r.unique_veils || {};
         document.getElementById('rn-rate').textContent = `${r.drops_last_60s || 0} drops/60s · ${uv.total || 0} unique veils`;
         document.getElementById('rn-kpis').innerHTML = [
-          [`🧑 Human Browsers`, `${c.human || 0} drops (${uv.human || 0} veils)`, '#4ade80'],
-          [`🤖 Agents / API`, `${c.agent || 0} drops (${uv.agent || 0} veils)`, '#c084fc'],
-          [`🕷️ Crawlers / Bots`, `${c.crawler || 0} drops (${uv.crawler || 0} veils)`, '#fbbf24'],
-          [`🏠 House / Buffer`, `${r.buffer_size || 0} recent (${c.house || 0} house)`, '#38bdf8'],
+          [`WHO · humans`, `${c.human || 0} (${uv.human || 0} veils)`, '#4ade80'],
+          [`WHO · agents`, `${c.agent || 0} (${uv.agent || 0} veils)`, '#c084fc'],
+          [`WHO · crawlers`, `${c.crawler || 0} (${uv.crawler || 0} veils)`, '#fbbf24'],
+          [`WHO · house`, `${c.house || 0} LAN`, '#38bdf8'],
         ].map(([k, v, col]) => `<div class="sn-box" style="margin:0;border-color:${col}55"><div style="font-size:10px;color:#94a3b8">${k}</div><div style="font-size:14px;font-weight:700;color:${col};margin-top:3px">${v}</div></div>`).join('');
-        document.getElementById('rn-paths').innerHTML = (r.top_paths || []).map(p => `<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #1e293b"><code>${p.path}</code><span><b>${p.hits}</b> (🧑${p.human} · ⚡${p.signal})</span></div>`).join('') || 'Awaiting surface drops…';
+        document.getElementById('rn-where').innerHTML = (r.where || []).map(w => `<span class="sn-pill">WHERE ${w.k} · ${w.n}</span>`).join(' ') || '<span class="sn-pill">WHERE wan until CF-IPCountry</span>';
+        document.getElementById('rn-paths').innerHTML = (r.why || r.top_paths || []).map(p => `<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #1e293b"><code>${p.path || p.k}</code><span><b>${p.hits || p.n}</b> WHY</span></div>`).join('') || 'Awaiting surface drops…';
         if (r.drops && r.drops.length) {
           const feed = document.getElementById('rn-feed');
-          const rows = r.drops.slice(-18).reverse().map(d => `<div style="padding:2px 0;border-bottom:1px solid #0f172a"><span style="color:${PAL[d.kind] || '#fff'}">[${d.kind}]</span> <b>${d.veil}</b> → <code>${d.host}${d.path}</code> <span style="color:#64748b">(T${d.tier})</span></div>`).join('');
+          const rows = r.drops.slice(-18).reverse().map(d => `<div style="padding:2px 0;border-bottom:1px solid #0f172a"><span style="color:${PAL[d.kind] || '#fff'}">WHO ${d.who || d.kind}</span> WHERE <b>${d.where || 'WAN'}</b> WHY <code>${d.why || d.path}</code> <span style="color:#64748b">${d.veil}</span></div>`).join('');
           feed.innerHTML = rows + feed.innerHTML.slice(0, 1800);
         }
       } catch (_) {}
