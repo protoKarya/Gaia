@@ -12,8 +12,8 @@
     '/static/js/redox/nest-trail.js?v=15',
     '/static/js/redox/cross-fade.js?v=17',
     '/static/js/redox/text-mass.js?v=20',
-    '/static/js/redox/round-term.js?v=24',
-    '/static/js/redox/yggdrasil-tree.js?v=24',
+    '/static/js/redox/round-term.js?v=25',
+    '/static/js/redox/yggdrasil-tree.js?v=25',
     '/static/js/redox/layers-data.js?v=27',
     '/static/js/redox/pi-windows.js?v=24',
     '/static/js/redox/selective-perm.js?v=26',
@@ -24,7 +24,7 @@
     '/static/js/redox/neural-deck.js?v=7',
     '/static/js/redox/ectoderm-lightbox.js?v=6',
     '/static/js/redox/ectoderm-skin.js?v=6',
-    '/static/js/redox/vantage-prism.js?v=6',
+    '/static/js/redox/vantage-prism.js?v=7',
     '/static/js/redox/tube-board.js?v=7'
   ];
 

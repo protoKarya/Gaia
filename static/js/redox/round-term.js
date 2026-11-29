@@ -32,6 +32,7 @@
   }
 
   function poles() {
+    if (document.getElementById('hud-ouroboros')) return;
     if (document.getElementById('sn-gaia-eye')) return;
     document.body.insertAdjacentHTML('afterbegin',
       "<div id='sn-gaia-eye' aria-hidden='true'></div>"

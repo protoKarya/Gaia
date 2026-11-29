@@ -63,6 +63,7 @@
     });
     setTimeout(syncVisibility, 60);
     setTimeout(() => {
+      document.documentElement.dataset.face = 'gis';
       if (window.hudOne) window.hudOne.show('ouroboros');
       if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator');
       if (window.GaiaGisHud) window.GaiaGisHud.zoomGis('world');

@@ -83,6 +83,7 @@
     { id: 'dublin',        name: 'farWitness · Dublin',    role: 'EU Sovereign Witness',   lat: 53.350, lon: -6.260,  row: 6, col: 4, baseHpa: 1002.8, windDeg: 250, windKt: 35, cloudPct: 68, tempC: 11.3, hook: '??', organ: 'dock' },
     { id: 'alexandria',    name: 'library · Alexandria',   role: 'Backscatter · APU',      lat: 31.200, lon: 29.918,  row: 4, col: 5, baseHpa: 1022.6, windDeg: 330, windKt: 14, cloudPct: 12, tempC: 23.4, hook: '???',organ: 'reedit' },
     { id: 'tokyo',         name: 'golgiBodyVultr · Tokyo', role: 'Public periplasm · NRT', lat: 35.676, lon: 139.650, row: 5, col: 7, baseHpa: 1015.4, windDeg: 75,  windKt: 24, cloudPct: 42, tempC: 17.8, hook: 'O',  organ: 'crons' },
+    { id: 'sydney',        name: 'golgiSydney · DO syd1', role: 'Public periplasm · SYD', lat: -33.8688, lon: 151.2093, row: 4, col: 7, baseHpa: 1016.0, windDeg: 200, windKt: 18, cloudPct: 40, tempC: 18.0, hook: 'O',  organ: 'south' },
     { id: 'golgiHetzner',  name: 'golgi · Falkenstein',    role: 'Public periplasm · FSN', lat: 50.476, lon: 12.370,  row: 4, col: 4, baseHpa: 1012.0, windDeg: 240, windKt: 20, cloudPct: 50, tempC: 8.4,  hook: 'O',  organ: 'relay' },
     { id: 'nullAnchor',    name: 'nullPlumb · equator under crust', role: 'plumb from surface null to equator', lat: 0.000,  lon: -84.543, row: 7, col: 0, baseHpa: 1011.0, windDeg: 90,  windKt: 12, cloudPct: 54, tempC: 26.8, hook: 'O',  organ: 'klein' },
     { id: 'surfaceNull',   name: 'SURFACE NULL · 42.6890°N 84.5431°W', role: 'crust null · 4422 Southgate', lat: 42.6890, lon: -84.5431, row: 7, col: 2, baseHpa: 1018.0, windDeg: 245, windKt: 10, cloudPct: 30, tempC: 11.0, hook: 'O',  organ: 'null' }
@@ -102,6 +103,7 @@
     ['eastCloud', 'golgiHetzner'],
     ['golgiHetzner', 'tokyo'],
     ['tokyo', 'eastCloud'],
+    ['tokyo', 'sydney'],
     ['northGate', 'nullAnchor']
   ];
 

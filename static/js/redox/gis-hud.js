@@ -50,24 +50,31 @@
     let el = document.getElementById('sn-gis-hud'); if (el) return el;
     el = document.createElement('div'); el.id = 'sn-gis-hud'; el.className = 'sn-box';
     el.style.cssText = 'margin:8px 0;border-color:#fde047';
-    el.innerHTML = `<h3><span>⊞ LAT/LON · GIS ⟂ GLOBE</span><span class="sn-pill" id="sn-gis-cov">8.2% live · NEXT SYD</span></h3>
-      <div class="sn-kv">SURFACE NULL ${ll(SURF.lat, SURF.lon)} · 4422 Southgate · Gaia null = molten core</div>
+    el.innerHTML = `<h3><span>⊞ GIS FACE · LAT/LON · moon+sun shadow</span><span class="sn-pill" id="sn-gis-cov">5 live · SYD south</span></h3>
+      <div class="sn-kv">SURFACE NULL ${ll(SURF.lat, SURF.lon)} · Gaia null = molten core · litho on the rims</div>
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <button class="grx-vbtn" data-gis="world">🌍 world</button>
-        <button class="grx-vbtn" data-gis="tri">△ 8.2%</button>
-        <button class="grx-vbtn active" data-gis="syd">★ SYD next</button>
+        <button class="grx-vbtn" data-gis="tri">△ north</button>
+        <button class="grx-vbtn active" data-gis="syd">★ SYD live</button>
         <button class="grx-vbtn" data-gis="surf">◆ crust</button>
         <button class="grx-vbtn" data-gis="va">VA</button>
         <button class="grx-vbtn" data-gis="fsn">FSN</button>
         <button class="grx-vbtn" data-gis="nrt">NRT</button>
-        <a class="grx-vbtn" id="sn-gis-earth" href="https://earth.google.com/web/@-33.87,151.21,4000000a,0d,35y,0h,0t,0r" target="_blank" rel="noopener">🌍 SYD Earth ↗</a>
+        <a class="grx-vbtn" id="sn-gis-earth" href="https://earth.google.com/web/@-33.8688,151.2093,4000000a,0d,35y,0h,0t,0r" target="_blank" rel="noopener">🌍 SYD Earth ↗</a>
       </div>`;
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-gis]'); if (b) zoomGis(b.dataset.gis); });
     const host = document.getElementById('hud-ouroboros'); if (host) host.prepend(el); return el;
   }
 
   function boot() {
+    document.documentElement.dataset.face = 'gis';
+    const css = document.createElement('style');
+    css.textContent = `html[data-face=gis] #sn-ygg,html[data-face=gis] #sn-gaia-eye,html[data-face=gis] .sn-iris,html[data-face=gis] .sn-pupil,html[data-face=gis] #sn-pi-orbit,html[data-face=gis] #sn-axis,html[data-face=gis] #sn-polaris,html[data-face=gis] #sn-solar,html[data-face=gis] #gaia-vantage-prism,html[data-face=gis] #gaia-petal-mic{display:none!important}
+html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:30}
+html[data-face=gis] #hud-stage{display:none!important}
+html[data-face=gis] #ob-merc-cv{width:100%;min-height:62vh;background:#02060e}`;
+    document.head.appendChild(css);
     bar(); skyTick(); setInterval(skyTick, 8000);
     setTimeout(() => zoomGis('world'), 280);
     fetch('/api/gis/cloud', { cache: 'no-store' }).then((r) => r.json()).then((d) => {

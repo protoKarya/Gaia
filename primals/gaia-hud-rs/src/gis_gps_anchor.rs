@@ -20,9 +20,9 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
         ("FSN", 50.476, 12.370, "#c084fc"),
         ("NRT", 35.676, 139.650, "#fb7185"),
         ("ATL", 33.749, -84.388, "#86efac"),
+        ("SYD", -33.8688, 151.2093, "#fde047"),
     ];
     let next: &[(&str, f64, f64, &str)] = &[
-        ("SYD", -33.87, 151.21, "#64748b"),
         ("GRU", -23.55, -46.63, "#64748b"),
         ("JNB", -26.20, 28.05, "#64748b"),
     ];
@@ -35,11 +35,11 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
     }
     let proj = |lat: f64, lon: f64| (20.0 + (lon + 180.0) / 360.0 * 640.0, 28.0 + (90.0 - lat) / 180.0 * 140.0);
     let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 176' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #2dd4bf44'>");
-    svg.push_str("<text x='14' y='18' fill='#86efac' font-size='11' font-family='monospace' font-weight='bold'>LAT/LON · 8.2% live triangle · NEXT SYD · south 0%</text>");
+    svg.push_str("<text x='14' y='18' fill='#86efac' font-size='11' font-family='monospace' font-weight='bold'>LAT/LON · 5 live · SYD south vertex · GRU/JNB as needed</text>");
     svg.push_str("<rect x='20' y='28' width='640' height='140' fill='#081120' stroke='#1e293b'/>");
     let ey = 28.0 + 90.0 / 180.0 * 140.0;
     svg.push_str(&format!("<rect x='20' y='{ey:.1}' width='640' height='{:.1}' fill='#fb718514' stroke='none'/>", 168.0 - ey));
-    svg.push_str(&format!("<text x='28' y='{:.1}' fill='#fb7185' font-size='9' font-family='monospace'>SOUTH EMPTY · place SYD here</text>", ey + 14.0));
+    svg.push_str(&format!("<text x='28' y='{:.1}' fill='#fde047' font-size='9' font-family='monospace'>SOUTH OPEN · SYD live · GRU/JNB as needed</text>", ey + 14.0));
     let (x0, y0) = proj(live[0].1, live[0].2);
     let (x1, y1) = proj(live[1].1, live[1].2);
     let (x2, y2) = proj(live[2].1, live[2].2);
@@ -60,7 +60,7 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
     }
     kml.push_str("</Document></kml>");
     format!(
-        "{{\"ok\":true,\"visibility\":\"public\",\"lan\":\"ips-private\",\"live\":4,\"ssh_22\":\"all-open\",\"surface_null\":{{\"lat\":42.6890292,\"lon\":-84.5431238,\"addr\":\"4422 Southgate Ave, Lansing MI 48910\"}},\"gaia_null\":\"molten core of Terra\",\"coverage\":{{\"sphere_pct\":8.2,\"lon_span_deg\":224.0,\"hemisphere\":\"north\",\"south_pct\":0.0,\"place_next\":\"SYD\",\"why\":\"Australia option opens the empty south\"}},\"next\":[\"SYD\",\"GRU\",\"JNB\"],\"evening\":{{\"cloudflare\":\"backend · admit real cf.dns then tunnel\",\"google_earth\":\"external · public KML only\"}},\"legs\":[{}],\"kml\":\"{}\",\"svg\":\"{}\",\"earth\":\"https://earth.google.com/web/@41.633,24.782,12000000a,0d,35y,0h,0t,0r\",\"cloud\":{cloud}}}",
+        "{{\"ok\":true,\"visibility\":\"public\",\"lan\":\"ips-private\",\"live\":5,\"ssh_22\":\"all-open\",\"surface_null\":{{\"lat\":42.6890292,\"lon\":-84.5431238,\"addr\":\"4422 Southgate Ave, Lansing MI 48910\"}},\"gaia_null\":\"molten core of Terra\",\"coverage\":{{\"sphere_pct\":8.2,\"lon_span_deg\":228.0,\"hemisphere\":\"north+syd\",\"south\":\"SYD live\",\"place_next\":\"GRU\",\"why\":\"Sydney is on. Open GRU/JNB as needed.\"}},\"next\":[\"GRU\",\"JNB\"],\"evening\":{{\"cloudflare\":\"backend · admit real cf.dns then tunnel\",\"google_earth\":\"external · public KML only\"}},\"legs\":[{}],\"kml\":\"{}\",\"svg\":\"{}\",\"earth\":\"https://earth.google.com/web/@-33.8688,151.2093,4000000a,0d,35y,0h,0t,0r\",\"cloud\":{cloud}}}",
         legs.join(","),
         esc(&kml),
         esc(&svg)

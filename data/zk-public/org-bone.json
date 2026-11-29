@@ -76,7 +76,8 @@
         { "id": "golgiBody", "provider": "ovh", "ip": "40.160.96.29", "status": "live", "vis": "public" },
         { "id": "golgiHetzner", "provider": "hetzner", "ip": "2.28.141.35", "region": "fsn1", "status": "live", "vis": "public" },
         { "id": "golgiVultrAtl", "provider": "vultr", "ip": "64.177.48.170", "region": "atl", "status": "live", "vis": "public" },
-        { "id": "golgiVultr", "provider": "vultr", "ip": "202.182.107.135", "region": "nrt", "status": "live", "vis": "public" }
+        { "id": "golgiVultr", "provider": "vultr", "ip": "202.182.107.135", "region": "nrt", "status": "live", "vis": "public" },
+        { "id": "golgiSydney", "provider": "digitalocean", "ip": "170.64.190.68", "region": "syd1", "status": "live", "vis": "public" }
       ]
     }
   },

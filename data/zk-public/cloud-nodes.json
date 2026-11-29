@@ -68,6 +68,19 @@
       "status": "live · golgiBodyVultr · golgiEntry",
       "os": "Debian 12",
       "role": "periplasm"
+    },
+    {
+      "id": "golgiSydney",
+      "provider": "digitalocean",
+      "region": "syd1",
+      "dc": "Sydney",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "ip": "170.64.190.68",
+      "ipv6": "2400:6180:10:200::fba2:a000",
+      "status": "live · ubuntu-s-2vcpu-4gb-120gb-intel-syd1 · Ubuntu 24.04",
+      "os": "Ubuntu 24.04",
+      "role": "periplasm · south vertex"
     }
   ],
   "triangle": {
@@ -78,19 +91,18 @@
     "lon_span_deg": 224.0,
     "note": "Americas–Europe–Asia northern belt. 8.2% of sphere. Atlanta is an extra US arm 819 km from VA, not a new continent."
   },
-  "ssh_22": { "golgiBody": true, "golgiHetzner": true, "golgiVultrAtl": true, "golgiVultr": true },
+  "ssh_22": { "golgiBody": true, "golgiHetzner": true, "golgiVultrAtl": true, "golgiVultr": true, "golgiSydney": true },
   "coverage": {
-    "live": 4,
+    "live": 5,
     "sphere_pct": 8.2,
-    "lon_span_deg": 224.0,
-    "hemisphere": "north",
-    "south_pct": 0.0,
-    "gap": "entire southern hemisphere · Africa · South America · Australia"
+    "lon_span_deg": 228.0,
+    "hemisphere": "north+syd",
+    "south_pct": "opened · SYD live",
+    "gap": "South America · southern Africa · still GRU and JNB as needed"
   },
   "next": [
-    { "id": "SYD", "want": "Sydney", "lat": -33.87, "lon": 151.21, "why": "FIRST · Australia option · opens the south · nearest live NRT 7826 km", "priority": 1 },
-    { "id": "GRU", "want": "São Paulo", "lat": -23.55, "lon": -46.63, "why": "South America · nearest live ATL 7520 km" },
-    { "id": "JNB", "want": "Johannesburg", "lat": -26.20, "lon": 28.05, "why": "southern Africa · nearest live FSN 8665 km" }
+    { "id": "GRU", "want": "São Paulo", "lat": -23.55, "lon": -46.63, "why": "South America · open as needed" },
+    { "id": "JNB", "want": "Johannesburg", "lat": -26.20, "lon": 28.05, "why": "southern Africa · open as needed" }
   ],
   "evening": {
     "cloudflare": "backend · admit real cf.dns then tunnelKeeper · exam fp still in vault",

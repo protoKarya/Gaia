@@ -42,6 +42,7 @@
   }
 
   function boot() {
+    if (document.getElementById('hud-ouroboros')) return;
     const css = document.createElement('style');
     css.textContent = `#sn-ygg{position:fixed;inset:0;z-index:4;pointer-events:none}
 .sn-iris{position:fixed;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;z-index:6;pointer-events:none;
