@@ -29,16 +29,17 @@
           : `CIS gossip · rain who/where/why · ${(other.who && other.who.kind) || other.ok || 'live'}`;
         el.innerHTML = `
           <div class="sn-box" style="border-color:${who === 'cis' ? '#4ade80' : '#c084fc'}">
-            <h3><span>${who === 'cis' ? '🎮 HUD · CIS metagame' : '⬆ NESTGATE · TRANS tube'}</span>
+            <h3><span>${who === 'cis' ? 'π BODY GATE · CIS' : 'π BODY GATE · TRANS'}</span>
               <span style="display:flex;gap:6px;flex-wrap:wrap">
-                <a class="grx-vbtn ${who === 'cis' ? 'active' : ''}" href="https://${cis}/senses#layers">CIS ${cis}</a>
+                <a class="grx-vbtn ${who === 'cis' ? 'active' : ''}" href="https://${cis}/senses#tube">CIS ${cis}</a>
                 <a class="grx-vbtn ${who === 'trans' ? 'active' : ''}" href="https://${trans}/">TRANS ${trans}</a>
               </span>
             </h3>
-            <div class="sn-kv">CIS ↻ clock D ⟷ TRANS ↺ counter-clock A · enantiomers of one trefoil · gossip · never iframe</div>
+            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.law || 'ALL THINGS ARE π'} · gate ${d.gate || 'pi-body'}</div>
+            <div class="sn-kv">CIS ↻ clock D ⟷ TRANS ↺ counter-clock A · enantiomers · gossip · never iframe</div>
             <div class="sn-kv">${d.cis && d.cis.role} · ${d.trans && d.trans.role}</div>
             <div class="sn-kv" style="color:#fde047">${gossip}</div>
-            <div>${d.svg || ''}</div>
+            <div style="${who === 'trans' ? 'transform:scaleX(-1)' : ''}">${d.svg || ''}</div>
             ${who === 'cis' ? `<div class="sn-grid2" style="margin-top:8px"><div>${(d.gis && d.gis.svg) || ''}</div><div>${d.solar_svg || ''}</div></div>` : ''}
             <div class="sn-kv" style="margin-top:8px;color:#94a3b8">${d.unify || ''}</div>
           </div>

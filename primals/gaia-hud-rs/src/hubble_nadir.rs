@@ -49,7 +49,7 @@ pub fn build_hubble_json(repo: &Path) -> String {
         cy - r - 10.0, cy + r + 10.0, cy - r - 14.0, cy + r + 22.0, cy + 26.0, if lock { "ON" } else { "SEEK" }
     );
     format!(
-        "{{\"ok\":true,\"view\":\"gaia-core\",\"center\":\"gaia-null\",\"axis\":\"polaris-core-solar-iris\",\"lock\":{lock},\"live_ips\":{live},\"lock_pct\":{},\"surface_null\":{{\"lat\":42.6890292,\"lon\":-84.5431238,\"addr\":\"4422 Southgate Ave\"}},\"pi_bodies\":{{\"core\":\"gaia-null · molten Terra\",\"crust\":\"surface-null\",\"vps\":[\"golgiBody\",\"golgiHetzner\",\"golgiVultr\"],\"sky\":[\"subsolar\",\"Luna\",\"Hubble\",\"galactic-N\"],\"law\":\"surface null is crust · Gaia null is the molten core\"}},\"inner\":\"gis-vps\",\"outer\":\"moon+sun-shadow\",\"neutrino\":{nu},\"cloud\":{cloud},\"svg\":\"{}\"}}",
+        "{{\"ok\":true,\"view\":\"gaia-core\",\"center\":\"gaia-null\",\"axis\":\"polaris-core-solar-iris\",\"lock\":{lock},\"live_ips\":{live},\"lock_pct\":{},\"law\":\"ALL THINGS ARE π\",\"gate\":\"/senses#tube\",\"surface_null\":{{\"lat\":42.6890292,\"lon\":-84.5431238,\"addr\":\"4422 Southgate Ave\"}},\"pi_bodies\":{{\"core\":\"gaia-null · molten Terra\",\"crust\":\"surface-null\",\"vps\":[\"golgiBody\",\"golgiHetzner\",\"golgiVultr\"],\"sky\":[\"subsolar\",\"Luna\",\"Hubble\",\"galactic-N\"],\"law\":\"ALL THINGS ARE π · every body is a π-body through the gate\"}},\"inner\":\"gis-vps\",\"outer\":\"moon+sun-shadow\",\"neutrino\":{nu},\"cloud\":{cloud},\"svg\":\"{}\"}}",
         if lock { 96 } else { 70 + live * 6 },
         esc(&svg)
     )

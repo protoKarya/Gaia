@@ -1,7 +1,8 @@
-//! pi_senses.rs — CIS HUD and TRANS nestgate are DISTINCT. They cross. HUD is the metagame. (<100L)
+//! pi_senses.rs — ALL THINGS ARE π. Compress every body through the π-body gate. (<100L)
 use crate::geodesic_atlas::build_geodesic_json;
 use crate::gis_gps_anchor::build_gis_anchor_json;
 use crate::json_min::esc;
+use crate::litho_desks::mag;
 use crate::senses_world::{render_solar_atlas_svg, solar_coords};
 use std::f64::consts::PI;
 use std::path::Path;
@@ -24,35 +25,32 @@ pub fn build_pi_senses_json(repo: &Path) -> String {
         ("skin", 8, 1.0 + 3.0 * one, "1+3/π", "TRANS"),
     ];
     let lj: Vec<String> = layers.iter().map(|(id, n, r, lab, face)| {
-        format!("{{\"id\":\"{id}\",\"n\":{n},\"r\":{r:.5},\"pi_label\":\"{lab}\",\"face\":\"{face}\"}}")
+        format!("{{\"id\":\"{id}\",\"n\":{n},\"r\":{r:.5},\"pi_label\":\"{lab}\",\"face\":\"{face}\",\"body\":\"π\"}}")
     }).collect();
-    let svg = faces_svg(one);
+    let svg = gate_svg(one);
     format!(
-        "{{\"ok\":true,\"amalgam\":false,\"distinct\":true,\"pi\":{PI:.12},\"tau\":{tau:.12},\"one_over_pi\":{one:.12},\
-\"cis\":{{\"host\":\"hud.primals.eco\",\"clock\":\"cw\",\"en\":\"D\",\"role\":\"↻ clock · D dextro · human face · metagame\"}},\
-\"trans\":{{\"host\":\"nestgate.io\",\"clock\":\"ccw\",\"en\":\"A\",\"role\":\"↺ counter-clock · A levo · Klein tube · not the HUD\"}},\
+        "{{\"ok\":true,\"law\":\"ALL THINGS ARE π\",\"gate\":\"pi-body\",\"face\":\"/senses#tube\",\
+\"pi\":{PI:.12},\"tau\":{tau:.12},\"one_over_pi\":{one:.12},\
+\"bodies\":[\"i0\",\"i1\",\"i2\",\"CIS\",\"TRANS\",\"VPS\",\"human\",\"tracer\",\"pony\",\"neutrino\",\"O-magnet\"],\
+\"compress\":\"desks·mesh·rain·anderson·ectoderm·chipmunk·globe → π-body gate\",\
+\"cis\":{{\"host\":\"hud.primals.eco\",\"clock\":\"cw\",\"en\":\"D\",\"role\":\"↻ clock · D dextro · π-body\"}},\
+\"trans\":{{\"host\":\"nestgate.io\",\"clock\":\"ccw\",\"en\":\"A\",\"role\":\"↺ counter-clock · A levo · π-body\"}},\
 \"cross\":\"enantiomers · gossip · never iframe\",\"metagame\":\"HUD\",\
 \"utc\":\"{utc}\",\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72,\"subsolar\":{{\"lat\":{slat:.2},\"lon\":{slon:.2}}},\
 \"layers\":[{}],\"svg\":\"{}\",\"solar_svg\":\"{}\",\"geodesic\":{geo},\"gis\":{gis},\
-\"globes\":[\"solar-atlas\",\"geodesic-sphere\",\"nestgate-corona\",\"ouroboros-mercator\"],\
-\"unify\":\"TWO SYSTEMS · they cross-inform · the HUD is the metagame of that crossing\"}}",
+\"unify\":\"ALL THINGS ARE π · every body walks the π-body gate\"}}",
         lj.join(","), esc(&svg), esc(&solar)
     )
 }
 
-fn faces_svg(one: f64) -> String {
-    format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 216' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #38bdf866'>\
-<text x='12' y='16' fill='#7dd3fc' font-size='11' font-family='monospace' font-weight='bold'>CIS ↻ CLOCK  ×  TRANS ↺ COUNTER-CLOCK  ·  enantiomers · METAGAME = HUD</text>\
-<circle cx='130' cy='118' r='58' fill='#082018' stroke='#4ade80' stroke-width='2'/>\
-<text x='130' y='108' text-anchor='middle' fill='#4ade80' font-size='12' font-family='monospace' font-weight='bold'>CIS ↻</text>\
-<text x='130' y='124' text-anchor='middle' fill='#86efac' font-size='8' font-family='monospace'>clock D dextro</text>\
-<text x='130' y='136' text-anchor='middle' fill='#86efac' font-size='8' font-family='monospace'>hud.primals.eco</text>\
-<text x='260' y='100' text-anchor='middle' fill='#fde047' font-size='18' font-family='monospace'>×</text>\
-<text x='260' y='118' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>METAGAME</text>\
-<text x='260' y='132' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>is the HUD</text>\
-<circle cx='390' cy='118' r='58' fill='#180818' stroke='#c084fc' stroke-width='2'/>\
-<text x='390' y='108' text-anchor='middle' fill='#e9d5ff' font-size='12' font-family='monospace' font-weight='bold'>TRANS ↺</text>\
-<text x='390' y='124' text-anchor='middle' fill='#d8b4fe' font-size='8' font-family='monospace'>counter-clock A levo</text>\
-<text x='390' y='136' text-anchor='middle' fill='#d8b4fe' font-size='8' font-family='monospace'>nestgate.io</text>\
-<text x='12' y='208' fill='#94a3b8' font-size='8.5' font-family='monospace'>1/π={one:.5} · same trefoil · opposite wind · gossip · never iframe</text></svg>")
+fn gate_svg(one: f64) -> String {
+    format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 220' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #4ade8066'>\
+<text x='12' y='18' fill='#4ade80' font-size='13' font-family='monospace' font-weight='bold'>ALL THINGS ARE π · PI BODY GATE</text>\
+<text x='70' y='40' fill='#4ade80' font-size='9' font-family='monospace'>CIS ↻ N–S</text>\
+<text x='500' y='40' fill='#4ade80' font-size='9' font-family='monospace'>TRANS ↺ S–N</text>\
+<text x='320' y='138' text-anchor='middle' fill='#4ade80' font-size='84' font-family='monospace' font-weight='bold'>π</text>\
+<text x='320' y='158' text-anchor='middle' fill='#86efac' font-size='9' font-family='monospace'>GATE · every body is a π-body</text>\
+{}{}{}\
+<text x='12' y='212' fill='#94a3b8' font-size='8' font-family='monospace'>1/π={one:.5} · same green i · O = spinning bar magnets · compress ALL here</text></svg>",
+        mag(320, 46, "i0", true, false), mag(438, 168, "i1", true, false), mag(202, 168, "i2", false, true))
 }

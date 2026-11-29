@@ -49,7 +49,7 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
     )
 }
 
-fn mag(cx: i32, cy: i32, lab: &str, cw: bool, flip: bool) -> String {
+pub(crate) fn mag(cx: i32, cy: i32, lab: &str, cw: bool, flip: bool) -> String {
     let to = if cw { 360 } else { -360 };
     let (n, s) = if flip { ("#60a5fa", "#f87171") } else { ("#f87171", "#60a5fa") };
     format!("<g transform='translate({cx},{cy})'><circle r='16' fill='#050b16' stroke='#4ade80' stroke-width='1.3'/>\
