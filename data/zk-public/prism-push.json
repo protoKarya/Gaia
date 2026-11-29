@@ -7,6 +7,6 @@
   "pull": "Prisms and homestead pull the same branch. Cargo stays in the cloud. Stamp plasmids out.",
   "link": "Homestead dials a public prism outbound. The prism reaches homestead through that reverse door only. Homestead ports stay off WAN GIS.",
   "prism": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr", "golgiSydney"],
-  "origin": "Cloudflare origin pool starts golgiSydney :80. Homestead is never the named origin. DNS cut waits on real cf.dns.",
+  "origin": "Cloudflare origin pool live: golgiSydney :80. Homestead is never the named origin.",
   "blocker": "none"
 }
