@@ -5,7 +5,11 @@ use std::path::Path;
 
 pub fn classify_redox(name: &str) -> (&'static str, &'static str, &'static str) {
     let s = name.to_ascii_lowercase();
-    if s.contains("slapp") || s.contains("zk") || s.contains("horror") || s.contains("tarot")
+    if s.contains("ygg") || s.contains("feelings") || s.contains("ouroboros") || s.contains("irreduc")
+        || s.contains("ignition") || s.contains("breath") || s.contains("multiverse") || s.contains("null-port")
+    {
+        ("green", "2D Plane · Breath/Life · Yggdrasil", "ectoderm")
+    } else if s.contains("slapp") || s.contains("zk") || s.contains("horror") || s.contains("tarot")
         || s.contains("visitor") || s.contains("talos") || s.contains("melt") || s.contains("legal")
     {
         ("violet", "4D/5D Transform · ZK", "silver_ring")

@@ -1,9 +1,9 @@
 // redox/ectoderm-skin.js — 365 Eaten Paintings · 5-Band Redox Prism & 1/π Gaze (<100 lines).
 (function () {
   if (window.GaiaEctodermSkin) return;
-  const st = { data: null, band: 'all', q: '', limit: 72, gazes: 3 };
+  const st = { data: null, band: /ygg|tree|ignition/.test(location.hash) ? 'green' : 'all', q: '', limit: 72, gazes: 3 };
   const COL = { red: '#f87171', ox: '#fb923c', green: '#4ade80', blue: '#60a5fa', violet: '#c084fc' };
-  const CONCEPT = { red: 'seed', ox: 'sun_song', green: 'live_skin', blue: 'volume', violet: 'zk_transform' };
+  const CONCEPT = { red: 'will', ox: 'feeling', green: 'breath', blue: 'flow', violet: 'vision' };
   const HZ = { red: 65.41, ox: 98.0, green: 130.81, blue: 164.81, violet: 196.0 };
 
   async function ensureLoaded() {

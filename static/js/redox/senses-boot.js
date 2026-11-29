@@ -41,7 +41,7 @@
   function boot() {
     const h = (location.hash || '').replace('#', '').toLowerCase();
     if (['ouroboros', 'mercator', 'matrix'].includes(h)) st.tab = 'ouroboros';
-    else if (['ectoderm', 'paintings', 'art'].includes(h)) st.tab = 'ectoderm';
+    else if (['ectoderm', 'paintings', 'art', 'ygg', 'yggdrasil', 'tree', 'ignition'].includes(h)) st.tab = 'ectoderm';
     else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi'].includes(h) || /\/(globe|sphere|earth)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'ide', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
     else if (['mesh', 'crosstalk', 'spore'].includes(h)) st.tab = 'mesh';
@@ -51,7 +51,11 @@
 
     document.addEventListener('click', (ev) => {
       const tb = ev.target.closest('#hud-tabs [data-tab]');
-      if (tb) show(tb.dataset.tab);
+      if (tb) {
+        const to = tb.dataset.tab;
+        if (to === 'skunky' && st.tab !== 'skunky' && window.GaiaNest) window.GaiaNest.collapse();
+        else { if (window.GaiaNest) window.GaiaNest.enter(st.tab, to); show(to); }
+      }
       if (ev.target.closest('[data-skunky-pulse]')) refresh(true);
     });
     setTimeout(syncVisibility, 60);

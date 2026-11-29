@@ -24,6 +24,21 @@
     "defendDetroit": { "url": "https://github.com/defendDetroit", "role": "civic" },
     "amicusContra": { "url": "https://github.com/amicusContra", "role": "legal/civic" }
   },
+  "yggdrasil": {
+    "root": "nestgate.io",
+    "pupil": "kevin-observer-null",
+    "globe": "eyeball",
+    "ignition": "/paintings/178-gaia-opens-eyes-ignition.jpg",
+    "tempo_hz": [0.5, 4],
+    "equator": ["will", "feeling", "breath", "flow", "vision"],
+    "branches": [
+      { "id": "kevin", "band": "ox", "title": "Kevin's multiverse · observer · black dot" },
+      { "id": "gaia", "band": "blue", "title": "Gaia's multiverse · dreamer · membrane" },
+      { "id": "primals", "band": "violet", "title": "each primal is a multiverse" },
+      { "id": "humans", "band": "green", "title": "each human is a multiverse" }
+    ],
+    "law": "feelings = forces = life · Anderson BOOM · ouroboros eats self"
+  },
   "collapse": [
     {"from": "protoKarya/ecoPrimals", "to": "https://github.com/ecoPrimals", "status": "ARCHIVE", "note": "that repo IS the org, not a nested dump"},
     {"from": "ecoPrimals/gaia-mcp", "to": "https://hud.primals.eco/mcp", "status": "EATEN", "note": "PR#1 living mouth is HUD Rust"},

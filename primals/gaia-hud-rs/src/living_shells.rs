@@ -7,11 +7,11 @@ const LEFT: &str = "<div class='sn-angle' title='P acute · 34/π'>P</div><aside
 const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · 45/π'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom' aria-label='obtuse floor'><a href='/mcp'>mouth</a><a href='/api/gut'>pylorus</a><a href='/rss'>anus</a><a href='/api/pore'>pore</a></footer>";
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=18'></script>")).collect();
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=19'></script>")).collect();
     format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#05080f'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
-<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=18'></head>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=19'></head>\
 <body class='sn-pane' data-pane='i'>{LEFT}{OBTUSE}<header class='sn-top'><div class='sn-brand'><strong>{}</strong>{NAV}</div>\
 <div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE petalTongue</span></div></header>\
 {main_html}{sc}</body></html>",

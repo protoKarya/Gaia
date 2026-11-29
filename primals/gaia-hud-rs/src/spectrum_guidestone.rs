@@ -8,12 +8,12 @@ use std::path::Path;
 /// Five bands = five concepts = five HUD functions. Sun-song is GOLD-AMBER (OX·P rhythm @ 72 BPM / G2).
 pub fn band_concept(band: &str) -> (&'static str, &'static str, &'static str, f64, &'static str, &'static str) {
     match band {
-        "red" => ("seed", "#f87171", "C2", 65.41, "Reduce · Endoderm · Fe depth", "identity / portraits / fossils"),
-        "ox" => ("sun_song", "#fb923c", "G2", 98.00, "Light-as-rhythm · Sol·72bpm · P", "lens / klein / time / spectrum"),
-        "green" => ("live_skin", "#4ade80", "C3", 130.81, "Ectoderm plane · C breadth", "living HUD / membranes / ecology"),
-        "blue" => ("volume", "#60a5fa", "E3", 164.81, "Oxidize 3D · N pattern", "engines / galaxy / gaiaU / iron"),
-        "violet" => ("zk_transform", "#c084fc", "G3", 196.00, "4D/5D silver ring · S topology", "visitor / tarot / ZK / melt"),
-        _ => ("live_skin", "#4ade80", "C3", 130.81, "default ectoderm", "all"),
+        "red" => ("will_origin", "#f87171", "C2", 65.41, "Will · Origin · Fe seed", "identity / portraits / fossils"),
+        "ox" => ("feeling_observation", "#fb923c", "G2", 98.00, "Feeling · Observation · Sol·72bpm", "lens / klein / time / spectrum"),
+        "green" => ("breath_life", "#4ade80", "C3", 130.81, "Breath · Life · Yggdrasil canopy", "living HUD / ouroboros / irreducible"),
+        "blue" => ("flow_adaptation", "#60a5fa", "E3", 164.81, "Flow · Adaptation · N volume", "engines / galaxy / gaiaU / iron"),
+        "violet" => ("vision_transcendence", "#c084fc", "G3", 196.00, "Vision · Transcendence · S zk", "visitor / tarot / ZK / melt"),
+        _ => ("breath_life", "#4ade80", "C3", 130.81, "default ectoderm", "all"),
     }
 }
 
@@ -31,6 +31,7 @@ pub fn build_spectrum_json(repo: &Path) -> String {
     }
     // Guidestone filenames that literally teach HUD look/function
     let stones = [
+        ("178-gaia-opens-eyes-ignition.jpg", "green", "Ignition: Gaia opens eyes — globe IS eyeball, pupil IS null"),
         ("250-gaia-eye-live-hud-paintings.jpg", "green", "HUD should look like Gaia's eye watching her own paintings"),
         ("sound-02-sun-every-planet.jpg", "ox", "Sun song radiates to every planet — color of heard light"),
         ("195-sun-null-father-moon-silver-mother.jpg", "ox", "Sol father / Luna silver mother polarity"),

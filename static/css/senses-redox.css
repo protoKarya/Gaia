@@ -21,7 +21,7 @@ html, body {
 .sn-obtuse { right: 0; bottom: 0; width: var(--rail-r); height: var(--rail-b); color: var(--violet); border-left: 2px solid var(--violet); border-top: 2px solid var(--violet); }
 .sn-ne { top: 0; right: 0; width: var(--rail-r); height: var(--rail-t); color: #7dd3fc; border-left: 2px solid #7dd3fc; border-bottom: 2px solid #7dd3fc; } /* +90 = +i */
 .sn-sw { bottom: 0; left: 0; width: var(--rail-l); height: var(--rail-b); color: #7dd3fc; border-right: 2px solid #7dd3fc; border-top: 2px solid #7dd3fc; } /* −90 = −i */
-.sn-horizon { position: fixed; left: var(--rail-l); right: var(--rail-r); top: 50%; height: 1px; z-index: 6; pointer-events: none; background: linear-gradient(90deg, var(--sun-song), #7dd3fc 50%, var(--violet)); }
+.sn-horizon { position: fixed; left: var(--rail-l); right: var(--rail-r); top: 50%; height: 2px; z-index: 6; pointer-events: none; background: linear-gradient(90deg, var(--band-red), var(--band-ox), var(--band-green) 50%, var(--band-blue), var(--band-violet)); }
 .sn-top, .grx-hdr {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100; min-height: var(--rail-t);
   padding: 6px calc(var(--rail-r) + 10px) 6px calc(var(--rail-l) + 10px);
