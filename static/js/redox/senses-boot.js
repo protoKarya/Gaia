@@ -42,12 +42,15 @@
     const h = (location.hash || '').replace('#', '').toLowerCase();
     if (['ouroboros', 'mercator', 'matrix'].includes(h)) st.tab = 'ouroboros';
     else if (['ectoderm', 'paintings', 'art', 'ygg', 'yggdrasil', 'tree', 'ignition'].includes(h)) st.tab = 'ectoderm';
-    else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi'].includes(h) || /\/(globe|sphere|earth)/.test(location.pathname)) st.tab = 'layers';
-    else if (['desks', 'desk', 'ide', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
+    else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi', 'earth'].includes(h) || /\/(globe|sphere|earth|outer-face)/.test(location.pathname)) st.tab = 'layers';
+    else if (['desks', 'desk', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
     else if (['mesh', 'crosstalk', 'spore', 'ide', 'code'].includes(h) || /\/(ide|code|gaia-ide)/.test(location.pathname)) st.tab = 'mesh';
     else if (['rain', 'thymus', 'water', 'drops'].includes(h)) st.tab = 'rain';
-    else if (['anderson', 'sporeprint', 'rebalance'].includes(h)) st.tab = 'anderson';
-    else if (['membrane', 'research', 'resume', 'chipmunk'].includes(h)) st.tab = h;
+    else if (['anderson', 'sporeprint', 'rebalance'].includes(h) || /\/(gonzales|ltee|anderson-lab)/.test(location.pathname)) st.tab = 'anderson';
+    else if (['membrane', 'vps', 'periplasm', 'pocketbook', 'diderm'].includes(h) || /\/(neural|neural-api)/.test(location.pathname)) st.tab = 'membrane';
+    else if (['research', 'gonzales', 'ltee'].includes(h)) st.tab = 'research';
+    else if (['resume', 'cv'].includes(h) || /\/resume/.test(location.pathname)) st.tab = 'resume';
+    else if (['chipmunk', 'bigband'].includes(h) || /\/chipmunk/.test(location.pathname)) st.tab = 'chipmunk';
 
     document.addEventListener('click', (ev) => {
       const tb = ev.target.closest('#hud-tabs [data-tab]');

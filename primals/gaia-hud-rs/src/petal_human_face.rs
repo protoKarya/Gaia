@@ -1,4 +1,5 @@
-//! petal_human_face.rs — Human CIS Surface for Capability URLs (Zero Raw JSON / Zero Pretty-Print Leak!) (<100 lines).
+//! petal_human_face.rs — TRANS agentic pretty HTML. Not used in HUD CIS (inner membrane). (<100 lines).
+#![allow(dead_code)]
 
 use crate::json_min::esc;
 

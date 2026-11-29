@@ -47,13 +47,13 @@ pub fn build_vantage_json(repo: &Path, raw_mode: &str) -> String {
     let (headline, face_url, radius_band, cross_pole) = match mode {
         "out" => (
             "🔭 SEAT II (i²=-1) · VIEW FROM OUT · TRANS (Outer Outside Armor → Klein Twist → HUD)",
-            "/outer-face",
+            "/senses#layers",
             "Two-Outsides Torus: 1.7m² Skin Armor (1/π ≈ 0.318 selectivity)",
             "180° Klein-Inverted (⇆ TRANS → MEDIAL → CIS ⇄)",
         ),
         "in" => (
             "🔬 SEAT I (i⁰=+1) · VIEW FROM IN · CIS (32m² Gut Sieve + Berry 🔑 Null + neuralAPI)",
-            "/neural",
+            "/senses#membrane",
             "r = 0.00 Berry Null → Endoderm Gut → Silver Ring → Mesoderm",
             "0° Axial Cortex (CIS ⇄ → MEDIAL → TRANS ⇆)",
         ),

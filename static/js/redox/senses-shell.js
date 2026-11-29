@@ -51,36 +51,21 @@
       return;
     }
     if (tab === 'membrane') {
-      stage.innerHTML = `
-        <div class="sn-box">${d.hex_membrane_svg || '<img src="/api/membrane/svg" style="width:100%" alt="19-Hex Membrane"/>'}</div>
-        ${Vine ? Vine.render(d) : ''}`;
+      stage.innerHTML = `<div id="sn-membrane-earth"></div><div class="sn-box">${d.hex_membrane_svg || ''}</div>${Vine ? Vine.render(d) : ''}`;
+      if (window.GaiaMembraneEarth) window.GaiaMembraneEarth.mount(document.getElementById('sn-membrane-earth'));
       return;
     }
     if (tab === 'research') {
-      stage.innerHTML = `
-        <div class="sn-box" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
-          <span class="sn-kv">🔬 <b>Gonzales Pharmacology &amp; Drug-Discovery Engine</b> · TideGlass Cell 2026 NF1 + Anderson-QS + LTEE</span>
-          <div style="display:flex;gap:6px"><a href="/gonzales" target="_blank" class="grx-mini-btn on">/gonzales ↗</a><a href="/anderson-lab" target="_blank" class="grx-mini-btn">/anderson-lab ↗</a><a href="/ltee" target="_blank" class="grx-mini-btn">/ltee ↗</a></div>
-        </div>
-        <iframe class="sn-frame" src="/gonzales" title="Gonzales Pharmacology Engine"></iframe>`;
+      stage.innerHTML = `<div class="sn-box"><h3><span>🔬 research · Anderson-QS living (no HTML iframe)</span></h3><div class="sn-kv">Gonzales / LTEE live on the TRANS inner membrane, not in this CIS pane.</div></div><div id="sn-anderson-mount"></div>`;
+      if (window.GaiaAndersonRebalance) window.GaiaAndersonRebalance.mount(document.getElementById('sn-anderson-mount'));
       return;
     }
     if (tab === 'resume') {
-      stage.innerHTML = `
-        <div class="sn-box" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
-          <span class="sn-kv">📄 <b>Curriculum Vitae &amp; Sovereign Architecture Portfolio</b></span>
-          <div style="display:flex;gap:6px"><a href="/resume" target="_blank" class="grx-mini-btn on">Full Interactive CV ↗</a><a href="/resume-short" target="_blank" class="grx-mini-btn">1-Page Printable PDF ↗</a></div>
-        </div>
-        <iframe class="sn-frame" src="/resume" title="Interactive Resume"></iframe>`;
+      stage.innerHTML = `<div class="sn-box"><h3><span>📄 CV is TRANS surface</span></h3><div class="sn-kv">Pretty HTML resume stays in the inner membrane. HUD keeps the living mesh. kevin.primals.eco is the outer face.</div></div>`;
       return;
     }
     if (tab === 'chipmunk') {
-      stage.innerHTML = `
-        <div class="sn-box" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
-          <span class="sn-kv">🐿️ <b>Rapping Chipmunk + 6-VPS Big Band GA Sorter + Beat/Breath RFC 4226 HOTP</b></span>
-          <a href="/chipmunk" target="_blank" class="grx-mini-btn on">Open Full /chipmunk Stage ↗</a>
-        </div>
-        <iframe class="sn-frame" src="/chipmunk" title="Rapping Chipmunk Big Band"></iframe>`;
+      stage.innerHTML = `<div class="sn-box"><h3><span>🐿️ chipmunk · heard in HUD, staged in membrane</span></h3><div class="sn-kv">Big Band / VPS chairs are periplasm (cellMembrane). This pane hears beat/breath via the mic hook, no blank iframe.</div></div>`;
     }
   }
 

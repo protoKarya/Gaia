@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "pattern": "pocketbook",
+  "for": "VPS live + full Earth visible",
+  "faces": {
+    "cis": "hud.primals.eco/senses — living redox, SVG, JSON",
+    "trans": "/api/* /mcp /rss — raw JSON SSE feed (agentic HTML not here)",
+    "inner_membrane": "cellMembrane/ diderm Signal Relay Surface"
+  },
+  "vps": {
+    "role": "periplasm + outer membrane",
+    "status": "prep",
+    "not": "do not provision keys in git",
+    "earth": "https://hud.primals.eco/senses#layers"
+  },
+  "pickup": [
+    "https://hud.primals.eco/senses#membrane",
+    "/api/orgs",
+    "/api/pocketbook",
+    "cellMembrane/specs/CELLMEMBRANE_ARCHITECTURE.md",
+    "wateringHole/handoffs/POCKETBOOK_VPS_EARTH.md"
+  ]
+}

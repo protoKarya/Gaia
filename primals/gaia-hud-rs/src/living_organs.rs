@@ -15,15 +15,14 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         if host.starts_with("kevin.") { return "resume"; }
         if host.starts_with("gallery.") || host.starts_with("art.") { return "paintings"; }
         if host.starts_with("library.") { return "alexandria"; }
-        if host == "out.nestgate.io" { return "outer-face"; }
+        if host == "out.nestgate.io" { return "nestgate"; }
         if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") { return "nestgate"; }
         return "senses";
     }
     match raw_slug {
-        "cv" | "hire" | "portfolio" => "resume",
-        "one-page" | "resume-pdf" => "resume-short",
-        "research" | "research-engine" | "gonzalez" => "gonzales",
-        "lenski" => "ltee",
+        "cv" | "hire" | "portfolio" | "resume" | "resume-short" | "one-page" | "resume-pdf" => "senses",
+        "research" | "research-engine" | "gonzalez" | "gonzales" | "ltee" | "lenski" | "anderson-lab" => "senses",
+        "chipmunk" => "senses",
         "eco" => "primals",
         "watering-hole" | "entrance" => "water",
         "library" => "alexandria",
@@ -36,9 +35,9 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         "kenshi" | "kenshi-mirror" => "kenshi-reborn",
         "lisp" | "repl" => "lisp-desk",
         "periodic" | "elements" => "mendeleev",
-        "neural" | "api" => "neural-api",
+        "neural" | "api" | "neural-api" => "senses",
         "observatory" | "dock" => "spacedock",
-        "outer" | "klein-face" | "orrery" => "outer-face",
+        "outer" | "klein-face" | "orrery" | "outer-face" => "senses",
         "radar" | "wifi-radar" => "beacon-eyes",
         "tv" | "room" => "tv-face",
         "desk" | "desks" | "gaia-ide" | "ide" | "code" | "globe" | "sphere" | "earth" | "senses-globe" => "senses",

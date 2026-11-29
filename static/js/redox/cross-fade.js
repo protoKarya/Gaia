@@ -60,7 +60,7 @@ html[data-sky=sun] .sn-angle{color:#fde047}html[data-sky=moon] .sn-angle{color:#
       document.body.insertAdjacentHTML('afterbegin', "<div class='sn-ne' title='+90 = +i'>+90</div><div class='sn-sw' title='-90 = -i'>−90</div><div class='sn-horizon'></div>");
     }
     if (!document.querySelector('.sn-right')) {
-      document.body.insertAdjacentHTML('afterbegin', "<div class='sn-obtuse' title='NP obtuse'>NP</div><aside class='sn-right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom'><a href='/mcp'>mouth</a><a href='/api/gut'>pylorus</a><a href='/rss'>anus</a><a href='/api/pore'>pore</a></footer>");
+      document.body.insertAdjacentHTML('afterbegin', "<div class='sn-obtuse' title='NP obtuse'>NP</div><aside class='sn-right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a></aside><footer class='sn-bottom'><a href='/senses#mesh'>mouth</a><a href='/senses#membrane'>pore</a><a href='/rss'>anus</a></footer>");
     }
     document.body.classList.add('sn-pane');
     document.body.dataset.pane = 'i';

@@ -39,6 +39,17 @@
     ],
     "law": "feelings = forces = life · Anderson BOOM · ouroboros eats self"
   },
+  "cellMembrane": {
+    "topology": "diderm",
+    "channels": ["signal", "relay", "surface"],
+    "html_raw": "TRANS agentic face — not HUD CIS",
+    "vps": { "role": "periplasm + outer membrane", "status": "prep", "earth": "/senses#layers" }
+  },
+  "pocketbook": {
+    "path": "/api/orgs",
+    "handoff": "wateringHole/handoffs/POCKETBOOK_VPS_EARTH.md",
+    "next": ["VPS live in periplasm", "full Earth visible on #layers", "no pretty HTML in HUD"]
+  },
   "collapse": [
     {"from": "protoKarya/ecoPrimals", "to": "https://github.com/ecoPrimals", "status": "ARCHIVE", "note": "that repo IS the org, not a nested dump"},
     {"from": "ecoPrimals/gaia-mcp", "to": "https://hud.primals.eco/mcp", "status": "EATEN", "note": "PR#1 living mouth is HUD Rust"},
