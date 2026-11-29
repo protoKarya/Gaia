@@ -14,7 +14,9 @@
     "ip": "40.160.96.29",
     "ck_expires": "2026-12-29",
     "not": "do not provision keys in git",
-    "earth": "https://hud.primals.eco/senses#layers"
+    "earth": "https://hud.primals.eco/senses#layers",
+    "public_gis": "/api/gis/cloud",
+    "lan": "private"
   },
   "pickup": [
     "https://hud.primals.eco/senses#membrane",

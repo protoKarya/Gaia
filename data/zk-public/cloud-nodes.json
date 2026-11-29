@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "visibility": "public",
+  "lan": "private · never this file · never WAN GIS",
+  "earth": "/senses#layers",
+  "google_earth_later": true,
+  "ssh_key": "golgiEntry",
+  "nodes": [
+    {
+      "id": "golgiBody",
+      "provider": "ovh",
+      "region": "US-EAST-VA-2",
+      "dc": "Vint Hill, Virginia",
+      "lat": 38.748,
+      "lon": -77.675,
+      "ip": "40.160.96.29",
+      "ipv6": "2604:2dc0:101:200::4d13",
+      "status": "live",
+      "os": "Debian 12",
+      "role": "periplasm"
+    },
+    {
+      "id": "golgiHetzner",
+      "provider": "hetzner",
+      "region": "fsn1",
+      "dc": "Falkenstein, Germany",
+      "lat": 50.478,
+      "lon": 12.371,
+      "status": "awaiting-ssh",
+      "role": "periplasm"
+    },
+    {
+      "id": "golgiVultr",
+      "provider": "vultr",
+      "region": "sgp",
+      "dc": "Singapore",
+      "lat": 1.352,
+      "lon": 103.820,
+      "status": "awaiting-ssh",
+      "role": "periplasm"
+    }
+  ],
+  "triangle": {
+    "vertices": ["golgiBody", "golgiHetzner", "golgiVultr"],
+    "legs_km": [6800, 9994, 15554],
+    "spherical_excess_deg": 61.17,
+    "sphere_pct": 8.5,
+    "lon_span_deg": 181.5,
+    "note": "Americas–Europe–Asia belt. Spherical triangle is 8.5% of Earth surface; live vertex is OVH VA until Vultr+Hetzner IPs land. Pick Falkenstein + Singapore or the triangle collapses to the US."
+  }
+}

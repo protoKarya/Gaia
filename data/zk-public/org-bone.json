@@ -59,13 +59,19 @@
       "storage": "vps-011cafea.vps.ovh.us-storage",
       "ck_expires": "2026-12-29",
       "re_enroll": "Gaia POST /auth/credential /* before expiry",
-      "earth": "/senses#layers"
+      "earth": "/senses#layers",
+      "public_gis": "/api/gis/cloud",
+      "fleet": [
+        { "id": "golgiBody", "provider": "ovh", "ip": "40.160.96.29", "status": "live", "vis": "public" },
+        { "id": "golgiHetzner", "provider": "hetzner", "region": "fsn1", "status": "awaiting-ssh", "vis": "public" },
+        { "id": "golgiVultr", "provider": "vultr", "region": "sgp", "status": "awaiting-ssh", "vis": "public" }
+      ]
     }
   },
   "pocketbook": {
     "path": "/api/orgs",
     "handoff": "wateringHole/handoffs/POCKETBOOK_VPS_EARTH.md",
-    "next": ["golgiBody live — Signal/Relay/Surface next", "self re-enroll ovh.ck before 2026-12-29", "Cloudflare long-term later"]
+    "next": ["paste golgiEntry into Vultr + Hetzner", "public GIS triangle VA–FSN–SG", "self re-enroll ovh.ck before 2026-12-29"]
   },
   "collapse": [
     {"from": "protoKarya/ecoPrimals", "to": "https://github.com/ecoPrimals", "status": "ARCHIVE", "note": "that repo IS the org, not a nested dump"},

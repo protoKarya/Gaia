@@ -8,7 +8,9 @@
     { "id": "ovh.ck", "kind": "ovh", "scope": "consumer key", "state": "awaiting" },
     { "id": "cf.dns", "kind": "cloudflare", "scope": "primals.eco long-term DNS+cache+ssl", "state": "awaiting" },
     { "id": "vps.do", "kind": "digitalocean", "scope": "optional · not first VPS", "state": "awaiting" },
-    { "id": "vps.ssh", "kind": "ssh", "scope": "ed25519 host · eastGate forge talks, VPS listens", "state": "awaiting" }
+    { "id": "vultr.api", "kind": "vultr", "scope": "Singapore periplasm · public GIS", "state": "awaiting" },
+    { "id": "hetzner.token", "kind": "hetzner", "scope": "Falkenstein periplasm · public GIS", "state": "awaiting" },
+    { "id": "vps.ssh", "kind": "ssh", "scope": "ed25519 golgiEntry · eastGate talks, VPS listens", "state": "awaiting" }
   ],
   "first_set": "hand Cursor/Berry the paste or screenshot · MCP gaia_admit_roll",
   "later": "image or blob — she extracts, replies fp only, you go blind"

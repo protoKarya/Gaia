@@ -57,7 +57,7 @@ pub fn dispatch_api(
         ("GET", "/api/gate-mesh") => Some((JSON, build_gate_mesh_json(repo))),
         ("GET", "/api/orgs" | "/api/bone" | "/api/primals/org" | "/api/pocketbook") => Some((JSON, build_org_bone_json(repo))),
         ("GET", "/api/lithospore" | "/api/desks" | "/api/gis/desks") => Some((JSON, build_litho_desks_json(repo))),
-        ("GET", "/api/gis/anchor") => Some((JSON, build_gis_anchor_json(repo))),
+        ("GET", "/api/gis/anchor" | "/api/gis/cloud") => Some((JSON, build_gis_anchor_json(repo))),
         ("GET", "/api/pi" | "/api/tube" | "/api/senses/globe") => Some((JSON, build_pi_senses_json(repo))),
         ("GET", "/api/mesh/crosstalk" | "/api/mesh/tasks") => Some((JSON, get_crosstalk_json(repo))),
         ("POST", "/api/mesh/crosstalk" | "/api/mesh/tasks") => Some((JSON, post_crosstalk_json(repo, body))),

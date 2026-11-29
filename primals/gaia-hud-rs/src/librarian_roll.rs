@@ -15,8 +15,8 @@ fn env_name(kind: &str, handle: &str) -> &'static str {
     let x = format!("{kind} {handle}").to_ascii_lowercase();
     if x.contains("ssh") { "SSH_HOST_KEY" }
     else if x.contains("ovh") { if x.contains(".as") || x.contains("secret") { "OVH_APPLICATION_SECRET" } else if x.contains(".ck") || x.contains("consumer") { "OVH_CONSUMER_KEY" } else { "OVH_APPLICATION_KEY" } }
-    else if x.contains("cloud") || x.contains("cf") { "CF_API_TOKEN" }
-    else if x.contains("ocean") || x.contains("dop") || x.contains(".do") { "DIGITALOCEAN_TOKEN" }
+    else if x.contains("vultr") { "VULTR_API_KEY" } else if x.contains("hetzner") || x.contains("hcloud") { "HCLOUD_TOKEN" }
+    else if x.contains("cloud") || x.contains("cf") { "CF_API_TOKEN" } else if x.contains("ocean") || x.contains("dop") || x.contains(".do") { "DIGITALOCEAN_TOKEN" }
     else { "GAIA_ROLL_SECRET" }
 }
 fn lock600(p: &Path) { #[cfg(unix)] { use std::os::unix::fs::PermissionsExt; let _ = std::fs::set_permissions(p, std::fs::Permissions::from_mode(0o600)); } }

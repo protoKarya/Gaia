@@ -30,13 +30,13 @@ pub fn build_geodesic_json(ahead_hours: f64) -> String {
     let hh = (day_s / 3600.0) as u64;
     let mm = ((day_s % 3600.0) / 60.0) as u64;
 
-    // Sovereign Geodesic Triangle: Michigan Homestead <-> Greenwich <-> Alexandria (+ Frankfurt & Tokyo)
+    // PUBLIC cloud VPS triangle (LAN homestead never WAN). Extra pins = geodesy fossils.
     let pins = [
-        ("michigan", "Michigan π-Hearth", 42.73, -84.55, "#4ade80"),
+        ("ovh-va", "OVH golgiBody VA", 38.75, -77.67, "#4ade80"),
+        ("hetzner-fsn", "Hetzner FSN1", 50.48, 12.37, "#c084fc"),
+        ("vultr-sg", "Vultr Singapore", 1.35, 103.82, "#fb7185"),
         ("greenwich", "Greenwich 0°", 51.48, 0.00, "#60a5fa"),
         ("alexandria", "Alexandria Eratosthenes", 31.20, 29.92, "#fde047"),
-        ("frankfurt", "golgi-de Frankfurt", 50.11, 8.68, "#c084fc"),
-        ("tokyo", "golgi-jp Tokyo", 35.68, 139.69, "#fb7185"),
     ];
     let tri = [pins[0], pins[1], pins[2]];
     let mut legs_json = Vec::new();
