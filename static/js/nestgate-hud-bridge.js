@@ -7,6 +7,8 @@
     '/static/one.js?v=14',
     '/static/js/redox/bus.js?v=14',
     '/static/js/redox/hooks.js?v=14',
+    '/static/js/redox/nest-trail.js?v=15',
+    '/static/js/redox/cross-fade.js?v=16',
     '/static/js/redox/layers-data.js?v=14',
     '/static/js/redox/styles.js?v=14',
     '/static/js/redox/url-anatomy.js?v=6',
