@@ -2,7 +2,7 @@
 (function () {
   if (window.__gaiaOuroLoading) return;
   window.__gaiaOuroLoading = true;
-  var files = ['/static/js/ouroboros/data-math.js?v=14', '/static/js/ouroboros/styles.js?v=14', '/static/js/ouroboros/render.js?v=14', '/static/js/ouroboros/core.js?v=14'];
+  var files = ['/static/js/ouroboros/data-math.js?v=15', '/static/js/ouroboros/styles.js?v=15', '/static/js/ouroboros/render.js?v=15', '/static/js/ouroboros/core.js?v=15'];
   function next(i) {
     if (i >= files.length) return;
     var s = document.createElement('script');

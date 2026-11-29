@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""gaia_gate.pi — Sovereign Thymic Membrane & Meta-Primal Gate (<300L Redox).
-All HTML, Zola (sporePrint), Hugo (wateringHole), and 95 Organs render LIVE in Rust gaia-hud + petalTongue."""
+"""gaia_gate.pi — thin thymic membrane only. Gaia@home = biomeOS.
+All HTML/organs regenerate in Rust gaia-hud + petalTongue. Do not serve .html fossils."""
 
 import hashlib, http.server, importlib.util, json, math, os, socket, socketserver, ssl, threading, time
 import types as _t, urllib.error, urllib.parse, urllib.request
@@ -201,12 +201,9 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
             if self._proxy_gaia_hud("GET", raw_target, None, ip):
                 return
             return self._send_json({"jsonrpc": "2.0", "error": {"code": -32000, "message": "gaia-hud mcp upstream offline"}}, ip, 502)
-        if path in ("/healthz", "/ready", "/status"):
-            return self._send_json({"ok": True, "gate": "gaia_gate_redox", "beats": TOTAL_BEATS}, ip)
-        if path == "/pulse":
-            return self._send_json(_safe_pulse(), ip)
-        if path in ("/temporal", "/clock", "/cron", "/rings"):
-            return self._send_json(_temporal_rings(), ip)
+        if path in ("/healthz", "/ready", "/status", "/pulse", "/temporal", "/clock", "/cron", "/rings"):
+            if self._proxy_gaia_hud("GET", raw_target, None, ip):
+                return
         if path in SEO_RESPONSES:
             entry = SEO_RESPONSES[path]
             ct, txt = entry() if callable(entry) else entry

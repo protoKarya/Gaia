@@ -8,6 +8,7 @@ mod bingocube_veil;
 mod chiasm;
 mod ectoderm;
 mod g65_rpc;
+mod gate_thymus;
 mod gut_sphincter;
 mod geodesic_atlas;
 mod gis_gps_anchor;
