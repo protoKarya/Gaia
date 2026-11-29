@@ -7,13 +7,14 @@ const LEFT: &str = "<div class='sn-angle' title='P acute · D dextro · cw · de
 const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom' data-stereo='A' aria-label='A levo · counterclockwise · mobile'><a href='/senses#mesh'>mouth</a><a href='/senses#mesh'>pylorus</a><a href='/rss'>anus</a><a href='/senses#membrane'>pore</a></footer>";
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=50'></script>")).collect();
+    let mut sc = String::from("<script src='/static/js/redox/gpu-thermal.js?v=1'></script>");
+    for s in scripts { sc.push_str(&format!("<script src='{s}?v=51'></script>")); }
     format!(
         "<!DOCTYPE html><html lang='en' data-face='gis'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#05080f'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
 <title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=24'></head>\
 <body class='sn-pane' data-pane='i'>{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D' title='D dextro · clockwise · desktop'><div class='sn-brand'><strong>{}</strong>{NAV}</div>\
-<div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE petalTongue</span></div></header>\
+<div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-gpu' title='RTX 5090 T.Limit envelope'>GPU</span><span id='sn-utc'>LIVE petalTongue</span></div></header>\
 {main_html}{sc}</body></html>",
         esc(title), brand, pill
     )
