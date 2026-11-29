@@ -56,11 +56,17 @@ html[data-sky=sun] .sn-angle{color:#fde047}html[data-sky=moon] .sn-angle{color:#
     const tick = () => { st.t += 1; paint(cv, ctx); setTimeout(tick, 90); };
     tick();
     fetch('/api/nestgate/corona', { cache: 'no-store' }).then(r => r.json()).then(d => { st.lit = (d.moon_lit_pct || 50) / 100; }).catch(() => {});
+    if (!document.querySelector('.sn-right')) {
+      document.body.insertAdjacentHTML('afterbegin', "<div class='sn-obtuse' title='obtuse'>∡</div><aside class='sn-right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom'><a href='/mcp'>mouth</a><a href='/api/gut'>pylorus</a><a href='/rss'>anus</a><a href='/api/pore'>pore</a></footer>");
+    }
     document.addEventListener('click', (ev) => {
+      const sky = ev.target.closest('[data-sky]');
+      if (sky) { st.mode = sky.dataset.sky; return; }
+      if (ev.target.closest('.sn-obtuse')) { st.mode = 'aurora'; return; }
       if (!ev.target.closest('.sn-angle')) return;
       st.mode = MODES[(MODES.indexOf(st.mode) + 1) % MODES.length];
       const ang = document.querySelector('.sn-angle');
-      if (ang) ang.title = 'sky triad · ' + st.mode;
+      if (ang) ang.title = 'acute · sky ' + st.mode;
     });
   }
 
