@@ -44,7 +44,7 @@
     else if (['ectoderm', 'paintings', 'art', 'ygg', 'yggdrasil', 'tree', 'ignition'].includes(h)) st.tab = 'ectoderm';
     else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi'].includes(h) || /\/(globe|sphere|earth)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'ide', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
-    else if (['mesh', 'crosstalk', 'spore'].includes(h)) st.tab = 'mesh';
+    else if (['mesh', 'crosstalk', 'spore', 'ide', 'code'].includes(h) || /\/(ide|code|gaia-ide)/.test(location.pathname)) st.tab = 'mesh';
     else if (['rain', 'thymus', 'water', 'drops'].includes(h)) st.tab = 'rain';
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h)) st.tab = 'anderson';
     else if (['membrane', 'research', 'resume', 'chipmunk'].includes(h)) st.tab = h;

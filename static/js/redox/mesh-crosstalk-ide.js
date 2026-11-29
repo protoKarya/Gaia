@@ -9,7 +9,7 @@
     el.innerHTML = `
       <div class="sn-box">
         <h3><span>🧭 INNER IDE ANCHOR (:3142 + /ide) ⇄ OUTER GITHUB &amp; CHROMATIC GIS / GPS</span>
-          <span style="display:flex;gap:6px"><a class="grx-vbtn active" href="/ide" target="_blank">🐿️ Open /ide Braid Desk ↗</a><a class="grx-vbtn" href="http://127.0.0.1:3142" target="_blank">⚡ Local gaia-ide :3142 ↗</a><a class="grx-vbtn" href="/chromatic-gis" target="_blank">🗺️ Chromatic GIS ↗</a></span>
+          <span style="display:flex;gap:6px"><a class="grx-vbtn active" href="/ide">i¹ /ide browser</a><a class="grx-vbtn" href="/anchor">i² /anchor mobile</a><a class="grx-vbtn" id="mc-i0" hidden href="http://127.0.0.1:3142/">i⁰ :3142 desktop</a></span>
         </h3>
         <div id="mc-gis-svg"></div>
         <div id="mc-gates" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
@@ -50,6 +50,8 @@
         }).join('');
         const entries = (gm.live_spore && gm.live_spore.entries) || [];
         document.getElementById('mc-spore-pill').textContent = `lithoSpore hops: ${entries.length} · LP-01: verified`;
+        const i0 = document.getElementById('mc-i0');
+        if (i0 && /localhost|^127\.|^192\.168\./.test(location.hostname)) i0.hidden = false;
         renderBus(ct);
       } catch (_) {}
     }

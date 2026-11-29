@@ -18,9 +18,10 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
     let p8795 = port_open(8795);
     let desks = format!(
         "[\
-{{\"id\":\"northGate-ide\",\"seat\":\"heart\",\"eye\":\"inner\",\"url\":\"http://127.0.0.1:{}\",\"alive\":{},\"mirror\":\"/senses?seat=ide#desks\"}},\
+{{\"id\":\"i0-desktop\",\"seat\":\"i0\",\"eye\":\"right\",\"locality\":0,\"url\":\"http://127.0.0.1:{}\",\"alive\":{},\"mirror\":\"/ide\",\"note\":\"MOST local · metal gaia-ide\"}},\
+{{\"id\":\"i1-browser\",\"seat\":\"i1\",\"eye\":\"third\",\"locality\":1,\"url\":\"https://hud.primals.eco/ide\",\"alive\":true,\"mirror\":\"/ide\",\"note\":\"WAN+LAN HUD braid\"}},\
+{{\"id\":\"i2-mobile\",\"seat\":\"i2\",\"eye\":\"left\",\"locality\":2,\"url\":\"https://hud.primals.eco/anchor\",\"alive\":true,\"mirror\":\"/anchor\",\"note\":\"third anchor · Pixel/iPhone\"}},\
 {{\"id\":\"hud\",\"seat\":\"wan\",\"eye\":\"cis\",\"url\":\"https://hud.primals.eco/senses\",\"alive\":{},\"mirror\":\"/senses#desks\"}},\
-{{\"id\":\"pixel\",\"seat\":\"left-eye\",\"eye\":\"graphene\",\"url\":\"https://hud.primals.eco/anchor\",\"alive\":true,\"mirror\":\"/anchor\"}},\
 {{\"id\":\"nestgate\",\"seat\":\"klein-tube\",\"eye\":\"trans\",\"url\":\"https://nestgate.io/\",\"alive\":true,\"mirror\":\"/nestgate\"}}\
 ]",
         if p3142 { 3142 } else { 3141 },
@@ -33,7 +34,8 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
 {\"a\":\"nestgate.io 8-layer tube\",\"b\":\"HUD #layers\",\"status\":\"ENMESH\",\"note\":\"same GaiaTubeBoard; TRANS eye not a second HUD\"},\
 {\"a\":\"IDE :3141 vs :3142\",\"b\":\"two binds one desk\",\"status\":\"COLLAPSE\",\"note\":\"prefer golden :3142\"},\
 {\"a\":\"USB gaia-hud-rs snapshot\",\"b\":\"mcp/rain/mesh/gis living HUD\",\"status\":\"COLLAPSE\",\"note\":\"northGate HUD is newer orthogonal\"},\
-{\"a\":\"/ide Monaco braid\",\"b\":\"/desk four-seat chiasm\",\"status\":\"ORTHOGONAL\",\"note\":\"braid vs eyes — do not merge\"}\
+{\"a\":\"/ide Monaco braid\",\"b\":\"/desk four-seat chiasm\",\"status\":\"ORTHOGONAL\",\"note\":\"braid vs eyes — do not merge\"},\
+{\"a\":\"i0 desktop :3142\",\"b\":\"i1 /ide browser + i2 /anchor mobile\",\"status\":\"ENMESH\",\"note\":\"desktop MORE local than browser; mobile is third focus\"}\
 ]";
     let svg = desk_svg(p3142 || p3141, p8795);
     format!(

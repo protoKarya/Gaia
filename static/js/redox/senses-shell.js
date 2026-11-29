@@ -17,12 +17,14 @@
       return;
     }
     if (tab === 'desks' || tab === 'desk') {
-      stage.innerHTML = `<div id="sn-desks-mount"></div>`;
+      stage.innerHTML = `<div id="sn-ide-tri"></div><div id="sn-desks-mount"></div>`;
+      if (window.GaiaIdeTri) window.GaiaIdeTri.mount(document.getElementById('sn-ide-tri'));
       if (window.GaiaDesksEyes) window.GaiaDesksEyes.mount(document.getElementById('sn-desks-mount'));
       return;
     }
     if (tab === 'mesh' || tab === 'crosstalk' || tab === 'ide') {
-      stage.innerHTML = `<div id="sn-mesh-mount"></div>`;
+      stage.innerHTML = `<div id="sn-ide-tri"></div><div id="sn-mesh-mount"></div>`;
+      if (window.GaiaIdeTri) window.GaiaIdeTri.mount(document.getElementById('sn-ide-tri'));
       if (window.GaiaMeshCrosstalk) window.GaiaMeshCrosstalk.mount(document.getElementById('sn-mesh-mount'));
       return;
     }

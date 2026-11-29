@@ -11,10 +11,9 @@
       <div class="sn-box">
         <h3><span>🪑 MANY DESKS · ONE GENOME</span>
           <span style="display:flex;gap:6px;flex-wrap:wrap">
-            <a class="grx-vbtn" href="http://127.0.0.1:3142" target="_blank">IDE :3142 ↗</a>
-            <a class="grx-vbtn" href="/ide" target="_blank">/ide braid ↗</a>
-            <a class="grx-vbtn" href="/senses" target="_blank">HUD ↗</a>
-            <a class="grx-vbtn" href="/anchor" target="_blank">Pixel ↗</a>
+            <a class="grx-vbtn" href="/ide">i¹ /ide</a>
+            <a class="grx-vbtn" href="/anchor">i² mobile</a>
+            <a class="grx-vbtn" href="/senses">HUD</a>
             <a class="grx-vbtn" href="https://nestgate.io/" target="_blank">nestgate.io ↗</a>
           </span>
         </h3>

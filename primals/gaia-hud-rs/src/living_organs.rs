@@ -41,7 +41,7 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         "outer" | "klein-face" | "orrery" => "outer-face",
         "radar" | "wifi-radar" => "beacon-eyes",
         "tv" | "room" => "tv-face",
-        "desk" | "desks" | "gaia-ide" | "globe" | "sphere" | "earth" | "senses-globe" => "senses",
+        "desk" | "desks" | "gaia-ide" | "ide" | "code" | "globe" | "sphere" | "earth" | "senses-globe" => "senses",
         "chromatic" | "lan-map" => "chromatic-gis",
         "bingo" | "trust" => "bingo-trust",
         "michigan-map" => "tuebor-map",
