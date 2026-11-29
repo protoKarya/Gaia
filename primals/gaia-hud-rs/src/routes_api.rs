@@ -29,10 +29,14 @@ use std::path::Path;
 use std::sync::Mutex;
 
 pub fn dispatch_api(
-    method: &str, path: &str, query: &str, body: &str, ua: &str, repo: &Path, rooms: &Mutex<HashMap<String, ChiasmRoom>>,
+    method: &str, path: &str, query: &str, body: &str, ua: &str, repo: &Path, rooms: &Mutex<HashMap<String, ChiasmRoom>>, authed: bool,
 ) -> Option<(&'static str, String)> {
     const JSON: &str = "application/json; charset=utf-8";
     const SVG: &str = "image/svg+xml; charset=utf-8";
+    const SSE: &str = "text/event-stream";
+    if path == "/mcp" || path.starts_with("/mcp/") || path == "/api/mcp" || path.starts_with("/api/mcp/") {
+        return Some(if method == "GET" { (SSE, ": gaia-mcp\n\n".into()) } else { (JSON, handle_mcp(body, repo, ua, authed)) });
+    }
     let qp = |k: &str| query_param(query, k);
     let qf = |k: &str, d: f64| qp(k).and_then(|s| s.parse::<f64>().ok()).unwrap_or(d);
     match (method, path) {
@@ -42,7 +46,6 @@ pub fn dispatch_api(
             let mut g = rooms.lock().unwrap();
             Some((JSON, render_room(&rid, g.entry(rid.clone()).or_default())))
         }
-        (_, "/mcp" | "/mcp/" | "/api/mcp" | "/api/mcp/") => Some((JSON, handle_mcp(method, body, repo, ua))),
         ("GET", "/.well-known/mcp.json" | "/mcp.json") => Some((JSON, well_known_mcp())),
         ("GET", "/api/qr/svg") => Some((SVG, render_chromatic_qr_svg(&qp("room").unwrap_or_else(|| "house".into()), qf("x", 0.36)))),
         ("GET", "/api/rain" | "/api/thymus/surface") => Some((JSON, build_rain_json(qp("since").and_then(|s| s.parse().ok()).unwrap_or(0)))),
@@ -85,15 +88,8 @@ pub fn dispatch_api(
             let (alive, caps, _) = probe_all_primals(repo);
             Some((SVG, render_vantage_svg(&m, alive, caps, 365, m == "out")))
         }
-        ("GET", "/geo-beacons" | "/api/geo-beacons") => {
-            let inv = std::fs::read_to_string(repo.join("data/shadows/investigation-gis.json")).unwrap_or_else(|_| "{}".into());
-            let sc = std::fs::read_to_string(repo.join("data/shadows/shadowcast-reality.json")).unwrap_or_else(|_| "{}".into());
-            Some((JSON, format!("{{\"ok\":true,\"investigation_gis\":{inv},\"shadowcast\":{sc}}}")))
-        }
-        ("GET", "/amoeba") => {
-            let (_, utc, _, _, beats, breaths) = solar_coords();
-            Some((JSON, format!("{{\"temporal\":{{\"sexagesimal\":\"{utc}\",\"golden_phase\":0.618,\"active_cron_rings\":[\"R0\",\"R1\",\"R3\",\"R6\"]}},\"heart\":{{\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72}},\"visitors\":3}}")))
-        }
+        ("GET", "/geo-beacons" | "/api/geo-beacons") => Some((JSON, format!("{{\"ok\":true,\"investigation_gis\":{},\"shadowcast\":{}}}", std::fs::read_to_string(repo.join("data/shadows/investigation-gis.json")).unwrap_or_else(|_| "{}".into()), std::fs::read_to_string(repo.join("data/shadows/shadowcast-reality.json")).unwrap_or_else(|_| "{}".into())))),
+        ("GET", "/amoeba") => { let (_, utc, _, _, beats, breaths) = solar_coords(); Some((JSON, format!("{{\"temporal\":{{\"sexagesimal\":\"{utc}\",\"golden_phase\":0.618,\"active_cron_rings\":[\"R0\",\"R1\",\"R3\",\"R6\"]}},\"heart\":{{\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72}},\"visitors\":3}}"))) }
         _ => None,
     }
 }

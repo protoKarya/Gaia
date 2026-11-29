@@ -2,6 +2,13 @@
   "mcpServers": {
     "gaia": {
       "url": "https://hud.primals.eco/mcp"
+    },
+    "gaia-nestgate": {
+      "url": "https://nestgate.io/mcp"
+    },
+    "gaia-local": {
+      "command": "python",
+      "args": ["${workspaceFolder}/runtime/gaia_mcp_stdio.py"]
     }
   }
 }

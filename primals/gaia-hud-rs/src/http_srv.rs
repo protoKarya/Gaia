@@ -3,6 +3,7 @@
 use crate::chiasm::ChiasmRoom;
 use crate::living_organs::render_any_living_page;
 use crate::living_shells::render_catch_release_shell;
+use crate::mcp_agent::mcp_authed;
 use crate::petal_human_face::{is_human_browser_nav, render_petal_human_surface};
 use crate::rain_flow::record_drop;
 use crate::routes_api::dispatch_api;
@@ -55,11 +56,14 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let tier: u8 = hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1);
     let thymic: f64 = hdr_val(hdr_block, "x-gaia-thymic-score:").parse().unwrap_or(0.25);
     let human_nav = method == "GET" && is_human_browser_nav(&path, hdr_block);
+    let loopback = stream.peer_addr().map(|a| a.ip().is_loopback()).unwrap_or(false);
+    let local_host = host.starts_with("127.") || host == "localhost";
+    let authed = mcp_authed(query, &hdr_val(hdr_block, "authorization:"), loopback && local_host);
     observe_request(&path, &ua);
     record_drop(&veil, &wkind, &host, &path, &ua, tier, thymic);
 
-    if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms) {
-        if human_nav && ct.starts_with("application/json") {
+    if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms, authed) {
+        if human_nav && ct.starts_with("application/json") && !path.starts_with("/mcp") {
             let html = render_petal_human_surface(&path, &payload);
             return send(stream, 200, "text/html; charset=utf-8", html.as_bytes());
         }

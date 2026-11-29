@@ -204,6 +204,24 @@ compress = true
 type = "proxy"
 upstream = "http://127.0.0.1:8443"
 
+[[sites.routes]]
+path = "/mcp"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
+[[sites.routes]]
+path = "/mcp/*"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
+[[sites.routes]]
+path = "/.well-known/mcp.json"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
 # ═══════════════════════════════════════════
 # PRIMAL.ECO — Redirect alias
 # ═══════════════════════════════════════════
@@ -225,6 +243,24 @@ compress = true
 type = "proxy"
 upstream = "http://127.0.0.1:8443"
 
+[[sites.routes]]
+path = "/mcp"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
+[[sites.routes]]
+path = "/mcp/*"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
+[[sites.routes]]
+path = "/.well-known/mcp.json"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
 [[sites]]
 hostnames = ["mcp.nestgate.io"]
 compress = true
@@ -236,19 +272,19 @@ upstream = "http://127.0.0.1:8443"
 path = "/mcp"
 [sites.routes.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:8443"
+upstream = "http://127.0.0.1:8095"
 
 [[sites.routes]]
 path = "/mcp/*"
 [sites.routes.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:8443"
+upstream = "http://127.0.0.1:8095"
 
 [[sites.routes]]
 path = "/.well-known/mcp.json"
 [sites.routes.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:8443"
+upstream = "http://127.0.0.1:8095"
 
 [[sites]]
 hostnames = ["api.nestgate.io"]

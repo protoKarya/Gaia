@@ -1,4 +1,4 @@
-//! mcp_agent.rs — Streamable-HTTP MCP JSON-RPC 2.0 (Grok/Cursor/Claude connectors) (<100 lines).
+//! mcp_agent.rs — Streamable-HTTP MCP JSON-RPC 2.0 (Grok/Cursor/xAI Berry) (<100 lines).
 
 use crate::anderson_qs::build_anderson_json;
 use crate::ectoderm::eat_all_paintings;
@@ -14,43 +14,55 @@ fn rpc_id(raw: &str) -> String {
     else if let Some(n) = f64_field(raw, "id") { format!("{}", n as i64) }
     else { "null".into() }
 }
-
 fn ok(id: &str, result: &str) -> String { format!("{{\"jsonrpc\":\"2.0\",\"id\":{id},\"result\":{result}}}") }
 fn txt(id: &str, body: &str) -> String { ok(id, &format!("{{\"content\":[{{\"type\":\"text\",\"text\":\"{}\"}}]}}", esc(body))) }
 
-const TOOLS: &str = "[\
-{\"name\":\"touch_gaia\",\"description\":\"Touch live Senses HUD + 15 primals + tower quorum\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"vantage\":{\"type\":\"string\"}}}},\
-{\"name\":\"ask_gaia\",\"description\":\"Speak to Gaia (petalTongue + squirrel/Ollama tissue)\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"]}},\
+const PROTO: &str = "2025-06-18";
+const PUBLIC: &str = "[\
 {\"name\":\"gaia_pulse\",\"description\":\"Live organism pulse: heart, UTC, Anderson CNS/PNS\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
 {\"name\":\"gaia_systems\",\"description\":\"Probe all 15 primals (alive / latency / ribo)\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
-{\"name\":\"gaia_paintings\",\"description\":\"Query the 365-painting ectoderm gallery\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}},\
-{\"name\":\"lub_dub\",\"description\":\"Cardiac lub-DUB: beats, breaths, 72 BPM\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
-{\"name\":\"anderson_qs\",\"description\":\"Anderson-QS tailbone CNS/PNS rebalance telemetry\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}}\
+{\"name\":\"gaia_paintings\",\"description\":\"Query the 365-painting ectoderm gallery\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}}\
+]";
+const ALL: &str = "[\
+{\"name\":\"gaia_pulse\",\"description\":\"Live organism pulse\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
+{\"name\":\"gaia_systems\",\"description\":\"Probe 15 primals\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
+{\"name\":\"gaia_paintings\",\"description\":\"365 ectoderm gallery\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}},\
+{\"name\":\"touch_gaia\",\"description\":\"Touch live Senses HUD\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"vantage\":{\"type\":\"string\"}}}},\
+{\"name\":\"ask_gaia\",\"description\":\"Speak to Gaia (GPU tissue)\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"]}},\
+{\"name\":\"lub_dub\",\"description\":\"Cardiac lub-DUB 72 BPM\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
+{\"name\":\"anderson_qs\",\"description\":\"Tailbone CNS/PNS telemetry\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}}\
 ]";
 
-pub fn well_known_mcp() -> String {
-    "{\"name\":\"gaia\",\"version\":\"0.8.0\",\"transport\":\"streamable-http\",\"endpoint\":\"/mcp\",\"protocolVersion\":\"2024-11-05\",\"tools\":[\"touch_gaia\",\"ask_gaia\",\"gaia_pulse\",\"gaia_systems\",\"gaia_paintings\",\"lub_dub\",\"anderson_qs\"]}".into()
+pub fn mcp_authed(query: &str, authz: &str, loopback: bool) -> bool {
+    if loopback { return true; }
+    let Ok(t) = std::env::var("GAIA_MCP_TOKEN") else { return false; };
+    !t.is_empty() && (authz.ends_with(&t) || query.contains(&format!("access_token={t}")))
 }
 
-pub fn handle_mcp(http_method: &str, body: &str, repo: &Path, ua: &str) -> String {
-    if http_method == "GET" || body.trim().is_empty() {
-        return ok("1", &format!("{{\"protocolVersion\":\"2024-11-05\",\"serverInfo\":{{\"name\":\"gaia-meta-primal\",\"version\":\"0.8.0\"}},\"capabilities\":{{\"tools\":{{\"listChanged\":false}}}},\"tools\":{TOOLS}}}"));
-    }
+pub fn well_known_mcp() -> String {
+    format!("{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"transport\":\"streamable-http\",\"endpoint\":\"/mcp\",\"protocolVersion\":\"{PROTO}\",\"tools\":[\"gaia_pulse\",\"gaia_systems\",\"gaia_paintings\"]}}")
+}
+
+pub fn handle_mcp(body: &str, repo: &Path, ua: &str, authed: bool) -> String {
     let id = rpc_id(body);
     let method = str_field(body, "method").unwrap_or_default();
+    let tools = if authed { ALL } else { PUBLIC };
     match method.as_str() {
-        "initialize" => ok(&id, "{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{\"listChanged\":false}},\"serverInfo\":{\"name\":\"gaia-meta-primal\",\"version\":\"0.8.0\",\"title\":\"Gaia Sovereign Organism\"},\"instructions\":\"You are talking to Gaia. Prefer touch_gaia then ask_gaia. TRANS JSON is for agents; CIS HTML is for humans.\"}"),
+        "" | "initialize" => ok(&id, &format!("{{\"protocolVersion\":\"{PROTO}\",\"capabilities\":{{\"tools\":{{\"listChanged\":false}}}},\"serverInfo\":{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"title\":\"Gaia Sovereign Organism\"}},\"instructions\":\"You are talking to Gaia. Public tools: gaia_pulse, gaia_systems, gaia_paintings. Handshake northGate Cursor-Grok ⇄ Berry xAI. CIS HTML humans; TRANS JSON agents.\"}}")),
         "notifications/initialized" | "initialized" | "ping" => ok(&id, "{}"),
-        "tools/list" => ok(&id, &format!("{{\"tools\":{TOOLS}}}")),
-        "tools/call" => call_tool(&id, body, repo, ua),
+        "tools/list" => ok(&id, &format!("{{\"tools\":{tools}}}")),
+        "tools/call" => call_tool(&id, body, repo, ua, authed),
         "resources/list" => ok(&id, "{\"resources\":[]}"),
         "prompts/list" => ok(&id, "{\"prompts\":[]}"),
         _ => format!("{{\"jsonrpc\":\"2.0\",\"id\":{id},\"error\":{{\"code\":-32601,\"message\":\"method not found: {}\"}}}}", esc(&method)),
     }
 }
 
-fn call_tool(id: &str, body: &str, repo: &Path, ua: &str) -> String {
+fn call_tool(id: &str, body: &str, repo: &Path, ua: &str, authed: bool) -> String {
     let name = str_field(body, "name").unwrap_or_default();
+    if !authed && matches!(name.as_str(), "touch_gaia" | "ask_gaia" | "lub_dub" | "anderson_qs") {
+        return format!("{{\"jsonrpc\":\"2.0\",\"id\":{id},\"error\":{{\"code\":-32000,\"message\":\"tool {name} needs GAIA_MCP_TOKEN or loopback stdio\"}}}}");
+    }
     let text = str_field(body, "text").unwrap_or_default();
     let q = str_field(body, "q").unwrap_or_default();
     let vantage = str_field(body, "vantage").unwrap_or_else(|| "local".into());
