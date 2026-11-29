@@ -1,0 +1,28 @@
+{
+  "ts": "2026-11-29T18:32:38Z",
+  "type": "desk-not-ide",
+  "thesis": "locked out of vscode \u2014 desk is Gaia's hyperlocal table: surface + overlays + cards",
+  "address": [
+    "cards.desk",
+    "cards.hand",
+    "cards.play"
+  ],
+  "overlays": [
+    "work",
+    "feel",
+    "smell",
+    "mantra",
+    "polar-hud",
+    "seats",
+    "splatter"
+  ],
+  "from_paintings": [
+    "engine-04-hyperlocal-table",
+    "engine-03-mendeleev-primals",
+    "127-gallery-touch-splatter",
+    "124-gallery-engagement-engine",
+    "dim-2d-the-surface",
+    "169-gaia-face-outer-membrane"
+  ],
+  "desk": "https://hud.primals.eco/ide"
+}
