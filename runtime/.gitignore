@@ -1,4 +1,5 @@
 _eastgate*
+_inject*
 *.token
 librarian/*
 !librarian/README.md

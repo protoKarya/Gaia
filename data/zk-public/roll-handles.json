@@ -8,8 +8,8 @@
     { "id": "ovh.ck", "kind": "ovh", "scope": "consumer key · 30d", "state": "admitted" },
     { "id": "cf.dns", "kind": "cloudflare", "scope": "primals.eco DNS+tunnel · reroll real, exam fp still in vault", "state": "awaiting-real" },
     { "id": "vps.do", "kind": "digitalocean", "scope": "optional · not first VPS", "state": "awaiting" },
-    { "id": "vultr.api", "kind": "vultr", "scope": "Tokyo+Atlanta periplasm · public GIS", "state": "paste-next" },
-    { "id": "hetzner.token", "kind": "hetzner", "scope": "Falkenstein periplasm · public GIS", "state": "paste-next" },
+    { "id": "vultr.api", "kind": "vultr", "scope": "Tokyo+Atlanta periplasm · public GIS", "state": "admitted", "fp": "129a1fe20e73cc3c" },
+    { "id": "hetzner.token", "kind": "hetzner", "scope": "Falkenstein periplasm · public GIS", "state": "admitted", "fp": "17d0656749f8c1dd" },
     { "id": "vps.ssh", "kind": "ssh", "scope": "ed25519 golgiEntry · eastGate talks, VPS listens", "state": "awaiting" }
   ],
   "first_set": "hand Cursor/Berry the paste or screenshot · MCP gaia_admit_roll",

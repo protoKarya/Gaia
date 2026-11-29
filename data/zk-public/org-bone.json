@@ -74,8 +74,8 @@
       "foundation": "LAN mesh = projectFOUNDATION (private)",
       "fleet": [
         { "id": "golgiBody", "provider": "ovh", "ip": "40.160.96.29", "status": "live", "vis": "public" },
-        { "id": "golgiHetzner", "provider": "hetzner", "region": "fsn1", "status": "awaiting-ssh", "vis": "public" },
-        { "id": "golgiVultrAtl", "provider": "vultr", "ip": "45.32.221.129", "region": "atl", "status": "live", "vis": "public" },
+        { "id": "golgiHetzner", "provider": "hetzner", "ip": "2.28.141.35", "region": "fsn1", "status": "live", "vis": "public" },
+        { "id": "golgiVultrAtl", "provider": "vultr", "ip": "64.177.48.170", "region": "atl", "status": "live", "vis": "public" },
         { "id": "golgiVultr", "provider": "vultr", "ip": "202.182.107.135", "region": "nrt", "status": "live", "vis": "public" }
       ]
     }

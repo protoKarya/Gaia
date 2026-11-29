@@ -29,9 +29,12 @@
       "provider": "hetzner",
       "region": "fsn1",
       "dc": "Falkenstein, Germany",
-      "lat": 50.478,
-      "lon": 12.371,
-      "status": "awaiting-ssh",
+      "lat": 50.476,
+      "lon": 12.370,
+      "ip": "2.28.141.35",
+      "ipv6": "2a01:4f8:c012:d696::/64",
+      "status": "live · golgiLayerHetzner · golgiEntry",
+      "os": "Debian 12",
       "role": "periplasm"
     },
     {
@@ -41,8 +44,8 @@
       "dc": "Atlanta",
       "lat": 33.749,
       "lon": -84.388,
-      "ip": "45.32.221.129",
-      "status": "live · ssh needs publicSshKey rebuild",
+      "ip": "64.177.48.170",
+      "status": "live · golgiVultrAtl · golgiEntry",
       "os": "Debian 12",
       "role": "periplasm"
     },
@@ -54,7 +57,7 @@
       "lat": 35.676,
       "lon": 139.650,
       "ip": "202.182.107.135",
-      "status": "live · golgiBodyVultr · :22 open Debian12",
+      "status": "live · golgiBodyVultr · golgiEntry",
       "os": "Debian 12",
       "role": "periplasm"
     }
@@ -65,6 +68,6 @@
     "spherical_excess_deg": 59.2,
     "sphere_pct": 8.2,
     "lon_span_deg": 217.3,
-    "note": "Americas–Europe–Asia belt. Triangle 8.2% of sphere. Live vertices OVH VA + Vultr Tokyo. Hetzner FSN is the missing Europe vertex."
+    "note": "Americas–Europe–Asia belt. Triangle 8.2% of sphere. All three vertices SSH-live with golgiEntry. Atlanta is an extra US arm."
   }
 }
