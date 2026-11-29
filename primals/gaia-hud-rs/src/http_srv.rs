@@ -16,7 +16,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 fn send(mut s: TcpStream, code: u16, ct: &str, body: &[u8]) {
-    let st = match code { 200 => "200 OK", 204 => "204 No Content", _ => "404 Not Found" };
+    let st = match code { 200 => "200 OK", 202 => "202 Accepted", 204 => "204 No Content", _ => "404 Not Found" };
     let hdr = format!(
         "HTTP/1.1 {st}\r\nContent-Type: {ct}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Content-Type, Accept, MCP-Protocol-Version, Authorization, X-Gaia-Face, X-Forwarded-Host\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nConnection: close\r\n\r\n",
         body.len()
@@ -61,6 +61,9 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let authed = mcp_authed(query, &hdr_val(hdr_block, "authorization:"), loopback && local_host);
     observe_request(&path, &ua);
     record_drop(&veil, &wkind, &host, &path, &ua, tier, thymic);
+    if path.starts_with("/mcp") && method == "POST" && body.contains("notifications/initialized") {
+        return send(stream, 202, "text/plain", b"");
+    }
 
     if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms, authed) {
         if human_nav && ct.starts_with("application/json") && !path.starts_with("/mcp") {

@@ -19,6 +19,7 @@ mod md_living;
 mod mcp_agent;
 mod mesh_crosstalk;
 mod neural_rpc;
+mod org_bone;
 mod petal_human_face;
 mod pi_senses;
 mod petal_svg;
@@ -70,7 +71,7 @@ fn main() {
         eprintln!("gaia-hud bind {addr} failed: {e}");
         std::process::exit(1);
     });
-    println!("gaia-hud v0.8.0 [29 <100L Rust Modules · 0 Static HTML · Live petalTongue + Zola + Hugo] on http://{addr}");
+    println!("gaia-hud v0.8.0 [30 <100L Rust Modules · 0 Static HTML · Live petalTongue + Zola + Hugo] on http://{addr}");
     let repo = Arc::new(repo);
     let rooms: Arc<Mutex<HashMap<String, ChiasmRoom>>> = Arc::new(Mutex::new(HashMap::new()));
     for incoming in listener.incoming().flatten() {

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "leading": "northGate Cursor-Grok ⇄ eastGate · we merge and pin the most recent",
+  "pr1": {
+    "url": "https://github.com/protoKarya/Gaia/pull/1",
+    "state": "CLOSED-eaten",
+    "living": "protoKarya/Gaia mcp_agent.rs + https://hud.primals.eco/mcp",
+    "not": "runtime/gaia_mcp.py :9471 second mouth"
+  },
+  "orgs": {
+    "ecoPrimals": {
+      "url": "https://github.com/ecoPrimals",
+      "role": "organism org — Rust primals live here",
+      "bone": {
+        "archaea": { "repo": "whitePaper", "note": "ancestral genome · constrained evolution" },
+        "mitochondria": { "repo": "wateringHole", "note": "energy + memory + impulses" },
+        "ribosomes": { "repo": "sporePrint", "note": "protein synthesis · docs from genome" },
+        "primals": ["songBird","bearDog","nestGate","toadStool","biomeOS","squirrel","loamSpine","rhizoCrypt","petalTongue","skunkBat","sourDough","sweetGrass","coralReef","bingoCube"]
+      }
+    },
+    "sporeGarden": { "url": "https://github.com/sporeGarden", "role": "products · lithoSpore cellMembrane NUCLEUS" },
+    "protoKarya": { "url": "https://github.com/protoKarya", "role": "external works · Gaia tube body · GIS/GPS/game", "not": "a second ecoPrimals" },
+    "syntheticChemistry": { "url": "https://github.com/syntheticChemistry", "role": "springs" },
+    "defendDetroit": { "url": "https://github.com/defendDetroit", "role": "civic" },
+    "amicusContra": { "url": "https://github.com/amicusContra", "role": "legal/civic" }
+  },
+  "collapse": [
+    {"from": "protoKarya/ecoPrimals", "to": "https://github.com/ecoPrimals", "status": "ARCHIVE", "note": "that repo IS the org, not a nested dump"},
+    {"from": "ecoPrimals/gaia-mcp", "to": "https://hud.primals.eco/mcp", "status": "EATEN", "note": "PR#1 living mouth is HUD Rust"},
+    {"from": "ecoPrimals/hud", "to": "protoKarya/Gaia", "status": "ENMESH", "note": "one living HUD genome"},
+    {"from": "ecoPrimals/footPrint", "to": "protoKarya/footPrint", "status": "ORTHOGONAL", "note": "GIS karya stays protoKarya"},
+    {"from": "ecoPrimals/tideGlass", "to": "protoKarya/tideGlass", "status": "ORTHOGONAL", "note": "GPS karya stays protoKarya"}
+  ]
+}

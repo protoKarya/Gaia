@@ -12,6 +12,7 @@ use crate::litho_desks::build_litho_desks_json;
 use crate::mcp_agent::{handle_mcp, well_known_mcp};
 use crate::mesh_crosstalk::{build_gate_mesh_json, get_crosstalk_json, post_crosstalk_json};
 use crate::neural_rpc::{call_neural, probe_all_primals};
+use crate::org_bone::build_org_bone_json;
 use crate::petal_svg::render_vantage_svg;
 use crate::pi_senses::build_pi_senses_json;
 use crate::qr_chromatic_svg::render_chromatic_qr_svg;
@@ -50,6 +51,7 @@ pub fn dispatch_api(
         ("GET", "/api/qr/svg") => Some((SVG, render_chromatic_qr_svg(&qp("room").unwrap_or_else(|| "house".into()), qf("x", 0.36)))),
         ("GET", "/api/rain" | "/api/thymus/surface") => Some((JSON, build_rain_json(qp("since").and_then(|s| s.parse().ok()).unwrap_or(0)))),
         ("GET", "/api/gate-mesh") => Some((JSON, build_gate_mesh_json(repo))),
+        ("GET", "/api/orgs" | "/api/bone" | "/api/primals/org") => Some((JSON, build_org_bone_json(repo))),
         ("GET", "/api/lithospore" | "/api/desks" | "/api/gis/desks") => Some((JSON, build_litho_desks_json(repo))),
         ("GET", "/api/gis/anchor") => Some((JSON, build_gis_anchor_json(repo))),
         ("GET", "/api/pi" | "/api/tube" | "/api/senses/globe") => Some((JSON, build_pi_senses_json(repo))),
