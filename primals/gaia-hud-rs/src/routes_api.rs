@@ -13,6 +13,7 @@ use crate::mcp_agent::{handle_mcp, well_known_mcp};
 use crate::mesh_crosstalk::{build_gate_mesh_json, get_crosstalk_json, post_crosstalk_json};
 use crate::neural_rpc::{call_neural, probe_all_primals};
 use crate::petal_svg::render_vantage_svg;
+use crate::pi_senses::build_pi_senses_json;
 use crate::qr_chromatic_svg::render_chromatic_qr_svg;
 use crate::rain_flow::build_rain_json;
 use crate::renvois_archive::build_renvois_json;
@@ -48,6 +49,7 @@ pub fn dispatch_api(
         ("GET", "/api/gate-mesh") => Some((JSON, build_gate_mesh_json(repo))),
         ("GET", "/api/lithospore" | "/api/desks" | "/api/gis/desks") => Some((JSON, build_litho_desks_json(repo))),
         ("GET", "/api/gis/anchor") => Some((JSON, build_gis_anchor_json(repo))),
+        ("GET", "/api/pi" | "/api/tube" | "/api/senses/globe") => Some((JSON, build_pi_senses_json(repo))),
         ("GET", "/api/mesh/crosstalk" | "/api/mesh/tasks") => Some((JSON, get_crosstalk_json(repo))),
         ("POST", "/api/mesh/crosstalk" | "/api/mesh/tasks") => Some((JSON, post_crosstalk_json(repo, body))),
         ("GET", "/api/bingocube/veil") => Some((JSON, build_veil_json(&qp("seed").unwrap_or_else(|| "house".into()), qf("x", 0.40), &qp("mode").unwrap_or_else(|| "fog".into())))),

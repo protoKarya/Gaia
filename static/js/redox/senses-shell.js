@@ -42,29 +42,15 @@
       if (window.GaiaEctodermSkin) window.GaiaEctodermSkin.mount(document.getElementById('sn-ectoderm-mount'));
       return;
     }
-    if (tab === 'layers') {
-      stage.innerHTML = `
-        <div class="sn-box" style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
-          <span class="sn-kv">⬆ <b>8 Concentric Layers Pulled Up Around nestgate.io as THE TUBE BODY</b> (Cis 0D → Trans 7D)</span>
-          <a href="/nestgate" target="_blank" class="grx-mini-btn on">Open Full NestGate Tube ↗</a>
-        </div>
-        <div id="sn-tube-mount"></div>`;
-      if (window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('sn-tube-mount'));
+    if (tab === 'layers' || tab === 'tube' || tab === 'atlas' || tab === 'globe' || tab === 'sphere' || tab === 'gis') {
+      stage.innerHTML = `<div id="sn-pi-globe"></div>`;
+      if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('sn-pi-globe'));
       return;
     }
     if (tab === 'membrane') {
       stage.innerHTML = `
         <div class="sn-box">${d.hex_membrane_svg || '<img src="/api/membrane/svg" style="width:100%" alt="19-Hex Membrane"/>'}</div>
         ${Vine ? Vine.render(d) : ''}`;
-      return;
-    }
-    if (tab === 'atlas') {
-      stage.innerHTML = `
-        <div class="sn-box">${d.solar_atlas_svg || '<img src="/api/atlas/svg" style="width:100%" alt="Solar Atlas"/>'}</div>
-        <div class="sn-box" style="margin-top:8px">
-          <h3><span>🫀 Pure-Rust Temporal &amp; Cardiac Sense Bus</span><span class="sn-pill">${d.utc || ''}</span></h3>
-          <div class="sn-kv">Subsolar: <b>(${(d.solar && d.solar.lat) || 0}°, ${(d.solar && d.solar.lon) || 0}°)</b> · Heart: <b>72 BPM</b> (Beats: ${(d.heart && d.heart.beats) || 0} · Breaths: ${(d.heart && d.heart.breaths) || 0}) · Rust Primals Live: <b>${d.primals_alive || 15}/15</b></div>
-        </div>`;
       return;
     }
     if (tab === 'research') {

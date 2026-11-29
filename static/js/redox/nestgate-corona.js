@@ -71,6 +71,7 @@
     });
     load();
     setInterval(load, 15000);
+    if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('ng-pi-globe'));
   }
 
   window.GaiaNestGateCorona = { load, paint };

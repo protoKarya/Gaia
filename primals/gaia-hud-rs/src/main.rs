@@ -20,6 +20,7 @@ mod mcp_agent;
 mod mesh_crosstalk;
 mod neural_rpc;
 mod petal_human_face;
+mod pi_senses;
 mod petal_svg;
 mod petaltongue_live;
 mod qr_chromatic_svg;

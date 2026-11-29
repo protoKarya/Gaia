@@ -42,12 +42,12 @@
     const h = (location.hash || '').replace('#', '').toLowerCase();
     if (['ouroboros', 'mercator', 'matrix'].includes(h)) st.tab = 'ouroboros';
     else if (['ectoderm', 'paintings', 'art'].includes(h)) st.tab = 'ectoderm';
-    else if (['layers', 'tube'].includes(h)) st.tab = 'layers';
+    else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi'].includes(h) || /\/(globe|sphere|earth)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'ide', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
-    else if (['mesh', 'crosstalk', 'spore', 'gis'].includes(h)) st.tab = 'mesh';
+    else if (['mesh', 'crosstalk', 'spore'].includes(h)) st.tab = 'mesh';
     else if (['rain', 'thymus', 'water', 'drops'].includes(h)) st.tab = 'rain';
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h)) st.tab = 'anderson';
-    else if (['membrane', 'atlas', 'research', 'resume', 'chipmunk'].includes(h)) st.tab = h;
+    else if (['membrane', 'research', 'resume', 'chipmunk'].includes(h)) st.tab = h;
 
     document.addEventListener('click', (ev) => {
       const tb = ev.target.closest('#hud-tabs [data-tab]');

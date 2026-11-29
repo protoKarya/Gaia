@@ -2,7 +2,7 @@
 
 use crate::json_min::esc;
 
-const NAV: &str = "<nav class='sn-links'><a href='/senses'>Senses HUD</a><a href='/anchor'>📱 Anchor</a><a href='/signal'>🧪 Signal</a><a href='/atlas'>🌍 Atlas</a><a href='/tube'>📺 Renvois</a><a href='/sporeprint'>📚 SporePrint Zola</a><a href='/wateringhole'>🌊 Hugo/WateringHole</a><a href='/paintings'>🎨 365 Art</a><a href='/nestgate'>⬆ NestGate</a><a href='/gonzales'>🔬 Research</a><a href='/resume'>📄 Résumé</a><a href='/chipmunk'>🐿️ Chipmunk</a><a href='https://water.primals.eco/'>💧 Water</a></nav>";
+const NAV: &str = "<nav class='sn-links'><a href='/senses#tube'>π Senses</a><a href='/anchor'>📱 Anchor</a><a href='/signal'>🧪 Signal</a><a href='/atlas'>🌍 Globe</a><a href='/globe'>π Tube</a><a href='/tube'>📺 Renvois</a><a href='/paintings'>🎨 365</a><a href='/nestgate'>⬆ NestGate</a><a href='/gonzales'>🔬 Research</a><a href='/chipmunk'>🐿️ Chipmunk</a><a href='https://water.primals.eco/'>💧 Water</a></nav>";
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
     let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=12'></script>")).collect();
@@ -27,19 +27,19 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "<main id='hud-one' class='sn-wrap'><div id='hud-tabs' class='sn-tabs'>\
 <button class='sn-tab active' data-tab='skunky'>🦨 skunky · vine</button><button class='sn-tab' data-tab='desks'>🪑 desks · 4 eyes</button><button class='sn-tab' data-tab='mesh'>🕸️ mesh · crosstalk · ide</button><button class='sn-tab' data-tab='rain'>🌧️ thymus · rain</button><button class='sn-tab' data-tab='anderson'>⚖️ anderson · cns/pns</button>\
 <button class='sn-tab' data-tab='ouroboros'>🐍 ouroboros · mercator</button><button class='sn-tab' data-tab='ectoderm'>🎨 ectoderm · 365</button>\
-<button class='sn-tab' data-tab='layers'>⬆ 8 layers · tube</button><button class='sn-tab' data-tab='membrane'>🧬 membrane · 19-hex</button>\
-<button class='sn-tab' data-tab='atlas'>🌍 solar · atlas</button><button class='sn-tab' data-tab='research'>🔬 research</button>\
+<button class='sn-tab' data-tab='layers'>⬆ π-tube · senses globe</button><button class='sn-tab' data-tab='membrane'>🧬 membrane · 19-hex</button>\
+<button class='sn-tab' data-tab='research'>🔬 research</button>\
 <button class='sn-tab' data-tab='resume'>📄 resume</button><button class='sn-tab' data-tab='chipmunk'>🐿️ chipmunk</button></div>\
 <section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(
             "nestgate.io — Sovereign Klein Surface, 8-Layer Body & Live petalTongue",
             "<link rel='canonical' href='https://nestgate.io/'><meta name='description' content='nestgate.io Klein-bottle CIS/TRANS membrane rendered live via petalTongue.'>",
             "⬆ NESTGATE.IO · LIVE KLEIN TUBE",
             "🦀 15/15 Primals · Klein CIS⇄TRANS",
-            "<main class='sn-wrap'><section id='ng-corona-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/nestgate-corona.js"],
+            "<main class='sn-wrap'><section id='ng-pi-globe'></section><section id='ng-corona-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/nestgate-corona.js"],
         )),
         "signal" => Some(doc_wrap(
             "gaia · Sovereign Atomic Signal (C·Fe·N·P·S = 144.902 g/mol · |i^π|=1.0)",
@@ -54,8 +54,8 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "",
             "🌍 GAIA ATLAS · SPHERICAL GEODESICS",
             "📐 Girard Δ = +1.41°",
-            "<main class='sn-wrap'><section id='geo-atlas-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/atlas-geodesic.js"],
+            "<main class='sn-wrap'><section id='ng-pi-globe'></section><section id='geo-atlas-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/atlas-geodesic.js"],
         )),
         "tube" => Some(doc_wrap(
             "gaia · CRT Split-Flap Archive & Diderot–Xanadu Renvois de Choses",
