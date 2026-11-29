@@ -1,0 +1,14 @@
+{
+  "ts": "2026-11-29T18:47:36Z",
+  "type": "litho-desk-redox",
+  "thesis": "LITHO DESK = IDE of the HUD \u00b7 tied to nestgate globe\u00b7body rhythm",
+  "equation": "LITHO \u2261 /ide \u2261 BRAIN \u2261 window pane",
+  "files": [
+    "litho_desks.rs",
+    "desks-eyes.js",
+    "ide-tri.js",
+    "nestgate-corona.js",
+    "pi-senses-globe.js",
+    "ide.json"
+  ]
+}
