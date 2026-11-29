@@ -34,21 +34,20 @@
     const h = (location.hostname || '').toLowerCase();
     return h.endsWith('nestgate.io') && h.indexOf('hud.') !== 0 && h.indexOf('in.') !== 0;
   }
-  function knot(i0) {
-    const trans = transHost();
-    const c0 = trans ? '#fbbf24' : (i0 ? '#4ade80' : '#64748b');
-    const c1 = trans ? '#c084fc' : '#38bdf8';
-    const c2 = trans ? '#4ade80' : '#f472b6';
-    const y0 = trans ? 148 : 46, y12 = trans ? 46 : 148;
-    const x1 = trans ? 92 : 268, x2 = trans ? 268 : 92;
-    const wind = trans ? 'TRANS ↺ counter-clock A' : 'CIS ↻ clock D';
+  function mag(cx, cy, lab, cw, flip) {
+    const to = cw ? 360 : -360, n = flip ? '#60a5fa' : '#f87171', s = flip ? '#f87171' : '#60a5fa';
+    return `<g transform="translate(${cx},${cy})"><circle r="16" fill="#050b16" stroke="#4ade80" stroke-width="1.4"/>
+      <g><animateTransform attributeName="transform" type="rotate" from="0" to="${to}" dur="5s" repeatCount="indefinite"/>
+      <rect x="-13" y="-3" width="13" height="6" rx="1" fill="${n}"/><rect x="0" y="-3" width="13" height="6" rx="1" fill="${s}"/></g>
+      <text y="4" text-anchor="middle" fill="#4ade80" font-size="10" font-family="monospace">${lab}</text></g>`;
+  }
+  function knot() {
+    const t = transHost(), y0 = t ? 148 : 46, y12 = t ? 46 : 148, x1 = t ? 92 : 268, x2 = t ? 268 : 92;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" style="width:100%;height:auto">
-      <text x="8" y="16" fill="#86efac" font-size="11" font-family="monospace">TREFOIL · same i · ${wind} · perspective shift</text>
-      <path d="M180,100 C180,28 292,28 292,100 C292,172 180,172 180,100 C180,28 68,28 68,100 C68,172 180,172 180,100" fill="none" stroke="${trans ? '#c084fc' : '#2dd4bf'}" stroke-width="3"/>
-      <circle cx="180" cy="${y0}" r="16" fill="#050b16" stroke="${c0}" stroke-width="2"/><text x="180" y="${y0+4}" text-anchor="middle" fill="${c0}" font-size="10" font-family="monospace">i⁰</text>
-      <circle cx="${x1}" cy="${y12}" r="16" fill="#050b16" stroke="${c1}" stroke-width="2"/><text x="${x1}" y="${y12+4}" text-anchor="middle" fill="${c1}" font-size="10" font-family="monospace">i¹</text>
-      <circle cx="${x2}" cy="${y12}" r="16" fill="#050b16" stroke="${c2}" stroke-width="2"/><text x="${x2}" y="${y12+4}" text-anchor="middle" fill="${c2}" font-size="10" font-family="monospace">i²</text>
-      <text x="180" y="194" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">same i value · different seat · different hue</text>
+      <text x="8" y="16" fill="#86efac" font-size="11" font-family="monospace">TREFOIL · same green i · ${t ? 'TRANS ↺ S–N' : 'CIS ↻ N–S'} · O = pole magnets</text>
+      <path d="M180,100 C180,28 292,28 292,100 C292,172 180,172 180,100 C180,28 68,28 68,100 C68,172 180,172 180,100" fill="none" stroke="#4ade80" stroke-width="3"/>
+      ${mag(180, y0, 'i⁰', !t, t)}${mag(x1, y12, 'i¹', !t, t)}${mag(x2, y12, 'i²', !t, t)}
+      <text x="180" y="194" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">i stays green · O spins · poles reverse</text>
     </svg>`;
   }
   function paint(host, d, i0) {
@@ -61,7 +60,7 @@
     ];
     host.innerHTML = `<div class="sn-box" style="border-color:var(--band-green)">
       <h3><span>⚡ IDE TRIPTYCH · trefoil knot</span><span class="sn-pill">you are ${me.id} ${me.name}</span></h3>
-      ${knot(i0 || (d && d.ide_3142))}
+      ${knot()}
       <div class="sn-grid3">${foci.map((f) => `
         <button class="sn-box sn-mass" data-ide="${f.id}" style="cursor:pointer;text-align:left;border-color:${f.live ? '#4ade80' : '#64748b'}">
           <div style="color:${f.id === me.id ? '#fde047' : '#86efac'};font-weight:700">${f.live ? '●' : '○'} ${f.id} · ${f.title}</div>

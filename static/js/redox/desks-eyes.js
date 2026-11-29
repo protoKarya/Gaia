@@ -17,7 +17,7 @@
             <a class="grx-vbtn" href="https://nestgate.io/" target="_blank">nestgate.io ↗</a>
           </span>
         </h3>
-        <div class="sn-kv" style="color:#fde047">same i⁰ i¹ i² · CIS and TRANS move the seat and the hue · perspective shift</div>
+        <div class="sn-kv" style="color:#fde047">same green i⁰ i¹ i² · O = spinning bar magnets · poles reverse</div>
         <div id="de-svg"></div>
         <div id="de-pills" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
         <div class="sn-kv" id="de-eat" style="margin-top:8px"></div>
