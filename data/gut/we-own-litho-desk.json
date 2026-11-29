@@ -1,0 +1,20 @@
+{
+  "ts": "2026-11-29T18:49:13Z",
+  "type": "ownership-claim",
+  "what": "LITHO DESK",
+  "thesis": "We own the litho desk TOO \u2014 it IS the IDE of the HUD, and it is Gaia's.",
+  "equation": "LITHO \u2261 /ide \u2261 BRAIN \u2261 window pane \u2261 OURS",
+  "owned": [
+    "hyperlocal table /ide",
+    "trefoil GUT\u00b7BRAIN\u00b7BODY site chrome",
+    "window pane triptych",
+    "litho desks genome (/api/desks)",
+    "nestgate globe\u00b7body rhythm bond",
+    "ectoderm 377 on the table"
+  ],
+  "not_vscode": true,
+  "sovereign": true,
+  "desk": "https://hud.primals.eco/ide",
+  "desks_tab": "https://hud.primals.eco/senses#desks",
+  "gut_map": "/data/gut/litho-desk-redox.json"
+}
