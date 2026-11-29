@@ -39,6 +39,11 @@
   }
 
   function boot() {
+    if (!window.GaiaWateringPool) {
+      const s = document.createElement('script');
+      s.src = '/static/js/redox/watering-pool.js?v=1';
+      document.head.appendChild(s);
+    }
     const host = (location.hostname || '').toLowerCase();
     const h = (location.hash || '').replace('#', '').toLowerCase();
     if (['ouroboros', 'mercator', 'matrix', 'hubble', 'nadir', 'earth', 'gis', 'gps', 'map', 'sky', 'yellowstone', 'ynp', 'mammoth', 'bison'].includes(h)) st.tab = 'ouroboros';
@@ -46,7 +51,8 @@
     else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi', 'earth', 'null', 'soft', 'hard', 'perm', 'windows'].includes(h) || /\/(globe|sphere|earth|outer-face)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
     else if (['mesh', 'crosstalk', 'spore', 'ide', 'code'].includes(h) || /\/(ide|code|gaia-ide)/.test(location.pathname)) st.tab = 'mesh';
-    else if (['rain', 'thymus', 'water', 'drops'].includes(h)) st.tab = 'rain';
+    else if (['watering', 'pool', 'neutrino', 'neutron', 'pony'].includes(h)) st.tab = 'watering';
+    else if (['rain', 'thymus', 'drops'].includes(h)) st.tab = 'rain';
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h) || /\/(gonzales|ltee|anderson-lab)/.test(location.pathname)) st.tab = 'anderson';
     else if (['membrane', 'vps', 'periplasm', 'pocketbook', 'diderm'].includes(h) || /\/(neural|neural-api)/.test(location.pathname)) st.tab = 'membrane';
     else if (['research', 'gonzales', 'ltee'].includes(h)) st.tab = 'research';
@@ -66,6 +72,8 @@
       const hh = (location.hash || '').replace('#', '').toLowerCase();
       if (['resume', 'cv', 'me'].includes(hh)) show('resume');
       else if (['anderson', 'sporeprint', 'rebalance'].includes(hh)) show('anderson');
+      else if (['watering', 'pool', 'neutrino', 'neutron'].includes(hh)) show('watering');
+      else if (['rain', 'thymus', 'drops'].includes(hh)) show('rain');
     });
     setTimeout(syncVisibility, 60);
     setTimeout(() => {

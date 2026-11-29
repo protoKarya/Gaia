@@ -69,6 +69,12 @@
       if (window.GaiaResumeTrace) window.GaiaResumeTrace.mount(document.getElementById('sn-resume-mount'));
       return;
     }
+    if (tab === 'watering' || tab === 'water' || tab === 'pool' || tab === 'neutrino') {
+      stage.innerHTML = `<div id="sn-water-mount"></div>`;
+      const go = () => window.GaiaWateringPool && window.GaiaWateringPool.mount(document.getElementById('sn-water-mount'));
+      if (window.GaiaWateringPool) go(); else setTimeout(go, 160);
+      return;
+    }
     if (tab === 'chipmunk') {
       stage.innerHTML = `<div class="sn-box"><h3><span>🐿️ chipmunk · heard in HUD, staged in membrane</span></h3><div class="sn-kv">Big Band / VPS chairs are periplasm (cellMembrane). This pane hears beat/breath via the mic hook, no blank iframe.</div></div>`;
     }
