@@ -87,3 +87,8 @@ body::after {
   background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(251,146,60,.35) 14px 15px);
   border-top-left-radius: 28px;
 }
+.sn-left [data-hk] { writing-mode: horizontal-tb; transform: none; }
+html[data-hk1="1"] .sn-wrap { box-shadow: inset 22px 0 40px rgba(88,166,255,.12); }
+html[data-hk2="1"] .sn-wrap { filter: hue-rotate(18deg); }
+html[data-hk3="1"] .sn-wrap { box-shadow: inset 18px 18px 48px rgba(63,185,80,.16); }
+html[data-hk3="2"] .sn-wrap { box-shadow: inset 18px 18px 48px rgba(251,146,60,.22); }

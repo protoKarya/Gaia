@@ -18,9 +18,10 @@
             <span style="font-size:10px;color:#94a3b8;margin-left:8px">Vantage: <b>${s.vantage.toUpperCase()}</b> · ${s.klein ? 'Klein-Inverted' : 'Upright Plumb'}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:4px">
-            <button class="grx-mini-btn ${s.hooks.q1 ? 'on' : ''}" data-hk="q1">? signal</button>
-            <button class="grx-mini-btn ${s.hooks.q2 ? 'on' : ''}" data-hk="q2">?? klein</button>
-            <button class="grx-mini-btn ${s.hooks.q3 ? 'on' : ''}" data-hk="q3">??? bigband</button>
+            <button class="grx-mini-btn ${s.hooks.q1 ? 'on' : ''}" data-hk="?">? 1D signal</button>
+            <button class="grx-mini-btn ${s.hooks.q2 ? 'on' : ''}" data-hk="??">?? 2D klein</button>
+            <button class="grx-mini-btn ${s.hooks.q3 ? 'on' : ''}" data-hk="???">??? 3D coexist</button>
+            <button class="grx-mini-btn" data-hk="O">O cron</button>
             ${Data.CRON.map(c => `<button class="grx-mini-btn ${s.cron[c.id] ? 'on' : ''}" data-cr="${c.id}" title="${c.hz}">${c.id} ${c.label}</button>`).join('')}
           </div>
         </div>
@@ -47,8 +48,6 @@
     if (!host || host.dataset.grxBound) return;
     host.dataset.grxBound = '1';
     host.addEventListener('click', (ev) => {
-      const hk = ev.target.closest('[data-hk]');
-      if (hk && Bus) return Bus.toggleHook(hk.dataset.hk);
       const cr = ev.target.closest('[data-cr]');
       if (cr && Bus) return Bus.toggleCron(cr.dataset.cr);
       const ly = ev.target.closest('[data-lyr]');

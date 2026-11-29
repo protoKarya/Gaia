@@ -68,7 +68,8 @@
     }
     const cs = Core.state, v = Bus ? Bus.state.vantage : 'local';
     const vm = (window.GaiaBingoVeil && window.GaiaBingoVeil.state.mode) || 'off';
-    const sig = `${cs.lockPct}:${v}:${vm}`;
+    const hk = Bus ? `${Bus.state.hooks.q1}${Bus.state.hooks.q2}${Bus.state.hooks.q3}` : '';
+    const sig = `${cs.lockPct}:${v}:${vm}:${hk}`;
     if (sig === lastSig) return;
     lastSig = sig;
     bar.innerHTML = `
@@ -79,7 +80,11 @@
       <button class="grx-mini-btn ${v === 'eye' ? 'on' : ''}" data-vg="eye">🎨 i³ 365</button>
       <button class="grx-mini-btn ${vm === 'fog' ? 'on' : ''}" data-veil="fog">🌫️ Fog</button>
       <button class="grx-mini-btn ${vm === 'spotlight' ? 'on' : ''}" data-veil="spotlight">🔦 Spotlight</button>
-      <button class="grx-mini-btn" data-qr="1">🌈 QR · Walk-In</button>`;
+      <button class="grx-mini-btn" data-qr="1">🌈 QR</button>
+      <button class="grx-mini-btn ${Bus && Bus.state.hooks.q1 ? 'on' : ''}" data-hk="?">?</button>
+      <button class="grx-mini-btn ${Bus && Bus.state.hooks.q2 ? 'on' : ''}" data-hk="??">??</button>
+      <button class="grx-mini-btn ${Bus && Bus.state.hooks.q3 ? 'on' : ''}" data-hk="???">???</button>
+      <button class="grx-mini-btn" data-hk="O">O</button>`;
   }
 
   function mount() {
