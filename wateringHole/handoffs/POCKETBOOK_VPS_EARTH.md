@@ -12,10 +12,10 @@
 
 ## Next (live)
 
-1. Golgi periplasm is **OVH US** `vps-011cafea.vps.ovh.us` `40.160.96.29` — Debian 12 rebuilt 2026-11-29 with `golgiEntry`.
-2. Public GIS: `/api/gis/cloud` + `/senses#membrane` — LAN private, VPS open. Triangle VA–Falkenstein–Singapore.
-3. Vultr + Hetzner SSH keys are in the consoles. Execute needs **API paste or public IPs**. NUCLEUS (cellMembrane+biomeOS) on VPS; FOUNDATION stays LAN.
-4. Thymus `/senses#rain` is WHO/WHERE/WHY. CF tunnel is next **after a real `cf.dns` reroll** (exam fp still in vault). `ovh.ck` re-enroll before 2026-12-29.
+1. Four public VPS answer `:22` — VA `40.160.96.29` · FSN `2.28.141.35` · ATL `64.177.48.170` · NRT `202.182.107.135`.
+2. Coverage now: **8.2% of sphere**, 224° longitude, **south 0%**. Atlanta is a US arm 819 km from VA, not a new continent.
+3. Next VPS that open the south: **SYD · GRU · JNB**. LAN stays private.
+4. **This evening**: Cloudflare as backend (real `cf.dns` then tunnel — exam fp still in vault). Google Earth as external (public VPS KML only). `ovh.ck` re-enroll before 2026-12-29.
 
 ## Pickup
 

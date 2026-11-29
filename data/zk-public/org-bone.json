@@ -88,7 +88,7 @@
   "pocketbook": {
     "path": "/api/orgs",
     "handoff": "wateringHole/handoffs/POCKETBOOK_VPS_EARTH.md",
-    "next": ["Vultr+Hetzner API or public IPs to execute", "thymus WHO/WHERE/WHY on /senses#rain", "CF tunnel after cf.dns admit"]
+    "next": ["4 VPS :22 live · 8.2% sphere · south 0% until SYD GRU JNB", "evening Cloudflare backend after real cf.dns", "evening Google Earth external · public KML only"]
   },
   "collapse": [
     {"from": "protoKarya/ecoPrimals", "to": "https://github.com/ecoPrimals", "status": "ARCHIVE", "note": "that repo IS the org, not a nested dump"},

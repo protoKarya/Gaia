@@ -76,7 +76,7 @@
       '  <input type="text" id="ob-tri-input" class="ob-tri-input" value="///diamond.graphene.lens" spellcheck="false" title="Type any Gaia ///word.word.word or lat,lon and press Enter to lock globally">',
       '  <button type="button" class="ob-btn" id="ob-tri-go">Lock ///</button>',
       '  <select id="ob-beacon-sel" class="ob-beacon-sel" aria-label="Select Reality, π-Body, grapheneGate, or OSINT Geo-Beacon"></select>',
-      '  <a id="ob-ge-3d" class="ob-earth-link" href="https://earth.google.com/web/@42.7318,-84.5548,260a,520d,35y,0h,55t,0r" target="_blank" rel="noopener" title="Fly to exact 3D satellite &amp; building layer in Google Earth Web">🌍 Google Earth 3D ↗</a>',
+      '  <a id="ob-ge-3d" class="ob-earth-link" href="https://earth.google.com/web/@41.633,24.782,12000000a,0d,35y,0h,0t,0r" target="_blank" rel="noopener" title="Google Earth · public VPS triangle · LAN private">🌍 Google Earth public ↗</a>',
       '  <a id="ob-ge-sv" class="ob-earth-link sv" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=42.7318,-84.5548" target="_blank" rel="noopener" title="Drop straight into Google Street View infrastructure layer (streetlights, utility covers, storm drains, signage)">🛣️ Street View OSINT ↗</a>',
       '  <button type="button" class="ob-btn" id="ob-export-kml" title="Download KML layer of all π-Body Gates, grapheneGate, MSU Science, and 113K-edge OSINT Geo-Beacons for Google Earth Projects">📥 .KML → Google Earth</button>',
       '</div>',

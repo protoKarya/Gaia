@@ -65,9 +65,27 @@
   "triangle": {
     "vertices": ["golgiBody", "golgiHetzner", "golgiVultr"],
     "legs_km": [6800, 9134, 10895],
-    "spherical_excess_deg": 59.2,
+    "spherical_excess_deg": 59.3,
     "sphere_pct": 8.2,
-    "lon_span_deg": 217.3,
-    "note": "Americas–Europe–Asia belt. Triangle 8.2% of sphere. All three vertices SSH-live with golgiEntry. Atlanta is an extra US arm."
+    "lon_span_deg": 224.0,
+    "note": "Americas–Europe–Asia northern belt. 8.2% of sphere. Atlanta is an extra US arm 819 km from VA, not a new continent."
+  },
+  "ssh_22": { "golgiBody": true, "golgiHetzner": true, "golgiVultrAtl": true, "golgiVultr": true },
+  "coverage": {
+    "live": 4,
+    "sphere_pct": 8.2,
+    "lon_span_deg": 224.0,
+    "hemisphere": "north",
+    "south_pct": 0.0,
+    "gap": "entire southern hemisphere · Africa · South America · Australia"
+  },
+  "next": [
+    { "id": "SYD", "want": "Sydney", "lat": -33.87, "lon": 151.21, "why": "Australia + Pacific south · nearest live NRT 7826 km" },
+    { "id": "GRU", "want": "São Paulo", "lat": -23.55, "lon": -46.63, "why": "South America · nearest live ATL 7520 km" },
+    { "id": "JNB", "want": "Johannesburg", "lat": -26.20, "lon": 28.05, "why": "southern Africa · nearest live FSN 8665 km" }
+  ],
+  "evening": {
+    "cloudflare": "backend · admit real cf.dns then tunnelKeeper · exam fp still in vault",
+    "google_earth": "external · public VPS KML only · no LAN homestead"
   }
 }
