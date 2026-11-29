@@ -37,7 +37,7 @@
     const re = /ignition|feelings|investigation|equatorial|multiverse|null-port|yggdrasil|opens-eyes/;
     const pick = (list || []).filter((p) => re.test(p.name)).slice(0, 8);
     host.innerHTML = pick.map((p, i) =>
-      `<img data-ygg="${p.url}" src="${p.url}" alt="${p.title}" title="${p.title}" style="left:${10 + i * 10}%;top:${7 + (i % 2) * 12}%"/>`
+      `<img data-ygg="${p.url}" src="${p.url}" alt="${p.title}" title="${p.title}" style="left:${10 + i * 10}%;top:${46 + (i % 2) * 6}%"/>`
     ).join('');
   }
 
