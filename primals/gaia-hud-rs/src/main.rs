@@ -29,6 +29,7 @@ mod petal_human_face;
 mod pi_senses;
 mod petal_svg;
 mod petaltongue_live;
+mod py_fossils;
 mod qr_chromatic_svg;
 mod qr_matrix;
 mod rain_flow;

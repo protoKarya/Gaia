@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "eaten": true,
+  "organ": "hud-py-fossils",
+  "wave": "hud-py-redox-2026-11-29",
+  "depend": "gaia-hud-rs. No paramiko. No TEMP python. No LAN in git.",
+  "living": {
+    "deploy": "git push northgate/redox-living-mesh; eastGate PATH=$HOME/.cargo/bin cargo build --release; systemctl --user restart gaia-hud.service",
+    "atlas": "static/atlas-earth.json",
+    "doors": "zola_hugo_live::list_section_links + /api/resume doors",
+    "gate": "gate_thymus.rs",
+    "chiasm": "chiasm.rs",
+    "gis": "ouroboros + earth-amalgam.js",
+    "gpu": "gaia-gpu-watch SYSTEM + gpu_thermal.rs"
+  },
+  "plasmids": [
+    {"id": "eat-hud-east", "role": "sftp hud rs/js/css + cargo", "status": "FOSSIL"},
+    {"id": "build-hud-east", "role": "eastGate cargo --release + restart", "status": "FOSSIL"},
+    {"id": "find-cargo-east", "role": "locate $HOME/.cargo/bin", "status": "FOSSIL"},
+    {"id": "push-gate-pi", "role": "sftp gaia_gate.pi", "status": "FOSSIL-DO-NOT-RESTORE"},
+    {"id": "fix-gate-east", "role": "py_compile gate + unit status", "status": "FOSSIL"},
+    {"id": "make-atlas-earth", "role": "NE 110m → atlas-earth.json", "status": "FOSSIL-RECIPE"},
+    {"id": "deploy-atlas-east", "role": "sftp atlas json", "status": "FOSSIL"},
+    {"id": "deploy-earth2", "role": "sftp amalgam pass 2", "status": "FOSSIL"},
+    {"id": "deploy-earth3", "role": "sftp amalgam pass 3", "status": "FOSSIL"},
+    {"id": "deploy-resume", "role": "sftp resume.md + rust", "status": "FOSSIL"},
+    {"id": "deploy-phi", "role": "sftp resume-phi.js", "status": "FOSSIL"},
+    {"id": "deploy-phi3", "role": "sftp zola clip + phi", "status": "FOSSIL"},
+    {"id": "probe-doors", "role": "HTTP GET 25 public doors", "status": "FOSSIL-RECIPE"},
+    {"id": "hud-stereo-preview", "role": "python HUD preview + LAN table", "status": "FOSSIL-NOT-COPIED"}
+  ]
+}
