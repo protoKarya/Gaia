@@ -54,8 +54,8 @@
       try {
         const hole = await fetch('/api/wateringhole', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
         const neu = (!hole || !hole.ok) ? await fetch('/api/neutron', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})) : null;
-        const d = (hole && hole.ok) ? hole : { counts: { inbox: ((neu && neu.inbox) || []).length }, inbox: (neu && neu.inbox) || [], mesh: [], gut: [], handoffs: [] };
-        const pony = await fetch('/api/pony', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        const d = (hole && hole.ok) ? hole : { counts: { inbox: ((neu && neu.inbox) || []).length }, inbox: (neu && neu.inbox) || [], pony: (neu && neu.pony) || [], mesh: [], gut: [], handoffs: [] };
+        const pony = await fetch('/api/pony', { cache: 'no-store' }).then(r => r.ok && (r.headers.get('content-type')||'').includes('json') ? r.json() : null).catch(() => null);
         const c = d.counts || {};
         const peers = (pony && pony.peers) || [];
         const awake = peers.filter(p => p.pony_listen).map(p => p.id).join(',') || 'eastGate';

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "law": "Each LAN is an island. They meet on the public HUD prism and by proximity when a body is actually there. Never stitch islands into one homestead route.",
+  "bus": {
+    "awake": "LAN pony :8095 both-ways when that house is up",
+    "asleep": "WAN neutrino + HUD #watering on golgiSydney. The bus does not sleep.",
+    "face": "https://hud.primals.eco/senses#watering"
+  },
+  "islands": {
+    "lan1": { "where": "house copper / 10G spine", "role": "eastGate thymus · northGate heart", "proximity": "same building" },
+    "lan2": { "where": "other house fabric", "role": "separate broadcast domain", "proximity": "near lan1 only if a body walks it" },
+    "lan3": { "where": "later · MSU ICER or any campus/lab", "role": "FULL separate", "via": "WAN prism + proximity", "not": "a tunnel that merges ICER onto lan1 or lan2", "when": "a body is at ICER, ponies pour to HUD; homestead stays homestead" }
+  },
+  "wake_sleep": "Gates come and go. Presence is a bead with a timestamp. The VPS HUD holds the strand.",
+  "origin": "Cloudflare orange to golgiSydney :80. Homestead is never origin."
+}

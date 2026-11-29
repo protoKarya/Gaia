@@ -27,8 +27,9 @@ pub fn get(repo: &Path) -> String {
     let mut lines: Vec<String> = raw.lines().rev().take(40).map(redact).collect();
     lines.reverse();
     format!(
-        "{{\"ok\":true,\"thesis\":\"LIVE pony express · LAN gates message · pull-first · push-when-awake\",\
-\"bus\":\"/api/pony\",\"watering\":\"/senses#watering\",\"litho\":\"/ide\",\"count\":{},\"messages\":[{}]}}",
+        "{{\"ok\":true,\"thesis\":\"LIVE pony · LAN when awake · WAN prism when asleep · islands meet on HUD\",\
+\"bus\":\"/api/pony\",\"prism\":\"/api/neutron\",\"watering\":\"/senses#watering\",\"litho\":\"/ide\",\
+\"wake_sleep\":true,\"count\":{},\"messages\":[{}]}}",
         lines.len(),
         lines.join(",")
     )

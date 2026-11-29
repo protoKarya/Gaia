@@ -30,7 +30,8 @@ pub fn get(repo: &Path) -> String {
     let inbox = tail_json(repo, "inbox", 24);
     let wire = tail_json(repo, "wire", 24);
     let notes = tail_json(repo, "notes", 12);
-    format!("{{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"share\":true,\"inbox\":[{inbox}],\"wire\":[{wire}],\"notes\":[{notes}]}}")
+    let pony = tail_json(repo, "pony", 16);
+    format!("{{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"share\":true,\"wake_sleep\":true,\"inbox\":[{inbox}],\"wire\":[{wire}],\"notes\":[{notes}],\"pony\":[{pony}]}}")
 }
 
 pub fn post(repo: &Path, body: &str) -> String {
