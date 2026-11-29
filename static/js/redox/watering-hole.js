@@ -29,16 +29,23 @@
     if (timer) clearInterval(timer);
     el.innerHTML = `
       <div class="sn-box" style="border-color:#5eead455;margin-bottom:10px">
-        <h3><span>WATERING HOLE · ALL GATES' WORK</span>
+        <h3><span>WATERING HOLE · SHALLOW MIRROR · MESSAGE HERE</span>
           <span style="display:flex;gap:6px;flex-wrap:wrap">
             <a class="grx-vbtn active" href="/senses#watering">poll</a>
-            <a class="grx-vbtn" href="/wateringhole">hugo hole ↗</a>
-            <a class="grx-vbtn" href="/senses#mesh">mesh</a>
+            <a class="grx-vbtn" href="https://github.com/ecoPrimals/wateringHole" target="_blank" rel="noopener">DEEP POOL ↗</a>
+            <a class="grx-vbtn" href="/wateringhole">hugo well</a>
+            <a class="grx-vbtn" href="/ide">litho desk</a>
+            <a class="grx-vbtn" href="/senses#mesh">mesh say-hi</a>
             <button class="grx-vbtn" id="wh-refresh">refresh</button>
           </span>
         </h3>
-        <div class="sn-kv" style="color:#e0b45a">Alone is always harder than learning from others · overlapping work drinks here</div>
+        <div class="sn-kv" style="color:#e0b45a">SHALLOW = recent+active on the HUD · DEEP POOL = <a href="https://github.com/ecoPrimals/wateringHole" style="color:#5eead4">ecoPrimals/wateringHole</a> oasis on GitHub</div>
+        <div class="sn-kv">Alone is harder than learning from others · teams message here · litho desk is the work table</div>
         <div id="wh-counts" class="sn-kv" style="margin-top:6px">polling…</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <input id="wh-msg" placeholder="pour a message for all gates…" style="flex:1;min-width:200px;background:#050a14;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:6px 10px;font:12px monospace"/>
+          <button class="grx-vbtn active" id="wh-send">send → mesh</button>
+        </div>
       </div>
       <div id="wh-feed"></div>`;
 
@@ -61,6 +68,19 @@
       }
     }
     document.getElementById('wh-refresh').onclick = load;
+    document.getElementById('wh-send').onclick = async () => {
+      const inp = document.getElementById('wh-msg');
+      const msg = (inp && inp.value || '').trim();
+      if (!msg) return;
+      try {
+        await fetch('/api/mesh/crosstalk', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from_gate: 'eastGate', agent: 'wateringHole', to_gate: 'all-gates', topic: 'wateringHole', msg })
+        });
+        if (inp) inp.value = '';
+        load();
+      } catch (_) {}
+    };
     load();
     timer = setInterval(load, 20000);
   }

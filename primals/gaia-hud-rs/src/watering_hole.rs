@@ -45,9 +45,11 @@ pub fn build_watering_hole_json(repo: &Path) -> String {
     let hops = handoffs(repo, 8);
     let n = pony.len() + notes.len() + inbox.len() + mesh.len() + gut.len() + hops.len();
     format!(
-        "{{\"ok\":true,\"thesis\":\"wateringHole · poll ALL gates' work · alone is harder than learning from others\",\
-\"equation\":\"HUD wateringHole ≡ pony ∪ inbox ∪ mesh ∪ gut ∪ handoffs\",\
-\"faces\":{{\"hugo\":\"/wateringhole\",\"hud\":\"/senses#watering\",\"api\":\"/api/wateringhole\"}},\
+        "{{\"ok\":true,\"thesis\":\"alone is harder than learning from others\",\
+\"equation\":\"HUD=SHALLOW MIRROR · ecoPrimals/wateringHole=DEEP POOL OASIS\",\
+\"faces\":{{\"shallow\":\"https://hud.primals.eco/senses#watering\",\"litho\":\"https://hud.primals.eco/ide\",\
+\"api\":\"/api/wateringhole\",\"hugo\":\"/wateringhole\",\
+\"deep_pool\":\"https://github.com/ecoPrimals/wateringHole\"}},\
 \"counts\":{{\"pony\":{},\"notes\":{},\"inbox\":{},\"mesh\":{},\"gut\":{},\"handoffs\":{},\"total\":{}}},\
 \"pony\":[{}],\"notes\":[{}],\"inbox\":[{}],\"mesh\":[{}],\"gut\":[{}],\"handoffs\":[{}]}}",
         pony.len(), notes.len(), inbox.len(), mesh.len(), gut.len(), hops.len(), n,
