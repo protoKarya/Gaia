@@ -55,7 +55,7 @@
   "pocketbook": {
     "path": "/api/orgs",
     "handoff": "wateringHole/handoffs/POCKETBOOK_VPS_EARTH.md",
-    "next": ["VPS live in periplasm", "full Earth visible on #layers", "no pretty HTML in HUD"]
+    "next": ["first roll ceremony on eastGate loopback", "VPS + CF into librarian", "you go blind"]
   },
   "collapse": [
     {"from": "protoKarya/ecoPrimals", "to": "https://github.com/ecoPrimals", "status": "ARCHIVE", "note": "that repo IS the org, not a nested dump"},

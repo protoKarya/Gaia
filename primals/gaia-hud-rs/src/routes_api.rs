@@ -9,6 +9,7 @@ use crate::geodesic_atlas::build_geodesic_json;
 use crate::gut_sphincter::{build_gut_json, build_spine_rss};
 use crate::gis_gps_anchor::build_gis_anchor_json;
 use crate::json_min::{query_param, str_field};
+use crate::librarian_roll::{admit_roll, list_roll};
 use crate::litho_desks::build_litho_desks_json;
 use crate::mcp_agent::{handle_mcp, well_known_mcp};
 use crate::mesh_crosstalk::{build_gate_mesh_json, get_crosstalk_json, post_crosstalk_json};
@@ -62,10 +63,7 @@ pub fn dispatch_api(
         ("POST", "/api/mesh/crosstalk" | "/api/mesh/tasks") => Some((JSON, post_crosstalk_json(repo, body))),
         ("GET", "/api/bingocube/veil") => Some((JSON, build_veil_json(&qp("seed").unwrap_or_else(|| "house".into()), qf("x", 0.40), &qp("mode").unwrap_or_else(|| "fog".into())))),
         ("POST", "/api/voice/converse") => Some((JSON, handle_voice_converse(body))),
-        ("GET", "/api/anderson" | "/anderson.json") => {
-            let (hh, ch) = human_chorus_counts();
-            Some((JSON, build_anderson_json(repo, qf("theta", 28.0), qf("phi", 18.0), hh, ch)))
-        }
+        ("GET", "/api/anderson" | "/anderson.json") => { let (hh, ch) = human_chorus_counts(); Some((JSON, build_anderson_json(repo, qf("theta", 28.0), qf("phi", 18.0), hh, ch))) }
         ("GET", "/api/nestgate/corona" | "/api/corona") => Some((JSON, build_nestgate_corona_json(repo, qp("klein").is_some_and(|v| v == "1" || v == "true")))),
         ("GET", "/api/signal" | "/signal.json") => Some((JSON, build_atomic_signal_json())),
         ("GET", "/api/geodesic" | "/geodesic.json") => Some((JSON, build_geodesic_json(qf("ahead_hours", 0.0)))),
@@ -76,10 +74,9 @@ pub fn dispatch_api(
         }
         ("GET", "/api/vine/gossip" | "/api/gossip") => Some((JSON, query_all_senses_gossip())),
         ("GET", "/api/membrane/svg") => Some((SVG, render_hex_membrane_svg())),
-        ("GET", "/api/atlas/svg") => {
-            let (_, utc, slat, slon, _, _) = solar_coords();
-            Some((SVG, render_solar_atlas_svg(slat, slon, &utc)))
-        }
+        ("GET", "/api/atlas/svg") => { let (_, utc, slat, slon, _, _) = solar_coords(); Some((SVG, render_solar_atlas_svg(slat, slon, &utc))) }
+        ("GET", "/api/roll" | "/api/librarian") => Some((JSON, list_roll(repo))),
+        ("POST", "/api/roll" | "/api/librarian") => Some((JSON, admit_roll(repo, body, authed))),
         (_, "/api/vantage" | "/vantage") => {
             let m = qp("mode").or_else(|| str_field(body, "mode")).unwrap_or_else(|| "local".into());
             Some((JSON, build_vantage_json(repo, &m)))

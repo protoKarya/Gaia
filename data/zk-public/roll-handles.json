@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "schema": "gaia.librarian.references/v1",
+  "rule": "HUD CIS sees handles only. Material never git, never WAN, never this JSON.",
+  "handles": [
+    { "id": "cf.dns", "kind": "cloudflare", "scope": "primals.eco Zone DNS Edit + Cache Purge + SSL Read", "state": "awaiting" },
+    { "id": "vps.do", "kind": "digitalocean", "scope": "one droplet · periplasm + outer membrane", "state": "awaiting" },
+    { "id": "vps.ssh", "kind": "ssh", "scope": "ed25519 host · eastGate forge talks, VPS listens", "state": "awaiting" }
+  ],
+  "first_set": "loopback POST http://127.0.0.1:8095/api/roll · not hud.primals.eco",
+  "later": "paste a roll (handle=secret per line) or a screenshot on the inner desk — Gaia extracts, you go blind"
+}

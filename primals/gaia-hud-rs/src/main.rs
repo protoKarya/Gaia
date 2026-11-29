@@ -13,6 +13,7 @@ mod geodesic_atlas;
 mod gis_gps_anchor;
 mod http_srv;
 mod json_min;
+mod librarian_roll;
 mod living_organs;
 mod living_shells;
 mod litho_desks;
