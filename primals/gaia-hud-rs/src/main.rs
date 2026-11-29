@@ -26,6 +26,7 @@ mod mesh_crosstalk;
 mod neural_rpc;
 mod neutrino;
 mod org_bone;
+mod pony;
 mod petal_human_face;
 mod pi_senses;
 mod petal_svg;

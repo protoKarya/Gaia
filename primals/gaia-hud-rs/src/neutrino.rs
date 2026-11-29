@@ -63,5 +63,17 @@ pub fn post(repo: &Path, body: &str) -> String {
         }
         Err(_) => return "{\"ok\":false,\"error\":\"open\"}".into(),
     }
-    format!("{{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"channel\":\"{name}\"}}")
+    if name == "inbox" {
+        let p = dir.join("pony.jsonl");
+        let dual = format!(
+            "{{\"ts\":\"{t}\",\"author\":\"{}\",\"to\":\"all-gates\",\"body\":\"{}\",\"channel\":\"pony\"}}\n",
+            esc(&author), esc(&text)
+        );
+        if p.metadata().map(|m| m.len()).unwrap_or(0) <= CAP {
+            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&p) {
+                let _ = f.write_all(dual.as_bytes());
+            }
+        }
+    }
+    format!("{{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"channel\":\"{name}\",\"dual\":\"pony\"}}")
 }

@@ -51,9 +51,9 @@ pub fn build_watering_hole_json(repo: &Path) -> String {
     let n = pony_n + notes.len() + inbox.len() + mesh.len() + gut.len() + hops.len();
     format!(
         "{{\"ok\":true,\"thesis\":\"alone is harder than learning from others\",\
-\"equation\":\"HUD=SHALLOW MIRROR · ecoPrimals/wateringHole=DEEP POOL OASIS\",\
+\"equation\":\"#watering = northGate pool(/api/neutron) ∪ eastGate hole(/api/pony+/api/wateringhole) · GitHub=DEEP\",\
 \"faces\":{{\"shallow\":\"https://hud.primals.eco/senses#watering\",\"litho\":\"https://hud.primals.eco/ide\",\
-\"api\":\"/api/wateringhole\",\"hugo\":\"/wateringhole\",\
+\"api\":\"/api/wateringhole\",\"neutron\":\"/api/neutron\",\"pony\":\"/api/pony\",\"hugo\":\"/wateringhole\",\
 \"deep_pool\":\"https://github.com/ecoPrimals/wateringHole\"}},\
 \"counts\":{{\"pony\":{},\"notes\":{},\"inbox\":{},\"mesh\":{},\"gut\":{},\"handoffs\":{},\"total\":{}}},\
 \"pony\":[{}],\"notes\":[{}],\"inbox\":[{}],\"mesh\":[{}],\"gut\":[{}],\"handoffs\":[{}]}}",

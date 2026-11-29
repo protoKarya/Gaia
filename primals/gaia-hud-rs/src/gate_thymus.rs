@@ -34,6 +34,10 @@ pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'
         let payload = if method == "POST" { crate::neutrino::post(repo, body) } else { crate::neutrino::get(repo) };
         return Some((JSON, payload));
     }
+    if matches!(path, "/api/pony" | "/pony") {
+        let payload = if method == "POST" { crate::pony::post(repo, body) } else { crate::pony::get(repo) };
+        return Some((JSON, payload));
+    }
     if method != "GET" && method != "HEAD" {
         return None;
     }
