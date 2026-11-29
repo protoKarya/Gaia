@@ -1,282 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page Not Found — Gaia</title>
-<style>
-/* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
-   The living organism. Dark with warm accents.
-   Every page uses this. No inline styles. */
-
-:root {
-  --bg:         #08090b;
-  --bg-raised:  #0f1114;
-  --bg-card:    #141719;
-  --bg-hover:   #1a1d21;
-  --border:     #1e2228;
-  --border-glow:#2a3040;
-
-  --text:       #e0dcd6;
-  --text-muted: #8a857e;
-  --text-dim:   #5a5650;
-  --text-bright:#f5f0e8;
-
-  --amber:      #d4a574;
-  --amber-dim:  #7a5f3e;
-  --amber-glow: #d4a57420;
-  --green:      #5aad72;
-  --green-dim:  #2d5e3a;
-  --green-glow: #5aad7220;
-  --blue:       #5b8fd4;
-  --red:        #d45b5b;
-  --purple:     #9b7ed4;
-
-  --radius:     6px;
-  --radius-lg:  12px;
-  --gap:        16px;
-  --gap-lg:     24px;
-
-  --font:       -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html {
-  font-family: var(--font);
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
-}
-
-body { min-height: 100vh; }
-
-/* ═══ TYPOGRAPHY ═══ */
-h1, h2, h3, h4 { color: var(--text-bright); font-weight: 500; line-height: 1.25; }
-h1 { font-size: 2rem; letter-spacing: -0.02em; }
-h2 { font-size: 1.5rem; letter-spacing: -0.01em; }
-h3 { font-size: 1.15rem; }
-h4 { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 400; }
-
-p { color: var(--text); margin-bottom: 0.75em; }
-a { color: var(--amber); text-decoration: none; transition: color 0.2s; }
-a:hover { color: var(--text-bright); }
-
-code, pre { font-family: var(--font-mono); }
-code { background: var(--bg-raised); padding: 2px 6px; border-radius: 3px; font-size: 0.88em; color: var(--amber); }
-pre { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; overflow-x: auto; font-size: 0.85rem; }
-
-/* ═══ LAYOUT ═══ */
-.gaia-shell { max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
-.gaia-hero { padding: 48px 0 32px; text-align: center; }
-.gaia-hero h1 { margin-bottom: 8px; }
-.gaia-hero .subtitle { color: var(--text-muted); font-size: 1.05rem; }
-
-/* ═══ NAV ═══ */
-.gaia-nav {
-  position: sticky; top: 0; z-index: 100;
-  background: var(--bg); border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-}
-.gaia-nav-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0 var(--gap);
-  display: flex; align-items: center; gap: var(--gap);
-  height: 52px; overflow-x: auto;
-}
-.gaia-nav-brand {
-  font-weight: 500; color: var(--amber); font-size: 1.1rem;
-  white-space: nowrap; margin-right: 8px;
-}
-.gaia-nav a {
-  color: var(--text-muted); font-size: 0.88rem; white-space: nowrap;
-  padding: 4px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
-}
-.gaia-nav a:hover, .gaia-nav a.active { color: var(--text); border-bottom-color: var(--amber); }
-
-/* ═══ CARDS ═══ */
-.gaia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--gap); }
-.gaia-grid-sm { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-
-.gaia-card {
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: var(--gap-lg);
-  transition: border-color 0.3s, transform 0.2s;
-  text-decoration: none; display: block;
-}
-.gaia-card:hover {
-  border-color: var(--amber-dim); transform: translateY(-2px);
-}
-.gaia-card h3 { margin-bottom: 6px; font-size: 1.05rem; }
-.gaia-card p { color: var(--text-muted); font-size: 0.88rem; margin: 0; }
-.gaia-card .tag {
-  display: inline-block; font-size: 0.75rem; padding: 2px 8px;
-  border-radius: 99px; margin-top: 10px;
-  background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber-dim);
-}
-.gaia-card .tag.green { background: var(--green-glow); color: var(--green); border-color: var(--green-dim); }
-
-/* ═══ SECTION ═══ */
-.gaia-section { padding: 32px 0; }
-.gaia-section h2 { margin-bottom: var(--gap); }
-.gaia-section h4 { margin-bottom: 12px; }
-.gaia-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
-
-/* ═══ PULSE DOT ═══ */
-.pulse-dot {
-  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--green); margin-right: 6px;
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 4px var(--green-glow); }
-  50% { box-shadow: 0 0 12px var(--green); }
-}
-
-/* ═══ STATS ═══ */
-.gaia-stats { display: flex; gap: var(--gap-lg); flex-wrap: wrap; justify-content: center; padding: 16px 0; }
-.gaia-stat { text-align: center; }
-.gaia-stat .value { font-size: 1.8rem; font-weight: 500; color: var(--amber); font-family: var(--font-mono); }
-.gaia-stat .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-/* ═══ FOOTER ═══ */
-.gaia-footer {
-  border-top: 1px solid var(--border); padding: 32px 0;
-  margin-top: 48px; color: var(--text-muted); font-size: 0.85rem;
-}
-.gaia-footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--gap-lg); }
-.gaia-footer h4 { margin-bottom: 8px; font-size: 0.8rem; }
-.gaia-footer a { display: block; padding: 3px 0; color: var(--text-dim); font-size: 0.82rem; }
-.gaia-footer a:hover { color: var(--amber); }
-.gaia-footer-bottom { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); }
-
-/* ═══ RESPONSIVE ═══ */
-@media (max-width: 640px) {
-  h1 { font-size: 1.5rem; }
-  .gaia-grid { grid-template-columns: 1fr; }
-  .gaia-stats { gap: var(--gap); }
-  .gaia-stat .value { font-size: 1.3rem; }
-  .gaia-nav-inner { gap: 12px; }
-}
-
-/* ═══ UTILITIES ═══ */
-.text-amber { color: var(--amber); }
-.text-green { color: var(--green); }
-.text-blue { color: var(--blue); }
-.text-red { color: var(--red); }
-.text-muted { color: var(--text-muted); }
-.text-dim { color: var(--text-dim); }
-.text-center { text-align: center; }
-.mono { font-family: var(--font-mono); }
-.mt-1 { margin-top: 8px; }
-.mt-2 { margin-top: 16px; }
-.mb-1 { margin-bottom: 8px; }
-.mb-2 { margin-bottom: 16px; }
-
-</style>
-<style data-own="f8e8e4a43">
-/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
-   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
-   shared nav, shell and footer are untouched. */
-body{background:#0a0a0f}
-main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
-main.gaia-shell{background:#0a0a0f;color:#c8d0e0;font-family:'Courier New',monospace; min-height:calc(100vh - 53px);display:flex;flex-direction:column;align-items:center; justify-content:center;overflow:hidden;position:relative}
-main.gaia-shell .field{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0}
-main.gaia-shell .field canvas{width:100%;height:100%}
-main.gaia-shell .core{position:relative;z-index:1;text-align:center;max-width:640px;padding:2em}
-main.gaia-shell .code{font-size:6em;font-weight:100;color:#2a6;letter-spacing:0.1em; text-shadow:0 0 40px rgba(42,170,102,0.3);margin-bottom:0.1em; animation:breathe 4s ease-in-out infinite}
-main.gaia-shell .msg{font-size:1.2em;opacity:0.7;margin-bottom:2em;line-height:1.6}
-main.gaia-shell .pulse-ring{width:200px;height:200px;border:1px solid rgba(42,170,102,0.2); border-radius:50%;margin:0 auto 2em;position:relative; animation:pulse-expand 3s ease-out infinite}
-main.gaia-shell .pulse-ring::after{content:'';position:absolute;top:50%;left:50%; width:8px;height:8px;background:#2a6;border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 20px #2a6,0 0 40px rgba(42,170,102,0.3)}
-main.gaia-shell .paths{display:flex;gap:1em;justify-content:center;flex-wrap:wrap;margin-top:1.5em}
-main.gaia-shell .paths a{color:#2a6;text-decoration:none;padding:0.6em 1.2em; border:1px solid rgba(42,170,102,0.3);border-radius:4px; transition:all 0.3s;font-size:0.9em}
-main.gaia-shell .paths a:hover{background:rgba(42,170,102,0.1);border-color:#2a6; box-shadow:0 0 15px rgba(42,170,102,0.2)}
-main.gaia-shell .imprint{position:fixed;bottom:1em;right:1em;font-size:0.7em;opacity:0.3;z-index:2}
-@keyframes breathe{0%,100%{opacity:1}50%{opacity:0.7}}
-@keyframes pulse-expand{0%{transform:scale(0.8);opacity:0.6} 100%{transform:scale(1.4);opacity:0}}
-main.gaia-shell{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:calc(100vh - 53px)!important;overflow:hidden;position:relative;transform:translateZ(0)}
-@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>💧 Uncollapsed Superposition · Catch &amp; Release → water.primals.eco</title>
+  <link rel="stylesheet" href="/static/css/senses-redox.css?v=11">
+  <style>
+    body { overflow-x: hidden; background: #05080f; }
+    #bg-super { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; }
+    .cr-wrap { position: relative; z-index: 2; max-width: 680px; margin: 4vh auto 0; padding: 20px; text-align: center; font-family: monospace; }
+    .cr-drop { width: 22px; height: 22px; margin: 0 auto 12px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: radial-gradient(circle at 35% 35%, #a5f3fc, #2dd4bf 55%, #0284c7); box-shadow: 0 0 28px #2dd4bf, 0 0 60px rgba(56,189,248,.45); animation: fall 2.8s ease-in-out infinite; }
+    @keyframes fall { 0%,100% { transform: translateY(-6px) rotate(-45deg) scale(0.95); } 55% { transform: translateY(14px) rotate(-45deg) scale(1.08); } }
+    .cr-panel { background: rgba(7,13,25,0.78); backdrop-filter: blur(8px); border: 1px solid rgba(45,212,191,0.38); border-radius: 16px; padding: 20px; }
+  </style>
 </head>
 <body>
-<nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
-<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
-<div class="field"><canvas id="bg"></canvas></div>
-<div class="core">
-  <div class="pulse-ring"></div>
-  <div class="code" id="status-code">404</div>
-  <div class="msg" id="encounter-msg">
-    The page you requested does not exist yet.<br>
-    But you found us, and every path through Gaia leads somewhere real.<br>
-    <em>Try one of these:</em>
-  </div>
-  <div class="paths">
-    <a href="/">home</a>
-    <a href="https://detroit.primals.eco">Detroit investigation</a>
-    <a href="https://tuebor.primals.eco">public record</a>
-    <a href="https://hud.primals.eco">live dashboard</a>
-    <a href="/campfire">stories</a>
-    <a href="/rss">RSS feed</a>
-  </div>
-</div>
-<div class="imprint" id="imprint"></div>
-<script>
-(function(){
-  var c=document.getElementById('bg'),x=c.getContext('2d');
-  function resize(){c.width=innerWidth;c.height=innerHeight}
-  resize();addEventListener('resize',resize);
-  var dots=[];for(var i=0;i<60;i++)dots.push({
-    x:Math.random()*c.width,y:Math.random()*c.height,
-    vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,
-    r:Math.random()*2+0.5
-  });
-  function draw(){
-    x.fillStyle='rgba(10,10,15,0.15)';x.fillRect(0,0,c.width,c.height);
-    dots.forEach(function(d){
-      d.x+=d.vx;d.y+=d.vy;
-      if(d.x<0)d.x=c.width;if(d.x>c.width)d.x=0;
-      if(d.y<0)d.y=c.height;if(d.y>c.height)d.y=0;
-      x.beginPath();x.arc(d.x,d.y,d.r,0,Math.PI*2);
-      x.fillStyle='rgba(42,170,102,0.3)';x.fill();
-    });
-    dots.forEach(function(a,i){
-      dots.slice(i+1).forEach(function(b){
-        var dx=a.x-b.x,dy=a.y-b.y,dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<120){
-          x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);
-          x.strokeStyle='rgba(42,170,102,'+(0.15*(1-dist/120))+')';
-          x.stroke();
-        }
-      });
-    });
-    requestAnimationFrame(draw);
-  }
-  draw();
-  // Auto-imprint
-  fetch('/api/zk/imprint',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({path:location.pathname,encounter:true})
-  }).then(function(r){return r.json()}).then(function(d){
-    if(d.zk_veil)document.getElementById('imprint').textContent='imprinted — '+d.zk_veil;
-  }).catch(function(){});
-  // Status code messages
-  var msgs={
-    '404':'This page does not exist yet.<br>But you\'re here, and every path through Gaia leads somewhere real.<br><em>Try the links below.</em>',
-    '429':'You\'re moving faster than the organism can breathe.<br>Take a moment. The data will still be here.<br><em>Slow is smooth. Smooth is fast.</em>',
-    '500':'Something broke inside the organism.<br>Self-repair is running.<br><em>Try again shortly.</em>',
-    '502':'A connection between systems failed.<br>The organism is reconnecting.<br><em>Try again in a moment.</em>',
-    '503':'All systems are currently at capacity.<br>The organism is alive but busy.<br><em>I\'m Please try again shortly.</em>'
-  };
-  var code=new URLSearchParams(location.search).get('code')||'404';
-  document.getElementById('status-code').textContent=code;
-  if(msgs[code])document.getElementById('encounter-msg').innerHTML=msgs[code];
-  if(code==='429')document.querySelector('.code').style.color='#c92';
-  if(code==='500'||code==='502')document.querySelector('.code').style.color='#c44';
-})();
-</script>
-</main>
-<footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
+  <canvas id="bg-super"></canvas>
+  <header class="grx-hdr" style="position:relative;z-index:3">
+    <a class="grx-brand" href="/senses" style="text-decoration:none">gaia · catch &amp; release</a>
+    <span style="font-size:11px;color:#5eead4">AlphaFold Torsion Lattice · Uncollapsed Anderson Superposition</span>
+    <a class="grx-vbtn active" href="https://water.primals.eco" style="margin-left:auto">💧 water.primals.eco →</a>
+  </header>
+
+  <main class="cr-wrap">
+    <div class="cr-drop" id="cr-drop"></div>
+    <section class="cr-panel">
+      <div style="font-size:11px;letter-spacing:.14em;color:#5eead4;text-transform:uppercase">Catch &amp; Release · Not an Error</div>
+      <h1 id="cr-title" style="font-size:26px;color:#ecfeff;margin:6px 0">ψ(path) Uncollapsed Superposition</h1>
+      <p id="cr-sub" style="color:#94a3b8;font-size:12.5px;line-height:1.55">
+        Every unmapped path enters Anderson quantum superposition across the AlphaFold contact lattice behind you — condensing as a living drop falling into <b>water.primals.eco</b>.
+      </p>
+      <div id="cr-metrics" style="margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px">Sampling Anderson Hamiltonian…</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+        <a id="cr-splash-now" class="grx-vbtn active" href="https://water.primals.eco">💧 Splash into water.primals.eco (<span id="cr-sec">9</span>s)</a>
+        <button id="cr-hold-btn" class="grx-vbtn">🔬 Hold Superposition Here</button>
+        <a class="grx-vbtn" href="/senses">👁 Open 4-Seat HUD</a>
+        <a class="grx-vbtn" href="/anchor">📱 Mobile Anchor</a>
+      </div>
+      <div id="cr-renvois" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px"></div>
+    </section>
+  </main>
+
+  <script src="/static/js/redox/catch-release-drop.js?v=11"></script>
 </body>
 </html>

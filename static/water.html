@@ -460,7 +460,19 @@ section h2 { margin-bottom:var(--gap); font-size:1.4rem; }
     else if (/^https?:\/\/primals\.eco\/?$/.test(u)) a.setAttribute('href', '/');
   });
 })();
-fetch('/pulse').then(r=>r.json()).then(d=>{}).catch(()=>{});
+fetch('/pulse',{headers:{'Accept':'application/json'}}).then(r=>r.json()).then(d=>{}).catch(()=>{});
+(function(){
+  var dp = new URLSearchParams(location.search).get('drop');
+  if (dp) {
+    var h = document.querySelector('.hero');
+    if (h) {
+      var b = document.createElement('div');
+      b.style.cssText = 'max-width:680px;margin:0 auto 14px;padding:10px 16px;border-radius:999px;background:#07242c;border:1px solid #2dd4bf;color:#99f6e4;font:12px monospace';
+      b.textContent = '💧 Caught Uncollapsed Superposition Drop (' + dp + ') — condensed safely into the Water Lock.';
+      h.prepend(b);
+    }
+  }
+})();
 </script>
 </body>
 </html>

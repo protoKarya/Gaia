@@ -1,4 +1,4 @@
-﻿// helix-twist.js — twist each interlayer by 45°/π.
+// helix-twist.js — twist each interlayer by 45°/π.
 // Counter-rotating pairs stay straight. Same-direction pairs bend.
 // The organism is a HELIX with 45/π twist per layer.
 // Full turn = 360/(45/π) = 8π ≈ 25 layers. 11 epochs = ~158° = just past half-twist.
@@ -74,6 +74,7 @@
       // apply to all elements in this layer
       for (var j = 0; j < layer.elements.length; j++) {
         var el = layer.elements[j];
+        if (el.id === 'hud-null' || el.id === 'hud-null-orbit' || (el.closest && el.closest('#hud-centre, #hud-null'))) continue;
         var existing = el.style.transform || '';
 
         // don't override critical transforms, ADD to them

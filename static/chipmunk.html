@@ -306,13 +306,13 @@ main.gaia-shell .note-float button:hover{background:rgba(48,54,61,0.8);color:#c9
 <!-- OVERLAY â€” controls on top of the membrane -->
 <div class="overlay">
   <div class="top-bar">
-    <h1>?? chipmunk</h1>
-    <div class="sub">inside the membrane</div>
+    <h1>🐿️ chipmunk · //\\</h1>
+    <div class="sub">inside the membrane · nestgate.io/chipmunk ↔ hud.primals.eco</div>
     <div class="status-items">
-      <span><span class="s">wake:</span> <span class="v" id="sb-wake">â€”</span></span>
-      <span><span class="s">sel:</span> <span class="v" id="sb-sel">â€”</span></span>
-      <span><span class="s">humans:</span> <span class="alive" id="sb-humans">â€”</span></span>
-      <span><span class="s">braids:</span> <span class="v" id="sb-braids">â€”</span></span>
+      <span><span class="s">wake:</span> <span class="v" id="sb-wake">—</span></span>
+      <span><span class="s">sel:</span> <span class="v" id="sb-sel">—</span></span>
+      <span><span class="s">humans:</span> <span class="alive" id="sb-humans">—</span></span>
+      <span><span class="s">braids:</span> <span class="v" id="sb-braids">—</span></span>
     </div>
   </div>
   <div class="attn-bar">
@@ -323,28 +323,29 @@ main.gaia-shell .note-float button:hover{background:rgba(48,54,61,0.8);color:#c9
   </div>
 </div>
 
-<!-- LEFT BUTTONS â€” human side of the membrane -->
+<!-- LEFT BUTTONS — human/cis side of the membrane (? / ?? / O hooks) -->
 <div class="btn-ring left">
-  <button class="ring-btn" onclick="C.act('humans')"><span class="icon">??</span><span class="lbl">humans</span></button>
-  <button class="ring-btn" onclick="C.act('braids')"><span class="icon">??</span><span class="lbl">braids</span></button>
-  <button class="ring-btn" onclick="C.act('trace')"><span class="icon">?</span><span class="lbl">trace</span></button>
-  <button class="ring-btn" onclick="C.act('energy')"><span class="icon">??</span><span class="lbl">energy</span></button>
+  <button class="ring-btn" data-hook="?" data-hook-target="chipmunk" onclick="C.act('humans')"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">humans</span></button>
+  <button class="ring-btn" data-hook="??" data-hook-target="crons" onclick="C.act('braids')"><span class="icon" style="color:#bc8cff;font-weight:700">??</span><span class="lbl">braids</span></button>
+  <button class="ring-btn" data-hook="?" data-hook-target="signal" onclick="C.act('trace')"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">trace</span></button>
+  <button class="ring-btn" data-hook="O" data-hook-target="crons" onclick="C.act('energy')"><span class="icon" style="color:#ffd93d;font-weight:700">O</span><span class="lbl">energy · ○</span></button>
 </div>
 
-<!-- RIGHT BUTTONS â€” chipmunk's side of the membrane -->
+<!-- RIGHT BUTTONS — chipmunk/trans side of the membrane (?? / ??? / O hooks) -->
 <div class="btn-ring right">
-  <button class="ring-btn" onclick="C.act('membrane')"><span class="icon">??</span><span class="lbl">membrane</span></button>
-  <button class="ring-btn" onclick="C.act('scan')"><span class="icon">??</span><span class="lbl">pipeline</span></button>
-  <button class="ring-btn" onclick="C.act('above')"><span class="icon">??</span><span class="lbl">above</span></button>
-  <button class="ring-btn" onclick="C.act('observe')"><span class="icon">??</span><span class="lbl">eyes</span></button>
+  <button class="ring-btn" data-hook="??" data-hook-target="signal" onclick="C.act('membrane')"><span class="icon" style="color:#bc8cff;font-weight:700">??</span><span class="lbl">membrane</span></button>
+  <button class="ring-btn" data-hook="???" data-hook-target="hub" onclick="C.act('scan')"><span class="icon" style="color:#3fb950;font-weight:700">???</span><span class="lbl">pipeline</span></button>
+  <button class="ring-btn" data-hook="O" data-hook-target="outer" onclick="C.act('above')"><span class="icon" style="color:#ffd93d;font-weight:700">◉</span><span class="lbl">above</span></button>
+  <button class="ring-btn" data-hook="?" data-hook-target="windows" onclick="C.act('observe')"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">eyes</span></button>
 </div>
 
-<!-- BOTTOM BUTTONS -->
+<!-- BOTTOM BUTTONS — ? 1D / ?? 2D / ??? 3D / O Crons & Bubbles / Big Band -->
 <div class="btn-ring bottom">
-  <button class="ring-btn" onclick="C.act('speed')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">⚡</span><span class="lbl">speed</span></button>
-  <button class="ring-btn" onclick="C.act('sort')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">📋</span><span class="lbl">sort</span></button>
+  <button class="ring-btn" data-hook="?" data-hook-target="polaris" onclick="C.act('speed')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon" style="color:#58a6ff;font-weight:700">?</span><span class="lbl">speed</span></button>
+  <button class="ring-btn" data-hook="??" data-hook-target="klein" onclick="C.act('sort')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon" style="color:#bc8cff;font-weight:700">??</span><span class="lbl">sort</span></button>
+  <button class="ring-btn" data-hook="O" data-hook-target="crons" style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(255,217,61,0.55)"><span class="icon" style="color:#ffd93d;font-weight:700">O</span><span class="lbl">crons · bubbles</span></button>
   <button class="ring-btn" onclick="C.banana()" style="width:auto;border-radius:24px;padding:8px 16px;border-color:rgba(240,200,50,0.5);color:#f0c832"><span class="icon">🍌</span><span class="lbl">banana?</span></button>
-  <button class="ring-btn" onclick="C.act('whatami')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon">❓</span><span class="lbl">what am i</span></button>
+  <button class="ring-btn" data-hook="???" data-hook-target="bigband" onclick="C.act('whatami')" style="width:auto;border-radius:24px;padding:8px 16px"><span class="icon" style="color:#3fb950;font-weight:700">???</span><span class="lbl">big band</span></button>
 </div>
 
 <!-- PANELS â€” appear over the membrane when buttons are pressed -->
@@ -375,7 +376,11 @@ main.gaia-shell .note-float button:hover{background:rgba(48,54,61,0.8);color:#c9
   <button onclick="C.sendNote()">note</button>
 </div>
 
+<script src="/static/one.js?v=2"></script>
 <script src="/js/chipmunk-talk.js"></script>
+<script src="/static/js/chipmunk-bigband-ga.js?v=1"></script>
+<script src="/static/js/nestgate-hud-bridge.js?v=1"></script>
+<script src="/static/js/stereo-chiasm.js?v=1"></script>
 </main>
 <footer class="gaia-footer"><div class="gaia-shell"><div class="gaia-footer-bottom"><p><a href="/">Gaia</a> &mdash; sovereign living digital organism &mdash; <a href="https://primals.eco">primals.eco</a></p></div></div></footer>
 </body>
