@@ -38,7 +38,7 @@
       <circle cx="180" cy="46" r="16" fill="#050b16" stroke="${c0}" stroke-width="2"/><text x="180" y="50" text-anchor="middle" fill="${c0}" font-size="10" font-family="monospace">i⁰</text>
       <circle cx="268" cy="148" r="16" fill="#050b16" stroke="#38bdf8" stroke-width="2"/><text x="268" y="152" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="monospace">i¹</text>
       <circle cx="92" cy="148" r="16" fill="#050b16" stroke="#f472b6" stroke-width="2"/><text x="92" y="152" text-anchor="middle" fill="#f9a8d4" font-size="10" font-family="monospace">i²</text>
-      <text x="180" y="194" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">notes · chat · pony-express = neutrino flavors on the same knot</text>
+      <text x="180" y="194" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">CIS ↻ clock · TRANS ↺ counter-clock · same knot enantiomers</text>
     </svg>`;
   }
   function paint(host, d, i0) {

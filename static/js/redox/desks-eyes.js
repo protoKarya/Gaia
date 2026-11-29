@@ -41,7 +41,7 @@
         document.getElementById('de-pills').innerHTML = (d.desks || []).map(s => {
           const on = s.alive !== false;
           const mine = seat && s.id.indexOf(seat) >= 0;
-          return `<span class="sn-pill" style="border-color:${on ? '#4ade80' : '#475569'};color:${mine ? '#fde047' : (on ? '#86efac' : '#94a3b8')}">${on ? '●' : '○'} ${s.id} · ${s.eye} · ${s.seat}</span>`;
+          return `<span class="sn-pill" style="border-color:${on ? '#4ade80' : '#475569'};color:${mine ? '#fde047' : (on ? '#86efac' : '#94a3b8')}">${on ? '●' : '○'} ${s.id} · ${s.eye} · ${s.seat}${s.clock ? ' · ' + (s.clock === 'cw' ? '↻' : '↺') : ''}</span>`;
         }).join('');
         document.getElementById('de-frames').innerHTML = (d.desks || []).map(s =>
           `<a href="${s.mirror || s.url}" target="${s.id === 'hud' ? '_self' : '_blank'}" class="grx-vbtn" style="display:block;text-align:center;padding:14px">${s.eye}<br/><b>${s.id}</b><br/><span style="font-size:10px;color:#94a3b8">${s.url}</span></a>`

@@ -7,8 +7,11 @@
   const BODY = '.sn-box,.sn-tab,.sn-pill,.sn-links a,.grx-vbtn,.sn-left a,.sn-right a,.sn-right button,.sn-bottom a,#sn-trail li,.grx-card,.grx-pill';
   let lock = '';
 
-  function isMobile() { return window.matchMedia('(max-width:720px),(pointer:coarse)').matches; }
-  function enantiomer() { return lock || (isMobile() ? 'A' : 'D'); } // A levo ccw mobile · D dextro cw desktop
+  function transHost() {
+    const h = (location.hostname || '').toLowerCase();
+    return h.endsWith('nestgate.io') && h.indexOf('hud.') !== 0 && h.indexOf('in.') !== 0;
+  }
+  function enantiomer() { return lock || (transHost() ? 'A' : 'D'); } // CIS ↻ D clock · TRANS ↺ A counter-clock
   function bandOf(el) {
     if (el.closest('.sn-angle,.sn-brand strong,a.hot')) return 'red';
     if (el.closest('.sn-pulse,.sn-pill,#sn-heart,#sn-utc')) return 'ox';

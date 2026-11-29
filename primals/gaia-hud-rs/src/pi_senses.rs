@@ -29,9 +29,9 @@ pub fn build_pi_senses_json(repo: &Path) -> String {
     let svg = faces_svg(one);
     format!(
         "{{\"ok\":true,\"amalgam\":false,\"distinct\":true,\"pi\":{PI:.12},\"tau\":{tau:.12},\"one_over_pi\":{one:.12},\
-\"cis\":{{\"host\":\"hud.primals.eco\",\"role\":\"human face · living HUD · metagame of the crossing\"}},\
-\"trans\":{{\"host\":\"nestgate.io\",\"role\":\"Klein tube · organism body · not the HUD\"}},\
-\"cross\":\"gossip · rain · GIS · pulse\",\"metagame\":\"HUD\",\
+\"cis\":{{\"host\":\"hud.primals.eco\",\"clock\":\"cw\",\"en\":\"D\",\"role\":\"↻ clock · D dextro · human face · metagame\"}},\
+\"trans\":{{\"host\":\"nestgate.io\",\"clock\":\"ccw\",\"en\":\"A\",\"role\":\"↺ counter-clock · A levo · Klein tube · not the HUD\"}},\
+\"cross\":\"enantiomers · gossip · never iframe\",\"metagame\":\"HUD\",\
 \"utc\":\"{utc}\",\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72,\"subsolar\":{{\"lat\":{slat:.2},\"lon\":{slon:.2}}},\
 \"layers\":[{}],\"svg\":\"{}\",\"solar_svg\":\"{}\",\"geodesic\":{geo},\"gis\":{gis},\
 \"globes\":[\"solar-atlas\",\"geodesic-sphere\",\"nestgate-corona\",\"ouroboros-mercator\"],\
@@ -42,15 +42,17 @@ pub fn build_pi_senses_json(repo: &Path) -> String {
 
 fn faces_svg(one: f64) -> String {
     format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 216' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #38bdf866'>\
-<text x='12' y='16' fill='#7dd3fc' font-size='11' font-family='monospace' font-weight='bold'>DISTINCT · CIS hud.primals.eco  ×  TRANS nestgate.io  ·  METAGAME = HUD</text>\
+<text x='12' y='16' fill='#7dd3fc' font-size='11' font-family='monospace' font-weight='bold'>CIS ↻ CLOCK  ×  TRANS ↺ COUNTER-CLOCK  ·  enantiomers · METAGAME = HUD</text>\
 <circle cx='130' cy='118' r='58' fill='#082018' stroke='#4ade80' stroke-width='2'/>\
-<text x='130' y='114' text-anchor='middle' fill='#4ade80' font-size='12' font-family='monospace' font-weight='bold'>CIS</text>\
-<text x='130' y='130' text-anchor='middle' fill='#86efac' font-size='8' font-family='monospace'>hud.primals.eco</text>\
+<text x='130' y='108' text-anchor='middle' fill='#4ade80' font-size='12' font-family='monospace' font-weight='bold'>CIS ↻</text>\
+<text x='130' y='124' text-anchor='middle' fill='#86efac' font-size='8' font-family='monospace'>clock D dextro</text>\
+<text x='130' y='136' text-anchor='middle' fill='#86efac' font-size='8' font-family='monospace'>hud.primals.eco</text>\
 <text x='260' y='100' text-anchor='middle' fill='#fde047' font-size='18' font-family='monospace'>×</text>\
 <text x='260' y='118' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>METAGAME</text>\
 <text x='260' y='132' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>is the HUD</text>\
 <circle cx='390' cy='118' r='58' fill='#180818' stroke='#c084fc' stroke-width='2'/>\
-<text x='390' y='114' text-anchor='middle' fill='#e9d5ff' font-size='12' font-family='monospace' font-weight='bold'>TRANS</text>\
-<text x='390' y='130' text-anchor='middle' fill='#d8b4fe' font-size='8' font-family='monospace'>nestgate.io</text>\
-<text x='12' y='208' fill='#94a3b8' font-size='8.5' font-family='monospace'>1/π={one:.5} · they gossip · they do not merge · HUD plays the crossing</text></svg>")
+<text x='390' y='108' text-anchor='middle' fill='#e9d5ff' font-size='12' font-family='monospace' font-weight='bold'>TRANS ↺</text>\
+<text x='390' y='124' text-anchor='middle' fill='#d8b4fe' font-size='8' font-family='monospace'>counter-clock A levo</text>\
+<text x='390' y='136' text-anchor='middle' fill='#d8b4fe' font-size='8' font-family='monospace'>nestgate.io</text>\
+<text x='12' y='208' fill='#94a3b8' font-size='8.5' font-family='monospace'>1/π={one:.5} · same trefoil · opposite wind · gossip · never iframe</text></svg>")
 }

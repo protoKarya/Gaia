@@ -35,7 +35,7 @@
                 <a class="grx-vbtn ${who === 'trans' ? 'active' : ''}" href="https://${trans}/">TRANS ${trans}</a>
               </span>
             </h3>
-            <div class="sn-kv">DISTINCT systems · they cross-inform · they do not merge · <b>the HUD is the metagame of the crossing</b></div>
+            <div class="sn-kv">CIS ↻ clock D ⟷ TRANS ↺ counter-clock A · enantiomers of one trefoil · gossip · never iframe</div>
             <div class="sn-kv">${d.cis && d.cis.role} · ${d.trans && d.trans.role}</div>
             <div class="sn-kv" style="color:#fde047">${gossip}</div>
             <div>${d.svg || ''}</div>
