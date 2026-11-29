@@ -3,7 +3,7 @@
   "zone": "primals.eco",
   "edge": "cloudflare orange-cloud",
   "ssl": "flexible",
-  "why_flexible": "golgiSydney :443 is songbird federation. HUD origin is HTTP :80 dromedary. Homestead leftover names also answer :80.",
+  "why_flexible": "golgiSydney :443 is songbird federation. HUD origin is HTTP :80 dromedary.",
   "always_https": true,
   "origin_now": {
     "id": "golgiSydney",
@@ -11,14 +11,14 @@
     "dc": "syd1",
     "ip": "170.64.190.68",
     "port": 80,
-    "probe": "Host hud.primals.eco /healthz 200 · Host kevin.primals.eco /hire 200"
+    "probe": "CF anycast kevin/hire 200 · hud/healthz 200 · worker kevin-wallet-edge route removed"
   },
-  "names_cut": ["hud.primals.eco", "kevin.primals.eco", "primals.eco", "www.primals.eco"],
-  "leave_wildcard": "detroit tuebor clutch lansing git and other rooms stay on the wildcard until those plasmids stamp. Specific A records beat the wildcard.",
-  "not": ["nestgate.io", "homestead LAN", "homestead WAN GIS"],
+  "names_cut": ["hud.primals.eco", "kevin.primals.eco", "primals.eco", "www.primals.eco", "*.primals.eco"],
+  "wildcard": "orange A to golgiSydney :80. Leftover rooms drink the same plasmid. Homestead is not origin.",
+  "not": ["nestgate.io", "homestead LAN", "homestead WAN GIS", "kevin-wallet-edge intercept"],
   "later_faces": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr"],
-  "later_when": "same gaia-hud + dromedary :80 plasmid on each face, then add A records. No round-robin onto empty boxes.",
-  "homestead": "LAN thymus after cut. Never a Cloudflare origin.",
+  "later_when": "same gaia-hud + dromedary :80 plasmid on each face, then extra A records. No round-robin onto empty boxes.",
+  "homestead": "LAN thymus. Never a Cloudflare origin.",
   "handle": "cf.dns",
-  "state": "live · hud kevin apex www → golgiSydney orange · SSL flexible · wildcard leftover rooms homestead until stamp"
+  "state": "live · every A in primals.eco orange to golgiSydney :80 · SSL flexible · hire unblocked"
 }

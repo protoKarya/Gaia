@@ -116,7 +116,7 @@
     "link": "reverse door on golgiSydney loopback only · homestead ports off WAN"
   },
   "evening": {
-    "cloudflare": "live · hud kevin apex www orange to golgiSydney :80 · SSL flexible · cf.dns admitted 30d then rescope",
+    "cloudflare": "live · every A including wildcard orange to golgiSydney :80 · SSL flexible · kevin-wallet-edge route off · hire 200",
     "google_earth": "external · public VPS KML only · no LAN homestead"
   }
 }
