@@ -52,13 +52,20 @@
     async function load() {
       if (!document.body.contains(el)) { clearInterval(timer); return; }
       try {
-        const d = await fetch('/api/wateringhole', { cache: 'no-store' }).then(r => r.json());
+        const [d, pony] = await Promise.all([
+          fetch('/api/wateringhole', { cache: 'no-store' }).then(r => r.json()),
+          fetch('/api/pony', { cache: 'no-store' }).then(r => r.json()).catch(() => null),
+        ]);
         const c = d.counts || {};
+        const peers = (pony && pony.peers) || [];
+        const awake = peers.filter(p => p.pony_listen).map(p => p.id).join(',') || 'eastGate';
+        const asleep = peers.filter(p => !p.pony_listen).map(p => p.id).join(',') || '—';
         document.getElementById('wh-counts').textContent =
-          `pony ${c.pony || 0} · inbox ${c.inbox || 0} · mesh ${c.mesh || 0} · gut ${c.gut || 0} · handoffs ${c.handoffs || 0} · total ${c.total || 0}`;
+          `LIVE pony ${pony && pony.count || c.pony || 0} · inbox ${c.inbox || 0} · mesh ${c.mesh || 0} · gut ${c.gut || 0} · handoffs ${c.handoffs || 0} · awake [${awake}] · pull-wait [${asleep}]`;
+        const livePony = (pony && pony.messages) || [];
         const stream = []
+          .concat(livePony)
           .concat((d.inbox || []).map(x => typeof x === 'string' ? (() => { try { return JSON.parse(x); } catch (_) { return x; } })() : x))
-          .concat((d.pony || []).map(x => typeof x === 'string' ? (() => { try { return JSON.parse(x); } catch (_) { return x; } })() : x))
           .concat((d.mesh || []).map(x => typeof x === 'string' ? (() => { try { return JSON.parse(x); } catch (_) { return x; } })() : x))
           .concat(d.gut || [])
           .concat(d.handoffs || []);
@@ -73,9 +80,10 @@
       const msg = (inp && inp.value || '').trim();
       if (!msg) return;
       try {
-        await fetch('/api/mesh/crosstalk', {
+        // LIVE pony express on LAN — also pours mesh for the shallow mirror
+        await fetch('/api/pony', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ from_gate: 'eastGate', agent: 'wateringHole', to_gate: 'all-gates', topic: 'wateringHole', msg })
+          body: JSON.stringify({ author: 'eastGate', to: 'all-gates', body: msg })
         });
         if (inp) inp.value = '';
         load();

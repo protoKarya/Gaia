@@ -29,6 +29,7 @@ use crate::vantage::build_vantage_json;
 use crate::vine_gossip::query_all_senses_gossip;
 use crate::voice_petal::handle_voice_converse;
 use crate::watering_hole::build_watering_hole_json;
+use crate::pony_lan::{get_pony_json, post_pony_json};
 use std::collections::HashMap;
 use std::path::Path;
 use std::sync::Mutex;
@@ -94,6 +95,8 @@ pub fn dispatch_api(
             Some((SVG, render_vantage_svg(&m, alive, caps, 365, m == "out")))
         }
         ("GET", "/api/wateringhole" | "/api/watering-hole" | "/api/hole") => Some((JSON, build_watering_hole_json(repo))),
+        ("GET", "/api/pony" | "/api/pony-express" | "/pony-express") => Some((JSON, get_pony_json(repo))),
+        ("POST", "/api/pony" | "/api/pony-express" | "/pony-express") => Some((JSON, post_pony_json(repo, body, qp("relay").as_deref() == Some("1") || str_field(body, "relay").as_deref() == Some("true")))),
         ("GET", "/geo-beacons" | "/api/geo-beacons") => Some((JSON, format!("{{\"ok\":true,\"investigation_gis\":{},\"shadowcast\":{}}}", std::fs::read_to_string(repo.join("data/shadows/investigation-gis.json")).unwrap_or_else(|_| "{}".into()), std::fs::read_to_string(repo.join("data/shadows/shadowcast-reality.json")).unwrap_or_else(|_| "{}".into())))),
         ("GET", "/amoeba") => { let (_, utc, _, _, beats, breaths) = solar_coords(); Some((JSON, format!("{{\"temporal\":{{\"sexagesimal\":\"{utc}\",\"golden_phase\":0.618,\"active_cron_rings\":[\"R0\",\"R1\",\"R3\",\"R6\"]}},\"heart\":{{\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72}},\"visitors\":3}}"))) }
         _ => crate::gate_thymus::dispatch(method, path, repo),
