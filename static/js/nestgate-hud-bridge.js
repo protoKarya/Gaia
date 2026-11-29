@@ -13,6 +13,7 @@
     '/static/js/redox/round-term.js?v=23',
     '/static/js/redox/yggdrasil-tree.js?v=23',
     '/static/js/redox/layers-data.js?v=14',
+    '/static/js/redox/pi-windows.js?v=24',
     '/static/js/redox/styles.js?v=14',
     '/static/js/redox/url-anatomy.js?v=6',
     '/static/js/redox/neural-client.js?v=6',

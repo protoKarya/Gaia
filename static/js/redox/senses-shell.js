@@ -45,7 +45,8 @@
       return;
     }
     if (tab === 'layers' || tab === 'tube' || tab === 'atlas' || tab === 'globe' || tab === 'sphere' || tab === 'gis') {
-      stage.innerHTML = `<div id="sn-pi-globe"></div>`;
+      stage.innerHTML = `<div id="sn-pi-win"></div><div id="sn-pi-globe"></div>`;
+      if (window.GaiaPiWindows) window.GaiaPiWindows.mount(document.getElementById('sn-pi-win'));
       if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('sn-pi-globe'));
       return;
     }
