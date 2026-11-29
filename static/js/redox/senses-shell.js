@@ -71,8 +71,8 @@
     }
     if (tab === 'watering' || tab === 'water' || tab === 'pool' || tab === 'neutrino') {
       stage.innerHTML = `<div id="sn-water-mount"></div>`;
-      const go = () => window.GaiaWateringPool && window.GaiaWateringPool.mount(document.getElementById('sn-water-mount'));
-      if (window.GaiaWateringPool) go(); else setTimeout(go, 160);
+      const go = () => window.GaiaWateringHole && window.GaiaWateringHole.mount(document.getElementById('sn-water-mount'));
+      if (window.GaiaWateringHole) go(); else setTimeout(go, 160);
       return;
     }
     if (tab === 'chipmunk') {

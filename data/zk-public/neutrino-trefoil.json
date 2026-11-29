@@ -5,7 +5,7 @@
   "law": "one strand · three lobes · cannot unknot without cutting",
   "lobes": {
     "i0": { "desk": "desktop IDE", "neutrino": "notes", "channel": "/api/neutron", "file": "data/neutron/notes.jsonl", "role": "passed notes persist on the prism" },
-    "i1": { "desk": "browser HUD", "neutrino": "chat", "channel": "/api/neutron", "face": "/senses#watering", "file": "data/neutron/inbox.jsonl", "role": "shallow pool on the HUD · every gate GET/POST" },
+    "i1": { "desk": "browser HUD", "neutrino": "chat", "channel": "/api/wateringhole", "face": "/senses#watering", "file": "eastGate watering_hole.rs", "role": "shallow mirror · eastGate organ · neutron+mesh+pony pour" },
     "i2": { "desk": "mobile /anchor", "neutrino": "pony-express", "channel": "/api/neutron", "file": "data/neutron/pony-express.jsonl", "role": "smtp + mesh beads on the prism" }
   },
   "eaten_from_eastgate": [

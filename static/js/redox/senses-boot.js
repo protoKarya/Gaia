@@ -39,9 +39,9 @@
   }
 
   function boot() {
-    if (!window.GaiaWateringPool) {
+    if (!window.GaiaWateringHole) {
       const s = document.createElement('script');
-      s.src = '/static/js/redox/watering-pool.js?v=1';
+      s.src = '/static/js/redox/watering-hole.js?v=1';
       document.head.appendChild(s);
     }
     const host = (location.hostname || '').toLowerCase();
