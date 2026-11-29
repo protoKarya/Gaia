@@ -8,7 +8,7 @@ const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw �
 
 fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
     let mut sc = String::from("<script src='/static/js/redox/gpu-thermal.js?v=1'></script>");
-    for s in scripts { sc.push_str(&format!("<script src='{s}?v=57'></script>")); }
+    for s in scripts { sc.push_str(&format!("<script src='{s}?v=58'></script>")); }
     let (face, fold, chrome) = if trans {
         ("trans", "", format!("<header class='sn-top' data-stereo='A'><div class='sn-brand'><strong>{}</strong><nav class='sn-links'><a href='/'>⬆ tube</a><a href='https://hud.primals.eco/senses'>HUD ↗</a></nav></div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-utc'>LIVE</span></div></header>", brand, pill))
     } else {
