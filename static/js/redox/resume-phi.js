@@ -24,7 +24,7 @@ html[data-face=human] #gaia-petal-mic,.sn-horizon{display:none!important}
     document.head.appendChild(s);
   }
   function cards(art) {
-    const names = ['Hire / funding', 'Yellowstone', 'Education', 'Technical Experience', 'Other Experience', 'Projects', 'Skills', 'Work doors'];
+    const names = ['Who', 'Where', 'What', 'Why', 'Yellowstone', 'Hire / funding', 'Education', 'Technical Experience', 'Other Experience', 'Projects', 'Skills', 'Work doors'];
     [...art.children].forEach((n) => {
       const t = (n.textContent || '').trim();
       if (n.tagName === 'P' && names.includes(t)) { const h = document.createElement('h2'); h.textContent = t; n.replaceWith(h); }

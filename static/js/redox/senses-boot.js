@@ -50,7 +50,7 @@
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h) || /\/(gonzales|ltee|anderson-lab)/.test(location.pathname)) st.tab = 'anderson';
     else if (['membrane', 'vps', 'periplasm', 'pocketbook', 'diderm'].includes(h) || /\/(neural|neural-api)/.test(location.pathname)) st.tab = 'membrane';
     else if (['research', 'gonzales', 'ltee'].includes(h)) st.tab = 'research';
-    else if (host.startsWith('kevin.') || ['resume', 'cv', 'hire', 'me'].includes(h) || /\/(resume|cv|hire)/.test(location.pathname)) st.tab = 'resume';
+    else if (['resume', 'cv', 'hire'].includes(h) || /\/(resume|cv|hire)/.test(location.pathname)) st.tab = 'resume';
     else if (['chipmunk', 'bigband'].includes(h) || /\/chipmunk/.test(location.pathname)) st.tab = 'chipmunk';
 
     document.addEventListener('click', (ev) => {

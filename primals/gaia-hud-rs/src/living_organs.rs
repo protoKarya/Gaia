@@ -12,7 +12,7 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         if host.starts_with("water.") { return "water"; }
         if host.starts_with("hypothesis.") { return "hypothesis"; }
         if host.starts_with("signal.") { return "signal"; }
-        if host.starts_with("kevin.") { return "resume"; }
+        if host.starts_with("kevin.") { return "me"; }
         if host.starts_with("gallery.") || host.starts_with("art.") { return "paintings"; }
         if host.starts_with("library.") { return "alexandria"; }
         if host == "out.nestgate.io" { return "nestgate"; }
