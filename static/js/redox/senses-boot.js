@@ -39,11 +39,11 @@
   }
 
   function boot() {
-    if (!window.GaiaWateringHole) {
-      const s = document.createElement('script');
-      s.src = '/static/js/redox/watering-hole.js?v=1';
-      document.head.appendChild(s);
-    }
+    ['watering-hole.js', 'talos-maze.js'].forEach((src) => {
+      if (!document.querySelector('script[src*="' + src + '"]')) {
+        const s = document.createElement('script'); s.src = '/static/js/redox/' + src + '?v=1'; document.head.appendChild(s);
+      }
+    });
     const host = (location.hostname || '').toLowerCase();
     const h = (location.hash || '').replace('#', '').toLowerCase();
     if (['ouroboros', 'mercator', 'matrix', 'hubble', 'nadir', 'earth', 'gis', 'gps', 'map', 'sky', 'yellowstone', 'ynp', 'mammoth', 'bison'].includes(h)) st.tab = 'ouroboros';
@@ -51,6 +51,7 @@
     else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi', 'earth', 'null', 'soft', 'hard', 'perm', 'windows'].includes(h) || /\/(globe|sphere|earth|outer-face)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
     else if (['mesh', 'crosstalk', 'spore', 'ide', 'code'].includes(h) || /\/(ide|code|gaia-ide)/.test(location.pathname)) st.tab = 'mesh';
+    else if (['maze', 'talos', 'minotaur', 'labyrinth', 'bingo', 'chase', 'tracer'].includes(h) || /\/(talos|minotaur|maze)/.test(location.pathname)) st.tab = 'maze';
     else if (['watering', 'pool', 'neutrino', 'neutron', 'pony'].includes(h)) st.tab = 'watering';
     else if (['rain', 'thymus', 'drops'].includes(h)) st.tab = 'rain';
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h) || /\/(gonzales|ltee|anderson-lab)/.test(location.pathname)) st.tab = 'anderson';
@@ -72,6 +73,7 @@
       const hh = (location.hash || '').replace('#', '').toLowerCase();
       if (['resume', 'cv', 'me'].includes(hh)) show('resume');
       else if (['anderson', 'sporeprint', 'rebalance'].includes(hh)) show('anderson');
+      else if (['maze', 'talos', 'minotaur', 'labyrinth'].includes(hh)) show('maze');
       else if (['watering', 'pool', 'neutrino', 'neutron'].includes(hh)) show('watering');
       else if (['rain', 'thymus', 'drops'].includes(hh)) show('rain');
     });

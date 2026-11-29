@@ -41,6 +41,9 @@ pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'
     if method != "GET" && method != "HEAD" {
         return None;
     }
+    if path.starts_with("/api/talos") || path.starts_with("/api/maze") || path.starts_with("/api/minotaur") {
+        return Some((JSON, crate::talos_maze::json(path)));
+    }
     match path {
         "/healthz" | "/ready" | "/status" => Some((JSON, "{\"ok\":true,\"gate\":\"gaia-hud\",\"stack\":\"biomeOS\"}".into())),
         "/pulse" | "/api/pulse" | "/clock" | "/cron" | "/rings" | "/temporal" => Some((JSON, pulse())),

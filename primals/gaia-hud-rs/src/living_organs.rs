@@ -46,6 +46,7 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         "desk" | "desks" | "gaia-ide" | "ide" | "code" | "globe" | "sphere" | "earth" | "senses-globe" => "senses",
         "chromatic" | "lan-map" => "chromatic-gis",
         "bingo" | "trust" => "bingo-trust",
+        "talos" | "minotaur" | "maze" | "labyrinth" | "bingo-maze" => "senses",
         "michigan-map" => "tuebor-map",
         "term" | "console" => "terminal",
         other => other,

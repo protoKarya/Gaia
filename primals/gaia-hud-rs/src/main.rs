@@ -41,6 +41,7 @@ mod senses_world;
 mod skunky_ingest;
 mod sky_corona_svg;
 mod spectrum_guidestone;
+mod talos_maze;
 mod static_fs;
 mod vantage;
 mod vine_gossip;

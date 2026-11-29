@@ -69,6 +69,12 @@
       if (window.GaiaResumeTrace) window.GaiaResumeTrace.mount(document.getElementById('sn-resume-mount'));
       return;
     }
+    if (tab === 'maze' || tab === 'talos' || tab === 'minotaur' || tab === 'labyrinth' || tab === 'bingo') {
+      stage.innerHTML = `<div id="sn-maze-mount"></div>`;
+      const go = () => window.GaiaTalosMaze && window.GaiaTalosMaze.mount(document.getElementById('sn-maze-mount'));
+      if (window.GaiaTalosMaze) go(); else setTimeout(go, 160);
+      return;
+    }
     if (tab === 'watering' || tab === 'water' || tab === 'pool' || tab === 'neutrino') {
       stage.innerHTML = `<div id="sn-water-mount"></div>`;
       const go = () => window.GaiaWateringHole && window.GaiaWateringHole.mount(document.getElementById('sn-water-mount'));
