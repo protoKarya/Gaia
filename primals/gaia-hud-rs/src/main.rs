@@ -30,6 +30,7 @@ mod routes_api;
 mod senses_world;
 mod skunky_ingest;
 mod sky_corona_svg;
+mod spectrum_guidestone;
 mod static_fs;
 mod vantage;
 mod vine_gossip;

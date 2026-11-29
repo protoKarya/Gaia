@@ -9,6 +9,13 @@
   --cyan: #2dd4bf;
   --gold: #fde047;
   --violet: #c084fc;
+  /* Reinjected from /api/spectrum · 365 ectoderm → concepts → HUD light */
+  --band-red: #f87171;
+  --band-ox: #fb923c;
+  --band-green: #4ade80;
+  --band-blue: #60a5fa;
+  --band-violet: #c084fc;
+  --sun-song: #fb923c; /* WHAT COLOR IS THE SONG OF THE SUN? gold-amber OX · G2 · 72 BPM */
 }
 * { box-sizing: border-box; }
 html, body {

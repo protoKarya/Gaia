@@ -31,7 +31,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <button class='sn-tab' data-tab='atlas'>🌍 solar · atlas</button><button class='sn-tab' data-tab='research'>🔬 research</button>\
 <button class='sn-tab' data-tab='resume'>📄 resume</button><button class='sn-tab' data-tab='chipmunk'>🐿️ chipmunk</button></div>\
 <section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(
             "nestgate.io — Sovereign Klein Surface, 8-Layer Body & Live petalTongue",
@@ -70,7 +70,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "<script>window.addEventListener('DOMContentLoaded',()=>{window.GaiaEctodermSkin&&window.GaiaEctodermSkin.mount(document.getElementById('ectoderm-full-gallery'));});</script>",
             "🎨 GAIA ECTODERM · 365 PAINTINGS", "🖼️ 324+26+15 = 365 Unified",
             "<main class='sn-wrap'><section id='ectoderm-full-gallery'></section></main>",
-            &["/static/js/stereo-chiasm.js", "/static/js/redox/ectoderm-lightbox.js", "/static/js/redox/ectoderm-skin.js"],
+            &["/static/js/stereo-chiasm.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/ectoderm-lightbox.js", "/static/js/redox/ectoderm-skin.js"],
         )),
         "anchor" | "pair" | "left-eye" | "iphone" | "pixel" => Some(doc_wrap(
             "📱 Gaia Mobile Anchor · Outer→In Stereo Lock (Pixel & iPhone)", "", "📱 GAIA ANCHOR · LEFT EYE", "🌈 Outer→In Walk",

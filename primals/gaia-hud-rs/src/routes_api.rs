@@ -19,6 +19,7 @@ use crate::renvois_archive::build_renvois_json;
 use crate::senses_world::{build_senses_json, render_solar_atlas_svg, solar_coords};
 use crate::skunky_ingest::{human_chorus_counts, render_hex_membrane_svg};
 use crate::sky_corona_svg::build_nestgate_corona_json;
+use crate::spectrum_guidestone::build_spectrum_json;
 use crate::vantage::build_vantage_json;
 use crate::vine_gossip::query_all_senses_gossip;
 use crate::voice_petal::handle_voice_converse;
@@ -74,6 +75,7 @@ pub fn dispatch_api(
             Some((JSON, build_vantage_json(repo, &m)))
         }
         ("GET", "/api/paintings" | "/paintings.json") => Some((JSON, eat_all_paintings(repo, &qp("band").unwrap_or_else(|| "all".into()), &qp("q").unwrap_or_default()))),
+        ("GET", "/api/spectrum" | "/api/guidestones" | "/spectrum.json") => Some((JSON, build_spectrum_json(repo))),
         ("GET", "/api/neural/status") => Some((JSON, build_vantage_json(repo, "in"))),
         ("POST", "/api/neural/rpc") => Some((JSON, call_neural(repo, &str_field(body, "method").unwrap_or_else(|| "health.check".into()), "{}"))),
         ("GET", "/api/petaltongue/svg") => {

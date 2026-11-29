@@ -37,7 +37,8 @@
       return;
     }
     if (tab === 'ectoderm') {
-      stage.innerHTML = `<div id="sn-ectoderm-mount"></div>`;
+      stage.innerHTML = `<div id="sn-spectrum-mount"></div><div id="sn-ectoderm-mount"></div>`;
+      if (window.GaiaSpectrum) window.GaiaSpectrum.mount(document.getElementById('sn-spectrum-mount'));
       if (window.GaiaEctodermSkin) window.GaiaEctodermSkin.mount(document.getElementById('sn-ectoderm-mount'));
       return;
     }
