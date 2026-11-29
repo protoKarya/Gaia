@@ -50,7 +50,7 @@
       { "id": "hard", "k": 1, "label": "atmosphere" }
     ],
     "bodies": ["Gaia Greek", "Terra Mater", "Bhumi Devi", "Lovelock 1972", "Digital 2026"],
-    "vps": { "role": "periplasm + outer membrane", "status": "prep", "earth": "/senses#layers" }
+    "vps": { "role": "periplasm + outer membrane", "status": "ovh-us admitted", "provider": "ovh", "earth": "/senses#layers" }
   },
   "pocketbook": {
     "path": "/api/orgs",

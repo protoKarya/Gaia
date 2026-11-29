@@ -14,6 +14,7 @@ fn fp(s: &str) -> String {
 fn env_name(kind: &str, handle: &str) -> &'static str {
     let x = format!("{kind} {handle}").to_ascii_lowercase();
     if x.contains("ssh") { "SSH_HOST_KEY" }
+    else if x.contains("ovh") { if x.contains(".as") || x.contains("secret") { "OVH_APPLICATION_SECRET" } else if x.contains(".ck") || x.contains("consumer") { "OVH_CONSUMER_KEY" } else { "OVH_APPLICATION_KEY" } }
     else if x.contains("cloud") || x.contains("cf") { "CF_API_TOKEN" }
     else if x.contains("ocean") || x.contains("dop") || x.contains(".do") { "DIGITALOCEAN_TOKEN" }
     else { "GAIA_ROLL_SECRET" }
@@ -52,6 +53,9 @@ fn guess(line: &str) -> Option<(String, String)> {
         if m.len() >= 12 {
             let hl = h.to_ascii_lowercase();
             if hl.contains("cloudflare") || hl.contains("api token") || hl == "cf.dns" { return Some(("cf.dns".into(), m.into())); }
+            if hl.contains("application key") || hl == "ovh.ak" { return Some(("ovh.ak".into(), m.into())); }
+            if hl.contains("application secret") || hl == "ovh.as" { return Some(("ovh.as".into(), m.into())); }
+            if hl.contains("consumer key") || hl == "ovh.ck" { return Some(("ovh.ck".into(), m.into())); }
             if hl.contains("digital") || hl.contains("droplet") || hl == "vps.do" || hl.ends_with(".do") { return Some(("vps.do".into(), m.into())); }
             if !h.contains(' ') { return Some((h.into(), m.into())); }
         }
@@ -71,12 +75,17 @@ fn ingest_blob(repo: &Path, blob: &str) -> String {
             out.push(write_one(repo, "vps.ssh", "ssh", blob[a..a + e + n].trim()));
         }
     }
-    let mut pem = false;
+    let mut pem = false; let mut pending: Option<&'static str> = None;
     for line in blob.lines() {
         if line.contains("BEGIN ") { pem = true; continue; }
         if line.contains("END ") { pem = false; continue; }
         if pem { continue; }
-        if let Some((h, m)) = guess(line) { out.push(write_one(repo, &h, "roll", &m)); }
+        let hl = line.trim().to_ascii_lowercase();
+        pending = match hl.as_str() {
+            "application key" => Some("ovh.ak"), "application secret" => Some("ovh.as"), "consumer key" => Some("ovh.ck"),
+            _ => { if let Some(h) = pending { out.push(write_one(repo, h, "ovh", line.trim())); None } else { if let Some((h, m)) = guess(line) { out.push(write_one(repo, &h, "roll", &m)); } pending }
+            }
+        };
     }
     format!("{{\"ok\":true,\"ingested\":[{}]}}", out.join(","))
 }

@@ -3,8 +3,11 @@
   "schema": "gaia.librarian.references/v1",
   "rule": "HUD CIS sees handles only. Material never git, never WAN, never this JSON.",
   "handles": [
-    { "id": "cf.dns", "kind": "cloudflare", "scope": "primals.eco Zone DNS Edit + Cache Purge + SSL Read", "state": "awaiting" },
-    { "id": "vps.do", "kind": "digitalocean", "scope": "one droplet · periplasm + outer membrane", "state": "awaiting" },
+    { "id": "ovh.ak", "kind": "ovh", "scope": "application key · 2 VPS periplasm", "state": "awaiting" },
+    { "id": "ovh.as", "kind": "ovh", "scope": "application secret", "state": "awaiting" },
+    { "id": "ovh.ck", "kind": "ovh", "scope": "consumer key", "state": "awaiting" },
+    { "id": "cf.dns", "kind": "cloudflare", "scope": "primals.eco long-term DNS+cache+ssl", "state": "awaiting" },
+    { "id": "vps.do", "kind": "digitalocean", "scope": "optional · not first VPS", "state": "awaiting" },
     { "id": "vps.ssh", "kind": "ssh", "scope": "ed25519 host · eastGate forge talks, VPS listens", "state": "awaiting" }
   ],
   "first_set": "hand Cursor/Berry the paste or screenshot · MCP gaia_admit_roll",
