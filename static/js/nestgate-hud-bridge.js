@@ -6,7 +6,8 @@
   const MODULES = [
     '/static/one.js?v=14',
     '/static/js/redox/bus.js?v=14',
-    '/static/js/redox/hooks.js?v=14',
+    '/static/js/redox/hooks.js?v=15',
+    '/static/js/redox/desk-io.js?v=1',
     '/static/js/redox/nest-trail.js?v=15',
     '/static/js/redox/cross-fade.js?v=17',
     '/static/js/redox/text-mass.js?v=20',

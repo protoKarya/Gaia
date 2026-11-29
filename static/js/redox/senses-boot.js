@@ -40,7 +40,7 @@
 
   function boot() {
     const h = (location.hash || '').replace('#', '').toLowerCase();
-    if (['ouroboros', 'mercator', 'matrix', 'hubble', 'nadir', 'earth'].includes(h)) st.tab = 'ouroboros';
+    if (['ouroboros', 'mercator', 'matrix', 'hubble', 'nadir', 'earth', 'gis', 'gps', 'map', 'sky'].includes(h)) st.tab = 'ouroboros';
     else if (['ectoderm', 'paintings', 'art', 'ygg', 'yggdrasil', 'tree', 'ignition'].includes(h)) st.tab = 'ectoderm';
     else if (['layers', 'tube', 'atlas', 'globe', 'sphere', 'gis', 'pi', 'earth', 'null', 'soft', 'hard', 'perm', 'windows'].includes(h) || /\/(globe|sphere|earth|outer-face)/.test(location.pathname)) st.tab = 'layers';
     else if (['desks', 'desk', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
@@ -62,7 +62,11 @@
       if (ev.target.closest('[data-skunky-pulse]')) refresh(true);
     });
     setTimeout(syncVisibility, 60);
-    setTimeout(() => { if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator'); }, 220);
+    setTimeout(() => {
+      if (window.hudOne) window.hudOne.show('ouroboros');
+      if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator');
+      if (window.GaiaGisHud) window.GaiaGisHud.zoomGis('world');
+    }, 220);
     refresh(false);
     setInterval(() => refresh(false), 5000);
   }

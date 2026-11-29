@@ -18,7 +18,7 @@
             <span style="font-size:10px;color:#94a3b8;margin-left:8px">Vantage: <b>${s.vantage.toUpperCase()}</b> · ${s.klein ? 'Klein-Inverted' : 'Upright Plumb'}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:4px">
-            <button class="grx-mini-btn ${s.hooks.q1 ? 'on' : ''}" data-hk="?">? 1D signal</button>
+            <button class="grx-mini-btn ${s.hooks.q1 ? 'on' : ''}" data-hk="?">? SPACE random</button>
             <button class="grx-mini-btn ${s.hooks.q2 ? 'on' : ''}" data-hk="??">?? 2D klein</button>
             <button class="grx-mini-btn ${s.hooks.q3 ? 'on' : ''}" data-hk="???">??? 3D coexist</button>
             <button class="grx-mini-btn" data-hk="O">O cron</button>

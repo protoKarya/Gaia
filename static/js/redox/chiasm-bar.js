@@ -81,7 +81,7 @@
       <button class="grx-mini-btn ${vm === 'fog' ? 'on' : ''}" data-veil="fog">🌫️ Fog</button>
       <button class="grx-mini-btn ${vm === 'spotlight' ? 'on' : ''}" data-veil="spotlight">🔦 Spotlight</button>
       <button class="grx-mini-btn" data-qr="1">🌈 QR</button>
-      <button class="grx-mini-btn ${Bus && Bus.state.hooks.q1 ? 'on' : ''}" data-hk="?">?</button>
+      <button class="grx-mini-btn ${Bus && Bus.state.hooks.q1 ? 'on' : ''}" data-hk="?" title="SPACE = ? random hook">?</button>
       <button class="grx-mini-btn ${Bus && Bus.state.hooks.q2 ? 'on' : ''}" data-hk="??">??</button>
       <button class="grx-mini-btn ${Bus && Bus.state.hooks.q3 ? 'on' : ''}" data-hk="???">???</button>
       <button class="grx-mini-btn" data-hk="O">O</button>`;

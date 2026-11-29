@@ -119,8 +119,10 @@
     osintStats: { total_nodes: 12817, total_edges: 113552 },
     hoverCell: null,       // { row, col }
     mercZoom: 1.0,
-    mercCenterLon: 20,     // Hubble nadir · VA–FSN–Tokyo belt centered on the public triangle
+    mercCenterLon: 20,     // GIS/GPS HUD · VA–FSN–Tokyo public triangle
     mercCenterY: 0.44,
+    skyBodies: [],
+    gisPins: [],
     draggingMerc: false,
     dragStart: null,
     earth: null,
