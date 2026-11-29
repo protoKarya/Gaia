@@ -1,18 +1,20 @@
-// redox/round-term.js — Pairs POSITION-locked to the rim, size in vmin. TR-49 round CRT. (<100L)
+// redox/round-term.js — HUD = BOX. Gaia/senses = TR-49 disc. Polar null → Polaris N · solar-iris S. (<100L)
 (function () {
   if (window.GaiaRoundTerm) return;
   const KEY = 'gaia.term';
-  const PTS = [['.sn-angle', 135], ['.sn-ne', 45], ['.sn-obtuse', 315], ['.sn-sw', 225]]; // P +90 NP −90
+  const PTS = [['.sn-angle', 135], ['.sn-ne', 45], ['.sn-obtuse', 315], ['.sn-sw', 225]];
 
   function want() {
     const h = (location.hash || '').toLowerCase();
-    if (/term|tr-?49|crt|round/.test(h)) return 'round';
-    try { return localStorage.getItem(KEY) || 'rect'; } catch (_) { return 'rect'; }
+    if (/term|tr-?49|crt|round|gaia/.test(h)) return 'round';
+    if (/hud|box|rect/.test(h)) return 'hud';
+    try { return localStorage.getItem(KEY) || 'hud'; } catch (_) { return 'hud'; }
   }
 
   function setTerm(mode) {
-    const m = mode === 'round' ? 'round' : 'rect';
+    const m = mode === 'round' ? 'round' : 'hud';
     document.documentElement.dataset.term = m;
+    document.documentElement.dataset.polar = 'null';
     try { localStorage.setItem(KEY, m); } catch (_) {}
     place();
   }
@@ -23,45 +25,45 @@
     const R = Math.min(innerWidth, innerHeight) * 0.46;
     PTS.forEach(([sel, deg]) => {
       const el = document.querySelector(sel); if (!el) return;
-      if (!round) {
-        el.style.cssText = '';
-        return;
-      }
+      if (!round) { el.style.cssText = ''; return; }
       const a = deg * Math.PI / 180;
-      el.style.position = 'fixed';
-      el.style.left = (cx + R * Math.cos(a)) + 'px';
-      el.style.top = (cy - R * Math.sin(a)) + 'px';
-      el.style.right = 'auto'; el.style.bottom = 'auto';
-      el.style.width = el.style.height = '8vmin';
-      el.style.borderRadius = '50%';
-      el.style.transform = 'translate(-50%,-50%)';
-      el.style.zIndex = '120';
+      el.style.cssText = `position:fixed;left:${cx + R * Math.cos(a)}px;top:${cy - R * Math.sin(a)}px;right:auto;bottom:auto;width:8vmin;height:8vmin;border-radius:50%;transform:translate(-50%,-50%);z-index:120`;
     });
+  }
+
+  function poles() {
+    if (document.getElementById('sn-gaia-eye')) return;
+    document.body.insertAdjacentHTML('afterbegin',
+      "<div id='sn-gaia-eye' aria-hidden='true'></div>"
+      + "<div id='sn-axis' title='polar axis'></div>"
+      + "<div id='sn-polaris' title='Polaris · north pole'>POLARIS</div>"
+      + "<div id='sn-solar' title='solar iris · south pole'>SOLAR IRIS</div>");
+    const p = document.querySelector('.sn-pupil');
+    if (p) p.title = 'polar · null body point · Gaia';
   }
 
   function boot() {
     const css = document.createElement('style');
-    css.textContent = `html[data-term=round] body.sn-pane{position:fixed;left:50%;top:50%;width:100vmin;height:100vmin;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 100vmax #010308,inset 0 0 48px rgba(74,222,128,.28)}
-html[data-term=round] .sn-top{top:4vmin;left:18vmin;right:18vmin;min-height:0;height:auto;background:transparent;border:none}
-html[data-term=round] .sn-bottom{bottom:4vmin;left:18vmin;right:18vmin;height:auto;background:transparent;border:none}
-html[data-term=round] .sn-left{left:3vmin;top:18vmin;bottom:18vmin;width:8vmin;background:transparent;border:none}
-html[data-term=round] .sn-right{right:3vmin;top:18vmin;bottom:18vmin;width:8vmin;background:transparent;border:none}
-html[data-term=round] .sn-wrap,html[data-term=round] .grx-shell{margin:10vmin;border-radius:50%;padding:12vmin 10vmin}
-html[data-term=round] .sn-horizon{left:18%;right:18%}
-html[data-term=round] .sn-iris{width:12vmin;height:12vmin;margin:-6vmin}
-#sn-crt{display:none;position:fixed;inset:0;z-index:180;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,255,70,.045) 2px 3px);mix-blend-mode:screen}
+    css.textContent = `#sn-gaia-eye{position:fixed;left:50%;top:50%;width:min(72vmin,calc(100vw - 2*var(--rail,58px)));height:min(72vmin,calc(100vh - 2*var(--rail,58px)));transform:translate(-50%,-50%);border-radius:50%;z-index:5;pointer-events:none;border:2px solid var(--band-green,#4ade80);box-shadow:inset 0 0 48px rgba(74,222,128,.28),0 0 0 1px #05080f}
+#sn-axis{position:fixed;left:50%;top:calc(50% - 36vmin);width:2px;height:72vmin;margin-left:-1px;z-index:6;pointer-events:none;background:linear-gradient(#7dd3fc,transparent 46%,#000 50%,transparent 54%,var(--sun-song,#fb923c))}
+#sn-polaris,#sn-solar{position:fixed;left:50%;transform:translateX(-50%);z-index:9;font:700 10px ui-monospace,monospace;letter-spacing:.12em;pointer-events:none}
+#sn-polaris{top:calc(50% - 38vmin);color:#7dd3fc}#sn-solar{top:calc(50% + 34vmin);color:var(--sun-song,#fb923c)}
+html[data-term=round] body.sn-pane{position:fixed;left:50%;top:50%;width:100vmin;height:100vmin;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 100vmax #010308,inset 0 0 48px rgba(74,222,128,.28)}
+html[data-term=round] .sn-top,html[data-term=round] .sn-bottom{background:transparent;border:none}
+html[data-term=round] .sn-wrap{margin:10vmin;border-radius:50%;padding:12vmin 10vmin}
+html[data-term=hud] #sn-crt{display:none}#sn-crt{position:fixed;inset:0;z-index:180;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,255,70,.04) 2px 3px);mix-blend-mode:screen}
 html[data-term=round] #sn-crt{display:block}`;
     document.head.appendChild(css);
     if (!document.getElementById('sn-crt')) {
       const crt = document.createElement('div'); crt.id = 'sn-crt'; document.body.appendChild(crt);
     }
-    const ne = document.querySelector('.sn-ne');
-    const sw = document.querySelector('.sn-sw');
-    if (ne) ne.title = '+90 = +i · TR-49 round terminal';
-    if (sw) sw.title = '−90 = −i · rect browser';
+    poles();
+    const ne = document.querySelector('.sn-ne'), sw = document.querySelector('.sn-sw');
+    if (ne) ne.title = '+90 · Gaia/senses TR-49 round';
+    if (sw) sw.title = '−90 · HUD box';
     document.addEventListener('click', (e) => {
       if (e.target.closest('.sn-ne')) setTerm('round');
-      if (e.target.closest('.sn-sw')) setTerm('rect');
+      if (e.target.closest('.sn-sw')) setTerm('hud');
     });
     window.addEventListener('resize', place);
     setTerm(want());
