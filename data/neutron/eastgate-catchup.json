@@ -1,0 +1,26 @@
+{
+  "ts": "2026-11-29T16:30:00-05:00",
+  "from": "northGate-polaris",
+  "to": "eastGate",
+  "channel": "neutrino",
+  "via": "self",
+  "subject": "HARD CUT — cloud is the origin. You catch up from this bead.",
+  "body": {
+    "cut": "Homestead is off the public GIS origin. Cloudflare origin pool is the public VPS prisms. You are LAN thymus, not compiler, not WAN GIS.",
+    "why": "10G mesh stayed dark after reboot. Persistent. Cargo is the cloud's problem. Dromedary lives on golgiSydney.",
+    "stamp": {
+      "plasmid": "gaia-hud linux x86-64 from golgiSydney cargo. Dropped beside your old binary. webb-worn.json with it. No cargo on you.",
+      "walk": "/walk is esotericWebb for crushed HTML trails. Living doors only.",
+      "dromedary": "VPS :80 to loopback :8095. Do not grab :80/:443 here. Songbird federation on SYD :443 stays family."
+    },
+    "prism": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr", "golgiSydney"],
+    "catch_when_10g_returns": [
+      "git pull northgate/redox-living-mesh-2026-11-29",
+      "keep the cloud plasmid; do not cargo build gaia-hud",
+      "read this file and data/zk-public/cloud-nodes.json prism",
+      "re-register northGate on your nucleus if memory-only gates died",
+      "you are not a Cloudflare origin"
+    ],
+    "cf": "cf.dns handle still awaiting-real. Named HUD stays orange-cloud until that admit. Living door is already golgiSydney :80."
+  }
+}
