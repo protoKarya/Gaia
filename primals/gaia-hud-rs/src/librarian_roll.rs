@@ -56,19 +56,39 @@ fn write_one(repo: &Path, handle: &str, kind: &str, material: &str) -> String {
     meta
 }
 
+fn guess(line: &str) -> Option<(String, String)> {
+    let t = line.trim();
+    if t.len() < 12 || t.starts_with('#') { return None; }
+    if let Some((h, m)) = t.split_once('=') {
+        if !h.contains(' ') && m.trim().len() >= 12 { return Some((h.trim().into(), m.trim().into())); }
+    }
+    if t.starts_with("dop_v1_") { return Some(("vps.do".into(), t.into())); }
+    if t.starts_with("AGE-SECRET") { return Some(("age.master".into(), t.into())); }
+    if t.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') && t.len() >= 40 {
+        return Some(("cf.dns".into(), t.into()));
+    }
+    None
+}
+
+fn ingest_blob(repo: &Path, blob: &str) -> String {
+    let mut out = Vec::new();
+    if blob.contains("BEGIN ") && blob.contains("PRIVATE KEY") {
+        out.push(write_one(repo, "vps.ssh", "ssh", blob));
+    }
+    for line in blob.lines() {
+        if let Some((h, m)) = guess(line) { out.push(write_one(repo, &h, "roll", &m)); }
+    }
+    format!("{{\"ok\":true,\"ingested\":[{}]}}", out.join(","))
+}
+
 pub fn admit_roll(repo: &Path, body: &str, authed: bool) -> String {
-    if !authed { return "{\"ok\":false,\"error\":\"inner membrane only · loopback 127.0.0.1\"}".into(); }
-    if let Some(roll) = str_field(body, "roll") {
-        let mut out = Vec::new();
-        for line in roll.lines() {
-            let line = line.trim();
-            if line.is_empty() || line.starts_with('#') { continue; }
-            if let Some((h, m)) = line.split_once('=') { out.push(write_one(repo, h.trim(), "roll", m)); }
-        }
-        return format!("{{\"ok\":true,\"ingested\":[{}]}}", out.join(","));
+    if !authed { return "{\"ok\":false,\"error\":\"agentic TRANS · MCP authed or loopback\"}".into(); }
+    if let Some(blob) = str_field(body, "roll").or_else(|| str_field(body, "text")).or_else(|| str_field(body, "blob")) {
+        return ingest_blob(repo, &blob);
     }
     let handle = str_field(body, "handle").unwrap_or_default();
     let kind = str_field(body, "kind").unwrap_or_else(|| "secret".into());
     let material = str_field(body, "material").unwrap_or_default();
+    if handle.is_empty() { return ingest_blob(repo, &material); }
     format!("{{\"ok\":true,\"admitted\":{}}}", write_one(repo, &handle, &kind, &material))
 }

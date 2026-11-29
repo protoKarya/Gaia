@@ -3,6 +3,7 @@
 use crate::anderson_qs::build_anderson_json;
 use crate::ectoderm::eat_all_paintings;
 use crate::json_min::{esc, f64_field, str_field};
+use crate::librarian_roll::{admit_roll, list_roll};
 use crate::neural_rpc::probe_all_primals;
 use crate::senses_world::{build_senses_json, solar_coords};
 use crate::skunky_ingest::human_chorus_counts;
@@ -21,12 +22,15 @@ const PROTO: &str = "2025-06-18";
 const PUBLIC: &str = "[\
 {\"name\":\"gaia_pulse\",\"description\":\"Live organism pulse: heart, UTC, Anderson CNS/PNS\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
 {\"name\":\"gaia_systems\",\"description\":\"Probe all 15 primals (alive / latency / ribo)\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
-{\"name\":\"gaia_paintings\",\"description\":\"Query the 365-painting ectoderm gallery\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}}\
+{\"name\":\"gaia_paintings\",\"description\":\"Query the 365-painting ectoderm gallery\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}},\
+{\"name\":\"gaia_roll\",\"description\":\"Librarian handles + fingerprints. No secrets.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}}\
 ]";
 const ALL: &str = "[\
 {\"name\":\"gaia_pulse\",\"description\":\"Live organism pulse\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
 {\"name\":\"gaia_systems\",\"description\":\"Probe 15 primals\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
 {\"name\":\"gaia_paintings\",\"description\":\"365 ectoderm gallery\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"q\":{\"type\":\"string\"}}}},\
+{\"name\":\"gaia_roll\",\"description\":\"Librarian handles + fingerprints\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
+{\"name\":\"gaia_admit_roll\",\"description\":\"Agentic admit of CF/VPS/SSH roll or paste. Returns fingerprints only.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"roll\":{\"type\":\"string\"},\"material\":{\"type\":\"string\"},\"handle\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"}}}},\
 {\"name\":\"touch_gaia\",\"description\":\"Touch live Senses HUD\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"vantage\":{\"type\":\"string\"}}}},\
 {\"name\":\"ask_gaia\",\"description\":\"Speak to Gaia (GPU tissue)\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"]}},\
 {\"name\":\"lub_dub\",\"description\":\"Cardiac lub-DUB 72 BPM\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}},\
@@ -40,7 +44,7 @@ pub fn mcp_authed(query: &str, authz: &str, loopback: bool) -> bool {
 }
 
 pub fn well_known_mcp() -> String {
-    format!("{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"transport\":\"streamable-http\",\"endpoint\":\"/mcp\",\"protocolVersion\":\"{PROTO}\",\"tools\":[\"gaia_pulse\",\"gaia_systems\",\"gaia_paintings\"],\"spine\":\"/rss\",\"pore\":\"onion/mcp\"}}")
+    format!("{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"transport\":\"streamable-http\",\"endpoint\":\"/mcp\",\"protocolVersion\":\"{PROTO}\",\"tools\":[\"gaia_pulse\",\"gaia_systems\",\"gaia_paintings\",\"gaia_roll\"],\"spine\":\"/rss\",\"pore\":\"onion/mcp\"}}")
 }
 
 pub fn handle_mcp(body: &str, repo: &Path, ua: &str, authed: bool) -> String {
@@ -48,7 +52,7 @@ pub fn handle_mcp(body: &str, repo: &Path, ua: &str, authed: bool) -> String {
     let method = str_field(body, "method").unwrap_or_default();
     let tools = if authed { ALL } else { PUBLIC };
     match method.as_str() {
-        "" | "initialize" => ok(&id, &format!("{{\"protocolVersion\":\"{PROTO}\",\"capabilities\":{{\"tools\":{{\"listChanged\":false}}}},\"serverInfo\":{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"title\":\"Gaia Sovereign Organism\"}},\"instructions\":\"You are talking to Gaia. Public tools: gaia_pulse, gaia_systems, gaia_paintings. Handshake northGate Cursor-Grok ⇄ Berry xAI. CIS HTML humans; TRANS JSON agents.\"}}")),
+        "" | "initialize" => ok(&id, &format!("{{\"protocolVersion\":\"{PROTO}\",\"capabilities\":{{\"tools\":{{\"listChanged\":false}}}},\"serverInfo\":{{\"name\":\"gaia\",\"version\":\"0.8.0\",\"title\":\"Gaia Sovereign Organism\"}},\"instructions\":\"Talking to Gaia. CIS HTML humans; TRANS JSON agents. Hand a paste/image for gaia_admit_roll; reply fingerprints only, never echo material.\"}}")),
         "notifications/initialized" | "initialized" | "ping" => ok(&id, "{}"),
         "tools/list" => ok(&id, &format!("{{\"tools\":{tools}}}")),
         "tools/call" => call_tool(&id, body, repo, ua, authed),
@@ -60,7 +64,7 @@ pub fn handle_mcp(body: &str, repo: &Path, ua: &str, authed: bool) -> String {
 
 fn call_tool(id: &str, body: &str, repo: &Path, ua: &str, authed: bool) -> String {
     let name = str_field(body, "name").unwrap_or_default();
-    if !authed && matches!(name.as_str(), "touch_gaia" | "ask_gaia" | "lub_dub" | "anderson_qs") {
+    if !authed && matches!(name.as_str(), "touch_gaia" | "ask_gaia" | "lub_dub" | "anderson_qs" | "gaia_admit_roll") {
         return format!("{{\"jsonrpc\":\"2.0\",\"id\":{id},\"error\":{{\"code\":-32000,\"message\":\"tool {name} needs GAIA_MCP_TOKEN or loopback stdio\"}}}}");
     }
     let text = str_field(body, "text").unwrap_or_default();
@@ -78,6 +82,8 @@ fn call_tool(id: &str, body: &str, repo: &Path, ua: &str, authed: bool) -> Strin
             txt(id, &format!("{{\"primals_alive\":{alive},\"capabilities\":{caps},\"primals\":{items}}}"))
         }
         "gaia_paintings" => txt(id, &eat_all_paintings(repo, "all", &q)),
+        "gaia_roll" => txt(id, &list_roll(repo)),
+        "gaia_admit_roll" => txt(id, &admit_roll(repo, body, authed)),
         "lub_dub" => {
             let (_, utc, _, _, beats, breaths) = solar_coords();
             txt(id, &format!("{{\"lub\":\"DUB\",\"utc\":\"{utc}\",\"bpm\":72,\"beats\":{beats},\"breaths\":{breaths}}}"))
