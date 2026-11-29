@@ -1,0 +1,94 @@
+//! living_shells.rs — 100% Live Pure-Rust + petalTongue Synthesis of Core HUD, PWA, Gallery & Drop Shells (<100 lines).
+
+use crate::json_min::esc;
+
+const NAV: &str = "<nav class='sn-links'><a href='/senses'>Senses HUD</a><a href='/anchor'>📱 Anchor</a><a href='/signal'>🧪 Signal</a><a href='/atlas'>🌍 Atlas</a><a href='/tube'>📺 Renvois</a><a href='/sporeprint'>📚 SporePrint Zola</a><a href='/wateringhole'>🌊 Hugo/WateringHole</a><a href='/paintings'>🎨 365 Art</a><a href='/nestgate'>⬆ NestGate</a><a href='/gonzales'>🔬 Research</a><a href='/resume'>📄 Résumé</a><a href='/chipmunk'>🐿️ Chipmunk</a><a href='https://water.primals.eco/'>💧 Water</a></nav>";
+
+fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=12'></script>")).collect();
+    format!(
+        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<meta name='theme-color' content='#05080f'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=12'></head>\
+<body><header class='sn-top'><div class='sn-brand'><strong>{}</strong>{NAV}</div>\
+<div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE petalTongue</span></div></header>\
+{main_html}{sc}</body></html>",
+        esc(title), brand, pill
+    )
+}
+
+pub fn render_core_shell(slug: &str) -> Option<String> {
+    match slug {
+        "senses" | "hud" => Some(doc_wrap(
+            "gaia · Sovereign Senses HUD (Live petalTongue · 0 Static HTML)",
+            "",
+            "🦨🌿 GAIA SENSES · LIVE PETALTONGUE",
+            "🦀 15/15 Primals · 0 Static HTML",
+            "<main id='hud-one' class='sn-wrap'><div id='hud-tabs' class='sn-tabs'>\
+<button class='sn-tab active' data-tab='skunky'>🦨 skunky · vine</button><button class='sn-tab' data-tab='mesh'>🕸️ mesh · crosstalk · ide</button><button class='sn-tab' data-tab='rain'>🌧️ thymus · rain</button><button class='sn-tab' data-tab='anderson'>⚖️ anderson · cns/pns</button>\
+<button class='sn-tab' data-tab='ouroboros'>🐍 ouroboros · mercator</button><button class='sn-tab' data-tab='ectoderm'>🎨 ectoderm · 365</button>\
+<button class='sn-tab' data-tab='layers'>⬆ 8 layers · tube</button><button class='sn-tab' data-tab='membrane'>🧬 membrane · 19-hex</button>\
+<button class='sn-tab' data-tab='atlas'>🌍 solar · atlas</button><button class='sn-tab' data-tab='research'>🔬 research</button>\
+<button class='sn-tab' data-tab='resume'>📄 resume</button><button class='sn-tab' data-tab='chipmunk'>🐿️ chipmunk</button></div>\
+<section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+        )),
+        "nestgate" => Some(doc_wrap(
+            "nestgate.io — Sovereign Klein Surface, 8-Layer Body & Live petalTongue",
+            "<link rel='canonical' href='https://nestgate.io/'><meta name='description' content='nestgate.io Klein-bottle CIS/TRANS membrane rendered live via petalTongue.'>",
+            "⬆ NESTGATE.IO · LIVE KLEIN TUBE",
+            "🦀 15/15 Primals · Klein CIS⇄TRANS",
+            "<main class='sn-wrap'><section id='ng-corona-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/nestgate-corona.js"],
+        )),
+        "signal" => Some(doc_wrap(
+            "gaia · Sovereign Atomic Signal (C·Fe·N·P·S = 144.902 g/mol · |i^π|=1.0)",
+            "",
+            "🧪 GAIA SIGNAL · ATOMIC TENSOR",
+            "⚛️ C·Fe·N·P·S = 144.902 g/mol",
+            "<main class='sn-wrap'><section id='sig-atomic-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/signal-atomic.js"],
+        )),
+        "atlas" => Some(doc_wrap(
+            "gaia · Spherical Geodesic Atlas (Michigan ⇄ Greenwich ⇄ Alexandria)",
+            "",
+            "🌍 GAIA ATLAS · SPHERICAL GEODESICS",
+            "📐 Girard Δ = +1.41°",
+            "<main class='sn-wrap'><section id='geo-atlas-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/atlas-geodesic.js"],
+        )),
+        "tube" => Some(doc_wrap(
+            "gaia · CRT Split-Flap Archive & Diderot–Xanadu Renvois de Choses",
+            "",
+            "📺 GAIA TUBE · RENVOIS DE CHOSES",
+            "🔗 Bidirectional Typed Graph",
+            "<main class='sn-wrap'><section id='tube-renvois-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/tube-renvois.js"],
+        )),
+        "paintings" | "gallery" => Some(doc_wrap(
+            "Gaia Ectoderm — All 365 Paintings Eaten & Remade (Live petalTongue)",
+            "<script>window.addEventListener('DOMContentLoaded',()=>{window.GaiaEctodermSkin&&window.GaiaEctodermSkin.mount(document.getElementById('ectoderm-full-gallery'));});</script>",
+            "🎨 GAIA ECTODERM · 365 PAINTINGS", "🖼️ 324+26+15 = 365 Unified",
+            "<main class='sn-wrap'><section id='ectoderm-full-gallery'></section></main>",
+            &["/static/js/stereo-chiasm.js", "/static/js/redox/ectoderm-lightbox.js", "/static/js/redox/ectoderm-skin.js"],
+        )),
+        "anchor" | "pair" | "left-eye" | "iphone" | "pixel" => Some(doc_wrap(
+            "📱 Gaia Mobile Anchor · Outer→In Stereo Lock (Pixel & iPhone)", "", "📱 GAIA ANCHOR · LEFT EYE", "🌈 Outer→In Walk",
+            "<main class='grx-shell' style='max-width:560px'><section class='grx-card'><h3>1 · Outer-Web-IN Proximity Walk &amp; bingoCube Reveal</h3><div id='anc-device' style='font-size:11px;color:#7dd3fc;margin-bottom:4px'></div><div id='anc-stage' style='font-size:12px;color:#86efac'></div><div id='anc-cube-grid' style='display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:210px;margin:10px auto'></div><div id='anc-meta' style='font-size:11px;color:#94a3b8;text-align:center'></div></section><section class='grx-card'><h3>2 · Touch / Gyroscope Spotlight &amp; Stereo Gaze Pad</h3><div style='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px'><button class='grx-vbtn active' id='anc-gyro-btn'>🧭 Motion / iPhone Gyro</button><button class='grx-vbtn' data-veil='off'>Veil OFF</button><button class='grx-vbtn' data-veil='fog'>🌫️ Fog</button><button class='grx-vbtn' data-veil='spotlight'>🔦 Spotlight</button></div><div id='anc-pad' style='height:170px;border-radius:12px;border:1px solid #38bdf8;display:flex;align-items:center;justify-content:center;touch-action:none;color:#bae6fd;font-size:12px;text-align:center;padding:12px'>Drag finger or tilt Pixel / iPhone to steer Desktop HUD Stereo &amp; Spotlight</div><div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center'><button class='grx-vbtn' data-vg='in'>🔬 i⁰ IN</button><button class='grx-vbtn active' data-vg='local'>🏠 i¹ LOCAL</button><button class='grx-vbtn' data-vg='out'>🔭 i² OUT</button><button class='grx-vbtn' data-vg='eye'>🎨 i³ 365</button></div></section></main>",
+            &["/static/js/redox/mic-petaltongue-chipmunk.js", "/static/js/redox/mobile-anchor.js"],
+        )),
+        "encounter" | "encounters" | "404" => Some(render_catch_release_shell()),
+        _ => None,
+    }
+}
+
+pub fn render_catch_release_shell() -> String {
+    doc_wrap(
+        "💧 Uncollapsed Superposition · Catch & Release → water.primals.eco",
+        "<style>#bg-super{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}.cr-wrap{position:relative;z-index:2;max-width:680px;margin:4vh auto 0;padding:20px;text-align:center}.cr-drop{width:22px;height:22px;margin:0 auto 12px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:radial-gradient(circle at 35% 35%,#a5f3fc,#2dd4bf 55%,#0284c7);box-shadow:0 0 28px #2dd4bf}.cr-panel{background:rgba(7,13,25,.8);backdrop-filter:blur(8px);border:1px solid rgba(45,212,191,.38);border-radius:16px;padding:20px}</style>",
+        "💧 GAIA · CATCH &amp; RELEASE",
+        "ψ(path) → water.primals.eco",
+        "<canvas id='bg-super'></canvas><main class='cr-wrap'><div class='cr-drop'></div><section class='cr-panel'><div style='font-size:11px;letter-spacing:.14em;color:#5eead4'>CATCH &amp; RELEASE · NOT AN ERROR</div><h1 id='cr-title' style='font-size:24px;color:#ecfeff;margin:6px 0'>ψ(path) Uncollapsed Superposition</h1><p style='color:#94a3b8;font-size:12.5px'>Every unmapped path enters Anderson quantum superposition across the AlphaFold contact lattice — condensing as a living drop falling into <b>water.primals.eco</b>.</p><div id='cr-metrics' style='margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px'>Sampling Anderson Hamiltonian…</div><div style='display:flex;gap:8px;justify-content:center;flex-wrap:wrap'><a id='cr-splash-now' class='grx-vbtn active' href='https://water.primals.eco'>💧 Splash into water.primals.eco (<span id='cr-sec'>9</span>s)</a><button id='cr-hold-btn' class='grx-vbtn'>🔬 Hold Superposition Here</button><a class='grx-vbtn' href='/senses'>👁 Open 4-Seat HUD</a></div><div id='cr-renvois' style='display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px'></div></section></main>",
+        &["/static/js/redox/catch-release-drop.js"],
+    )
+}

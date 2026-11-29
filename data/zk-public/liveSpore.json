@@ -1,0 +1,35 @@
+{
+  "binary": "gaia-ide",
+  "entries": [
+    {
+      "arch": "x86_64",
+      "embed_hud": true,
+      "embed_vendor": true,
+      "failed": 0,
+      "host_blake3": "83884597ff336387",
+      "hud_assets": 39,
+      "mesh_gates": 12,
+      "os": "linux",
+      "status": "PASS",
+      "ts": "2026-11-29T13:29:03.015953168+00:00",
+      "verified": 424,
+      "version": "4.57.0"
+    },
+    {
+      "arch": "x86_64",
+      "embed_hud": true,
+      "embed_vendor": true,
+      "failed": 0,
+      "host_blake3": "5817c32374d62327",
+      "hud_assets": 39,
+      "mesh_gates": 12,
+      "os": "windows",
+      "status": "PASS",
+      "ts": "2026-11-29T13:58:34.691893700+00:00",
+      "verified": 424,
+      "version": "4.57.0"
+    }
+  ],
+  "spore_class": "lithoSpore",
+  "subclass": "hypogeal-cotyledon"
+}

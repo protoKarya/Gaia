@@ -1,0 +1,39 @@
+{
+  "schema": "gaia-zk-genetics-v1",
+  "protocol": "LP-01 (mitoBeacon)",
+  "secrets_included": false,
+  "created_utc": "2026-11-29T13:28:31.144074+00:00",
+  "family_id": "mitoBeacon",
+  "family_anchor_public_key": "9zy5jyOmMTEq5jS7kiTpIAFifY7BRuuec5aul7M+h24=",
+  "sender_gate": {
+    "device_id": "eastGate",
+    "lan_ip": "192.168.4.248",
+    "role": "brain-gut",
+    "songbird_node_id": "2acbc113-0147-45c0-8e05-a0e093e04f1b",
+    "lineage_public_key": "ZE5f4h65mPgewbQbymZ7baYve0cwUa3QHtmiRQfJo/o=",
+    "beardog_announcement_public_key": "vEAQlufC3d5AmzGiu2sftmR01cPjEcjH7m31uM9605I=",
+    "cert_path": "certs/eastGate.cert.json",
+    "ssh_pubkeys": [
+      "eastgate/id_ed25519_northgate.pub",
+      "eastgate/id_ed25519_beardog.pub"
+    ]
+  },
+  "known_family_peers": {
+    "northGate": {
+      "lan_ip": "192.168.4.147",
+      "expected_lineage_public_key": "z7dc5b2+NM4nvac2+uOoYAoE8bu5Va2zRfGdTT/HZqI=",
+      "cert_path": "certs/northGate.cert.json"
+    },
+    "grapheneGate": {
+      "lan_ip": "192.168.4.202",
+      "expected_lineage_public_key": "XIEUVBw0GgHAOcETG6chg6i0PmRm4ofnOGqnCPP4K5A=",
+      "cert_path": "certs/grapheneGate.cert.json",
+      "enroller_cert_path": "certs/grapheneGate.enroller.cert.json"
+    }
+  },
+  "mutual_recognition_challenge": {
+    "for_gate": "northGate",
+    "nonce": "eastgate20261129694212fea18e8da2dd0d1f49fe3811b3",
+    "instruction": "Sign this nonce with northGate's LP-01 device key (or bearDog Ed25519 identity key) and save the public proof + a fresh counter-nonce for eastGate in zk-genetics/northgate-return/northgate-proof.json. NEVER place private keys or raw seeds on the USB."
+  }
+}

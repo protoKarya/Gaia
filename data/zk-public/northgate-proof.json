@@ -1,0 +1,21 @@
+{
+  "schema": "gaia-zk-genetics-proof-v1",
+  "secrets_included": false,
+  "created_utc": "2026-11-29T14:00:58.291785+00:00",
+  "device_id": "northGate",
+  "lan_ip": "192.168.4.147",
+  "os_arch": "windows/x86_64 (9950X3D + RTX 5090)",
+  "family_id": "mitoBeacon",
+  "family_anchor_public_key": "9zy5jyOmMTEq5jS7kiTpIAFifY7BRuuec5aul7M+h24=",
+  "lp01_cert_public_key": "z7dc5b2+NM4nvac2+uOoYAoE8bu5Va2zRfGdTT/HZqI=",
+  "northgate_signing_public_key": "Hh+CC0nNRLyeZq9mbJH1v09zv9T3Ttldu+SE0cJG6cQ=",
+  "signature_algorithm": "ed25519",
+  "challenge_nonce": "eastgate20261129694212fea18e8da2dd0d1f49fe3811b3",
+  "signature": "KuRcflR/2HGC25KPj7GhzkNISgjCbBtbWctd9s6FMKTqGxvmzUA+yXiMGnxNNqd1YPiezSf0RBSCz8zFyHr6Ag==",
+  "counter_nonce_for_eastgate": "northgate202611299bd47f1da833f61359e459771efdb360",
+  "active_services": {
+    "gaia_hud_rs": "http://192.168.4.147:8795",
+    "gaia_ide_ecobin": "http://127.0.0.1:3142",
+    "ollama_rtx5090": "http://127.0.0.1:11434 (14 models active)"
+  }
+}
