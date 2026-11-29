@@ -104,8 +104,17 @@
     { "id": "GRU", "want": "São Paulo", "lat": -23.55, "lon": -46.63, "why": "South America · open as needed" },
     { "id": "JNB", "want": "Johannesburg", "lat": -26.20, "lon": 28.05, "why": "southern Africa · open as needed" }
   ],
+  "prism": {
+    "law": "Public VPS faces only. Homestead LAN is never a Cloudflare origin.",
+    "mirror": "Same gaia-hud + dromedary plasmid on every live node. Cargo in the cloud. Stamp out. No cargo on eastGate.",
+    "gossip": "Each face talks to every other face like a prism. Not a star through eastGate.",
+    "cloudflare": "Origin pool = the 5 public VPS. Anycast edge. Homestead off the pool after reboot.",
+    "faces": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr", "golgiSydney"],
+    "stamp": "golgiSydney holds the living HUD plasmid. VA FSN ATL NRT take the same binary.",
+    "after_eastgate_cycle": "LAN thymus. Not CF origin. Not compiler."
+  },
   "evening": {
-    "cloudflare": "backend · admit real cf.dns then tunnelKeeper · exam fp still in vault",
+    "cloudflare": "admit origin pool of public VPS prisms · homestead off WAN GIS",
     "google_earth": "external · public VPS KML only · no LAN homestead"
   }
 }
