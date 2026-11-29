@@ -578,6 +578,10 @@
       ctx.fillText((g.id || '') + ' ' + g.lat.toFixed(2) + ',' + g.lon.toFixed(2), p.x + 8, p.y + 3);
     });
 
+    if (W.GaiaMercGlobe && W.GaiaMercGlobe.paint) {
+      try { W.GaiaMercGlobe.paint(ctx, rect, sm, state); } catch (e0) {}
+    }
+
     ctx.restore();
 
     // 7. Top & Bottom Unrolled Eternal Cron Ouroboros Ruler (🐍 Head meets Tail at ±180°!)
