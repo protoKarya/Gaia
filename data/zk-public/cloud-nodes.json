@@ -111,7 +111,9 @@
     "cloudflare": "Origin pool = the 5 public VPS. Anycast edge. Homestead off the pool after reboot.",
     "faces": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr", "golgiSydney"],
     "stamp": "golgiSydney holds the living HUD plasmid. VA FSN ATL NRT take the same binary.",
-    "after_eastgate_cycle": "LAN thymus. Not CF origin. Not compiler."
+    "after_eastgate_cycle": "LAN thymus. Not CF origin. Not compiler.",
+    "push": "Any gate. GitHub is the forge. Homestead dials a prism outbound. No gate is the blocker.",
+    "link": "reverse door on golgiSydney loopback only · homestead ports off WAN"
   },
   "evening": {
     "cloudflare": "admit origin pool of public VPS prisms · homestead off WAN GIS",

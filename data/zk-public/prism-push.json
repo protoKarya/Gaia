@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "law": "No single gate is homestead or blocker. Any gate pushes.",
+  "forge": "GitHub protoKarya/Gaia. Not eastGate Forgejo. Not the 10G.",
+  "branch": "northgate/redox-living-mesh-2026-11-29",
+  "push_from": ["northGate", "eastGate", "golgiSydney", "any enrolled gate"],
+  "pull": "Prisms and homestead pull the same branch. Cargo stays in the cloud. Stamp plasmids out.",
+  "link": "Homestead dials a public prism outbound. The prism reaches homestead through that reverse door only. Homestead ports stay off WAN GIS.",
+  "prism": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr", "golgiSydney"],
+  "origin": "Cloudflare origin pool = public VPS faces. Homestead is never the named origin.",
+  "blocker": "none"
+}
