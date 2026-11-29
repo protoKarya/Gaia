@@ -48,8 +48,9 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let path = raw_path.replace("%20", " ");
     let (hdr_block, body) = req.split_once("\r\n\r\n").unwrap_or((&req, ""));
     let ua = hdr_val(hdr_block, "user-agent:");
-    let xfh = hdr_val(hdr_block, "x-forwarded-host:");
-    let host = (if !xfh.is_empty() { xfh } else { hdr_val(hdr_block, "host:") }).split(':').next().unwrap_or("").to_ascii_lowercase();
+    let host_hdr = hdr_val(hdr_block, "host:").split(':').next().unwrap_or("").to_ascii_lowercase();
+    let xfh = hdr_val(hdr_block, "x-forwarded-host:").split(':').next().unwrap_or("").to_ascii_lowercase();
+    let host = if host_hdr.contains('.') && !host_hdr.starts_with(|c: char| c.is_ascii_digit()) { host_hdr } else if !xfh.is_empty() { xfh } else { host_hdr };
     let veil = hdr_val(hdr_block, "x-visitor-veil:");
     let wkind = hdr_val(hdr_block, "x-gaia-walker-kind:").to_ascii_lowercase();
     let tier: u8 = hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1);
