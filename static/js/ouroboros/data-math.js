@@ -84,7 +84,8 @@
     { id: 'alexandria',    name: 'library · Alexandria',   role: 'Backscatter · APU',      lat: 31.200, lon: 29.918,  row: 4, col: 5, baseHpa: 1022.6, windDeg: 330, windKt: 14, cloudPct: 12, tempC: 23.4, hook: '???',organ: 'reedit' },
     { id: 'tokyo',         name: 'golgiBodyVultr · Tokyo', role: 'Public periplasm · NRT', lat: 35.676, lon: 139.650, row: 5, col: 7, baseHpa: 1015.4, windDeg: 75,  windKt: 24, cloudPct: 42, tempC: 17.8, hook: 'O',  organ: 'crons' },
     { id: 'golgiHetzner',  name: 'golgi · Falkenstein',    role: 'Public periplasm · FSN', lat: 50.476, lon: 12.370,  row: 4, col: 4, baseHpa: 1012.0, windDeg: 240, windKt: 20, cloudPct: 50, tempC: 8.4,  hook: 'O',  organ: 'relay' },
-    { id: 'nullAnchor',    name: 'nullPlumb · 0° Equator', role: 'Null Axis Cross-Body',   lat: 0.000,  lon: -84.555, row: 7, col: 0, baseHpa: 1011.0, windDeg: 90,  windKt: 12, cloudPct: 54, tempC: 26.8, hook: 'O',  organ: 'klein' }
+    { id: 'nullAnchor',    name: 'nullPlumb · equator under crust', role: 'plumb from surface null to equator', lat: 0.000,  lon: -84.543, row: 7, col: 0, baseHpa: 1011.0, windDeg: 90,  windKt: 12, cloudPct: 54, tempC: 26.8, hook: 'O',  organ: 'klein' },
+    { id: 'surfaceNull',   name: 'SURFACE NULL · 42.6890°N 84.5431°W', role: 'crust null · 4422 Southgate', lat: 42.6890, lon: -84.5431, row: 7, col: 2, baseHpa: 1018.0, windDeg: 245, windKt: 10, cloudPct: 30, tempC: 11.0, hook: 'O',  organ: 'null' }
   ];
 
   // Jet-Stream / Encrypted WireGuard Corridors across the Fleet
@@ -162,7 +163,7 @@
 
   // Canonical Reality, π-Body, Science & OSINT Geo-Beacons (locked to sub-meter WGS84 coordinates)
   var DEFAULT_BEACONS = [
-    { id: 'pi-northgate',   kind: 'pi',      tri: '///tuebor.northgate.hearth',   label: 'northGate · π[30] (192.168.4.147)',    lat: 42.7325, lon: -84.5555, note: 'House 1 Heart · RTX 5090 · Gaia localhost spine' },
+    { id: 'pi-northgate',   kind: 'pi',      tri: '///tuebor.northgate.hearth',   label: 'SURFACE NULL · 42.6890°N 84.5431°W',    lat: 42.6890, lon: -84.5431, note: 'crust null · 4422 Southgate Ave · Gaia null is the molten core' },
     { id: 'pi-graphene',    kind: 'pi',      tri: '///diamond.graphene.lens',     label: 'grapheneGate · Pixel 8a (π[50] .9.217)',lat: 42.7318, lon: -84.5548, note: 'First Mobile Peripheral · GrapheneOS · Tensor G3 · 37 sensors' },
     { id: 'pi-eastgate',    kind: 'pi',      tri: '///cortex.eastgate.brain',     label: 'eastGate · π[49] (192.168.4.248)',     lat: 42.7327, lon: -84.5551, note: 'House 1 Brain · Forgejo · dromedary · 64GB' },
     { id: 'sci-addrc',      kind: 'science', tri: '///tideglass.addrc.msu',       label: 'MSU ADDRC · Pharmacology (Gonzales)',  lat: 42.7226, lon: -84.4748, note: 'tideGlass GPS Cell 2026 rebuild · 220 Rust tests · NF1' },

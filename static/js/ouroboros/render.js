@@ -570,10 +570,13 @@
     (state.gisPins || []).forEach(function (g) {
       var p = projectMercator(g.lat, g.lon, rect);
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, g.id === 'SURFACE' ? 8 : 7, 0, Math.PI * 2);
       ctx.strokeStyle = g.col || '#4ade80';
       ctx.lineWidth = 2;
       ctx.stroke();
+      ctx.font = 'bold 8px ui-monospace, monospace';
+      ctx.fillStyle = g.col || '#4ade80';
+      ctx.fillText((g.id || '') + ' ' + g.lat.toFixed(2) + ',' + g.lon.toFixed(2), p.x + 8, p.y + 3);
     });
 
     ctx.restore();

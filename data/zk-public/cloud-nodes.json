@@ -4,6 +4,14 @@
   "lan": "private · never this file · never WAN GIS",
   "earth": "/senses#layers",
   "google_earth_later": true,
+  "surface_null": {
+    "lat": 42.6890292,
+    "lon": -84.5431238,
+    "addr": "4422 Southgate Ave, Lansing MI 48910",
+    "label": "SURFACE NULL · crust",
+    "law": "lat/lon on the SURFACE of Terra. Gaia null is the molten CORE. They are not the same point."
+  },
+  "gaia_null": { "where": "molten core of Terra", "not": "a surface homestead pin" },
   "ssh_key": "golgiEntry",
   "ssh_names": {
     "ovh": "golgiEntry",
@@ -80,7 +88,7 @@
     "gap": "entire southern hemisphere · Africa · South America · Australia"
   },
   "next": [
-    { "id": "SYD", "want": "Sydney", "lat": -33.87, "lon": 151.21, "why": "Australia + Pacific south · nearest live NRT 7826 km" },
+    { "id": "SYD", "want": "Sydney", "lat": -33.87, "lon": 151.21, "why": "FIRST · Australia option · opens the south · nearest live NRT 7826 km", "priority": 1 },
     { "id": "GRU", "want": "São Paulo", "lat": -23.55, "lon": -46.63, "why": "South America · nearest live ATL 7520 km" },
     { "id": "JNB", "want": "Johannesburg", "lat": -26.20, "lon": 28.05, "why": "southern Africa · nearest live FSN 8665 km" }
   ],

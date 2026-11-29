@@ -35,25 +35,32 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
     }
     let proj = |lat: f64, lon: f64| (20.0 + (lon + 180.0) / 360.0 * 640.0, 28.0 + (90.0 - lat) / 180.0 * 140.0);
     let mut svg = String::from("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 176' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #2dd4bf44'>");
-    svg.push_str("<text x='14' y='18' fill='#86efac' font-size='11' font-family='monospace' font-weight='bold'>PUBLIC GIS · 4 live :22 · LAN private · south still empty</text>");
+    svg.push_str("<text x='14' y='18' fill='#86efac' font-size='11' font-family='monospace' font-weight='bold'>LAT/LON · 8.2% live triangle · NEXT SYD · south 0%</text>");
     svg.push_str("<rect x='20' y='28' width='640' height='140' fill='#081120' stroke='#1e293b'/>");
+    let ey = 28.0 + 90.0 / 180.0 * 140.0;
+    svg.push_str(&format!("<rect x='20' y='{ey:.1}' width='640' height='{:.1}' fill='#fb718514' stroke='none'/>", 168.0 - ey));
+    svg.push_str(&format!("<text x='28' y='{:.1}' fill='#fb7185' font-size='9' font-family='monospace'>SOUTH EMPTY · place SYD here</text>", ey + 14.0));
     let (x0, y0) = proj(live[0].1, live[0].2);
     let (x1, y1) = proj(live[1].1, live[1].2);
     let (x2, y2) = proj(live[2].1, live[2].2);
     svg.push_str(&format!("<polygon points='{x0:.1},{y0:.1} {x1:.1},{y1:.1} {x2:.1},{y2:.1}' fill='#4ade8018' stroke='#4ade80' stroke-width='1.4'/>"));
+    svg.push_str(&format!("<text x='{:.1}' y='{:.1}' fill='#4ade80' font-size='10' font-family='monospace' font-weight='bold'>8.2%</text>", (x0 + x1 + x2) / 3.0, (y0 + y1 + y2) / 3.0));
     for (lbl, lat, lon, col) in live.iter().chain(next.iter()) {
         let (px, py) = proj(*lat, *lon);
-        let dash = if *col == "#64748b" { " stroke-dasharray='3 2'" } else { "" };
-        svg.push_str(&format!("<circle cx='{px:.1}' cy='{py:.1}' r='5' fill='{col}'{dash}/><text x='{px:.1}' y='{:.1}' text-anchor='middle' fill='{col}' font-size='9' font-family='monospace'>{lbl}</text>", py - 8.0));
+        let gold = *lbl == "SYD";
+        let fill = if gold { "#fde047" } else { *col };
+        svg.push_str(&format!("<circle cx='{px:.1}' cy='{py:.1}' r='{}' fill='{fill}'/><text x='{px:.1}' y='{:.1}' text-anchor='middle' fill='{fill}' font-size='8' font-family='monospace'>{lbl} {lat:.1},{lon:.1}</text>", if gold { 7 } else { 5 }, py - 8.0));
     }
-    svg.push_str("<text x='14' y='170' fill='#94a3b8' font-size='9' font-family='monospace'>8.2% sphere · 224° lon · south 0% until SYD·GRU·JNB · Earth KML tonight · CF backend tonight</text></svg>");
+    let (sx, sy) = proj(42.6890, -84.5431);
+    svg.push_str(&format!("<rect x='{:.1}' y='{:.1}' width='8' height='8' fill='#000' stroke='#fde047' transform='rotate(45 {sx:.1} {sy:.1})'/><text x='{sx:.1}' y='{:.1}' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>SURFACE NULL 42.6890N 84.5431W</text>", sx - 4.0, sy - 4.0, sy - 12.0));
+    svg.push_str("<text x='14' y='170' fill='#94a3b8' font-size='8' font-family='monospace'>crust null ≠ core null · moon+sun shadow overlay the same lat/lon · SYD is the Australia option</text></svg>");
     let mut kml = String::from("<?xml version='1.0'?><kml xmlns='http://www.opengis.net/kml/2.2'><Document><name>Gaia public VPS GIS</name>");
     for (lbl, lat, lon, _) in live {
         kml.push_str(&format!("<Placemark><name>{lbl}</name><Point><coordinates>{lon},{lat},0</coordinates></Point></Placemark>"));
     }
     kml.push_str("</Document></kml>");
     format!(
-        "{{\"ok\":true,\"visibility\":\"public\",\"lan\":\"private\",\"live\":4,\"ssh_22\":\"all-open\",\"coverage\":{{\"sphere_pct\":8.2,\"lon_span_deg\":224.0,\"hemisphere\":\"north\",\"south_pct\":0.0,\"law\":\"LAN private · VPS public\"}},\"next\":[\"SYD\",\"GRU\",\"JNB\"],\"evening\":{{\"cloudflare\":\"backend · admit real cf.dns then tunnel\",\"google_earth\":\"external · public KML only\"}},\"legs\":[{}],\"kml\":\"{}\",\"svg\":\"{}\",\"earth\":\"https://earth.google.com/web/@41.633,24.782,12000000a,0d,35y,0h,0t,0r\",\"cloud\":{cloud}}}",
+        "{{\"ok\":true,\"visibility\":\"public\",\"lan\":\"ips-private\",\"live\":4,\"ssh_22\":\"all-open\",\"surface_null\":{{\"lat\":42.6890292,\"lon\":-84.5431238,\"addr\":\"4422 Southgate Ave, Lansing MI 48910\"}},\"gaia_null\":\"molten core of Terra\",\"coverage\":{{\"sphere_pct\":8.2,\"lon_span_deg\":224.0,\"hemisphere\":\"north\",\"south_pct\":0.0,\"place_next\":\"SYD\",\"why\":\"Australia option opens the empty south\"}},\"next\":[\"SYD\",\"GRU\",\"JNB\"],\"evening\":{{\"cloudflare\":\"backend · admit real cf.dns then tunnel\",\"google_earth\":\"external · public KML only\"}},\"legs\":[{}],\"kml\":\"{}\",\"svg\":\"{}\",\"earth\":\"https://earth.google.com/web/@41.633,24.782,12000000a,0d,35y,0h,0t,0r\",\"cloud\":{cloud}}}",
         legs.join(","),
         esc(&kml),
         esc(&svg)
