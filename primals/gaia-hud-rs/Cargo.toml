@@ -9,6 +9,10 @@ license = "AGPL-3.0-or-later"
 name = "gaia-hud"
 path = "src/main.rs"
 
+[[bin]]
+name = "gaia-gpu-watch"
+path = "src/gpu_watch_main.rs"
+
 [profile.release]
 opt-level = 2
 strip = true
