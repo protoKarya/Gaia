@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T18:52:17Z",
+  "type": "challenge-audit",
+  "prompt": "what should NOT be \u00b7 what ISN'T that should \u00b7 redox \u00b7 resolve \u00b7 amalgam \u00b7 unify",
+  "should_NOT_be": [
+    {
+      "what": "/desk \u2192 senses HUD",
+      "why": "desk means LITHO DESK not the full senses braid",
+      "fix": "alias desk|desks \u2192 ide"
+    },
+    {
+      "what": "/litho /window /pane /see /face /agent \u2192 catch&release water drop",
+      "why": "those names ARE the window-pane thesis; dumping to water is a lie",
+      "fix": "alias all \u2192 ide"
+    },
+    {
+      "what": "hardcoded \u2665 72 BPM",
+      "why": "claims nestgate rhythm then fakes the heart",
+      "fix": "live beats/bpm from senses/pi APIs"
+    },
+    {
+      "what": "PANE link \u2192 /senses while desk is /ide",
+      "why": "pane = litho window pane; senses = full body HUD",
+      "fix": "PANE \u2192 /ide, HUD \u2192 /senses"
+    },
+    {
+      "what": "gut digest shard sprawl without index",
+      "why": "many truths, no amalgam",
+      "fix": "AMALGAM-unify.json"
+    },
+    {
+      "what": "VS Code / Monaco braid language as peer to litho",
+      "why": "we claimed ownership then left orthogonal metaphors",
+      "fix": "litho is the one IDE genome"
+    }
+  ],
+  "ISNT_that_SHOULD": [
+    {
+      "what": "one name \u2192 one desk",
+      "now": "litho|desk|window|pane|see|ide|agent all resolve to /ide"
+    },
+    {
+      "what": "real heart on chrome",
+      "now": "sn-heart from live API, not 72"
+    },
+    {
+      "what": "amalgam index of session work",
+      "now": "this file + links"
+    },
+    {
+      "what": "PANE = litho desk in left rail",
+      "now": "fixed in shells/organs"
+    }
+  ],
+  "still_open": [
+    "senses default tab still skunky (gossip home) \u2014 OK; litho is /ide not forced as senses home",
+    "organ ide.json still a megastring \u2014 maintain via scripts for now",
+    "Pixel face Gaia.html not yet trefoil-labeled",
+    "ecoPrimals monorepo not synced (Gaia.git is the absorb path)"
+  ]
+}

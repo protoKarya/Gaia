@@ -1,8 +1,8 @@
 {
   "ts": "2026-11-29T18:47:36Z",
   "type": "litho-desk-redox",
-  "thesis": "LITHO DESK = IDE of the HUD \u00b7 tied to nestgate globe\u00b7body rhythm",
-  "equation": "LITHO \u2261 /ide \u2261 BRAIN \u2261 window pane",
+  "thesis": "LITHO DESK = IDE of the HUD · tied to nestgate globe·body rhythm",
+  "equation": "LITHO ≡ /ide ≡ BRAIN ≡ window pane",
   "files": [
     "litho_desks.rs",
     "desks-eyes.js",
@@ -10,5 +10,7 @@
     "nestgate-corona.js",
     "pi-senses-globe.js",
     "ide.json"
-  ]
+  ],
+  "amalgam": "/data/gut/AMALGAM-unify.json",
+  "unified_at": "2026-11-29T18:52:17Z"
 }

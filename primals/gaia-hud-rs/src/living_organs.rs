@@ -40,9 +40,11 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         "outer" | "klein-face" | "orrery" | "outer-face" => "senses",
         "radar" | "wifi-radar" => "beacon-eyes",
         "tv" | "room" => "tv-face",
-        "desk" | "desks" | "globe" | "sphere" | "earth" | "senses-globe" => "senses",
-        // THE DESK — Mendeleev keyboard + tools (not the senses braid)
-        "gaia-ide" | "ide" | "code" | "pair" | "the-desk" | "desk-ide" => "ide",
+        "globe" | "sphere" | "earth" | "senses-globe" => "senses",
+        // LITHO DESK = IDE of the HUD = window pane — one genome, many names
+        "desk" | "desks" | "gaia-ide" | "ide" | "code" | "the-desk" | "desk-ide"
+        | "litho" | "lithodesk" | "litho-desk" | "window" | "pane" | "see"
+        | "face" | "agent" | "triptych" | "trefoil-desk" => "ide",
         "membrane-redox" | "redox-membrane" | "ide-membrane" => "membrane-redox",
         "chromatic" | "lan-map" => "chromatic-gis",
         "bingo" | "trust" => "bingo-trust",
@@ -81,7 +83,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     let ribbon = format!(
         "<div class='sn-top' style='font:11px monospace;color:#e0b45a'>\
 <span>₃₁ <b>TREFOIL PANE</b> (/{s} · GUT·BRAIN·BODY) · petalTongue:{pt_ok} · loamSpine:{ls_ok} · coralReef:{cr_ok} · fossil {fl:.0}L→0</span>\
-<span style='display:flex;gap:8px'><a href='/water' style='color:#3dcf6a'>GUT</a><a href='/ide' style='color:#3aa0ff'>BRAIN</a><a href='/anchor' style='color:#f08a24'>BODY</a><a href='/senses' style='color:#e0b45a'>PANE</a><a href='/ide' style='color:#e0b45a'>⧉ DESK</a></span></div>\
+<span style='display:flex;gap:8px'><a href='/water' style='color:#3dcf6a'>GUT</a><a href='/ide' style='color:#3aa0ff'>BRAIN</a><a href='/anchor' style='color:#f08a24'>BODY</a><a href='/ide' style='color:#e0b45a'>PANE</a><a href='/senses' style='color:#e0b45a'>HUD</a></span></div>\
 <details style='max-width:1100px;margin:8px auto;padding:0 14px;font:11px monospace;color:#8a7350'><summary style='cursor:pointer'>📊 petalTongue SVG · /{s}</summary><div style='margin-top:6px;max-width:680px'>{petal_svg}</div></details>",
         s = esc(slug), fl = fossil_lines
     );
@@ -89,7 +91,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>{}</title><meta name='description' content='{}'>{json_ld}<link rel='stylesheet' href='/static/css/senses-redox.css?v=31'><style>{styles}</style></head>\
-<body class='sn-trefoil' data-knot='trefoil'><div class='sn-angle' title='₃₁'>₃₁</div><aside class='sn-left'><a href='/water' data-strand='gut'>GUT</a><a href='/ide' data-strand='brain'>BRAIN</a><a href='/anchor' data-strand='body'>BODY</a><a href='/senses'>PANE</a><a href='/nestgate'>OUT</a></aside>{ribbon}{body_inner}{extra_chiasm}</body></html>",
+<body class='sn-trefoil' data-knot='trefoil'><div class='sn-angle' title='₃₁'>₃₁</div><aside class='sn-left'><a href='/water' data-strand='gut'>GUT</a><a href='/ide' data-strand='brain'>BRAIN</a><a href='/anchor' data-strand='body'>BODY</a><a href='/ide' class='hot'>PANE</a><a href='/nestgate'>OUT</a></aside>{ribbon}{body_inner}{extra_chiasm}</body></html>",
         esc(&title), esc(&desc)
     ))
 }

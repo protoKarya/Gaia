@@ -1,0 +1,53 @@
+{
+  "ts": "2026-11-29T18:52:17Z",
+  "type": "AMALGAM-unify",
+  "equation": "LITHO \u2261 /ide \u2261 BRAIN \u2261 WINDOW PANE \u2261 TREFOIL(GUT\u00b7BRAIN\u00b7BODY) \u2261 OURS",
+  "challenge": "/data/gut/challenge-audit.json",
+  "owned": {
+    "litho_desk": "/ide",
+    "trefoil_site": "living_shells + senses-redox.css",
+    "window_pane": "human\u27f7agent\u27f7Gaia",
+    "nestgate_rhythm": "/api/pi + corona",
+    "ectoderm": "377 paintings on the table",
+    "claim": "/data/gut/we-own-litho-desk.json"
+  },
+  "aliases_unified_to_ide": [
+    "desk",
+    "desks",
+    "ide",
+    "desk-ide",
+    "litho",
+    "lithodesk",
+    "litho-desk",
+    "window",
+    "pane",
+    "see",
+    "face",
+    "agent",
+    "triptych",
+    "trefoil-desk",
+    "gaia-ide",
+    "the-desk",
+    "code"
+  ],
+  "shards_folded": [
+    "desk-not-ide.json",
+    "desk-window-pane.json",
+    "desk-image-set.json",
+    "desk-design-from-paintings.json",
+    "window-pane-triptych.json",
+    "trefoil-triptych.json",
+    "trefoil-pause.json",
+    "site-trefoil-redox.json",
+    "litho-desk-redox.json",
+    "we-own-litho-desk.json",
+    "challenge-audit.json"
+  ],
+  "faces": {
+    "CIS": "https://hud.primals.eco/",
+    "TRANS": "https://nestgate.io/",
+    "LITHO": "https://hud.primals.eco/ide",
+    "DESKS": "https://hud.primals.eco/senses#desks",
+    "ECTODERM": "https://nestgate.io/paintings"
+  }
+}

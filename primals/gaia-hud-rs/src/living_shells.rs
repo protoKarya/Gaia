@@ -12,7 +12,7 @@ const LEFT: &str = "<div class='sn-angle' title='₃₁ trefoil · acute'>₃₁
 <a href='/water' data-strand='gut' title='GUT · Gaia digests'>GUT</a>\
 <a href='/ide' data-strand='brain' title='BRAIN · agent sorts'>BRAIN</a>\
 <a href='/anchor' data-strand='body' title='BODY · human touches'>BODY</a>\
-<a href='/senses' class='hot'>PANE</a><a href='/nestgate'>OUT</a></aside>\
+<a href='/ide' class='hot' title='LITHO DESK · window pane'>PANE</a><a href='/nestgate'>OUT</a></aside>\
 <div class='sn-sw' title='−90 = −i'>−90</div>";
 const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div>\
 <div class='sn-ne' title='+90 = +i'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
@@ -33,7 +33,7 @@ fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &
 <header class='sn-top' data-stereo='D' title='TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY'>\
 <div class='sn-brand'><strong>{}</strong>{NAV}</div>\
 <div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span>\
-<span class='sn-pill sn-knot'>₃₁</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>WINDOW PANE</span></div></header>\
+<span class='sn-pill sn-knot'>₃₁</span><span id='sn-heart'>♥ …</span><span id='sn-utc'>WINDOW PANE</span></div></header>\
 {main_html}{sc}</body></html>",
         esc(title), brand, pill
     )

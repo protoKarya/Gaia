@@ -252,5 +252,7 @@
       "what": "gates · two houses · Pixel · hands on desk · PNS · ectoderm"
     }
   },
-  "map_file": "/data/gut/trefoil-triptych.json"
+  "map_file": "/data/gut/trefoil-triptych.json",
+  "amalgam": "/data/gut/AMALGAM-unify.json",
+  "unified_at": "2026-11-29T18:52:17Z"
 }
