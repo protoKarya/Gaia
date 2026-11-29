@@ -1,0 +1,18 @@
+{
+  "ts": "2026-11-29T21:38:52Z",
+  "type": "pixel-trefoil-face-deploy",
+  "device": "44251JEKB04957",
+  "model": "Pixel 8a",
+  "gate": "grapheneGate",
+  "usb": "adb wire LIVE",
+  "wifi": "192.168.1.190/24",
+  "eastGate_reach": "192.168.1.248:8080",
+  "opened": "http://127.0.0.1:8765/Gaia.html via adb reverse",
+  "verified_screen": "31 trefoil \u00b7 GAIA \u00b7 BODY left eye \u00b7 strands \u00b7 eye open on wire",
+  "pushed": [
+    "/sdcard/gaia/Gaia.html",
+    "/sdcard/gaia/hud/public/Gaia.html",
+    "/data/local/tmp/gaia-browser/Gaia.html"
+  ],
+  "notes": "Vanadium blocks file:// and LAN cleartext; adb reverse localhost works. iframe face crashed renderer \u2014 no-iframe trefoil face used."
+}
