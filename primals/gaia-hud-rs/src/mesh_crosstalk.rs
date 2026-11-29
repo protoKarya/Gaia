@@ -31,6 +31,7 @@ fn task_board() -> &'static Mutex<Vec<(String, String, String, String)>> {
         ("T3".into(), "DONE".into(), "both-gates".into(), "Bridge Inner gaia-ide (:3142) + /ide 61.8% braid ↔ Outer GitHub HUD Anchor".into()),
         ("T4".into(), "ACTIVE".into(), "northGate-9950X3D".into(), "Compile Windows ecoBins + G66/G68 NamedPipe/TCP Silicon Atheism transport".into()),
         ("T5".into(), "ACTIVE".into(), "mesh+tideGlass".into(), "Evolve Chromatic GIS + TideGlass Cell 2026 GPS geodesic coupling across gates".into()),
+        ("T6".into(), "ACTIVE".into(), "4-desks".into(), "Collapse USB-static/IDE-embed/nestgate superimpositions into one genome, four seats".into()),
     ]))
 }
 

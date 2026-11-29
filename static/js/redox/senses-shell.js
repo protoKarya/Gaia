@@ -16,6 +16,11 @@
         </div>`;
       return;
     }
+    if (tab === 'desks' || tab === 'desk') {
+      stage.innerHTML = `<div id="sn-desks-mount"></div>`;
+      if (window.GaiaDesksEyes) window.GaiaDesksEyes.mount(document.getElementById('sn-desks-mount'));
+      return;
+    }
     if (tab === 'mesh' || tab === 'crosstalk' || tab === 'ide') {
       stage.innerHTML = `<div id="sn-mesh-mount"></div>`;
       if (window.GaiaMeshCrosstalk) window.GaiaMeshCrosstalk.mount(document.getElementById('sn-mesh-mount'));

@@ -43,7 +43,8 @@
     if (['ouroboros', 'mercator', 'matrix'].includes(h)) st.tab = 'ouroboros';
     else if (['ectoderm', 'paintings', 'art'].includes(h)) st.tab = 'ectoderm';
     else if (['layers', 'tube'].includes(h)) st.tab = 'layers';
-    else if (['mesh', 'crosstalk', 'ide', 'spore', 'gis'].includes(h)) st.tab = 'mesh';
+    else if (['desks', 'desk', 'ide', 'pixel', 'nestgate', 'eyes'].includes(h) || /\/desk/.test(location.pathname)) st.tab = 'desks';
+    else if (['mesh', 'crosstalk', 'spore', 'gis'].includes(h)) st.tab = 'mesh';
     else if (['rain', 'thymus', 'water', 'drops'].includes(h)) st.tab = 'rain';
     else if (['anderson', 'sporeprint', 'rebalance'].includes(h)) st.tab = 'anderson';
     else if (['membrane', 'atlas', 'research', 'resume', 'chipmunk'].includes(h)) st.tab = h;

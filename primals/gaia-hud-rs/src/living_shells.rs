@@ -25,13 +25,13 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "🦨🌿 GAIA SENSES · LIVE PETALTONGUE",
             "🦀 15/15 Primals · 0 Static HTML",
             "<main id='hud-one' class='sn-wrap'><div id='hud-tabs' class='sn-tabs'>\
-<button class='sn-tab active' data-tab='skunky'>🦨 skunky · vine</button><button class='sn-tab' data-tab='mesh'>🕸️ mesh · crosstalk · ide</button><button class='sn-tab' data-tab='rain'>🌧️ thymus · rain</button><button class='sn-tab' data-tab='anderson'>⚖️ anderson · cns/pns</button>\
+<button class='sn-tab active' data-tab='skunky'>🦨 skunky · vine</button><button class='sn-tab' data-tab='desks'>🪑 desks · 4 eyes</button><button class='sn-tab' data-tab='mesh'>🕸️ mesh · crosstalk · ide</button><button class='sn-tab' data-tab='rain'>🌧️ thymus · rain</button><button class='sn-tab' data-tab='anderson'>⚖️ anderson · cns/pns</button>\
 <button class='sn-tab' data-tab='ouroboros'>🐍 ouroboros · mercator</button><button class='sn-tab' data-tab='ectoderm'>🎨 ectoderm · 365</button>\
 <button class='sn-tab' data-tab='layers'>⬆ 8 layers · tube</button><button class='sn-tab' data-tab='membrane'>🧬 membrane · 19-hex</button>\
 <button class='sn-tab' data-tab='atlas'>🌍 solar · atlas</button><button class='sn-tab' data-tab='research'>🔬 research</button>\
 <button class='sn-tab' data-tab='resume'>📄 resume</button><button class='sn-tab' data-tab='chipmunk'>🐿️ chipmunk</button></div>\
 <section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(
             "nestgate.io — Sovereign Klein Surface, 8-Layer Body & Live petalTongue",

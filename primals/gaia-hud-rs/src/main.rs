@@ -14,6 +14,7 @@ mod http_srv;
 mod json_min;
 mod living_organs;
 mod living_shells;
+mod litho_desks;
 mod md_living;
 mod mcp_agent;
 mod mesh_crosstalk;
