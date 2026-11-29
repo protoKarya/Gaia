@@ -77,7 +77,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         &[("Fossil HTML Eliminated", fossil_lines), ("Static HTML Now", 0.0), ("Rust Primals", 15.0)],
     );
     let ribbon = format!(
-        "<div style='background:#06101f;border-bottom:1px solid rgba(45,212,191,.35);padding:6px 14px;font:11px monospace;color:#99f6e4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between'>\
+        "<div class='sn-top' style='font:11px monospace;color:#99f6e4'>\
 <span>🌸 <b>LIVE PETALTONGUE RENDER</b> (/{s} · {fl:.0}L static HTML eliminated → 0L static) · petalTongue:{pt_ok} · loamSpine:{ls_ok} · coralReef:{cr_ok}</span>\
 <span style='display:flex;gap:8px'><a href='/senses' style='color:#86efac'>👁 HUD</a><a href='/sporeprint' style='color:#7dd3fc'>📚 Zola</a><a href='/wateringhole' style='color:#fde68a'>🌊 Hugo</a><a href='/anchor' style='color:#f472b6'>📱 Anchor</a></span></div>\
 <details style='max-width:1100px;margin:8px auto;padding:0 14px;font:11px monospace;color:#7dd3fc'><summary style='cursor:pointer'>📊 View Live petalTongue v1.7.0 Grammar-of-Graphics SVG for /{s}</summary><div style='margin-top:6px;max-width:680px'>{petal_svg}</div></details>",
@@ -86,8 +86,8 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     let extra_chiasm = if body_inner.contains("stereo-chiasm.js") { "" } else { "<script src='/static/js/stereo-chiasm.js?v=12'></script>" };
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
-<title>{}</title><meta name='description' content='{}'>{json_ld}<link rel='stylesheet' href='/static/css/senses-redox.css?v=12'><style>{styles}</style></head>\
-<body>{ribbon}{body_inner}{extra_chiasm}</body></html>",
+<title>{}</title><meta name='description' content='{}'>{json_ld}<link rel='stylesheet' href='/static/css/senses-redox.css?v=13'><style>{styles}</style></head>\
+<body><div class='sn-angle'>∠</div><aside class='sn-left'><a href='/senses'>HUD</a><a href='/sporeprint'>spore</a><a href='/detroit'>detroit</a><a href='/nestgate'>nest</a><a href='/globe'>π</a></aside>{ribbon}{body_inner}{extra_chiasm}</body></html>",
         esc(&title), esc(&desc)
     ))
 }
