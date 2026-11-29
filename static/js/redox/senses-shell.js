@@ -45,13 +45,15 @@
       return;
     }
     if (tab === 'layers' || tab === 'tube' || tab === 'atlas' || tab === 'globe' || tab === 'sphere' || tab === 'gis') {
-      stage.innerHTML = `<div id="sn-pi-win"></div><div id="sn-pi-globe"></div>`;
+      stage.innerHTML = `<div id="sn-perm-mount"></div><div id="sn-pi-win"></div><div id="sn-pi-globe"></div>`;
+      if (window.GaiaPerm) window.GaiaPerm.mount(document.getElementById('sn-perm-mount'));
       if (window.GaiaPiWindows) window.GaiaPiWindows.mount(document.getElementById('sn-pi-win'));
       if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('sn-pi-globe'));
       return;
     }
     if (tab === 'membrane') {
-      stage.innerHTML = `<div id="sn-membrane-earth"></div><div class="sn-box">${d.hex_membrane_svg || ''}</div>${Vine ? Vine.render(d) : ''}`;
+      stage.innerHTML = `<div id="sn-perm-mount"></div><div id="sn-membrane-earth"></div><div class="sn-box">${d.hex_membrane_svg || ''}</div>${Vine ? Vine.render(d) : ''}`;
+      if (window.GaiaPerm) window.GaiaPerm.mount(document.getElementById('sn-perm-mount'));
       if (window.GaiaMembraneEarth) window.GaiaMembraneEarth.mount(document.getElementById('sn-membrane-earth'));
       return;
     }

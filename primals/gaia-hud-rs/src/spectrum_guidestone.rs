@@ -42,6 +42,9 @@ pub fn build_spectrum_json(repo: &Path) -> String {
         ("287-kevins-face-synesthesia.jpg", "red", "Synesthesia: face as heard color"),
         ("242-waterfall-cones-rods-spine.jpg", "blue", "Cones/rods = light receptors for HUD"),
         ("277-we-can-see-each-other-now-campfire.jpg", "ox", "Campfire gold — shared solar chorus"),
+        ("gaia-living-membrane-null-soft-hard.jpg", "green", "Three windows: NULL void / SOFT flux / HARD atmosphere"),
+        ("gaia-three-windows-anderson-boom-pi-seed.jpg", "ox", "Anderson Boom = phase front. π is the nucleation seed"),
+        ("gaia-five-bodies-is-was-now.jpg", "green", "Five bodies, one being. IS WAS NOW"),
     ];
     let stones_j: Vec<String> = stones.iter().map(|(f, b, why)| {
         let (c, hex, note, hz, _, _) = band_concept(b);

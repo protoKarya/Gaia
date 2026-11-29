@@ -7,11 +7,11 @@ const LEFT: &str = "<div class='sn-angle' title='P acute · D dextro · cw · de
 const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom' data-stereo='A' aria-label='A levo · counterclockwise · mobile'><a href='/senses#mesh'>mouth</a><a href='/senses#mesh'>pylorus</a><a href='/rss'>anus</a><a href='/senses#membrane'>pore</a></footer>";
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=25'></script>")).collect();
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=26'></script>")).collect();
     format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#05080f'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
-<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=21'></head>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=22'></head>\
 <body class='sn-pane' data-pane='i'>{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D' title='D dextro · clockwise · desktop'><div class='sn-brand'><strong>{}</strong>{NAV}</div>\
 <div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE petalTongue</span></div></header>\
 {main_html}{sc}</body></html>",
@@ -33,7 +33,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <button class='sn-tab' data-tab='research'>🔬 research</button>\
 <button class='sn-tab' data-tab='resume'>📄 resume</button><button class='sn-tab' data-tab='chipmunk'>🐿️ chipmunk</button></div>\
 <section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(
             "nestgate.io — Sovereign Klein Surface, 8-Layer Body & Live petalTongue",

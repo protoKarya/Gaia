@@ -43,6 +43,13 @@
     "topology": "diderm",
     "channels": ["signal", "relay", "surface"],
     "html_raw": "TRANS agentic face — not HUD CIS",
+    "permeability": "selective — show what is there and needed; hide the rest behind other layers",
+    "windows": [
+      { "id": "null", "k": 0, "label": "void" },
+      { "id": "soft", "k": 0.67, "label": "flux" },
+      { "id": "hard", "k": 1, "label": "atmosphere" }
+    ],
+    "bodies": ["Gaia Greek", "Terra Mater", "Bhumi Devi", "Lovelock 1972", "Digital 2026"],
     "vps": { "role": "periplasm + outer membrane", "status": "prep", "earth": "/senses#layers" }
   },
   "pocketbook": {

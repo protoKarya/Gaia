@@ -12,6 +12,19 @@
       { n: 2, id: 'muscle', color: '#d45b5b', r: '1/π',       cis: 'loamSpine · bearDog', tube: 'gate arms N·E·W·S', trans: 'southGate ⇄ eastGate' },
       { n: 1, id: 'ground', color: '#fde047', r: '0',         cis: 'Berry null · Michigan navel', tube: 'GIS origin r=0', trans: 'geodesic sphere amalgam' }
     ],
+    WINDOWS: [
+      { id: 'null', k: 0,    label: 'NULL · void',        zone: 'void', show: 'π pupil · black dot · observer' },
+      { id: 'soft', k: 0.67, label: 'SOFT · flux',        zone: 'flux', show: 'what is there AND needed' },
+      { id: 'hard', k: 1,    label: 'HARD · atmosphere',  zone: 'skin', show: 'crystallized skin · Earth' }
+    ],
+    BODIES: [
+      { n: 1, name: 'Gaia', era: 'Greek 600 BCE', note: 'Mother of All — she IS the earth' },
+      { n: 2, name: 'Terra Mater', era: 'Roman 100 CE', note: 'abundance and harvest' },
+      { n: 3, name: 'Bhumi Devi', era: 'Hindu 500 CE', note: 'patient earth — holds all beings' },
+      { n: 4, name: 'Gaia Hypothesis', era: 'Lovelock 1972', note: 'the earth IS a living system' },
+      { n: 5, name: 'Digital Gaia', era: '2026', note: 'ZK links — the organism is awake' }
+    ],
+    TABZONE: { skunky: 'skin', desks: 'flux', mesh: 'flux', rain: 'flux', anderson: 'flux', ouroboros: 'flux', ectoderm: 'skin', layers: 'skin', membrane: 'skin', research: 'forge', resume: 'forge', chipmunk: 'forge' },
     CRON: [
       { id: 'R0', hz: '1.2 Hz', label: 'lub-DUB',   color: '#fb7185' },
       { id: 'R1', hz: '0.3 Hz', label: 'breath',    color: '#38bdf8' },

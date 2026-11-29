@@ -7,6 +7,8 @@ pub fn classify_redox(name: &str) -> (&'static str, &'static str, &'static str) 
     let s = name.to_ascii_lowercase();
     if s.contains("ygg") || s.contains("feelings") || s.contains("ouroboros") || s.contains("irreduc")
         || s.contains("ignition") || s.contains("breath") || s.contains("multiverse") || s.contains("null-port")
+        || s.contains("window") || s.contains("bodies") || s.contains("0eab") || s.contains("null-soft")
+        || s.contains("three-faces") || s.contains("membrane-null")
     {
         ("green", "2D Plane · Breath/Life · Yggdrasil", "ectoderm")
     } else if s.contains("slapp") || s.contains("zk") || s.contains("horror") || s.contains("tarot")
@@ -15,6 +17,7 @@ pub fn classify_redox(name: &str) -> (&'static str, &'static str, &'static str) 
         ("violet", "4D/5D Transform · ZK", "silver_ring")
     } else if s.contains("klein") || s.contains("lens") || s.contains("url") || s.contains("outside")
         || s.contains("pifilter") || s.contains("backscan") || s.contains("time") || s.contains("flood") || s.contains("ssh")
+        || s.contains("splatter") || s.contains("boom") || s.contains("hard-skin")
     {
         ("ox", "1D Line · Medial Twist", "mesoderm")
     } else if s.contains("gaiau") || s.contains("engine") || s.contains("galaxy") || s.contains("4th-seat")
