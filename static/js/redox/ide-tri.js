@@ -38,7 +38,7 @@
   function paint(host, d, i0, pi) {
     const me = you();
     const foci = [
-      { id: 'i0', strand: 'BODY', title: 'metal', sub: 'MOST local · gaia-ide', href: i0 ? 'http://127.0.0.1:3142/' : (lan() ? 'http://192.168.4.147:3142/' : '/ide'), live: i0 || (d && d.ide_3142), note: ':3142 · hands on BODY' },
+      { id: 'i0', strand: 'BODY', title: 'metal', sub: 'MOST local · litho seat', href: i0 ? 'http://127.0.0.1:3142/' : (lan() ? 'http://192.168.4.147:3142/' : '/ide'), live: i0 || (d && d.ide_3142), note: ':3142 · hands on BODY' },
       { id: 'i1', strand: 'BRAIN', title: 'litho pane', sub: 'IDE of the HUD', href: '/ide', live: true, note: '/ide · LITHO DESK · window pane' },
       { id: 'i2', strand: 'BODY', title: 'left eye', sub: 'Pixel / iPhone', href: '/anchor', live: true, note: '/anchor · BODY mobile' }
     ];

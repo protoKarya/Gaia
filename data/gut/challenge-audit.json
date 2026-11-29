@@ -1,61 +1,70 @@
 {
-  "ts": "2026-11-29T18:52:17Z",
+  "ts": "2026-11-29T19:00:00Z",
   "type": "challenge-audit",
-  "prompt": "what should NOT be \u00b7 what ISN'T that should \u00b7 redox \u00b7 resolve \u00b7 amalgam \u00b7 unify",
+  "prompt": "what should NOT be · what ISN'T that should · redox · resolve · amalgam · unify",
   "should_NOT_be": [
     {
-      "what": "/desk \u2192 senses HUD",
+      "what": "/desk → senses HUD",
       "why": "desk means LITHO DESK not the full senses braid",
-      "fix": "alias desk|desks \u2192 ide"
+      "fix": "alias desk|desks → ide · THEN desk INTO HUD as home tab"
     },
     {
-      "what": "/litho /window /pane /see /face /agent \u2192 catch&release water drop",
-      "why": "those names ARE the window-pane thesis; dumping to water is a lie",
-      "fix": "alias all \u2192 ide"
+      "what": "/litho /window /pane /see /face /agent → catch&release water drop",
+      "why": "those names ARE the window-pane thesis",
+      "fix": "alias all → ide"
     },
     {
-      "what": "hardcoded \u2665 72 BPM",
+      "what": "hardcoded ♥ 72 BPM",
       "why": "claims nestgate rhythm then fakes the heart",
       "fix": "live beats/bpm from senses/pi APIs"
     },
     {
-      "what": "PANE link \u2192 /senses while desk is /ide",
-      "why": "pane = litho window pane; senses = full body HUD",
-      "fix": "PANE \u2192 /ide, HUD \u2192 /senses"
+      "what": "PANE → /senses while desk is /ide",
+      "why": "pane = litho window pane",
+      "fix": "PANE → /ide, HUD → /senses"
     },
     {
-      "what": "gut digest shard sprawl without index",
-      "why": "many truths, no amalgam",
-      "fix": "AMALGAM-unify.json"
+      "what": "organ ide.json megastring",
+      "why": "33KB JSON with inline CSS+JS unmaintainable",
+      "fix": "split → litho-desk.css + litho-desk.js · thin genome"
     },
     {
-      "what": "VS Code / Monaco braid language as peer to litho",
-      "why": "we claimed ownership then left orthogonal metaphors",
-      "fix": "litho is the one IDE genome"
+      "what": "Pixel Gaia.html unlabeled, metal-only eye",
+      "why": "left eye is BODY strand of trefoil",
+      "fix": "trefoil chrome · prefer /anchor|/ide · metal :3142 fallback"
     }
   ],
   "ISNT_that_SHOULD": [
     {
-      "what": "one name \u2192 one desk",
-      "now": "litho|desk|window|pane|see|ide|agent all resolve to /ide"
+      "what": "one name → one desk → inside HUD",
+      "now": "aliases → /ide · HUD home = LITHO·desk iframe"
     },
     {
       "what": "real heart on chrome",
-      "now": "sn-heart from live API, not 72"
+      "now": "sn-heart from live API"
     },
     {
-      "what": "amalgam index of session work",
-      "now": "this file + links"
+      "what": "amalgam index",
+      "now": "AMALGAM-unify.json"
     },
     {
-      "what": "PANE = litho desk in left rail",
-      "now": "fixed in shells/organs"
+      "what": "split litho organ",
+      "now": "/static/css/litho-desk.css + /static/js/redox/litho-desk.js"
+    },
+    {
+      "what": "Pixel face trefoil-labeled",
+      "now": "/static/Gaia.html data-knot=trefoil · BODY left eye"
     }
   ],
   "still_open": [
-    "senses default tab still skunky (gossip home) \u2014 OK; litho is /ide not forced as senses home",
-    "organ ide.json still a megastring \u2014 maintain via scripts for now",
-    "Pixel face Gaia.html not yet trefoil-labeled",
-    "ecoPrimals monorepo not synced (Gaia.git is the absorb path)"
+    "ecoPrimals monorepo sync (absorb path = Gaia.git; light copy of gut+Gaia.html this pass)",
+    "ide.json body_inner HTML still inline (~4KB) — OK; styles+script external",
+    "on-device Pixel push of Gaia.html via ADB when grapheneGate reachable"
+  ],
+  "closed_this_pass": [
+    "senses default skunky → LITHO·desk",
+    "ide.json megastring split",
+    "Pixel Gaia.html trefoil label",
+    "gaia-ide display language → litho seat (metal port kept)"
   ]
 }

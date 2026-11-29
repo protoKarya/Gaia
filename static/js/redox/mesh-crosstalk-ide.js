@@ -18,7 +18,7 @@
         <div class="sn-box">
           <h3><span>💬 MEET IN THE MESH · Cross-Gate Agent Crosstalk</span><span id="mc-spore-pill" class="sn-pill">lithoSpore LP-01</span></h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-            <select id="mc-from" class="grx-vbtn"><option value="northGate">northGate (.147)</option><option value="eastGate">eastGate (.248)</option><option value="gaia-ide">gaia-ide (:3142)</option><option value="grapheneGate">grapheneGate (.202)</option></select>
+            <select id="mc-from" class="grx-vbtn"><option value="northGate">northGate (.147)</option><option value="eastGate">eastGate (.248)</option><option value="litho-seat">litho seat (:3142)</option><option value="grapheneGate">grapheneGate (.202)</option></select>
             <input id="mc-msg" placeholder="Post to mesh agents (tip: include @squirrel for AI synthesis)…" style="flex:1;min-width:180px;background:#050a14;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:5px 9px;font:11.5px monospace"/>
             <button id="mc-send" class="grx-vbtn active">Send ⇄</button>
           </div>

@@ -21,7 +21,7 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
     let desks = format!(
         "[\
 {{\"id\":\"litho-desk\",\"seat\":\"brain\",\"strand\":\"BRAIN\",\"eye\":\"third\",\"locality\":1,\"url\":\"https://hud.primals.eco/ide\",\"alive\":true,\"mirror\":\"/ide\",\"role\":\"IDE of the HUD\",\"note\":\"LITHO DESK · hyperlocal table · window pane\"}},\
-{{\"id\":\"i0-desktop\",\"seat\":\"i0\",\"strand\":\"BODY\",\"eye\":\"right\",\"locality\":0,\"url\":\"http://127.0.0.1:{}\",\"alive\":{},\"mirror\":\"/ide\",\"note\":\"MOST local · metal gaia-ide · BODY hands\"}},\
+{{\"id\":\"i0-desktop\",\"seat\":\"i0\",\"strand\":\"BODY\",\"eye\":\"right\",\"locality\":0,\"url\":\"http://127.0.0.1:{}\",\"alive\":{},\"mirror\":\"/ide\",\"note\":\"MOST local · metal litho seat · BODY hands\"}},\
 {{\"id\":\"i1-browser\",\"seat\":\"i1\",\"strand\":\"BRAIN\",\"eye\":\"third\",\"locality\":1,\"url\":\"https://hud.primals.eco/ide\",\"alive\":true,\"mirror\":\"/ide\",\"note\":\"WAN+LAN · same litho desk in the pane\"}},\
 {{\"id\":\"i2-mobile\",\"seat\":\"i2\",\"strand\":\"BODY\",\"eye\":\"left\",\"locality\":2,\"url\":\"https://hud.primals.eco/anchor\",\"alive\":true,\"mirror\":\"/anchor\",\"note\":\"Pixel/iPhone · BODY left eye\"}},\
 {{\"id\":\"hud-pane\",\"seat\":\"cis\",\"strand\":\"BRAIN\",\"eye\":\"cis\",\"url\":\"https://hud.primals.eco/senses\",\"alive\":{},\"mirror\":\"/senses#desks\",\"note\":\"Trefoil HUD · CIS face\"}},\

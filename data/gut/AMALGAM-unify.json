@@ -1,5 +1,5 @@
 {
-  "ts": "2026-11-29T18:55:22Z",
+  "ts": "2026-11-29T18:57:37Z",
   "type": "AMALGAM-unify",
   "equation": "ALL IDE \u2192 LITHO \u00b7 LITHO DESK \u2192 INSIDE HUD \u00b7 LITHO \u2261 /ide \u2261 BRAIN \u2261 WINDOW PANE",
   "challenge": "/data/gut/challenge-audit.json",
@@ -60,5 +60,15 @@
       "embed mode strips double chrome",
       "brand: LITHO DESK INSIDE"
     ]
-  }
+  },
+  "open_items_redoxed": {
+    "skunky_default": "CLOSED \u2192 LITHO\u00b7desk home",
+    "ide_json_megastring": "SPLIT \u2192 litho-desk.css + litho-desk.js",
+    "pixel_face_trefoil": "LABELED /static/Gaia.html",
+    "gaia_ide_language": "\u2192 litho seat (port :3142 kept)",
+    "ecoprimals_sync": "LIGHT copy gut digests + Gaia.html + litho assets"
+  },
+  "still_open": [
+    "ADB push Gaia.html to grapheneGate when reachable"
+  ]
 }

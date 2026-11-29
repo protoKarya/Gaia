@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-knot="trefoil" data-strand="body" data-eye="left">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#050302"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="application-name" content="Gaia · BODY left eye"/>
+<meta name="description" content="Pixel face · trefoil ₃₁ · GUT·BRAIN·BODY · left eye of the organism"/>
+<title>Gaia · BODY · left eye · trefoil</title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<style>
+  html,body{height:100%;margin:0;background:#050302;color:#f2e6c4;font:13px "IBM Plex Mono",ui-monospace,monospace;overflow:hidden}
+  #boot{position:fixed;inset:0;display:grid;place-content:center;gap:10px;text-align:center;z-index:2;padding:24px}
+  #boot .angle{font-size:28px;color:#e0b45a;letter-spacing:.08em}
+  #boot h1{font-size:28px;letter-spacing:.18em;color:#5eead4;margin:0}
+  #boot .strands{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  #boot .strands a{color:#8a7350;text-decoration:none;border:1px solid #334155;border-radius:8px;padding:6px 10px;font-size:11px}
+  #boot .strands a[data-strand=gut]{border-color:#3dcf6a55;color:#3dcf6a}
+  #boot .strands a[data-strand=brain]{border-color:#3aa0ff55;color:#3aa0ff}
+  #boot .strands a[data-strand=body].hot{border-color:#f08a24;color:#f08a24;background:#f08a2414}
+  #boot p{color:#8a7350;margin:0}
+  #eye{position:fixed;inset:0;border:0;width:100%;height:100%;display:none;background:#050302}
+  body.live #boot{display:none} body.live #eye{display:block}
+  #ribbon{position:fixed;top:0;left:0;right:0;z-index:3;display:none;justify-content:space-between;align-items:center;
+    padding:6px 10px;font:10px monospace;background:#050302cc;color:#e0b45a;border-bottom:1px solid #e0b45a33}
+  body.live #ribbon{display:flex}
+  #ribbon a{color:#8a7350;text-decoration:none;margin-left:8px}
+  #ribbon a.hot{color:#f08a24}
+</style>
+</head>
+<body class="sn-trefoil" data-knot="trefoil" data-gate="grapheneGate">
+  <div id="ribbon" aria-label="trefoil strands">
+    <span>₃₁ · BODY left eye · grapheneGate</span>
+    <span>
+      <a href="https://hud.primals.eco/water" data-strand="gut">GUT</a>
+      <a href="https://hud.primals.eco/ide" data-strand="brain">BRAIN · litho</a>
+      <a class="hot" href="https://hud.primals.eco/anchor" data-strand="body">BODY</a>
+      <a href="https://hud.primals.eco/senses#desks">HUD desk</a>
+    </span>
+  </div>
+  <div id="boot">
+    <div class="angle" title="trefoil 3₁">₃₁</div>
+    <h1>GAIA</h1>
+    <p>Pixel face · trefoil · GUT · BRAIN · BODY</p>
+    <div class="strands" aria-label="trefoil">
+      <a data-strand="gut" href="https://hud.primals.eco/water">GUT</a>
+      <a data-strand="brain" href="https://hud.primals.eco/ide">BRAIN · litho</a>
+      <a data-strand="body" class="hot" href="#eye">BODY · this eye</a>
+    </div>
+    <p id="msg">opening left eye…</p>
+  </div>
+  <iframe id="eye" title="BODY left eye · litho / anchor" allow="clipboard-read; clipboard-write; microphone; camera"></iframe>
+<script>
+(function(){
+  var eye=document.getElementById('eye'), msg=document.getElementById('msg');
+  // BODY left eye prefers LITHO-in-HUD / anchor; metal :3142 is local seat fallback
+  var wan='https://hud.primals.eco/anchor';
+  var litho='https://hud.primals.eco/ide';
+  var metal='http://127.0.0.1:3142/';
+  var named='http://ide.gaia:3142/';
+  var done=false;
+  function go(u){ if(done)return; done=true; msg.textContent='eye open · '+u.replace(/^https?:\/\//,''); eye.src=u; document.body.classList.add('live'); }
+  // try WAN BODY anchor first (trefoil), then litho, then metal seat
+  function tryUrl(u, next){
+    var t=setTimeout(function(){ next&&next(); }, 900);
+    fetch(u,{mode:'no-cors',cache:'no-store'}).then(function(){ clearTimeout(t); go(u); }).catch(function(){ clearTimeout(t); next&&next(); });
+  }
+  tryUrl(wan, function(){
+    tryUrl(litho, function(){
+      fetch(metal,{mode:'no-cors',cache:'no-store'}).then(function(){ go(named); setTimeout(function(){ if(eye.src.indexOf('ide.gaia')>=0) go(metal); }, 500); })
+        .catch(function(){ msg.textContent='start litho seat or open HUD'; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
