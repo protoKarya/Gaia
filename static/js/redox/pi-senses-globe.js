@@ -27,23 +27,22 @@
         const gossip = who === 'cis'
           ? `TRANS gossip · corona ${other.utc || other.sim_utc || 'live'} · ${other.beats || '—'} beats`
           : `CIS gossip · rain who/where/why · ${(other.who && other.who.kind) || other.ok || 'live'}`;
-        el.innerHTML = `
-          <div class="sn-box" style="border-color:${who === 'cis' ? '#4ade80' : '#c084fc'}">
-            <h3><span>${who === 'cis' ? '🎮 HUD · GIS + SENSES · Klein inverted' : '⬆ NESTGATE · TRANS mouth of the Klein'}</span>
-              <span style="display:flex;gap:6px;flex-wrap:wrap">
-                <a class="grx-vbtn ${who === 'cis' ? 'active' : ''}" href="https://${cis}/senses">CIS HUD ${cis}</a>
-                <a class="grx-vbtn ${who === 'trans' ? 'active' : ''}" href="https://${trans}/">TRANS ${trans}</a>
-              </span>
-            </h3>
-            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.klein || 'fold on Klein face · split open down the middle'}</div>
-            <div class="sn-kv">CIS left ↻ | fold | TRANS right ↺ · gossip · never iframe</div>
-            <div class="sn-kv">${d.cis && d.cis.role} · ${d.trans && d.trans.role}</div>
+        el.innerHTML = who === 'cis' ? `
+          <div class="sn-box" style="border-color:#4ade80">
+            <h3><span>🎮 HUD · GIS + SENSES · Klein inverted</span>
+              <a class="grx-vbtn" href="https://${trans}/">TRANS ${trans} ↗</a></h3>
+            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.klein || 'fold on Klein face · split open'}</div>
+            <div class="sn-kv">${gossip}</div>
+            <div>${d.svg || ''}</div>
+            <div class="sn-grid2" style="margin-top:8px"><div>${(d.gis && d.gis.svg) || ''}</div><div>${d.solar_svg || ''}</div></div>
+          </div>` : `
+          <div class="sn-box" style="border-color:#c084fc">
+            <h3><span>⬆ NESTGATE · TRANS TUBE · not the HUD</span>
+              <a class="grx-vbtn" href="https://${cis}/senses">HUD ↗ gossip</a></h3>
+            <div class="sn-kv">enantiomer · gossip · never iframe · no GIS · no hire · no senses leak</div>
             <div class="sn-kv" style="color:#fde047">${gossip}</div>
-            <div style="${who === 'trans' ? 'transform:scaleX(-1)' : ''}">${d.svg || ''}</div>
-            ${who === 'cis' ? `<div class="sn-grid2" style="margin-top:8px"><div>${(d.gis && d.gis.svg) || ''}</div><div>${d.solar_svg || ''}</div></div>` : ''}
-            <div class="sn-kv" style="margin-top:8px;color:#94a3b8">${d.unify || ''}</div>
-          </div>
-          <div id="pi-tube-board"></div>`;
+            <div id="pi-tube-board"></div>
+          </div>`;
         if (who === 'trans' && window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('pi-tube-board'));
       } catch (_) {}
     }

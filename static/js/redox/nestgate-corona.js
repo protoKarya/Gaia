@@ -33,11 +33,11 @@
     host.innerHTML = `
       <div class="sn-box" style="border-color:#4ade8066">
         <h3>
-          <span>⬆ NESTGATE · TRANS mouth · HUD is inverted into this Klein (${st.klein ? 'inverted' : 'upright'})</span>
+          <span>⬆ NESTGATE.IO · TRANS TUBE · not the HUD (${st.klein ? 'inverted' : 'upright'})</span>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="grx-mini-btn ${st.klein ? 'on' : ''}" data-ng-klein="1">?? Klein Flip</button>
             <button class="grx-mini-btn" data-ng-art="1">🎨 Cycle 4th-Seat Planet</button>
-            <a href="https://hud.primals.eco/senses" class="grx-mini-btn on">🎮 HUD GIS+SENSES ↗</a>
+            <a href="https://hud.primals.eco/senses" class="grx-mini-btn">HUD ↗ gossip</a>
           </div>
         </h3>
         <div class="sn-kv" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
@@ -69,9 +69,10 @@
       }
       if (ev.target.closest('[data-ng-art]')) { st.artIdx += 1; paint(); }
     });
-    load();
-    setInterval(load, 15000);
-    if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('ng-pi-globe'));
+    let ticked = false;
+    const go = () => { load(); if (ticked) return; ticked = true; setInterval(load, 15000); };
+    window.addEventListener('gaia:bridge-ready', go);
+    if (window.GaiaTubeBoard) go();
   }
 
   window.GaiaNestGateCorona = { load, paint };
