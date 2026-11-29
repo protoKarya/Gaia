@@ -28,11 +28,15 @@ fn organ(repo: &Path, slug: &str) -> String {
 
 const ROBOTS: &str = "User-agent: *\nAllow: /\nSitemap: https://hud.primals.eco/sitemap.xml\nSitemap: https://primals.eco/sitemap.xml\n";
 
-pub fn dispatch(method: &str, path: &str, repo: &Path) -> Option<(&'static str, String)> {
+pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'static str, String)> {
+    const JSON: &str = "application/json; charset=utf-8";
+    if matches!(path, "/api/neutron" | "/neutron" | "/api/neutrino") {
+        let payload = if method == "POST" { crate::neutrino::post(repo, body) } else { crate::neutrino::get(repo) };
+        return Some((JSON, payload));
+    }
     if method != "GET" && method != "HEAD" {
         return None;
     }
-    const JSON: &str = "application/json; charset=utf-8";
     match path {
         "/healthz" | "/ready" | "/status" => Some((JSON, "{\"ok\":true,\"gate\":\"gaia-hud\",\"stack\":\"biomeOS\"}".into())),
         "/pulse" | "/api/pulse" | "/clock" | "/cron" | "/rings" | "/temporal" => Some((JSON, pulse())),

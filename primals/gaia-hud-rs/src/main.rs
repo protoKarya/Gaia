@@ -24,6 +24,7 @@ mod md_living;
 mod mcp_agent;
 mod mesh_crosstalk;
 mod neural_rpc;
+mod neutrino;
 mod org_bone;
 mod petal_human_face;
 mod pi_senses;
