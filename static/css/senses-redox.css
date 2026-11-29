@@ -3,9 +3,10 @@
   --bg: #05080f; --card: #09101d; --line: rgba(74,222,128,.24); --fg: #e2e8f0; --dim: #94a3b8;
   --mint: #4ade80; --cyan: #2dd4bf; --gold: #fde047; --violet: #c084fc; --sun-song: #fb923c;
   --band-red: #f87171; --band-ox: #fb923c; --band-green: #4ade80; --band-blue: #60a5fa; --band-violet: #c084fc;
-  --rail-l: 58px; --rail-t: 50px; --rail-r: 58px; --rail-b: 42px;
+  --rail: clamp(32px, 5.5vmin, 80px); /* size NOT locked — scales; position stays on the rim */
+  --rail-l: var(--rail); --rail-t: var(--rail); --rail-r: var(--rail); --rail-b: var(--rail);
   --pi: 3.14159265; --a34: 10.823deg; --a45: 14.324deg; /* 34/π · 45/π → ±90 */
-  --rad-p: 42px; --rad-np: 56px; /* 2/π·66 · π·18 */
+  --rad-p: calc(var(--rail) * 0.72); --rad-np: calc(var(--rail) * 0.96);
 }
 * { box-sizing: border-box; }
 html, body {

@@ -10,6 +10,7 @@
     '/static/js/redox/nest-trail.js?v=15',
     '/static/js/redox/cross-fade.js?v=16',
     '/static/js/redox/text-mass.js?v=20',
+    '/static/js/redox/round-term.js?v=21',
     '/static/js/redox/yggdrasil-tree.js?v=20',
     '/static/js/redox/layers-data.js?v=14',
     '/static/js/redox/styles.js?v=14',
