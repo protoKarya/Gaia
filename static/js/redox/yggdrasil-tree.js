@@ -55,7 +55,7 @@ background:url('/paintings/178-gaia-opens-eyes-ignition.jpg') center/cover;box-s
     y.innerHTML = tree() + '<div id="sn-ygg-leaves"></div>';
     document.body.appendChild(y);
     if (!document.querySelector('.sn-iris')) {
-      document.body.insertAdjacentHTML('afterbegin', "<div class='sn-iris' title='solar iris · 178 ignition'></div><div class='sn-pupil' title='polar · null body point · Gaia'></div>");
+      document.body.insertAdjacentHTML('afterbegin', "<div class='sn-iris' title='solar iris · Earth globe · 178 ignition'></div><div class='sn-pupil' title='Gaia null · Earth core iris'></div>");
     }
     fetch('/api/paintings?band=green').then((r) => r.json()).then((d) => leaves(d.paintings || [])).catch(() => {});
     window.addEventListener('gaia:redox', (e) => { if (e.detail && e.detail.topic === 'hook' && e.detail.detail === 'O') bubble(); });

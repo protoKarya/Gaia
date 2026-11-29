@@ -39,7 +39,7 @@
       + "<div id='sn-polaris' title='Polaris · north pole'>POLARIS</div>"
       + "<div id='sn-solar' title='solar iris · south pole'>SOLAR IRIS</div>");
     const p = document.querySelector('.sn-pupil');
-    if (p) p.title = 'polar · null body point · Gaia';
+    if (p) { p.title = 'Gaia null · Earth core iris · cross-axis of the poles'; p.style.width = '22px'; p.style.height = '22px'; p.style.margin = '-11px'; }
   }
 
   function boot() {
@@ -52,12 +52,18 @@ html[data-term=round] body.sn-pane{position:fixed;left:50%;top:50%;width:100vmin
 html[data-term=round] .sn-top,html[data-term=round] .sn-bottom{background:transparent;border:none}
 html[data-term=round] .sn-wrap{margin:10vmin;border-radius:50%;padding:12vmin 10vmin}
 html[data-term=hud] #sn-crt{display:none}#sn-crt{position:fixed;inset:0;z-index:180;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,255,70,.04) 2px 3px);mix-blend-mode:screen}
+#sn-pi-orbit{position:fixed;left:50%;top:50%;width:58vmin;height:58vmin;margin:-29vmin;border-radius:50%;z-index:6;pointer-events:none;border:1px dashed #4ade8055;animation:gaia-spin 240s linear infinite;transform-origin:center}
+@keyframes gaia-spin{to{transform:rotate(360deg)}}
+html[data-axis=gaia-null] .sn-iris{animation:gaia-spin 240s linear infinite}
 html[data-term=round] #sn-crt{display:block}`;
     document.head.appendChild(css);
     if (!document.getElementById('sn-crt')) {
       const crt = document.createElement('div'); crt.id = 'sn-crt'; document.body.appendChild(crt);
     }
     poles();
+    if (!document.getElementById('sn-pi-orbit')) {
+      const o = document.createElement('div'); o.id = 'sn-pi-orbit'; o.title = 'π-bodies orbit Gaia null'; document.body.appendChild(o);
+    }
     const ne = document.querySelector('.sn-ne'), sw = document.querySelector('.sn-sw');
     if (ne) ne.title = '+90 · Gaia/senses TR-49 round';
     if (sw) sw.title = '−90 · HUD box';
