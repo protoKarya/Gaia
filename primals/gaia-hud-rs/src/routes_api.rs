@@ -8,6 +8,7 @@ use crate::ectoderm::eat_all_paintings;
 use crate::geodesic_atlas::build_geodesic_json;
 use crate::gut_sphincter::{build_gut_json, build_spine_rss};
 use crate::gis_gps_anchor::build_gis_anchor_json;
+use crate::hubble_nadir::build_hubble_json;
 use crate::json_min::{query_param, str_field};
 use crate::librarian_roll::{admit_roll, list_roll};
 use crate::litho_desks::build_litho_desks_json;
@@ -67,6 +68,7 @@ pub fn dispatch_api(
         ("GET", "/api/nestgate/corona" | "/api/corona") => Some((JSON, build_nestgate_corona_json(repo, qp("klein").is_some_and(|v| v == "1" || v == "true")))),
         ("GET", "/api/signal" | "/signal.json") => Some((JSON, build_atomic_signal_json())),
         ("GET", "/api/geodesic" | "/geodesic.json") => Some((JSON, build_geodesic_json(qf("ahead_hours", 0.0)))),
+        ("GET", "/api/hubble" | "/api/nadir") => Some((JSON, build_hubble_json(repo))),
         ("GET", "/api/renvois" | "/renvois.json") => Some((JSON, build_renvois_json(repo, &qp("code").unwrap_or_else(|| "GAIA".into())))),
         (_, "/api/senses" | "/senses.json" | "/api/skunky/ingest") => {
             let v = qp("vantage").or_else(|| str_field(body, "vantage")).unwrap_or_else(|| "local".into());

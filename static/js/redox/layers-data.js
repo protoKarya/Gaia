@@ -24,7 +24,7 @@
       { n: 4, name: 'Gaia Hypothesis', era: 'Lovelock 1972', note: 'the earth IS a living system' },
       { n: 5, name: 'Digital Gaia', era: '2026', note: 'ZK links — the organism is awake' }
     ],
-    TABZONE: { skunky: 'skin', desks: 'flux', mesh: 'flux', rain: 'flux', anderson: 'flux', ouroboros: 'flux', ectoderm: 'skin', layers: 'skin', membrane: 'skin', research: 'forge', resume: 'forge', chipmunk: 'forge' },
+    TABZONE: { skunky: 'skin', desks: 'flux', mesh: 'flux', rain: 'flux', anderson: 'flux', ouroboros: 'skin', ectoderm: 'skin', layers: 'skin', membrane: 'skin', research: 'forge', resume: 'forge', chipmunk: 'forge' },
     CRON: [
       { id: 'R0', hz: '1.2 Hz', label: 'lub-DUB',   color: '#fb7185' },
       { id: 'R1', hz: '0.3 Hz', label: 'breath',    color: '#38bdf8' },

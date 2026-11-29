@@ -45,7 +45,8 @@
       return;
     }
     if (tab === 'layers' || tab === 'tube' || tab === 'atlas' || tab === 'globe' || tab === 'sphere' || tab === 'gis') {
-      stage.innerHTML = `<div id="sn-perm-mount"></div><div id="sn-pi-win"></div><div id="sn-pi-globe"></div>`;
+      stage.innerHTML = `<div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div><div id="sn-pi-globe"></div>`;
+      if (window.GaiaHubbleNadir) window.GaiaHubbleNadir.mount(document.getElementById('sn-hubble'));
       if (window.GaiaPerm) window.GaiaPerm.mount(document.getElementById('sn-perm-mount'));
       if (window.GaiaPiWindows) window.GaiaPiWindows.mount(document.getElementById('sn-pi-win'));
       if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('sn-pi-globe'));

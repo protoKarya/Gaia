@@ -26,7 +26,7 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
     for i in 0..3 {
         let (na, la, loa, _) = pins[i];
         let (nb, lb, lob, _) = pins[(i + 1) % 3];
-        let (km, brg) = hav(*la, *loa, *lb, *lob);
+        let (km, brg) = hav(la, loa, lb, lob);
         legs.push(format!("{{\"from\":\"{na}\",\"to\":\"{nb}\",\"km\":{km:.0},\"bearing_deg\":{brg:.1}}}"));
     }
     let proj = |lat: f64, lon: f64| (20.0 + (lon + 180.0) / 360.0 * 640.0, 28.0 + (90.0 - lat) / 180.0 * 140.0);
