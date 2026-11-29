@@ -6,7 +6,7 @@
     { "id": "ovh.ak", "kind": "ovh", "scope": "application key · 2 VPS periplasm", "state": "admitted" },
     { "id": "ovh.as", "kind": "ovh", "scope": "application secret", "state": "admitted" },
     { "id": "ovh.ck", "kind": "ovh", "scope": "consumer key · 30d", "state": "admitted" },
-    { "id": "cf.dns", "kind": "cloudflare", "scope": "primals.eco DNS+tunnel · reroll real, exam fp still in vault", "state": "awaiting-real" },
+    { "id": "cf.dns", "kind": "cloudflare", "scope": "primals.eco DNS Edit + Cache Purge + SSL · origin pool golgiSydney :80", "state": "awaiting-real", "exam_fp_eastgate": "1eee1e9e379a4b99" },
     { "id": "vps.do", "kind": "digitalocean", "scope": "optional · not first VPS", "state": "awaiting" },
     { "id": "vultr.api", "kind": "vultr", "scope": "Tokyo+Atlanta periplasm · public GIS", "state": "admitted", "fp": "129a1fe20e73cc3c" },
     { "id": "hetzner.token", "kind": "hetzner", "scope": "Falkenstein periplasm · public GIS", "state": "admitted", "fp": "17d0656749f8c1dd" },

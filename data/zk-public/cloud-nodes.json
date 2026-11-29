@@ -108,7 +108,7 @@
     "law": "Public VPS faces only. Homestead LAN is never a Cloudflare origin.",
     "mirror": "Same gaia-hud + dromedary plasmid on every live node. Cargo in the cloud. Stamp out. No cargo on eastGate.",
     "gossip": "Each face talks to every other face like a prism. Not a star through eastGate.",
-    "cloudflare": "Origin pool = the 5 public VPS. Anycast edge. Homestead off the pool after reboot.",
+    "cloudflare": "Origin pool starts as golgiSydney :80 (SSL Flexible). Other faces join after the same plasmid stamps. Homestead never origin.",
     "faces": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr", "golgiSydney"],
     "stamp": "golgiSydney holds the living HUD plasmid. VA FSN ATL NRT take the same binary.",
     "after_eastgate_cycle": "LAN thymus. Not CF origin. Not compiler.",
@@ -116,7 +116,7 @@
     "link": "reverse door on golgiSydney loopback only · homestead ports off WAN"
   },
   "evening": {
-    "cloudflare": "admit origin pool of public VPS prisms · homestead off WAN GIS",
+    "cloudflare": "origin live on golgiSydney :80 · dns cut waits on real cf.dns · see cf-origin-pool.json",
     "google_earth": "external · public VPS KML only · no LAN homestead"
   }
 }
