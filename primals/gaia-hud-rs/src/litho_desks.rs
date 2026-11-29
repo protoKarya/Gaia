@@ -39,19 +39,32 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
 ]";
     let nu = std::fs::read_to_string(repo.join("data/zk-public/neutrino-trefoil.json")).unwrap_or_else(|_| "{}".into());
     let svg = desk_svg(p3142 || p3141, p8795);
+    let shift = "{\"law\":\"same i · different seat · different hue · perspective shift\",\
+\"i0\":{\"cis\":{\"seat\":\"top\",\"color\":\"#4ade80\"},\"trans\":{\"seat\":\"bottom\",\"color\":\"#fbbf24\"}},\
+\"i1\":{\"cis\":{\"seat\":\"BR\",\"color\":\"#38bdf8\"},\"trans\":{\"seat\":\"TL\",\"color\":\"#c084fc\"}},\
+\"i2\":{\"cis\":{\"seat\":\"BL\",\"color\":\"#f472b6\"},\"trans\":{\"seat\":\"TR\",\"color\":\"#4ade80\"}}}";
     format!(
-        "{{\"ok\":true,\"eaten\":true,\"blake3_verified\":424,\"ide_3142\":{p3142},\"ide_3141\":{p3141},\"hud_8795\":{p8795},\"knot\":\"trefoil\",\"neutrino\":{nu},\"desks\":{desks},\"superimpose\":{superimpose},\"svg\":\"{}\",\"digest\":{digest},\"mesh\":{mesh},\"live_spore\":{spore},\"family\":\"mitoBeacon\"}}",
+        "{{\"ok\":true,\"eaten\":true,\"blake3_verified\":424,\"ide_3142\":{p3142},\"ide_3141\":{p3141},\"hud_8795\":{p8795},\"knot\":\"trefoil\",\"perspective\":\"shift\",\"neutrino\":{nu},\"desks\":{desks},\"superimpose\":{superimpose},\"shift\":{shift},\"svg\":\"{}\",\"digest\":{digest},\"mesh\":{mesh},\"live_spore\":{spore},\"family\":\"mitoBeacon\"}}",
         esc(&svg)
     )
 }
 
-pub fn desk_svg(p3142: bool, p8795: bool) -> String {
-    let a = if p3142 { "#4ade80" } else { "#64748b" };
-    let b = if p8795 { "#38bdf8" } else { "#64748b" };
-    format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 168' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #2dd4bf44'>\
-<text x='12' y='18' fill='#86efac' font-size='11' font-family='monospace'>TRIPTYCH = TREFOIL · CIS ↻ clock · TRANS ↺ counter-clock · same strand</text>\
-<path d='M360,90 C360,18 520,18 520,90 C520,162 360,162 360,90 C360,18 200,18 200,90 C200,162 360,162 360,90 C520,18 520,162 360,90 C200,162 200,18 360,90' fill='none' stroke='#2dd4bf' stroke-width='2.4'/>\
-<circle cx='360' cy='36' r='14' fill='#050b16' stroke='{a}'/><text x='360' y='40' text-anchor='middle' fill='{a}' font-size='9' font-family='monospace'>i0</text>\
-<circle cx='488' cy='138' r='14' fill='#050b16' stroke='{b}'/><text x='488' y='142' text-anchor='middle' fill='{b}' font-size='9' font-family='monospace'>i1</text>\
-<circle cx='232' cy='138' r='14' fill='#050b16' stroke='#f472b6'/><text x='232' y='142' text-anchor='middle' fill='#f9a8d4' font-size='9' font-family='monospace'>i2</text></svg>")
+fn knot(ox: i32, cis: bool) -> String {
+    let (c0, c1, c2) = if cis { ("#4ade80", "#38bdf8", "#f472b6") } else { ("#fbbf24", "#c084fc", "#4ade80") };
+    let (y0, y12) = if cis { (40, 142) } else { (142, 40) };
+    let (x1, x2) = if cis { (ox + 120, ox - 120) } else { (ox - 120, ox + 120) };
+    format!("<path d='M{ox},90 C{ox},18 {r},18 {r},90 C{r},162 {ox},162 {ox},90 C{ox},18 {l},18 {l},90 C{l},162 {ox},162 {ox},90' fill='none' stroke='{s}' stroke-width='2.2'/>\
+<circle cx='{ox}' cy='{y0}' r='13' fill='#050b16' stroke='{c0}'/><text x='{ox}' y='{t0}' text-anchor='middle' fill='{c0}' font-size='9' font-family='monospace'>i0</text>\
+<circle cx='{x1}' cy='{y12}' r='13' fill='#050b16' stroke='{c1}'/><text x='{x1}' y='{t12}' text-anchor='middle' fill='{c1}' font-size='9' font-family='monospace'>i1</text>\
+<circle cx='{x2}' cy='{y12}' r='13' fill='#050b16' stroke='{c2}'/><text x='{x2}' y='{t12}' text-anchor='middle' fill='{c2}' font-size='9' font-family='monospace'>i2</text>",
+        r = ox + 140, l = ox - 140, s = if cis { "#2dd4bf" } else { "#c084fc" },
+        t0 = y0 + 4, t12 = y12 + 4)
+}
+
+pub fn desk_svg(_p3142: bool, _p8795: bool) -> String {
+    format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 188' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #2dd4bf44'>\
+<text x='12' y='16' fill='#86efac' font-size='10' font-family='monospace'>SAME i · PERSPECTIVE SHIFT · CIS ↻ left · TRANS ↺ right</text>\
+<text x='180' y='32' text-anchor='middle' fill='#4ade80' font-size='9' font-family='monospace'>CIS ↻ clock D</text>\
+<text x='540' y='32' text-anchor='middle' fill='#c084fc' font-size='9' font-family='monospace'>TRANS ↺ counter-clock A</text>\
+{}{}</svg>", knot(180, true), knot(540, false))
 }

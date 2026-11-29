@@ -30,15 +30,25 @@
     document.documentElement.dataset.ide = id;
     if (bc) try { bc.postMessage({ ide: id, eye, ts: Date.now() }); } catch (_) {}
   }
+  function transHost() {
+    const h = (location.hostname || '').toLowerCase();
+    return h.endsWith('nestgate.io') && h.indexOf('hud.') !== 0 && h.indexOf('in.') !== 0;
+  }
   function knot(i0) {
-    const c0 = i0 ? '#4ade80' : '#64748b';
+    const trans = transHost();
+    const c0 = trans ? '#fbbf24' : (i0 ? '#4ade80' : '#64748b');
+    const c1 = trans ? '#c084fc' : '#38bdf8';
+    const c2 = trans ? '#4ade80' : '#f472b6';
+    const y0 = trans ? 148 : 46, y12 = trans ? 46 : 148;
+    const x1 = trans ? 92 : 268, x2 = trans ? 268 : 92;
+    const wind = trans ? 'TRANS ↺ counter-clock A' : 'CIS ↻ clock D';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" style="width:100%;height:auto">
-      <text x="8" y="16" fill="#86efac" font-size="11" font-family="monospace">TREFOIL · 3 crossings · one strand · cannot unknot</text>
-      <path d="M180,100 C180,28 292,28 292,100 C292,172 180,172 180,100 C180,28 68,28 68,100 C68,172 180,172 180,100 C292,28 292,172 180,100 C68,172 68,28 180,100" fill="none" stroke="#2dd4bf" stroke-width="3"/>
-      <circle cx="180" cy="46" r="16" fill="#050b16" stroke="${c0}" stroke-width="2"/><text x="180" y="50" text-anchor="middle" fill="${c0}" font-size="10" font-family="monospace">i⁰</text>
-      <circle cx="268" cy="148" r="16" fill="#050b16" stroke="#38bdf8" stroke-width="2"/><text x="268" y="152" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="monospace">i¹</text>
-      <circle cx="92" cy="148" r="16" fill="#050b16" stroke="#f472b6" stroke-width="2"/><text x="92" y="152" text-anchor="middle" fill="#f9a8d4" font-size="10" font-family="monospace">i²</text>
-      <text x="180" y="194" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">CIS ↻ clock · TRANS ↺ counter-clock · same knot enantiomers</text>
+      <text x="8" y="16" fill="#86efac" font-size="11" font-family="monospace">TREFOIL · same i · ${wind} · perspective shift</text>
+      <path d="M180,100 C180,28 292,28 292,100 C292,172 180,172 180,100 C180,28 68,28 68,100 C68,172 180,172 180,100" fill="none" stroke="${trans ? '#c084fc' : '#2dd4bf'}" stroke-width="3"/>
+      <circle cx="180" cy="${y0}" r="16" fill="#050b16" stroke="${c0}" stroke-width="2"/><text x="180" y="${y0+4}" text-anchor="middle" fill="${c0}" font-size="10" font-family="monospace">i⁰</text>
+      <circle cx="${x1}" cy="${y12}" r="16" fill="#050b16" stroke="${c1}" stroke-width="2"/><text x="${x1}" y="${y12+4}" text-anchor="middle" fill="${c1}" font-size="10" font-family="monospace">i¹</text>
+      <circle cx="${x2}" cy="${y12}" r="16" fill="#050b16" stroke="${c2}" stroke-width="2"/><text x="${x2}" y="${y12+4}" text-anchor="middle" fill="${c2}" font-size="10" font-family="monospace">i²</text>
+      <text x="180" y="194" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace">same i value · different seat · different hue</text>
     </svg>`;
   }
   function paint(host, d, i0) {
