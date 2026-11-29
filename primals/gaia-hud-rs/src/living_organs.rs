@@ -45,7 +45,8 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         "desk" | "desks" | "gaia-ide" | "ide" | "code" | "the-desk" | "desk-ide"
         | "litho" | "lithodesk" | "litho-desk" | "window" | "pane" | "see"
         | "face" | "agent" | "triptych" | "trefoil-desk" => "ide",
-        "membrane-redox" | "redox-membrane" | "ide-membrane" => "membrane-redox",
+        // old IDE membrane dual-pane collapses into litho desk
+        "membrane-redox" | "redox-membrane" | "ide-membrane" => "ide",
         "chromatic" | "lan-map" => "chromatic-gis",
         "bingo" | "trust" => "bingo-trust",
         "michigan-map" => "tuebor-map",
@@ -55,6 +56,10 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
 }
 
 pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<String> {
+    render_any_living_page_q(repo, host, path, "")
+}
+
+pub fn render_any_living_page_q(repo: &Path, host: &str, path: &str, query: &str) -> Option<String> {
     if let Some(zh) = try_render_zola_or_hugo(repo, host, path) {
         return Some(zh);
     }
@@ -71,6 +76,17 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     let styles = str_field(&raw, "styles").unwrap_or_default();
     let body_inner = str_field(&raw, "body_inner").unwrap_or_default();
     let fossil_lines = f64_field(&raw, "fossil_lines").unwrap_or(320.0);
+    let embed = slug == "ide"
+        && (query.contains("embed=1") || query.contains("in=hud") || query.contains("in=desk"));
+    // LITHO DESK inside HUD — no double chrome
+    if embed {
+        return Some(format!(
+            "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<title>{}</title><style>{styles}\nhtml,body{{margin:0;height:100%;overflow:hidden;background:#050302}}\n.desk{{height:100vh !important}}</style></head>\
+<body class='litho-embed' data-litho='in-hud' data-knot='trefoil'>{body_inner}</body></html>",
+            esc(&title)
+        ));
+    }
     let (pt_ok, ls_ok, cr_ok) = meta_primal_stamp();
     let (_, petal_svg) = render_live_petal_banner(
         &format!("org-{slug}"),

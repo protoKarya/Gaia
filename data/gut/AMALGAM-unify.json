@@ -1,7 +1,7 @@
 {
-  "ts": "2026-11-29T18:52:17Z",
+  "ts": "2026-11-29T18:55:22Z",
   "type": "AMALGAM-unify",
-  "equation": "LITHO \u2261 /ide \u2261 BRAIN \u2261 WINDOW PANE \u2261 TREFOIL(GUT\u00b7BRAIN\u00b7BODY) \u2261 OURS",
+  "equation": "ALL IDE \u2192 LITHO \u00b7 LITHO DESK \u2192 INSIDE HUD \u00b7 LITHO \u2261 /ide \u2261 BRAIN \u2261 WINDOW PANE",
   "challenge": "/data/gut/challenge-audit.json",
   "owned": {
     "litho_desk": "/ide",
@@ -44,10 +44,21 @@
     "challenge-audit.json"
   ],
   "faces": {
-    "CIS": "https://hud.primals.eco/",
-    "TRANS": "https://nestgate.io/",
-    "LITHO": "https://hud.primals.eco/ide",
-    "DESKS": "https://hud.primals.eco/senses#desks",
-    "ECTODERM": "https://nestgate.io/paintings"
+    "HUD_WITH_LITHO": "https://hud.primals.eco/",
+    "FULL_LITHO": "https://hud.primals.eco/ide",
+    "EMBED": "https://hud.primals.eco/ide?embed=1&in=hud"
+  },
+  "executed": {
+    "ide_into_litho": [
+      "membrane-redox\u2192ide",
+      "mesh no longer mounts separate IDE triad as primary",
+      "aliases already on /ide"
+    ],
+    "desk_into_hud": [
+      "HUD default tab=LITHO\u00b7desk",
+      "iframe /ide?embed=1&in=hud",
+      "embed mode strips double chrome",
+      "brand: LITHO DESK INSIDE"
+    ]
   }
 }

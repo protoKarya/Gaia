@@ -1,7 +1,8 @@
 // redox/senses-boot.js — <100-line Controller Orchestrating Rust Senses + Ouroboros + 4-Seat Prism.
 (function () {
   if (window.hudOne) return;
-  const st = { tab: 'skunky', senses: null };
+  // LITHO DESK lives inside HUD — default stage is desks (not skunky gossip)
+  const st = { tab: 'desks', senses: null };
 
   function syncVisibility() {
     const ouro = document.getElementById('hud-ouroboros');
@@ -38,7 +39,7 @@
   }
 
   function show(tab) {
-    st.tab = tab || 'skunky';
+    st.tab = tab || 'desks';
     syncVisibility();
   }
 
