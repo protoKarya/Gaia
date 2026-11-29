@@ -8,9 +8,9 @@ const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw �
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
     let mut sc = String::from("<script src='/static/js/redox/gpu-thermal.js?v=1'></script>");
-    for s in scripts { sc.push_str(&format!("<script src='{s}?v=53'></script>")); }
+    for s in scripts { sc.push_str(&format!("<script src='{s}?v=54'></script>")); }
     format!(
-        "<!DOCTYPE html><html lang='en' data-face='gis' data-klein='1' class='gaia-klein-inverted'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+        "<!DOCTYPE html><html lang='en' data-face='gis' data-klein='1' data-fold='open' class='gaia-klein-inverted'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#05080f'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
 <title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=24'></head>\
 <body class='sn-pane' data-pane='i'>{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D' title='D dextro · clockwise · desktop'><div class='sn-brand'><strong>{}</strong>{NAV}</div>\
@@ -25,16 +25,12 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
         "senses" | "hud" | "ide" | "code" | "gaia-ide" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(
             "gaia · GIS + SENSES · Klein-inverted HUD",
             "",
-            "⊞ GIS + SENSES · HUD IN THE KLEIN · nestgate is the other mouth",
-            "🦀 GIS forefront · SENSES forefront · Klein inverted",
+            "⊞ KLEIN FACE FOLDED · SPLIT OPEN · CIS | TRANS",
+            "🦀 fold on Klein face · split down the middle",
             "<main id='hud-one' class='sn-wrap'><div id='hud-tabs' class='sn-tabs'>\
-<button class='sn-tab active' data-tab='ouroboros'>⊞ GIS/GPS</button>\
-<button class='sn-tab' data-tab='layers'>SENSES</button>\
-<button class='sn-tab' data-tab='watering'>💧 watering</button>\
-<button class='sn-tab' data-tab='maze'>🐂 maze</button>\
-<button class='sn-tab' data-tab='membrane'>🧬 membrane</button>\
-<button class='sn-tab' data-tab='resume'>📄 resume</button></div>\
-<section id='hud-ouroboros'></section><section id='hud-stage'></section></main>",
+<button class='sn-tab active' data-tab='ouroboros'>⊞ GIS/GPS</button><button class='sn-tab' data-tab='layers'>SENSES</button><button class='sn-tab' data-tab='watering'>💧 watering</button>\
+<button class='sn-tab' data-tab='maze'>🐂 maze</button><button class='sn-tab' data-tab='membrane'>🧬 membrane</button><button class='sn-tab' data-tab='resume'>📄 resume</button></div>\
+<div id='hud-klein-split'><section id='hud-cis'><section id='hud-ouroboros'></section><section id='hud-stage'></section></section><div id='hud-klein-fold' title='Klein face · fold · split open'></div><section id='hud-trans'></section></div></main>",
             &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/sky.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/watering-hole.js", "/static/js/redox/talos-maze.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/hubble-nadir.js", "/static/js/redox/gis-hud.js", "/static/js/redox/earth-amalgam.js", "/static/js/redox/resume-phi.js", "/static/js/redox/resume-trace.js", "/static/js/redox/litho-edge.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(

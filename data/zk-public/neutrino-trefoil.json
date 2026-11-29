@@ -4,7 +4,7 @@
   "crossings": 3,
   "law": "ALL THINGS ARE π · one strand · three lobes · cannot unknot without cutting",
   "chirality": "CIS HUD ↻ clock D dextro ⟷ TRANS nestgate ↺ counter-clock A levo · enantiomers · never iframe",
-  "perspective": "GIS + SENSES forefront · entire HUD inverted into the Klein bottle · nestgate is the other mouth · gossip · never iframe",
+  "perspective": "fold on the Klein face · split open down the middle · CIS left ↻ | TRANS right ↺ · gossip · never iframe",
   "lobes": {
     "i0": { "desk": "desktop IDE", "neutrino": "notes", "channel": "/api/neutron", "file": "data/neutron/notes.jsonl", "role": "passed notes persist on the prism" },
     "i1": { "desk": "browser HUD", "neutrino": "chat", "channel": "/api/wateringhole", "face": "/senses#watering", "file": "eastGate watering_hole.rs", "role": "shallow mirror · eastGate organ · neutron+mesh+pony pour" },

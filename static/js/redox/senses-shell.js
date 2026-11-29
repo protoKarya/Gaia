@@ -41,5 +41,20 @@
     }
   }
 
-  window.GaiaSensesViews = { renderPane };
+  function mountTrans(el) {
+    if (!el || el.dataset.bound) return;
+    el.dataset.bound = '1';
+    async function load() {
+      if (!document.body.contains(el)) return;
+      const d = await fetch('/api/nestgate/corona?klein=1', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
+      el.innerHTML = `<div class="sn-box" style="border-color:#c084fc"><h3><span>TRANS · nestgate.io</span>
+        <a class="grx-vbtn" href="https://nestgate.io/" target="_blank" rel="noopener">other mouth ↗</a></h3>
+        <div class="sn-kv">Klein face folded · split open · gossip · never iframe</div>
+        <div class="klein-mirror">${d.corona_svg || ''}</div><div id="hud-trans-tube"></div></div>`;
+      if (window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('hud-trans-tube'));
+    }
+    load(); setInterval(load, 15000);
+  }
+
+  window.GaiaSensesViews = { renderPane, mountTrans };
 })();

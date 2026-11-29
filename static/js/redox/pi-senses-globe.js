@@ -35,8 +35,8 @@
                 <a class="grx-vbtn ${who === 'trans' ? 'active' : ''}" href="https://${trans}/">TRANS ${trans}</a>
               </span>
             </h3>
-            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.forefront || 'GIS + SENSES'} · ${d.klein || 'HUD inverts into Klein'}</div>
-            <div class="sn-kv">CIS HUD ↻ ⟷ TRANS nestgate ↺ · gossip · never iframe</div>
+            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.klein || 'fold on Klein face · split open down the middle'}</div>
+            <div class="sn-kv">CIS left ↻ | fold | TRANS right ↺ · gossip · never iframe</div>
             <div class="sn-kv">${d.cis && d.cis.role} · ${d.trans && d.trans.role}</div>
             <div class="sn-kv" style="color:#fde047">${gossip}</div>
             <div style="${who === 'trans' ? 'transform:scaleX(-1)' : ''}">${d.svg || ''}</div>

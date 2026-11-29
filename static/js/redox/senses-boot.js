@@ -13,7 +13,11 @@
     const stage = document.getElementById('hud-stage');
     const human = st.tab === 'resume';
     document.documentElement.dataset.face = human ? 'human' : 'gis';
+    const trans = document.getElementById('hud-trans');
+    const fold = document.getElementById('hud-klein-fold');
     if (ouro) ouro.style.display = human ? 'none' : 'block';
+    if (trans) trans.style.display = human ? 'none' : 'block';
+    if (fold) fold.style.display = human ? 'none' : 'block';
     if (stage) {
       stage.style.display = 'block';
       const pane = st.tab === 'ouroboros' ? 'layers' : st.tab;
@@ -55,6 +59,7 @@
     if (Bus) Bus.setKlein(true);
     document.documentElement.classList.add('gaia-klein-inverted');
     document.documentElement.dataset.klein = '1';
+    document.documentElement.dataset.fold = 'open';
     ['watering-hole.js', 'talos-maze.js'].forEach((src) => {
       if (!document.querySelector('script[src*="' + src + '"]')) {
         const s = document.createElement('script'); s.src = '/static/js/redox/' + src + '?v=3'; document.head.appendChild(s);
@@ -79,6 +84,7 @@
       if (window.hudOne) window.hudOne.show(st.tab);
       if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('mercator');
       if (window.GaiaGisHud) window.GaiaGisHud.zoomGis(/yellowstone|ynp|mammoth|bison/.test(hh) ? 'ynp' : 'world');
+      if (window.GaiaSensesViews) window.GaiaSensesViews.mountTrans(document.getElementById('hud-trans'));
     }, 220);
     refresh(false);
     setInterval(() => refresh(false), 5000);

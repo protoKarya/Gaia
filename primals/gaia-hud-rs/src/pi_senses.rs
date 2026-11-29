@@ -38,8 +38,8 @@ pub fn build_pi_senses_json(repo: &Path) -> String {
 \"cross\":\"enantiomers · gossip · never iframe\",\"metagame\":\"HUD\",\
 \"utc\":\"{utc}\",\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72,\"subsolar\":{{\"lat\":{slat:.2},\"lon\":{slon:.2}}},\
 \"layers\":[{}],\"svg\":\"{}\",\"solar_svg\":\"{}\",\"geodesic\":{geo},\"gis\":{gis},\
-\"forefront\":\"GIS + SENSES\",\"klein\":\"HUD inverts into the bottle · nestgate is the other mouth · never iframe\",\
-\"unify\":\"GIS + SENSES forefront · entire HUD inverted into Klein · HUD ⟷ nestgate gossip\"}}",
+\"forefront\":\"GIS + SENSES\",\"klein\":\"fold on the Klein face · split open down the middle · CIS left · TRANS right · never iframe\",\
+\"fold\":\"klein-face\",\"split\":\"midline\",\"unify\":\"Klein face folded · split open · CIS | fold | TRANS · gossip\"}}",
         lj.join(","), esc(&svg), esc(&solar)
     )
 }
