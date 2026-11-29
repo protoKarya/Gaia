@@ -1,0 +1,11 @@
+{
+ "child_device_id": "eastGate",
+ "child_public_key": "ZE5f4h65mPgewbQbymZ7baYve0cwUa3QHtmiRQfJo/o=",
+ "depth": 1,
+ "family_id": "mitoBeacon",
+ "issued_at": 1795726110,
+ "parent_device_id": "mitoBeacon-root",
+ "parent_public_key": "9zy5jyOmMTEq5jS7kiTpIAFifY7BRuuec5aul7M+h24=",
+ "parent_signature": "vHuAX/TQHTMfFqpgOklvw3PwxFfmgFGAQneGFMPZycY7UkI+MN0Xj70ZSadJpG0znjban3R34D3vPgdwLYL1Dg==",
+ "version": 1
+}

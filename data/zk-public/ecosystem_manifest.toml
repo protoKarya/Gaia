@@ -1,0 +1,85 @@
+# PetalTongue reads this from beside its binary (gate_mesh::discover).
+# WireGuard is down. A gate is enrolled when the membrane last felt it alive.
+
+[gates.eastGate]
+zone = "house1"
+lan_ip = "192.168.4.248"
+enrollment = "enrolled"
+role = "brain"
+kderm_layer = "guts"
+
+[gates.northGate]
+zone = "house1"
+lan_ip = "192.168.4.147"
+enrollment = "enrolled"
+role = "heart"
+kderm_layer = "heart"
+
+[gates.sporeGate]
+zone = "house1"
+lan_ip = "192.168.4.3"
+enrollment = "enrolled"
+role = "forge"
+kderm_layer = "brain"
+
+[gates.ironGate]
+zone = "house1"
+lan_ip = "192.168.4.237"
+enrollment = "enrolled"
+role = "forge"
+kderm_layer = "muscle"
+
+[gates.southGate]
+zone = "house2"
+lan_ip = "192.168.4.148"
+enrollment = "enrolled"
+role = "south pole"
+kderm_layer = "muscle"
+
+[gates.deckGate]
+zone = "house1"
+lan_ip = "192.168.4.176"
+enrollment = "enrolled"
+role = "display"
+kderm_layer = "skin"
+
+[gates.milkGate]
+zone = "house1"
+lan_ip = "192.168.4.160"
+enrollment = "enrolled"
+role = "milky way"
+kderm_layer = "ground"
+
+[gates.graftGate]
+zone = "house1"
+lan_ip = "192.168.4.107"
+enrollment = "offline"
+role = "mac mini"
+kderm_layer = "brain"
+
+[gates.blueGate]
+zone = "house1"
+lan_ip = "192.168.4.100"
+enrollment = "offline"
+role = "windows"
+kderm_layer = "brain"
+
+[gates.frameGate]
+zone = "house2"
+lan_ip = "192.168.4.181"
+enrollment = "offline"
+role = "face"
+kderm_layer = "head"
+
+[gates.grapheneGate]
+zone = "house2"
+lan_ip = "192.168.4.202"
+enrollment = "offline"
+role = "left eye"
+kderm_layer = "head"
+
+[gates.swiftGate]
+zone = "house2"
+enrollment = "offline"
+role = "asleep"
+kderm_layer = "heart"

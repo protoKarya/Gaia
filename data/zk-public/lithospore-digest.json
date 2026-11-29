@@ -1,0 +1,219 @@
+{
+  "ok": true,
+  "spore_class": "lithoSpore",
+  "subclass": "hypogeal-cotyledon",
+  "origin": "eastGate",
+  "eaten_on": "northGate",
+  "blake3_verified": 424,
+  "bins": {
+    "windows_pe32": [
+      "barracuda.exe",
+      "beardog.exe",
+      "biomeos.exe",
+      "coralreef.exe",
+      "gaia-ide.exe",
+      "petaltongue.exe",
+      "skunkbat.exe",
+      "songbird.exe",
+      "squirrel.exe",
+      "toadstool.exe"
+    ],
+    "linux_musl": [
+      "barracuda",
+      "beardog",
+      "bingocube",
+      "biomeos",
+      "coralreef",
+      "dromedary",
+      "gaia-ide",
+      "loamspine",
+      "membrane",
+      "nestgate",
+      "nucleus_launcher",
+      "petaltongue",
+      "rhizocrypt",
+      "skunkbat",
+      "songbird",
+      "sourdough",
+      "squirrel",
+      "swarmvine",
+      "sweetgrass",
+      "toadstool"
+    ],
+    "aarch64_musl": [
+      "barracuda",
+      "beardog",
+      "bingocube",
+      "biomeos",
+      "coralreef",
+      "dromedary",
+      "loamspine",
+      "nestgate",
+      "petaltongue",
+      "rhizocrypt",
+      "skunkbat",
+      "songbird",
+      "squirrel",
+      "swarmvine",
+      "sweetgrass",
+      "toadstool"
+    ],
+    "counts": {
+      "windows": 10,
+      "linux": 20,
+      "arm": 16
+    }
+  },
+  "payload_bundles": 0,
+  "payload_archives": 8,
+  "bundle_bytes": 0,
+  "archive_bytes": 2826510873,
+  "usb_static_html_fossils": 95,
+  "usb_hud_rs_modules": [
+    "anderson_3d_svg.rs",
+    "anderson_qs.rs",
+    "atomic_signal.rs",
+    "bingocube_veil.rs",
+    "chiasm.rs",
+    "ectoderm.rs",
+    "g65_rpc.rs",
+    "geodesic_atlas.rs",
+    "http_srv.rs",
+    "json_min.rs",
+    "main.rs",
+    "neural_rpc.rs",
+    "petal_human_face.rs",
+    "petal_svg.rs",
+    "qr_chromatic_svg.rs",
+    "qr_matrix.rs",
+    "renvois_archive.rs",
+    "routes_api.rs",
+    "senses_world.rs",
+    "skunky_ingest.rs",
+    "sky_corona_svg.rs",
+    "static_fs.rs",
+    "vantage.rs",
+    "vine_gossip.rs",
+    "voice_petal.rs"
+  ],
+  "northgate_hud_rs_modules": [
+    "anderson_3d_svg.rs",
+    "anderson_qs.rs",
+    "atomic_signal.rs",
+    "bingocube_veil.rs",
+    "chiasm.rs",
+    "ectoderm.rs",
+    "g65_rpc.rs",
+    "geodesic_atlas.rs",
+    "gis_gps_anchor.rs",
+    "http_srv.rs",
+    "json_min.rs",
+    "living_organs.rs",
+    "living_shells.rs",
+    "main.rs",
+    "mcp_agent.rs",
+    "md_living.rs",
+    "mesh_crosstalk.rs",
+    "neural_rpc.rs",
+    "petaltongue_live.rs",
+    "petal_human_face.rs",
+    "petal_svg.rs",
+    "qr_chromatic_svg.rs",
+    "qr_matrix.rs",
+    "rain_flow.rs",
+    "renvois_archive.rs",
+    "routes_api.rs",
+    "senses_world.rs",
+    "skunky_ingest.rs",
+    "sky_corona_svg.rs",
+    "static_fs.rs",
+    "vantage.rs",
+    "vine_gossip.rs",
+    "voice_petal.rs",
+    "zola_hugo_live.rs"
+  ],
+  "missing_on_usb_hud": [
+    "gis_gps_anchor.rs",
+    "living_organs.rs",
+    "living_shells.rs",
+    "mcp_agent.rs",
+    "md_living.rs",
+    "mesh_crosstalk.rs",
+    "petaltongue_live.rs",
+    "rain_flow.rs",
+    "zola_hugo_live.rs"
+  ],
+  "desks": [
+    {
+      "id": "northGate-ide",
+      "seat": "heart",
+      "eye": "inner",
+      "url": "http://127.0.0.1:3142",
+      "ports": [
+        3142,
+        3141
+      ]
+    },
+    {
+      "id": "hud",
+      "seat": "wan",
+      "eye": "cis",
+      "url": "https://hud.primals.eco/senses",
+      "ports": [
+        8795
+      ]
+    },
+    {
+      "id": "pixel",
+      "seat": "left-eye",
+      "eye": "graphene",
+      "url": "https://hud.primals.eco/anchor",
+      "ports": []
+    },
+    {
+      "id": "nestgate",
+      "seat": "klein-tube",
+      "eye": "trans",
+      "url": "https://nestgate.io/",
+      "ports": []
+    }
+  ],
+  "superimpose": [
+    {
+      "a": "USB opt-gaia-static/*.html",
+      "b": "petalTongue living_organs",
+      "collapse": "keep living 0-HTML; USB html is fossil cotyledon",
+      "status": "COLLAPSE"
+    },
+    {
+      "a": "gaia-ide embedded 39 HUD assets",
+      "b": "hud.primals.eco/senses",
+      "collapse": "IDE mirrors HUD at /senses?seat=ide \u2014 one genome two seats",
+      "status": "ENMESH"
+    },
+    {
+      "a": "nestgate.io 8-layer tube",
+      "b": "HUD #layers + /nestgate",
+      "collapse": "same GaiaTubeBoard; nestgate is TRANS eye not a second HUD",
+      "status": "ENMESH"
+    },
+    {
+      "a": "gaia-ide :3141 and :3142",
+      "b": "two listeners one desk",
+      "collapse": "prefer :3142 (pi-golden); :3141 is USB default bind",
+      "status": "COLLAPSE"
+    },
+    {
+      "a": "USB gaia-hud-rs snapshot",
+      "b": "northGate mcp/rain/mesh/gis/litho_desks",
+      "collapse": "HUD is newer orthogonal; do not restore USB rust snapshot",
+      "status": "COLLAPSE"
+    },
+    {
+      "a": "/ide braid genome",
+      "b": "/desk multi-eye",
+      "collapse": "/ide stays Monaco braid; /desk is chiasm of four seats",
+      "status": "ORTHOGONAL"
+    }
+  ]
+}

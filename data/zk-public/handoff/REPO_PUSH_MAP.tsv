@@ -1,0 +1,57 @@
+category	repo	push_remote	head_commit	date	subject
+primals	barraCuda	https://github.com/ecoPrimals/barraCuda.git	fb2170f3	2026-11-17	🌱 GAIA SEED: Wave 259-midnight
+primals	bearDog	https://github.com/ecoPrimals/bearDog.git	4d3723782	2026-11-26	primal identity key: derived from the device's secret
+primals	bingoCube	https://github.com/ecoPrimals/bingoCube.git	f9f3e8c	2026-11-17	🌱 GAIA SEED: Wave 259-midnight
+primals	biomeOS	https://github.com/ecoPrimals/biomeOS.git	070fd4ca	2026-11-28	Merge remote-tracking branch 'origin/main'
+primals	coralReef	https://github.com/ecoPrimals/coralReef.git	932ab55	2026-11-23	Merge remote-tracking branch 'github/main'
+primals	dromedary	https://github.com/ecoPrimal/dromedary.git	00a81b7	2026-11-26	proxy: pass the query string on to the backend
+primals	loamSpine	https://github.com/ecoPrimals/loamSpine.git	f558eab	2026-11-17	🌱 GAIA SEED: Wave 259-midnight
+primals	nestGate	https://github.com/ecoPrimals/nestGate.git	bc97e92c	2026-11-23	Merge remote-tracking branch 'github/main'
+primals	petalTongue	https://github.com/ecoPrimals/petalTongue.git	ea7751dc	2026-11-28	ide: the window lists what changed since the last commit
+primals	rhizoCrypt	https://github.com/ecoPrimals/rhizoCrypt.git	e80dbb5	2026-11-17	🌱 GAIA SEED: Wave 259-midnight
+primals	skunkBat	https://github.com/ecoPrimals/skunkBat.git	86bd9cb	2026-11-23	chore: remove tracked Python bytecode
+primals	songBird	https://github.com/ecoPrimals/songBird.git	2c185a5d	2026-11-27	lineage gate: an enrolled device can sign for others (certificate v2, chains)
+primals	sourDough	https://github.com/ecoPrimal/sourDough.git	eb2891d	2026-11-23	Merge remote-tracking branch 'github/main'
+primals	squirrel	https://github.com/ecoPrimals/squirrel.git	cd6ce2e9	2026-11-28	feat(ai): one model speaks and the next hears what was said
+primals	swarmVine	https://github.com/ecoPrimals/swarmVine.git	4722dd8	2026-11-17	🌱 GAIA SEED: Wave 259-midnight
+primals	sweetGrass	https://github.com/ecoPrimals/sweetGrass.git	4c71742	2026-11-17	🌱 GAIA SEED: Wave 259-midnight
+primals	toadStool	https://github.com/ecoPrimals/toadStool.git	cd6820e0a	2026-11-23	Merge remote-tracking branch 'github/main'
+infra	agentReagents	https://github.com/syntheticChemistry/agentReagents.git	714bff4	2026-10-20	wave 178: io_surfaces templates
+infra	benchScale	https://github.com/syntheticChemistry/benchScale.git	41b6390	2026-10-22	peripheral: add SteamOS/Proton as 6th phylum
+infra	bluegate-tenancy	https://github.com/ecoPrimal/bluegate-tenancy.git	099f3dc	2026-11-23	chore: remove tracked Python bytecode
+infra	campfire-site	local-only	93880e8	2026-11-01	Initial commit — absorbed into Gaia's heart forge
+infra	cellMembrane	https://github.com/ecoPrimals/cellMembrane.git	bcffe84	2026-11-17	🌱 GAIA SEED: Wave 259-midnight cross-link
+infra	cns	local-only	a9714b8	2026-11-01	Initial commit — absorbed into Gaia's heart forge
+infra	detroit	https://github.com/defendDetroit/detroit.git	ca0c02d	2026-11-27	withheld: Banks's cell number and the domains of his personal email addresses
+infra	fossilRecord	https://github.com/ecoPrimal/fossilRecord.git	5caadc5	2026-11-01	🔥 forge nucleation: local changes melted into Gaia [Nov 2026]
+infra	galaxy	local-only	757e6bd	2026-11-01	Initial commit — absorbed into Gaia's heart forge
+infra	hooks	local-only	9956328	2026-11-01	Initial commit — absorbed into Gaia's heart forge
+infra	hud	https://github.com/ecoPrimals/hud.git	954c2b05a	2026-11-28	Set the IDE desk beside Mendeleev, with his keys as the hand Gaia learns.
+infra	hypothesis	https://github.com/ecoPrimal/hypothesis.git	62c318d	2026-11-17	🌱 GAIA SEED: Wave 259-midnight cross-link
+infra	lansingPride	https://github.com/amicusContra/lansingPride.git	563c58d	2026-06-29	Add PII-free public version of incident report for sharing
+infra	membrane	local-only	99cd784	2026-11-01	Initial commit — absorbed into Gaia's heart forge
+infra	mesh	local-only	b80fad0	2026-11-01	Initial commit — absorbed into Gaia's heart forge
+infra	npu	https://github.com/ecoPrimals/npu.git	3ec8b1b	2026-10-20	NPU infrastructure — VFIO bind script for AKD1000 on eastgate
+infra	opsonize-rs	https://github.com/ecoPrimals/opsonize-rs.git	f7ad461	2026-11-17	🌱 GAIA SEED: Wave 259-midnight
+infra	plasmidBin	https://github.com/ecoPrimals/plasmidBin.git	6eaad12	2026-11-28	x86_64 squirrel: sum of the build that carries ai.cross
+infra	publicRecord	https://github.com/defendDetroit/publicRecord.git	ac80fc08	2026-11-26	sitemap: every page in the built folder (1,689), not only the 455 Zola rendered from content
+infra	reed-it	https://github.com/ecoPrimals/reed-it.git	2c08af5	2026-11-23	Merge remote-tracking branch 'origin/main'
+infra	scripts	local-only	c20036b	2026-11-23	feat: add key-authenticated night shift deployment
+infra	signal	local-only	c310258	2026-11-01	Initial commit — absorbed into Gaia's heart forge
+infra	tuebor	https://github.com/amicusContra/tuebor-local.git	86d494e	2026-11-23	chore: remove tracked Python bytecode
+infra	tuebor-repo	https://github.com/amicusContra/tuebor.git	7eeb6d3a	2026-11-27	graph data: remove one Commission staff node while a matter is pending
+infra	wateringHole	https://github.com/ecoPrimal/wateringHole.git	578283c51	2026-11-27	Capability Wire Standard: lineage certificates v2, chains, lineage.enroll (LP-01)
+infra	whitePaper	https://github.com/ecoPrimal/whitePaper.git	e9978af	2026-11-23	Merge remote-tracking branch 'github/main'
+gardens	blueFish	https://github.com/sporeGarden/blueFish.git	8ec23dd	2026-05-28	Seed blueFish sporeGarden product repository.
+gardens	bonsai-bt-upstream	https://github.com/Sollimann/bonsai.git	cb0019f	2026-10-19	stasis: external upstream by Sollimann — sandbox observation, credit SRE
+gardens	cellMembrane	https://github.com/ecoPrimals/cellMembrane.git	f926ac6	2026-11-23	Merge remote-tracking branch 'github/main'
+gardens	esotericWebb	https://github.com/sporeGarden/esotericWebb.git	3416e7d	2026-08-10	V33: wire gossip mesh enmeshment via swarmVine
+gardens	gaiaChuteDrip	local-only	9657dfe	2026-11-16	ALL SENSES: sound+touch+text feeds, LAN feed server, all gates subscribe [wave250]
+gardens	helixVision	https://github.com/sporeGarden/helixVision.git	39e4bfe	2026-05-28	Seed helixVision sporeGarden product repository.
+gardens	initioChem	https://github.com/sporeGarden/initioChem.git	328bc9a	2026-07-17	Wire pseudospore-core as first external consumer
+gardens	lithoSpore	https://github.com/sporeGarden/lithoSpore.git	920245e	2026-10-24	chore: CRLF normalization on Cargo.toml files
+gardens	metalForge	https://github.com/sporeGarden/metalForge.git	3afbc33	2026-07-03	Wave 128: KinderLab parenting WiFi — both sites, filtered DNS, guest isolation
+gardens	projectFOUNDATION	https://github.com/sporeGarden/projectFOUNDATION.git	e1a38d8	2026-11-04	Wave 200 reconciliation: sovereignty complete, publication surfaces live
+gardens	projectNUCLEUS	https://github.com/ecoPrimals/projectNUCLEUS.git	96faba4	2026-11-04	Wave 200: sovereignty complete — 17 primals, dromedary direct, Ferment Atomic
+root	ecoPrimals	https://github.com/protoKarya/ecoPrimals.git	ec4b8bb	2026-11-26	graphene_depot: level with the gate (Gaia c2dee614) — the phone's tower can prove its lineage
+runtime	Gaia	https://github.com/protoKarya/Gaia.git	a6a482fc	2026-11-28	inbox: note 106 - the water lock lets a traced copy travel

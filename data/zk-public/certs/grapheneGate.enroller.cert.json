@@ -1,0 +1,13 @@
+{
+ "version": 2,
+ "family_id": "mitoBeacon",
+ "parent_device_id": "mitoBeacon-root",
+ "parent_public_key": "9zy5jyOmMTEq5jS7kiTpIAFifY7BRuuec5aul7M+h24=",
+ "child_device_id": "grapheneGate",
+ "child_public_key": "XIEUVBw0GgHAOcETG6chg6i0PmRm4ofnOGqnCPP4K5A=",
+ "issued_at": 1795765081,
+ "expires_at": 1798357081,
+ "depth": 1,
+ "enroll": 1,
+ "parent_signature": "fan0VrLSs3Qm3t4baZwLbpFoSAIbueBFwItxYSforSRTabn6QZsMWwDE/SlwDa1hwMgaWDUly4IGqXXKH5tGAA=="
+}

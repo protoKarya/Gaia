@@ -1,0 +1,139 @@
+# lithoSpore Data & Deployment Manifest (eastGate -> northGate, 2026-11-29)
+
+[spore]
+format = "lithoSpore-v3.0"
+cotyledon = "hypogeal"
+origin = "eastGate"
+target = "northGate"
+created_utc = "2026-11-29T13:05:00Z"
+filesystem = "exFAT"
+symlink_policy = "none (cross-platform .cmd/.ps1 and .sh launchers)"
+
+[archive]
+path = "_archive/prior-usb-2026-11-29.tar.gz"
+entries = 100
+blake3_sidecar = "_archive/prior-usb-2026-11-29.tar.gz.blake3"
+note = "All original files previously on this USB compressed & verified before deployment."
+
+[deployments.windows_x86_64]
+dir = "bin/x86_64-pc-windows-gnu"
+target_triple = "x86_64-pc-windows-gnu"
+binaries = [
+  "biomeos.exe",
+  "gaia-ide.exe",
+  "petaltongue.exe",
+  "squirrel.exe",
+  "barracuda.exe",
+  "beardog.exe",
+  "coralreef.exe",
+  "skunkbat.exe",
+  "songbird.exe",
+  "toadstool.exe",
+]
+
+[deployments.linux_x86_64]
+dir = "bin/x86_64-unknown-linux-musl"
+target_triple = "x86_64-unknown-linux-musl"
+binaries = [
+  "gaia-ide",
+  "biomeos",
+  "dromedary",
+  "sourdough",
+  "nucleus_launcher",
+  "membrane",
+  "barracuda",
+  "beardog",
+  "bingocube",
+  "coralreef",
+  "loamspine",
+  "nestgate",
+  "petaltongue",
+  "rhizocrypt",
+  "skunkbat",
+  "songbird",
+  "squirrel",
+  "swarmvine",
+  "sweetgrass",
+  "toadstool",
+]
+
+[deployments.linux_aarch64]
+dir = "bin/aarch64-unknown-linux-musl"
+target_triple = "aarch64-unknown-linux-musl"
+binaries = [
+  "barracuda",
+  "beardog",
+  "bingocube",
+  "biomeos",
+  "coralreef",
+  "dromedary",
+  "loamspine",
+  "nestgate",
+  "petaltongue",
+  "rhizocrypt",
+  "skunkbat",
+  "songbird",
+  "squirrel",
+  "swarmvine",
+  "sweetgrass",
+  "toadstool",
+]
+
+[zk_genetics]
+dir = "zk-genetics/"
+protocol = "LP-01 (mitoBeacon)"
+secrets_included = false
+anchor_pub = "zk-genetics/anchor.pub"
+certs = [
+  "zk-genetics/certs/eastGate.cert.json",
+  "zk-genetics/certs/northGate.cert.json",
+  "zk-genetics/certs/grapheneGate.cert.json",
+  "zk-genetics/certs/grapheneGate.enroller.cert.json",
+]
+sender_identity = "zk-genetics/eastgate/identity.json"
+return_slot = "zk-genetics/northgate-return/"
+
+[handoff]
+brief = "handoff/EASTGATE_TO_NORTHGATE_2026-11-29.md"
+repo_push_map = "handoff/REPO_PUSH_MAP.tsv"
+return_dropbox = "handoff/NORTHGATE_TO_EASTGATE/"
+ide_workspace = "ide-workspace/"
+ingest_script_windows = "ingest-payload.ps1"
+patches = [
+  "handoff/patches/biomeos-gaia-ide-tracked.patch",
+  "handoff/patches/biomeos-gaia-ide-new-files.tar.gz",
+  "handoff/patches/hud-ide-mesh-braid.patch",
+]
+specs = [
+  "handoff/specs/PLATFORM_SUBSTRATE_SPEC.md",
+  "handoff/specs/TRANSPORT_ABSTRACTION_SPEC.md",
+  "handoff/specs/impulse-ecobin.md",
+]
+
+[payload]
+git_bundles_dir = "payload/bundles/"
+git_bundle_count = 64
+working_archives_dir = "payload/archives/"
+working_archives = [
+  "payload/archives/primals-17-working.tar.gz",
+  "payload/archives/springs-12-working.tar.gz",
+  "payload/archives/infra-working.tar.gz",
+  "payload/archives/gardens-and-recipes-working.tar.gz",
+  "payload/archives/pin-repos-working.tar.gz",
+  "payload/archives/opt-gaia-live-body.tar.gz",
+  "payload/archives/opt-membrane-scripts.tar.gz",
+  "payload/archives/cargo-crate-cache.tar.gz",
+]
+zk_veil_excluded = [
+  ".family.seed",
+  "certs/",
+  "engine/tor/",
+  "testing-secrets/",
+  "data/gaia-seed/",
+  "data/scans/",
+  "data/gut/images/scan-*",
+  "data/gut/images/graphene*",
+  "data/neutron/mailbag/sealed/",
+  "infra/bluegate-tenancy",
+  "infra/publicRecord",
+]

@@ -1,0 +1,17 @@
+{
+  "primal": "beardog",
+  "version": "0.9.0",
+  "family_id": "mitoBeacon",
+  "node_id": "northGate",
+  "signed_announcement": {
+    "algorithm": "ed25519",
+    "schema_version": 2,
+    "public_key": "Hh+CC0nNRLyeZq9mbJH1v09zv9T3Ttldu+SE0cJG6cQ=",
+    "signature": "lCX+b3gXPOVmyv7CxZu/xB1ppi8WwP0hP1fwEESrknkeU1NbL3Xt/LrWZESacR29SoC8QFTIHcpSYHA7COtyBA==",
+    "signed_fields": [
+      "primal",
+      "version",
+      "methods"
+    ]
+  }
+}

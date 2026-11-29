@@ -1,0 +1,11 @@
+{
+ "child_device_id": "northGate",
+ "child_public_key": "z7dc5b2+NM4nvac2+uOoYAoE8bu5Va2zRfGdTT/HZqI=",
+ "depth": 1,
+ "family_id": "mitoBeacon",
+ "issued_at": 1795726110,
+ "parent_device_id": "mitoBeacon-root",
+ "parent_public_key": "9zy5jyOmMTEq5jS7kiTpIAFifY7BRuuec5aul7M+h24=",
+ "parent_signature": "O4WsPdDxShhWy6Crm5yOe/mnB4d3zrKsb68jfCv7X93ANph0+UMxTpTRv8amxQ5DX5XyhNz5+6ImRGQ42mA/Bg==",
+ "version": 1
+}

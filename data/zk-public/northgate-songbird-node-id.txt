@@ -1,0 +1,5 @@
+node_id=northGate-192.168.4.147
+songbird_version=0.2.1
+gaia_hud_port=8795
+gaia_ide_port=3142
+ollama_port=11434
