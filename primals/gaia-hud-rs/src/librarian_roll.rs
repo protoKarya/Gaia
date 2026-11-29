@@ -22,12 +22,7 @@ fn env_name(kind: &str, handle: &str) -> &'static str {
 fn lock600(p: &Path) { #[cfg(unix)] { use std::os::unix::fs::PermissionsExt; let _ = std::fs::set_permissions(p, std::fs::Permissions::from_mode(0o600)); } }
 pub fn list_roll(repo: &Path) -> String {
     let dir = vault(repo); let mut items = Vec::new();
-    if let Ok(rd) = std::fs::read_dir(&dir) {
-        for e in rd.flatten() {
-            let n = e.file_name().to_string_lossy().into_owned();
-            if n.ends_with(".meta.json") { if let Ok(raw) = std::fs::read_to_string(e.path()) { items.push(raw); } }
-        }
-    }
+    if let Ok(rd) = std::fs::read_dir(&dir) { for e in rd.flatten() { let n = e.file_name().to_string_lossy().into_owned(); if n.ends_with(".meta.json") { if let Ok(raw) = std::fs::read_to_string(e.path()) { items.push(raw); } } } }
     let catalog = std::fs::read_to_string(repo.join("data/zk-public/roll-handles.json")).unwrap_or_else(|_| "{}".into());
     format!("{{\"ok\":true,\"face\":\"librarian\",\"wan\":\"handles only\",\"admit\":\"MCP gaia_admit_roll\",\"vault\":\"{}\",\"admitted\":[{}],\"catalog\":{}}}", esc(&dir.to_string_lossy()), items.join(","), catalog)
 }
@@ -56,6 +51,8 @@ fn guess(line: &str) -> Option<(String, String)> {
             if hl.contains("application key") || hl == "ovh.ak" { return Some(("ovh.ak".into(), m.into())); }
             if hl.contains("application secret") || hl == "ovh.as" { return Some(("ovh.as".into(), m.into())); }
             if hl.contains("consumer key") || hl == "ovh.ck" { return Some(("ovh.ck".into(), m.into())); }
+            if hl.contains("hetzner") || hl.contains("hcloud") { return Some(("hetzner.token".into(), m.into())); }
+            if hl.contains("vultr") { return Some(("vultr.api".into(), m.into())); }
             if hl.contains("digital") || hl.contains("droplet") || hl == "vps.do" || hl.ends_with(".do") { return Some(("vps.do".into(), m.into())); }
             if !h.contains(' ') { return Some((h.into(), m.into())); }
         }
@@ -64,7 +61,10 @@ fn guess(line: &str) -> Option<(String, String)> {
         let tok: String = t[i..].chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
         if tok.len() >= 20 { return Some(("vps.do".into(), tok)); }
     }
-    if t.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') && t.len() >= 40 { return Some(("cf.dns".into(), t.into())); }
+    if t.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
+        if t.len() == 64 { return Some(("hetzner.token".into(), t.into())); }
+        if t.len() >= 40 { return Some(("cf.dns".into(), t.into())); }
+    }
     None
 }
 fn ingest_blob(repo: &Path, blob: &str) -> String {
@@ -83,8 +83,9 @@ fn ingest_blob(repo: &Path, blob: &str) -> String {
         let hl = line.trim().to_ascii_lowercase();
         pending = match hl.as_str() {
             "application key" => Some("ovh.ak"), "application secret" => Some("ovh.as"), "consumer key" => Some("ovh.ck"),
-            _ => { if let Some(h) = pending { out.push(write_one(repo, h, "ovh", line.trim())); None } else { if let Some((h, m)) = guess(line) { out.push(write_one(repo, &h, "roll", &m)); } pending }
-            }
+            "hetzner" | "hetzner token" | "hcloud token" => Some("hetzner.token"),
+            "vultr" | "vultr api" | "vultr api key" => Some("vultr.api"),
+            _ => { if let Some(h) = pending { out.push(write_one(repo, h, "roll", line.trim())); None } else { if let Some((h, m)) = guess(line) { out.push(write_one(repo, &h, "roll", &m)); } pending } }
         };
     }
     format!("{{\"ok\":true,\"ingested\":[{}]}}", out.join(","))
@@ -93,7 +94,6 @@ pub fn admit_roll(repo: &Path, body: &str, authed: bool) -> String {
     if !authed { return "{\"ok\":false,\"error\":\"agentic TRANS · MCP authed or loopback\"}".into(); }
     if let Some(blob) = str_field(body, "roll").or_else(|| str_field(body, "text")).or_else(|| str_field(body, "blob")) { return ingest_blob(repo, &blob); }
     let handle = str_field(body, "handle").unwrap_or_default();
-    let kind = str_field(body, "kind").unwrap_or_else(|| "secret".into());
     let material = str_field(body, "material").unwrap_or_default();
-    if handle.is_empty() { ingest_blob(repo, &material) } else { format!("{{\"ok\":true,\"admitted\":{}}}", write_one(repo, &handle, &kind, &material)) }
+    if handle.is_empty() { ingest_blob(repo, &material) } else { format!("{{\"ok\":true,\"admitted\":{}}}", write_one(repo, &handle, &str_field(body, "kind").unwrap_or_else(|| "secret".into()), &material)) }
 }

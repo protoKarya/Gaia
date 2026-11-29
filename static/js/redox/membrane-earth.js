@@ -27,9 +27,18 @@
         <div class="sn-kv">triangle ${tri.sphere_pct || '?'}% of sphere · ${tri.lon_span_deg || '?'}° longitude · ${cm.permeability || 'selective'}</div>
         ${pubs}
         ${rows}
-        <div class="sn-kv">Paste golgiEntry into Vultr + Hetzner. Hand IPs to Cursor. Google Earth later. HUD never shows keys.</div>
+        ${inner() ? '<textarea id="gaia-roll" rows="4" placeholder="hetzner.token=…\\nvultr.api=…"></textarea><button type="button" id="gaia-admit">admit</button><div id="gaia-fp" class="sn-kv"></div>' : '<div class="sn-kv">WAN · handles only · admit is inner loopback / chat</div>'}
       </div>
       <div class="sn-box">${gis.svg || ''}</div>`;
+      const btn = host.querySelector('#gaia-admit');
+      if (btn) btn.onclick = function () {
+        const roll = host.querySelector('#gaia-roll').value;
+        fetch('/api/librarian', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ roll: roll }) })
+          .then((r) => r.json()).then((j) => {
+            host.querySelector('#gaia-fp').textContent = JSON.stringify(j).slice(0, 480);
+            host.querySelector('#gaia-roll').value = '';
+          });
+      };
     });
   }
 

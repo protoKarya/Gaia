@@ -1,2 +1,5 @@
 _eastgate*
 *.token
+librarian/*
+!librarian/README.md
+!librarian/.gitignore
