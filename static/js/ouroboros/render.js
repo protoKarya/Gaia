@@ -3,6 +3,7 @@
     var DEG = O.DEG, LAYERS = O.LAYERS, OCTANTS = O.OCTANTS, CRON_RINGS = O.CRON_RINGS,
         SOLAR_BANDS = O.SOLAR_BANDS, FLEET_CLOUDS = O.FLEET_CLOUDS, JET_CORRIDORS = O.JET_CORRIDORS,
         state = O.state, clamp = O.clamp, wrapLon = O.wrapLon, projectMercator = O.projectMercator,
+        unprojectMercator = O.unprojectMercator, latToMercNorm = O.latToMercNorm,
         projectOuroboros = O.projectOuroboros, greatCirclePoints = O.greatCirclePoints,
         solarAltitudeDeg = O.solarAltitudeDeg, bandForAltitude = O.bandForAltitude,
         computeStationWeather = O.computeStationWeather, encodeTriWord = O.encodeTriWord;
@@ -383,20 +384,18 @@
               var ny = 0.5 + (latToMercNorm(lat) - state.mercCenterY) * state.mercZoom;
               var px = rect.x + nx * rect.w;
               var py = rect.y + ny * rect.h;
-              if (i === 0 || (prevLon !== null && Math.abs(lon - prevLon) > 90)) {
-                ctx.moveTo(px, py);
-              } else {
-                ctx.lineTo(px, py);
-              }
+              if (i === 0 || (prevLon !== null && Math.abs(lon - prevLon) > 170)) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
               prevLon = lon;
             }
+            ctx.closePath();
             if (fill) ctx.fill();
             ctx.stroke();
           });
         });
       };
 
-      drawMercPolys(state.earth.land, 'rgba(74, 222, 128, 0.52)', 'rgba(20, 62, 42, 0.44)', 1.0);
+      drawMercPolys(state.earth.land, 'rgba(134, 239, 172, 0.95)', 'rgba(22, 101, 52, 0.92)', 1.2);
       if (state.earth.borders) drawMercPolys(state.earth.borders, 'rgba(148, 163, 184, 0.18)', null, 0.6);
       if (state.earth.states) drawMercPolys(state.earth.states, 'rgba(148, 163, 184, 0.16)', null, 0.5);
       if (state.earth.lakes) drawMercPolys(state.earth.lakes, 'rgba(56, 189, 248, 0.55)', '#071222', 0.8);

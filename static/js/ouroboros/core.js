@@ -274,6 +274,8 @@
 
   // ── 12. Bind Canvas & Matrix Interactions ────────────────────────────────
   function bindInteractions() {
+    if (!secEl) return;
+    function on(id, ev, fn) { var el = D.getElementById(id); if (el) el.addEventListener(ev, fn); }
     Array.prototype.forEach.call(secEl.querySelectorAll('[data-mode]'), function (b) {
       b.addEventListener('click', function () {
         state.mode = b.getAttribute('data-mode');
@@ -281,31 +283,19 @@
       });
     });
 
-    D.getElementById('ob-tog-meteo').addEventListener('click', function () {
-      state.showMeteo = !state.showMeteo;
-      updateControlPills();
-    });
-    D.getElementById('ob-tog-spec').addEventListener('click', function () {
-      state.showSpectrum = !state.showSpectrum;
-      updateControlPills();
-    });
-    D.getElementById('ob-play-chord').addEventListener('click', function () {
-      playSolarChord();
-    });
-    D.getElementById('ob-live-wx').addEventListener('click', function () {
-      syncLiveMeteorology();
-    });
-    D.getElementById('ob-merc-reset').addEventListener('click', function () {
+    on('ob-tog-meteo', 'click', function () { state.showMeteo = !state.showMeteo; updateControlPills(); });
+    on('ob-tog-spec', 'click', function () { state.showSpectrum = !state.showSpectrum; updateControlPills(); });
+    on('ob-play-chord', 'click', playSolarChord);
+    on('ob-live-wx', 'click', syncLiveMeteorology);
+    on('ob-merc-reset', 'click', function () {
       if (W.GaiaGisHud) W.GaiaGisHud.zoomGis('world');
       else { state.mercZoom = 1.0; state.mercCenterLon = 20; state.mercCenterY = 0.44; }
     });
-    D.getElementById('ob-zoom-gis').addEventListener('click', function () {
+    on('ob-zoom-gis', 'click', function () {
       if (W.GaiaGisHud) W.GaiaGisHud.zoomGis('tri');
       else { state.mercZoom = 2.15; state.mercCenterLon = 20; state.mercCenterY = 0.42; }
     });
-    D.getElementById('ob-export-kml').addEventListener('click', function () {
-      exportGaiaKml();
-    });
+    on('ob-export-kml', 'click', exportGaiaKml);
     var bSel = D.getElementById('ob-beacon-sel');
     if (bSel) {
       populateBeaconSelect();
@@ -325,10 +315,8 @@
         syncGeoLockUI(res.lat, res.lon, state.activeBeacon.label, state.activeBeacon.tri);
       }
     };
-    D.getElementById('ob-tri-go').addEventListener('click', runTriSearch);
-    D.getElementById('ob-tri-input').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') runTriSearch();
-    });
+    on('ob-tri-go', 'click', runTriSearch);
+    on('ob-tri-input', 'keydown', function (e) { if (e.key === 'Enter') runTriSearch(); });
 
     if (specStrip) {
       specStrip.addEventListener('click', function (e) {
@@ -360,7 +348,7 @@
     }
 
     // Ouroboros Circle click -> nearest Fleet Dot
-    circleCv.addEventListener('click', function (e) {
+    if (circleCv) circleCv.addEventListener('click', function (e) {
       var r = circleCv.getBoundingClientRect();
       var sx = (e.clientX - r.left) * (circleCv.width / r.width);
       var sy = (e.clientY - r.top) * (circleCv.height / r.height);
@@ -375,6 +363,7 @@
     });
 
     // Mercator pan, zoom, and click -> nearest Fleet Dot
+    if (!mercCv) return;
     mercCv.addEventListener('pointerdown', function (e) {
       state.draggingMerc = true;
       state.dragStart = { x: e.clientX, y: e.clientY, lon: state.mercCenterLon, cy: state.mercCenterY, moved: false };
@@ -447,6 +436,7 @@
     DEG: DEG, LAYERS: LAYERS, OCTANTS: OCTANTS, CRON_RINGS: CRON_RINGS,
     SOLAR_BANDS: SOLAR_BANDS, FLEET_CLOUDS: FLEET_CLOUDS, JET_CORRIDORS: JET_CORRIDORS,
     state: state, clamp: clamp, wrapLon: wrapLon, projectMercator: projectMercator,
+    unprojectMercator: unprojectMercator, latToMercNorm: latToMercNorm,
     projectOuroboros: projectOuroboros, greatCirclePoints: greatCirclePoints,
     solarAltitudeDeg: solarAltitudeDeg, bandForAltitude: bandForAltitude,
     computeStationWeather: computeStationWeather, encodeTriWord: encodeTriWord,
@@ -457,13 +447,23 @@
   var drawMercatorMap = _R.drawMercatorMap;
 
   // ── 16. Animation Loop (Only Draws When Visible!) ────────────────────────
+  var spinning = false;
+  function grabCv() {
+    if (!secEl) secEl = D.getElementById('hud-ouroboros');
+    if (!mercCv || !mercCv.isConnected) mercCv = D.getElementById('ob-merc-cv');
+    if (!circleCv || !circleCv.isConnected) circleCv = D.getElementById('ob-circle-cv');
+  }
   function frame() {
+    spinning = true;
+    grabCv();
     if (secEl && !secEl.classList.contains('hud-masked')) {
       state.animPhase = (performance.now() / 10000) % 1;
       var ms = nowMs();
       var sm = getSunMoon(ms);
-      if (state.mode !== 'mercator') drawOuroborosCircle(ms, sm);
-      if (state.mode !== 'ouroboros' && state.mode !== 'matrix') drawMercatorMap(ms, sm);
+      try {
+        if (state.mode !== 'mercator') drawOuroborosCircle(ms, sm);
+        if (state.mode !== 'ouroboros' && state.mode !== 'matrix') drawMercatorMap(ms, sm);
+      } catch (e) {}
       var sel = FLEET_CLOUDS[state.selectedIdx];
       if (sel) {
         var alt = solarAltitudeDeg(sel.lat, sel.lon, sm.sun);
@@ -475,9 +475,9 @@
 
   // ── 17. Load Shared Gaia Earth Outlines & Pins ───────────────────────────
   function loadGeography() {
-    fetch('/static/atlas-earth.json')
+    fetch('/static/atlas-earth.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j) state.earth = j; })
+      .then(function (j) { if (j && j.land) state.earth = j; })
       .catch(function () {});
 
     fetch('/static/atlas-pins.json')
@@ -517,10 +517,10 @@
   }
 
   function init() {
-    injectStyles();
-    buildSection();
+    try { injectStyles(); buildSection(); } catch (e) {}
+    grabCv();
     loadGeography();
-    selectFleetDot(5, false);
+    try { selectFleetDot(5, false); } catch (e) {}
 
     // Mark primary orthogonal tabs in #hud-tabs for crisp visual grouping
     var tabs = D.getElementById('hud-tabs');
@@ -580,7 +580,8 @@
       if (W.hudOne && typeof W.hudOne.show === 'function') W.hudOne.show('ouroboros');
     },
     playChord: playSolarChord,
-    syncWeather: syncLiveMeteorology
+    syncWeather: syncLiveMeteorology,
+    kick: function () { grabCv(); if (!spinning) W.requestAnimationFrame(frame); }
   };
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init);

@@ -21,7 +21,8 @@
     const root = document.documentElement;
     root.dataset.en = en;
     root.dataset.clock = en === 'D' ? 'cw' : 'ccw';
-    root.dataset.face = en === 'D' ? 'desktop' : 'mobile';
+    root.dataset.desk = en === 'D' ? 'desktop' : 'mobile';
+    if (root.dataset.face !== 'gis') root.dataset.face = root.dataset.desk;
   }
 
   function stamp() {
