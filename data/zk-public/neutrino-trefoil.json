@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "knot": "trefoil",
+  "crossings": 3,
+  "law": "one strand · three lobes · cannot unknot without cutting",
+  "lobes": {
+    "i0": { "desk": "desktop IDE", "neutrino": "notes", "channel": "data/neutron/notes.jsonl", "role": "passed notes persist" },
+    "i1": { "desk": "browser HUD", "neutrino": "chat", "channel": "Cursor/Berry live", "role": "live talk" },
+    "i2": { "desk": "mobile /anchor", "neutrino": "pony-express", "channel": "data/neutron/pony-express.jsonl", "role": "smtp + mesh beads" }
+  },
+  "eaten_from_eastgate": [
+    "Wave 239j Doppler — blue breath IN / red pulse OUT. Neutrino is grey before it becomes either.",
+    "Wave 239c milkGate RISC-V + physical FAX as protocol 6 beside HTTP/git/email/Tor/pony.",
+    "Wave 232t Pixel three-eye bead (inner Flint Brio, left/right Pixel cams).",
+    "Wave 232y golgi absorbed into cellMembrane — now revived as public OVH periplasm.",
+    "Thymus = neutrino eye (grey, passes through). Luna = neutron. Apollo = proton."
+  ],
+  "notes": "pass",
+  "chat": "live",
+  "pony": "mail"
+}

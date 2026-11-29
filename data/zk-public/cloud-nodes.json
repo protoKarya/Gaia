@@ -35,13 +35,26 @@
       "role": "periplasm"
     },
     {
+      "id": "golgiVultrAtl",
+      "provider": "vultr",
+      "region": "atl",
+      "dc": "Atlanta",
+      "lat": 33.749,
+      "lon": -84.388,
+      "ip": "45.32.221.129",
+      "status": "live · ssh needs publicSshKey rebuild",
+      "os": "Debian 12",
+      "role": "periplasm"
+    },
+    {
       "id": "golgiVultr",
       "provider": "vultr",
-      "region": "sgp",
-      "dc": "Singapore",
-      "lat": 1.352,
-      "lon": 103.820,
-      "status": "awaiting-ssh",
+      "region": "nrt",
+      "dc": "Tokyo",
+      "lat": 35.676,
+      "lon": 139.650,
+      "status": "live box · IP last-octet clipped in UI",
+      "os": "Debian 12",
       "role": "periplasm"
     }
   ],

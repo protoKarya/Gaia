@@ -75,7 +75,8 @@
       "fleet": [
         { "id": "golgiBody", "provider": "ovh", "ip": "40.160.96.29", "status": "live", "vis": "public" },
         { "id": "golgiHetzner", "provider": "hetzner", "region": "fsn1", "status": "awaiting-ssh", "vis": "public" },
-        { "id": "golgiVultr", "provider": "vultr", "region": "sgp", "status": "awaiting-ssh", "vis": "public" }
+        { "id": "golgiVultrAtl", "provider": "vultr", "ip": "45.32.221.129", "region": "atl", "status": "live", "vis": "public" },
+        { "id": "golgiVultr", "provider": "vultr", "region": "nrt", "status": "live box · IP pending", "vis": "public" }
       ]
     }
   },

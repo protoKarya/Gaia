@@ -37,9 +37,10 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
 {\"a\":\"/ide Monaco braid\",\"b\":\"/desk four-seat chiasm\",\"status\":\"ORTHOGONAL\",\"note\":\"braid vs eyes — do not merge\"},\
 {\"a\":\"i0 desktop :3142\",\"b\":\"i1 /ide browser + i2 /anchor mobile\",\"status\":\"ENMESH\",\"note\":\"desktop MORE local than browser; mobile is third focus\"}\
 ]";
+    let nu = std::fs::read_to_string(repo.join("data/zk-public/neutrino-trefoil.json")).unwrap_or_else(|_| "{}".into());
     let svg = desk_svg(p3142 || p3141, p8795);
     format!(
-        "{{\"ok\":true,\"eaten\":true,\"blake3_verified\":424,\"ide_3142\":{p3142},\"ide_3141\":{p3141},\"hud_8795\":{p8795},\"desks\":{desks},\"superimpose\":{superimpose},\"svg\":\"{}\",\"digest\":{digest},\"mesh\":{mesh},\"live_spore\":{spore},\"family\":\"mitoBeacon\"}}",
+        "{{\"ok\":true,\"eaten\":true,\"blake3_verified\":424,\"ide_3142\":{p3142},\"ide_3141\":{p3141},\"hud_8795\":{p8795},\"knot\":\"trefoil\",\"neutrino\":{nu},\"desks\":{desks},\"superimpose\":{superimpose},\"svg\":\"{}\",\"digest\":{digest},\"mesh\":{mesh},\"live_spore\":{spore},\"family\":\"mitoBeacon\"}}",
         esc(&svg)
     )
 }
@@ -48,9 +49,9 @@ pub fn desk_svg(p3142: bool, p8795: bool) -> String {
     let a = if p3142 { "#4ade80" } else { "#64748b" };
     let b = if p8795 { "#38bdf8" } else { "#64748b" };
     format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 168' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #2dd4bf44'>\
-<text x='12' y='18' fill='#86efac' font-size='11' font-family='monospace' font-weight='bold'>MANY DESKS · ONE GENOME · IDE 👁 HUD 👁 PIXEL 👁 NESTGATE</text>\
-<rect x='18' y='36' width='150' height='110' rx='10' fill='#0c1f2e' stroke='{a}'/><text x='93' y='88' text-anchor='middle' fill='{a}' font-size='11' font-family='monospace'>IDE desk</text><text x='93' y='106' text-anchor='middle' fill='#cbd5e1' font-size='9' font-family='monospace'>:3142 inner</text>\
-<rect x='196' y='36' width='150' height='110' rx='10' fill='#0b1528' stroke='{b}'/><text x='271' y='88' text-anchor='middle' fill='{b}' font-size='11' font-family='monospace'>HUD desk</text><text x='271' y='106' text-anchor='middle' fill='#cbd5e1' font-size='9' font-family='monospace'>hud.primals.eco</text>\
-<rect x='374' y='36' width='150' height='110' rx='10' fill='#14101f' stroke='#f472b6'/><text x='449' y='88' text-anchor='middle' fill='#f9a8d4' font-size='11' font-family='monospace'>Pixel desk</text><text x='449' y='106' text-anchor='middle' fill='#cbd5e1' font-size='9' font-family='monospace'>/anchor left-eye</text>\
-<rect x='552' y='36' width='150' height='110' rx='10' fill='#10181f' stroke='#fde047'/><text x='627' y='88' text-anchor='middle' fill='#fde047' font-size='11' font-family='monospace'>nestgate</text><text x='627' y='106' text-anchor='middle' fill='#cbd5e1' font-size='9' font-family='monospace'>TRANS tube</text></svg>", a = esc(a), b = esc(b))
+<text x='12' y='18' fill='#86efac' font-size='11' font-family='monospace'>TRIPTYCH = TREFOIL · i⁰ notes · i¹ chat · i² pony-express</text>\
+<path d='M360,90 C360,18 520,18 520,90 C520,162 360,162 360,90 C360,18 200,18 200,90 C200,162 360,162 360,90 C520,18 520,162 360,90 C200,162 200,18 360,90' fill='none' stroke='#2dd4bf' stroke-width='2.4'/>\
+<circle cx='360' cy='36' r='14' fill='#050b16' stroke='{a}'/><text x='360' y='40' text-anchor='middle' fill='{a}' font-size='9' font-family='monospace'>i0</text>\
+<circle cx='488' cy='138' r='14' fill='#050b16' stroke='{b}'/><text x='488' y='142' text-anchor='middle' fill='{b}' font-size='9' font-family='monospace'>i1</text>\
+<circle cx='232' cy='138' r='14' fill='#050b16' stroke='#f472b6'/><text x='232' y='142' text-anchor='middle' fill='#f9a8d4' font-size='9' font-family='monospace'>i2</text></svg>")
 }
