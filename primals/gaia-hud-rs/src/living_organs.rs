@@ -19,6 +19,9 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") { return "nestgate"; }
         return "senses";
     }
+    if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") {
+        match raw_slug { "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" => return "nestgate", _ => {} }
+    }
     match raw_slug {
         "cv" | "hire" | "portfolio" | "resume" | "resume-short" | "one-page" | "resume-pdf" => "senses",
         "research" | "research-engine" | "gonzalez" | "gonzales" | "ltee" | "lenski" | "anderson-lab" => "senses",

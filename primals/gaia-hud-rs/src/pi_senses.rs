@@ -1,5 +1,4 @@
-//! pi_senses.rs — Refine to π: nestgate.io TUBE BODY amalgamates GIS + all globes as SENSES (<100 lines).
-
+//! pi_senses.rs — CIS HUD and TRANS nestgate are DISTINCT. They cross. HUD is the metagame. (<100L)
 use crate::geodesic_atlas::build_geodesic_json;
 use crate::gis_gps_anchor::build_gis_anchor_json;
 use crate::json_min::esc;
@@ -14,49 +13,44 @@ pub fn build_pi_senses_json(repo: &Path) -> String {
     let geo = build_geodesic_json(0.0);
     let gis = build_gis_anchor_json(repo);
     let solar = render_solar_atlas_svg(slat, slon, &utc);
-    // 8 layers: CIS (hud) r=0..1, fold nestgate r=1=π/π, TRANS r>1. Radii in units of π.
     let layers = [
-        ("ground", 1, 0.0, "berry null", "CIS hud"),
-        ("muscle", 2, one, "1/π", "CIS hud"),
-        ("metab", 3, 2.0 * one, "2/π", "CIS hud"),
-        ("guts", 4, 3.0 * one, "3/π klein-approach", "CIS hud"),
-        ("heart", 5, 1.0, "π/π nestgate.io TUBE", "FOLD"),
-        ("brain", 6, 1.0 + one, "1+1/π", "TRANS nestgate"),
-        ("head", 7, 1.0 + 2.0 * one, "1+2/π π-pupil", "TRANS nestgate"),
-        ("skin", 8, 1.0 + 3.0 * one, "1+3/π → ∞ ectoderm", "TRANS WAN"),
+        ("ground", 1, 0.0, "berry null", "CIS"),
+        ("muscle", 2, one, "1/π", "CIS"),
+        ("metab", 3, 2.0 * one, "2/π", "CIS"),
+        ("guts", 4, 3.0 * one, "3/π", "CROSS"),
+        ("heart", 5, 1.0, "π/π fold", "CROSS"),
+        ("brain", 6, 1.0 + one, "1+1/π", "TRANS"),
+        ("head", 7, 1.0 + 2.0 * one, "1+2/π", "TRANS"),
+        ("skin", 8, 1.0 + 3.0 * one, "1+3/π", "TRANS"),
     ];
     let lj: Vec<String> = layers.iter().map(|(id, n, r, lab, face)| {
         format!("{{\"id\":\"{id}\",\"n\":{n},\"r\":{r:.5},\"pi_label\":\"{lab}\",\"face\":\"{face}\"}}")
     }).collect();
-    let svg = tube_svg(one);
+    let svg = faces_svg(one);
     format!(
-        "{{\"ok\":true,\"amalgam\":\"senses-tube-globe\",\"pi\":{PI:.12},\"tau\":{tau:.12},\"one_over_pi\":{one:.12},\
-\"fold_r\":1.0,\"fold_host\":\"nestgate.io\",\"cis_host\":\"hud.primals.eco\",\"sun_song_hex\":\"#fb923c\",\
+        "{{\"ok\":true,\"amalgam\":false,\"distinct\":true,\"pi\":{PI:.12},\"tau\":{tau:.12},\"one_over_pi\":{one:.12},\
+\"cis\":{{\"host\":\"hud.primals.eco\",\"role\":\"human face · living HUD · metagame of the crossing\"}},\
+\"trans\":{{\"host\":\"nestgate.io\",\"role\":\"Klein tube · organism body · not the HUD\"}},\
+\"cross\":\"gossip · rain · GIS · pulse\",\"metagame\":\"HUD\",\
 \"utc\":\"{utc}\",\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72,\"subsolar\":{{\"lat\":{slat:.2},\"lon\":{slon:.2}}},\
 \"layers\":[{}],\"svg\":\"{}\",\"solar_svg\":\"{}\",\"geodesic\":{geo},\"gis\":{gis},\
-\"globes\":[\"solar-atlas\",\"geodesic-sphere\",\"nestgate-corona\",\"ouroboros-mercator\",\"chromatic-gis\"],\
-\"unify\":\"ALL GIS + spheres collapse to one π-tube · nestgate.io is the body · hud is CIS senses\"}}",
+\"globes\":[\"solar-atlas\",\"geodesic-sphere\",\"nestgate-corona\",\"ouroboros-mercator\"],\
+\"unify\":\"TWO SYSTEMS · they cross-inform · the HUD is the metagame of that crossing\"}}",
         lj.join(","), esc(&svg), esc(&solar)
     )
 }
 
-fn tube_svg(one: f64) -> String {
-    let cx = 260.0;
-    let cy = 108.0;
-    let sc = 42.0;
-    let mut rings = String::new();
-    let rs = [0.0, one, 2.0 * one, 3.0 * one, 1.0, 1.0 + one, 1.0 + 2.0 * one, 1.0 + 3.0 * one];
-    let cols = ["#fde047", "#d45b5b", "#f0883e", "#ffd93d", "#fb923c", "#9b7ed4", "#ff8c6b", "#5aad72"];
-    for (i, r) in rs.iter().enumerate() {
-        let px = r * sc;
-        rings.push_str(&format!(
-            "<circle cx='{cx}' cy='{cy}' r='{px:.1}' fill='none' stroke='{}' stroke-width='{}'/>",
-            cols[i], if i == 4 { 2.4 } else { 1.1 }
-        ));
-    }
-    format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 216' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #fb923c66'>\
-<text x='12' y='16' fill='#fb923c' font-size='11' font-family='monospace' font-weight='bold'>π-TUBE BODY · nestgate.io @ r=1=π/π · hud.primals.eco CIS 0→1 · TRANS 1→1+3/π</text>\
-{rings}<circle cx='{cx}' cy='{cy}' r='4' fill='#fb923c'/>\
-<text x='{cx}' y='{:.0}' text-anchor='middle' fill='#fde68a' font-size='9' font-family='monospace'>nestgate.io π-pupil</text>\
-<text x='12' y='208' fill='#94a3b8' font-size='8.5' font-family='monospace'>1/π={one:.5} · GIS+globes amalgamated as SENSES · sun-song gold-amber G2 72BPM</text></svg>", cy + 18.0)
+fn faces_svg(one: f64) -> String {
+    format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 216' style='width:100%;height:auto;background:#050b16;border-radius:10px;border:1px solid #38bdf866'>\
+<text x='12' y='16' fill='#7dd3fc' font-size='11' font-family='monospace' font-weight='bold'>DISTINCT · CIS hud.primals.eco  ×  TRANS nestgate.io  ·  METAGAME = HUD</text>\
+<circle cx='130' cy='118' r='58' fill='#082018' stroke='#4ade80' stroke-width='2'/>\
+<text x='130' y='114' text-anchor='middle' fill='#4ade80' font-size='12' font-family='monospace' font-weight='bold'>CIS</text>\
+<text x='130' y='130' text-anchor='middle' fill='#86efac' font-size='8' font-family='monospace'>hud.primals.eco</text>\
+<text x='260' y='100' text-anchor='middle' fill='#fde047' font-size='18' font-family='monospace'>×</text>\
+<text x='260' y='118' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>METAGAME</text>\
+<text x='260' y='132' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>is the HUD</text>\
+<circle cx='390' cy='118' r='58' fill='#180818' stroke='#c084fc' stroke-width='2'/>\
+<text x='390' y='114' text-anchor='middle' fill='#e9d5ff' font-size='12' font-family='monospace' font-weight='bold'>TRANS</text>\
+<text x='390' y='130' text-anchor='middle' fill='#d8b4fe' font-size='8' font-family='monospace'>nestgate.io</text>\
+<text x='12' y='208' fill='#94a3b8' font-size='8.5' font-family='monospace'>1/π={one:.5} · they gossip · they do not merge · HUD plays the crossing</text></svg>")
 }

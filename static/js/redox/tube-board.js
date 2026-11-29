@@ -14,7 +14,7 @@
       <div class="grx-card" style="margin:8px 0">
         <div class="grx-row">
           <div>
-            <strong style="color:#fde68a;font-size:12px">🧬 THE TUBE BODY · 8 Concentric Layers Pulled Around <code>nestgate.io</code></strong>
+            <strong style="color:#e9d5ff;font-size:12px">⬆ nestgate.io TRANS · 8 layers · not the HUD · they cross</strong>
             <span style="font-size:10px;color:#94a3b8;margin-left:8px">Vantage: <b>${s.vantage.toUpperCase()}</b> · ${s.klein ? 'Klein-Inverted' : 'Upright Plumb'}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:4px">
@@ -27,7 +27,7 @@
         </div>
         <div class="grx-tube" style="font-weight:700;color:#94a3b8;margin-top:8px">
           <div class="grx-cell">⇄ ${leftTitle}</div>
-          <div class="grx-cell tube-col" style="color:#fde68a">✚ nestgate.io TUBE BODY (r)</div>
+          <div class="grx-cell tube-col" style="color:#e9d5ff">✚ nestgate.io TRANS (r)</div>
           <div class="grx-cell">${rightTitle} ⇆</div>
         </div>
         ${rows.map(l => {

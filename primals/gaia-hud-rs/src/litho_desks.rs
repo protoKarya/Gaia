@@ -31,7 +31,7 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
     let superimpose = "[\
 {\"a\":\"USB 95 static HTML fossils\",\"b\":\"petalTongue living_organs\",\"status\":\"COLLAPSE\",\"note\":\"keep 0-HTML living; USB html is cotyledon fossil\"},\
 {\"a\":\"gaia-ide 39 embedded HUD assets\",\"b\":\"hud.primals.eco/senses\",\"status\":\"ENMESH\",\"note\":\"IDE mirrors HUD genome locally\"},\
-{\"a\":\"nestgate.io 8-layer tube\",\"b\":\"HUD #layers\",\"status\":\"ENMESH\",\"note\":\"same GaiaTubeBoard; TRANS eye not a second HUD\"},\
+{\"a\":\"nestgate.io TRANS tube\",\"b\":\"hud.primals.eco CIS\",\"status\":\"CROSS\",\"note\":\"distinct systems · they gossip · HUD is the metagame of the crossing\"},\
 {\"a\":\"IDE :3141 vs :3142\",\"b\":\"two binds one desk\",\"status\":\"COLLAPSE\",\"note\":\"prefer golden :3142\"},\
 {\"a\":\"USB gaia-hud-rs snapshot\",\"b\":\"mcp/rain/mesh/gis living HUD\",\"status\":\"COLLAPSE\",\"note\":\"northGate HUD is newer orthogonal\"},\
 {\"a\":\"/ide Monaco braid\",\"b\":\"/desk four-seat chiasm\",\"status\":\"ORTHOGONAL\",\"note\":\"braid vs eyes — do not merge\"},\

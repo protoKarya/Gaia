@@ -1,45 +1,57 @@
-// redox/pi-senses-globe.js — One π-tube amalgam: nestgate body + hud CIS + all GIS/globes as SENSES (<100 lines).
+// redox/pi-senses-globe.js — CIS HUD and TRANS nestgate are distinct. HUD is the metagame. (<100L)
 (function () {
   if (window.GaiaPiSenses) return;
   let timer = null;
 
+  function face() {
+    const h = (location.hostname || '').toLowerCase();
+    if (h.endsWith('nestgate.io') && h.indexOf('hud.') !== 0 && h.indexOf('in.') !== 0) return 'trans';
+    return 'cis';
+  }
+
   function mount(el) {
     if (!el) return;
     if (timer) clearInterval(timer);
+    const who = face();
     async function load() {
       if (!document.body.contains(el)) { clearInterval(timer); return; }
       try {
-        const d = await fetch('/api/pi', { headers: { Accept: 'application/json' } }).then(r => r.json());
-        const lyr = (d.layers || []).map(l =>
-          `<span class="sn-pill" style="border-color:${l.face.indexOf('FOLD') >= 0 ? '#fb923c' : '#334155'}">L${l.n} ${l.id} r=${l.r} ${l.pi_label}</span>`
-        ).join('');
+        const [d, other] = await Promise.all([
+          fetch('/api/pi', { headers: { Accept: 'application/json' } }).then((r) => r.json()),
+          who === 'cis'
+            ? fetch('/api/nestgate/corona', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))
+            : fetch('/api/rain', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))
+        ]);
+        const cis = (d.cis && d.cis.host) || 'hud.primals.eco';
+        const trans = (d.trans && d.trans.host) || 'nestgate.io';
+        const gossip = who === 'cis'
+          ? `TRANS gossip · corona ${other.utc || other.sim_utc || 'live'} · ${other.beats || '—'} beats`
+          : `CIS gossip · rain who/where/why · ${(other.who && other.who.kind) || other.ok || 'live'}`;
         el.innerHTML = `
-          <div class="sn-box" style="border-color:#fb923c66">
-            <h3><span>π SENSES · TUBE BODY</span>
+          <div class="sn-box" style="border-color:${who === 'cis' ? '#4ade80' : '#c084fc'}">
+            <h3><span>${who === 'cis' ? '🎮 HUD · CIS metagame' : '⬆ NESTGATE · TRANS tube'}</span>
               <span style="display:flex;gap:6px;flex-wrap:wrap">
-                <a class="grx-vbtn active" href="https://nestgate.io/" target="_blank">nestgate.io fold ↗</a>
-                <a class="grx-vbtn" href="https://hud.primals.eco/senses#tube" target="_blank">HUD CIS ↗</a>
-                <a class="grx-vbtn" href="/atlas">geodesic ↗</a>
+                <a class="grx-vbtn ${who === 'cis' ? 'active' : ''}" href="https://${cis}/senses#layers">CIS ${cis}</a>
+                <a class="grx-vbtn ${who === 'trans' ? 'active' : ''}" href="https://${trans}/">TRANS ${trans}</a>
               </span>
             </h3>
-            <div class="sn-kv">π = <b>${(d.pi || 3.14159265359).toFixed(8)}</b> · 1/π = <b>${(d.one_over_pi || 0.31831).toFixed(5)}</b> · τ = ${(d.tau || 6.28).toFixed(5)}
-              · fold <code>${d.fold_host}</code> @ r=1=π/π · CIS <code>${d.cis_host}</code> · sun-song <b style="color:${d.sun_song_hex}">${d.sun_song_hex}</b> · ${d.utc} · ${d.beats} beats</div>
-            <div style="display:flex;flex-wrap:wrap;gap:5px;margin:8px 0">${lyr}</div>
-            <div class="sn-grid2">
-              <div>${d.svg || ''}</div>
-              <div>${d.solar_svg || ''}</div>
-            </div>
-            <div class="sn-grid2" style="margin-top:8px">
-              <div>${(d.geodesic && d.geodesic.atlas_svg) || ''}</div>
-              <div>${(d.gis && d.gis.svg) || ''}</div>
-            </div>
-            <div class="sn-kv" style="margin-top:8px;color:#94a3b8">${d.unify || ''} · globes: ${(d.globes || []).join(' · ')}</div>
+            <div class="sn-kv">DISTINCT systems · they cross-inform · they do not merge · <b>the HUD is the metagame of the crossing</b></div>
+            <div class="sn-kv">${d.cis && d.cis.role} · ${d.trans && d.trans.role}</div>
+            <div class="sn-kv" style="color:#fde047">${gossip}</div>
+            <div>${d.svg || ''}</div>
+            ${who === 'cis' ? `<div class="sn-grid2" style="margin-top:8px"><div>${(d.gis && d.gis.svg) || ''}</div><div>${d.solar_svg || ''}</div></div>` : ''}
+            <div class="sn-kv" style="margin-top:8px;color:#94a3b8">${d.unify || ''}</div>
           </div>
           <div id="pi-tube-board"></div>`;
-        if (window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('pi-tube-board'));
+        if (who === 'trans' && window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('pi-tube-board'));
       } catch (_) {}
     }
     load(); timer = setInterval(load, 8000);
   }
-  window.GaiaPiSenses = { mount };
+  window.GaiaPiSenses = { mount, face };
+  const auto = document.getElementById('ng-pi-globe');
+  if (auto) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => mount(auto));
+    else mount(auto);
+  }
 })();

@@ -24,7 +24,7 @@
       "role": "external karya · Gaia tube · GIS/GPS/game",
       "not": "a second ecoPrimals",
       "karya": {
-        "Gaia": "living HUD tube body",
+        "Gaia": "living HUD · metagame of CIS×TRANS crossing",
         "inkFish": "cephalopod sense · who/where/why on the public surface",
         "octopus": "distributed arms · each public VPS is an arm"
       }
@@ -79,6 +79,11 @@
         { "id": "golgiVultr", "provider": "vultr", "ip": "202.182.107.135", "region": "nrt", "status": "live", "vis": "public" }
       ]
     }
+  },
+  "faces": {
+    "cis": { "host": "hud.primals.eco", "role": "human HUD · metagame of the crossing" },
+    "trans": { "host": "nestgate.io", "role": "Klein tube · organism body · not the HUD" },
+    "law": "distinct systems · they cross-inform · they do not merge · the HUD is the metagame of that crossing"
   },
   "pocketbook": {
     "path": "/api/orgs",
