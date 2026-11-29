@@ -73,9 +73,13 @@
     if (document.documentElement.dataset.face !== 'human') document.documentElement.dataset.face = 'gis';
     const css = document.createElement('style');
     css.textContent = `html[data-face=gis] #sn-ygg,html[data-face=gis] #sn-gaia-eye,html[data-face=gis] .sn-iris,html[data-face=gis] .sn-pupil,html[data-face=gis] #sn-pi-orbit,html[data-face=gis] #sn-axis,html[data-face=gis] #sn-polaris,html[data-face=gis] #sn-solar,html[data-face=gis] #gaia-vantage-prism,html[data-face=gis] #gaia-petal-mic{display:none!important}
-html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:30}
-html[data-face=gis] #hud-stage{display:none!important}
-html[data-face=gis] #ob-merc-cv{width:100%;min-height:62vh;background:#02060e}`;
+html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:20}
+html[data-face=gis] #hud-stage{display:block!important;position:relative;z-index:30}
+html[data-face=gis] #ob-merc-cv{width:100%;min-height:42vh;background:#02060e}
+html.gaia-klein-inverted #hud-one{display:flex;flex-direction:column}
+html.gaia-klein-inverted #hud-stage{order:-1}
+html.gaia-klein-inverted #ob-merc-cv{transform:rotateY(180deg);transform-origin:center}
+html.gaia-klein-inverted[data-face=gis]{background:radial-gradient(ellipse at 50% 38%,#16324a,#02060e 72%)}`;
     document.head.appendChild(css);
     bar(); skyTick(); setInterval(skyTick, 8000);
     setTimeout(() => zoomGis('world'), 280);

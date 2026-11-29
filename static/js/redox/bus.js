@@ -62,4 +62,7 @@
     }
   };
   document.documentElement.dataset.hudVantage = state.vantage;
+  const host = (location.hostname || '').toLowerCase();
+  const nest = host.endsWith('nestgate.io') && host.indexOf('hud.') !== 0 && host.indexOf('in.') !== 0;
+  if (!nest) { state.klein = true; document.documentElement.classList.add('gaia-klein-inverted'); document.documentElement.dataset.klein = '1'; }
 })();

@@ -38,7 +38,8 @@ pub fn build_pi_senses_json(repo: &Path) -> String {
 \"cross\":\"enantiomers · gossip · never iframe\",\"metagame\":\"HUD\",\
 \"utc\":\"{utc}\",\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72,\"subsolar\":{{\"lat\":{slat:.2},\"lon\":{slon:.2}}},\
 \"layers\":[{}],\"svg\":\"{}\",\"solar_svg\":\"{}\",\"geodesic\":{geo},\"gis\":{gis},\
-\"unify\":\"ALL THINGS ARE π · every body walks the π-body gate\"}}",
+\"forefront\":\"GIS + SENSES\",\"klein\":\"HUD inverts into the bottle · nestgate is the other mouth · never iframe\",\
+\"unify\":\"GIS + SENSES forefront · entire HUD inverted into Klein · HUD ⟷ nestgate gossip\"}}",
         lj.join(","), esc(&svg), esc(&solar)
     )
 }

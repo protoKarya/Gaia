@@ -29,14 +29,14 @@
           : `CIS gossip · rain who/where/why · ${(other.who && other.who.kind) || other.ok || 'live'}`;
         el.innerHTML = `
           <div class="sn-box" style="border-color:${who === 'cis' ? '#4ade80' : '#c084fc'}">
-            <h3><span>${who === 'cis' ? 'π BODY GATE · CIS' : 'π BODY GATE · TRANS'}</span>
+            <h3><span>${who === 'cis' ? '🎮 HUD · GIS + SENSES · Klein inverted' : '⬆ NESTGATE · TRANS mouth of the Klein'}</span>
               <span style="display:flex;gap:6px;flex-wrap:wrap">
-                <a class="grx-vbtn ${who === 'cis' ? 'active' : ''}" href="https://${cis}/senses#tube">CIS ${cis}</a>
+                <a class="grx-vbtn ${who === 'cis' ? 'active' : ''}" href="https://${cis}/senses">CIS HUD ${cis}</a>
                 <a class="grx-vbtn ${who === 'trans' ? 'active' : ''}" href="https://${trans}/">TRANS ${trans}</a>
               </span>
             </h3>
-            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.law || 'ALL THINGS ARE π'} · gate ${d.gate || 'pi-body'}</div>
-            <div class="sn-kv">CIS ↻ clock D ⟷ TRANS ↺ counter-clock A · enantiomers · gossip · never iframe</div>
+            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.forefront || 'GIS + SENSES'} · ${d.klein || 'HUD inverts into Klein'}</div>
+            <div class="sn-kv">CIS HUD ↻ ⟷ TRANS nestgate ↺ · gossip · never iframe</div>
             <div class="sn-kv">${d.cis && d.cis.role} · ${d.trans && d.trans.role}</div>
             <div class="sn-kv" style="color:#fde047">${gossip}</div>
             <div style="${who === 'trans' ? 'transform:scaleX(-1)' : ''}">${d.svg || ''}</div>

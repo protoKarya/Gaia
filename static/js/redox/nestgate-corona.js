@@ -33,11 +33,11 @@
     host.innerHTML = `
       <div class="sn-box" style="border-color:#4ade8066">
         <h3>
-          <span>⬆ NESTGATE.IO TRANS · Klein tube · not the HUD (${st.klein ? 'inverted' : 'upright'})</span>
+          <span>⬆ NESTGATE · TRANS mouth · HUD is inverted into this Klein (${st.klein ? 'inverted' : 'upright'})</span>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="grx-mini-btn ${st.klein ? 'on' : ''}" data-ng-klein="1">?? Klein Flip</button>
             <button class="grx-mini-btn" data-ng-art="1">🎨 Cycle 4th-Seat Planet</button>
-            <a href="https://hud.primals.eco/senses#layers" class="grx-mini-btn on">🎮 HUD metagame ↗</a>
+            <a href="https://hud.primals.eco/senses" class="grx-mini-btn on">🎮 HUD GIS+SENSES ↗</a>
           </div>
         </h3>
         <div class="sn-kv" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
@@ -60,7 +60,7 @@
   }
 
   function boot() {
-    st.klein = location.hash.includes('klein');
+    st.klein = true;
     document.addEventListener('click', (ev) => {
       if (ev.target.closest('[data-ng-klein]')) {
         st.klein = !st.klein;

@@ -47,7 +47,7 @@ pub fn build_vantage_json(repo: &Path, raw_mode: &str) -> String {
     let (headline, face_url, radius_band, cross_pole) = match mode {
         "out" => (
             "🔭 SEAT II (i²=-1) · VIEW FROM OUT · TRANS (Outer Outside Armor → Klein Twist → HUD)",
-            "/senses#layers",
+            "/senses",
             "Two-Outsides Torus: 1.7m² Skin Armor (1/π ≈ 0.318 selectivity)",
             "180° Klein-Inverted (⇆ TRANS → MEDIAL → CIS ⇄)",
         ),
@@ -65,7 +65,7 @@ pub fn build_vantage_json(repo: &Path, raw_mode: &str) -> String {
         ),
         _ => (
             "🏠 SEAT III (i¹=+i) · MEDIAL KLEIN FOLD · LOCAL LIPS/GATE (N:nestGate ⇄ E:eastGate)",
-            "/nestgate#layers",
+            "/senses",
             "Where Two Outsides Meet · N:Mouth · E:Stomach · W:Memory · S:Out",
             "90° Medial Translation Surface (CIS ⇄ KLEIN TWIST ⇄ TRANS)",
         ),
