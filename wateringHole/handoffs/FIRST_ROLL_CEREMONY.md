@@ -25,3 +25,20 @@ You do **not** curl. You hand the agent a paste or an image. She extracts, admit
 4. You delete the source tab / image. You are blind.
 
 Old git-history tokens stay quarantined. Rotate, then hand her the **new** ones.
+
+## Exam (fake secrets, 2026-11-29)
+
+Messy OCR blob through MCP `gaia_admit_roll`:
+
+| Check | Result |
+|---|---|
+| WAN / X-Forwarded-Host cannot admit | PASS |
+| GET `/api/roll` never contains material | PASS |
+| `cf.dns = …` spaces, `Cloudflare API Token:`, bare 40-char | PASS (last-wins) |
+| `dop_v1_…` and `vps.do=` | PASS |
+| PEM isolated (not mixed into other handles) | PASS |
+| `vps.ssh` env `SSH_HOST_KEY` not DO | PASS |
+| vault `0600` on secret + env + meta | PASS |
+| reroll same handle → new fp | PASS |
+
+Treat every real Cloudflare drop as another exam. Reroll freely.
