@@ -42,6 +42,7 @@ mod spectrum_guidestone;
 mod static_fs;
 mod vantage;
 mod vine_gossip;
+mod webb_walk;
 mod voice_petal;
 mod zola_hugo_live;
 
