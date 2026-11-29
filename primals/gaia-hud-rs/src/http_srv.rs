@@ -43,7 +43,7 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let req = String::from_utf8_lossy(&buf[..n]);
     let mut parts = req.lines().next().unwrap_or("").split_whitespace();
     let (method, target) = (parts.next().unwrap_or("GET"), parts.next().unwrap_or("/"));
-    if method == "OPTIONS" || method == "HEAD" { return send(stream, 204, "text/plain", b""); }
+    if method == "OPTIONS" { return send(stream, 204, "text/plain", b""); }
     let (raw_path, query) = target.split_once('?').unwrap_or((target, ""));
     let path = raw_path.replace("%20", " ");
     let (hdr_block, body) = req.split_once("\r\n\r\n").unwrap_or((&req, ""));
