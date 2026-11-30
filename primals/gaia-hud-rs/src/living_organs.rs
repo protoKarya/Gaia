@@ -21,11 +21,11 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         return "senses";
     }
     if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") {
-        match raw_slug { "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" | "hire" | "me" | "cv" | "resume" | "watering" | "maze" | "membrane" | "paintings" | "anchor" | "signal" | "atlas" | "pi" | "body" | "gate" | "tube" => return "nestgate", _ => {} }
+        match raw_slug { "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" | "hire" | "me" | "cv" | "resume" | "watering" | "maze" | "membrane" | "paintings" | "anchor" | "signal" | "atlas" | "pi" | "body" | "gate" | "tube" | "nestgate" | "nest" => return "nestgate", _ => {} }
     }
     match raw_slug {
         "cv" | "hire" | "portfolio" | "resume" | "resume-short" | "one-page" | "resume-pdf" => "senses",
-        "research" | "research-engine" | "gonzalez" | "gonzales" | "ltee" | "lenski" | "anderson-lab" | "footprint" | "tideglass" | "sign" | "wlan" | "chipmunk" => "senses",
+        "research" | "research-engine" | "gonzalez" | "gonzales" | "ltee" | "lenski" | "anderson-lab" | "footprint" | "tideglass" | "sign" | "wlan" | "chipmunk" | "nestgate" | "nest" => "senses",
         "eco" => "primals",
         "watering-hole" | "entrance" => "water",
         "library" => "alexandria",

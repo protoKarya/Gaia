@@ -5,9 +5,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 fn mesh_v() -> u64 { SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() / 20).unwrap_or(63) }
 
-const NAV: &str = "<nav class='sn-links'><a href='/senses'>⊞ GIS</a><a href='/senses#senses'>SENSES</a><a href='/nestgate'>⬆ NestGate</a><a href='/me'>✦ me</a><a href='/hire'>hire</a><a href='/senses#mercator'>🔭 Hubble</a><a href='/anchor'>📱 Anchor</a><a href='/signal'>🧪 Signal</a><a href='/paintings'>🎨 365</a><a href='/senses#membrane'>membrane</a></nav>";
-const LEFT: &str = "<div class='sn-angle' title='P acute · D dextro · cw · desktop'>P</div><aside class='sn-left' aria-label='acute left'><a href='/senses' class='hot'>HUD</a><a href='/me'>me</a><a href='/hire'>hire</a><a href='/sporeprint'>spore</a><a href='/detroit'>detroit</a><a href='/nestgate'>nest</a><a href='/globe'>π</a></aside><div class='sn-sw' title='−90 = −i'>−90</div>";
-const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom' data-stereo='A' aria-label='A levo · counterclockwise · mobile'><a href='/senses#mesh'>mouth</a><a href='/senses#mesh'>pylorus</a><a href='/rss'>anus</a><a href='/senses#membrane'>pore</a></footer>";
+const NAV: &str = "<nav class='sn-links'><a href='/senses'>⊞ GIS</a><a href='/senses#senses'>SENSES</a><a href='https://nestgate.io/' rel='noopener'>⬆ NestGate</a><a href='/me'>✦ me</a><a href='/hire'>hire</a><a href='/senses#mercator'>🔭 Hubble</a><a href='/anchor'>📱 Anchor</a><a href='/signal'>🧪 Signal</a><a href='/paintings'>🎨 365</a><a href='/senses#membrane'>membrane</a></nav>";
+const LEFT: &str = "<div class='sn-angle' title='P acute · D dextro · cw · desktop'>P</div><aside class='sn-left' aria-label='acute left'><a href='/senses' class='hot'>HUD</a><a href='/me'>me</a><a href='/hire'>hire</a><a href='/sporeprint'>spore</a><a href='/detroit'>detroit</a><a href='https://nestgate.io/' rel='noopener'>nest</a><a href='/globe'>π</a></aside><div class='sn-sw' title='−90 = −i'>−90</div>";
+const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='https://nestgate.io/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom' data-stereo='A' aria-label='A levo · counterclockwise · mobile'><a href='https://nestgate.io/' rel='noopener'>mouth</a><a href='https://nestgate.io/' rel='noopener'>pylorus</a><a href='https://nestgate.io/rss'>anus</a><a href='https://nestgate.io/' rel='noopener'>pore</a></footer>";
 
 fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
     let v = mesh_v();
@@ -33,7 +33,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <button class='sn-tab active' data-tab='ouroboros'>⊞ GIS/GPS</button><button class='sn-tab' data-tab='layers'>SENSES</button><button class='sn-tab' data-tab='watering'>💧 watering</button>\
 <button class='sn-tab' data-tab='maze'>🐂 maze</button><button class='sn-tab' data-tab='clutch'>⚙ clutch</button><button class='sn-tab' data-tab='mesh'>⬡ mesh</button><button class='sn-tab' data-tab='membrane'>🧬 membrane</button><button class='sn-tab' data-tab='resume'>📄 resume</button></div>\
 <div id='hud-klein-split'><section id='hud-cis'><section id='hud-ouroboros'></section><section id='hud-stage'></section></section><div id='hud-klein-fold' title='Klein face · fold · split open'></div><section id='hud-trans'></section></div></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/sky.js", "/static/js/redox/cross-fade.js", "/static/js/redox/round-term.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/watering-hole.js", "/static/js/redox/talos-maze.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/hubble-nadir.js", "/static/js/redox/noaa-reality.js", "/static/js/redox/protist-mesh.js", "/static/js/redox/gis-hud.js", "/static/js/redox/tri-lock.js", "/static/js/redox/layers-data.js", "/static/js/redox/tube-board.js", "/static/js/redox/nest-layers.js", "/static/js/redox/clutch-graph.js", "/static/js/redox/mercator-globe.js", "/static/js/redox/earth-amalgam.js", "/static/js/redox/minimap-compass.js", "/static/js/redox/resume-phi.js", "/static/js/redox/resume-trace.js", "/static/js/redox/litho-edge.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+            &["/static/js/stereo-chiasm.js", "/static/js/redox/bus.js", "/static/sky.js", "/static/js/redox/cross-fade.js", "/static/js/redox/round-term.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/watering-hole.js", "/static/js/redox/talos-maze.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/hubble-nadir.js", "/static/js/redox/noaa-reality.js", "/static/js/redox/protist-mesh.js", "/static/js/redox/gis-hud.js", "/static/js/redox/tri-lock.js", "/static/js/redox/layers-data.js", "/static/js/redox/tube-board.js", "/static/js/redox/nest-layers.js", "/static/js/redox/clutch-graph.js", "/static/js/redox/mercator-globe.js", "/static/js/redox/earth-amalgam.js", "/static/js/redox/minimap-compass.js", "/static/js/redox/resume-phi.js", "/static/js/redox/resume-trace.js", "/static/js/redox/litho-edge.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(
             true,
@@ -50,7 +50,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "🧪 GAIA SIGNAL · ATOMIC TENSOR",
             "⚛️ C·Fe·N·P·S = 144.902 g/mol",
             "<main class='sn-wrap'><section id='sig-atomic-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/signal-atomic.js"],
+            &["/static/js/stereo-chiasm.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/signal-atomic.js"],
         )),
         "atlas" => Some(doc_wrap(false,
             "gaia · Spherical Geodesic Atlas (Michigan ⇄ Greenwich ⇄ Alexandria)",
@@ -58,7 +58,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "🌍 GAIA ATLAS · SPHERICAL GEODESICS",
             "📐 Girard Δ = +1.41°",
             "<main class='sn-wrap'><section id='ng-pi-globe'></section><section id='geo-atlas-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/atlas-geodesic.js"],
+            &["/static/js/stereo-chiasm.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/atlas-geodesic.js"],
         )),
         "tube" => Some(doc_wrap(false,
             "gaia · CRT Split-Flap Archive & Diderot–Xanadu Renvois de Choses",
@@ -66,7 +66,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "📺 GAIA TUBE · RENVOIS DE CHOSES",
             "🔗 Bidirectional Typed Graph",
             "<main class='sn-wrap'><section id='tube-renvois-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/tube-renvois.js"],
+            &["/static/js/stereo-chiasm.js", "/static/js/redox/tube-renvois.js"],
         )),
         "paintings" | "gallery" => Some(doc_wrap(false,
             "Gaia Ectoderm — All 365 Paintings Eaten & Remade (Live petalTongue)",
