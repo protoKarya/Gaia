@@ -59,7 +59,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     }
     let clean = path.trim_matches('/').trim_end_matches(".html");
     let slug = map_alias(host, clean);
-    if matches!(slug.as_str(), "alexandria" | "glossary" | "catalog" | "dewey" | "library" | "lexicon") {
+    if matches!(slug.as_str(), "alexandria" | "glossary" | "catalog" | "dewey" | "library" | "lexicon" | "catalogue" | "card-catalog" | "drawers") {
         return Some(crate::book_dewey::page(&slug));
     }
     if matches!(slug.as_str(), "museum" | "cards" | "bestiary" | "campus" | "inner" | "outer" | "family" | "siblings" | "orgs") {

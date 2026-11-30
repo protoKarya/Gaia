@@ -1,0 +1,2035 @@
+{
+  "ok": true,
+  "organ": "alexandria",
+  "shape": "dewey",
+  "walk": "out and back",
+  "law": "Book I glossary = terms that cross pages · Book II index = every website · Book III bestiary = every repo · cards are the old catalogue",
+  "books": [
+    {
+      "n": "I",
+      "dewey": "000",
+      "name": "Glossary",
+      "hold": "terms and concepts · cross-pages of the whole book",
+      "href": "https://hud.primals.eco/glossary"
+    },
+    {
+      "n": "II",
+      "dewey": "000",
+      "name": "Index",
+      "hold": "every website · location in the book",
+      "href": "https://hud.primals.eco/catalog"
+    },
+    {
+      "n": "III",
+      "dewey": "000",
+      "name": "Bestiary",
+      "hold": "every repo · animal in its habitat",
+      "href": "https://hud.primals.eco/bestiary"
+    }
+  ],
+  "classes": [
+    {
+      "n": "000",
+      "name": "Alexandria",
+      "hold": "three books · glossary · index · bestiary · card catalogue"
+    },
+    {
+      "n": "100",
+      "name": "Thought",
+      "hold": "coGen · hypothesis · H1 · membrane · null"
+    },
+    {
+      "n": "200",
+      "name": "Source",
+      "hold": "nestgate · oral · RSS · water leak"
+    },
+    {
+      "n": "300",
+      "name": "Society",
+      "hold": "detroit · clutch · gorilla · public record"
+    },
+    {
+      "n": "400",
+      "name": "Language",
+      "hold": "epitope · petalTongue · LOSSY · tense"
+    },
+    {
+      "n": "500",
+      "name": "Science",
+      "hold": "spore · anderson · LTEE · campus · bestiary"
+    },
+    {
+      "n": "600",
+      "name": "Instrument",
+      "hold": "HUD GIS · Dual Totality · mesh · maze"
+    },
+    {
+      "n": "700",
+      "name": "Arts",
+      "hold": "paintings · cards · me · signal"
+    },
+    {
+      "n": "800",
+      "name": "Telling",
+      "hold": "whalefall · THE_TELLING · spore stories"
+    },
+    {
+      "n": "900",
+      "name": "Place",
+      "hold": "atlas · inner crust · outer WAN · lansing"
+    }
+  ],
+  "faces": [
+    {
+      "dewey": "000",
+      "name": "alexandria",
+      "href": "https://hud.primals.eco/alexandria",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "glossary",
+      "href": "https://hud.primals.eco/glossary",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "index",
+      "href": "https://hud.primals.eco/catalog",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "catalogue",
+      "href": "https://hud.primals.eco/catalogue",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "family",
+      "href": "https://hud.primals.eco/family",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "wiki",
+      "href": "https://wiki.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "museum",
+      "href": "https://hud.primals.eco/museum",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "library",
+      "href": "https://hud.primals.eco/alexandria",
+      "kind": "site"
+    },
+    {
+      "dewey": "100",
+      "name": "coGen",
+      "href": "https://sporeprint.primals.eco/cogen/",
+      "kind": "site"
+    },
+    {
+      "dewey": "100",
+      "name": "hypothesis",
+      "href": "https://sporeprint.primals.eco/hypothesis/",
+      "kind": "site"
+    },
+    {
+      "dewey": "100",
+      "name": "H1",
+      "href": "https://hud.primals.eco/senses#hypothesis",
+      "kind": "site"
+    },
+    {
+      "dewey": "100",
+      "name": "membrane",
+      "href": "https://hud.primals.eco/senses#membrane",
+      "kind": "site"
+    },
+    {
+      "dewey": "200",
+      "name": "nestgate",
+      "href": "https://nestgate.io/",
+      "kind": "site"
+    },
+    {
+      "dewey": "200",
+      "name": "water",
+      "href": "https://water.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "200",
+      "name": "rss",
+      "href": "https://nestgate.io/rss",
+      "kind": "site"
+    },
+    {
+      "dewey": "200",
+      "name": "wateringHole",
+      "href": "https://github.com/ecoPrimals/wateringHole",
+      "kind": "site"
+    },
+    {
+      "dewey": "300",
+      "name": "detroit",
+      "href": "https://detroit.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "300",
+      "name": "tuebor",
+      "href": "https://tuebor.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "300",
+      "name": "clutch",
+      "href": "https://clutch.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "300",
+      "name": "gorilla",
+      "href": "https://gorilla.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "300",
+      "name": "lansing",
+      "href": "https://lansing.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "300",
+      "name": "publicRecord",
+      "href": "https://detroit.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "400",
+      "name": "lossy",
+      "href": "https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE",
+      "kind": "site"
+    },
+    {
+      "dewey": "400",
+      "name": "epitope",
+      "href": "https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION",
+      "kind": "site"
+    },
+    {
+      "dewey": "500",
+      "name": "sporePrint",
+      "href": "https://sporeprint.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "500",
+      "name": "anderson",
+      "href": "https://anderson.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "500",
+      "name": "LTEE",
+      "href": "https://ltee.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "500",
+      "name": "bestiary",
+      "href": "https://hud.primals.eco/bestiary",
+      "kind": "site"
+    },
+    {
+      "dewey": "500",
+      "name": "campus",
+      "href": "https://hud.primals.eco/campus",
+      "kind": "site"
+    },
+    {
+      "dewey": "600",
+      "name": "HUD",
+      "href": "https://hud.primals.eco/senses",
+      "kind": "site"
+    },
+    {
+      "dewey": "600",
+      "name": "mesh",
+      "href": "https://hud.primals.eco/senses#mesh",
+      "kind": "site"
+    },
+    {
+      "dewey": "600",
+      "name": "maze",
+      "href": "https://hud.primals.eco/senses#maze",
+      "kind": "site"
+    },
+    {
+      "dewey": "600",
+      "name": "atlas",
+      "href": "https://hud.primals.eco/atlas",
+      "kind": "site"
+    },
+    {
+      "dewey": "700",
+      "name": "me",
+      "href": "https://kevin.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "700",
+      "name": "paintings",
+      "href": "https://hud.primals.eco/paintings",
+      "kind": "site"
+    },
+    {
+      "dewey": "700",
+      "name": "signal",
+      "href": "https://signal.primals.eco/",
+      "kind": "site"
+    },
+    {
+      "dewey": "700",
+      "name": "cards",
+      "href": "https://hud.primals.eco/cards",
+      "kind": "site"
+    },
+    {
+      "dewey": "800",
+      "name": "telling",
+      "href": "https://sporeprint.primals.eco/cogen/THE_TELLING",
+      "kind": "site"
+    },
+    {
+      "dewey": "800",
+      "name": "whalefall",
+      "href": "https://sporeprint.primals.eco/cogen/WHALEFALL",
+      "kind": "site"
+    },
+    {
+      "dewey": "900",
+      "name": "history",
+      "href": "https://hud.primals.eco/history",
+      "kind": "site"
+    },
+    {
+      "dewey": "900",
+      "name": "ptolemy",
+      "href": "https://hud.primals.eco/history#ptolemy",
+      "kind": "site"
+    },
+    {
+      "dewey": "900",
+      "name": "inner",
+      "href": "https://hud.primals.eco/inner",
+      "kind": "site"
+    },
+    {
+      "dewey": "900",
+      "name": "outer",
+      "href": "https://hud.primals.eco/outer",
+      "kind": "site"
+    },
+    {
+      "dewey": "000",
+      "name": "primals",
+      "href": "https://primals.eco/",
+      "kind": "site"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Alexandria",
+      "def": "The library. First three books of Gaia. Out and back.",
+      "href": "https://hud.primals.eco/alexandria",
+      "pages": [
+        {
+          "label": "library",
+          "href": "https://hud.primals.eco/alexandria"
+        },
+        {
+          "label": "glossary",
+          "href": "https://hud.primals.eco/glossary"
+        },
+        {
+          "label": "index",
+          "href": "https://hud.primals.eco/catalog"
+        }
+      ]
+    },
+    {
+      "term": "Glossary",
+      "def": "Book I. Terms and concepts. Cross-pages of the whole book.",
+      "href": "https://hud.primals.eco/glossary",
+      "pages": [
+        {
+          "label": "book I",
+          "href": "https://hud.primals.eco/glossary"
+        },
+        {
+          "label": "LOSSY",
+          "href": "https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE"
+        }
+      ]
+    },
+    {
+      "term": "Index",
+      "def": "Book II. Every website. Location in the book.",
+      "href": "https://hud.primals.eco/catalog",
+      "pages": [
+        {
+          "label": "book II",
+          "href": "https://hud.primals.eco/catalog"
+        },
+        {
+          "label": "alexandria",
+          "href": "https://hud.primals.eco/alexandria"
+        }
+      ]
+    },
+    {
+      "term": "Bestiary",
+      "def": "Book III. Every repo as an animal in a habitat.",
+      "href": "https://hud.primals.eco/bestiary",
+      "pages": [
+        {
+          "label": "book III",
+          "href": "https://hud.primals.eco/bestiary"
+        },
+        {
+          "label": "museum",
+          "href": "https://hud.primals.eco/museum"
+        }
+      ]
+    },
+    {
+      "term": "card catalogue",
+      "def": "Old library drawers. Call number · title · author · see.",
+      "href": "https://hud.primals.eco/catalogue",
+      "pages": [
+        {
+          "label": "cards",
+          "href": "https://hud.primals.eco/cards"
+        },
+        {
+          "label": "alexandria",
+          "href": "https://hud.primals.eco/alexandria"
+        }
+      ]
+    },
+    {
+      "term": "FAMILY",
+      "def": "Headings match siblings in orgs.",
+      "href": "https://hud.primals.eco/family",
+      "pages": [
+        {
+          "label": "family",
+          "href": "https://hud.primals.eco/family"
+        },
+        {
+          "label": "sporePrint",
+          "href": "https://sporeprint.primals.eco/"
+        },
+        {
+          "label": "detroit",
+          "href": "https://detroit.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "CIS",
+      "def": "HUD clockwise. Instrument. NOAA written exact.",
+      "href": "https://hud.primals.eco/senses",
+      "pages": [
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        },
+        {
+          "label": "nestgate",
+          "href": "https://nestgate.io/"
+        }
+      ]
+    },
+    {
+      "term": "TRANS",
+      "def": "nestgate counterclockwise. Oral leak. Source. Never iframe.",
+      "href": "https://nestgate.io/",
+      "pages": [
+        {
+          "label": "nestgate",
+          "href": "https://nestgate.io/"
+        },
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        }
+      ]
+    },
+    {
+      "term": "clutch",
+      "def": "Living investigation graph. Eats detroit network data.",
+      "href": "https://clutch.primals.eco/",
+      "pages": [
+        {
+          "label": "clutch",
+          "href": "https://clutch.primals.eco/"
+        },
+        {
+          "label": "detroit",
+          "href": "https://detroit.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "Dewey",
+      "def": "Ten classes. The shape of the book of sites.",
+      "href": "https://hud.primals.eco/alexandria",
+      "pages": [
+        {
+          "label": "000",
+          "href": "https://hud.primals.eco/alexandria"
+        },
+        {
+          "label": "index",
+          "href": "https://hud.primals.eco/catalog"
+        }
+      ]
+    },
+    {
+      "term": "Dual Totality",
+      "def": "Globe + orrery. NOAA residual perp oral cookies = i.",
+      "href": "https://hud.primals.eco/senses",
+      "pages": [
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        },
+        {
+          "label": "NOAA",
+          "href": "https://hud.primals.eco/senses"
+        }
+      ]
+    },
+    {
+      "term": "epitope",
+      "def": "Conserved shape. Sorts better than alphabet, worse than tense.",
+      "href": "https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION",
+      "pages": [
+        {
+          "label": "#14",
+          "href": "https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION"
+        },
+        {
+          "label": "glossary",
+          "href": "https://hud.primals.eco/glossary"
+        }
+      ]
+    },
+    {
+      "term": "GAIA NULL",
+      "def": "Molten core of Terra. Not the crust.",
+      "href": "https://hud.primals.eco/senses",
+      "pages": [
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        },
+        {
+          "label": "history",
+          "href": "https://hud.primals.eco/history"
+        }
+      ]
+    },
+    {
+      "term": "i",
+      "def": "Square root of -1 and I. The fill. Not yet real until chosen.",
+      "href": "https://hud.primals.eco/glossary",
+      "pages": [
+        {
+          "label": "glossary",
+          "href": "https://hud.primals.eco/glossary"
+        },
+        {
+          "label": "H1",
+          "href": "https://hud.primals.eco/senses#hypothesis"
+        }
+      ]
+    },
+    {
+      "term": "Klein",
+      "def": "HUD inverted. CIS | TRANS split. Klein lives on nestgate.io.",
+      "href": "https://nestgate.io/",
+      "pages": [
+        {
+          "label": "nestgate",
+          "href": "https://nestgate.io/"
+        },
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        }
+      ]
+    },
+    {
+      "term": "LOSSY",
+      "def": "Lossiness is creative. We are our compression artifacts.",
+      "href": "https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE",
+      "pages": [
+        {
+          "label": "#12",
+          "href": "https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE"
+        },
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        },
+        {
+          "label": "glossary",
+          "href": "https://hud.primals.eco/glossary"
+        }
+      ]
+    },
+    {
+      "term": "NOAA",
+      "def": "GeoColor. Incompressible residual of Terra.",
+      "href": "https://hud.primals.eco/senses",
+      "pages": [
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        },
+        {
+          "label": "history",
+          "href": "https://hud.primals.eco/history"
+        }
+      ]
+    },
+    {
+      "term": "oral",
+      "def": "Leaky live channel. Gossip. Cookie-eat. Meaning stays.",
+      "href": "https://nestgate.io/",
+      "pages": [
+        {
+          "label": "nestgate",
+          "href": "https://nestgate.io/"
+        },
+        {
+          "label": "water",
+          "href": "https://water.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "written",
+      "def": "Exact persistence. Public record. Bones.",
+      "href": "https://detroit.primals.eco/",
+      "pages": [
+        {
+          "label": "detroit",
+          "href": "https://detroit.primals.eco/"
+        },
+        {
+          "label": "spore",
+          "href": "https://sporeprint.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "plasmid",
+      "def": "Same gaia-hud + dromedary binary on each origin.",
+      "href": "https://hud.primals.eco/senses",
+      "pages": [
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        }
+      ]
+    },
+    {
+      "term": "SURFACE NULL",
+      "def": "Crust pin. Not the core.",
+      "href": "https://hud.primals.eco/inner",
+      "pages": [
+        {
+          "label": "inner",
+          "href": "https://hud.primals.eco/inner"
+        },
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        }
+      ]
+    },
+    {
+      "term": "tense",
+      "def": "is / was / will-be. Maximal sort.",
+      "href": "https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION",
+      "pages": [
+        {
+          "label": "#14",
+          "href": "https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION"
+        }
+      ]
+    },
+    {
+      "term": "THRU",
+      "def": "The nav that walks every long-form page.",
+      "href": "https://hud.primals.eco/catalog",
+      "pages": [
+        {
+          "label": "index",
+          "href": "https://hud.primals.eco/catalog"
+        },
+        {
+          "label": "alexandria",
+          "href": "https://hud.primals.eco/alexandria"
+        }
+      ]
+    },
+    {
+      "term": "tuebor",
+      "def": "The buckler. WIDE defense. I will defend.",
+      "href": "https://tuebor.primals.eco/",
+      "pages": [
+        {
+          "label": "tuebor",
+          "href": "https://tuebor.primals.eco/"
+        },
+        {
+          "label": "detroit",
+          "href": "https://detroit.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "locale",
+      "def": "detroit.primals.eco. Cash for Kids 2 is the doorway.",
+      "href": "https://detroit.primals.eco/",
+      "pages": [
+        {
+          "label": "detroit",
+          "href": "https://detroit.primals.eco/"
+        },
+        {
+          "label": "amicus",
+          "href": "https://github.com/amicusContra"
+        }
+      ]
+    },
+    {
+      "term": "Cash for Kids",
+      "def": "The entry of detroit. The public record doorway.",
+      "href": "https://detroit.primals.eco/",
+      "pages": [
+        {
+          "label": "detroit",
+          "href": "https://detroit.primals.eco/"
+        },
+        {
+          "label": "clutch",
+          "href": "https://clutch.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "buckler",
+      "def": "tuebor.primals.eco. The shield of the WIDE defense.",
+      "href": "https://tuebor.primals.eco/",
+      "pages": [
+        {
+          "label": "tuebor",
+          "href": "https://tuebor.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "inner",
+      "def": "Local crust. Public MSU campus. WLAN private.",
+      "href": "https://hud.primals.eco/inner",
+      "pages": [
+        {
+          "label": "inner",
+          "href": "https://hud.primals.eco/inner"
+        },
+        {
+          "label": "footPrint",
+          "href": "https://hud.primals.eco/inner"
+        }
+      ]
+    },
+    {
+      "term": "outer",
+      "def": "WAN GIS. NOAA. Public VPS.",
+      "href": "https://hud.primals.eco/outer",
+      "pages": [
+        {
+          "label": "outer",
+          "href": "https://hud.primals.eco/outer"
+        },
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        }
+      ]
+    },
+    {
+      "term": "museum",
+      "def": "Halls open. Cards, bestiary, campus on Dewey shelves.",
+      "href": "https://hud.primals.eco/museum",
+      "pages": [
+        {
+          "label": "museum",
+          "href": "https://hud.primals.eco/museum"
+        },
+        {
+          "label": "bestiary",
+          "href": "https://hud.primals.eco/bestiary"
+        }
+      ]
+    },
+    {
+      "term": "footPrint",
+      "def": "Land-sign on Terra. Inner local perp outer WAN.",
+      "href": "https://hud.primals.eco/inner",
+      "pages": [
+        {
+          "label": "inner",
+          "href": "https://hud.primals.eco/inner"
+        },
+        {
+          "label": "Gaia",
+          "href": "https://hud.primals.eco/senses"
+        }
+      ]
+    },
+    {
+      "term": "Ptolemy",
+      "def": "First GIS. Geography of the inhabited world.",
+      "href": "https://hud.primals.eco/history#ptolemy",
+      "pages": [
+        {
+          "label": "history",
+          "href": "https://hud.primals.eco/history"
+        },
+        {
+          "label": "alexandria",
+          "href": "https://hud.primals.eco/alexandria"
+        }
+      ]
+    },
+    {
+      "term": "Skellig",
+      "def": "Atlantic prism rock. Sun Edge. AD 588.",
+      "href": "https://hud.primals.eco/history#skellig",
+      "pages": [
+        {
+          "label": "history",
+          "href": "https://hud.primals.eco/history"
+        }
+      ]
+    },
+    {
+      "term": "Rapa Nui",
+      "def": "Moai face inward. Most remote inhabited stone.",
+      "href": "https://hud.primals.eco/history#rapanui",
+      "pages": [
+        {
+          "label": "history",
+          "href": "https://hud.primals.eco/history"
+        }
+      ]
+    },
+    {
+      "term": "THEN",
+      "def": "History of the globe on the same lat/lon as NOW.",
+      "href": "https://hud.primals.eco/history",
+      "pages": [
+        {
+          "label": "history",
+          "href": "https://hud.primals.eco/history"
+        },
+        {
+          "label": "NOW",
+          "href": "https://hud.primals.eco/history"
+        }
+      ]
+    },
+    {
+      "term": "archaea",
+      "def": "ecoPrimals. Rust core. The 15 primals.",
+      "href": "https://github.com/ecoPrimals",
+      "pages": [
+        {
+          "label": "org",
+          "href": "https://github.com/ecoPrimals"
+        },
+        {
+          "label": "bestiary",
+          "href": "https://hud.primals.eco/bestiary"
+        }
+      ]
+    },
+    {
+      "term": "springs",
+      "def": "syntheticChemistry. The Springs.",
+      "href": "https://github.com/syntheticChemistry",
+      "pages": [
+        {
+          "label": "org",
+          "href": "https://github.com/syntheticChemistry"
+        },
+        {
+          "label": "bestiary",
+          "href": "https://hud.primals.eco/bestiary"
+        }
+      ]
+    },
+    {
+      "term": "amoeba",
+      "def": "protoKarya. Developer organisms.",
+      "href": "https://github.com/protoKarya",
+      "pages": [
+        {
+          "label": "org",
+          "href": "https://github.com/protoKarya"
+        },
+        {
+          "label": "spore",
+          "href": "https://sporeprint.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "gorilla",
+      "def": "amicusContra. guerillaGorilla in action.",
+      "href": "https://github.com/amicusContra",
+      "pages": [
+        {
+          "label": "org",
+          "href": "https://github.com/amicusContra"
+        },
+        {
+          "label": "detroit",
+          "href": "https://detroit.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "stand",
+      "def": "defendDetroit. FIRST stand.",
+      "href": "https://github.com/defendDetroit",
+      "pages": [
+        {
+          "label": "org",
+          "href": "https://github.com/defendDetroit"
+        },
+        {
+          "label": "tuebor",
+          "href": "https://tuebor.primals.eco/"
+        }
+      ]
+    },
+    {
+      "term": "sibling",
+      "def": "Same family heading. Papers in a hall. Faces in an org.",
+      "href": "https://hud.primals.eco/family",
+      "pages": [
+        {
+          "label": "family",
+          "href": "https://hud.primals.eco/family"
+        },
+        {
+          "label": "cogen",
+          "href": "https://sporeprint.primals.eco/cogen/"
+        }
+      ]
+    },
+    {
+      "term": "sporePrint",
+      "def": "Academic, creative, immortal. Home of coGen and hypothesis.",
+      "href": "https://sporeprint.primals.eco/",
+      "pages": [
+        {
+          "label": "spore",
+          "href": "https://sporeprint.primals.eco/"
+        },
+        {
+          "label": "cogen",
+          "href": "https://sporeprint.primals.eco/cogen/"
+        },
+        {
+          "label": "hypothesis",
+          "href": "https://sporeprint.primals.eco/hypothesis/"
+        }
+      ]
+    },
+    {
+      "term": "coGen",
+      "def": "The collaborator shares in the telling. 27 papers.",
+      "href": "https://sporeprint.primals.eco/cogen/",
+      "pages": [
+        {
+          "label": "cogen",
+          "href": "https://sporeprint.primals.eco/cogen/"
+        },
+        {
+          "label": "LOSSY",
+          "href": "https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE"
+        },
+        {
+          "label": "family",
+          "href": "https://hud.primals.eco/family"
+        }
+      ]
+    },
+    {
+      "term": "hypothesis",
+      "def": "The claim. HUD is the instrument that tests it.",
+      "href": "https://sporeprint.primals.eco/hypothesis/",
+      "pages": [
+        {
+          "label": "claim",
+          "href": "https://sporeprint.primals.eco/hypothesis/"
+        },
+        {
+          "label": "H1",
+          "href": "https://hud.primals.eco/senses#hypothesis"
+        }
+      ]
+    },
+    {
+      "term": "HUD",
+      "def": "The instrument. Dual Totality + Mercator. Not nestgate.",
+      "href": "https://hud.primals.eco/senses",
+      "pages": [
+        {
+          "label": "HUD",
+          "href": "https://hud.primals.eco/senses"
+        },
+        {
+          "label": "nestgate",
+          "href": "https://nestgate.io/"
+        }
+      ]
+    }
+  ],
+  "bestiary": [
+    {
+      "id": "biomeOS",
+      "role": "home OS",
+      "dewey": "600",
+      "kingdom": "archaea",
+      "animal": "gaia",
+      "habitat": "whole earth",
+      "lat": 0.0,
+      "lon": 0.0,
+      "how": "orchestrate compositions",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/biomeOS",
+      "walk": "/bestiary#biomeOS"
+    },
+    {
+      "id": "bearDog",
+      "role": "identity",
+      "dewey": "100",
+      "kingdom": "archaea",
+      "animal": "bear",
+      "habitat": "mountains",
+      "lat": 44.46,
+      "lon": -110.83,
+      "how": "sign · keys · lineage",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/bearDog",
+      "walk": "/bestiary#bearDog"
+    },
+    {
+      "id": "songBird",
+      "role": "drawbridge",
+      "dewey": "200",
+      "kingdom": "archaea",
+      "animal": "songbird",
+      "habitat": "forest",
+      "lat": 46.56,
+      "lon": -86.35,
+      "how": "TLS · mDNS",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/songBird",
+      "walk": "/bestiary#songBird"
+    },
+    {
+      "id": "squirrel",
+      "role": "# fragment",
+      "dewey": "400",
+      "kingdom": "archaea",
+      "animal": "squirrel",
+      "habitat": "canopy",
+      "lat": 46.54,
+      "lon": -86.32,
+      "how": "MCP fragment",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/squirrel",
+      "walk": "/bestiary#squirrel"
+    },
+    {
+      "id": "skunkBat",
+      "role": "immune",
+      "dewey": "500",
+      "kingdom": "archaea",
+      "animal": "bat",
+      "habitat": "cave",
+      "lat": 37.187,
+      "lon": -86.101,
+      "how": "defense · night patrol",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/skunkBat",
+      "walk": "/bestiary#skunkBat"
+    },
+    {
+      "id": "toadStool",
+      "role": "hardware",
+      "dewey": "600",
+      "kingdom": "archaea",
+      "animal": "toad",
+      "habitat": "forest floor",
+      "lat": 46.51,
+      "lon": -86.29,
+      "how": "GPU · silicon",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/toadStool",
+      "walk": "/bestiary#toadStool"
+    },
+    {
+      "id": "coralReef",
+      "role": "colony",
+      "dewey": "500",
+      "kingdom": "archaea",
+      "animal": "coral",
+      "habitat": "reef",
+      "lat": -18.287,
+      "lon": 147.699,
+      "how": "shaders · colony",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/coralReef",
+      "walk": "/bestiary#coralReef"
+    },
+    {
+      "id": "barraCuda",
+      "role": "hunt",
+      "dewey": "600",
+      "kingdom": "archaea",
+      "animal": "barracuda",
+      "habitat": "reef",
+      "lat": -18.05,
+      "lon": 147.5,
+      "how": "pure math hunt",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/barraCuda",
+      "walk": "/bestiary#barraCuda"
+    },
+    {
+      "id": "wateringHole",
+      "role": "gossip pool",
+      "dewey": "200",
+      "kingdom": "archaea",
+      "animal": "elephant",
+      "habitat": "watering hole",
+      "lat": 46.5434,
+      "lon": -86.3097,
+      "how": "docs · registry",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/wateringHole",
+      "walk": "/bestiary#wateringHole"
+    },
+    {
+      "id": "nestGate",
+      "role": "TRANS source",
+      "dewey": "200",
+      "kingdom": "archaea",
+      "animal": "nest",
+      "habitat": "canopy",
+      "lat": 46.55,
+      "lon": -86.34,
+      "how": "CAS store · never iframe HUD",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/nestGate",
+      "walk": "/bestiary#nestGate"
+    },
+    {
+      "id": "petalTongue",
+      "role": "render",
+      "dewey": "400",
+      "kingdom": "archaea",
+      "animal": "hummingbird",
+      "habitat": "meadow",
+      "lat": 44.877,
+      "lon": -86.059,
+      "how": "UI · living markdown",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/petalTongue",
+      "walk": "/bestiary#petalTongue"
+    },
+    {
+      "id": "loamSpine",
+      "role": "permanence",
+      "dewey": "400",
+      "kingdom": "archaea",
+      "animal": "earthworm",
+      "habitat": "soil",
+      "lat": 42.72,
+      "lon": -84.55,
+      "how": "// path · loam ledger",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/loamSpine",
+      "walk": "/bestiary#loamSpine"
+    },
+    {
+      "id": "rhizoCrypt",
+      "role": "root crypto",
+      "dewey": "600",
+      "kingdom": "archaea",
+      "animal": "mycelium",
+      "habitat": "roots",
+      "lat": 37.18,
+      "lon": -86.1,
+      "how": "ephemeral DAG",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/rhizoCrypt",
+      "walk": "/bestiary#rhizoCrypt"
+    },
+    {
+      "id": "sweetGrass",
+      "role": "ceremony",
+      "dewey": "700",
+      "kingdom": "archaea",
+      "animal": "bison",
+      "habitat": "prairie",
+      "lat": 37.2,
+      "lon": -96.6,
+      "how": "attribution",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/sweetGrass",
+      "walk": "/bestiary#sweetGrass"
+    },
+    {
+      "id": "bingoCube",
+      "role": "trust cube",
+      "dewey": "300",
+      "kingdom": "archaea",
+      "animal": "bee",
+      "habitat": "hive",
+      "lat": 42.7335,
+      "lon": -84.5553,
+      "how": "trust handshake",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/bingoCube",
+      "walk": "/bestiary#bingoCube"
+    },
+    {
+      "id": "swarmVine",
+      "role": "& query",
+      "dewey": "400",
+      "kingdom": "archaea",
+      "animal": "vine",
+      "habitat": "jungle",
+      "lat": -3.465,
+      "lon": -62.215,
+      "how": "& gossip",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/swarmVine",
+      "walk": "/bestiary#swarmVine"
+    },
+    {
+      "id": "hud",
+      "role": "instrument",
+      "dewey": "600",
+      "kingdom": "archaea",
+      "animal": "owl",
+      "habitat": "observatory",
+      "lat": 42.726,
+      "lon": -84.5,
+      "how": "GIS + SENSES face",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/hud",
+      "walk": "/bestiary#hud"
+    },
+    {
+      "id": "whitePaper",
+      "role": "genome",
+      "dewey": "100",
+      "kingdom": "archaea",
+      "animal": "moth",
+      "habitat": "archive",
+      "lat": 42.73,
+      "lon": -84.48,
+      "how": "ancestral papers",
+      "org": "ecoPrimals",
+      "href": "https://github.com/ecoPrimals/whitePaper",
+      "walk": "/bestiary#whitePaper"
+    },
+    {
+      "id": "coralForge",
+      "role": "protein fold",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "coral polyp",
+      "habitat": "reef",
+      "lat": -18.3,
+      "lon": 147.7,
+      "how": "AlphaFold · GPU",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/coralForge",
+      "walk": "/bestiary#coralForge"
+    },
+    {
+      "id": "hotSpring",
+      "role": "heat",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "thermophile",
+      "habitat": "hot spring",
+      "lat": 44.46,
+      "lon": -110.83,
+      "how": "Yellowstone plume",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/hotSpring",
+      "walk": "/bestiary#hotSpring"
+    },
+    {
+      "id": "airSpring",
+      "role": "air",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "swift",
+      "habitat": "sky",
+      "lat": 44.5,
+      "lon": -110.8,
+      "how": "air column",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/airSpring",
+      "walk": "/bestiary#airSpring"
+    },
+    {
+      "id": "wetSpring",
+      "role": "water",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "otter",
+      "habitat": "river",
+      "lat": 44.52,
+      "lon": -110.7,
+      "how": "wet chemistry",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/wetSpring",
+      "walk": "/bestiary#wetSpring"
+    },
+    {
+      "id": "groundSpring",
+      "role": "ground",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "mole",
+      "habitat": "soil",
+      "lat": 44.44,
+      "lon": -110.85,
+      "how": "ground truth",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/groundSpring",
+      "walk": "/bestiary#groundSpring"
+    },
+    {
+      "id": "primalSpring",
+      "role": "coordination",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "salmon",
+      "habitat": "source spring",
+      "lat": 44.46,
+      "lon": -110.83,
+      "how": "capability registry",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/primalSpring",
+      "walk": "/bestiary#primalSpring"
+    },
+    {
+      "id": "ludoSpring",
+      "role": "play",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "frog",
+      "habitat": "pond",
+      "lat": 44.48,
+      "lon": -110.75,
+      "how": "ludic chemistry",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/ludoSpring",
+      "walk": "/bestiary#ludoSpring"
+    },
+    {
+      "id": "benchScale",
+      "role": "scale",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "beetle",
+      "habitat": "bench",
+      "lat": 44.47,
+      "lon": -110.78,
+      "how": "bench reactions",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/benchScale",
+      "walk": "/bestiary#benchScale"
+    },
+    {
+      "id": "agentReagents",
+      "role": "agents",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "ant",
+      "habitat": "colony",
+      "lat": 44.455,
+      "lon": -110.82,
+      "how": "reagent agents",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/agentReagents",
+      "walk": "/bestiary#agentReagents"
+    },
+    {
+      "id": "rustChip",
+      "role": "chip",
+      "dewey": "600",
+      "kingdom": "springs",
+      "animal": "crab",
+      "habitat": "tide",
+      "lat": 44.49,
+      "lon": -110.76,
+      "how": "rust on silicon",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/rustChip",
+      "walk": "/bestiary#rustChip"
+    },
+    {
+      "id": "neuralSpring",
+      "role": "neural",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "electric eel",
+      "habitat": "spring",
+      "lat": 44.51,
+      "lon": -110.81,
+      "how": "neural chemistry",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/neuralSpring",
+      "walk": "/bestiary#neuralSpring"
+    },
+    {
+      "id": "healthSpring",
+      "role": "health",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "nurse shark",
+      "habitat": "spring",
+      "lat": 44.53,
+      "lon": -110.72,
+      "how": "health chemistry",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/healthSpring",
+      "walk": "/bestiary#healthSpring"
+    },
+    {
+      "id": "ionChannel",
+      "role": "channel",
+      "dewey": "500",
+      "kingdom": "springs",
+      "animal": "eel",
+      "habitat": "membrane",
+      "lat": 44.445,
+      "lon": -110.84,
+      "how": "ion flow",
+      "org": "syntheticChemistry",
+      "href": "https://github.com/syntheticChemistry/ionChannel",
+      "walk": "/bestiary#ionChannel"
+    },
+    {
+      "id": "Gaia",
+      "role": "this book",
+      "dewey": "000",
+      "kingdom": "amoeba",
+      "animal": "earth",
+      "habitat": "crust",
+      "lat": 42.689,
+      "lon": -84.5431,
+      "how": "the organism · walk HUD",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/Gaia",
+      "walk": "/bestiary#Gaia"
+    },
+    {
+      "id": "amoeba",
+      "role": "shapeshift",
+      "dewey": "500",
+      "kingdom": "amoeba",
+      "animal": "amoeba",
+      "habitat": "pond",
+      "lat": 42.724,
+      "lon": -84.48,
+      "how": "PNS shapeshift",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/amoeba",
+      "walk": "/bestiary#amoeba"
+    },
+    {
+      "id": "cellMembrane",
+      "role": "skin",
+      "dewey": "100",
+      "kingdom": "amoeba",
+      "animal": "membrane",
+      "habitat": "shore",
+      "lat": 42.733,
+      "lon": -84.555,
+      "how": "secretory skin",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/cellMembrane",
+      "walk": "/bestiary#cellMembrane"
+    },
+    {
+      "id": "dromedary",
+      "role": "TLS proxy",
+      "dewey": "600",
+      "kingdom": "amoeba",
+      "animal": "camel",
+      "habitat": "desert",
+      "lat": 23.885,
+      "lon": 45.079,
+      "how": "HTTP reverse proxy",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/dromedary",
+      "walk": "/bestiary#dromedary"
+    },
+    {
+      "id": "footPrint",
+      "role": "inner land-sign",
+      "dewey": "900",
+      "kingdom": "amoeba",
+      "animal": "wolf",
+      "habitat": "tracks",
+      "lat": 42.689,
+      "lon": -84.5431,
+      "how": "local GIS · WLAN private",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/footPrint",
+      "walk": "/bestiary#footPrint"
+    },
+    {
+      "id": "tideGlass",
+      "role": "GPS gene-sign",
+      "dewey": "500",
+      "kingdom": "amoeba",
+      "animal": "anemone",
+      "habitat": "tide pool",
+      "lat": 42.7226,
+      "lon": -84.4748,
+      "how": "ADDRC · GPS4Drug",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/tideGlass",
+      "walk": "/bestiary#tideGlass"
+    },
+    {
+      "id": "esotericWebb",
+      "role": "rooms",
+      "dewey": "000",
+      "kingdom": "amoeba",
+      "animal": "spider",
+      "habitat": "web",
+      "lat": 42.73,
+      "lon": -84.48,
+      "how": "crushed trails as rooms",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/esotericWebb",
+      "walk": "/bestiary#esotericWebb"
+    },
+    {
+      "id": "sourDough",
+      "role": "starter",
+      "dewey": "500",
+      "kingdom": "amoeba",
+      "animal": "yeast",
+      "habitat": "culture",
+      "lat": 42.731,
+      "lon": -84.483,
+      "how": "scaffold a new primal",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/sourDough",
+      "walk": "/bestiary#sourDough"
+    },
+    {
+      "id": "inkFish",
+      "role": "sense",
+      "dewey": "200",
+      "kingdom": "amoeba",
+      "animal": "squid",
+      "habitat": "ink",
+      "lat": 42.728,
+      "lon": -84.482,
+      "how": "who/where/why",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/inkFish",
+      "walk": "/bestiary#inkFish"
+    },
+    {
+      "id": "octoPus",
+      "role": "arms",
+      "dewey": "600",
+      "kingdom": "amoeba",
+      "animal": "octopus",
+      "habitat": "den",
+      "lat": -33.87,
+      "lon": 151.21,
+      "how": "each VPS is an arm",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/octoPus",
+      "walk": "/bestiary#octoPus"
+    },
+    {
+      "id": "sporePrint",
+      "role": "the library",
+      "dewey": "000",
+      "kingdom": "amoeba",
+      "animal": "spore",
+      "habitat": "moss",
+      "lat": 42.726,
+      "lon": -84.5,
+      "how": "academic · immortal",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/sporePrint",
+      "walk": "/bestiary#sporePrint"
+    },
+    {
+      "id": "hypothesis",
+      "role": "the claim",
+      "dewey": "100",
+      "kingdom": "amoeba",
+      "animal": "owl",
+      "habitat": "question",
+      "lat": 42.727,
+      "lon": -84.49,
+      "how": "H1 lives here",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/hypothesis",
+      "walk": "/bestiary#hypothesis"
+    },
+    {
+      "id": "lithoSpore",
+      "role": "stone spore",
+      "dewey": "500",
+      "kingdom": "amoeba",
+      "animal": "lichen",
+      "habitat": "stone",
+      "lat": 42.721,
+      "lon": -84.51,
+      "how": "lithic spore",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/lithoSpore",
+      "walk": "/bestiary#lithoSpore"
+    },
+    {
+      "id": "alexandria",
+      "role": "the library bird",
+      "dewey": "000",
+      "kingdom": "amoeba",
+      "animal": "ibis",
+      "habitat": "library",
+      "lat": 31.2,
+      "lon": 29.918,
+      "how": "Dewey out and back",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/alexandria",
+      "walk": "/bestiary#alexandria"
+    },
+    {
+      "id": "projectNUCLEUS",
+      "role": "nucleus",
+      "dewey": "600",
+      "kingdom": "amoeba",
+      "animal": "nucleus",
+      "habitat": "cell",
+      "lat": 42.725,
+      "lon": -84.48,
+      "how": "composition home",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/projectNUCLEUS",
+      "walk": "/bestiary#projectNUCLEUS"
+    },
+    {
+      "id": "projectFOUNDATION",
+      "role": "foundation",
+      "dewey": "900",
+      "kingdom": "amoeba",
+      "animal": "coral",
+      "habitat": "bedrock",
+      "lat": 42.72,
+      "lon": -84.5,
+      "how": "LAN mesh private",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/projectFOUNDATION",
+      "walk": "/bestiary#projectFOUNDATION"
+    },
+    {
+      "id": "cursorIDE",
+      "role": "desk",
+      "dewey": "700",
+      "kingdom": "amoeba",
+      "animal": "firefly",
+      "habitat": "night desk",
+      "lat": 42.729,
+      "lon": -84.47,
+      "how": "the artisan desk",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/cursorIDE",
+      "walk": "/bestiary#cursorIDE"
+    },
+    {
+      "id": "signal",
+      "role": "atomic signal",
+      "dewey": "700",
+      "kingdom": "amoeba",
+      "animal": "cricket",
+      "habitat": "night",
+      "lat": 42.73,
+      "lon": -84.48,
+      "how": "C Fe N P S",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/signal",
+      "walk": "/bestiary#signal"
+    },
+    {
+      "id": "deploy-fabric",
+      "role": "weave",
+      "dewey": "600",
+      "kingdom": "amoeba",
+      "animal": "weaver",
+      "habitat": "canopy",
+      "lat": 42.722,
+      "lon": -84.49,
+      "how": "deploy fabric",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/deploy-fabric",
+      "walk": "/bestiary#deploy-fabric"
+    },
+    {
+      "id": "seaFloor",
+      "role": "floor",
+      "dewey": "900",
+      "kingdom": "amoeba",
+      "animal": "starfish",
+      "habitat": "abyss",
+      "lat": 0.0,
+      "lon": -30.0,
+      "how": "sea floor",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/seaFloor",
+      "walk": "/bestiary#seaFloor"
+    },
+    {
+      "id": "pns-amoeba",
+      "role": "PNS",
+      "dewey": "500",
+      "kingdom": "amoeba",
+      "animal": "amoeba",
+      "habitat": "pond",
+      "lat": 42.724,
+      "lon": -84.48,
+      "how": "peripheral nervous",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/pns-amoeba",
+      "walk": "/bestiary#pns-amoeba"
+    },
+    {
+      "id": "atlasHugged",
+      "role": "atlas",
+      "dewey": "900",
+      "kingdom": "amoeba",
+      "animal": "turtle",
+      "habitat": "atlas",
+      "lat": 42.726,
+      "lon": -84.5,
+      "how": "hugged globe",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/atlasHugged",
+      "walk": "/bestiary#atlasHugged"
+    },
+    {
+      "id": "gaia-mcp",
+      "role": "mouth",
+      "dewey": "200",
+      "kingdom": "amoeba",
+      "animal": "mouth",
+      "habitat": "nest",
+      "lat": 42.726,
+      "lon": -84.5,
+      "how": "MCP living mouth",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/gaia-mcp",
+      "walk": "/bestiary#gaia-mcp"
+    },
+    {
+      "id": "initioChem",
+      "role": "initio",
+      "dewey": "500",
+      "kingdom": "amoeba",
+      "animal": "tardigrade",
+      "habitat": "moss",
+      "lat": 42.718,
+      "lon": -84.51,
+      "how": "ab initio",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/initioChem",
+      "walk": "/bestiary#initioChem"
+    },
+    {
+      "id": "metalForge",
+      "role": "forge",
+      "dewey": "600",
+      "kingdom": "amoeba",
+      "animal": "scarab",
+      "habitat": "forge",
+      "lat": 42.719,
+      "lon": -84.52,
+      "how": "metal work",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/metalForge",
+      "walk": "/bestiary#metalForge"
+    },
+    {
+      "id": "helixVision",
+      "role": "vision",
+      "dewey": "700",
+      "kingdom": "amoeba",
+      "animal": "chameleon",
+      "habitat": "helix",
+      "lat": 42.723,
+      "lon": -84.48,
+      "how": "helix sight",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/helixVision",
+      "walk": "/bestiary#helixVision"
+    },
+    {
+      "id": "blueFish",
+      "role": "blue",
+      "dewey": "500",
+      "kingdom": "amoeba",
+      "animal": "bluefish",
+      "habitat": "reef",
+      "lat": -18.2,
+      "lon": 147.6,
+      "how": "blue fish",
+      "org": "protoKarya",
+      "href": "https://github.com/protoKarya/blueFish",
+      "walk": "/bestiary#blueFish"
+    },
+    {
+      "id": "guerillaGorilla",
+      "role": "method",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "gorilla",
+      "habitat": "forest",
+      "lat": -1.47,
+      "lon": 29.49,
+      "how": "methodology · Virunga",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/guerillaGorilla",
+      "walk": "/bestiary#guerillaGorilla"
+    },
+    {
+      "id": "clutch",
+      "role": "eats the graph",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "raptor",
+      "habitat": "nest",
+      "lat": 42.331,
+      "lon": -83.046,
+      "how": "eats detroit network",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/clutch",
+      "walk": "/bestiary#clutch"
+    },
+    {
+      "id": "talos",
+      "role": "maze",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "minotaur",
+      "habitat": "labyrinth",
+      "lat": 35.298,
+      "lon": 25.163,
+      "how": "NP maze · Knossos",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/talos",
+      "walk": "/bestiary#talos"
+    },
+    {
+      "id": "lansing",
+      "role": "locale sibling",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "sparrow",
+      "habitat": "city",
+      "lat": 42.733,
+      "lon": -84.555,
+      "how": "lansing face",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/lansing",
+      "walk": "/bestiary#lansing"
+    },
+    {
+      "id": "mi7-brief",
+      "role": "brief",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "fox",
+      "habitat": "brief",
+      "lat": 51.507,
+      "lon": -0.128,
+      "how": "MI7 brief",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/mi7-brief",
+      "walk": "/bestiary#mi7-brief"
+    },
+    {
+      "id": "bluegate-tenancy",
+      "role": "tenancy",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "heron",
+      "habitat": "gate",
+      "lat": 42.33,
+      "lon": -83.05,
+      "how": "blue gate",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/bluegate-tenancy",
+      "walk": "/bestiary#bluegate-tenancy"
+    },
+    {
+      "id": "scyBorg",
+      "role": "cyborg",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "beetle",
+      "habitat": "labyrinth",
+      "lat": 42.33,
+      "lon": -83.04,
+      "how": "scyBorg",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/scyBorg",
+      "walk": "/bestiary#scyBorg"
+    },
+    {
+      "id": "poison-pill",
+      "role": "pill",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "dart frog",
+      "habitat": "canopy",
+      "lat": -1.5,
+      "lon": 29.5,
+      "how": "poison pill",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/poison-pill",
+      "walk": "/bestiary#poison-pill"
+    },
+    {
+      "id": "briefs",
+      "role": "briefs",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "wasp",
+      "habitat": "paper nest",
+      "lat": 42.331,
+      "lon": -83.046,
+      "how": "legal briefs",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/briefs",
+      "walk": "/bestiary#briefs"
+    },
+    {
+      "id": "lansingPride",
+      "role": "pride",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "peacock",
+      "habitat": "city",
+      "lat": 42.733,
+      "lon": -84.555,
+      "how": "lansing pride",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/lansingPride",
+      "walk": "/bestiary#lansingPride"
+    },
+    {
+      "id": "tuebor-local",
+      "role": "local buckler",
+      "dewey": "300",
+      "kingdom": "gorilla",
+      "animal": "shield bug",
+      "habitat": "capitol",
+      "lat": 42.7335,
+      "lon": -84.5553,
+      "how": "local tuebor",
+      "org": "amicusContra",
+      "href": "https://github.com/amicusContra/tuebor-local",
+      "walk": "/bestiary#tuebor-local"
+    },
+    {
+      "id": "publicRecord",
+      "role": "written record",
+      "dewey": "300",
+      "kingdom": "stand",
+      "animal": "eagle",
+      "habitat": "city",
+      "lat": 42.331,
+      "lon": -83.046,
+      "how": "506 md · keep the webpages",
+      "org": "defendDetroit",
+      "href": "https://github.com/defendDetroit/publicRecord",
+      "walk": "/bestiary#publicRecord"
+    },
+    {
+      "id": "detroit",
+      "role": "the locale",
+      "dewey": "300",
+      "kingdom": "stand",
+      "animal": "eagle",
+      "habitat": "city",
+      "lat": 42.331,
+      "lon": -83.046,
+      "how": "Cash for Kids 2",
+      "org": "defendDetroit",
+      "href": "https://github.com/defendDetroit/detroit",
+      "walk": "/bestiary#detroit"
+    },
+    {
+      "id": "tuebor",
+      "role": "the buckler",
+      "dewey": "300",
+      "kingdom": "stand",
+      "animal": "eagle",
+      "habitat": "capitol",
+      "lat": 42.7335,
+      "lon": -84.5553,
+      "how": "WIDE defense · I will defend",
+      "org": "defendDetroit",
+      "href": "https://github.com/defendDetroit/tuebor",
+      "walk": "/bestiary#tuebor"
+    }
+  ]
+}

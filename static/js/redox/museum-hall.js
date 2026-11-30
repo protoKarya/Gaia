@@ -57,6 +57,9 @@
   }
   async function boot() {
     const d = await fetch('/api/museum', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ halls: [], cards: [], bestiary: [], campus: [], footprint: {} }));
+    const alex = await fetch('/api/dewey', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ bestiary: [] }));
+    const seen = {};
+    d.bestiary = (d.bestiary || []).concat(alex.bestiary || []).filter(function (b) { if (seen[b.id]) return false; seen[b.id] = 1; return true; });
     const o = await fetch('/api/family', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ families: [] }));
     const focus = ((document.querySelector('main[data-hall]') || {}).dataset || {}).hall || 'all';
     const all = focus === 'all';

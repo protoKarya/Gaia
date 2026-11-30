@@ -56,7 +56,7 @@ pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'
         "/api/gis/mesh" | "/api/footprint" | "/api/tideglass" => Some((JSON, crate::protist_mesh::json())),
         "/api/hypothesis" | "/api/h1" | "/hypothesis.json" => Some((JSON, crate::hypothesis_lab::json(repo))),
         "/api/cogen" | "/cogen.json" => Some((JSON, crate::hypothesis_lab::cogen_self())),
-        "/api/dewey" | "/api/glossary" | "/api/index" | "/api/alexandria" | "/dewey.json" => Some((JSON, crate::book_dewey::json())),
+        "/api/dewey" | "/api/glossary" | "/api/index" | "/api/alexandria" | "/dewey.json" | "/api/catalogue" => Some((JSON, crate::book_dewey::json(repo))),
         "/api/museum" | "/api/bestiary" | "/api/cards" | "/api/campus" | "/api/inner" | "/api/outer" => Some((JSON, crate::museum_hall::json(repo))),
         "/api/history" | "/api/ptolemy" | "/api/anchors" | "/api/skellig" | "/api/rapanui" => Some((JSON, crate::history_atlas::json())),
         "/robots.txt" => Some(("text/plain; charset=utf-8", ROBOTS.into())),
