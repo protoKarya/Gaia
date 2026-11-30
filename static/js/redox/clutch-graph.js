@@ -4,8 +4,9 @@
   const COL = { actor: '#e74c3c', judge: '#f1c40f', political: '#9b59b6', school: '#3498db', entity: '#1abc9c', enforcement: '#fb7185', institutional: '#94a3b8' };
   const FLOW = { money: '#2ecc71', power: '#e74c3c', influence: '#f39c12', position: '#3498db' };
   function want() {
-    const h = (location.hostname || '') + (location.pathname || '');
-    return /clutch|detroit|investigate/.test(h) || document.getElementById('investigation-graph');
+    const h = (location.hostname || '').toLowerCase();
+    if (h.startsWith('detroit.') || h.startsWith('publicrecord.') || h.startsWith('gorilla.')) return false;
+    return h.startsWith('clutch.') || document.getElementById('investigation-graph');
   }
   function stage() {
     let el = document.getElementById('investigation-graph');
