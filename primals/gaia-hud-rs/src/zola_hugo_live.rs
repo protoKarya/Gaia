@@ -33,7 +33,7 @@ fn list_section_links(dir: &Path, url_prefix: &str) -> (usize, String) {
         let (p, name) = (e.path(), e.file_name().to_string_lossy().into_owned());
         if name.starts_with('.') || name == "_index.md" || name == "css" || name == "js" || name == "index.html" { continue; }
         if p.is_dir() {
-            if matches!(name.as_str(), "specs" | "publications" | "heads" | "science" | "lab" | "philosophy" | "methodology" | "filings" | "operations") {
+            if matches!(name.as_str(), "specs" | "publications" | "heads" | "science" | "lab" | "philosophy" | "methodology" | "filings" | "operations" | "analysis" | "network" | "evidence" | "timeline" | "sources" | "validate" | "legal" | "coverage" | "about" | "books" | "path" | "signal" | "open-letters") {
                 entries.push((format!("📁 {name}/"), format!("{url_prefix}/{name}")));
             }
         } else if let Some(stem) = name.strip_suffix(".md") { entries.push((format!("📄 {stem}"), format!("{url_prefix}/{stem}"))); }
@@ -46,21 +46,23 @@ fn list_section_links(dir: &Path, url_prefix: &str) -> (usize, String) {
 
 pub fn try_render_zola_or_hugo(repo: &Path, host: &str, path: &str) -> Option<String> {
     let clean = path.trim_matches('/');
-    for site in ["tuebor", "clutch", "lansing", "detroit", "publicrecord"] {
+    for site in ["tuebor", "clutch", "lansing", "detroit", "publicrecord", "gorilla"] {
         if host.starts_with(&format!("{site}.")) || clean == site || clean.starts_with(&format!("{site}/")) {
             let sub = clean.strip_prefix(site).unwrap_or(clean).trim_matches('/');
             let flat = repo.join("wateringHole").join(format!("{site}-flat"));
-            let md_root = if site == "detroit" { repo.join("whitePaper/guerillaGorilla") } else { flat.clone() };
+            let md_root = if matches!(site, "detroit" | "publicrecord") { repo.join("publicRecord/site/content") } else if site == "gorilla" { repo.join("whitePaper/guerillaGorilla") } else { flat.clone() };
             let (title, mut body) = digest_flat_zola(&flat, sub).or_else(|| {
                 find_md(&md_root, sub).and_then(|p| std::fs::read_to_string(p).ok()).map(|md| { let d = compile_zola_hugo_md(&md, site); (d.title, d.body_html) })
             }).unwrap_or_else(|| (format!("{site} · live long-form"), format!("<h1>{site}</h1><p>Wildcard focus · long-form · not the HUD GIS.</p>")));
-            if matches!(site, "clutch" | "detroit") && !body.contains("investigation-graph") {
+            if site == "clutch" && !body.contains("investigation-graph") {
                 body.push_str("<div id='investigation-graph' class='sn-box' style='min-height:72vh;margin-top:16px;border-color:#f87171'></div>");
             }
-            let (sib_cnt, sibs) = list_section_links(&if sub.is_empty() { md_root.clone() } else { md_root.join(sub) }, &format!("/{site}{}", if sub.is_empty() { String::new() } else { format!("/{sub}") }));
+            let host_pref = if host.starts_with(&format!("{site}.")) { String::new() } else { format!("/{site}") };
+            let (sib_cnt, sibs) = list_section_links(&if sub.is_empty() { md_root.clone() } else { md_root.join(sub) }, &format!("{host_pref}{}", if sub.is_empty() { String::new() } else { format!("/{sub}") }));
             let (pt_ok, _, _) = meta_primal_stamp();
+            let focus = if matches!(site, "detroit" | "publicrecord") { "Cash for Kids 2 · public record · amicusContra Detroit focus" } else if site == "gorilla" { "guerillaGorilla · methodology · not the Detroit record" } else { "wildcard long-form · not the HUD GIS" };
             let (_, svg) = render_live_petal_banner(&format!("flat-{site}"), &title, "ecology", 3.88, "Live Investigation Corpus", &[("Words", body.split_whitespace().count() as f64), ("Sections", sib_cnt as f64), ("Static HTML", 0.0)]);
-            return Some(format!("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{t} · Live petalTongue</title>{s}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=71'></head><body>{THRU}<main class='gaia-shell'><h1>{u}</h1><p class='text-muted'>wildcard long-form · not the HUD GIS · petalTongue:{pt_ok}</p><div style='max-width:700px;margin:12px 0'>{svg}</div><article class='zh-body'>{body}</article>{sibs}</main><script src='/static/js/redox/clutch-graph.js?v=71'></script></body></html>", t = esc(&title), u = site.to_ascii_uppercase(), s = crate::seo_protocol::lead(host, path, &title, "wildcard long-form · living record")));
+            return Some(format!("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{t} · {site}</title>{s}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=71'></head><body>{THRU}<main class='gaia-shell'><h1>{t}</h1><p class='text-muted'>{f} · petalTongue:{pt_ok}</p><div style='max-width:700px;margin:12px 0'>{svg}</div><article class='zh-body'>{body}</article>{sibs}</main><script src='/static/js/redox/clutch-graph.js?v=71'></script></body></html>", t = esc(&title), f = focus, s = crate::seo_protocol::lead(host, path, &title, focus)));
         }
     }
     let (corpus, root_dir, rel, url_pref, domain) = if host.starts_with("sporeprint.") || clean == "sporeprint" || clean.starts_with("sporeprint/") || clean.starts_with("science/") || clean.starts_with("thesis") || clean.starts_with("technical/") || clean.starts_with("story/") {
