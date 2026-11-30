@@ -28,11 +28,13 @@ table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.95rem; }
 th,td { padding:.55rem .75rem; border:1px solid var(--border); text-align:left; }
 th { background:var(--bg-card); color:var(--amber); }
 .gaia-nav { position:sticky; top:0; z-index:100; background:rgba(8,9,11,.94); border-bottom:1px solid var(--border); backdrop-filter:blur(8px); }
-.gaia-nav-inner { max-width:1200px; margin:0 auto; padding:0 var(--gap); display:flex; align-items:center; gap:var(--gap); height:52px; overflow-x:auto; }
+.gaia-nav-inner { max-width:none; width:100%; margin:0; padding:0 var(--gap); display:flex; align-items:center; gap:var(--gap); height:52px; overflow-x:auto; }
 .gaia-nav-brand { font-weight:500; color:var(--amber)!important; font-size:1.1rem; white-space:nowrap; margin-right:8px; }
 .gaia-nav a { color:var(--text-muted); font-size:.88rem; white-space:nowrap; padding:4px 0; border-bottom:2px solid transparent; }
 .gaia-nav a:hover,.gaia-nav a.active { color:var(--text); border-bottom-color:var(--amber); }
-.gaia-shell { max-width:900px; margin:0 auto; padding:28px var(--gap) 64px; }
+.gaia-shell { max-width:none; width:100%; margin:0; padding:28px var(--gap) 64px; }
+.sn-self-wide, #sn-self-sort, #sn-cogen-facets { display:flex; flex-wrap:wrap; align-items:center; gap:4px; width:100%; max-width:none; padding:8px var(--gap); background:var(--bg-raised); border-bottom:1px solid var(--border); }
+.sn-self-wide b { color:var(--green); font-size:.75rem; letter-spacing:.08em; margin-right:8px; }
 .gaia-hero,.hero { padding:40px 0 28px; text-align:center; }
 .gaia-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:var(--gap); }
 .gaia-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--gap-lg); display:block; }

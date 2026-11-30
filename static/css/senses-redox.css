@@ -72,8 +72,11 @@ html, body {
 .sn-tab:hover { border-color: var(--cyan); color: #fff; }
 .sn-tab.active { background: linear-gradient(135deg, rgba(74,222,128,.22), rgba(45,212,191,.18)); border-color: var(--mint); color: #ecfdf5; }
 .sn-grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; margin-top: 8px; }
-.sn-grid3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-@media (max-width: 960px) { .sn-grid2, .sn-grid3 { grid-template-columns: 1fr; } }
+.sn-grid3 { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 8px; }
+.sn-grid3 > * { flex: 1 1 240px; min-width: 200px; }
+.sn-self-wide, #sn-self-sort, #sn-cogen-facets { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: 100%; max-width: none; padding: 6px 8px; margin: 0; background: rgba(9,16,29,.92); border-bottom: 1px solid var(--line); }
+.sn-self-wide b, #sn-self-sort b, #sn-cogen-facets b { color: var(--mint); font-size: 10px; letter-spacing: .08em; margin-right: 6px; white-space: nowrap; }
+#sn-self-sort { position: sticky; top: var(--rail-t); z-index: 95; padding-left: calc(var(--rail-l) + 8px); padding-right: calc(var(--rail-r) + 8px); }
 .sn-box, .grx-card { background: var(--card); border: 1px solid var(--band-green); border-radius: 10px; padding: 12px; margin-bottom: 10px; isolation: isolate; mix-blend-mode: normal; }
 .sn-box h3, .grx-card h3 { margin: 0 0 8px; font-size: 12px; color: var(--band-green); display: flex; justify-content: space-between; align-items: center; }
 .sn-kv { font-size: 10.5px; color: var(--band-green); line-height: 1.55; }

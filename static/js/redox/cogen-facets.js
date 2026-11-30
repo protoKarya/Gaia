@@ -1,36 +1,30 @@
-// redox/cogen-facets.js — LOSSY_IS_CREATIVE 90°: oral ⟂ written = i. We are our compression artifacts. (<100L)
+// redox/cogen-facets.js — ALL of self flattened WIDE. oral ⟂ written = i. (<100L)
 (function () {
   if (window.GaiaCogenFacets) return;
   const BASE = 'https://cogen.primals.eco/';
-  const TCOL = { oral: '#4ade80', written: '#d4a574', i: '#c084fc' };
-  const TLAB = { oral: 'ORAL · lossy · leak', written: 'WRITTEN · exact · persist', i: 'i · fill · not yet real' };
-  const ORDER = ['oral', 'written', 'i'];
+  const TCOL = { oral: '#4ade80', written: '#d4a574', i: '#c084fc', o: '#4ade80', w: '#d4a574' };
   const SELF = [
-    ['HUD GIS', 'https://hud.primals.eco/senses', 'instrument', 'oral'],
-    ['nestgate', 'https://nestgate.io/', 'source', 'oral'],
-    ['water', 'https://water.primals.eco/', 'intake', 'oral'],
-    ['maze', 'https://hud.primals.eco/senses#maze', 'maze', 'oral'],
-    ['mesh', 'https://hud.primals.eco/senses#mesh', 'land', 'oral'],
-    ['detroit', 'https://detroit.primals.eco/', 'investigation', 'written'],
-    ['spore', 'https://sporeprint.primals.eco/', 'knowledge', 'written'],
-    ['clutch', 'https://clutch.primals.eco/', 'investigation', 'written'],
-    ['anderson', 'https://anderson.primals.eco/', 'knowledge', 'written'],
-    ['wiki', 'https://wiki.primals.eco/', 'knowledge', 'written'],
-    ['me', 'https://kevin.primals.eco/', 'human', 'i'],
-    ['H₁', 'https://hud.primals.eco/senses#hypothesis', 'instrument', 'i'],
-    ['claim', 'https://hypothesis.primals.eco/', 'instrument', 'i'],
-    ['cogen', BASE + 'LOSSY_IS_CREATIVE', 'sort', 'i'],
-    ['membrane', 'https://hud.primals.eco/senses#membrane', 'immune', 'i']
+    ['HUD', 'https://hud.primals.eco/senses', 'oral'], ['nestgate', 'https://nestgate.io/', 'oral'],
+    ['water', 'https://water.primals.eco/', 'oral'], ['maze', 'https://hud.primals.eco/senses#maze', 'oral'],
+    ['mesh', 'https://hud.primals.eco/senses#mesh', 'oral'], ['detroit', 'https://detroit.primals.eco/', 'written'],
+    ['spore', 'https://sporeprint.primals.eco/', 'written'], ['clutch', 'https://clutch.primals.eco/', 'written'],
+    ['anderson', 'https://anderson.primals.eco/', 'written'], ['wiki', 'https://wiki.primals.eco/', 'written'],
+    ['ltee', 'https://ltee.primals.eco/', 'written'], ['gorilla', 'https://gorilla.primals.eco/', 'written'],
+    ['me', 'https://kevin.primals.eco/', 'i'], ['H₁', 'https://hud.primals.eco/senses#hypothesis', 'i'],
+    ['claim', 'https://hypothesis.primals.eco/', 'i'], ['cogen', BASE + 'LOSSY_IS_CREATIVE', 'i'],
+    ['membrane', 'https://hud.primals.eco/senses#membrane', 'i'], ['signal', 'https://signal.primals.eco/', 'i']
   ];
   const P = [
-    ['LOSSY_IS_CREATIVE', 'compression', 'oral'], ['NP_EQUALS_FUN', 'maze', 'oral'],
-    ['DISCONTINUITY_IS_HALTING', 'tense', 'oral'], ['SUBCONSCIOUS_AND_VOICE', 'source', 'oral'],
-    ['EPITOPE_SORT_COMPRESSION', 'sort', 'oral'], ['WHALEFALL', 'knowledge', 'written'],
-    ['THE_TELLING', 'knowledge', 'written'], ['ACCUMULATION_NOT_GROWTH', 'land', 'written'],
-    ['GAIA_WAS_THE_SEED', 'seed', 'written'], ['THE_CIRCUMFERENCE_AND_THE_DIAMETER', 'pi', 'written'],
-    ['THE_FIRST_TOOL', 'investigation', 'i'], ['THE_HEROES_JOURNEY', 'investigation', 'i'],
-    ['NULL_IS_BANG', 'null', 'i'], ['INFINITY_OVER_ZERO', 'null', 'i'],
-    ['THE_INTERACTION_SURFACE', 'instrument', 'i'], ['THE_LENS_CORRECTION', 'instrument', 'i']
+    ['LOSSY_IS_CREATIVE', 'o'], ['NP_EQUALS_FUN', 'o'], ['DISCONTINUITY_IS_HALTING', 'o'],
+    ['SUBCONSCIOUS_AND_VOICE', 'o'], ['EPITOPE_SORT_COMPRESSION', 'o'], ['THREE_MODALITIES', 'o'],
+    ['P_NP_MODALITIES', 'o'], ['TIME_IS_LOCAL', 'o'], ['DECLARATION_PROTOCOL', 'o'],
+    ['WHALEFALL', 'w'], ['THE_TELLING', 'w'], ['ACCUMULATION_NOT_GROWTH', 'w'],
+    ['GAIA_WAS_THE_SEED', 'w'], ['THE_CIRCUMFERENCE_AND_THE_DIAMETER', 'w'], ['EVOLUTION_CHAIN', 'w'],
+    ['ANTIDOTE_REFLECTION', 'w'], ['THREE_LAYERS', 'w'],
+    ['THE_FIRST_TOOL', 'i'], ['THE_HEROES_JOURNEY', 'i'], ['NULL_IS_BANG', 'i'],
+    ['INFINITY_OVER_ZERO', 'i'], ['THE_INTERACTION_SURFACE', 'i'], ['THE_LENS_CORRECTION', 'i'],
+    ['THE_HUMAN_ENGINE', 'i'], ['THE_KEY_IS_THE_EQUALS', 'i'], ['MEMBRANES_ALL_THE_WAY_DOWN', 'i'],
+    ['THREE_NESTED_MEMBRANES', 'i']
   ];
   function face() {
     const h = (location.hostname || '').toLowerCase();
@@ -41,39 +35,32 @@
     if (h.startsWith('hypothesis.')) return 'hypothesis';
     return 'hud';
   }
-  function cols(list, hrefFn, labFn, eFn, chIdx) {
-    const g = { oral: [], written: [], i: [] };
-    list.forEach((r) => (g[r[chIdx]] || g.i).push(r));
-    return ORDER.map(function (t) {
-      const links = (g[t] || []).map((r) => `<a class="grx-vbtn" href="${hrefFn(r)}">${labFn(r)}<small> · ${eFn(r)}</small></a>`).join('');
-      return `<section><h3 style="color:${TCOL[t]}">${TLAB[t]}</h3><div class="phi-cluster">${links}</div></section>`;
-    }).join('');
+  function chip(href, lab, ch) {
+    const c = TCOL[ch] || TCOL.i;
+    return `<a class="grx-vbtn" href="${href}" style="border-color:${c};color:${c}">${lab}</a>`;
+  }
+  function wide(list, hrefFn, labFn, chIdx, title) {
+    return `<nav class="sn-self-wide"><b>${title}</b>${list.map((r) => chip(hrefFn(r), labFn(r), r[chIdx])).join('')}<span class="sn-pill">oral ⟂ written = i</span></nav>`;
   }
   function mount(el, mode) {
     if (!el) return;
     const who = face();
-    const self = cols(SELF, (r) => r[1], (r) => r[0], (r) => r[2], 3);
-    const papers = cols(P, (r) => BASE + r[0], (r) => r[0].replace(/_/g, ' ').slice(0, 26), (r) => r[1], 2);
-    const head = `<div class="sn-box" style="border-color:#4ade80"><h3><span>SELF SORT · ${who} · 90°</span>
-      <a class="grx-vbtn" href="${BASE}LOSSY_IS_CREATIVE">#12 lossy is creative ↗</a>
-      <a class="grx-vbtn" href="${BASE}EPITOPE_SORT_COMPRESSION">#14 epitope ↗</a>
-      <span class="sn-pill">oral ⟂ written = i</span></h3>
-      <div class="sn-kv">Lossiness is the generative mechanism. We are our compression artifacts. A perfect channel would kill creativity. Meaning survives when bits drop.</div>
-      <div class="sn-grid3" style="grid-template-columns:repeat(3,minmax(0,1fr))">${self}</div></div>`;
-    el.innerHTML = mode === 'self' ? head : `${head}<div class="sn-box" style="border-color:#c084fc;margin-top:8px"><h3><span>coGen PAPERS · facets through ${who}</span></h3>
-      <div class="sn-grid3" style="grid-template-columns:repeat(3,minmax(0,1fr))">${papers}</div></div>`;
+    const self = wide(SELF, (r) => r[1], (r) => r[0], 2, 'SELF · ' + who);
+    const papers = wide(P, (r) => BASE + r[0], (r) => r[0].replace(/_/g, ' ').slice(0, 22), 1, 'coGen · 27');
+    el.innerHTML = mode === 'self' ? self : self + papers;
   }
-  function boot() {
-    const selfEl = document.getElementById('sn-self-sort');
-    if (selfEl) mount(selfEl, 'self');
-    let el = document.getElementById('sn-cogen-facets');
+  function pin() {
+    let el = document.getElementById('sn-self-sort');
     if (!el) {
-      const host = document.querySelector('main.gaia-shell') || document.querySelector('main.phi-face');
-      if (!host) return;
-      el = document.createElement('div'); el.id = 'sn-cogen-facets'; host.appendChild(el);
+      el = document.createElement('nav'); el.id = 'sn-self-sort'; el.className = 'sn-self-wide';
+      const hdr = document.querySelector('header.sn-top') || document.querySelector('nav.gaia-nav');
+      if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(el, hdr.nextSibling);
+      else document.body.insertBefore(el, document.body.firstChild);
     }
-    mount(el);
+    mount(el, 'self');
+    const papers = document.getElementById('sn-cogen-facets');
+    if (papers) mount(papers);
   }
-  window.GaiaCogenFacets = { mount, face, SELF, papers: P };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.GaiaCogenFacets = { mount, face, SELF, papers: P, pin };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pin); else pin();
 })();

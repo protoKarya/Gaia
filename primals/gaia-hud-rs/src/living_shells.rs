@@ -16,9 +16,9 @@ fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str,
     let mut sc = format!("{eat}<script src='/static/js/redox/gpu-thermal.js?v={v}'></script><script src='/static/js/redox/epitope-sort.js?v={v}'></script><script src='/static/js/redox/cogen-facets.js?v={v}'></script>");
     for s in scripts { sc.push_str(&format!("<script src='{s}?v={v}'></script>")); }
     let (face, fold, chrome) = if trans {
-        ("trans", "", format!("<header class='sn-top' data-stereo='A'><div class='sn-brand'><strong>{}</strong><nav class='sn-links'><a href='/'>tube · oral</a><a href='/rss'>rss · oral</a><a href='https://water.primals.eco/'>water · leak</a><a href='https://hud.primals.eco/senses'>HUD ↗ · written</a><a href='https://cogen.primals.eco/LOSSY_IS_CREATIVE'>lossy · i</a><a href='https://sporeprint.primals.eco/'>spore · written</a><a href='https://detroit.primals.eco/'>detroit · written</a></nav></div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-utc'>LIVE</span></div></header>", brand, pill))
+        ("trans", "", format!("<header class='sn-top' data-stereo='A'><div class='sn-brand'><strong>{}</strong><nav class='sn-links'><a href='/'>tube · oral</a><a href='/rss'>rss · oral</a><a href='https://water.primals.eco/'>water · leak</a><a href='https://hud.primals.eco/senses'>HUD ↗ · written</a><a href='https://cogen.primals.eco/LOSSY_IS_CREATIVE'>lossy · i</a><a href='https://sporeprint.primals.eco/'>spore · written</a><a href='https://detroit.primals.eco/'>detroit · written</a></nav></div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-utc'>LIVE</span></div></header><nav id='sn-self-sort' class='sn-self-wide'></nav>", brand, pill))
     } else {
-        ("gis", " data-fold='open' class='gaia-klein-inverted'", format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE</span></div></header>"))
+        ("gis", " data-fold='open' class='gaia-klein-inverted'", format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE</span></div></header><nav id='sn-self-sort' class='sn-self-wide'></nav>"))
     };
     format!("<!DOCTYPE html><html lang='en' data-face='{face}' data-klein='1'{fold}><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{}</title>{seo}{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v={v}'></head><body class='sn-pane'>{chrome}{main_html}{sc}</body></html>", esc(title))
 }
@@ -42,7 +42,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "",
             "⬆ NESTGATE.IO · TRANS TUBE · NOT THE HUD",
             "🦀 TRANS · gossip HUD ↗ · never iframe",
-            "<main class='sn-wrap'><section id='sn-self-sort'></section><section id='ng-epitope'></section><section id='sn-cogen-facets'></section><section id='ng-corona-stage'></section></main>",
+            "<main class='sn-wrap'><section id='ng-epitope'></section><section id='sn-cogen-facets'></section><section id='ng-corona-stage'></section></main>",
             &["/static/js/redox/epitope-sort.js", "/static/js/redox/cogen-facets.js", "/static/js/redox/nestgate-boot.js", "/static/js/redox/nestgate-corona.js"],
         )),
         "signal" => Some(doc_wrap(false,

@@ -8,11 +8,8 @@
 
   function card(p) {
     const ok = !!p.pass;
-    return `<article class="sn-box" style="border-color:${ok ? '#4ade80' : '#f87171'}">
-      <h3><span>${ok ? 'PASS' : 'FAIL'} · ${p.id || ''}</span><span class="sn-pill">${p.epitope || ''} · ${p.tense || ''}</span></h3>
-      <p class="sn-kv">${p.claim || ''}</p>
-      <p class="sn-kv" style="color:${ok ? '#86efac' : '#fca5a5'}">${p.observed || ''}</p>
-    </article>`;
+    const c = TCOL[p.channel] || TCOL[p.tense] || '#7dd3fc';
+    return `<a class="grx-vbtn" style="border-color:${ok ? '#4ade80' : '#f87171'};color:${c}" title="${p.claim || ''} · ${p.observed || ''}">${ok ? 'PASS' : 'FAIL'} · ${p.id}<small> · ${p.channel || p.tense}</small></a>`;
   }
 
   function group(probes, pass) {
@@ -36,11 +33,7 @@
     const probes = d.probes || [];
     const g = group(probes, pass);
     const keys = pass === 'tense' ? TENSE : pass === 'lossy' ? LOSSY : Object.keys(g);
-    const cols = keys.map((k) => {
-      const col = TCOL[k] || '#7dd3fc';
-      const lab = TLAB[k] || k;
-      return `<section><h3 style="color:${col}">${lab}</h3>${(g[k] || []).map(card).join('')}</section>`;
-    }).join('');
+    const cols = keys.map((k) => `<b style="color:${TCOL[k] || '#7dd3fc'}">${TLAB[k] || k}</b>${(g[k] || []).map(card).join('')}`).join('');
     el.innerHTML = `<div class="sn-box" style="border-color:#d4a574">
       <h3><span>H₁ LAB · LOSSY ⟂ WRITTEN = i</span>
         <a class="grx-vbtn" href="https://cogen.primals.eco/LOSSY_IS_CREATIVE" target="_blank" rel="noopener">coGen #12 ↗</a>
@@ -55,7 +48,7 @@
         <button class="grx-vbtn${pass === 'lossy' ? ' active' : ''}" data-hpass="lossy">4 · lossy</button>
       </div>
     </div>
-    <div class="sn-grid3" style="grid-template-columns:repeat(${keys.length},minmax(0,1fr))">${cols}</div>`;
+    <nav class="sn-self-wide">${cols}</nav>`;
   }
 
   async function load(el) {
