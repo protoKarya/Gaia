@@ -71,6 +71,7 @@
     ctx.beginPath(); ctx.moveTo(rect.x, cy); ctx.lineTo(rect.x + rect.w, cy);
     ctx.strokeStyle = 'rgba(244,114,182,0.35)'; ctx.lineWidth = 1; ctx.stroke();
     orrery(ctx, cx, cy, tR, span, lon0, state);
+    if (window.GaiaNestLayers) window.GaiaNestLayers.paint(ctx, cx, cy, tR, span);
     terra(ctx, cx, cy, tR, lon0, sm, state);
     ctx.font = 'bold 9px ui-monospace, monospace'; ctx.fillStyle = '#f472b6';
     ctx.fillText('MAP looks huge (knowledge) · is tiny on Terra · ORRERY seems small · is huge · Terra = shared object of NULL SIZE', rect.x + 8, rect.y + 14);

@@ -9,9 +9,15 @@
     if (!stage) return;
     const d = data || {};
     const Vine = window.GaiaVineGossipDeck;
+    if (tab === 'clutch' || tab === 'investigate' || tab === 'detroit') {
+      stage.innerHTML = `<div id="sn-nest-layers"></div>`;
+      mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
+      return;
+    }
     if (SENSE.includes(tab)) {
-      stage.innerHTML = `<div class="sn-box" style="border-color:#4ade80"><h3><span>SENSES OF GAIA</span><span class="sn-pill">forefront · Klein inverted · nestgate is the other mouth</span></h3></div>
-        <div id="sn-pi-globe"></div><div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div>`;
+      stage.innerHTML = `<div class="sn-box" style="border-color:#4ade80"><h3><span>SENSES · NESTED LAYERS</span><span class="sn-pill">8 rings · clutch in guts · Klein inverted</span></h3></div>
+        <div id="sn-nest-layers"></div><div id="sn-pi-globe"></div><div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div>`;
+      mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
       mount('sn-pi-globe', window.GaiaPiSenses && window.GaiaPiSenses.mount);
       mount('sn-hubble', window.GaiaHubbleNadir && window.GaiaHubbleNadir.mount);
       mount('sn-perm-mount', window.GaiaPerm && window.GaiaPerm.mount);

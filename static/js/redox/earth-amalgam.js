@@ -39,8 +39,9 @@
     setInterval(size, 2000);
     Promise.all([
       fetch('/api/gis/cloud', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})),
-      fetch('/static/atlas-earth.json').then((r) => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([cloud, earth]) => {
+      fetch('/static/atlas-earth.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+      fetch('/api/graph.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))
+    ]).then(([cloud, earth, graph]) => {
       const pins = [];
       const nodes = (cloud.cloud && cloud.cloud.nodes) || cloud.nodes || [];
       nodes.forEach((n) => {
@@ -48,6 +49,9 @@
       });
       const sn = cloud.surface_null;
       if (sn && typeof sn.lat === 'number') pins.push(pin('SURFACE', sn.lat, sn.lon, '#fde047'));
+      (graph.nodes || []).forEach((n) => {
+        if (typeof n.lat === 'number') pins.push(pin(n.id || n.label, n.lat, n.lon, n.id === 'clutch' ? '#f472b6' : '#f87171'));
+      });
       (function apply(n) {
         const B = window.__GaiaOuroBase;
         if (!B || !B.state) { if (n < 40) setTimeout(() => apply(n + 1), 100); return; }

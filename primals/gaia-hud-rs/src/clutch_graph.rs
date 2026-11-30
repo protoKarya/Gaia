@@ -2,25 +2,25 @@
 use crate::json_min::esc;
 use std::path::Path;
 
-const NODES: &[(&str, &str, &str, &str)] = &[
-    ("banks", "Brian Banks", "actor", "detroit"),
-    ("banks-llc", "Banks Strategy LLC", "entity", "detroit"),
-    ("holland", "Banks/Holland Residence", "entity", "detroit"),
-    ("purpose-llc", "Purpose Group LLC", "entity", "detroit"),
-    ("inner-link", "Inner Link Graphics", "entity", "detroit"),
-    ("dpsa", "Detroit Public Safety Academy", "school", "detroit"),
-    ("macdowell", "MacDowell Prep", "school", "detroit"),
-    ("purpose-charter", "Purpose Charter", "school", "detroit"),
-    ("miller", "Judge Cylenthia Miller", "judge", "detroit"),
-    ("moreland", "Lisa Moreland AAG", "political", "detroit"),
-    ("d36", "36th District Court", "enforcement", "detroit"),
-    ("city-hall", "Detroit City Hall", "institutional", "detroit"),
-    ("capitol", "Lansing State Capitol", "institutional", "detroit"),
-    ("ellison", "Philip L. Ellison", "actor", "saginaw"),
-    ("schipper", "Judge Michael Schipper", "judge", "barry"),
-    ("nakfoor", "Julie Nakfoor Pratt", "political", "barry"),
-    ("galen", "Judge Kathleen Galen", "judge", "eastpointe"),
-    ("clutch", "CLUTCH", "institutional", "shared"),
+const NODES: &[(&str, &str, &str, &str, f64, f64)] = &[
+    ("banks", "Brian Banks", "actor", "detroit", 42.3314, -83.0458),
+    ("banks-llc", "Banks Strategy LLC", "entity", "detroit", 42.3480, -83.0590),
+    ("holland", "Banks/Holland Residence", "entity", "detroit", 42.3580, -83.0700),
+    ("purpose-llc", "Purpose Group LLC", "entity", "detroit", 42.3400, -83.0520),
+    ("inner-link", "Inner Link Graphics", "entity", "detroit", 42.3550, -83.0800),
+    ("dpsa", "Detroit Public Safety Academy", "school", "detroit", 42.3903, -82.9829),
+    ("macdowell", "MacDowell Prep", "school", "detroit", 42.3800, -83.0400),
+    ("purpose-charter", "Purpose Charter", "school", "detroit", 42.3360, -83.0490),
+    ("miller", "Judge Cylenthia Miller", "judge", "detroit", 42.3310, -83.0440),
+    ("moreland", "Lisa Moreland AAG", "political", "detroit", 42.7330, -84.5550),
+    ("d36", "36th District Court", "enforcement", "detroit", 42.3316, -83.0465),
+    ("city-hall", "Detroit City Hall", "institutional", "detroit", 42.3296, -83.0440),
+    ("capitol", "Lansing State Capitol", "institutional", "detroit", 42.7335, -84.5553),
+    ("ellison", "Philip L. Ellison", "actor", "saginaw", 43.4194, -83.9508),
+    ("schipper", "Judge Michael Schipper", "judge", "barry", 42.6478, -85.2908),
+    ("nakfoor", "Julie Nakfoor Pratt", "political", "barry", 42.6470, -85.2900),
+    ("galen", "Judge Kathleen Galen", "judge", "eastpointe", 42.4684, -82.9558),
+    ("clutch", "CLUTCH", "institutional", "shared", 42.6890, -84.5431),
 ];
 
 const EDGES: &[(&str, &str, &str)] = &[
@@ -47,8 +47,8 @@ pub fn json(repo: &Path) -> String {
     if let Ok(raw) = std::fs::read_to_string(&live) {
         if raw.trim().starts_with('{') { return raw; }
     }
-    let nodes: Vec<String> = NODES.iter().map(|(id, lab, kind, inv)| {
-        format!("{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\"}}", esc(lab))
+    let nodes: Vec<String> = NODES.iter().map(|(id, lab, kind, inv, lat, lon)| {
+        format!("{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}", esc(lab))
     }).collect();
     let edges: Vec<String> = EDGES.iter().map(|(a, b, flow)| {
         format!("{{\"source\":\"{a}\",\"target\":\"{b}\",\"flow\":\"{flow}\"}}")

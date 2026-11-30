@@ -5,6 +5,7 @@
   const GATE = ['layers','tube','atlas','globe','sphere','pi','body','gate','desks','desk','mesh','crosstalk','ide','rain','thymus','anderson','ectoderm','skunky','senses','chipmunk','research','paintings','art','windows','perm','null','soft','hard','earth','pixel','eyes'];
   const WATER = ['watering','water','pool','neutrino','neutron','pony'];
   const MAZE = ['maze','talos','minotaur','labyrinth','bingo','chase','tracer'];
+  const CLUTCH = ['clutch','investigate','investigation','detroit','banks'];
   const GIS = ['ouroboros','mercator','matrix','hubble','nadir','gps','map','sky','yellowstone','ynp','mammoth','bison','gis'];
   const CV = ['resume','cv','hire','me'];
 
@@ -47,6 +48,7 @@
     const p = location.pathname || '';
     if (WATER.includes(h)) return 'watering';
     if (MAZE.includes(h)) return 'maze';
+    if (CLUTCH.includes(h) || /\/clutch|\/detroit/.test(p)) return 'clutch';
     if (CV.includes(h) || /\/(resume|cv|hire)/.test(p)) return 'resume';
     if (h === 'membrane' || /\/(neural|neural-api)/.test(p)) return 'membrane';
     if (GATE.includes(h) || /\/(globe|sphere|earth|outer-face|desk|ide|pi|body|gate|tube)/.test(p)) return 'layers';
