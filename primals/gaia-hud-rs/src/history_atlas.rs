@@ -69,7 +69,7 @@ pub fn page(slug: &str) -> String {
 <body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell' data-era='{focus}'>\
 <h1>THEN ⟂ NOW · one globe</h1>\
 <p class='text-muted'>Skellig is the Atlantic prism. Ptolemy is the first GIS. Rapa Nui watches inward. footPrint is the land-sign of now. NOAA is the residual of Terra. WLAN stays private.</p>\
-<nav class='sn-self-wide'><b>anchors</b><a class='grx-vbtn' href='/history'>all</a><a class='grx-vbtn' href='/history#skellig'>Skellig</a><a class='grx-vbtn' href='/history#ptolemy'>Ptolemy</a><a class='grx-vbtn' href='/history#rapanui'>Rapa Nui</a><a class='grx-vbtn' href='/inner'>footPrint inner</a><a class='grx-vbtn' href='/senses#mesh'>GIS ↗</a></nav>\
+<nav class='sn-self-wide'><b>click brings · ↗ walks</b><a class='grx-vbtn' href='/history'>all</a><a class='grx-vbtn' href='/senses#mesh'>GIS ↗</a><a class='grx-vbtn' href='https://detroit.primals.eco/'>Cash for Kids ↗</a></nav>\
 <div id='sn-then'></div><div id='sn-now'></div></main>\
 <script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/history-atlas.js?v={v}'></script></body></html>")
 }

@@ -63,7 +63,8 @@ th { background:var(--bg-card); color:var(--amber); }
 .phi-minor a.n2 { color:var(--amber); font-weight:500; }
 .phi-minor a.n3 { padding-left:1.618rem; color:var(--green); font-size:.75rem; }
 @media (max-width:900px) { .phi-face { grid-template-columns:1fr; } .phi-minor { order:-1; position:relative; top:0; } }
-.grx-vbtn { display:inline-block; color:var(--text); padding:5px 10px; margin:3px; border:1px solid var(--border); border-radius:999px; background:var(--bg-card); font-size:.82rem; }
+.grx-vbtn { display:inline-block; color:var(--text); padding:5px 10px; margin:3px; border:1px solid var(--border); border-radius:999px; background:var(--bg-card); font-size:.82rem; cursor:pointer; }
+.phi-chip { display:inline-flex; align-items:center; gap:0; }
 .grx-vbtn:hover,.grx-vbtn.active { border-color:var(--amber); color:var(--amber); }
 .phi-cluster { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
 @media (max-width:640px) { h1{font-size:1.5rem;} .gaia-grid{grid-template-columns:1fr;} .gaia-nav-inner{gap:12px;} }

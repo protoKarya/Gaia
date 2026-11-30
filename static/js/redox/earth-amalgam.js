@@ -46,7 +46,10 @@
         const q = B.projectGlobe(p.lat, p.lon, cx, cy, R); if (!q) return;
         const d = Math.hypot(q.x - px, q.y - py); if (d < bd) { bd = d; best = p; }
       });
-      if (best && best.href) location.href = best.href;
+      if (!best) return;
+      if (ev.shiftKey && best.href) location.href = best.href;
+      else if (window.GaiaGisHud && window.GaiaGisHud.fly) window.GaiaGisHud.fly(best);
+      else if (best.href) location.href = best.href;
     });
     Promise.all([
       fetch('/api/gis/cloud', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})),
