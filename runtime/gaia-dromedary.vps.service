@@ -1,5 +1,5 @@
 [Unit]
-Description=dromedary public HUD door (VPS :80)
+Description=dromedary public HUD door (VPS :80 HTTP + :443 TLS)
 After=network-online.target gaia-hud.service
 Wants=gaia-hud.service
 

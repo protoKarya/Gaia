@@ -1,9 +1,10 @@
 # dromedary on public VPS. Cargo is the cloud's problem.
-# HTTP :80 → gaia-hud loopback. :443 stays songBird federation until ACME cutover.
+# HTTP :80 → gaia-hud loopback + ACME handshake tokens.
+# HTTPS :443 → dromedary rustls (bearDog crypto). songBird federation is NOT this door.
 # No homestead LAN upstreams. No nestgate iframe.
 
 http_port = 80
-https_port = 8443
+https_port = 443
 acme_email = "gaia@primals.eco"
 cert_dir = "/var/lib/dromedary/certs"
 
