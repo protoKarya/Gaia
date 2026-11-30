@@ -18,7 +18,7 @@ fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str,
     let (face, fold, chrome) = if trans {
         ("trans", "", format!("<header class='sn-top' data-stereo='A'><div class='sn-brand'><strong>{}</strong><nav class='sn-links'><a href='/'>tube · oral</a><a href='/rss'>rss · oral</a><a href='https://water.primals.eco/'>water · leak</a><a href='https://hud.primals.eco/senses'>HUD ↗ · written</a><a href='https://cogen.primals.eco/LOSSY_IS_CREATIVE'>lossy · i</a><a href='https://sporeprint.primals.eco/'>spore · written</a><a href='https://detroit.primals.eco/'>detroit · written</a></nav></div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-utc'>LIVE</span></div></header><nav id='sn-self-sort' class='sn-self-wide'></nav>", brand, pill))
     } else {
-        ("gis", " data-fold='open' class='gaia-klein-inverted'", format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE</span></div></header><nav id='sn-self-sort' class='sn-self-wide'></nav>"))
+        ("gis", "", format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE</span></div></header><nav id='sn-self-sort' class='sn-self-wide'></nav>"))
     };
     format!("<!DOCTYPE html><html lang='en' data-face='{face}' data-klein='1'{fold}><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{}</title>{seo}{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v={v}'></head><body class='sn-pane'>{chrome}{main_html}{sc}</body></html>", esc(title))
 }
@@ -28,8 +28,8 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
         "senses" | "hud" | "ide" | "code" | "gaia-ide" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(false,
             "gaia · GIS + SENSES · Klein-inverted HUD",
             "",
-            "⊞ KLEIN FACE FOLDED · SPLIT OPEN · CIS | TRANS",
-            "🦀 fold on Klein face · split down the middle",
+            "⊞ HUD · Dual Totality · drag the globe",
+            "🦀 globe + mercator · move along Terra · nestgate is TRANS ↗",
             "<main id='hud-one' class='sn-wrap'><div id='hud-tabs' class='sn-tabs'>\
 <button class='sn-tab active' data-tab='ouroboros' data-channel='oral'>⊞ GIS · oral</button><button class='sn-tab' data-tab='layers' data-channel='oral'>SENSES · oral</button><button class='sn-tab' data-tab='mesh' data-channel='oral'>⬡ mesh · leak</button><button class='sn-tab' data-tab='maze' data-channel='oral'>🐂 maze · NP</button><button class='sn-tab' data-tab='watering' data-channel='oral'>💧 water · leak</button>\
 <button class='sn-tab' data-tab='clutch' data-channel='written'>⚙ clutch · written</button><button class='sn-tab' data-tab='hypothesis' data-channel='i'>H₁ · i</button><button class='sn-tab' data-tab='resume' data-channel='i'>me · i</button><button class='sn-tab' data-tab='membrane' data-channel='i'>🧬 membrane · i</button></div>\

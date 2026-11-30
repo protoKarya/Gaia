@@ -429,7 +429,6 @@
       }
     });
     mercCv.addEventListener('wheel', function (e) {
-      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       var factor = e.deltaY < 0 ? 1.18 : (1 / 1.18);
       state.mercZoom = clamp(state.mercZoom * factor, 1.0, 9.0);

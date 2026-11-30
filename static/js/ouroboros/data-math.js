@@ -347,10 +347,9 @@
     };
   }
 
-  // Dual Totality globe: orthographic from GOES nadir (matches NOAA full-disk). R = Earth limb radius. Back-face → null.
+  // Dual Totality globe: you look where you pan. NOAA GeoColor is the GOES residual (lossy). Back-face → null.
   function nadirLon() {
-    var lon = (state && state.mercCenterLon) || -75;
-    return (lon < -110 || lon > 40) ? -137 : -75.2;
+    return (state && typeof state.mercCenterLon === 'number') ? state.mercCenterLon : -75.2;
   }
   function projectGlobe(lat, lon, cx, cy, R) {
     var φ = lat * DEG, λ = wrapLon(lon - nadirLon()) * DEG;
