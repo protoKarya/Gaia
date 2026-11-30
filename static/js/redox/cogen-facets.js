@@ -6,7 +6,7 @@
   const SELF = [
     ['HUD', 'https://hud.primals.eco/senses', 'oral'], ['nestgate', 'https://nestgate.io/', 'oral'],
     ['water', 'https://water.primals.eco/', 'oral'], ['maze', 'https://hud.primals.eco/senses#maze', 'oral'],
-    ['mesh', 'https://hud.primals.eco/senses#mesh', 'oral'], ['detroit', 'https://detroit.primals.eco/', 'written'], ['tuebor', 'https://tuebor.primals.eco/', 'written'],
+    ['mesh', 'https://hud.primals.eco/senses#mesh', 'oral'], ['Cash for Kids', 'https://detroit.primals.eco/', 'written'], ['tuebor', 'https://tuebor.primals.eco/', 'written'],
     ['spore', 'https://sporeprint.primals.eco/', 'written'], ['clutch', 'https://clutch.primals.eco/', 'written'],
     ['anderson', 'https://anderson.primals.eco/', 'written'], ['wiki', 'https://wiki.primals.eco/', 'written'],
     ['ltee', 'https://ltee.primals.eco/', 'written'], ['gorilla', 'https://gorilla.primals.eco/', 'written'],

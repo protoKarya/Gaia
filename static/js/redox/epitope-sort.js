@@ -20,7 +20,7 @@
     { e: 'intake', t: 'is', href: 'https://water.primals.eco/', label: 'water' },
     { e: 'compression', t: 'is', href: 'https://cogen.primals.eco/LOSSY_IS_CREATIVE', label: 'lossy' },
     { e: 'knowledge', t: 'was', href: 'https://sporeprint.primals.eco/', label: 'spore' },
-    { e: 'investigation', t: 'was', href: 'https://detroit.primals.eco/', label: 'detroit' },
+    { e: 'investigation', t: 'was', href: 'https://detroit.primals.eco/', label: 'Cash for Kids' },
     { e: 'mirror', t: 'was', href: 'https://hud.primals.eco/senses', label: 'HUD' },
     { e: 'pore', t: 'will', href: '/', label: 'pore' }
   ];

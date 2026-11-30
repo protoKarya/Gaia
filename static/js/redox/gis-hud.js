@@ -67,7 +67,7 @@
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="history">THEN</button><button class="grx-vbtn" data-gis="inner">NOW campus</button><button class="grx-vbtn" data-gis="skellig">Skellig</button><button class="grx-vbtn" data-gis="ptolemy">Ptolemy</button><button class="grx-vbtn" data-gis="rapanui">Rapa Nui</button>
-        <a class="grx-vbtn" href="/history">anchors ↗</a><a class="grx-vbtn" href="https://detroit.primals.eco/">locale ↗</a><a class="grx-vbtn" href="https://tuebor.primals.eco/">buckler ↗</a>
+        <a class="grx-vbtn" href="/history">anchors ↗</a><a class="grx-vbtn" href="https://detroit.primals.eco/">Cash for Kids ↗</a><a class="grx-vbtn" href="https://tuebor.primals.eco/">buckler ↗</a>
       </div>`;
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-gis]'); if (b) zoomGis(b.dataset.gis); });
     const host = document.getElementById('hud-ouroboros'); if (host) host.prepend(el); return el;
