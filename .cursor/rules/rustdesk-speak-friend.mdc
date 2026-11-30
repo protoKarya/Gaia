@@ -30,4 +30,6 @@ curl -fsSL https://raw.githubusercontent.com/protoKarya/amoeba/master/plasmid/dr
 
 Windows: `irm https://raw.githubusercontent.com/protoKarya/amoeba/master/plasmid/drink.ps1 | iex`
 
+Screened gates (not fully headless): plug lithoSpore, double-click `amoeba\START.bat` (Windows) or `bash amoeba/START.sh` (Linux). Offline. Private key never on the stick. Do not run relay from USB.
+
 Never dump homestead faces. Never dump the VPS private key.
