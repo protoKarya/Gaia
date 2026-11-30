@@ -7,14 +7,16 @@
   function renderInto(host) {
     if (!host || !Bus || !Data) return;
     const s = Bus.state;
-    const rows = s.klein ? [...Data.LAYERS].reverse() : Data.LAYERS;
+    const TO = { is: 0, was: 1, will: 2 };
+    const rows = [...Data.LAYERS].sort((a, b) => (TO[a.t] ?? 9) - (TO[b.t] ?? 9) || a.n - b.n);
+    if (s.klein) rows.reverse();
     const leftTitle = s.klein ? 'TRANS · OUTER (Flipped)' : 'CIS · INNER (biomeOS)';
     const rightTitle = s.klein ? 'CIS · INNER (Flipped)' : 'TRANS · OUTER (WAN)';
     host.innerHTML = `
       <div class="grx-card" style="margin:8px 0">
         <div class="grx-row">
           <div>
-            <strong style="color:#e9d5ff;font-size:12px">⬆ nestgate.io TRANS · 8 layers · not the HUD · they cross</strong>
+            <strong style="color:#e9d5ff;font-size:12px">⬆ nestgate.io TRANS · epitope sort · is/was/will · not the HUD</strong>
             <span style="font-size:10px;color:#94a3b8;margin-left:8px">Vantage: <b>${s.vantage.toUpperCase()}</b> · ${s.klein ? 'Klein-Inverted' : 'Upright Plumb'}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:4px">
@@ -37,7 +39,7 @@
           return `
             <div class="grx-tube" data-lyr="${l.id}" style="cursor:pointer;${sel}">
               <div class="grx-cell" style="border-left:3px solid ${l.color}">${left}</div>
-              <div class="grx-cell tube-col" style="color:${l.color}">L${l.n} ${l.id.toUpperCase()} · <span style="color:#cbd5e1;font-weight:400">${l.tube} (${l.r})</span></div>
+              <div class="grx-cell tube-col" style="color:${l.color}">L${l.n} ${l.id.toUpperCase()} · ${l.t || ''} · ${l.e || ''} · <span style="color:#cbd5e1;font-weight:400">${l.tube} (${l.r})</span></div>
               <div class="grx-cell" style="border-right:3px solid ${l.color};text-align:right">${right}</div>
             </div>`;
         }).join('')}

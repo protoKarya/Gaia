@@ -21,8 +21,8 @@
       return;
     }
     if (SENSE.includes(tab)) {
-      stage.innerHTML = `<div class="sn-box" style="border-color:#4ade80"><h3><span>SENSES · NESTED LAYERS</span><span class="sn-pill">8 rings · clutch in guts · Klein inverted</span></h3></div>
-        <div id="sn-nest-layers"></div><div id="sn-pi-globe"></div><div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div>`;
+      stage.innerHTML = `<div id="sn-epitope-cis"></div><div id="sn-nest-layers"></div><div id="sn-pi-globe"></div><div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div>`;
+      mount('sn-epitope-cis', window.GaiaEpitope && function (el) { window.GaiaEpitope.mount(el, 'cis'); });
       mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
       mount('sn-pi-globe', window.GaiaPiSenses && window.GaiaPiSenses.mount);
       mount('sn-hubble', window.GaiaHubbleNadir && window.GaiaHubbleNadir.mount);
@@ -69,7 +69,9 @@
         <a class="grx-vbtn" href="https://nestgate.io/" target="_blank" rel="noopener">source ↗</a>
         <a class="grx-vbtn" href="https://nestgate.io/rss" target="_blank" rel="noopener">RSS spine ↗</a></h3>
         <div class="sn-kv">${g.law || 'HUD unified · nestgate.io is the source · RSS torus pore spine · never iframe'}</div>
+        <div id="hud-trans-epitope"></div>
         <div class="klein-mirror">${d.corona_svg || ''}</div><div id="hud-trans-tube"></div></div>`;
+      if (window.GaiaEpitope) window.GaiaEpitope.mount(document.getElementById('hud-trans-epitope'), 'trans');
       if (window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('hud-trans-tube'));
     }
     load(); setInterval(load, 15000);

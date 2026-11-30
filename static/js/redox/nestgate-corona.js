@@ -30,6 +30,7 @@
       `<span class="sn-pill" style="font-size:9.5px">${w.body}: ${w.lon}°</span>`
     ).join(' ');
 
+    if (window.GaiaEpitope) window.GaiaEpitope.mount(document.getElementById('ng-epitope'), 'trans');
     host.innerHTML = `
       <div class="sn-box" style="border-color:#4ade8066">
         <h3>

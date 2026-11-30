@@ -3,14 +3,14 @@
   if (window.GaiaRedoxLayers) return;
   window.GaiaRedoxLayers = {
     LAYERS: [
-      { n: 8, id: 'skin',   color: '#5aad72', r: '1+3/π → ∞', cis: 'hud.primals.eco ectoderm 365', tube: 'Outer armor · 1/π selectivity', trans: 'WAN primals.eco' },
-      { n: 7, id: 'head',   color: '#ff8c6b', r: '1+2/π',     cis: 'π-pupil chiasm · Pixel left-eye', tube: 'Optic lips of nestgate', trans: 'grapheneGate /anchor' },
-      { n: 6, id: 'brain',  color: '#9b7ed4', r: '1+1/π',     cis: 'biomeOS · 15 primals', tube: 'Mesoderm lattice', trans: 'Gonzales · TideGlass GIS' },
-      { n: 5, id: 'heart',  color: '#fb923c', r: '1 = π/π',   cis: 'HUD metagame · 72 BPM', tube: 'CROSS · distinct fold', trans: 'nestgate.io Klein' },
-      { n: 4, id: 'guts',   color: '#ffd93d', r: '3/π',       cis: 'eastGate klein-approach', tube: 'HUD CIS sieve', trans: 'vault intake' },
-      { n: 3, id: 'metab',  color: '#f0883e', r: '2/π',       cis: 'sweetGrass · toadStool', tube: 'phase separate', trans: 'WAN tunnel' },
-      { n: 2, id: 'muscle', color: '#d45b5b', r: '1/π',       cis: 'loamSpine · bearDog', tube: 'gate arms N·E·W·S', trans: 'southGate ⇄ eastGate' },
-      { n: 1, id: 'ground', color: '#fde047', r: '0',         cis: 'Berry null · Michigan navel', tube: 'GIS origin r=0', trans: 'geodesic sphere amalgam' }
+      { n: 8, id: 'skin',   e: 'armor', t: 'will', color: '#5aad72', r: '1+3/π → ∞', cis: 'hud.primals.eco ectoderm 365', tube: 'Outer armor · 1/π selectivity', trans: 'WAN primals.eco' },
+      { n: 7, id: 'head',   e: 'sensor', t: 'will', color: '#ff8c6b', r: '1+2/π',     cis: 'π-pupil chiasm · Pixel left-eye', tube: 'Optic lips of nestgate', trans: 'grapheneGate /anchor' },
+      { n: 6, id: 'brain',  e: 'compute', t: 'is', color: '#9b7ed4', r: '1+1/π',     cis: 'biomeOS · 15 primals', tube: 'Mesoderm lattice', trans: 'Gonzales · TideGlass GIS' },
+      { n: 5, id: 'heart',  e: 'pulse', t: 'is', color: '#fb923c', r: '1 = π/π',   cis: 'HUD metagame · 72 BPM', tube: 'CROSS · distinct fold', trans: 'nestgate.io Klein' },
+      { n: 4, id: 'guts',   e: 'investigation', t: 'is', color: '#ffd93d', r: '3/π',       cis: 'clutch nested in guts', tube: 'HUD CIS sieve', trans: 'vault intake' },
+      { n: 3, id: 'metab',  e: 'immune', t: 'was', color: '#f0883e', r: '2/π',       cis: 'sweetGrass · toadStool', tube: 'phase separate', trans: 'WAN tunnel' },
+      { n: 2, id: 'muscle', e: 'gate', t: 'was', color: '#d45b5b', r: '1/π',       cis: 'loamSpine · bearDog', tube: 'gate arms N·E·W·S', trans: 'public GIS prisms' },
+      { n: 1, id: 'ground', e: 'origin', t: 'was', color: '#fde047', r: '0',         cis: 'SURFACE NULL · crust', tube: 'GIS origin r=0', trans: 'geodesic sphere amalgam' }
     ],
     WINDOWS: [
       { id: 'null', k: 0,    label: 'NULL · void',        zone: 'void', show: 'π pupil · black dot · observer' },
