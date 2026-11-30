@@ -13,9 +13,7 @@ pub struct DocMeta {
 }
 
 fn inline_md(s: &str) -> String {
-    let mut out = esc(s);
-    // Rewrite Zola @/ internal links to /sporeprint/
-    out = out.replace("(@/", "(/sporeprint/").replace(".md)", ")");
+    let mut out = esc(s).replace("(@/", "(/sporeprint/").replace(".md)", ")");
     while let (Some(a), Some(b)) = (out.find('`'), out.rfind('`')) {
         if a >= b { break; }
         let m = out[a + 1..].find('`').unwrap() + a + 1;
@@ -55,7 +53,7 @@ pub fn compile_zola_hugo_md(raw: &str, fallback_title: &str) -> DocMeta {
         }
     }
     let mut html = String::with_capacity(rest.len() + 512);
-    let (mut in_code, mut in_ul, mut in_tbl, mut headings) = (false, false, false, 0usize);
+    let (mut in_code, mut in_ul, mut in_tbl, mut headings, mut skip_m) = (false, false, false, 0usize, false);
     for raw_l in rest.lines() {
         let l = raw_l.trim_end();
         if l.trim_start().starts_with("```") {
@@ -65,7 +63,9 @@ pub fn compile_zola_hugo_md(raw: &str, fallback_title: &str) -> DocMeta {
             continue;
         }
         if in_code { html.push_str(&esc(l)); html.push('\n'); continue; }
-        if l.contains("{{") && l.contains("}}") { continue; }
+        if l.contains("{% mermaid") { skip_m = true; html.push_str("<p class='sn-kv'><a class='grx-vbtn' href='https://clutch.primals.eco/'>this network was eaten into clutch →</a></p>"); continue; }
+        if skip_m { if l.contains("{% end") { skip_m = false; } continue; }
+        if (l.contains("{{") && l.contains("}}")) || l.contains("<script") || l.contains("id=\"network-graph\"") || l.contains("id=\"pt-geo-flow\"") || l.trim_start().starts_with("<!--") { continue; }
         if l.starts_with('|') && l.ends_with('|') {
             if l.contains("---") { continue; }
             if !in_tbl { html.push_str("<table class='zh-tbl'>"); in_tbl = true; }

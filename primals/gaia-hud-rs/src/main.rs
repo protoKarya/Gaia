@@ -7,6 +7,7 @@ mod atomic_signal;
 mod bingocube_veil;
 mod chiasm;
 mod clutch_graph;
+mod eat_network;
 mod ectoderm;
 mod g65_rpc;
 mod gate_thymus;

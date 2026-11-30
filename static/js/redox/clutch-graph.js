@@ -58,7 +58,7 @@
       });
       ctx.globalAlpha = 1;
       nodes.forEach((n) => {
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.id === 'clutch' ? 14 : 8, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.id === 'clutch' ? 14 : (nodes.length > 80 ? 5 : 8), 0, Math.PI * 2);
         ctx.fillStyle = n.id === 'clutch' ? '#f472b6' : (COL[n.kind] || '#86efac'); ctx.fill();
         ctx.font = 'bold 10px ui-monospace, monospace'; ctx.fillStyle = '#e2e8f0';
         ctx.fillText(n.label, n.x + 10, n.y - 6);
@@ -66,9 +66,15 @@
       requestAnimationFrame(tick);
     }
     tick();
+    cv.addEventListener('click', (ev) => {
+      const r = cv.getBoundingClientRect();
+      const x = (ev.clientX - r.left) * cv.width / r.width, y = (ev.clientY - r.top) * cv.height / r.height;
+      const hit = nodes.find((n) => Math.hypot(n.x - x, n.y - y) < 18);
+      if (hit && hit.href) location.href = hit.href;
+    });
     const meta = document.createElement('div');
     meta.style.cssText = 'position:absolute;left:10px;top:8px;font:11px ui-monospace,monospace;color:#fde047';
-    meta.textContent = 'CLUTCH LIVE · ' + nodes.length + ' nodes · ' + edges.length + ' edges · walk the graph';
+    meta.textContent = 'CLUTCH ATE DETROIT · ' + nodes.length + ' nodes · ' + edges.length + ' edges · click a node → webpage';
     el.appendChild(meta);
   }
   function boot() {

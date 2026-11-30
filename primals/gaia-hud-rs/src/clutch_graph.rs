@@ -49,14 +49,29 @@ pub fn json(repo: &Path) -> String {
     if let Ok(raw) = std::fs::read_to_string(&live) {
         if raw.trim().starts_with('{') { return raw; }
     }
-    let nodes: Vec<String> = NODES.iter().map(|(id, lab, kind, inv, lat, lon)| {
-        format!("{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}", esc(lab))
-    }).collect();
-    let edges: Vec<String> = EDGES.iter().map(|(a, b, flow)| {
-        format!("{{\"source\":\"{a}\",\"target\":\"{b}\",\"flow\":\"{flow}\"}}")
-    }).collect();
+    let (mut nodes, mut edges) = crate::eat_network::eat(repo);
+    if nodes.len() < 8 {
+        nodes = NODES.iter().map(|(id, lab, kind, inv, lat, lon)| {
+            format!("{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}", esc(lab))
+        }).collect();
+        edges = EDGES.iter().map(|(a, b, flow)| {
+            format!("{{\"source\":\"{a}\",\"target\":\"{b}\",\"flow\":\"{flow}\"}}")
+        }).collect();
+    } else {
+        for (id, lab, kind, inv, lat, lon) in NODES {
+            if *id == "clutch" || *inv != "detroit" {
+                nodes.push(format!("{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}", esc(lab)));
+            }
+        }
+        for (a, b, flow) in EDGES {
+            if *a == "clutch" || *b == "clutch" {
+                edges.push(format!("{{\"source\":\"{a}\",\"target\":\"{b}\",\"flow\":\"{flow}\"}}"));
+            }
+        }
+    }
+    let n = nodes.len(); let e = edges.len();
     format!(
-        "{{\"ok\":true,\"organ\":\"clutch\",\"live\":true,\"law\":\"the missing box is the clutch\",\"nodes\":[{}],\"edges\":[{}],\"stats\":{{\"nodes\":{},\"edges\":{}}}}}",
-        nodes.join(","), edges.join(","), NODES.len(), EDGES.len()
+        "{{\"ok\":true,\"organ\":\"clutch\",\"live\":true,\"eaten\":\"detroit network\",\"law\":\"webpages stay on detroit · clutch eats the graph\",\"nodes\":[{}],\"edges\":[{}],\"stats\":{{\"nodes\":{n},\"edges\":{e}}}}}",
+        nodes.join(","), edges.join(",")
     )
 }

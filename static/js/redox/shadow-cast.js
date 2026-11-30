@@ -29,6 +29,8 @@
     } catch (_) {}
   }
   window.GaiaShadowCast = { beat };
+  const h = (location.hostname || '').toLowerCase();
+  if (h.startsWith('detroit.') || h.startsWith('publicrecord.') || h.startsWith('gorilla.') || h.startsWith('clutch.')) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', beat); else beat();
   setInterval(beat, 8000);
 })();

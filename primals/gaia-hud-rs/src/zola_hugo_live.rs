@@ -51,20 +51,18 @@ pub fn try_render_zola_or_hugo(repo: &Path, host: &str, path: &str) -> Option<St
             let sub = clean.strip_prefix(site).unwrap_or(clean).trim_matches('/');
             let flat = repo.join("wateringHole").join(format!("{site}-flat"));
             let md_root = if matches!(site, "detroit" | "publicrecord") { repo.join("publicRecord/site/content") } else if site == "gorilla" { repo.join("whitePaper/guerillaGorilla") } else { flat.clone() };
-            let (title, mut body) = digest_flat_zola(&flat, sub).or_else(|| {
-                find_md(&md_root, sub).and_then(|p| std::fs::read_to_string(p).ok()).map(|md| { let d = compile_zola_hugo_md(&md, site); (d.title, d.body_html) })
-            }).unwrap_or_else(|| (format!("{site} · live long-form"), format!("<h1>{site}</h1><p>Wildcard focus · long-form · not the HUD GIS.</p>")));
+            let (title, mut body) = find_md(&md_root, sub).and_then(|p| std::fs::read_to_string(p).ok()).map(|md| { let d = compile_zola_hugo_md(&md, site); (d.title, d.body_html) }).or_else(|| digest_flat_zola(&flat, sub)).unwrap_or_else(|| (format!("{site} · live long-form"), format!("<h1>{site}</h1><p>Wildcard focus · long-form · not the HUD GIS.</p>")));
             if site == "clutch" && !body.contains("investigation-graph") {
                 body.push_str("<div id='investigation-graph' class='sn-box' style='min-height:72vh;margin-top:16px;border-color:#f87171'></div>");
             }
             let host_pref = if host.starts_with(&format!("{site}.")) { String::new() } else { format!("/{site}") };
-            let (sib_cnt, sibs) = list_section_links(&if sub.is_empty() { md_root.clone() } else { md_root.join(sub) }, &format!("{host_pref}{}", if sub.is_empty() { String::new() } else { format!("/{sub}") }));
-            let (pt_ok, _, _) = meta_primal_stamp();
+            let (_sib_cnt, sibs) = list_section_links(&if sub.is_empty() { md_root.clone() } else { md_root.join(sub) }, &format!("{host_pref}{}", if sub.is_empty() { String::new() } else { format!("/{sub}") }));
             let focus = if matches!(site, "detroit" | "publicrecord") { "Cash for Kids 2 · public record · amicusContra Detroit focus" } else if site == "gorilla" { "guerillaGorilla · methodology · not the Detroit record" } else { "wildcard long-form · not the HUD GIS" };
             if body.trim().is_empty() { body = format!("<p class='text-muted'>{focus}</p><p>9 convictions. 9 judges. $4.9M public funding. Walk the sections.</p>"); }
-            let clutch_js = if site == "clutch" { "<script src='/static/js/redox/clutch-graph.js?v=71'></script>" } else { "" };
-            let (_, svg) = render_live_petal_banner(&format!("flat-{site}"), &title, "ecology", 3.88, "Live Investigation Corpus", &[("Words", body.split_whitespace().count() as f64), ("Sections", sib_cnt as f64), ("Static HTML", 0.0)]);
-            return Some(format!("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{t} · {site}</title>{s}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=73'></head><body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell'><h1>{t}</h1><p class='text-muted'>{f} · petalTongue:{pt_ok}</p><div style='width:100%;margin:12px 0'>{svg}</div><article class='zh-body'>{body}</article>{sibs}<div id='sn-cogen-facets'></div></main>{clutch_js}<script src='/static/js/redox/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script></body></html>", t = esc(&title), f = focus, s = crate::seo_protocol::lead(host, path, &title, focus)));
+            let clutch_js = if site == "clutch" { "<script src='/static/js/redox/clutch-graph.js?v=74'></script>" } else { "" };
+            let shadow = if matches!(site, "detroit" | "publicrecord" | "gorilla" | "clutch") { "" } else { "<script src='/static/js/redox/shadow-cast.js?v=74'></script>" };
+            let eaten = if matches!(site, "detroit" | "publicrecord") { "<p class='sn-kv'><a class='grx-vbtn' href='https://clutch.primals.eco/'>clutch ate this network →</a></p>" } else { "" };
+            return Some(format!("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{t} · {site}</title>{s}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=74'></head><body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell'><h1>{t}</h1><p class='text-muted'>{f}</p>{eaten}<article class='zh-body'>{body}</article>{sibs}<div id='sn-cogen-facets'></div></main>{clutch_js}<script src='/static/js/redox/cogen-facets.js?v=74'></script>{shadow}</body></html>", t = esc(&title), f = focus, s = crate::seo_protocol::lead(host, path, &title, focus)));
         }
     }
     let (corpus, root_dir, rel, url_pref, domain) = if host.starts_with("sporeprint.") || clean == "sporeprint" || clean.starts_with("sporeprint/") || clean.starts_with("science/") || clean.starts_with("thesis") || clean.starts_with("technical/") || clean.starts_with("story/") {
