@@ -21,8 +21,9 @@
       return;
     }
     if (SENSE.includes(tab)) {
-      stage.innerHTML = `<div id="sn-epitope-cis"></div><div id="sn-nest-layers"></div><div id="sn-pi-globe"></div><div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div>`;
+      stage.innerHTML = `<div id="sn-epitope-cis"></div><div id="sn-cogen-facets"></div><div id="sn-nest-layers"></div><div id="sn-pi-globe"></div><div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div>`;
       mount('sn-epitope-cis', window.GaiaEpitope && function (el) { window.GaiaEpitope.mount(el, 'cis'); });
+      mount('sn-cogen-facets', window.GaiaCogenFacets && window.GaiaCogenFacets.mount);
       mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
       mount('sn-pi-globe', window.GaiaPiSenses && window.GaiaPiSenses.mount);
       mount('sn-hubble', window.GaiaHubbleNadir && window.GaiaHubbleNadir.mount);
@@ -47,8 +48,9 @@
       return;
     }
     if (tab === 'hypothesis' || tab === 'h1' || tab === 'h0' || tab === 'validate' || tab === 'lab') {
-      stage.innerHTML = `<div id="sn-h1-lab"></div>`;
+      stage.innerHTML = `<div id="sn-h1-lab"></div><div id="sn-cogen-facets"></div>`;
       mount('sn-h1-lab', window.GaiaHypothesisLab && window.GaiaHypothesisLab.mount);
+      mount('sn-cogen-facets', window.GaiaCogenFacets && window.GaiaCogenFacets.mount);
       return;
     }
     if (tab === 'resume') {
