@@ -31,7 +31,7 @@
   function loadSeq(idx, done) {
     if (idx >= MODULES.length) return done();
     const s = document.createElement('script');
-    s.src = MODULES[idx];
+    s.src = MODULES[idx].replace(/(\?v=)[^&]*/, '$1' + (window.GAIA_MESH_V || Date.now()));
     s.async = false;
     s.onload = () => loadSeq(idx + 1, done);
     s.onerror = () => loadSeq(idx + 1, done);

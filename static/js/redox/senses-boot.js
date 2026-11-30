@@ -65,7 +65,7 @@
     document.documentElement.dataset.fold = 'open';
     ['watering-hole.js', 'talos-maze.js'].forEach((src) => {
       if (!document.querySelector('script[src*="' + src + '"]')) {
-        const s = document.createElement('script'); s.src = '/static/js/redox/' + src + '?v=3'; document.head.appendChild(s);
+        const s = document.createElement('script'); s.src = '/static/js/redox/' + src + '?v=' + (window.GAIA_MESH_V || Date.now()); document.head.appendChild(s);
       }
     });
     st.tab = pick();

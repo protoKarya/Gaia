@@ -16,8 +16,9 @@ use std::sync::{Arc, Mutex};
 
 fn send(mut s: TcpStream, code: u16, ct: &str, body: &[u8]) {
     let st = match code { 200 => "200 OK", 202 => "202 Accepted", 204 => "204 No Content", _ => "404 Not Found" };
+    let eat = if ct.contains("html") { "Clear-Site-Data: \"cache\"\r\n" } else { "" };
     let hdr = format!(
-        "HTTP/1.1 {st}\r\nContent-Type: {ct}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Content-Type, Accept, MCP-Protocol-Version, Authorization, X-Gaia-Face, X-Forwarded-Host\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nConnection: close\r\n\r\n",
+        "HTTP/1.1 {st}\r\nContent-Type: {ct}\r\nContent-Length: {}\r\nCache-Control: no-store, no-cache, must-revalidate, max-age=0\r\nPragma: no-cache\r\nCDN-Cache-Control: no-store\r\nCloudflare-CDN-Cache-Control: no-store\r\n{eat}Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Content-Type, Accept, MCP-Protocol-Version, Authorization, X-Gaia-Face, X-Forwarded-Host\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nConnection: close\r\n\r\n",
         body.len()
     );
     let _ = s.write_all(hdr.as_bytes());

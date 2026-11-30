@@ -1,20 +1,25 @@
 //! living_shells.rs — 100% Live Pure-Rust + petalTongue Synthesis of Core HUD, PWA, Gallery & Drop Shells (<100 lines).
 
 use crate::json_min::esc;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+fn mesh_v() -> u64 { SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() / 20).unwrap_or(63) }
 
 const NAV: &str = "<nav class='sn-links'><a href='/senses'>⊞ GIS</a><a href='/senses#senses'>SENSES</a><a href='/nestgate'>⬆ NestGate</a><a href='/me'>✦ me</a><a href='/hire'>hire</a><a href='/senses#mercator'>🔭 Hubble</a><a href='/anchor'>📱 Anchor</a><a href='/signal'>🧪 Signal</a><a href='/paintings'>🎨 365</a><a href='/senses#membrane'>membrane</a></nav>";
 const LEFT: &str = "<div class='sn-angle' title='P acute · D dextro · cw · desktop'>P</div><aside class='sn-left' aria-label='acute left'><a href='/senses' class='hot'>HUD</a><a href='/me'>me</a><a href='/hire'>hire</a><a href='/sporeprint'>spore</a><a href='/detroit'>detroit</a><a href='/nestgate'>nest</a><a href='/globe'>π</a></aside><div class='sn-sw' title='−90 = −i'>−90</div>";
 const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button><button data-sky='aurora'>aurora</button><a href='/rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside><footer class='sn-bottom' data-stereo='A' aria-label='A levo · counterclockwise · mobile'><a href='/senses#mesh'>mouth</a><a href='/senses#mesh'>pylorus</a><a href='/rss'>anus</a><a href='/senses#membrane'>pore</a></footer>";
 
 fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let mut sc = String::from("<script src='/static/js/redox/gpu-thermal.js?v=1'></script>");
-    for s in scripts { sc.push_str(&format!("<script src='{s}?v=62'></script>")); }
+    let v = mesh_v();
+    let eat = format!("<script>window.GAIA_MESH_V={v};(function(){{try{{document.cookie.split(';').forEach(function(c){{var n=c.split('=')[0].trim();if(/^(gaia|mesh|hud)\\b/i.test(n))document.cookie=n+'=;Max-Age=0;Path=/'}});if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.unregister()}})}});if(window.caches)caches.keys().then(function(k){{k.forEach(function(x){{caches.delete(x)}})}});}}catch(e){{}}}})();</script>");
+    let mut sc = format!("{eat}<script src='/static/js/redox/gpu-thermal.js?v={v}'></script>");
+    for s in scripts { sc.push_str(&format!("<script src='{s}?v={v}'></script>")); }
     let (face, fold, chrome) = if trans {
         ("trans", "", format!("<header class='sn-top' data-stereo='A'><div class='sn-brand'><strong>{}</strong><nav class='sn-links'><a href='/'>⬆ tube</a><a href='https://hud.primals.eco/senses'>HUD ↗</a></nav></div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-utc'>LIVE</span></div></header>", brand, pill))
     } else {
         ("gis", " data-fold='open' class='gaia-klein-inverted'", format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE</span></div></header>"))
     };
-    format!("<!DOCTYPE html><html lang='en' data-face='{face}' data-klein='1'{fold}><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=24'></head><body class='sn-pane'>{chrome}{main_html}{sc}</body></html>", esc(title))
+    format!("<!DOCTYPE html><html lang='en' data-face='{face}' data-klein='1'{fold}><head><meta charset='utf-8'><meta http-equiv='Cache-Control' content='no-store'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v={v}'></head><body class='sn-pane'>{chrome}{main_html}{sc}</body></html>", esc(title))
 }
 
 pub fn render_core_shell(slug: &str) -> Option<String> {

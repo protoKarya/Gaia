@@ -11,7 +11,7 @@
   function load(i, done) {
     if (i >= MODS.length) return done();
     const s = document.createElement('script');
-    s.src = MODS[i]; s.async = false;
+    s.src = MODS[i].replace(/(\?v=)[^&]*/, '$1' + (window.GAIA_MESH_V || Date.now())); s.async = false;
     s.onload = () => load(i + 1, done);
     s.onerror = () => load(i + 1, done);
     document.head.appendChild(s);

@@ -78,7 +78,7 @@ html.gaia-klein-inverted #ob-merc-cv{transform:rotateY(180deg);transform-origin:
 html[data-fold=open] #hud-klein-split{display:grid;grid-template-columns:1fr 12px 1fr;min-height:72vh}html[data-fold=open] #hud-klein-fold{background:linear-gradient(180deg,#fde047,#4ade80 50%,#c084fc);box-shadow:0 0 16px #fde04799}html[data-fold=open] #hud-cis{min-width:0;padding-right:8px}html[data-fold=open] #hud-trans{min-width:0;padding-left:8px;background:#120818}html[data-fold=open] #hud-trans .klein-mirror{transform:scaleX(-1)}`;
     document.head.appendChild(css);
     if (!window.GaiaMercGlobe) {
-      const g = document.createElement('script'); g.src = '/static/js/redox/mercator-globe.js?v=59'; document.head.appendChild(g);
+      const g = document.createElement('script'); g.src = '/static/js/redox/mercator-globe.js?v=' + (window.GAIA_MESH_V || Date.now()); document.head.appendChild(g);
     }
     bar(); skyTick(); setInterval(skyTick, 8000);
     setTimeout(() => zoomGis('world'), 280);
