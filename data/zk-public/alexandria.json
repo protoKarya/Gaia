@@ -371,6 +371,16 @@
       }
     },
     {
+      "dewey": "570",
+      "name": "cellMembrane",
+      "href": "https://hud.primals.eco/cellmembrane",
+      "kind": "site",
+      "parent": {
+        "name": "amoeba",
+        "href": "https://github.com/protoKarya"
+      }
+    },
+    {
       "dewey": "600",
       "name": "HUD",
       "href": "https://hud.primals.eco/senses",
@@ -543,6 +553,44 @@
       "parent": {
         "name": "Glossary",
         "href": "https://hud.primals.eco/glossary"
+      }
+    },
+    {
+      "term": "amoeba",
+      "def": "protoKarya developer organisms. We are the amoeba now. The skin is cellMembrane.",
+      "href": "https://hud.primals.eco/cellmembrane",
+      "pages": [
+        {
+          "label": "cellMembrane",
+          "href": "https://hud.primals.eco/cellmembrane"
+        },
+        {
+          "label": "protoKarya",
+          "href": "https://github.com/protoKarya"
+        }
+      ],
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
+    },
+    {
+      "term": "cellMembrane",
+      "def": "The amoeba skin. Three channels: signal, relay, surface. Rendezvous, never the data plane. HUD is eastGate's instrument.",
+      "href": "https://hud.primals.eco/cellmembrane",
+      "pages": [
+        {
+          "label": "skin",
+          "href": "https://hud.primals.eco/cellmembrane"
+        },
+        {
+          "label": "repo",
+          "href": "https://github.com/protoKarya/cellMembrane"
+        }
+      ],
+      "parent": {
+        "name": "amoeba",
+        "href": "https://hud.primals.eco/cellmembrane"
       }
     },
     {

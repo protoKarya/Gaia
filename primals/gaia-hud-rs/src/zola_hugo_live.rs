@@ -70,6 +70,9 @@ pub fn try_render_zola_or_hugo(repo: &Path, host: &str, path: &str) -> Option<St
     } else if clean == "zola" || clean.starts_with("zola/") || clean == "hugo" || clean.starts_with("hugo/") || clean == "wateringhole" || clean.starts_with("wateringhole/") || clean.starts_with("specs/") || clean.starts_with("publications/") || clean.starts_with("heads/") {
         let sub = clean.strip_prefix("wateringhole").or_else(|| clean.strip_prefix("hugo")).or_else(|| clean.strip_prefix("zola")).unwrap_or(clean).trim_matches('/');
         ("WateringHole Zola/Hugo (Live Rust + petalTongue)", repo.join("wateringHole"), sub.to_string(), "/wateringhole", "ecology")
+    } else if host.starts_with("cellmembrane.") || host.starts_with("membrane.") && !host.starts_with("hud.") || clean == "cellmembrane" || clean.starts_with("cellmembrane/") || clean == "periplasm" || clean.starts_with("periplasm/") {
+        let sub = clean.strip_prefix("cellmembrane").or_else(|| clean.strip_prefix("periplasm")).unwrap_or(clean).trim_matches('/');
+        ("cellMembrane · amoeba skin", repo.join("cellMembrane/specs"), sub.to_string(), "/cellmembrane", "ecology")
     } else if host.starts_with("cogen.") || host.starts_with("hypothesis.") || clean == "cogen" || clean.starts_with("cogen/") || clean == "hypothesis" || clean.starts_with("hypothesis/") {
         let hypo = host.starts_with("hypothesis.") || clean == "hypothesis" || clean.starts_with("hypothesis/");
         let sub = clean.strip_prefix(if hypo { "hypothesis" } else { "cogen" }).unwrap_or(clean).trim_matches('/');

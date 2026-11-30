@@ -13,7 +13,7 @@ pub struct DocMeta {
 }
 
 fn inline_md(s: &str, fallback_title: &str) -> String {
-    let root = if fallback_title.contains("tuebor") { "https://tuebor.primals.eco/" } else if fallback_title.contains("detroit") || fallback_title.contains("publicrecord") { "https://detroit.primals.eco/" } else { "/sporeprint/" };
+    let root = if fallback_title.contains("tuebor") { "https://tuebor.primals.eco/" } else if fallback_title.contains("detroit") || fallback_title.contains("publicrecord") { "https://detroit.primals.eco/" } else if fallback_title.contains("cellMembrane") || fallback_title.contains("amoeba") { "/cellmembrane/" } else { "/sporeprint/" };
     let mut out = esc(s).replace("(@/", &format!("({root}")).replace(".md)", ")");
     while let (Some(a), Some(b)) = (out.find('`'), out.rfind('`')) {
         if a >= b { break; }

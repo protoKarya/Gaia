@@ -13,7 +13,8 @@
     { id: 'alexandria', org: 'ecoPrimals', ch: 'w', kids: [['glossary', 'https://hud.primals.eco/glossary', 'w'], ['index', 'https://hud.primals.eco/catalog', 'w'], ['bestiary', 'https://hud.primals.eco/bestiary', 'w'], ['catalogue', 'https://hud.primals.eco/catalogue', 'w']] },
     { id: 'science', org: 'protoKarya', ch: 'w', kids: [['anderson', 'https://anderson.primals.eco/', 'w'], ['LTEE', 'https://ltee.primals.eco/', 'w'], ['campus', 'https://hud.primals.eco/campus', 'w'], ['signal', 'https://signal.primals.eco/', 'w']] },
     { id: 'place', org: 'ecoPrimals', ch: 'w', kids: [['history', 'https://hud.primals.eco/history', 'w'], ['atlas', 'https://hud.primals.eco/atlas', 'w'], ['inner', 'https://hud.primals.eco/inner', 'w'], ['outer', 'https://hud.primals.eco/outer', 'w']] },
-    { id: 'arts', org: 'ecoPrimals', ch: 'i', kids: [['me', 'https://kevin.primals.eco/', 'i'], ['paintings', 'https://hud.primals.eco/paintings', 'i'], ['cards', 'https://hud.primals.eco/cards', 'i']] }
+    { id: 'arts', org: 'ecoPrimals', ch: 'i', kids: [['me', 'https://kevin.primals.eco/', 'i'], ['paintings', 'https://hud.primals.eco/paintings', 'i'], ['cards', 'https://hud.primals.eco/cards', 'i']] },
+    { id: 'amoeba', org: 'protoKarya', ch: 'i', kids: [['cellMembrane', 'https://hud.primals.eco/cellmembrane', 'i'], ['sporePrint', 'https://sporeprint.primals.eco/', 'i'], ['Gaia', 'https://hud.primals.eco/senses', 'i'], ['footPrint', 'https://hud.primals.eco/inner', 'i']] }
   ];
   const P = [
     ['LOSSY_IS_CREATIVE', 'o'], ['NP_EQUALS_FUN', 'o'], ['DISCONTINUITY_IS_HALTING', 'o'],
@@ -41,13 +42,14 @@
     if (/\/(alexandria|glossary|catalog|catalogue|museum|bestiary|family)/.test(p)) return 'alexandria';
     if (/\/(history|atlas|inner|outer|campus)/.test(p)) return 'place';
     if (/\/(paintings|cards)/.test(p)) return 'arts';
+    if (p.indexOf('/cellmembrane') === 0 || h.startsWith('cellmembrane') || h.startsWith('membrane.')) return 'amoeba';
     return 'hud';
   }
   function famOf(who) {
     if (who === 'cogen' || who === 'hypothesis' || who === 'spore') return 'sporePrint';
     if (who === 'detroit' || who === 'amicus') return 'amicusContra';
     if (who === 'tuebor') return 'defendDetroit';
-    if (who === 'science' || who === 'alexandria' || who === 'place' || who === 'arts') return who;
+    if (who === 'science' || who === 'alexandria' || who === 'place' || who === 'arts' || who === 'amoeba') return who;
     return 'oral';
   }
   function chip(href, lab, ch) {
