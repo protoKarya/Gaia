@@ -40,12 +40,13 @@ fn hud_nest(host: &str) -> String {
 }
 
 fn gaia_self(host: &str) -> String {
-    wrap(host, "/", host.contains("nestgate"), "gaia · vitruvian ⟂ terra",
-        "her body in panel 1 · the sphere of Earth in panel 2 · Dual Totality",
-        "12",
-        "<section class='phi-major' data-phase='1' data-ch='P'><b>VITRUVIAN</b><canvas id='sn-vitruvius' width='640' height='640' class='sn-frame'></canvas></section>\
-<section class='phi-minor' data-phase='2' data-ch='i'><b>TERRA</b><canvas id='sn-terra' width='640' height='640' class='sn-frame'></canvas><div id='sn-hubble'></div></section>",
-        &["/static/js/redox/gaia-vitruvius.js"])
+    wrap(host, "/", host.contains("nestgate"), "gaia · vitruvian · ☮ · terra",
+        "body · peace ratio · Earth sphere · Dual Totality is ☮",
+        "123",
+        "<section class='phi-minor' data-phase='1' data-ch='P'><b>VITRUVIAN</b><canvas id='sn-vitruvius' width='640' height='640' class='sn-frame'></canvas></section>\
+<section class='phi-major' data-phase='2' data-ch='i'><b>☮ RATIO</b><canvas id='sn-peace' width='640' height='640' class='sn-frame'></canvas></section>\
+<section class='phi-minor' data-phase='3' data-ch='NP'><b>TERRA</b><canvas id='sn-terra' width='640' height='640' class='sn-frame'></canvas><div id='sn-hubble'></div></section>",
+        &["/static/js/redox/gaia-vitruvius.js", "/static/js/redox/peace-ratio.js"])
 }
 
 pub fn render(host: &str, path: &str) -> Option<String> {
