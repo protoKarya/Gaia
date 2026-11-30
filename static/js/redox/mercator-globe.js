@@ -9,6 +9,21 @@
   ];
   function wrap(lon) { return ((lon + 540) % 360) - 180; }
   function pos(a, ang) { return { x: a * Math.sin(ang), y: -a * Math.cos(ang) * INC, z: a * Math.cos(ang) }; }
+  function sunLight(ctx, cx, cy, R, sm) {
+    if (!sm || !sm.sun) return;
+    const G = window.__GaiaOuroBase && window.__GaiaOuroBase.projectGlobe;
+    const p = G && G(sm.sun.lat, sm.sun.lon, cx, cy, R);
+    const x = p ? p.x : cx + R * 0.62, y = p ? p.y : cy - R * 0.08;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, τ); ctx.clip();
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(x, y, R * 0.03, x, y, R * 1.2);
+    g.addColorStop(0, 'rgba(253,224,71,0.34)');
+    g.addColorStop(0.22, 'rgba(253,224,71,0.10)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+  }
   function orbit(ctx, cx, cy, a, col, back) {
     ctx.beginPath();
     let pen = false;
@@ -40,6 +55,7 @@
     const lon0 = (window.__GaiaOuroBase && window.__GaiaOuroBase.state && window.__GaiaOuroBase.state.mercCenterLon) || 0;
     const tR = R * 0.92, span = R * 0.995;
     if (window.GaiaNestLayers) window.GaiaNestLayers.paint(ctx, cx, cy, tR, span);
+    sunLight(ctx, cx, cy, tR, sm);
     ctx.save(); ctx.globalCompositeOperation = 'destination-over';
     orrery(ctx, cx, cy, tR, span, lon0, state, true); ctx.restore();
     orrery(ctx, cx, cy, tR, span, lon0, state, false);

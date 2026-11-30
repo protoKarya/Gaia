@@ -12,8 +12,10 @@
 #ob-merc-cv{width:100%!important;min-height:0!important;aspect-ratio:2/1;height:auto!important;border:1px solid #1e293b}
 #hud-ouroboros .ob-matrix-card{display:none!important}
 #hud-ouroboros .ob-left-col,#hud-ouroboros .ob-topbar,#sn-pi-orbit,#sn-solar,#sn-polaris,#sn-sky{display:block!important}
-html.gaia-klein-inverted #ob-merc-cv{transform:none!important}
+html.gaia-klein-inverted #hud-ouroboros .ob-right-col,html.gaia-klein-inverted #hud-ouroboros .ob-merc-card,html.gaia-klein-inverted #ob-merc-cv,html.gaia-klein-inverted #sn-ecliptic-chip,html.gaia-klein-inverted #sn-compass-rose{transform:none!important}
 #sn-compass-rose{position:absolute;top:8px;left:8px;width:52px;height:52px;z-index:46;pointer-events:none}
+#sn-ecliptic-chip{transform:none!important;max-height:92px;overflow:hidden;margin:0 0 4px;border:1px solid #4ade8044;border-radius:8px}
+#sn-ecliptic-chip svg{width:100%!important;height:86px!important}
 html[data-face=gis] #hud-stage{max-height:16vh;overflow:auto}`;
   function rose() {
     if (document.getElementById('sn-compass-rose')) return;
@@ -27,6 +29,14 @@ html[data-face=gis] #hud-stage{max-height:16vh;overflow:auto}`;
     if (head) head.textContent = 'MINIMAP · COMPASS POST · data space';
     const badge = document.querySelector('#hud-ouroboros .ob-badge');
     if (badge) badge.textContent = 'GLOBE OF EARTH + SOLAR SYSTEM · map is minimap';
+    if (!document.getElementById('sn-ecliptic-chip')) {
+      const chip = document.createElement('div'); chip.id = 'sn-ecliptic-chip';
+      card.insertBefore(chip, card.querySelector('#ob-merc-cv') || card.firstChild);
+      fetch('/api/nestgate/corona?klein=0', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        chip.innerHTML = d.corona_svg || '';
+        const svg = chip.querySelector('svg'); if (svg) { svg.style.height = '86px'; svg.style.width = '100%'; }
+      }).catch(function () {});
+    }
   }
   function boot() {
     if (!document.getElementById('sn-minimap-css')) {

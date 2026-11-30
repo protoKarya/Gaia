@@ -27,15 +27,17 @@
 
   function paint() {
     const el = ensureLayer();
-    if (st.mode === 'off') { el.style.opacity = '0'; el.innerHTML = ''; el.style.background = 'none'; return; }
+    if (st.mode === 'off') { el.style.opacity = '0'; el.innerHTML = ''; el.style.background = 'none'; el.style.mixBlendMode = 'normal'; return; }
     el.style.opacity = '1';
     if (st.mode === 'spotlight') {
       const cx = (st.px * 100).toFixed(1), cy = (st.py * 100).toFixed(1);
       const rad = Math.round(110 + st.x * 190);
-      el.innerHTML = `<div style="position:fixed;top:54px;right:14px;background:#08101ee6;border:1px solid #fbbf24;border-radius:8px;padding:4px 9px;font:11px monospace;color:#fde68a">🔦 bingoCube Spotlight · r=${rad}px · ${st.hash.slice(0, 10)}</div>`;
-      el.style.background = `radial-gradient(circle ${rad}px at ${cx}% ${cy}%, rgba(251,191,36,0.06) 0%, rgba(56,189,248,0.08) 58%, rgba(3,6,14,0.90) 100%)`;
+      el.innerHTML = `<div style="position:fixed;top:54px;right:14px;background:#08101ee6;border:1px solid #fbbf24;border-radius:8px;padding:4px 9px;font:11px monospace;color:#fde68a">🔦 true illumination · focus · r=${rad}px</div>`;
+      el.style.mixBlendMode = 'screen';
+      el.style.background = `radial-gradient(circle ${rad}px at ${cx}% ${cy}%, rgba(253,224,71,0.32) 0%, rgba(56,189,248,0.12) 36%, rgba(0,0,0,0) 72%)`;
       return;
     }
+    el.style.mixBlendMode = 'normal';
     // Fog of War: 5x5 subcube commitment veil — unrevealed cells mask what is underneath in frosted shadow!
     el.style.background = 'none';
     const open = new Set(st.cells.map(c => `${c.r},${c.c}`));

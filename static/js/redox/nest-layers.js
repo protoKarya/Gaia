@@ -1,4 +1,4 @@
-// redox/nest-layers.js — Fill the inflated sphere: iron core → mantle → NOAA crust → ionosphere. No extra outer ellipses. (<100L)
+// redox/nest-layers.js — Sphere fill is MASS not a lamp. Iron core is dark. Ionosphere is a rim. Spotlight is the Sun. (<100L)
 (function () {
   if (window.GaiaNestLayers) return;
   function rings() {
@@ -10,25 +10,23 @@
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, tR, 0, Math.PI * 2); ctx.clip();
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, tR);
-    g.addColorStop(0, 'rgba(255,220,90,0.92)');
-    g.addColorStop(0.16, 'rgba(245,158,11,0.88)');
-    g.addColorStop(0.22, 'rgba(194,65,12,0.70)');
-    g.addColorStop(0.38, 'rgba(180,50,10,0.42)');
-    g.addColorStop(0.55, 'rgba(120,30,20,0.22)');
-    g.addColorStop(0.72, 'rgba(0,0,0,0)');
-    g.addColorStop(0.90, 'rgba(56,189,248,0.10)');
-    g.addColorStop(1, 'rgba(165,243,252,0.42)');
+    g.addColorStop(0, 'rgba(28,12,6,0.62)');
+    g.addColorStop(0.17, 'rgba(70,28,10,0.32)');
+    g.addColorStop(0.36, 'rgba(40,18,10,0.12)');
+    g.addColorStop(0.62, 'rgba(0,0,0,0)');
+    g.addColorStop(0.92, 'rgba(56,189,248,0.07)');
+    g.addColorStop(1, 'rgba(125,211,252,0.20)');
     ctx.fillStyle = g; ctx.fill();
     rings().forEach(function (layer) {
       const r = tR * (0.14 + (layer.n / 8) * 0.84);
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = layer.color; ctx.globalAlpha = layer.n === 1 || layer.n === 7 ? 0.55 : 0.22;
-      ctx.lineWidth = layer.n === 1 || layer.n === 7 ? 2 : 0.8; ctx.stroke();
+      ctx.strokeStyle = layer.color; ctx.globalAlpha = layer.n === 1 || layer.n === 7 ? 0.4 : 0.14;
+      ctx.lineWidth = layer.n === 1 || layer.n === 7 ? 1.5 : 0.7; ctx.stroke();
     });
-    ctx.globalAlpha = 1;
-    ctx.font = 'bold 9px ui-monospace, monospace';
-    ctx.fillStyle = '#fbbf24'; ctx.fillText('IRON CORE', cx - 28, cy + 3);
-    ctx.fillStyle = '#67e8f9'; ctx.fillText('IONOSPHERE', cx - 34, cy - tR + 12);
+    ctx.globalAlpha = 0.75;
+    ctx.font = 'bold 8px ui-monospace, monospace';
+    ctx.fillStyle = '#78350f'; ctx.fillText('iron core', cx - 24, cy + 3);
+    ctx.fillStyle = '#67e8f9'; ctx.fillText('ionosphere', cx - 30, cy - tR + 11);
     ctx.restore();
   }
   function mount(el) {
@@ -39,9 +37,9 @@
         <span style="font-size:11px;color:#cbd5e1">CIS ${L.cis} · TUBE ${L.tube} · TRANS ${L.trans}</span></div>`;
     }).join('');
     el.innerHTML = `<div class="sn-box" style="border-color:#4ade80">
-      <h3><span>NESTED LAYERS · iron core → ionosphere fill the sphere</span>
+      <h3><span>NESTED LAYERS · mass fill · spotlight is the Sun</span>
         <a class="grx-vbtn" href="https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION" target="_blank" rel="noopener">coGen #14 ↗</a></h3>
-      <div class="sn-kv">L1 iron core. L7 ionosphere. NOAA is crust. Orrery is the halo. Never iframe nestgate.</div>
+      <div class="sn-kv">L1 iron core is dark mass. L7 ionosphere is the rim. NOAA is simple light. Never iframe nestgate.</div>
       ${rows}
       <div id="sn-nest-tube"></div>
       <div id="investigation-graph" class="sn-box" style="min-height:42vh;margin-top:10px;border-color:#f87171"></div>
