@@ -4,7 +4,7 @@ use crate::living_shells::THRU;
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-const HALL: &[(&str, &str, &str)] = &[("000", "museum", "/museum"), ("700", "cards", "/cards"), ("500", "bestiary", "/bestiary"), ("500", "campus", "/campus"), ("900", "inner", "/inner"), ("900", "outer", "/outer")];
+const HALL: &[(&str, &str, &str)] = &[("000", "museum", "/museum"), ("700", "cards", "/cards"), ("500", "bestiary", "/bestiary"), ("500", "campus", "/campus"), ("900", "inner", "/inner"), ("900", "outer", "/outer"), ("900", "history", "/history")];
 const KING: &[(&str, &str, &str)] = &[("archaea", "ecoPrimals", "rust core"), ("springs", "syntheticChemistry", "the Springs"), ("amoeba", "protoKarya", "developer organisms"), ("gorilla", "amicusContra", "guerillaGorilla in action"), ("stand", "defendDetroit", "FIRST stand")];
 const CAMP: &[(&str, &str, f64, f64, &str)] = &[
     ("addrc", "MSU ADDRC · Gonzales · tideGlass", 42.7226, -84.4748, "500"), ("wells", "Wells Hall · Anderson-QS", 42.7313, -84.4833, "500"),
@@ -73,7 +73,7 @@ pub fn page(slug: &str) -> String {
 <body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell' data-hall='{focus}'>\
 <h1>Bestiary · animals of the mesh</h1>\
 <p class='text-muted'>Each primal is a real animal in a real habitat. Glossary names it. Index locates it. GIS places it. How-to is the walk for the future.</p>\
-<nav class='sn-self-wide'><b>halls</b><a class='grx-vbtn' href='/museum'>museum</a><a class='grx-vbtn' href='/bestiary'>bestiary</a><a class='grx-vbtn' href='/glossary'>glossary</a><a class='grx-vbtn' href='/catalog'>index</a><a class='grx-vbtn' href='/campus'>campus</a><a class='grx-vbtn' href='/senses#mesh'>GIS ↗</a></nav>\
+<nav class='sn-self-wide'><b>halls</b><a class='grx-vbtn' href='/museum'>museum</a><a class='grx-vbtn' href='/bestiary'>bestiary</a><a class='grx-vbtn' href='/history'>history</a><a class='grx-vbtn' href='/campus'>campus</a><a class='grx-vbtn' href='/senses#mesh'>GIS ↗</a></nav>\
 <div id='sn-halls'></div><div id='sn-kings'></div><div id='sn-cards'></div><div id='sn-bestiary'></div><div id='sn-campus'></div><div id='sn-print'></div></main>\
 <script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/museum-hall.js?v={v}'></script></body></html>")
 }

@@ -10,7 +10,10 @@
     { id: 'SYD', lat: -33.87, lon: 151.21, col: '#fde047' },
     { id: 'YNP', lat: 44.460, lon: -110.83, col: '#fbbf24' },
     { id: 'DET', lat: 42.331, lon: -83.046, col: '#d4a574', href: 'https://detroit.primals.eco/' },
-    { id: 'TUE', lat: 42.7335, lon: -84.5553, col: '#fde047', href: 'https://tuebor.primals.eco/' }
+    { id: 'TUE', lat: 42.7335, lon: -84.5553, col: '#fde047', href: 'https://tuebor.primals.eco/' },
+    { id: 'skellig', lat: 51.771, lon: -10.540, col: '#d4a574', href: '/history#skellig' },
+    { id: 'ptolemy', lat: 31.200, lon: 29.918, col: '#d4a574', href: '/history#ptolemy' },
+    { id: 'rapanui', lat: -27.1127, lon: -109.3497, col: '#d4a574', href: '/history#rapanui' }
   ];
   const COL = { sun: '#fde047', moon: '#93c5fd', mercury: '#f8fafc', venus: '#fde68a', mars: '#fb7185', jupiter: '#fdba74', saturn: '#fcd34d', uranus: '#67e8f9', neptune: '#60a5fa' };
   function wrap(lon) { return ((lon + 540) % 360) - 180; }
@@ -46,11 +49,11 @@
   function zoomGis(which) {
     const B = window.__GaiaOuroBase; if (!B || !B.state) return;
     const st = B.state;
-    const pin = GIS.concat([SURF]).filter((g) => g.id.toLowerCase() === String(which).toLowerCase())[0];
-    if (which === 'world' || which === 'outer') { st.mercZoom = 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
+    const pin = GIS.concat([SURF], st.gisPins || []).filter((g) => g.id && g.id.toLowerCase() === String(which).toLowerCase())[0];
+    if (which === 'world' || which === 'outer' || which === 'history') { st.mercZoom = which === 'history' ? 1.35 : 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
     else if (which === 'inner') { st.mercZoom = 8.6; st.mercCenterLon = -84.50; st.mercCenterY = B.latToMercNorm(42.726); }
     else if (which === 'surf' || which === 'surface') { st.mercZoom = 6.4; st.mercCenterLon = SURF.lon; st.mercCenterY = B.latToMercNorm(SURF.lat); }
-    else if (pin) { st.mercZoom = /^(syd|ynp)$/i.test(which) ? ( /ynp/i.test(which) ? 5.8 : 3.2 ) : 4.2; st.mercCenterLon = pin.lon; st.mercCenterY = B.latToMercNorm(pin.lat); }
+    else if (pin) { st.mercZoom = /^(syd|ynp|skellig|ptolemy|rapanui)$/i.test(which) ? 5.2 : 4.2; st.mercCenterLon = pin.lon; st.mercCenterY = B.latToMercNorm(pin.lat); }
     else { st.mercZoom = 2.15; st.mercCenterLon = 20; st.mercCenterY = 0.42; }
     if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.setMode) window.GaiaOuroborosHUD.setMode('dual');
   }
@@ -63,8 +66,8 @@
       <div class="sn-kv">inner crust = MSU campus catalogued · outer = WAN NOAA · WLAN private · <a href="/museum">museum ↗</a></div>
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="inner">△ campus</button><button class="grx-vbtn" data-gis="outer">△ outer</button><button class="grx-vbtn" data-gis="det">locale</button><button class="grx-vbtn" data-gis="tue">buckler</button><button class="grx-vbtn" data-gis="syd">★ SYD</button>
-        <a class="grx-vbtn" href="https://detroit.primals.eco/">detroit ↗</a><a class="grx-vbtn" href="https://tuebor.primals.eco/">tuebor ↗</a><a class="grx-vbtn" href="https://clutch.primals.eco/">clutch ↗</a>
+        <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="history">THEN</button><button class="grx-vbtn" data-gis="inner">NOW campus</button><button class="grx-vbtn" data-gis="skellig">Skellig</button><button class="grx-vbtn" data-gis="ptolemy">Ptolemy</button><button class="grx-vbtn" data-gis="rapanui">Rapa Nui</button>
+        <a class="grx-vbtn" href="/history">anchors ↗</a><a class="grx-vbtn" href="https://detroit.primals.eco/">locale ↗</a><a class="grx-vbtn" href="https://tuebor.primals.eco/">buckler ↗</a>
       </div>`;
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-gis]'); if (b) zoomGis(b.dataset.gis); });
     const host = document.getElementById('hud-ouroboros'); if (host) host.prepend(el); return el;

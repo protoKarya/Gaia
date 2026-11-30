@@ -44,6 +44,13 @@
   }
   function boot() {
     fetch('/api/gis/mesh', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(apply).catch(function () {});
+    fetch('/api/history', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) {
+      const extra = ((h.then || []).concat(h.now || [])).filter(function (p) { return typeof p.lat === 'number'; }).map(function (p) {
+        return { id: p.id, lat: p.lat, lon: p.lon, col: p.layer === 'then' ? '#d4a574' : '#4ade80', href: p.href };
+      });
+      const amalgam = window.GaiaEarthAmalgam;
+      if (amalgam && amalgam.merge && extra.length) amalgam.merge(extra);
+    }).catch(function () {});
     fetch('/api/museum', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) {
       const extra = (m.bestiary || []).filter(function (b) { return typeof b.lat === 'number'; }).map(function (b) {
         const col = b.kingdom === 'springs' ? '#fbbf24' : b.kingdom === 'gorilla' ? '#86efac' : b.kingdom === 'stand' ? '#d4a574' : b.kingdom === 'amoeba' ? '#c084fc' : '#4ade80';

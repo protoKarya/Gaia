@@ -45,6 +45,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         "lenski" => "ltee".into(),
         "gonzalez" => "gonzales".into(),
         "footprint" | "tideglass" | "sign" | "wlan" => "senses".into(),
+        "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "anchors" => "history".into(),
         other => other.to_string(),
     }
 }
@@ -63,6 +64,9 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     }
     if matches!(slug.as_str(), "museum" | "cards" | "bestiary" | "campus" | "inner" | "outer") {
         return Some(crate::museum_hall::page(&slug));
+    }
+    if matches!(slug.as_str(), "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "anchors") {
+        return Some(crate::history_atlas::page(&slug));
     }
     if let Some(shell) = render_core_shell(&slug) {
         return Some(shell);

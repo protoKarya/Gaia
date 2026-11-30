@@ -12,6 +12,8 @@ pub fn json() -> String {
 {"id":"wells","label":"Wells Hall · Anderson-QS","kind":"inner","lat":42.7313,"lon":-84.4833},
 {"id":"bean","label":"John Bean Building","kind":"inner","lat":42.7184,"lon":-84.5440,"ring":[[42.7196,-84.5456],[42.7196,-84.5424],[42.7172,-84.5424],[42.7172,-84.5456]]},
 {"id":"capitol","label":"Michigan State Capitol","kind":"inner","lat":42.7335,"lon":-84.5553},
+{"id":"stadium","label":"Spartan Stadium","kind":"inner","lat":42.728,"lon":-84.485},
+{"id":"redcedar","label":"Red Cedar","kind":"inner","lat":42.724,"lon":-84.480},
 {"id":"va","label":"VA · outer","kind":"outer","lat":38.748,"lon":-77.675},
 {"id":"fsn","label":"FSN · outer","kind":"outer","lat":50.476,"lon":12.370},
 {"id":"nrt","label":"NRT · outer","kind":"outer","lat":35.676,"lon":139.650},

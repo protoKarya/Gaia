@@ -51,8 +51,9 @@
     Promise.all([
       fetch('/api/gis/cloud', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})),
       fetch('/static/atlas-earth.json').then((r) => r.ok ? r.json() : null).catch(() => null),
-      fetch('/api/graph.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))
-    ]).then(([cloud, earth, graph]) => {
+      fetch('/api/graph.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})),
+      fetch('/api/history', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))
+    ]).then(([cloud, earth, graph, hist]) => {
       const pins = [];
       const nodes = (cloud.cloud && cloud.cloud.nodes) || cloud.nodes || [];
       nodes.forEach((n) => {
@@ -62,6 +63,9 @@
       if (sn && typeof sn.lat === 'number') pins.push(pin('SURFACE', sn.lat, sn.lon, '#fde047'));
       (graph.nodes || []).forEach((n) => {
         if (typeof n.lat === 'number') pins.push(pin(n.id || n.label, n.lat, n.lon, n.id === 'clutch' ? '#f472b6' : '#f87171'));
+      });
+      ((hist && hist.then) || []).concat((hist && hist.now) || []).forEach((p) => {
+        if (typeof p.lat === 'number') pins.push(pin(p.id, p.lat, p.lon, p.layer === 'then' ? '#d4a574' : '#4ade80', p.href));
       });
       (function apply(n) {
         const B = window.__GaiaOuroBase;

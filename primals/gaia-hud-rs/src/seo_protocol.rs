@@ -74,7 +74,7 @@ pub fn sitemap(host: &str, repo: &Path) -> String {
         ("https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION", "0.8"),
         ("https://kevin.primals.eco/", "0.8"),
         ("https://water.primals.eco/", "0.7"),
-        ("https://wiki.primals.eco/", "0.7"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/cards", "0.7"),
+        ("https://wiki.primals.eco/", "0.7"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://tuebor.primals.eco/", "0.9"),
         ("https://anderson.primals.eco/", "0.7"),
         ("https://nestgate.io/", "0.9"),
         ("https://nestgate.io/rss", "0.6"),
