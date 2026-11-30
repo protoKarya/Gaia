@@ -146,6 +146,7 @@
       if (state.earth.lakes) drawPolySet(state.earth.lakes, 'rgba(56, 189, 248, 0.45)', 'rgba(7, 16, 28, 0.75)', 0.7);
       ctx.restore();
     }
+    if (W.GaiaTriLock) W.GaiaTriLock.paintGlobe(ctx, cx, cy, innerR);
 
     // Equator (0°) dashed gold circle
     ctx.save();
@@ -352,6 +353,7 @@
     ctx.clip();
     var liveMap = W.GaiaNoaaReality && W.GaiaNoaaReality.paintMerc(ctx, rect, projectMercator);
     if (W.GaiaProtistMesh) W.GaiaProtistMesh.paintMerc(ctx, rect, projectMercator);
+    if (W.GaiaTriLock) W.GaiaTriLock.paintMerc(ctx, rect, projectMercator);
 
     // 1. Conformal Mercator Graticule (Meridians every 30°, Parallels at ±60°, ±45°, ±30°, ±15°, 0°)
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';

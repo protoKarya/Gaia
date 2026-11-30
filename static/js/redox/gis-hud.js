@@ -31,7 +31,8 @@
       });
     }
     B.state.skyBodies = bodies;
-    B.state.gisPins = GIS.concat([SURF]);
+    const keep = (B.state.gisPins || []).filter((p) => p && p.id && !GIS.some((g) => g.id === p.id) && p.id !== 'SURFACE');
+    B.state.gisPins = GIS.concat([SURF], keep);
     const moon = document.getElementById('sn-gis-moon');
     if (moon) moon.textContent = '☾ ' + Math.round((sm.lit || 0) * 100) + '% lit · sun shadow ' + ll(sm.sun.lat, sm.sun.lon);
   }
@@ -56,8 +57,9 @@
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <button class="grx-vbtn" data-gis="world">🌍 world</button>
-        <button class="grx-vbtn" data-gis="tri">△ north</button>
-        <button class="grx-vbtn active" data-gis="syd">★ SYD live</button>
+        <button class="grx-vbtn" data-gis="inner">△ inner</button>
+        <button class="grx-vbtn" data-gis="outer">△ outer</button>
+        <button class="grx-vbtn" data-gis="syd">★ SYD live</button>
         <button class="grx-vbtn" data-gis="surf">◆ crust</button>
         <button class="grx-vbtn" data-gis="va">VA</button>
         <button class="grx-vbtn" data-gis="fsn">FSN</button>
@@ -81,7 +83,7 @@ html[data-fold=open] #hud-klein-split{display:grid;grid-template-columns:1fr 12p
       const g = document.createElement('script'); g.src = '/static/js/redox/mercator-globe.js?v=' + (window.GAIA_MESH_V || Date.now()); document.head.appendChild(g);
     }
     bar(); skyTick(); setInterval(skyTick, 8000);
-    setTimeout(() => zoomGis('world'), 280);
+    setTimeout(() => zoomGis('inner'), 280);
     fetch('/api/gis/cloud', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
       const cov = d.coverage || {}; const pill = document.getElementById('sn-gis-cov');
       if (pill) pill.textContent = `${cov.sphere_pct || 8.2}% live · NEXT ${cov.place_next || 'SYD'} · south ${cov.south_pct || 0}%`;
