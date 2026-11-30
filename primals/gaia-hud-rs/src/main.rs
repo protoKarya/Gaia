@@ -17,7 +17,7 @@ mod gis_gps_anchor;
 mod gpu_thermal; mod hubble_nadir;
 mod http_srv;
 mod hypothesis_lab;
-mod json_min; mod librarian_roll;
+mod json_min; mod librarian_roll; mod book_dewey;
 mod living_organs;
 mod living_shells;
 mod litho_desks;

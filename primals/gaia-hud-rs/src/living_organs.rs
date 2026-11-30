@@ -11,7 +11,8 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         if host.ends_with("nestgate.io") && !host.starts_with("hud.") { return "nestgate".into(); }
         return match host.split('.').next().unwrap_or("senses") {
             "www" => "primals".into(), "questions" => "hypothesis".into(), "kevin" => "me".into(),
-            "gallery" | "art" => "paintings".into(), "library" => "alexandria".into(),
+            "gallery" | "art" => "paintings".into(), "library" | "lexicon" => "alexandria".into(),
+            "book" | "catalog" => "catalog".into(),
             "spore" | "print" | "footprint" => "sporeprint".into(),
             "evidence" | "cashforkids" => "detroit".into(),
             lab => lab.to_string(),
@@ -23,7 +24,8 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
     match raw_slug {
         "senses" | "hud" | "gis" | "globe" | "sphere" | "earth" | "senses-globe" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "outer" | "klein-face" | "orrery" | "neural" | "maze" | "talos" | "minotaur" | "labyrinth" | "bingo-maze" | "chromatic" | "lan-map" | "wifi" | "wifi-radar" | "radar" | "nestgate" | "nest" | "pi" | "gate" | "pi-body" | "pibody" => "senses".into(),
         "watering-hole" | "entrance" => "water".into(),
-        "library" => "alexandria".into(),
+        "library" | "lexicon" | "book" => "alexandria".into(),
+        "catalog" | "dewey-index" => "catalog".into(),
         "digestion" | "tract" => "digestive-tract".into(),
         "dykema" | "pac-archive" => "dykema-pac-archive".into(),
         "self" => "gaia".into(),
@@ -56,6 +58,9 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     }
     let clean = path.trim_matches('/').trim_end_matches(".html");
     let slug = map_alias(host, clean);
+    if matches!(slug.as_str(), "alexandria" | "glossary" | "catalog" | "dewey" | "library" | "lexicon") {
+        return Some(crate::book_dewey::page(&slug));
+    }
     if let Some(shell) = render_core_shell(&slug) {
         return Some(shell);
     }

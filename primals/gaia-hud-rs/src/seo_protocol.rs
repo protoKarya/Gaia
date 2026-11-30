@@ -27,8 +27,7 @@ pub fn lead(host: &str, path: &str, title: &str, desc: &str) -> String {
 }
 
 pub fn robots(host: &str) -> String {
-    let sm = canon(host, "/sitemap.xml");
-    format!("User-agent: *\nAllow: /\nSitemap: {sm}\nSitemap: https://hud.primals.eco/sitemap.xml\nSitemap: https://primals.eco/sitemap.xml\nSitemap: https://nestgate.io/sitemap.xml\n")
+    format!("User-agent: *\nAllow: /\nSitemap: {}\nSitemap: https://hud.primals.eco/sitemap.xml\nSitemap: https://primals.eco/sitemap.xml\nSitemap: https://nestgate.io/sitemap.xml\n", canon(host, "/sitemap.xml"))
 }
 
 pub fn heart() -> String {
@@ -75,7 +74,7 @@ pub fn sitemap(host: &str, repo: &Path) -> String {
         ("https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION", "0.8"),
         ("https://kevin.primals.eco/", "0.8"),
         ("https://water.primals.eco/", "0.7"),
-        ("https://wiki.primals.eco/", "0.7"),
+        ("https://wiki.primals.eco/", "0.7"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"),
         ("https://anderson.primals.eco/", "0.7"),
         ("https://nestgate.io/", "0.9"),
         ("https://nestgate.io/rss", "0.6"),

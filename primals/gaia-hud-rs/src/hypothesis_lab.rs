@@ -59,5 +59,5 @@ pub fn json(repo: &Path) -> String {
 }
 
 pub fn cogen_self() -> String {
-    "{\"ok\":true,\"organ\":\"cogen\",\"how\":\"lossy is creative · we are our compression artifacts\",\"rotate\":\"oral ⟂ written = i\",\"law\":\"H(D|tense)<H(D|epitope)<H(D|alpha)\",\"oral\":[\"hud\",\"nestgate\",\"water\",\"maze\",\"mesh\"],\"written\":[\"detroit\",\"spore\",\"clutch\",\"anderson\",\"wiki\"],\"i\":[\"me\",\"h1\",\"claim\",\"cogen\",\"membrane\"],\"cogen\":\"https://cogen.primals.eco/LOSSY_IS_CREATIVE\"}".into()
+    "{\"ok\":true,\"organ\":\"cogen\",\"how\":\"lossy is creative · we are our compression artifacts\",\"rotate\":\"oral ⟂ written = i\",\"law\":\"H(D|tense)<H(D|epitope)<H(D|alpha)\",\"oral\":[\"hud\",\"nestgate\",\"water\",\"maze\",\"mesh\"],\"written\":[\"detroit\",\"spore\",\"clutch\",\"anderson\",\"wiki\",\"alexandria\"],\"i\":[\"me\",\"h1\",\"claim\",\"cogen\",\"membrane\"],\"cogen\":\"https://cogen.primals.eco/LOSSY_IS_CREATIVE\"}".into()
 }
