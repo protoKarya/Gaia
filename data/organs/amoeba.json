@@ -1,0 +1,6 @@
+{
+  "title": "AMOEBA · commensal relay",
+  "description": "Love letter to RustDesk. Open key-authenticated relay. protoKarya/amoeba is the gift. Gaia is the passthrough mouth.",
+  "styles": "",
+  "body_inner": "<main class='gaia-shell phi-face'><div class='phi-major' data-phase='2' data-ch='i'><h1>AMOEBA · commensal relay</h1><p class='text-muted'>Each gate is its own local. This mouth is the free passthrough so LAN rustdesk can see again — and so anyone with the key can relay.</p><p>protoKarya/amoeba is the love letter (ZK identity, songBird mesh, single binary). Until that binary is the only mouth, hbbs + hbbr live here as the symbiotic gut lining. Key-authenticated. Not a vendor cloud.</p><ul><li>ID / rendezvous · tcp+udp 21116</li><li>Relay · tcp 21117</li><li>NAT test · tcp 21115</li><li>Host · golgiSydney · same plasmid as hud.primals.eco</li></ul><p><a class='grx-vbtn' href='https://github.com/protoKarya/amoeba'>protoKarya/amoeba ↗</a><a class='grx-vbtn' href='https://hud.primals.eco/cellmembrane'>cellMembrane skin ↗</a><a class='grx-vbtn' href='https://detroit.primals.eco/'>detroit · written</a></p><p class='text-muted'>Server public key is on the VPS at /opt/membrane/rustdesk/id_ed25519.pub. Private key never leaves the membrane. WLAN stays private. Homestead lot stays off this page.</p></div></main>"
+}
