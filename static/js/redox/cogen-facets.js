@@ -1,21 +1,15 @@
-// redox/cogen-facets.js — ALL of self flattened WIDE. oral ⟂ written = i. (<100L)
+// redox/cogen-facets.js — FAMILY sort. Headings match siblings in orgs. (<100L)
 (function () {
   if (window.GaiaCogenFacets) return;
   const BASE = 'https://sporeprint.primals.eco/cogen/';
   const TCOL = { oral: '#4ade80', written: '#d4a574', i: '#c084fc', o: '#4ade80', w: '#d4a574' };
-  const SELF = [
-    ['HUD', 'https://hud.primals.eco/senses', 'oral'], ['nestgate', 'https://nestgate.io/', 'oral'],
-    ['water', 'https://water.primals.eco/', 'oral'], ['maze', 'https://hud.primals.eco/senses#maze', 'oral'],
-    ['mesh', 'https://hud.primals.eco/senses#mesh', 'oral'], ['Cash for Kids', 'https://detroit.primals.eco/', 'written'], ['tuebor', 'https://tuebor.primals.eco/', 'written'],
-    ['spore', 'https://sporeprint.primals.eco/', 'written'], ['clutch', 'https://clutch.primals.eco/', 'written'],
-    ['anderson', 'https://anderson.primals.eco/', 'written'], ['wiki', 'https://wiki.primals.eco/', 'written'],
-    ['ltee', 'https://ltee.primals.eco/', 'written'], ['gorilla', 'https://gorilla.primals.eco/', 'written'],
-    ['alexandria', 'https://hud.primals.eco/alexandria', 'written'], ['glossary', 'https://hud.primals.eco/glossary', 'written'],
-    ['index', 'https://hud.primals.eco/catalog', 'written'], ['museum', 'https://hud.primals.eco/museum', 'written'],
-    ['bestiary', 'https://hud.primals.eco/bestiary', 'written'], ['history', 'https://hud.primals.eco/history', 'written'],
-    ['me', 'https://kevin.primals.eco/', 'i'], ['H₁', 'https://hud.primals.eco/senses#hypothesis', 'i'],
-    ['claim', 'https://sporeprint.primals.eco/hypothesis/', 'i'], ['cogen', BASE + 'LOSSY_IS_CREATIVE', 'i'],
-    ['membrane', 'https://hud.primals.eco/senses#membrane', 'i'], ['signal', 'https://signal.primals.eco/', 'i']
+  const FAM = [
+    { id: 'sporePrint', org: 'protoKarya', ch: 'i', kids: [['spore', 'https://sporeprint.primals.eco/', 'i'], ['cogen', BASE, 'i'], ['hypothesis', 'https://sporeprint.primals.eco/hypothesis/', 'i']] },
+    { id: 'amicusContra', org: 'amicusContra', ch: 'w', kids: [['Cash for Kids', 'https://detroit.primals.eco/', 'w'], ['gorilla', 'https://gorilla.primals.eco/', 'w'], ['clutch', 'https://clutch.primals.eco/', 'w'], ['lansing', 'https://lansing.primals.eco/', 'w']] },
+    { id: 'defendDetroit', org: 'defendDetroit', ch: 'w', kids: [['detroit', 'https://detroit.primals.eco/', 'w'], ['tuebor', 'https://tuebor.primals.eco/', 'w'], ['publicRecord', 'https://detroit.primals.eco/', 'w']] },
+    { id: 'oral', org: 'ecoPrimals', ch: 'o', kids: [['HUD', 'https://hud.primals.eco/senses', 'o'], ['nestgate', 'https://nestgate.io/', 'o'], ['water', 'https://water.primals.eco/', 'o'], ['maze', 'https://hud.primals.eco/senses#maze', 'o'], ['mesh', 'https://hud.primals.eco/senses#mesh', 'o']] },
+    { id: 'ecoPrimals', org: 'ecoPrimals', ch: 'o', kids: [['ecoPrimals', 'https://github.com/ecoPrimals', 'o'], ['wateringHole', 'https://github.com/ecoPrimals/wateringHole', 'o']] },
+    { id: 'springs', org: 'syntheticChemistry', ch: 'o', kids: [['springs', 'https://github.com/syntheticChemistry', 'o']] }
   ];
   const P = [
     ['LOSSY_IS_CREATIVE', 'o'], ['NP_EQUALS_FUN', 'o'], ['DISCONTINUITY_IS_HALTING', 'o'],
@@ -30,26 +24,36 @@
     ['THREE_NESTED_MEMBRANES', 'i']
   ];
   function face() {
-    const h = (location.hostname || '').toLowerCase();
-    if (h.startsWith('detroit.') || h.startsWith('publicrecord.')) return 'detroit';
+    const h = (location.hostname || '').toLowerCase(), p = (location.pathname || '').toLowerCase();
+    if (h.startsWith('detroit') || h.startsWith('publicrecord')) return 'detroit';
+    if (h.startsWith('gorilla') || h.startsWith('clutch') || h.startsWith('lansing')) return 'amicus';
+    if (h.startsWith('tuebor')) return 'tuebor';
     if (h.endsWith('nestgate.io') && h.indexOf('hud.') !== 0) return 'nestgate';
-    if (h.startsWith('cogen.')) return 'cogen';
-    if (h.startsWith('spore')) return 'spore';
-    if (h.startsWith('hypothesis.')) return 'hypothesis';
+    if (h.startsWith('cogen') || p.indexOf('/cogen') === 0) return 'cogen';
+    if (h.startsWith('hypothesis') || p.indexOf('/hypothesis') === 0) return 'hypothesis';
+    if (h.startsWith('spore') || p.indexOf('/sporeprint') === 0) return 'spore';
     return 'hud';
+  }
+  function famOf(who) {
+    if (who === 'cogen' || who === 'hypothesis' || who === 'spore') return 'sporePrint';
+    if (who === 'detroit' || who === 'amicus') return 'amicusContra';
+    if (who === 'tuebor') return 'defendDetroit';
+    return 'oral';
   }
   function chip(href, lab, ch) {
     const c = TCOL[ch] || TCOL.i;
     return `<a class="grx-vbtn" href="${href}" style="border-color:${c};color:${c}">${lab}</a>`;
   }
   function wide(list, hrefFn, labFn, chIdx, title) {
-    return `<nav class="sn-self-wide"><b>${title}</b>${list.map((r) => chip(hrefFn(r), labFn(r), r[chIdx])).join('')}<span class="sn-pill">oral ⟂ written = i</span></nav>`;
+    return `<nav class="sn-self-wide"><b>${title}</b>${list.map((r) => chip(hrefFn(r), labFn(r), r[chIdx])).join('')}</nav>`;
   }
   function mount(el, mode) {
     if (!el) return;
-    const who = face();
-    const self = wide(SELF, (r) => r[1], (r) => r[0], 2, 'SELF · ' + who);
+    const mine = famOf(face());
+    const fam = FAM.find((f) => f.id === mine) || FAM[0];
+    const rest = FAM.filter((f) => f.id !== mine).map((f) => chip('https://github.com/' + f.org, 'FAMILY · ' + f.id, f.ch)).join('');
     const papers = wide(P, (r) => BASE + r[0], (r) => r[0].replace(/_/g, ' ').slice(0, 22), 1, 'coGen · 27');
+    const self = wide(fam.kids, (r) => r[1], (r) => r[0], 2, 'FAMILY · ' + fam.id + ' · here') + `<nav class="sn-self-wide"><b>orgs</b>${rest}</nav>`;
     el.innerHTML = mode === 'self' ? self : self + papers;
   }
   function pin() {
@@ -64,6 +68,6 @@
     const papers = document.getElementById('sn-cogen-facets');
     if (papers && face() !== 'detroit') mount(papers);
   }
-  window.GaiaCogenFacets = { mount, face, SELF, papers: P, pin };
+  window.GaiaCogenFacets = { mount, face, famOf, FAM, papers: P, pin };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pin); else pin();
 })();

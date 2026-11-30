@@ -47,6 +47,16 @@
     const m = await fetch('/api/museum', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ bestiary: [] }));
     const extra = (m.bestiary || []).map((b) => ({ term: b.id, def: `${b.animal || b.role} · ${b.habitat || ''} · ${b.how || b.role}`, href: b.walk || '/bestiary' }));
     d.glossary = (d.glossary || []).concat(extra);
+    const o = await fetch('/api/family', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ families: [] }));
+    const here = (window.GaiaCogenFacets && window.GaiaCogenFacets.famOf) ? window.GaiaCogenFacets.famOf(window.GaiaCogenFacets.face()) : '';
+    const famEl = document.getElementById('sn-family');
+    if (famEl) {
+      famEl.innerHTML = (o.families || []).map(function (f) {
+        const on = f.id === here ? ' · here' : '';
+        const kids = (f.siblings || []).map((s) => `<a href="${s.href}">${s.name}</a>`).join('');
+        return `<b>FAMILY · ${f.id}${on}</b><a href="${f.href}">${f.org} ↗</a>${kids}`;
+      }).join('');
+    }
     const edge = document.getElementById('sn-edge');
     if (edge) {
       const faces = (d.faces || []).slice().sort((a, b) => String(a.name).localeCompare(b.name));

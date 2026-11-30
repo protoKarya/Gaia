@@ -56,7 +56,7 @@ pub fn dispatch_api(
         ("GET", "/api/qr/svg") => Some((SVG, render_chromatic_qr_svg(&qp("room").unwrap_or_else(|| "house".into()), qf("x", 0.36)))),
         ("GET", "/api/rain" | "/api/thymus/surface") => Some((JSON, build_rain_json(qp("since").and_then(|s| s.parse().ok()).unwrap_or(0)))),
         ("GET", "/api/gate-mesh") => Some((JSON, build_gate_mesh_json(repo))),
-        ("GET", "/api/orgs" | "/api/bone" | "/api/primals/org" | "/api/pocketbook") => Some((JSON, build_org_bone_json(repo))),
+        ("GET", "/api/orgs" | "/api/bone" | "/api/primals/org" | "/api/pocketbook" | "/api/family" | "/api/siblings") => Some((JSON, build_org_bone_json(repo))),
         ("GET", "/api/lithospore" | "/api/desks" | "/api/gis/desks") => Some((JSON, build_litho_desks_json(repo))),
         ("GET", "/api/gis/anchor" | "/api/gis/cloud") => Some((JSON, build_gis_anchor_json(repo))),
         ("GET", "/api/pi" | "/api/tube" | "/api/senses/globe") => Some((JSON, build_pi_senses_json(repo))),

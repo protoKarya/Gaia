@@ -81,6 +81,14 @@
       ]
     }
   },
+  "families": [
+    {"id":"sporePrint","org":"protoKarya","href":"https://github.com/protoKarya","hold":"academic · creative · immortal","siblings":[{"name":"sporePrint","href":"https://sporeprint.primals.eco/"},{"name":"coGen","href":"https://sporeprint.primals.eco/cogen/"},{"name":"hypothesis","href":"https://sporeprint.primals.eco/hypothesis/"}]},
+    {"id":"amicusContra","org":"amicusContra","href":"https://github.com/amicusContra","hold":"detroit is a focus · not the library","siblings":[{"name":"detroit","href":"https://detroit.primals.eco/"},{"name":"gorilla","href":"https://gorilla.primals.eco/"},{"name":"clutch","href":"https://clutch.primals.eco/"},{"name":"lansing","href":"https://lansing.primals.eco/"}]},
+    {"id":"defendDetroit","org":"defendDetroit","href":"https://github.com/defendDetroit","hold":"locale + buckler + record","siblings":[{"name":"detroit","href":"https://detroit.primals.eco/"},{"name":"tuebor","href":"https://tuebor.primals.eco/"},{"name":"publicRecord","href":"https://detroit.primals.eco/"}]},
+    {"id":"oral","org":"ecoPrimals","href":"https://github.com/ecoPrimals","hold":"leaky live channel","siblings":[{"name":"HUD","href":"https://hud.primals.eco/senses"},{"name":"nestgate","href":"https://nestgate.io/"},{"name":"water","href":"https://water.primals.eco/"},{"name":"maze","href":"https://hud.primals.eco/senses#maze"},{"name":"mesh","href":"https://hud.primals.eco/senses#mesh"}]},
+    {"id":"ecoPrimals","org":"ecoPrimals","href":"https://github.com/ecoPrimals","hold":"rust core · 15 primals","siblings":[{"name":"HUD","href":"https://hud.primals.eco/senses"},{"name":"nestgate","href":"https://nestgate.io/"},{"name":"wateringHole","href":"https://github.com/ecoPrimals/wateringHole"}]},
+    {"id":"springs","org":"syntheticChemistry","href":"https://github.com/syntheticChemistry","hold":"the Springs","siblings":[{"name":"springs","href":"https://github.com/syntheticChemistry"}]}
+  ],
   "faces": {
     "cis": { "host": "hud.primals.eco", "role": "human HUD · metagame of the crossing" },
     "trans": { "host": "nestgate.io", "role": "Klein tube · organism body · not the HUD" },

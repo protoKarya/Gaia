@@ -48,10 +48,19 @@
     const el = document.getElementById(id);
     if (yes) fn(el, d); else if (el) el.remove();
   }
+  function family(el, o) {
+    const rows = (o.families || []).map(function (f) {
+      const kids = (f.siblings || []).map((s) => chip(s.href, s.name, '300')).join('');
+      return `<section class="sn-self-wide"><b>FAMILY · ${f.id}</b><a class="grx-vbtn" href="${f.href}">${f.org} ↗</a><span class="sn-pill">${f.hold || ''}</span>${kids}</section>`;
+    }).join('');
+    box(el, 'FAMILY · headings match siblings in orgs', '#d4a574', rows || '<div class="sn-kv">empty</div>');
+  }
   async function boot() {
     const d = await fetch('/api/museum', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ halls: [], cards: [], bestiary: [], campus: [], footprint: {} }));
+    const o = await fetch('/api/family', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ families: [] }));
     const focus = ((document.querySelector('main[data-hall]') || {}).dataset || {}).hall || 'all';
     const all = focus === 'all';
+    keep('sn-family', all || focus === 'family' || focus === 'bestiary' || focus === 'museum', function (el) { family(el, o); }, d);
     keep('sn-halls', all || focus === 'museum', halls, d);
     keep('sn-kings', all || focus === 'bestiary' || focus === 'museum', kings, d);
     keep('sn-cards', all || focus === 'cards', cards, d);

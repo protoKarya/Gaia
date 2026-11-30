@@ -62,7 +62,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     if matches!(slug.as_str(), "alexandria" | "glossary" | "catalog" | "dewey" | "library" | "lexicon") {
         return Some(crate::book_dewey::page(&slug));
     }
-    if matches!(slug.as_str(), "museum" | "cards" | "bestiary" | "campus" | "inner" | "outer") {
+    if matches!(slug.as_str(), "museum" | "cards" | "bestiary" | "campus" | "inner" | "outer" | "family" | "siblings" | "orgs") {
         return Some(crate::museum_hall::page(&slug));
     }
     if matches!(slug.as_str(), "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "anchors") {
