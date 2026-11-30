@@ -17,10 +17,11 @@
   "wildcard": "orange A to golgiSydney :80. Leftover rooms drink the same plasmid. Homestead is not origin.",
   "not": ["homestead LAN", "homestead WAN GIS", "kevin-wallet-edge intercept"],
   "nestgate": "TRANS tube · own host · never HUD chrome · origin golgiSydney :80 · gossip HUD ↗",
-  "later_faces": ["golgiBody", "golgiHetzner", "golgiVultrAtl", "golgiVultr"],
+  "later_faces": ["golgiBody", "golgiVultrAtl", "golgiVultr"],
   "later_when": "same gaia-hud + dromedary :80 plasmid on each face, then extra A records. No round-robin onto empty boxes.",
+  "faces_with_plasmid": ["golgiSydney", "golgiHetzner"],
   "beat": "long-form Cache-Control stale-if-error=86400 so Cloudflare holds the last good page while origin restarts. HUD GIS stays no-store. Faces without plasmid are not origins.",
   "homestead": "LAN thymus. Never a Cloudflare origin.",
   "handle": "cf.dns",
-  "state": "live · every A in primals.eco orange to golgiSydney :80 · SSL flexible · hire unblocked"
+  "state": "live · orange A to golgiSydney + golgiHetzner :80 · SSL flexible · VA ATL NRT wait admit"
 }
