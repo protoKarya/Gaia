@@ -53,7 +53,7 @@ pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'
         "/api/wateringhole" | "/api/watering-hole" => Some((JSON, crate::watering_hole::build_watering_hole_json(repo))),
         "/api/graph.json" | "/graph.json" | "/api/graph" | "/api/clutch" => Some((JSON, crate::clutch_graph::json(repo))),
         "/api/gis/reality" | "/api/noaa" | "/api/nesdis" => Some((JSON, crate::noaa_reality::json())),
-        "/api/gis/mesh" | "/api/footprint" | "/api/tideglass" => Some((JSON, crate::protist_mesh::json())),
+        "/api/gis/mesh" | "/api/footprint" | "/api/tideglass" | "/api/gis/local" | "/api/gates" => Some((JSON, crate::protist_mesh::json(repo))),
         "/api/hypothesis" | "/api/h1" | "/hypothesis.json" => Some((JSON, crate::hypothesis_lab::json(repo))),
         "/api/cogen" | "/cogen.json" => Some((JSON, crate::hypothesis_lab::cogen_self())),
         "/api/dewey" | "/api/glossary" | "/api/index" | "/api/alexandria" | "/dewey.json" | "/api/catalogue" => Some((JSON, crate::book_dewey::json(repo))),

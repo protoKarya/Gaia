@@ -4,7 +4,11 @@
   let mesh = null;
   function pinsOf(m) {
     const out = [];
-    ((m.footprint && m.footprint.prints) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'outer' ? '#fde047' : p.kind === 'watering' ? '#22d3ee' : '#38bdf8', href: p.href }); });
+    ((m.footprint && m.footprint.prints) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'outer' ? '#fde047' : p.kind === 'watering' ? '#22d3ee' : '#38bdf8', href: p.href, zoom: p.zoom }); });
+    (((m.locals && m.locals.gates) || []).concat((m.locals && m.locals.known) || [])).forEach(function (g) {
+      if (g.painted === false || typeof g.lat !== 'number') return;
+      out.push({ id: g.id, lat: g.lat, lon: g.lon, col: g.ring === 'wan' ? '#fde047' : '#38bdf8', href: '/inner', zoom: g.zoom });
+    });
     ((m.tideglass && m.tideglass.pins) || []).forEach(function (p) { out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#c084fc', href: p.href }); });
     ((m.footprint && m.footprint.anchors) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'written' ? '#d4a574' : '#4ade80', href: p.href }); });
     return out;
@@ -30,7 +34,7 @@
     const src = ((mesh.footprint && mesh.footprint.sources) || []).map(function (s) { return '<span class="sn-pill">' + s.name + '</span>'; }).join('');
     const mods = ((mesh.tideglass && mesh.tideglass.modules) || []).map(function (s) { return '<span class="sn-pill">' + s.label + '</span>'; }).join('');
     el.innerHTML = '<div class="sn-box" style="border-color:#38bdf8"><h3><span>⬡ SHARED SYSTEM · land-sign · gene-sign · WLAN private</span><span class="sn-pill">gossip · never iframe</span></h3>\
-      <div class="sn-kv">inner = local crust + public MSU campus. outer = WAN NOAA + VPS. WLAN stays off the public map.</div>\
+      <div class="sn-kv">each gate is its own local. inner maps LAN (private) ⟂ WAN. footPrint maps those locals onto reality. WLAN stays off the public map.</div>\
       <div class="sn-kv"><b style="color:#38bdf8">INNER</b> <a class="grx-vbtn" href="/inner">museum inner ↗</a> <b style="color:#fde047">OUTER</b> <a class="grx-vbtn" href="/outer">museum outer ↗</a> ' + src + '</div>\
       <div class="sn-kv"><b style="color:#c084fc">tideGlass SIGN</b> ' + mods + ' <a class="grx-vbtn" href="https://tideglass.primals.eco/" target="_blank" rel="noopener">tideGlass ↗</a></div>\
       <div class="sn-kv" style="color:#94a3b8">WLAN · chromatic GIS · wifi radar · vis=lan · not painted</div></div>';

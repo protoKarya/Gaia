@@ -38,11 +38,14 @@
   function prints(el, d) {
     const f = d.footprint || {};
     const inn = f.inner || {}; const out = f.outer || {};
-    box(el, 'FOOTPRINT · inner crust ⟂ outer WAN', '#38bdf8', `<nav class="sn-self-wide">\
-<a class="grx-vbtn" href="/inner">INNER · ${inn.role || 'local crust'}</a>\
+    const gates = ((window.__gaiaLocals && window.__gaiaLocals.gates) || []).map(function (g) {
+      return g.painted === false ? `<span class="sn-pill">${g.id} · lan</span>` : `<a class="grx-vbtn" href="/senses#mesh">${g.id} · ${g.local || g.ring}</a>`;
+    }).join('');
+    box(el, 'FOOTPRINT · each gate is its own local', '#38bdf8', `<nav class="sn-self-wide">\
+<a class="grx-vbtn" href="/inner">INNER · ${inn.role || 'this gate'}</a>\
 <a class="grx-vbtn" href="/outer">OUTER · ${out.role || 'WAN GIS'}</a>\
-<a class="grx-vbtn" href="/senses#mesh">GIS mesh ↗</a></nav>\
-<div class="sn-kv">inner lives ${inn.lives || 'local'} · outer lives ${out.lives || 'HUD'} · they gossip · never iframe</div>`);
+<a class="grx-vbtn" href="/senses#mesh">GIS mesh ↗</a>${gates}</nav>\
+<div class="sn-kv">inner maps LAN (private) ⟂ WAN · footPrint maps those locals onto reality · never iframe</div>`);
   }
   function keep(id, yes, fn, d) {
     const el = document.getElementById(id);
@@ -61,6 +64,8 @@
     const seen = {};
     d.bestiary = (d.bestiary || []).concat(alex.bestiary || []).filter(function (b) { if (seen[b.id]) return false; seen[b.id] = 1; return true; });
     const o = await fetch('/api/family', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ families: [] }));
+    const loc = await fetch('/api/gis/local', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
+    window.__gaiaLocals = loc.locals || loc;
     const focus = ((document.querySelector('main[data-hall]') || {}).dataset || {}).hall || 'all';
     const all = focus === 'all';
     keep('sn-family', all || focus === 'family' || focus === 'bestiary' || focus === 'museum', function (el) { family(el, o); }, d);

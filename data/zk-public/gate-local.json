@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "law": "each gate is its own local. inner maps LAN (private) ⟂ WAN (public). footPrint maps those locals onto reality. WLAN never painted. Never dump homestead lot or LAN.",
+  "eastgate_pattern": "footPrint manifest registry. A locality pack. Map defaults at THAT gate. Other gates extend without editing the pack. gardens/proto/footPrint.",
+  "footprint": {
+    "mouth": "https://hud.primals.eco/inner",
+    "lives": "gardens/proto/footPrint",
+    "maps_to": "reality · OSM · FEMA · USGS · Michigan GIS · NOAA outer"
+  },
+  "known": [
+    { "id": "msu-campus", "name": "MSU Campus", "lat": 42.7249, "lon": -84.4815, "zoom": 17, "painted": true },
+    { "id": "el-downtown", "name": "Downtown East Lansing", "lat": 42.7369, "lon": -84.4838, "zoom": 16, "painted": true },
+    { "id": "red-cedar", "name": "Red Cedar", "lat": 42.7271, "lon": -84.4747, "zoom": 17, "painted": true },
+    { "id": "john-bean", "name": "John Bean Building", "lat": 42.7184, "lon": -84.5440, "zoom": 16, "painted": true }
+  ],
+  "gates": [
+    { "id": "northGate", "ring": "inner", "role": "amoeba desk", "local": "SURFACE NULL · crust", "lat": 42.6890292, "lon": -84.5431238, "zoom": 12, "painted": true, "maps": "inner crust → public campus → WAN VPS" },
+    { "id": "eastGate", "ring": "lan", "role": "forge · local GIS", "local": "footPrint planner", "painted": false, "note": "vis=lan · property planner stays on that gate · public known locations gossip" },
+    { "id": "polaris", "ring": "lan", "role": "ingress", "painted": false },
+    { "id": "golgiSydney", "ring": "wan", "role": "plasmid origin", "local": "Sydney", "lat": -33.8688, "lon": 151.2093, "zoom": 5, "painted": true },
+    { "id": "golgiHetzner", "ring": "wan", "role": "plasmid origin", "local": "Falkenstein", "lat": 50.476, "lon": 12.370, "zoom": 5, "painted": true },
+    { "id": "golgiBody", "ring": "wan", "role": "periplasm", "local": "Virginia", "lat": 38.748, "lon": -77.675, "zoom": 5, "painted": true },
+    { "id": "golgiVultrAtl", "ring": "wan", "role": "periplasm", "local": "Atlanta", "lat": 33.749, "lon": -84.388, "zoom": 5, "painted": true },
+    { "id": "golgiVultr", "ring": "wan", "role": "periplasm", "local": "Tokyo", "lat": 35.676, "lon": 139.650, "zoom": 5, "painted": true }
+  ]
+}

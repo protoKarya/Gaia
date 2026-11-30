@@ -61,7 +61,7 @@
     el = document.createElement('div'); el.id = 'sn-gis-hud'; el.className = 'sn-box';
     el.style.cssText = 'margin:8px 0;border-color:#fde047';
     el.innerHTML = `<h3><span>⊞ GIS FACE · LAT/LON · moon+sun shadow</span><span class="sn-pill" id="sn-gis-cov">5 live · SYD south</span></h3>
-      <div class="sn-kv">inner crust = MSU campus catalogued · outer = WAN NOAA · WLAN private · <a href="/museum">museum ↗</a></div>
+      <div class="sn-kv">each gate is its own local · inner maps LAN⟂WAN · footPrint → reality · <a href="/inner">inner ↗</a></div>
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="history">THEN</button><button class="grx-vbtn" data-gis="inner">NOW campus</button><button class="grx-vbtn" data-gis="skellig">Skellig</button><button class="grx-vbtn" data-gis="ptolemy">Ptolemy</button><button class="grx-vbtn" data-gis="rapanui">Rapa Nui</button>
