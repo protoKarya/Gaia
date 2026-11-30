@@ -14,8 +14,9 @@ pub fn lead(host: &str, path: &str, title: &str, desc: &str) -> String {
     let url = canon(host, path);
     let d = if desc.is_empty() { title } else { desc };
     let nest = host.contains("nestgate");
-    let site = if nest { "nestgate.io" } else { "primals.eco" };
-    let home = if nest { "https://nestgate.io/" } else { "https://primals.eco/" };
+    let one = !nest && (host == "primal.eco" || host.ends_with(".primal.eco"));
+    let site = if nest { "nestgate.io" } else if one { "primal.eco" } else { "primals.eco" };
+    let home = format!("https://{site}/");
     format!(
         "<link rel='canonical' href='{url}'>\
 <meta name='robots' content='index,follow,max-image-preview:large'>\
@@ -67,8 +68,8 @@ pub fn sitemap(host: &str, repo: &Path) -> String {
     let mut out = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
     let urls: &[(&str, &str)] = if h == "hud.nestgate.io" {
         &[("https://hud.nestgate.io/", "1.0"), ("https://hud.nestgate.io/rss", "0.9")]
-    } else if h == "gaia.nestgate.io" {
-        &[("https://gaia.nestgate.io/", "1.0")]
+    } else if h == "gaia.nestgate.io" { &[("https://gaia.nestgate.io/", "1.0")]
+    } else if h == "primal.eco" || h.ends_with(".primal.eco") { &[("https://primal.eco/", "1.0")]
     } else if h.ends_with("nestgate.io") {
         &[("https://nestgate.io/", "1.0"), ("https://nestgate.io/rss", "0.8")]
     } else if h.starts_with("detroit") || h.starts_with("publicrecord") || h.starts_with("clutch") {
@@ -77,7 +78,7 @@ pub fn sitemap(host: &str, repo: &Path) -> String {
     } else if h.starts_with("spore") || h.starts_with("cogen") || h.starts_with("hypothesis") {
         &[("https://sporeprint.primals.eco/", "1.0"), ("https://sporeprint.primals.eco/hypothesis/", "0.9"), ("https://sporeprint.primals.eco/cogen/", "0.9"), ("https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE", "0.8"), ("https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION", "0.8")]
     } else {
-        &[("https://hud.primals.eco/", "1.0"), ("https://hud.primals.eco/senses", "0.9"), ("https://gaia.primals.eco/", "0.8"), ("https://primals.eco/", "1.0"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://hud.primals.eco/cellmembrane", "0.8"), ("https://hud.primals.eco/amoeba", "0.7"), ("https://kevin.primals.eco/", "0.8"), ("https://water.primals.eco/", "0.7"), ("https://wiki.primals.eco/", "0.7"), ("https://anderson.primals.eco/", "0.7"), ("https://gorilla.primals.eco/", "0.7")]
+        &[("https://hud.primals.eco/senses", "1.0"), ("https://primals.eco/", "1.0"), ("https://gaia.primals.eco/", "0.8"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://hud.primals.eco/cellmembrane", "0.8"), ("https://hud.primals.eco/amoeba", "0.7"), ("https://kevin.primals.eco/", "0.8"), ("https://water.primals.eco/", "0.7"), ("https://wiki.primals.eco/", "0.7"), ("https://anderson.primals.eco/", "0.7"), ("https://gorilla.primals.eco/", "0.7")]
     };
     for (u, p) in urls { out.push_str(&loc(u, p)); }
     out.push_str(&loc(&canon(h, "/"), "0.8"));

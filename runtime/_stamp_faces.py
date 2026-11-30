@@ -9,8 +9,10 @@ def get(path, host):
     except Exception as e:
         return 0, str(e)
 checks = [
-    ('hud.primals.eco', '/', 'zenith'),
+    ('hud.primals.eco', '/', 'GIS'),
     ('hud.primals.eco', '/senses', 'GIS'),
+    ('primal.eco', '/', 'GAIA@HOME'),
+    ('primal.eco', '/me', 'origin'),
     ('hud.nestgate.io', '/', 'RSS SPINE'),
     ('gaia.nestgate.io', '/', 'VITRUVIAN'),
     ('gaia.primals.eco', '/', 'VITRUVIAN'),

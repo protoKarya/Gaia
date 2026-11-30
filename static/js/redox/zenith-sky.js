@@ -5,12 +5,13 @@
   function paintSeti(el, sky) {
     if (!el) return;
     const s = sky || {};
-    el.innerHTML = '<b>TEAMMATE</b><p class="sn-kv">SETI@home listens. Gaia tracks. Same sky. The lot is never painted.</p>'
+    const origin = document.documentElement.dataset.origin || 'one';
+    el.innerHTML = '<b>GAIA@HOME</b><p class="sn-kv">SETI@home listens. Gaia@home hosts. This origin novel is <b>' + origin + '</b>.</p>'
       + '<p class="sn-kv">' + PLACE.name + '</p>'
       + '<p class="sn-kv">sun alt ' + (s.sunAlt || '—') + ' · moon alt ' + (s.moonAlt || '—') + '</p>'
       + (s.bodies ? '<p class="sn-kv">wanderers ' + s.bodies + '</p>' : '')
       + '<a class="grx-vbtn" href="https://setiathome.berkeley.edu/" rel="noopener">SETI@home ↗</a>'
-      + '<a class="grx-vbtn" href="/senses">look down · GIS</a>';
+      + '<a class="grx-vbtn" href="https://hud.primals.eco/senses">look in · HUD</a>';
   }
   function look() {
     const cv = document.getElementById('sn-zenith');
