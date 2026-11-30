@@ -65,11 +65,12 @@ pub fn page(slug: &str) -> String {
     let v = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() / 20).unwrap_or(76);
     let seo = crate::seo_protocol::lead("hud.primals.eco", "/history", "History GIS · Skellig · Ptolemy · Rapa Nui · footPrint", "THEN and NOW on the same globe. Ptolemy was the first GIS. NOAA is reality now.");
     let focus = match slug { "ptolemy" => "ptolemy", "skellig" | "skellige" => "skellig", "rapanui" => "rapanui", "anchors" => "all", _ => "all" };
-    format!("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>History GIS · {focus}</title>{seo}<link rel='stylesheet' href='/static/css/gaia-unify.css?v={v}'></head>\
-<body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell' data-era='{focus}'>\
-<h1>THEN ⟂ NOW · one globe</h1>\
+    format!("<!DOCTYPE html><html lang='en' data-phi='1'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>History GIS · {focus}</title>{seo}<link rel='stylesheet' href='/static/css/gaia-unify.css?v={v}'></head>\
+<body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell phi-face' data-era='{focus}'>\
+<div class='phi-major'><h1>THEN ⟂ NOW · one globe</h1>\
 <p class='text-muted'>Skellig is the Atlantic prism. Ptolemy is the first GIS. Rapa Nui watches inward. footPrint is the land-sign of now. NOAA is the residual of Terra. WLAN stays private.</p>\
 <nav class='sn-self-wide'><b>click brings · ↗ walks</b><a class='grx-vbtn' href='/history'>all</a><a class='grx-vbtn' href='/senses#mesh'>GIS ↗</a><a class='grx-vbtn' href='https://detroit.primals.eco/'>Cash for Kids ↗</a></nav>\
-<div id='sn-then'></div><div id='sn-now'></div></main>\
-<script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/history-atlas.js?v={v}'></script></body></html>")
+<div id='sn-then'></div><div id='sn-now'></div></div>\
+<aside class='phi-minor' id='sn-edge'><b>BROWSE</b><div id='sn-nest'></div><div id='sn-catalog'></div><div id='sn-glossary'></div></aside></main>\
+<script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/history-atlas.js?v={v}'></script><script src='/static/js/redox/alexandria-book.js?v={v}'></script></body></html>")
 }

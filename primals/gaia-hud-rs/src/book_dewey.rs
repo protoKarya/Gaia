@@ -83,11 +83,12 @@ pub fn page(slug: &str) -> String {
     let v = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() / 20).unwrap_or(74);
     let seo = crate::seo_protocol::lead("hud.primals.eco", "/alexandria", "Alexandria · glossary · index · Dewey", "The book of sites. Dewey is the shape. Out and back.");
     let focus = match slug { "glossary" | "lexicon" => "glossary", "catalog" | "index" => "index", "dewey" => "dewey", _ => "all" };
-    format!("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Alexandria · {focus}</title>{seo}<link rel='stylesheet' href='/static/css/gaia-unify.css?v={v}'></head>\
-<body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell' data-book='{focus}'>\
-<h1>Alexandria · the book of sites</h1>\
+    format!("<!DOCTYPE html><html lang='en' data-phi='1'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Alexandria · {focus}</title>{seo}<link rel='stylesheet' href='/static/css/gaia-unify.css?v={v}'></head>\
+<body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell phi-face' data-book='{focus}'>\
+<div class='phi-major'><h1>Alexandria · the book of sites</h1>\
 <p class='text-muted'>Dewey is the shape. Glossary is the epitope. Index is location. Bestiary is the animal. Walk 000 out to 900 and back.</p>\
-<nav class='sn-self-wide'><b>000</b><a class='grx-vbtn' href='/alexandria'>library</a><a class='grx-vbtn' href='/glossary'>glossary</a><a class='grx-vbtn' href='/catalog'>index</a><a class='grx-vbtn' href='/bestiary'>bestiary</a><a class='grx-vbtn' href='/dewey'>dewey</a></nav>\
-<div id='sn-dewey'></div><div id='sn-glossary'></div><div id='sn-catalog'></div><div id='sn-beasts'></div></main>\
+<nav class='sn-self-wide'><b>000</b><a class='grx-vbtn' href='/alexandria'>library</a><a class='grx-vbtn' href='/glossary'>glossary</a><a class='grx-vbtn' href='/catalog'>index</a><a class='grx-vbtn' href='/bestiary'>bestiary</a></nav>\
+<div id='sn-dewey'></div><div id='sn-beasts'></div></div>\
+<aside class='phi-minor' id='sn-edge'><b>BROWSE</b><div id='sn-catalog'></div><div id='sn-glossary'></div></aside></main>\
 <script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/alexandria-book.js?v={v}'></script></body></html>")
 }

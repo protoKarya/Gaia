@@ -38,11 +38,25 @@
       <div class="sn-kv">bearDog in the mountains. songBird in the forest. How-to is the future walk.</div>\
       <nav class="sn-self-wide">${links}</nav></div>`;
   }
+  function edgeList(el, title, items) {
+    if (!el) return;
+    el.innerHTML = '<b>' + title + '</b>' + items.join('');
+  }
   async function boot() {
     const d = await fetch('/api/dewey', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ classes: [], faces: [], glossary: [] }));
     const m = await fetch('/api/museum', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ bestiary: [] }));
     const extra = (m.bestiary || []).map((b) => ({ term: b.id, def: `${b.animal || b.role} · ${b.habitat || ''} · ${b.how || b.role}`, href: b.walk || '/bestiary' }));
     d.glossary = (d.glossary || []).concat(extra);
+    const edge = document.getElementById('sn-edge');
+    if (edge) {
+      const faces = (d.faces || []).slice().sort((a, b) => String(a.name).localeCompare(b.name));
+      const terms = (d.glossary || []).slice().sort((a, b) => String(a.term).localeCompare(b.term));
+      edgeList(document.getElementById('sn-catalog'), 'INDEX', faces.map((f) => `<a href="${f.href}">${f.name}<small> · ${f.dewey}</small></a>`));
+      edgeList(document.getElementById('sn-glossary'), 'GLOSSARY', terms.slice(0, 48).map((t) => `<a href="${t.href}" title="${t.def}">${t.term}</a>`));
+      dewey(document.getElementById('sn-dewey'), d);
+      beasts(document.getElementById('sn-beasts'), m);
+      return;
+    }
     const focus = (document.querySelector('main[data-book]') || {}).dataset && document.querySelector('main[data-book]').dataset.book || 'all';
     const dew = document.getElementById('sn-dewey');
     const glo = document.getElementById('sn-glossary');

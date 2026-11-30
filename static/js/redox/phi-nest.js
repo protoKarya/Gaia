@@ -30,6 +30,13 @@
       }
       (inner || card || major).appendChild(node);
     });
+    const nestEl = document.getElementById('sn-nest');
+    if (nestEl) {
+      nestEl.innerHTML = '<b>ON THIS PAGE</b>';
+      [...toc.querySelectorAll('a')].forEach(function (a) { nestEl.appendChild(a); });
+      art.replaceChildren(major);
+      return;
+    }
     face.appendChild(major); face.appendChild(toc);
     art.replaceChildren(face);
   }
