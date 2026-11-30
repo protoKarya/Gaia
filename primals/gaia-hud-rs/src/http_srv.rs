@@ -58,6 +58,7 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let host_hdr = hdr_val(hdr_block, "host:").split(':').next().unwrap_or("").to_ascii_lowercase();
     let xfh = hdr_val(hdr_block, "x-forwarded-host:").split(':').next().unwrap_or("").to_ascii_lowercase();
     let host = if host_hdr.contains('.') && !host_hdr.starts_with(|c: char| c.is_ascii_digit()) { host_hdr } else if !xfh.is_empty() { xfh } else { host_hdr };
+    if host.starts_with("www.") { let loc = format!("https://{}{}", &host[4..], path); let _ = stream.write_all(format!("HTTP/1.1 301 Moved Permanently\r\nLocation: {loc}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()); return; }
     if method == "OPTIONS" { return send(stream, 204, "text/plain", b"", "/", &host); }
     let veil = hdr_val(hdr_block, "x-visitor-veil:");
     let wkind = hdr_val(hdr_block, "x-gaia-walker-kind:").to_ascii_lowercase();
@@ -77,23 +78,18 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
         "/robots.txt" => { let b = crate::seo_protocol::robots(&host); return send(stream, 200, "text/plain; charset=utf-8", b.as_bytes(), &path, &host); }
         "/sitemap.xml" => { let b = crate::seo_protocol::sitemap(&host, &repo); return send(stream, 200, "application/xml; charset=utf-8", b.as_bytes(), &path, &host); }
         "/api/heart" | "/heartbeat" => { let b = crate::seo_protocol::heart(); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
+        "/api/seo" => { let b = crate::seo_protocol::seo_json(&host); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
         "/api/shadow" | "/api/welcome" => { let b = crate::shadow_cast::json(&loc); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
         _ => {}
     }
     if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms, authed) {
         return send(stream, 200, ct, payload.as_bytes(), &path, &host);
     }
-    if let Some(fp) = resolve_static(&repo, &path) {
-        if let Ok(bytes) = std::fs::read(&fp) {
-            return send(stream, 200, mime(&fp), &bytes, &path, &host);
-        }
-    }
+    if let Some(fp) = resolve_static(&repo, &path) { if let Ok(bytes) = std::fs::read(&fp) { return send(stream, 200, mime(&fp), &bytes, &path, &host); } }
     if let Some(living_html) = render_any_living_page(&repo, &host, &path) {
         return send(stream, 200, "text/html; charset=utf-8", living_html.as_bytes(), &path, &host);
     }
-    if let Some(webb) = crate::webb_walk::render(&repo, &path) {
-        return send(stream, 200, "text/html; charset=utf-8", webb.as_bytes(), &path, &host);
-    }
+    if let Some(webb) = crate::webb_walk::render(&repo, &path) { return send(stream, 200, "text/html; charset=utf-8", webb.as_bytes(), &path, &host); }
     let drop_html = render_catch_release_shell();
     send(stream, 200, "text/html; charset=utf-8", drop_html.as_bytes(), &path, &host);
 }

@@ -1,10 +1,10 @@
-//! seo_protocol.rs — Stable lead-in for searchers. Canonical, OG, JSON-LD, robots, sitemap. Regenerates live. (<100L)
+//! seo_protocol.rs — Host-scoped lead-in. Each face's sitemap is THAT face. (<100L)
 
 use crate::json_min::esc;
 use std::path::Path;
 
 pub fn canon(host: &str, path: &str) -> String {
-    let h = if host.is_empty() || host.starts_with("127.") { "hud.primals.eco" } else { host };
+    let h = if host.is_empty() || host.starts_with("127.") { "hud.primals.eco" } else { host.trim_start_matches("www.") };
     let p = if path.is_empty() || path == "/" { "/" } else { path };
     let p = if p.starts_with('/') { p.to_string() } else { format!("/{p}") };
     format!("https://{h}{p}")
@@ -13,21 +13,24 @@ pub fn canon(host: &str, path: &str) -> String {
 pub fn lead(host: &str, path: &str, title: &str, desc: &str) -> String {
     let url = canon(host, path);
     let d = if desc.is_empty() { title } else { desc };
+    let nest = host.contains("nestgate");
+    let site = if nest { "nestgate.io" } else { "primals.eco" };
+    let home = if nest { "https://nestgate.io/" } else { "https://primals.eco/" };
     format!(
         "<link rel='canonical' href='{url}'>\
 <meta name='robots' content='index,follow,max-image-preview:large'>\
 <meta name='description' content='{}'>\
-<meta property='og:type' content='website'><meta property='og:site_name' content='primals.eco'>\
+<meta property='og:type' content='website'><meta property='og:site_name' content='{site}'>\
 <meta property='og:title' content='{}'><meta property='og:description' content='{}'>\
 <meta property='og:url' content='{url}'>\
 <meta name='twitter:card' content='summary'><meta name='twitter:title' content='{}'>\
-<script type='application/ld+json'>{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"{}\",\"url\":\"{url}\",\"description\":\"{}\",\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"Gaia / primals.eco\",\"url\":\"https://primals.eco/\"}}}}</script>",
+<script type='application/ld+json'>{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"{}\",\"url\":\"{url}\",\"description\":\"{}\",\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"{site}\",\"url\":\"{home}\"}}}}</script>",
         esc(d), esc(title), esc(d), esc(title), esc(title), esc(d)
     )
 }
 
 pub fn robots(host: &str) -> String {
-    format!("User-agent: *\nAllow: /\nSitemap: {}\nSitemap: https://hud.primals.eco/sitemap.xml\nSitemap: https://primals.eco/sitemap.xml\nSitemap: https://nestgate.io/sitemap.xml\n", canon(host, "/sitemap.xml"))
+    format!("User-agent: *\nAllow: /\nSitemap: {}\n", canon(host, "/sitemap.xml"))
 }
 
 pub fn heart() -> String {
@@ -53,44 +56,39 @@ fn loc(url: &str, pri: &str) -> String {
     format!("<url><loc>{}</loc><changefreq>hourly</changefreq><priority>{pri}</priority></url>\n", esc(url))
 }
 
+pub fn seo_json(host: &str) -> String {
+    let h = host.trim_start_matches("www.");
+    let gsc = if h.ends_with("nestgate.io") { "https://nestgate.io/" } else { "sc-domain:primals.eco" };
+    format!("{{\"ok\":true,\"host\":\"{}\",\"gsc\":\"{gsc}\",\"sitemap\":\"{}\",\"indexnow\":\"{}\",\"doors\":\"host-scoped\",\"note\":\"www 301 apex · nestgate TRANS canonical / · fossils live as canonical / until Google recrawls\"}}", esc(h), canon(h, "/sitemap.xml"), indexnow_key(h))
+}
+
 pub fn sitemap(host: &str, repo: &Path) -> String {
+    let h = host.trim_start_matches("www.");
     let mut out = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-    for (u, p) in [
-        ("https://hud.primals.eco/senses", "1.0"),
-        ("https://hud.primals.eco/senses#hypothesis", "0.9"),
-        ("https://sporeprint.primals.eco/hypothesis/", "0.9"),
-        ("https://sporeprint.primals.eco/", "0.9"),
-        ("https://detroit.primals.eco/", "1.0"),
-        ("https://detroit.primals.eco/network/", "0.9"),
-        ("https://detroit.primals.eco/analysis/", "0.9"),
-        ("https://detroit.primals.eco/evidence/", "0.9"),
-        ("https://detroit.primals.eco/timeline/", "0.8"),
-        ("https://detroit.primals.eco/sources/", "0.8"),
-        ("https://detroit.primals.eco/validate/", "0.8"),
-        ("https://detroit.primals.eco/legal/", "0.7"),
-        ("https://gorilla.primals.eco/", "0.7"),
-        ("https://clutch.primals.eco/", "0.8"),
-        ("https://sporeprint.primals.eco/cogen/", "0.9"),
-        ("https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE", "0.8"),
-        ("https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION", "0.8"),
-        ("https://kevin.primals.eco/", "0.8"),
-        ("https://water.primals.eco/", "0.7"),
-        ("https://wiki.primals.eco/", "0.7"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://tuebor.primals.eco/", "0.9"), ("https://hud.primals.eco/cellmembrane", "0.8"), ("https://hud.primals.eco/amoeba", "0.7"),
-        ("https://anderson.primals.eco/", "0.7"),
-        ("https://nestgate.io/", "0.9"),
-        ("https://nestgate.io/rss", "0.6"),
-        ("https://primals.eco/", "1.0"),
-    ] { out.push_str(&loc(u, p)); }
-    out.push_str(&loc(&canon(host, "/"), "0.8"));
-    if let Ok(rd) = std::fs::read_dir(repo.join("publicRecord/site/content/analysis")) {
-        let mut n = 0usize;
-        for e in rd.flatten() {
-            if n >= 36 { break; }
-            let name = e.file_name().to_string_lossy().into_owned();
-            if let Some(stem) = name.strip_suffix(".md") {
-                if stem.starts_with('_') { continue; }
-                out.push_str(&loc(&format!("https://detroit.primals.eco/analysis/{stem}"), "0.6"));
-                n += 1;
+    let urls: &[(&str, &str)] = if h.ends_with("nestgate.io") {
+        &[("https://nestgate.io/", "1.0"), ("https://nestgate.io/rss", "0.8")]
+    } else if h.starts_with("detroit") || h.starts_with("publicrecord") || h.starts_with("clutch") {
+        &[("https://detroit.primals.eco/", "1.0"), ("https://detroit.primals.eco/network/", "0.9"), ("https://detroit.primals.eco/analysis/", "0.9"), ("https://detroit.primals.eco/evidence/", "0.9"), ("https://detroit.primals.eco/timeline/", "0.8"), ("https://detroit.primals.eco/sources/", "0.8"), ("https://detroit.primals.eco/validate/", "0.8"), ("https://detroit.primals.eco/legal/", "0.7"), ("https://clutch.primals.eco/", "0.8")]
+    } else if h.starts_with("tuebor") {
+        &[("https://tuebor.primals.eco/", "1.0")]
+    } else if h.starts_with("spore") || h.starts_with("cogen") || h.starts_with("hypothesis") {
+        &[("https://sporeprint.primals.eco/", "1.0"), ("https://sporeprint.primals.eco/hypothesis/", "0.9"), ("https://sporeprint.primals.eco/cogen/", "0.9"), ("https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE", "0.8"), ("https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION", "0.8")]
+    } else {
+        &[("https://hud.primals.eco/senses", "1.0"), ("https://primals.eco/", "1.0"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://hud.primals.eco/cellmembrane", "0.8"), ("https://hud.primals.eco/amoeba", "0.7"), ("https://kevin.primals.eco/", "0.8"), ("https://water.primals.eco/", "0.7"), ("https://wiki.primals.eco/", "0.7"), ("https://anderson.primals.eco/", "0.7"), ("https://gorilla.primals.eco/", "0.7")]
+    };
+    for (u, p) in urls { out.push_str(&loc(u, p)); }
+    out.push_str(&loc(&canon(h, "/"), "0.8"));
+    if h.starts_with("detroit") {
+        if let Ok(rd) = std::fs::read_dir(repo.join("publicRecord/site/content/analysis")) {
+            let mut n = 0usize;
+            for e in rd.flatten() {
+                if n >= 36 { break; }
+                let name = e.file_name().to_string_lossy().into_owned();
+                if let Some(stem) = name.strip_suffix(".md") {
+                    if stem.starts_with('_') { continue; }
+                    out.push_str(&loc(&format!("https://detroit.primals.eco/analysis/{stem}"), "0.6"));
+                    n += 1;
+                }
             }
         }
     }
