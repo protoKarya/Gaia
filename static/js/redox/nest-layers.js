@@ -27,8 +27,9 @@
         <span style="font-size:11px;color:#cbd5e1">CIS ${L.cis} · TUBE ${L.tube} · TRANS ${L.trans}</span></div>`;
     }).join('');
     el.innerHTML = `<div class="sn-box" style="border-color:#4ade80">
-      <h3><span>NESTED LAYERS · Terra null inside · orrery outside · clutch in the guts</span></h3>
-      <div class="sn-kv">8 tissue rings nested on the GIS. Map is knowledge-skin. Clutch is the investigation layer. Never iframe nestgate.</div>
+      <h3><span>NESTED LAYERS · epitope sort · H(D|tense) &lt; H(D|epitope) &lt; H(D|alpha)</span>
+        <a class="grx-vbtn" href="https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION" target="_blank" rel="noopener">coGen #14 ↗</a></h3>
+      <div class="sn-kv">Pass 1 alpha = position. Pass 2 epitope = conserved shape. Pass 3 tense = is / was / will-be. Map is knowledge-skin. Clutch is investigation. Never iframe nestgate.</div>
       ${rows}
       <div id="sn-nest-tube"></div>
       <div id="investigation-graph" class="sn-box" style="min-height:42vh;margin-top:10px;border-color:#f87171"></div>
