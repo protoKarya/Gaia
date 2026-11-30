@@ -75,11 +75,11 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
             return send(stream, 200, mime(&fp), &bytes);
         }
     }
-    if let Some(webb) = crate::webb_walk::render(&repo, &path) {
-        return send(stream, 200, "text/html; charset=utf-8", webb.as_bytes());
-    }
     if let Some(living_html) = render_any_living_page(&repo, &host, &path) {
         return send(stream, 200, "text/html; charset=utf-8", living_html.as_bytes());
+    }
+    if let Some(webb) = crate::webb_walk::render(&repo, &path) {
+        return send(stream, 200, "text/html; charset=utf-8", webb.as_bytes());
     }
     let drop_html = render_catch_release_shell();
     send(stream, 200, "text/html; charset=utf-8", drop_html.as_bytes());
