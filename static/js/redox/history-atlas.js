@@ -17,14 +17,7 @@
     return out;
   }
   function stage() {
-    let cv = document.getElementById('sn-bring');
-    if (cv) return cv;
-    cv = document.createElement('canvas'); cv.id = 'sn-bring'; cv.width = 980; cv.height = 490;
-    cv.style.cssText = 'width:100%;aspect-ratio:2/1;background:#02060e;border:2px solid #d4a574;border-radius:13px;cursor:crosshair;margin:1rem 0';
-    const host = document.querySelector('.gaia-shell');
-    const then = document.getElementById('sn-then');
-    if (host && then) host.insertBefore(cv, then); else if (host) host.appendChild(cv);
-    return cv;
+    return document.getElementById('sn-bring');
   }
   function xy(lat, lon, focus, w, h) {
     const clon = focus ? focus.lon : 20, clat = focus ? focus.lat : 20;
@@ -36,7 +29,7 @@
     return [x, y];
   }
   function paintMap(focus) {
-    const cv = stage(); const ctx = cv.getContext('2d'); const w = cv.width, h = cv.height;
+    const cv = stage(); if (!cv) return; const ctx = cv.getContext('2d'); const w = cv.width, h = cv.height;
     ctx.fillStyle = '#02060e'; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = '#1e293b'; ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
     ALL.forEach(function (p) {

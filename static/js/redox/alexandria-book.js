@@ -55,9 +55,12 @@
     const o = await fetch('/api/family', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ families: [] }));
     const here = (window.GaiaCogenFacets && window.GaiaCogenFacets.famOf) ? window.GaiaCogenFacets.famOf(window.GaiaCogenFacets.face()) : '';
     const famEl = document.getElementById('sn-family');
-    if (famEl) famEl.innerHTML = (o.families || []).map(function (f) { return `<b>FAMILY · ${f.id}${f.id === here ? ' · here' : ''}</b><a href="${f.href}">${f.org} ↗</a>${(f.siblings || []).map((s) => `<a href="${s.href}">${s.name}</a>`).join('')}`; }).join('');
-    const focus = ((document.querySelector('main[data-book]') || {}).dataset || {}).book || 'all';
-    const all = focus === 'all';
+    const mine = (o.families || []).find(function (f) { return f.id === here; }) || (o.families || [])[0];
+    if (famEl && mine) famEl.innerHTML = `<b>FAMILY · ${mine.id} · here</b><a href="${mine.href}">${mine.org} ↗</a>${(mine.siblings || []).map((s) => `<a href="${s.href}">${s.name}</a>`).join('')}`;
+    const book = document.querySelector('main[data-book]');
+    const focus = ((book || {}).dataset || {}).book || 'all';
+    const all = !!book && focus === 'all';
+    if (!book) return;
     books(document.getElementById('sn-books'), d);
     if (all || focus === 'glossary') gloss(document.getElementById('sn-gloss-hall'), d);
     if (all || focus === 'index') catalog(document.getElementById('sn-index-hall'), d);
