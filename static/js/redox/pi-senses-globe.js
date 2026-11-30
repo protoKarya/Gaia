@@ -1,14 +1,21 @@
-// redox/pi-senses-globe.js — CIS HUD and TRANS nestgate are distinct. HUD is the metagame. (<100L)
+// redox/pi-senses-globe.js — three HUDs = one π-body. IN · UP · THROUGH. Never iframe. (<100L)
 (function () {
   if (window.GaiaPiSenses) return;
   let timer = null;
-
   function face() {
     const h = (location.hostname || '').toLowerCase();
-    if (h.endsWith('nestgate.io') && h.indexOf('hud.') !== 0 && h.indexOf('in.') !== 0) return 'trans';
-    return 'cis';
+    if (h.endsWith('nestgate.io')) return 'through';
+    if (h === 'primal.eco' || h.endsWith('.primal.eco')) return 'up';
+    return 'in';
   }
-
+  function links(d) {
+    const cis = (d.cis && d.cis.host) || 'hud.primals.eco';
+    const zen = (d.zenith && d.zenith.host) || 'primal.eco';
+    const tr = (d.trans && d.trans.host) || 'hud.nestgate.io';
+    return '<a class="grx-vbtn" href="https://' + cis + '/senses">🔬 IN</a>'
+      + '<a class="grx-vbtn" href="https://' + zen + '/">🔭 UP</a>'
+      + '<a class="grx-vbtn" href="https://' + tr + '/">⬆ THROUGH</a>';
+  }
   function mount(el) {
     if (!el) return;
     if (timer) clearInterval(timer);
@@ -16,34 +23,16 @@
     async function load() {
       if (!document.body.contains(el)) { clearInterval(timer); return; }
       try {
-        const [d, other] = await Promise.all([
-          fetch('/api/pi', { headers: { Accept: 'application/json' } }).then((r) => r.json()),
-          who === 'cis'
-            ? fetch('/api/nestgate/corona', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))
-            : fetch('/api/rain', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}))
-        ]);
-        const cis = (d.cis && d.cis.host) || 'hud.primals.eco';
-        const trans = (d.trans && d.trans.host) || 'nestgate.io';
-        const gossip = who === 'cis'
-          ? `TRANS gossip · corona ${other.utc || other.sim_utc || 'live'} · ${other.beats || '—'} beats`
-          : `CIS gossip · rain who/where/why · ${(other.who && other.who.kind) || other.ok || 'live'}`;
-        el.innerHTML = who === 'cis' ? `
-          <div class="sn-box" style="border-color:#4ade80">
-            <h3><span>🎮 HUD · GIS + SENSES · Klein inverted</span>
-              <a class="grx-vbtn" href="https://${trans}/">TRANS ${trans} ↗</a></h3>
-            <div class="sn-kv" style="color:#4ade80;font-weight:700">${d.klein || 'fold on Klein face · split open'}</div>
-            <div class="sn-kv">${gossip}</div>
-            <div>${d.svg || ''}</div>
-            <div class="sn-grid2" style="margin-top:8px"><div>${(d.gis && d.gis.svg) || ''}</div><div>${d.solar_svg || ''}</div></div>
-          </div>` : `
-          <div class="sn-box" style="border-color:#c084fc">
-            <h3><span>⬆ NESTGATE · TRANS TUBE · not the HUD</span>
-              <a class="grx-vbtn" href="https://${cis}/senses">HUD ↗ gossip</a></h3>
-            <div class="sn-kv">enantiomer · gossip · never iframe · no GIS · no hire · no senses leak</div>
-            <div class="sn-kv" style="color:#fde047">${gossip}</div>
-            <div id="pi-tube-board"></div>
-          </div>`;
-        if (who === 'trans' && window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('pi-tube-board'));
+        const d = await fetch('/api/pi', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); });
+        const color = who === 'in' ? '#4ade80' : who === 'up' ? '#fde047' : '#c084fc';
+        const title = who === 'in' ? '🔬 IN · GIS HUD' : who === 'up' ? '🔭 UP · telescope' : '⬆ THROUGH · tube';
+        el.innerHTML = '<div class="sn-box" style="border-color:' + color + '">'
+          + '<h3><span>π-body · ' + title + '</span>' + links(d) + '</h3>'
+          + '<div class="sn-kv">' + (d.cross || 'three HUDs = one π-body · gossip · never iframe') + '</div>'
+          + (who === 'in' ? '<div>' + (d.svg || '') + '</div><div class="sn-grid2" style="margin-top:8px"><div>' + ((d.gis && d.gis.svg) || '') + '</div><div>' + (d.solar_svg || '') + '</div></div>'
+            : who === 'through' ? '<div id="pi-tube-board"></div>' : '')
+          + '</div>';
+        if (who === 'through' && window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('pi-tube-board'));
       } catch (_) {}
     }
     load(); timer = setInterval(load, 8000);
@@ -51,7 +40,7 @@
   window.GaiaPiSenses = { mount, face };
   const auto = document.getElementById('ng-pi-globe');
   if (auto) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => mount(auto));
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(auto); });
     else mount(auto);
   }
 })();

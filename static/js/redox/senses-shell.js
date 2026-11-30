@@ -59,22 +59,41 @@
   }
 
   function mountTrans(el) {
-    if (!el || el.dataset.bound) return;
-    el.dataset.bound = '1';
-    async function load() {
-      if (!document.body.contains(el)) return;
-      const d = await fetch('/api/nestgate/corona?klein=1', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
-      const g = await fetch('/api/gut', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
-      el.innerHTML = `<div class="sn-box" style="border-color:#c084fc"><h3><span>TRANS · nestgate.io · SOURCE</span>
-        <a class="grx-vbtn" href="https://nestgate.io/" target="_blank" rel="noopener">source ↗</a>
-        <a class="grx-vbtn" href="https://nestgate.io/rss" target="_blank" rel="noopener">RSS spine ↗</a></h3>
-        <div class="sn-kv">${g.law || 'HUD unified · nestgate.io is the source · RSS torus pore spine · never iframe'}</div>
-        <div id="hud-trans-epitope"></div>
-        <div class="klein-mirror">${d.corona_svg || ''}</div><div id="hud-trans-tube"></div></div>`;
-      if (window.GaiaEpitope) window.GaiaEpitope.mount(document.getElementById('hud-trans-epitope'), 'trans');
-      if (window.GaiaTubeBoard) window.GaiaTubeBoard.renderInto(document.getElementById('hud-trans-tube'));
+    if (!el) return;
+    if (!el.dataset.bound) {
+      el.dataset.bound = '1';
+      el.innerHTML = `<div class="sn-box" id="sn-merc-fold" style="border-color:#fde047;height:100%;min-height:56vh">
+        <h3><span>INDEX · Mercator conformal</span>
+          <a class="grx-vbtn" href="https://en.wikipedia.org/wiki/Mercator_projection" target="_blank" rel="noopener">Mercator ↗</a></h3>
+        <div class="sn-kv">old + next curve · counter-time to the globe · split continents are the memory</div>
+        <div id="sn-merc-host" style="min-height:56vh;width:100%"></div></div>`;
     }
-    load(); setInterval(load, 15000);
+    function place(n) {
+      const host = document.getElementById('sn-merc-host');
+      if (host) {
+        const card = document.querySelector('.ob-merc-card');
+        if (card && card.parentElement !== host) host.appendChild(card);
+        const cvs = document.querySelectorAll('#ob-merc-cv');
+        let keep = host.querySelector('#ob-merc-cv');
+        cvs.forEach(function (cv) {
+          if (!keep) { host.appendChild(cv); keep = cv; return; }
+          if (cv !== keep) cv.remove();
+        });
+        if (!keep) {
+          keep = document.createElement('canvas'); keep.id = 'ob-merc-cv'; keep.width = 960; keep.height = 480;
+          host.appendChild(keep);
+        }
+      }
+      document.documentElement.dataset.fold = 'open';
+      if (window.GaiaPlates) window.GaiaPlates.set('kenshi');
+      const B = window.__GaiaOuroBase;
+      if (B && B.state) { B.state.mercZoom = 1; B.state.mercCenterY = 0.5; B.state.plateLayer = 'kenshi'; }
+      if (window.GaiaEarthAmalgam && window.GaiaEarthAmalgam.size) window.GaiaEarthAmalgam.size();
+      if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.setMode) window.GaiaOuroborosHUD.setMode('dual');
+      if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.kick) window.GaiaOuroborosHUD.kick();
+      if (n < 40) setTimeout(function () { place(n + 1); }, 160);
+    }
+    place(0);
   }
 
   window.GaiaSensesViews = { renderPane, mountTrans };

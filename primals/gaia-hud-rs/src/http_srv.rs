@@ -15,8 +15,8 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 fn cache_pol(path: &str, ct: &str, host: &str) -> &'static str {
-    if path == "/robots.txt" || path.contains("sitemap") || path == "/api/heart" || path.ends_with(".txt") { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
-    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gaia.") || host.starts_with("primal.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.") || host.starts_with("cogen.") || host.starts_with("sporeprint.") || host.starts_with("hypothesis.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if path == "/robots.txt" || path.contains("sitemap") || path.contains(".well-known") || path == "/api/heart" || path.ends_with(".txt") { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gaia.") || host.starts_with("primal.") || host.starts_with("water.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.") || host.starts_with("cogen.") || host.starts_with("sporeprint.") || host.starts_with("hypothesis.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
     if ct.contains("javascript") || ct.contains("css") { return "public, max-age=30, stale-if-error=3600"; }
     "no-store, no-cache, must-revalidate, max-age=0"
 }
@@ -60,20 +60,20 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let host = if host_hdr.contains('.') && !host_hdr.starts_with(|c: char| c.is_ascii_digit()) { host_hdr } else if !xfh.is_empty() { xfh } else { host_hdr };
     if host.starts_with("www.") { let loc = format!("https://{}{}", &host[4..], path); let _ = stream.write_all(format!("HTTP/1.1 301 Moved Permanently\r\nLocation: {loc}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()); return; }
     if method == "OPTIONS" { return send(stream, 204, "text/plain", b"", "/", &host); }
-    let veil = hdr_val(hdr_block, "x-visitor-veil:");
-    let wkind = hdr_val(hdr_block, "x-gaia-walker-kind:").to_ascii_lowercase();
-    let tier: u8 = hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1);
-    let thymic: f64 = hdr_val(hdr_block, "x-gaia-thymic-score:").parse().unwrap_or(0.25);
-    let loopback = stream.peer_addr().map(|a| a.ip().is_loopback()).unwrap_or(false);
+    let mut veil = hdr_val(hdr_block, "x-visitor-veil:");
+    let fetch = hdr_val(hdr_block, "sec-fetch-mode:").to_ascii_lowercase();
+    let wkind = { let w = hdr_val(hdr_block, "x-gaia-walker-kind:").to_ascii_lowercase(); if !w.is_empty() { w } else if path.contains("/commit/") { "crawler".into() } else if fetch == "navigate" { "human".into() } else if ua.to_ascii_lowercase().contains("mozilla/") && fetch.is_empty() { "agent".into() } else { w } };
+    let (tier, thymic, loopback): (u8, f64, bool) = (hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1), hdr_val(hdr_block, "x-gaia-thymic-score:").parse().unwrap_or(0.25), stream.peer_addr().map(|a| a.ip().is_loopback()).unwrap_or(false));
     let local_host = host.starts_with("127.") || host == "localhost";
     let authed = mcp_authed(query, &hdr_val(hdr_block, "authorization:"), loopback && local_host);
     let cc = hdr_val(hdr_block, "cf-ipcountry:");
-    let loc = if !cc.is_empty() { cc } else if loopback || host.starts_with("192.168") { "lan".into() } else { "wan".into() };
+    let ray = hdr_val(hdr_block, "cf-ray:");
+    if veil.is_empty() && !ray.is_empty() { veil = format!("π.{}", ray.split('-').next().unwrap_or(&ray)); }
+    let loc = if !cc.is_empty() { cc } else if loopback { "lan".into() } else { "wan".into() };
     observe_request(&path, &ua); record_drop(&veil, &wkind, &host, &path, &ua, &loc, tier, thymic);
     if path.starts_with("/mcp") && method == "POST" && body.contains("notifications/initialized") { return send(stream, 202, "text/plain", b"", &path, &host); }
-    if let Some(k) = crate::seo_protocol::indexnow_file(&host, &path) {
-        return send(stream, 200, "text/plain; charset=utf-8", k.as_bytes(), &path, &host);
-    }
+    if let Some(k) = crate::seo_protocol::indexnow_file(&host, &path) { return send(stream, 200, "text/plain; charset=utf-8", k.as_bytes(), &path, &host); }
+    if let Some((ct, b)) = crate::mouth_pair::well_known(&host, &path) { return send(stream, 200, ct, b.as_bytes(), &path, &host); }
     match path.as_str() {
         "/robots.txt" => { let b = crate::seo_protocol::robots(&host); return send(stream, 200, "text/plain; charset=utf-8", b.as_bytes(), &path, &host); }
         "/sitemap.xml" => { let b = crate::seo_protocol::sitemap(&host, &repo); return send(stream, 200, "application/xml; charset=utf-8", b.as_bytes(), &path, &host); }
@@ -85,7 +85,7 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms, authed) {
         return send(stream, 200, ct, payload.as_bytes(), &path, &host);
     }
-    if let Some(fp) = resolve_static(&repo, &path) { if let Ok(bytes) = std::fs::read(&fp) { return send(stream, 200, mime(&fp), &bytes, &path, &host); } }
+    if let Some(fp) = resolve_static(&repo, &path, &host) { if let Ok(bytes) = std::fs::read(&fp) { return send(stream, 200, mime(&fp), &bytes, &path, &host); } }
     if let Some(living_html) = render_any_living_page(&repo, &host, &path) {
         return send(stream, 200, "text/html; charset=utf-8", living_html.as_bytes(), &path, &host);
     }

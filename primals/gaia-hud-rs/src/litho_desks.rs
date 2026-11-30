@@ -31,7 +31,7 @@ pub fn build_litho_desks_json(repo: &Path) -> String {
     let superimpose = "[\
 {\"a\":\"USB 95 static HTML fossils\",\"b\":\"petalTongue living_organs\",\"status\":\"COLLAPSE\",\"note\":\"keep 0-HTML living; USB html is cotyledon fossil\"},\
 {\"a\":\"gaia-ide litho desk\",\"b\":\"HUD EDGES · GIS FACE\",\"status\":\"ENMESH\",\"note\":\"full IDE lives on the rim · user sits inside Gaia and the GIS to help her solve\"},\
-{\"a\":\"nestgate.io TRANS ↺ ccw A\",\"b\":\"hud.primals.eco CIS ↻ cw D\",\"status\":\"CROSS\",\"note\":\"enantiomers of one trefoil · clock and counter-clock of each other · gossip · never iframe\"},\
+{\"a\":\"nestgate.io TRANS tube\",\"b\":\"hud.primals.eco CIS\",\"status\":\"CROSS\",\"note\":\"distinct systems · they gossip · HUD is the metagame of the crossing\"},\
 {\"a\":\"IDE :3141 vs :3142\",\"b\":\"two binds one desk\",\"status\":\"COLLAPSE\",\"note\":\"prefer golden :3142\"},\
 {\"a\":\"USB gaia-hud-rs snapshot\",\"b\":\"mcp/rain/mesh/gis living HUD\",\"status\":\"COLLAPSE\",\"note\":\"northGate HUD is newer orthogonal\"},\
 {\"a\":\"/ide Monaco braid\",\"b\":\"/desk four-seat chiasm\",\"status\":\"ORTHOGONAL\",\"note\":\"braid vs eyes — do not merge\"},\

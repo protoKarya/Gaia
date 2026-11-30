@@ -1,0 +1,57 @@
+/* corpus-paint.css — FAMILY top · INDEX left · corpus · CLUTCH right · MINIMAP bottom (<100L) */
+html[data-paint] { height: 100%; }
+html[data-paint] body {
+  display: grid !important;
+  grid-template-columns: 14rem minmax(0, 1fr) 16rem !important;
+  grid-template-rows: auto auto minmax(0, 1fr) 7.2rem !important;
+  height: 100dvh !important;
+  max-height: 100dvh;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-paint] body > script { display: none !important; }
+html[data-paint] body > .gaia-nav { grid-column: 1 / -1; grid-row: 1; }
+html[data-paint] body > #sn-self-sort {
+  grid-column: 1 / -1; grid-row: 2;
+  flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden;
+  max-height: 2.6rem; white-space: nowrap;
+}
+html[data-paint] body > #sn-index {
+  grid-column: 1; grid-row: 3;
+  overflow: auto; min-width: 0; min-height: 0; height: auto;
+  margin: 0; border-radius: 0; position: static; top: auto; max-height: none;
+}
+html[data-paint] body > #sn-corpus {
+  grid-column: 2; grid-row: 3;
+  overflow: auto; min-width: 0; min-height: 0;
+  border-left: 1px solid var(--border, #1e2228);
+  border-right: 1px solid var(--border, #1e2228);
+}
+html[data-paint] body > main.gaia-shell {
+  grid-column: 1 / -1; grid-row: 3;
+  min-height: 0; overflow: hidden; height: 100%; margin: 0; padding: .382rem; border-radius: 0;
+}
+html[data-paint] body > #sn-clutch-pane {
+  grid-column: 3; grid-row: 3;
+  overflow: auto; min-width: 0; min-height: 0; height: auto;
+  margin: 0; border-radius: 0; position: static; top: auto; max-height: none;
+}
+html[data-paint] body > #sn-bottom {
+  grid-column: 1 / -1; grid-row: 4;
+  display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto;
+  gap: .5rem; align-items: stretch;
+  padding: .3rem .6rem; border-top: 1px solid var(--amber-dim, #7a5f3e);
+  background: var(--bg-raised, #0f1114); min-height: 0; overflow: hidden;
+}
+html[data-paint] #sn-bottom b { color: var(--amber, #d4a574); letter-spacing: .08em; font-size: .72rem; align-self: center; }
+html[data-paint] #sn-bottom #sn-bring { width: 100%; height: 6.4rem; background: #02060e; border: 1px solid var(--amber-dim, #7a5f3e); border-radius: 6px; cursor: crosshair; display: block; }
+html[data-paint] #sn-index #sn-catalog a { display: block; padding: .32rem 0; border-bottom: 1px solid var(--border, #1e2228); }
+html[data-paint] #sn-corpus[data-self] { outline: 0; }
+html[data-paint] #sn-clutch-pane[data-self='unject'] .investigation-game { font-size: .72rem; }
+html[data-paint] #sn-clutch-pane #investigation-canvas,
+html[data-paint] #sn-clutch-pane #game-canvas { width: 100% !important; max-height: 12rem; height: 12rem !important; }
+@media (max-width: 900px) {
+  html[data-paint] body { display: flex !important; flex-direction: column; height: auto !important; overflow: auto !important; }
+  html[data-paint] body > #sn-index, html[data-paint] body > #sn-clutch-pane { max-height: 28vh; }
+}

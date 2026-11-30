@@ -43,7 +43,7 @@
         <div class="sn-kv" style="display:flex;flex-wrap:wrap;gap:12px">
           <span>Quorum: <b style="color:#4ade80">${tw.quorum || '3/3'}</b></span>
           <span>bearDog: <b>${tw.beardog ? '🟢' : '⚪'}</b> · songBird: <b>${tw.songbird ? '🟢' : '⚪'}</b> · skunkBat: <b>${tw.skunkbat ? '🟢' : '⚪'} (${tw.skunkbat_latency_us || 0}µs)</b></span>
-          <span>Atomic Ingested: <b style="color:#fde047">${tw.atomic_ingested || 0}</b> (Self: ${tw.human_self || 0} · Chorus: ${tw.chorus_bots || 0})</span>
+          <span>Atomic Ingested: <b style="color:#fde047">${tw.atomic_ingested || 0}</b> (Self: ${tw.human_self || 0} · Agents: ${tw.agents || 0} · Chorus: ${tw.chorus_bots || 0})</span>
           <span>Epitope Mask: <b style="color:#2dd4bf">0b${maskBin}</b></span>
           <span>vine-bat Pre-Accept: <b style="color:#86efac">${(pre.verdict === 'allow' || pre.suspicious === false) ? 'ALLOW ✓ (8/8 checks)' : 'GUARDED'}</b></span>
           <span>swarmVine (${vn.gate || d.gate || 'gate'}): <b style="color:#c084fc">${vn.alive ? 'LIVE G65' : 'STANDBY'}</b> · ingested=<b>${vst.total_ingested || 0}</b> · nonces=<b>${vst.nonce_history_size || 0}</b></span>

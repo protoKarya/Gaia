@@ -38,5 +38,12 @@
       <a class="grx-vbtn" href="${other}">${otherL}</a></nav>`;
   }
 
-  window.GaiaEpitope = { CIS, TRANS, mount, law: 'H(D|tense)<H(D|epitope)<H(D|alpha)<H(D)' };
+  function boot() {
+    const h = (location.hostname || '').toLowerCase(), p = (location.pathname || '').toLowerCase();
+    const physics = h.startsWith('spore') || h.startsWith('cogen') || h.startsWith('hypothesis') || p.indexOf('/cogen') === 0 || p.indexOf('/hypothesis') === 0 || p.indexOf('/sporeprint') === 0;
+    const el = document.getElementById('sn-epitope') || document.getElementById('ng-epitope');
+    if (el && physics) mount(el, document.documentElement.getAttribute('data-face') === 'trans' ? 'trans' : 'cis');
+  }
+  window.GaiaEpitope = { CIS, TRANS, mount, boot, law: 'H(D|tense)<H(D|epitope)<H(D|alpha)<H(D)' };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

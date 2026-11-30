@@ -22,13 +22,14 @@ pub fn classify_kind(hdr_kind: &str, ua: &str, path: &str) -> &'static str {
     }
     let u = ua.to_ascii_lowercase();
     if path.contains("/commit/") || u.contains("bot") || u.contains("spider") || u.contains("crawl") || u.contains("slurp") || u.contains("ahrefs") || u.contains("semrush") { "crawler" }
-    else if u.contains("mozilla/") && !u.contains("headless") { "human" }
+    else if u.contains("headless") || u.contains("python-") || u.contains("go-http") || u.contains("okhttp") { "agent" }
+    else if u.contains("mozilla/") { "human" }
     else if u.is_empty() || u.contains("gaia-gate") { "house" }
     else { "agent" }
 }
 
 pub fn record_drop(veil: &str, hdr_kind: &str, host: &str, path: &str, ua: &str, loc: &str, tier: u8, thymic: f64) {
-    if matches!(path, "/api/rain" | "/api/thymus/surface" | "/api/shadow" | "/api/welcome" | "/api/heart" | "/chiasm" | "/api/chiasm" | "/api/senses")
+    if matches!(path, "/api/rain" | "/api/thymus/surface" | "/api/shadow" | "/api/welcome" | "/api/heart" | "/chiasm" | "/api/chiasm" | "/api/senses" | "/api/campfire" | "/api/visitors")
         || path.starts_with("/static/") || path.ends_with(".js") || path.ends_with(".css") || path.ends_with(".png") || path.ends_with(".ico") { return; }
     let seq = SEQ.fetch_add(1, Ordering::Relaxed) + 1;
     let v = if veil.is_empty() {
@@ -37,6 +38,7 @@ pub fn record_drop(veil: &str, hdr_kind: &str, host: &str, path: &str, ua: &str,
     } else if veil.starts_with("192.168.") || veil == "127.0.0.1" { String::from("π.house") }
     else { veil.replacen("pi.", "π.", 1) };
     let drop = RainDrop { seq, ts_ms: now_ms(), veil: v, kind: classify_kind(hdr_kind, ua, path), host: host.to_string(), path: path.to_string(), loc: loc.to_ascii_uppercase(), tier, thymic };
+    if drop.kind == "human" && drop.loc != "LAN" { crate::campfire_travel::remember(&drop); }
     if let Ok(mut q) = ring().lock() { if q.len() >= 180 { q.pop_front(); } q.push_back(drop); }
 }
 

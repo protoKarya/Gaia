@@ -41,23 +41,23 @@ fn handoffs(repo: &Path, n: usize) -> Vec<String> {
 }
 
 pub fn build_watering_hole_json(repo: &Path) -> String {
-    let pony_n = tail_jsonl(&repo.join("data/neutron/pony-express.jsonl"), 12).len();
+    let mut mail = tail_jsonl(&repo.join("data/neutron/pony-express.jsonl"), 8);
+    mail.reverse();
     let notes = tail_jsonl(&repo.join("data/neutron/notes.jsonl"), 8);
     let inbox = tail_jsonl(&repo.join("data/neutron/inbox.jsonl"), 12);
     let mesh = tail_jsonl(&repo.join("data/hands/mesh-crosstalk.jsonl"), 12);
-    let pony: Vec<String> = vec![]; // pony stays LAN; WAN drinks inbox+notes+mesh+handoffs
     let gut = gut_recent(repo, 10);
     let hops = handoffs(repo, 8);
-    let n = pony_n + notes.len() + inbox.len() + mesh.len() + gut.len() + hops.len();
+    let n = mail.len() + notes.len() + inbox.len() + mesh.len() + gut.len() + hops.len();
     format!(
         "{{\"ok\":true,\"thesis\":\"alone is harder than learning from others\",\
 \"equation\":\"#watering = northGate pool(/api/neutron) ∪ eastGate hole(/api/pony+/api/wateringhole) · GitHub=DEEP\",\
 \"faces\":{{\"shallow\":\"https://hud.primals.eco/senses#watering\",\"litho\":\"https://hud.primals.eco/ide\",\
-\"api\":\"/api/wateringhole\",\"neutron\":\"/api/neutron\",\"pony\":\"/api/pony\",\"hugo\":\"/wateringhole\",\
+\"api\":\"/api/wateringhole\",\"neutron\":\"/api/neutron\",\"pony\":\"/api/pony\",\"mail\":\"/api/mail\",\"hugo\":\"/wateringhole\",\
 \"deep_pool\":\"https://github.com/ecoPrimals/wateringHole\"}},\
-\"counts\":{{\"pony\":{},\"notes\":{},\"inbox\":{},\"mesh\":{},\"gut\":{},\"handoffs\":{},\"total\":{}}},\
-\"pony\":[{}],\"notes\":[{}],\"inbox\":[{}],\"mesh\":[{}],\"gut\":[{}],\"handoffs\":[{}]}}",
-        pony_n, notes.len(), inbox.len(), mesh.len(), gut.len(), hops.len(), n,
-        pony.join(","), notes.join(","), inbox.join(","), mesh.join(","), gut.join(","), hops.join(",")
+\"counts\":{{\"mail\":{},\"notes\":{},\"inbox\":{},\"mesh\":{},\"gut\":{},\"handoffs\":{},\"total\":{}}},\
+\"mail\":[{}],\"notes\":[{}],\"inbox\":[{}],\"mesh\":[{}],\"gut\":[{}],\"handoffs\":[{}]}}",
+        mail.len(), notes.len(), inbox.len(), mesh.len(), gut.len(), hops.len(), n,
+        mail.join(","), notes.join(","), inbox.join(","), mesh.join(","), gut.join(","), hops.join(",")
     )
 }

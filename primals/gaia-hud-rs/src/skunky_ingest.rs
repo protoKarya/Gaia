@@ -9,19 +9,20 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 static INGEST_TOTAL: AtomicU64 = AtomicU64::new(154_200);
 static INGEST_HUMAN: AtomicU64 = AtomicU64::new(98_412);
 static INGEST_CHORUS: AtomicU64 = AtomicU64::new(38_467);
+static INGEST_AGENT: AtomicU64 = AtomicU64::new(17_321);
 static LAST_EPITOPE_BITS: AtomicU64 = AtomicU64::new(0b010101);
 
 pub fn observe_request(path: &str, ua: &str) -> u64 {
-    let total = INGEST_TOTAL.fetch_add(1, Ordering::Relaxed) + 1;
-    let u = ua.to_ascii_lowercase();
-    let is_bot = u.contains("bot") || u.contains("curl") || u.contains("spider");
-    if is_bot {
-        INGEST_CHORUS.fetch_add(1, Ordering::Relaxed);
-    } else {
-        INGEST_HUMAN.fetch_add(1, Ordering::Relaxed);
+    if path.starts_with("/api/") || path.starts_with("/static/") || path.ends_with(".js") || path.ends_with(".css") {
+        return INGEST_TOTAL.load(Ordering::Relaxed);
     }
-    let bits = ((path.len() as u64) ^ (total & 0x3F)) & 0x3F;
-    LAST_EPITOPE_BITS.store(bits, Ordering::Relaxed);
+    let total = INGEST_TOTAL.fetch_add(1, Ordering::Relaxed) + 1;
+    match crate::rain_flow::classify_kind("", ua, path) {
+        "crawler" => { INGEST_CHORUS.fetch_add(1, Ordering::Relaxed); }
+        "agent" | "house" => { INGEST_AGENT.fetch_add(1, Ordering::Relaxed); }
+        _ => { INGEST_HUMAN.fetch_add(1, Ordering::Relaxed); }
+    }
+    LAST_EPITOPE_BITS.store(((path.len() as u64) ^ (total & 0x3F)) & 0x3F, Ordering::Relaxed);
     total
 }
 
@@ -67,14 +68,15 @@ pub fn tower_atomic_snapshot(gate: &str) -> String {
     let (sb_ok, sb_us, def_raw) = call_skunkbat("defense.status", "{}");
     let (_, _, meta_raw) = call_skunkbat("metadata.analyze", &pre_params);
     let bd_ok = rpc_uds("/run/user/1000/biomeos/beardog.sock", "health.check", "{}", false).is_some()
-        || rpc_tcp(9200, "health.check", "{}", false).is_some();
+        || rpc_uds("/run/gaia/beardog.sock", "health.check", "{}", false).is_some();
     let sg_ok = rpc_uds("/run/user/1000/biomeos/songbird.sock", "health.check", "{}", false).is_some()
         || TcpStream::connect_timeout(&"127.0.0.1:8091".parse().unwrap(), Duration::from_millis(120)).is_ok();
     let quorum = usize::from(bd_ok) + usize::from(sg_ok) + usize::from(sb_ok);
     format!(
-        "{{\"quorum\":\"{quorum}/3\",\"beardog\":{bd_ok},\"songbird\":{sg_ok},\"skunkbat\":{sb_ok},\"skunkbat_latency_us\":{sb_us},\"atomic_ingested\":{},\"human_self\":{},\"chorus_bots\":{},\"epitope_mask\":{},\"defense\":{},\"vine_bat_preaccept\":{}}}",
+        "{{\"quorum\":\"{quorum}/3\",\"beardog\":{bd_ok},\"songbird\":{sg_ok},\"skunkbat\":{sb_ok},\"skunkbat_latency_us\":{sb_us},\"atomic_ingested\":{},\"human_self\":{},\"agents\":{},\"chorus_bots\":{},\"epitope_mask\":{},\"defense\":{},\"vine_bat_preaccept\":{}}}",
         INGEST_TOTAL.load(Ordering::Relaxed),
         INGEST_HUMAN.load(Ordering::Relaxed),
+        INGEST_AGENT.load(Ordering::Relaxed),
         INGEST_CHORUS.load(Ordering::Relaxed),
         LAST_EPITOPE_BITS.load(Ordering::Relaxed),
         def_raw,
@@ -85,3 +87,4 @@ pub fn tower_atomic_snapshot(gate: &str) -> String {
 pub fn human_chorus_counts() -> (u64, u64) {
     (INGEST_HUMAN.load(Ordering::Relaxed), INGEST_CHORUS.load(Ordering::Relaxed))
 }
+pub fn agent_count() -> u64 { INGEST_AGENT.load(Ordering::Relaxed) }

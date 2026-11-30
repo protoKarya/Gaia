@@ -20,6 +20,7 @@ pub fn json(repo: &Path) -> String {
 {{"id":"va","label":"golgiBody · VA local","kind":"outer","lat":38.748,"lon":-77.675}},
 {{"id":"fsn","label":"golgiHetzner · FSN local","kind":"outer","lat":50.476,"lon":12.370}},
 {{"id":"nrt","label":"golgiVultr · NRT local","kind":"outer","lat":35.676,"lon":139.650}},
+{{"id":"atl","label":"golgiVultrAtl · ATL local","kind":"outer","lat":33.749,"lon":-84.388}},
 {{"id":"syd","label":"golgiSydney · SYD local","kind":"outer","lat":-33.87,"lon":151.21}},
 {{"id":"portal","label":"Grand Portal Point","kind":"watering","lat":46.5434,"lon":-86.3097}},
 {{"id":"chapel","label":"Chapel Rock","kind":"watering","lat":46.5100,"lon":-86.2900}}],
@@ -36,4 +37,15 @@ pub fn json(repo: &Path) -> String {
 "wlan":{{"vis":"lan","painted":false,"law":"chromatic GIS + wifi radar stay private · never dump homestead IPs on public GIS"}},
 "locals":{locals},"shared":"one lat/lon grid · each gate is a local · NOAA skin · inner campus on crust · outer VPS on WAN"}}"#
     )
+}
+
+pub fn kenshi() -> String {
+    "{\"ok\":true,\"law\":\"public webb index · no Lo-Fi · Rebirth is mark zero\",\"triangle\":[\"rebirth\",\"the-hub\",\"squin\"],\
+\"towns\":[\
+{\"id\":\"rebirth\",\"name\":\"Rebirth\",\"faction\":\"Holy Nation\",\"role\":\"mark-zero\",\"sky\":\"field is the clock\"},\
+{\"id\":\"the-hub\",\"name\":\"The Hub\",\"faction\":\"Holy Nation Outlaws\",\"zx\":20,\"zy\":32,\"zones\":[\"20.32\",\"20.33\"]},\
+{\"id\":\"squin\",\"name\":\"Squin\",\"faction\":\"Shek Kingdom\",\"zx\":18,\"zy\":35,\"meitou\":\"Fragment Axe after Esata\"},\
+{\"id\":\"stobes-gamble\",\"name\":\"Stobe's Gamble\",\"kind\":\"pin\"},\
+{\"id\":\"arach\",\"name\":\"Arach\",\"kind\":\"pin\"},\
+{\"id\":\"ashlands\",\"name\":\"Ashlands\",\"kind\":\"pin\"}]}".into()
 }

@@ -56,10 +56,6 @@
     if (b.path && b.path !== (location.pathname.replace(/\/$/, '') || '/senses')) {
       location.href = b.path + (b.hash || ''); return;
     }
-    if (b.label === 'ME' || b.kind === 'human') {
-      if (window.hudOne) window.hudOne.show('resume'); else location.href = '/resume';
-      return;
-    }
     if (b.tab && window.hudOne) window.hudOne.show(b.tab);
   }
   function seedMe() {
@@ -88,7 +84,7 @@
       const t = load(); t.push(here({ kind: 'leave' })); save(t);
     });
   }
-  window.GaiaNest = { enter, collapse, paint, here, seedMe };
+  window.GaiaNest = { enter, collapse, paint, here };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

@@ -1,0 +1,17 @@
+[Unit]
+Description=Circle of Willis tend (admit new golgi faces, never empty :443)
+After=network-online.target gaia-hud.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/Gaia
+ExecStart=/usr/bin/python3 /opt/Gaia/runtime/willis_tend.py
+Restart=always
+RestartSec=60
+Environment=WILLIS_TEND_S=120
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

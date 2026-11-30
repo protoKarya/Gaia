@@ -64,7 +64,7 @@ pub fn json() -> String {
 pub fn page(slug: &str) -> String {
     let v = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() / 20).unwrap_or(76);
     let seo = crate::seo_protocol::lead("hud.primals.eco", "/history", "History GIS · Skellig · Ptolemy · Rapa Nui · footPrint", "THEN and NOW on the same globe. Ptolemy was the first GIS. NOAA is reality now.");
-    let focus = match slug { "ptolemy" => "ptolemy", "skellig" | "skellige" => "skellig", "rapanui" => "rapanui", "anchors" => "all", _ => "all" };
+    let focus = match slug { "ptolemy" => "ptolemy", "skellig" | "skellige" => "skellig", "rapanui" => "rapanui", "stonehenge" => "stonehenge", "anchors" => "all", _ => "all" };
     format!("<!DOCTYPE html><html lang='en' data-phi='1'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>History GIS · {focus}</title>{seo}<link rel='stylesheet' href='/static/css/gaia-unify.css?v={v}'></head>\
 <body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell phi-face' data-era='{focus}'>\
 <div class='phi-major'><h1>THEN ⟂ NOW · one globe</h1>\

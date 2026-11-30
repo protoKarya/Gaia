@@ -11,7 +11,7 @@ const CHANS: &[&str] = &["inbox", "wire", "notes", "pony", "pony-express"];
 
 fn chan(s: &str) -> Option<&'static str> {
     let t = s.trim().to_ascii_lowercase();
-    if matches!(t.as_str(), "watering" | "pool" | "hud") { return Some("inbox"); }
+    if matches!(t.as_str(), "watering" | "pool" | "hud" | "mail" | "smtp") { return Some("inbox"); }
     CHANS.iter().copied().find(|c| *c == t)
 }
 

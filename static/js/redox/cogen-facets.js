@@ -77,6 +77,12 @@
       else document.body.insertBefore(el, document.body.firstChild);
     }
     mount(el, 'self');
+    const famEl = document.getElementById('sn-family');
+    if (famEl) {
+      const mine = famOf(face());
+      const fam = FAM.find((f) => f.id === mine) || FAM[0];
+      famEl.innerHTML = '<b>FAMILY · ' + fam.id + '</b>' + fam.kids.map((r) => chip(r[1], r[0], r[2])).join('');
+    }
     const papers = document.getElementById('sn-cogen-facets');
     if (papers && face() !== 'detroit') mount(papers);
   }

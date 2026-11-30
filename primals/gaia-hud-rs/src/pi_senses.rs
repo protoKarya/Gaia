@@ -31,11 +31,13 @@ pub fn build_pi_senses_json(repo: &Path) -> String {
     format!(
         "{{\"ok\":true,\"law\":\"ALL THINGS ARE π\",\"gate\":\"pi-body\",\"face\":\"/senses#tube\",\
 \"pi\":{PI:.12},\"tau\":{tau:.12},\"one_over_pi\":{one:.12},\
-\"bodies\":[\"i0\",\"i1\",\"i2\",\"CIS\",\"TRANS\",\"VPS\",\"human\",\"tracer\",\"pony\",\"neutrino\",\"O-magnet\"],\
+\"bodies\":[\"i0\",\"i1\",\"i2\",\"IN\",\"UP\",\"THROUGH\",\"CIS\",\"TRANS\",\"VPS\",\"human\",\"tracer\",\"pony\",\"neutrino\",\"O-magnet\"],\
 \"compress\":\"desks·mesh·rain·anderson·ectoderm·chipmunk·globe → π-body gate\",\
-\"cis\":{{\"host\":\"hud.primals.eco\",\"clock\":\"cw\",\"en\":\"D\",\"role\":\"↻ clock · D dextro · π-body\"}},\
-\"trans\":{{\"host\":\"nestgate.io\",\"clock\":\"ccw\",\"en\":\"A\",\"role\":\"↺ counter-clock · A levo · π-body\"}},\
-\"cross\":\"enantiomers · gossip · never iframe\",\"metagame\":\"HUD\",\
+\"cis\":{{\"host\":\"hud.primals.eco\",\"clock\":\"cw\",\"en\":\"D\",\"role\":\"↻ IN · microscope · GIS\"}},\
+\"zenith\":{{\"host\":\"primal.eco\",\"clock\":\"polar\",\"en\":\"i\",\"role\":\"↑ UP · telescope · origin novel\"}},\
+\"trans\":{{\"host\":\"hud.nestgate.io\",\"clock\":\"ccw\",\"en\":\"A\",\"role\":\"↺ THROUGH · tube · RSS pore\"}},\
+\"triad\":{{\"in\":\"https://hud.primals.eco/senses\",\"up\":\"https://primal.eco/\",\"through\":\"https://hud.nestgate.io/\"}},\
+\"cross\":\"three HUDs = one π-body · gossip · never iframe\",\"metagame\":\"HUD\",\
 \"utc\":\"{utc}\",\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72,\"subsolar\":{{\"lat\":{slat:.2},\"lon\":{slon:.2}}},\
 \"layers\":[{}],\"svg\":\"{}\",\"solar_svg\":\"{}\",\"geodesic\":{geo},\"gis\":{gis},\
 \"forefront\":\"GIS + SENSES\",\"klein\":\"fold on the Klein face · split open down the middle · CIS left · TRANS right · never iframe\",\

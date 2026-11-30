@@ -57,6 +57,10 @@
     const famEl = document.getElementById('sn-family');
     const mine = (o.families || []).find(function (f) { return f.id === here; }) || (o.families || [])[0];
     if (famEl && mine) famEl.innerHTML = `<b>FAMILY · ${mine.id} · here</b><a href="${mine.href}">${mine.org} ↗</a>${(mine.siblings || []).map((s) => `<a href="${s.href}">${s.name}</a>`).join('')}`;
+    const faces = (d.faces || []).slice().sort((a, b) => String(a.name).localeCompare(b.name));
+    const terms = (d.glossary || []).slice().sort((a, b) => String(a.term).localeCompare(b.term));
+    edgeList(document.getElementById('sn-catalog'), 'INDEX · II', faces.map((f) => `<a href="${f.href}">${f.name}<small> · ${f.dewey}</small></a>`));
+    edgeList(document.getElementById('sn-glossary'), 'GLOSSARY · I', terms.map((t) => `<a href="${t.href}" title="${t.def}">${t.term}</a>`));
     const book = document.querySelector('main[data-book]');
     const focus = ((book || {}).dataset || {}).book || 'all';
     const all = !!book && focus === 'all';
@@ -67,10 +71,6 @@
     if (all || focus === 'bestiary' || focus === 'index' || focus === 'glossary') beasts(document.getElementById('sn-beast-hall'), d);
     if (all || focus === 'cards') drawer(document.getElementById('sn-card-drawer'), d);
     if (all || focus === 'dewey') dewey(document.getElementById('sn-dewey'), d);
-    const faces = (d.faces || []).slice().sort((a, b) => String(a.name).localeCompare(b.name));
-    const terms = (d.glossary || []).slice().sort((a, b) => String(a.term).localeCompare(b.term));
-    edgeList(document.getElementById('sn-catalog'), 'INDEX · II', faces.map((f) => `<a href="${f.href}">${f.name}<small> · ${f.dewey}</small></a>`));
-    edgeList(document.getElementById('sn-glossary'), 'GLOSSARY · I', terms.map((t) => `<a href="${t.href}" title="${t.def}">${t.term}</a>`));
   }
   window.GaiaAlexandria = { boot };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

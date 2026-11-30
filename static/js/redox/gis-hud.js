@@ -9,7 +9,7 @@
     { id: 'DET', lat: 42.331, lon: -83.046, col: '#d4a574', href: 'https://detroit.primals.eco/' },
     { id: 'TUE', lat: 42.7335, lon: -84.5553, col: '#fde047', href: 'https://tuebor.primals.eco/' },
     { id: 'skellig', lat: 51.771, lon: -10.540, col: '#d4a574' }, { id: 'ptolemy', lat: 31.200, lon: 29.918, col: '#d4a574' },
-    { id: 'rapanui', lat: -27.1127, lon: -109.3497, col: '#d4a574' }
+    { id: 'rapanui', lat: -27.1127, lon: -109.3497, col: '#d4a574', href: 'https://primal.eco/rapanui' }, { id: 'stonehenge', lat: 51.1789, lon: -1.8262, col: '#fde047', href: 'https://primal.eco/stonehenge' }
   ];
   const COL = { sun: '#fde047', moon: '#93c5fd', mercury: '#f8fafc', venus: '#fde68a', mars: '#fb7185', jupiter: '#fdba74', saturn: '#fcd34d', uranus: '#67e8f9', neptune: '#60a5fa' };
   function wrap(lon) { return ((lon + 540) % 360) - 180; }
@@ -23,7 +23,8 @@
     if (!B || !B.state) return;
     const G = window.gaiaSky;
     const sm = B.getSunMoon ? B.getSunMoon(Date.now()) : { sun: { lat: 0, lon: 0 }, moon: { lat: 0, lon: 0 }, lit: 0.5 };
-    const bodies = [{ id: 'Sun', lat: sm.sun.lat, lon: sm.sun.lon, col: COL.sun, kind: 'star' }];
+    const orb = Date.now() / 1000 / (95 * 60);
+    const bodies = [{ id: 'Sun', lat: sm.sun.lat, lon: sm.sun.lon, col: COL.sun, kind: 'star' }, { id: 'Hubble', lat: 28.47 * Math.sin(orb * Math.PI * 2), lon: wrap(orb * 360), col: '#c084fc', kind: 'scope' }];
     if (G && typeof G.wander === 'function') {
       const w = G.wander(Date.now(), 0);
       bodies.push({ id: 'Luna', lat: sm.moon.lat || 0, lon: w.moon, col: COL.moon, kind: 'moon' });
@@ -48,7 +49,8 @@
     const obj = which && typeof which === 'object' ? which : null;
     const id = obj ? obj.id : which;
     const pin = obj && typeof obj.lat === 'number' ? obj : GIS.concat([SURF], st.gisPins || []).filter((g) => g.id && g.id.toLowerCase() === String(id).toLowerCase())[0];
-    if (id === 'world' || id === 'outer' || id === 'history') { st.mercZoom = id === 'history' ? 1.35 : 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
+    if (id === 'plates' || id === 'continents' || id === 'countries' || id === 'kenshi') { st.plateLayer = id; st.mercZoom = 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; if (window.GaiaPlates) window.GaiaPlates.set(id); return; }
+    if (id === 'world' || id === 'outer' || id === 'history') { st.plateLayer = ''; st.mercZoom = id === 'history' ? 1.35 : 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
     else if (id === 'inner') { st.mercZoom = 8.6; st.mercCenterLon = -84.50; st.mercCenterY = B.latToMercNorm(42.726); }
     else if (pin) { st.mercZoom = Math.abs(pin.lat) > 80 ? 1.6 : 5.2; st.mercCenterLon = pin.lon; st.mercCenterY = B.latToMercNorm(pin.lat); }
     else { st.mercZoom = 2.15; st.mercCenterLon = 20; st.mercCenterY = 0.42; }
@@ -64,8 +66,8 @@
       <div class="sn-kv">each gate is its own local · inner maps LAN⟂WAN · footPrint → reality · <a href="/inner">inner ↗</a></div>
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="history">THEN</button><button class="grx-vbtn" data-gis="inner">NOW campus</button><button class="grx-vbtn" data-gis="skellig">Skellig</button><button class="grx-vbtn" data-gis="ptolemy">Ptolemy</button><button class="grx-vbtn" data-gis="rapanui">Rapa Nui</button>
-        <a class="grx-vbtn" href="/history">anchors ↗</a><a class="grx-vbtn" href="https://detroit.primals.eco/">Cash for Kids ↗</a><a class="grx-vbtn" href="https://tuebor.primals.eco/">buckler ↗</a>
+        <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="plates">plates</button><button class="grx-vbtn" data-gis="continents">continents</button><button class="grx-vbtn" data-gis="countries">countries</button><button class="grx-vbtn" data-gis="kenshi">kenshi</button><button class="grx-vbtn" data-gis="inner">NOW campus</button>
+        <a class="grx-vbtn" href="/history">anchors ↗</a><a class="grx-vbtn" href="https://primal.eco/stonehenge">Stonehenge ↑</a><a class="grx-vbtn" href="https://primal.eco/rapanui">Rapa Nui ↑</a>
       </div>`;
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-gis]'); if (b) zoomGis(b.dataset.gis); });
     const host = document.getElementById('hud-ouroboros'); if (host) host.prepend(el); return el;
@@ -83,7 +85,7 @@
     let pending = null;
     try { pending = JSON.parse(sessionStorage.getItem('gaiaGisPin') || 'null'); sessionStorage.removeItem('gaiaGisPin'); } catch (_) {}
     if (!pending && location.hash && location.hash !== '#mesh') pending = { id: location.hash.slice(1) };
-    setTimeout(() => pending ? fly(pending) : zoomGis('inner'), 280);
+    setTimeout(() => pending ? fly(pending) : zoomGis('kenshi'), 280);
     fetch('/api/gis/cloud', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
       const cov = d.coverage || {}; const pill = document.getElementById('sn-gis-cov');
       if (pill) pill.textContent = `${cov.sphere_pct || 8.2}% live · NEXT ${cov.place_next || 'SYD'} · south ${cov.south_pct || 0}%`;

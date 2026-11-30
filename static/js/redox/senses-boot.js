@@ -6,7 +6,7 @@
   const WATER = ['watering','water','pool','neutrino','neutron','pony'];
   const MAZE = ['maze','talos','minotaur','labyrinth','bingo','chase','tracer'];
   const CLUTCH = ['clutch','investigate','investigation','detroit','banks'];
-  const GIS = ['ouroboros','mercator','matrix','hubble','nadir','map','sky','yellowstone','ynp','mammoth','bison','gis'];
+  const GIS = ['ouroboros','mercator','matrix','hubble','nadir','map','sky','yellowstone','ynp','mammoth','bison','gis','plates','continents','countries','kenshi'];
   const CV = ['resume','cv','hire','me'];
 
   function syncVisibility() {
@@ -87,7 +87,7 @@
       document.documentElement.dataset.face = 'gis';
       if (window.hudOne) window.hudOne.show(st.tab);
       if (window.GaiaOuroborosHUD) window.GaiaOuroborosHUD.setMode('dual');
-      if (window.GaiaGisHud) window.GaiaGisHud.zoomGis(/yellowstone|ynp|mammoth|bison/.test(hh) ? 'ynp' : 'world');
+      if (window.GaiaGisHud) window.GaiaGisHud.zoomGis(/yellowstone|ynp|mammoth|bison/.test(hh) ? 'ynp' : 'kenshi');
       if (window.GaiaSensesViews) window.GaiaSensesViews.mountTrans(document.getElementById('hud-trans'));
     }, 220);
     refresh(false);

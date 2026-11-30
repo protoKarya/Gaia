@@ -28,6 +28,8 @@ fn organ(repo: &Path, slug: &str) -> String {
 
 const ROBOTS: &str = "User-agent: *\nAllow: /\nSitemap: https://hud.primals.eco/sitemap.xml\nSitemap: https://primals.eco/sitemap.xml\n";
 
+fn campfire() -> String { crate::campfire_travel::json() }
+
 pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'static str, String)> {
     const JSON: &str = "application/json; charset=utf-8";
     if matches!(path, "/api/neutron" | "/neutron" | "/api/neutrino") {
@@ -36,6 +38,10 @@ pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'
     }
     if matches!(path, "/api/pony" | "/pony") {
         let payload = if method == "POST" { crate::pony::post(repo, body) } else { crate::pony::get(repo) };
+        return Some((JSON, payload));
+    }
+    if matches!(path, "/api/mail" | "/mail") {
+        let payload = if method == "POST" { crate::mail_prism::post(repo, body) } else { crate::mail_prism::get(repo) };
         return Some((JSON, payload));
     }
     if method != "GET" && method != "HEAD" {
@@ -54,11 +60,14 @@ pub fn dispatch(method: &str, path: &str, repo: &Path, body: &str) -> Option<(&'
         "/api/graph.json" | "/graph.json" | "/api/graph" | "/api/clutch" => Some((JSON, crate::clutch_graph::json(repo))),
         "/api/gis/reality" | "/api/noaa" | "/api/nesdis" => Some((JSON, crate::noaa_reality::json())),
         "/api/gis/mesh" | "/api/footprint" | "/api/tideglass" | "/api/gis/local" | "/api/gates" => Some((JSON, crate::protist_mesh::json(repo))),
+        "/api/kenshi/towns" | "/api/kenshi" => Some((JSON, crate::protist_mesh::kenshi())),
         "/api/hypothesis" | "/api/h1" | "/hypothesis.json" => Some((JSON, crate::hypothesis_lab::json(repo))),
         "/api/cogen" | "/cogen.json" => Some((JSON, crate::hypothesis_lab::cogen_self())),
         "/api/dewey" | "/api/glossary" | "/api/index" | "/api/alexandria" | "/dewey.json" | "/api/catalogue" => Some((JSON, crate::book_dewey::json(repo))),
         "/api/museum" | "/api/bestiary" | "/api/cards" | "/api/campus" | "/api/inner" | "/api/outer" => Some((JSON, crate::museum_hall::json(repo))),
         "/api/history" | "/api/ptolemy" | "/api/anchors" | "/api/skellig" | "/api/rapanui" => Some((JSON, crate::history_atlas::json())),
+        "/api/thymus/self" | "/api/thymus" => Some((JSON, "{\"ok\":true,\"organ\":\"thymus\",\"law\":\"self is not food\",\"self\":[\"sn-corpus\",\"site-nav\",\"site-main\",\"hero\"],\"unject\":[\"investigate\",\"investigation-game\",\"investigation-canvas\",\"game-journal\"],\"food\":[\"sn-clutch-graph\"],\"opsonin\":\"data-mhc=I\",\"negative_selection\":\"do not clone a living game\"}".into())),
+        "/api/campfire" | "/api/visitors" | "/campfire.json" => Some((JSON, campfire())),
         "/robots.txt" => Some(("text/plain; charset=utf-8", ROBOTS.into())),
         "/heart" | "/home" | "/cascade" | "/barriers" | "/golgi" | "/thymus" => Some((JSON, organ(repo, path))),
         "/api/resume" | "/resume.json" => Some((JSON, "{\"ok\":true,\"trace\":\"ME\",\"first_human\":true,\"hire\":true,\"funding\":true,\"who\":\"Kevin Mok\",\"orcid\":\"0009-0004-2141-0321\",\"email\":\"eco.primal@pm.me\",\"mail\":\"mailto:eco.primal@pm.me?subject=Hire%20Kevin%20Mok\",\"site\":\"https://kevin.primals.eco/\",\"cv\":\"/resume\",\"hud\":\"/senses#resume\",\"roles\":[\"MS Data Science · MSU\",\"BS Microbiology · MSU\",\"Sandia research fellow\",\"PFAS research specialist\",\"MSUBI biotechnician\",\"U.S. Army infantryman\"],\"doors\":[{\"id\":\"hire\",\"href\":\"mailto:eco.primal@pm.me?subject=Hire%20Kevin%20Mok\",\"label\":\"Hire / fund me\"},{\"id\":\"yellowstone\",\"href\":\"/senses#yellowstone\",\"label\":\"Yellowstone · when will they return\"},{\"id\":\"anderson\",\"href\":\"/senses#anderson\",\"label\":\"Anderson-QS experiments\"},{\"id\":\"spore\",\"href\":\"/sporeprint\",\"label\":\"sporePrint\"},{\"id\":\"p01\",\"href\":\"/sporeprint/science/01_anderson_qs\",\"label\":\"Paper 01 Anderson-QS\"},{\"id\":\"p43\",\"href\":\"/sporeprint/science/43_selective_permeability_anderson\",\"label\":\"Paper 43 permeability\"},{\"id\":\"p46\",\"href\":\"/sporeprint/science/46_inverse_anderson\",\"label\":\"Paper 46 inverse\"},{\"id\":\"p12\",\"href\":\"/sporeprint/science/12_immunological_anderson\",\"label\":\"Paper 12 immunological\"}]}".into())),

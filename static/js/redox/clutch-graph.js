@@ -4,15 +4,20 @@
   const COL = { actor: '#e74c3c', judge: '#f1c40f', political: '#9b59b6', school: '#3498db', entity: '#1abc9c', enforcement: '#fb7185', institutional: '#94a3b8' };
   const FLOW = { money: '#2ecc71', power: '#e74c3c', influence: '#f39c12', position: '#3498db' };
   function want() {
-    return !!document.getElementById('investigation-graph') || (location.hostname || '').toLowerCase().startsWith('clutch.');
+    const clutch = document.getElementById('sn-clutch-pane');
+    if (clutch && (clutch.getAttribute('data-self') === 'unject' || clutch.querySelector('.investigation-game, #investigate'))) return false;
+    const el = document.getElementById('sn-clutch-graph') || document.getElementById('investigation-graph');
+    if (el && el.closest('#sn-corpus')) return false;
+    return !!el || (location.hostname || '').toLowerCase().startsWith('clutch.');
   }
   function stage() {
-    let el = document.getElementById('investigation-graph');
+    let el = document.getElementById('sn-clutch-graph') || document.getElementById('investigation-graph');
+    if (el && el.closest('#sn-corpus')) return null;
     if (el) return el;
     if (!(location.hostname || '').toLowerCase().startsWith('clutch.')) return null;
-    const host = document.querySelector('main.sn-wrap') || document.querySelector('.zh-body') || document.body;
+    const host = document.querySelector('#sn-clutch-pane') || document.querySelector('main.sn-wrap') || document.querySelector('.zh-body') || document.body;
     el = document.createElement('div');
-    el.id = 'investigation-graph';
+    el.id = 'sn-clutch-graph';
     el.className = 'sn-box';
     el.style.cssText = 'min-height:72vh;margin:16px 0;border-color:#f87171;position:relative;overflow:hidden';
     host.prepend(el);

@@ -54,17 +54,18 @@
       try {
         const hole = await fetch('/api/wateringhole', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
         const neu = (!hole || !hole.ok) ? await fetch('/api/neutron', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})) : null;
-        const d = (hole && hole.ok) ? hole : { counts: { inbox: ((neu && neu.inbox) || []).length }, inbox: (neu && neu.inbox) || [], pony: (neu && neu.pony) || [], mesh: [], gut: [], handoffs: [] };
+        const d = (hole && hole.ok) ? hole : { counts: { inbox: ((neu && neu.inbox) || []).length }, inbox: (neu && neu.inbox) || [], mail: [], pony: (neu && neu.pony) || [], mesh: [], gut: [], handoffs: [] };
         const pony = await fetch('/api/pony', { cache: 'no-store' }).then(r => r.ok && (r.headers.get('content-type')||'').includes('json') ? r.json() : null).catch(() => null);
         const c = d.counts || {};
         const peers = (pony && pony.peers) || [];
         const awake = peers.filter(p => p.pony_listen).map(p => p.id).join(',') || 'eastGate';
         const asleep = peers.filter(p => !p.pony_listen).map(p => p.id).join(',') || '—';
         document.getElementById('wh-counts').textContent =
-          `LIVE pony ${pony && pony.count || c.pony || 0} · inbox ${c.inbox || 0} · mesh ${c.mesh || 0} · gut ${c.gut || 0} · handoffs ${c.handoffs || 0} · awake [${awake}] · pull-wait [${asleep}]`;
+          `LIVE mail ${c.mail || 0} · pony ${pony && pony.count || c.pony || 0} · inbox ${c.inbox || 0} · mesh ${c.mesh || 0} · gut ${c.gut || 0} · handoffs ${c.handoffs || 0} · awake [${awake}] · pull-wait [${asleep}]`;
         const livePony = (pony && pony.messages) || [];
         const stream = []
           .concat(livePony)
+          .concat((d.mail || []).map(x => typeof x === 'string' ? (() => { try { return JSON.parse(x); } catch (_) { return x; } })() : x))
           .concat((d.inbox || []).map(x => typeof x === 'string' ? (() => { try { return JSON.parse(x); } catch (_) { return x; } })() : x))
           .concat((d.mesh || []).map(x => typeof x === 'string' ? (() => { try { return JSON.parse(x); } catch (_) { return x; } })() : x))
           .concat(d.gut || [])

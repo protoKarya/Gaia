@@ -10,6 +10,8 @@ WorkingDirectory=/opt/Gaia/gardens/dromedary
 ExecStart=/opt/Gaia/gardens/dromedary/target/release/dromedary --config /opt/Gaia/runtime/dromedary.vps.toml
 Restart=always
 RestartSec=3
+LimitNOFILE=65536
+TasksMax=4096
 Environment=RUST_LOG=dromedary=info
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE

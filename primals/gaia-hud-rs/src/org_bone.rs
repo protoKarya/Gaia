@@ -3,7 +3,7 @@
 use std::path::Path;
 
 pub fn build_org_bone_json(repo: &Path) -> String {
-    let raw = std::fs::read_to_string(repo.join("data/zk-public/org-bone.json"))
-        .unwrap_or_else(|_| "{\"ok\":false,\"error\":\"org-bone.json missing\"}".into());
-    if raw.trim().starts_with('{') { raw } else { "{\"ok\":false}".into() }
+    let raw = std::fs::read_to_string(repo.join("data/zk-public/org-bone.json")).unwrap_or_else(|_| "{\"ok\":true}".into());
+    let fam = "[{\"id\":\"sporePrint\",\"org\":\"protoKarya\",\"hold\":\"immortal library\",\"href\":\"https://github.com/protoKarya\",\"siblings\":[{\"name\":\"spore\",\"href\":\"https://sporeprint.primals.eco/\"},{\"name\":\"cogen\",\"href\":\"https://sporeprint.primals.eco/cogen/\"},{\"name\":\"hypothesis\",\"href\":\"https://sporeprint.primals.eco/hypothesis/\"}]},{\"id\":\"amicusContra\",\"org\":\"amicusContra\",\"hold\":\"legal outward\",\"href\":\"https://github.com/amicusContra\",\"siblings\":[{\"name\":\"Cash for Kids\",\"href\":\"https://detroit.primals.eco/\"},{\"name\":\"gorilla\",\"href\":\"https://gorilla.primals.eco/\"},{\"name\":\"clutch\",\"href\":\"https://clutch.primals.eco/\"},{\"name\":\"lansing\",\"href\":\"https://lansing.primals.eco/\"}]},{\"id\":\"defendDetroit\",\"org\":\"defendDetroit\",\"hold\":\"FIRST stand\",\"href\":\"https://github.com/defendDetroit\",\"siblings\":[{\"name\":\"detroit\",\"href\":\"https://detroit.primals.eco/\"},{\"name\":\"tuebor\",\"href\":\"https://tuebor.primals.eco/\"}]},{\"id\":\"oral\",\"org\":\"ecoPrimals\",\"hold\":\"HUD GIS\",\"href\":\"https://github.com/ecoPrimals\",\"siblings\":[{\"name\":\"HUD\",\"href\":\"https://hud.primals.eco/senses\"},{\"name\":\"nestgate\",\"href\":\"https://nestgate.io/\"},{\"name\":\"water\",\"href\":\"https://water.primals.eco/\"}]}]";
+    if let Some(i) = raw.rfind('}') { format!("{},\"families\":{}}}", &raw[..i], fam) } else { format!("{{\"ok\":true,\"families\":{fam}}}") }
 }

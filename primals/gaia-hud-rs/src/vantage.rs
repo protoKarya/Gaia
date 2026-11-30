@@ -65,7 +65,7 @@ pub fn build_vantage_json(repo: &Path, raw_mode: &str) -> String {
         ),
         _ => (
             "🏠 SEAT III (i¹=+i) · MEDIAL KLEIN FOLD · LOCAL LIPS/GATE (N:nestGate ⇄ E:eastGate)",
-            "/senses",
+            "/nestgate#layers",
             "Where Two Outsides Meet · N:Mouth · E:Stomach · W:Memory · S:Out",
             "90° Medial Translation Surface (CIS ⇄ KLEIN TWIST ⇄ TRANS)",
         ),

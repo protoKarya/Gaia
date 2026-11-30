@@ -21,11 +21,9 @@ pub fn mime(p: &Path) -> &'static str {
     }
 }
 
-pub fn resolve_static(repo: &Path, path: &str) -> Option<PathBuf> {
+pub fn resolve_static(repo: &Path, path: &str, host: &str) -> Option<PathBuf> {
     let clean = path.trim_start_matches('/');
-    if clean.is_empty() || clean.contains("..") || clean.ends_with(".html") {
-        return None;
-    }
+    if clean.is_empty() || clean.contains("..") || clean.ends_with(".html") { return None; }
     if path == "/manifest.webmanifest" || path == "/manifest.json" {
         let p = repo.join("static/manifest.webmanifest");
         if p.is_file() { return Some(p); }
@@ -38,9 +36,19 @@ pub fn resolve_static(repo: &Path, path: &str) -> Option<PathBuf> {
         }
     }
     let sub = clean.strip_prefix("static/").unwrap_or(clean);
-    for cand in [repo.join("static").join(sub), repo.join("hud/site/public").join(clean)] {
-        if cand.is_file() {
-            return Some(cand);
+    let mut roots: Vec<PathBuf> = vec![repo.join("static"), repo.join("hud/site/public")];
+    if host.starts_with("detroit") || host.starts_with("publicrecord") {
+        roots.splice(0..0, [repo.join("publicRecord/site/public"), repo.join("publicRecord/site/static")]);
+    } else if host.starts_with("sporeprint") || host.starts_with("cogen") || host.starts_with("hypothesis") {
+        roots.splice(0..0, [repo.join("sporePrint/public"), repo.join("sporePrint/static")]);
+    } else if host.starts_with("tuebor") {
+        roots.splice(0..0, [repo.join("tuebor/site/public"), repo.join("tuebor/site/static")]);
+    } else {
+        roots.extend([repo.join("publicRecord/site/public"), repo.join("publicRecord/site/static")]);
+    }
+    for root in roots {
+        for cand in [root.join(sub), root.join(clean)] {
+            if cand.is_file() { return Some(cand); }
         }
     }
     None
