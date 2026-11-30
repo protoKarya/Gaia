@@ -1,0 +1,15 @@
+# Public rustdesk client plasmid. Handshake on the VPS. Punch on LAN.
+# No homestead faces. No LAN. Private key never here.
+
+rendezvous_server = '170.64.190.68:21116'
+
+[options]
+custom-rendezvous-server = '170.64.190.68'
+relay-server = '170.64.190.68'
+key = 'XbkR1oIh3XMR8CwuDZq9GdKz3jQPneK0tY3Z2QVA0Y4='
+direct-server = 'Y'
+enable-lan-discovery = 'Y'
+direct-access-port = '21118'
+allow-auto-disconnect = 'N'
+verification-method = 'use-permanent-password'
+allow-remote-config-modification = 'Y'
