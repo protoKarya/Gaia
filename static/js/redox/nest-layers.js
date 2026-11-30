@@ -38,7 +38,7 @@
     }).join('');
     el.innerHTML = `<div class="sn-box" style="border-color:#4ade80">
       <h3><span>NESTED LAYERS · mass fill · spotlight is the Sun</span>
-        <a class="grx-vbtn" href="https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION" target="_blank" rel="noopener">coGen #14 ↗</a></h3>
+        <a class="grx-vbtn" href="https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION" target="_blank" rel="noopener">coGen #14 ↗</a></h3>
       <div class="sn-kv">L1 iron core is dark mass. L7 ionosphere is the rim. NOAA is simple light. Never iframe nestgate.</div>
       ${rows}
       <div id="sn-nest-tube"></div>

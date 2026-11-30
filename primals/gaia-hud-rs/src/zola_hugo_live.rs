@@ -33,7 +33,7 @@ fn list_section_links(dir: &Path, url_prefix: &str) -> (usize, String) {
         let (p, name) = (e.path(), e.file_name().to_string_lossy().into_owned());
         if name.starts_with('.') || name == "_index.md" || name == "css" || name == "js" || name == "index.html" { continue; }
         if p.is_dir() {
-            if matches!(name.as_str(), "specs" | "publications" | "heads" | "science" | "lab" | "philosophy" | "methodology" | "filings" | "operations" | "analysis" | "network" | "evidence" | "timeline" | "sources" | "validate" | "legal" | "coverage" | "about" | "books" | "path" | "signal" | "open-letters" | "braid" | "desk" | "explore" | "investigate" | "map" | "membrane" | "people" | "synthesis") {
+            if matches!(name.as_str(), "specs" | "publications" | "heads" | "science" | "lab" | "philosophy" | "methodology" | "cogen" | "hypothesis" | "filings" | "operations" | "analysis" | "network" | "evidence" | "timeline" | "sources" | "validate" | "legal" | "coverage" | "about" | "books" | "path" | "signal" | "open-letters" | "braid" | "desk" | "explore" | "investigate" | "map" | "membrane" | "people" | "synthesis") {
                 entries.push((format!("📁 {name}/"), format!("{url_prefix}/{name}")));
             }
         } else if let Some(stem) = name.strip_suffix(".md") { entries.push((format!("📄 {stem}"), format!("{url_prefix}/{stem}"))); }
@@ -73,9 +73,10 @@ pub fn try_render_zola_or_hugo(repo: &Path, host: &str, path: &str) -> Option<St
     } else if clean == "zola" || clean.starts_with("zola/") || clean == "hugo" || clean.starts_with("hugo/") || clean == "wateringhole" || clean.starts_with("wateringhole/") || clean.starts_with("specs/") || clean.starts_with("publications/") || clean.starts_with("heads/") {
         let sub = clean.strip_prefix("wateringhole").or_else(|| clean.strip_prefix("hugo")).or_else(|| clean.strip_prefix("zola")).unwrap_or(clean).trim_matches('/');
         ("WateringHole Zola/Hugo (Live Rust + petalTongue)", repo.join("wateringHole"), sub.to_string(), "/wateringhole", "ecology")
-    } else if host.starts_with("cogen.") || clean == "cogen" || clean.starts_with("cogen/") {
-        let sub = clean.strip_prefix("cogen").unwrap_or(clean).trim_matches('/');
-        ("coGen · artisan voice", repo.join("whitePaper/coGen"), sub.to_string(), "/cogen", "physics")
+    } else if host.starts_with("cogen.") || host.starts_with("hypothesis.") || clean == "cogen" || clean.starts_with("cogen/") || clean == "hypothesis" || clean.starts_with("hypothesis/") {
+        let hypo = host.starts_with("hypothesis.") || clean == "hypothesis" || clean.starts_with("hypothesis/");
+        let sub = clean.strip_prefix(if hypo { "hypothesis" } else { "cogen" }).unwrap_or(clean).trim_matches('/');
+        (if hypo { "sporePrint · hypothesis" } else { "sporePrint · coGen" }, repo.join(if hypo { "sporePrint/content/hypothesis" } else { "sporePrint/content/cogen" }), sub.to_string(), if hypo { "/hypothesis" } else { "/cogen" }, "physics")
     } else if host.starts_with("kevin.") || matches!(clean, "resume" | "cv" | "hire" | "portfolio" | "one-page" | "resume-short" | "resume-pdf" | "me" | "artisan" | "who") {
         let art = matches!(clean, "me" | "artisan" | "who" | "") || (host.starts_with("kevin.") && !matches!(clean, "resume" | "cv" | "hire" | "portfolio" | "one-page" | "resume-short" | "resume-pdf"));
         ("ME · artisan", repo.join("whitePaper/attsi/non-anon"), if art { "who_what_where_why" } else { "resume" }.into(), if art { "/me" } else { "/resume" }, "health")

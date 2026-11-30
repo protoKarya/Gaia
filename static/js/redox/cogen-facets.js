@@ -1,7 +1,7 @@
 // redox/cogen-facets.js — ALL of self flattened WIDE. oral ⟂ written = i. (<100L)
 (function () {
   if (window.GaiaCogenFacets) return;
-  const BASE = 'https://cogen.primals.eco/';
+  const BASE = 'https://sporeprint.primals.eco/cogen/';
   const TCOL = { oral: '#4ade80', written: '#d4a574', i: '#c084fc', o: '#4ade80', w: '#d4a574' };
   const SELF = [
     ['HUD', 'https://hud.primals.eco/senses', 'oral'], ['nestgate', 'https://nestgate.io/', 'oral'],
@@ -14,7 +14,7 @@
     ['index', 'https://hud.primals.eco/catalog', 'written'], ['museum', 'https://hud.primals.eco/museum', 'written'],
     ['bestiary', 'https://hud.primals.eco/bestiary', 'written'], ['history', 'https://hud.primals.eco/history', 'written'],
     ['me', 'https://kevin.primals.eco/', 'i'], ['H₁', 'https://hud.primals.eco/senses#hypothesis', 'i'],
-    ['claim', 'https://hypothesis.primals.eco/', 'i'], ['cogen', BASE + 'LOSSY_IS_CREATIVE', 'i'],
+    ['claim', 'https://sporeprint.primals.eco/hypothesis/', 'i'], ['cogen', BASE + 'LOSSY_IS_CREATIVE', 'i'],
     ['membrane', 'https://hud.primals.eco/senses#membrane', 'i'], ['signal', 'https://signal.primals.eco/', 'i']
   ];
   const P = [

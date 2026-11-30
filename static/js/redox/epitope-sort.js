@@ -18,7 +18,7 @@
     { e: 'source', t: 'is', href: '/', label: 'tube' },
     { e: 'spine', t: 'is', href: '/rss', label: 'rss' },
     { e: 'intake', t: 'is', href: 'https://water.primals.eco/', label: 'water' },
-    { e: 'compression', t: 'is', href: 'https://cogen.primals.eco/LOSSY_IS_CREATIVE', label: 'lossy' },
+    { e: 'compression', t: 'is', href: 'https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE', label: 'lossy' },
     { e: 'knowledge', t: 'was', href: 'https://sporeprint.primals.eco/', label: 'spore' },
     { e: 'investigation', t: 'was', href: 'https://detroit.primals.eco/', label: 'Cash for Kids' },
     { e: 'mirror', t: 'was', href: 'https://hud.primals.eco/senses', label: 'HUD' },
@@ -33,8 +33,8 @@
     const otherL = face === 'trans' ? 'HUD ↻' : 'nestgate ↺';
     const chips = rows.map((r) => `<a class="grx-vbtn" href="${r.href}" style="border-color:${TCOL[r.t]};color:${TCOL[r.t]}">${r.label}<small> · ${r.e}</small></a>`).join('');
     el.innerHTML = `<nav class="sn-self-wide"><b>EPITOPE · ${String(face || 'cis').toUpperCase()}</b>${chips}
-      <a class="grx-vbtn" href="https://cogen.primals.eco/LOSSY_IS_CREATIVE">#12</a>
-      <a class="grx-vbtn" href="https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION">#14</a>
+      <a class="grx-vbtn" href="https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE">#12</a>
+      <a class="grx-vbtn" href="https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION">#14</a>
       <a class="grx-vbtn" href="${other}">${otherL}</a></nav>`;
   }
 
