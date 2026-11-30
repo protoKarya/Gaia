@@ -4,13 +4,12 @@
   const COL = { actor: '#e74c3c', judge: '#f1c40f', political: '#9b59b6', school: '#3498db', entity: '#1abc9c', enforcement: '#fb7185', institutional: '#94a3b8' };
   const FLOW = { money: '#2ecc71', power: '#e74c3c', influence: '#f39c12', position: '#3498db' };
   function want() {
-    const h = (location.hostname || '').toLowerCase();
-    if (h.startsWith('detroit.') || h.startsWith('publicrecord.') || h.startsWith('gorilla.')) return false;
-    return h.startsWith('clutch.') || document.getElementById('investigation-graph');
+    return !!document.getElementById('investigation-graph') || (location.hostname || '').toLowerCase().startsWith('clutch.');
   }
   function stage() {
     let el = document.getElementById('investigation-graph');
     if (el) return el;
+    if (!(location.hostname || '').toLowerCase().startsWith('clutch.')) return null;
     const host = document.querySelector('main.sn-wrap') || document.querySelector('.zh-body') || document.body;
     el = document.createElement('div');
     el.id = 'investigation-graph';
@@ -20,7 +19,7 @@
     return el;
   }
   function paint(el, g) {
-    const w = Math.max(640, el.clientWidth || 900), h = Math.max(520, Math.round(w * 0.62));
+    const w = Math.max(220, el.clientWidth || 320), h = Math.max(200, el.clientHeight || Math.round(w * 0.72));
     el.innerHTML = '';
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.style.cssText = 'width:100%;height:auto;cursor:pointer';
     el.appendChild(cv);
@@ -80,6 +79,7 @@
   function boot() {
     if (!want()) return;
     const el = stage();
+    if (!el) return;
     el.textContent = 'engaging clutch…';
     fetch('/api/graph.json', { cache: 'no-store' }).then((r) => r.json()).then((g) => paint(el, g)).catch(() => { el.textContent = 'clutch waiting on /api/graph.json'; });
   }

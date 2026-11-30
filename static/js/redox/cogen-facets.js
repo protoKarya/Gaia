@@ -62,7 +62,7 @@
     }
     mount(el, 'self');
     const papers = document.getElementById('sn-cogen-facets');
-    if (papers) mount(papers);
+    if (papers && face() !== 'detroit') mount(papers);
   }
   window.GaiaCogenFacets = { mount, face, SELF, papers: P, pin };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pin); else pin();

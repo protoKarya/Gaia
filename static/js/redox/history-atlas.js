@@ -12,8 +12,8 @@
   }
   function pinsOf(d) {
     const out = [];
-    (d.then || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#d4a574', href: p.href, kind: 'then' }); });
-    (d.now || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#4ade80', href: p.href, kind: 'now' }); });
+    (d.then || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#d4a574', href: p.href, kind: 'then', label: p.label || p.id }); });
+    (d.now || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#4ade80', href: p.href, kind: 'now', label: p.label || p.id }); });
     return out;
   }
   function stage() {
@@ -60,7 +60,9 @@
     const then = (d.then || []).filter(function (p) { return focus === 'all' || p.id === focus; });
     box(document.getElementById('sn-then'), 'THEN · click brings it · ↗ walks', '#d4a574', `<nav class="sn-self-wide">${then.map(function (p) { return chip(p, '#d4a574'); }).join('')}</nav>`);
     box(document.getElementById('sn-now'), 'NOW · click brings it · ↗ walks', '#4ade80', `<nav class="sn-self-wide">${(d.now || []).map(function (p) { return chip(p, '#4ade80'); }).join('')}</nav>`);
-    const want = ALL.filter(function (p) { return p.id === (location.hash || '').slice(1) || p.id === focus; })[0];
+    const h = (location.hostname || '').toLowerCase();
+    const want = ALL.filter(function (p) { return p.id === (location.hash || '').slice(1) || p.id === focus; })[0]
+      || ((h.startsWith('detroit') || h.startsWith('publicrecord') || h.startsWith('tuebor')) ? ALL.find(function (p) { return p.id === 'detroit'; }) : null);
     paintMap(want || null);
     if (want) bring(want);
   }
