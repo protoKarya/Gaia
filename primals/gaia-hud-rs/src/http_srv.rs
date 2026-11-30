@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex};
 
 fn cache_pol(path: &str, ct: &str, host: &str) -> &'static str {
     if path == "/robots.txt" || path.contains("sitemap") || path == "/api/heart" || path.ends_with(".txt") { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
-    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
     if ct.contains("javascript") || ct.contains("css") { return "public, max-age=30, stale-if-error=3600"; }
     "no-store, no-cache, must-revalidate, max-age=0"
 }

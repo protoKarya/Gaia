@@ -9,7 +9,8 @@
     { id: 'ATL', lat: 33.749, lon: -84.388, col: '#86efac' },
     { id: 'SYD', lat: -33.87, lon: 151.21, col: '#fde047' },
     { id: 'YNP', lat: 44.460, lon: -110.83, col: '#fbbf24' },
-    { id: 'DET', lat: 42.331, lon: -83.046, col: '#d4a574', href: 'https://detroit.primals.eco/' }
+    { id: 'DET', lat: 42.331, lon: -83.046, col: '#d4a574', href: 'https://detroit.primals.eco/' },
+    { id: 'TUE', lat: 42.7335, lon: -84.5553, col: '#fde047', href: 'https://tuebor.primals.eco/' }
   ];
   const COL = { sun: '#fde047', moon: '#93c5fd', mercury: '#f8fafc', venus: '#fde68a', mars: '#fb7185', jupiter: '#fdba74', saturn: '#fcd34d', uranus: '#67e8f9', neptune: '#60a5fa' };
   function wrap(lon) { return ((lon + 540) % 360) - 180; }
@@ -62,8 +63,8 @@
       <div class="sn-kv">inner crust = MSU campus catalogued · outer = WAN NOAA · WLAN private · <a href="/museum">museum ↗</a></div>
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-        <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="inner">△ campus</button><button class="grx-vbtn" data-gis="outer">△ outer</button><button class="grx-vbtn" data-gis="det">detroit</button><button class="grx-vbtn" data-gis="syd">★ SYD</button><button class="grx-vbtn" data-gis="ynp">♨ YNP</button>
-        <a class="grx-vbtn" href="https://detroit.primals.eco/">record ↗</a><a class="grx-vbtn" href="/bestiary">bestiary ↗</a><a class="grx-vbtn" href="https://clutch.primals.eco/">clutch ↗</a>
+        <button class="grx-vbtn" data-gis="world">🌍 world</button><button class="grx-vbtn" data-gis="inner">△ campus</button><button class="grx-vbtn" data-gis="outer">△ outer</button><button class="grx-vbtn" data-gis="det">locale</button><button class="grx-vbtn" data-gis="tue">buckler</button><button class="grx-vbtn" data-gis="syd">★ SYD</button>
+        <a class="grx-vbtn" href="https://detroit.primals.eco/">detroit ↗</a><a class="grx-vbtn" href="https://tuebor.primals.eco/">tuebor ↗</a><a class="grx-vbtn" href="https://clutch.primals.eco/">clutch ↗</a>
       </div>`;
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-gis]'); if (b) zoomGis(b.dataset.gis); });
     const host = document.getElementById('hud-ouroboros'); if (host) host.prepend(el); return el;

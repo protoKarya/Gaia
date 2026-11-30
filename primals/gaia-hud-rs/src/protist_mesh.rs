@@ -20,6 +20,7 @@ pub fn json() -> String {
 {"id":"chapel","label":"Chapel Rock","kind":"watering","lat":46.5100,"lon":-86.2900}],
 "anchors":[
 {"id":"detroit","href":"https://detroit.primals.eco/","lat":42.331,"lon":-83.046,"kind":"written"},
+{"id":"tuebor","href":"https://tuebor.primals.eco/","lat":42.7335,"lon":-84.5553,"kind":"written"},
 {"id":"clutch","href":"https://clutch.primals.eco/","lat":42.340,"lon":-83.050,"kind":"written"},
 {"id":"canfield","href":"https://detroit.primals.eco/evidence/","lat":42.3903,"lon":-82.9829,"kind":"written"},
 {"id":"campus","href":"https://hud.primals.eco/campus","lat":42.726,"lon":-84.50,"kind":"inner"},

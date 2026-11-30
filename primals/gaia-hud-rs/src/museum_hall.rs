@@ -47,8 +47,8 @@ const BEAST: &[(&str, &str, &str, &str, &str, &str, f64, f64, &str)] = &[
     ("clutch", "eats the graph", "300", "gorilla", "raptor", "nest", 42.331, -83.046, "eats detroit network · not the pages"),
     ("talos", "maze", "300", "gorilla", "minotaur", "labyrinth", 35.298, 25.163, "NP maze · Knossos"),
     ("publicRecord", "written record", "300", "stand", "eagle", "city", 42.331, -83.046, "506 md · keep the webpages"),
-    ("detroit", "Cash for Kids 2", "300", "stand", "eagle", "city", 42.331, -83.046, "FIRST stand · detroit.primals.eco"),
-    ("tuebor", "I will defend", "300", "stand", "eagle", "capitol", 42.7335, -84.5553, "Michigan shield"),
+    ("detroit", "the locale", "300", "stand", "eagle", "city", 42.331, -83.046, "Cash for Kids 2 · detroit.primals.eco"),
+    ("tuebor", "the buckler", "300", "stand", "eagle", "capitol", 42.7335, -84.5553, "WIDE defense · I will defend · tuebor.primals.eco"),
 ];
 const CARD: &[(&str, &str, &str, &str)] = &[("ectoderm", "365 paintings eaten", "700", "/paintings"), ("hard-cards", "44 system cards", "700", "/cards"), ("organs", "living organ json", "000", "/museum"), ("campus", "MSU exhibits on GIS", "500", "/campus")];
 fn n_dir(repo: &Path, d: &str) -> usize { std::fs::read_dir(repo.join(d)).ok().map(|rd| rd.count()).unwrap_or(0) }
