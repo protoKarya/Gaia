@@ -65,10 +65,11 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     let json_ld = str_field(&raw, "json_ld").unwrap_or_default();
     let styles = str_field(&raw, "styles").unwrap_or_default();
     let body_inner = str_field(&raw, "body_inner").unwrap_or_default();
+    let seo = crate::seo_protocol::lead(host, path, &title, &desc);
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
-<title>{}</title><meta name='description' content='{}'>{json_ld}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=71'><style>{styles}</style></head>\
+<title>{}</title>{seo}{json_ld}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=71'><style>{styles}</style></head>\
 <body>{THRU}{body_inner}</body></html>",
-        esc(&title), esc(&desc)
+        esc(&title)
     ))
 }

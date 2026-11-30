@@ -11,7 +11,7 @@ const LEFT: &str = "<div class='sn-angle' title='P acute · D dextro · cw · de
 const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun · is</button><button data-sky='moon'>moon · is</button><button data-sky='aurora'>aurora · will</button><a href='https://nestgate.io/rss'>rss · is</a><a href='https://water.primals.eco/'>water · will</a></aside><footer class='sn-bottom' data-stereo='A' aria-label='A levo · counterclockwise · mobile'><a href='https://nestgate.io/' rel='noopener' title='ingest · is'>mouth · is</a><a href='https://nestgate.io/' rel='noopener' title='leaves the stomach · was'>pylorus · was</a><a href='https://nestgate.io/rss' title='release · will'>anus · will</a><a href='https://nestgate.io/' rel='noopener' title='tor pore · will'>pore · will</a></footer>";
 
 fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let v = mesh_v();
+    let v = mesh_v(); let seo = crate::seo_protocol::lead(if trans { "nestgate.io" } else { "hud.primals.eco" }, if trans { "/" } else { "/senses" }, title, pill);
     let eat = format!("<script>window.GAIA_MESH_V={v};(function(){{try{{document.cookie.split(';').forEach(function(c){{var n=c.split('=')[0].trim();if(/^(gaia|mesh|hud)\\b/i.test(n))document.cookie=n+'=;Max-Age=0;Path=/'}});if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.unregister()}})}});if(window.caches)caches.keys().then(function(k){{k.forEach(function(x){{caches.delete(x)}})}});}}catch(e){{}}}})();</script>");
     let mut sc = format!("{eat}<script src='/static/js/redox/gpu-thermal.js?v={v}'></script>");
     for s in scripts { sc.push_str(&format!("<script src='{s}?v={v}'></script>")); }
@@ -20,7 +20,7 @@ fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str,
     } else {
         ("gis", " data-fold='open' class='gaia-klein-inverted'", format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE</span></div></header>"))
     };
-    format!("<!DOCTYPE html><html lang='en' data-face='{face}' data-klein='1'{fold}><head><meta charset='utf-8'><meta http-equiv='Cache-Control' content='no-store'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v={v}'></head><body class='sn-pane'>{chrome}{main_html}{sc}</body></html>", esc(title))
+    format!("<!DOCTYPE html><html lang='en' data-face='{face}' data-klein='1'{fold}><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{}</title>{seo}{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v={v}'></head><body class='sn-pane'>{chrome}{main_html}{sc}</body></html>", esc(title))
 }
 
 pub fn render_core_shell(slug: &str) -> Option<String> {
@@ -39,7 +39,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
         "nestgate" => Some(doc_wrap(
             true,
             "nestgate.io — TRANS tube · not the HUD",
-            "<link rel='canonical' href='https://nestgate.io/'>",
+            "",
             "⬆ NESTGATE.IO · TRANS TUBE · NOT THE HUD",
             "🦀 TRANS · gossip HUD ↗ · never iframe",
             "<main class='sn-wrap'><section id='ng-epitope'></section><section id='ng-corona-stage'></section></main>",

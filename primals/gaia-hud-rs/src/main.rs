@@ -48,8 +48,8 @@ mod static_fs;
 mod vantage;
 mod vine_gossip;
 mod watering_hole;
-mod webb_walk;
-mod voice_petal;
+mod seo_protocol;
+mod webb_walk; mod voice_petal;
 mod zola_hugo_live;
 
 use chiasm::ChiasmRoom;

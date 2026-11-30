@@ -14,11 +14,19 @@ use std::net::TcpStream;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
-fn send(mut s: TcpStream, code: u16, ct: &str, body: &[u8]) {
+fn cache_pol(path: &str, ct: &str, host: &str) -> &'static str {
+    if path == "/robots.txt" || path.contains("sitemap") || path == "/api/heart" { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gis.") || host.starts_with("in.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if ct.contains("javascript") || ct.contains("css") { return "public, max-age=30, stale-if-error=3600"; }
+    "no-store, no-cache, must-revalidate, max-age=0"
+}
+
+fn send(mut s: TcpStream, code: u16, ct: &str, body: &[u8], path: &str, host: &str) {
     let st = match code { 200 => "200 OK", 202 => "202 Accepted", 204 => "204 No Content", _ => "404 Not Found" };
-    let eat = if ct.contains("html") { "Clear-Site-Data: \"cache\"\r\n" } else { "" };
+    let cache = cache_pol(path, ct, host);
+    let eat = if ct.contains("html") && cache.contains("no-store") { "Clear-Site-Data: \"cache\"\r\n" } else { "" };
     let hdr = format!(
-        "HTTP/1.1 {st}\r\nContent-Type: {ct}\r\nContent-Length: {}\r\nCache-Control: no-store, no-cache, must-revalidate, max-age=0\r\nPragma: no-cache\r\nCDN-Cache-Control: no-store\r\nCloudflare-CDN-Cache-Control: no-store\r\n{eat}Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Content-Type, Accept, MCP-Protocol-Version, Authorization, X-Gaia-Face, X-Forwarded-Host\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nConnection: close\r\n\r\n",
+        "HTTP/1.1 {st}\r\nContent-Type: {ct}\r\nContent-Length: {}\r\nCache-Control: {cache}\r\nCDN-Cache-Control: {cache}\r\nCloudflare-CDN-Cache-Control: {cache}\r\n{eat}Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Content-Type, Accept, MCP-Protocol-Version, Authorization, X-Gaia-Face, X-Forwarded-Host\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nConnection: close\r\n\r\n",
         body.len()
     );
     let _ = s.write_all(hdr.as_bytes());
@@ -44,7 +52,6 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let req = String::from_utf8_lossy(&buf[..n]);
     let mut parts = req.lines().next().unwrap_or("").split_whitespace();
     let (method, target) = (parts.next().unwrap_or("GET"), parts.next().unwrap_or("/"));
-    if method == "OPTIONS" { return send(stream, 204, "text/plain", b""); }
     let (raw_path, query) = target.split_once('?').unwrap_or((target, ""));
     let path = raw_path.replace("%20", " ");
     let (hdr_block, body) = req.split_once("\r\n\r\n").unwrap_or((&req, ""));
@@ -52,6 +59,7 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let host_hdr = hdr_val(hdr_block, "host:").split(':').next().unwrap_or("").to_ascii_lowercase();
     let xfh = hdr_val(hdr_block, "x-forwarded-host:").split(':').next().unwrap_or("").to_ascii_lowercase();
     let host = if host_hdr.contains('.') && !host_hdr.starts_with(|c: char| c.is_ascii_digit()) { host_hdr } else if !xfh.is_empty() { xfh } else { host_hdr };
+    if method == "OPTIONS" { return send(stream, 204, "text/plain", b"", "/", &host); }
     let veil = hdr_val(hdr_block, "x-visitor-veil:");
     let wkind = hdr_val(hdr_block, "x-gaia-walker-kind:").to_ascii_lowercase();
     let tier: u8 = hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1);
@@ -63,24 +71,27 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let loc = if !cc.is_empty() { cc } else if loopback || host.starts_with("192.168") { "lan".into() } else { "wan".into() };
     observe_request(&path, &ua);
     record_drop(&veil, &wkind, &host, &path, &ua, &loc, tier, thymic);
-    if path.starts_with("/mcp") && method == "POST" && body.contains("notifications/initialized") {
-        return send(stream, 202, "text/plain", b"");
+    if path.starts_with("/mcp") && method == "POST" && body.contains("notifications/initialized") { return send(stream, 202, "text/plain", b"", &path, &host); }
+    match path.as_str() {
+        "/robots.txt" => { let b = crate::seo_protocol::robots(&host); return send(stream, 200, "text/plain; charset=utf-8", b.as_bytes(), &path, &host); }
+        "/sitemap.xml" => { let b = crate::seo_protocol::sitemap(&host, &repo); return send(stream, 200, "application/xml; charset=utf-8", b.as_bytes(), &path, &host); }
+        "/api/heart" | "/heartbeat" => { let b = crate::seo_protocol::heart(); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
+        _ => {}
     }
-
     if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms, authed) {
-        return send(stream, 200, ct, payload.as_bytes());
+        return send(stream, 200, ct, payload.as_bytes(), &path, &host);
     }
     if let Some(fp) = resolve_static(&repo, &path) {
         if let Ok(bytes) = std::fs::read(&fp) {
-            return send(stream, 200, mime(&fp), &bytes);
+            return send(stream, 200, mime(&fp), &bytes, &path, &host);
         }
     }
     if let Some(living_html) = render_any_living_page(&repo, &host, &path) {
-        return send(stream, 200, "text/html; charset=utf-8", living_html.as_bytes());
+        return send(stream, 200, "text/html; charset=utf-8", living_html.as_bytes(), &path, &host);
     }
     if let Some(webb) = crate::webb_walk::render(&repo, &path) {
-        return send(stream, 200, "text/html; charset=utf-8", webb.as_bytes());
+        return send(stream, 200, "text/html; charset=utf-8", webb.as_bytes(), &path, &host);
     }
     let drop_html = render_catch_release_shell();
-    send(stream, 200, "text/html; charset=utf-8", drop_html.as_bytes());
+    send(stream, 200, "text/html; charset=utf-8", drop_html.as_bytes(), &path, &host);
 }

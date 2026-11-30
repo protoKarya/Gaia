@@ -10,7 +10,8 @@ Group=gaia
 WorkingDirectory=/opt/Gaia
 ExecStart=/opt/Gaia/primals/gaia-hud-rs/target/release/gaia-hud --bind 127.0.0.1 --port 8095 --repo /opt/Gaia
 Restart=always
-RestartSec=3
+RestartSec=1
+TimeoutStopSec=2
 Environment=RUST_LOG=info
 
 [Install]
