@@ -31,7 +31,7 @@ pub fn robots(host: &str) -> String {
 }
 
 pub fn heart() -> String {
-    "{\"ok\":true,\"origin\":\"golgiSydney\",\"port\":80,\"faces_live\":1,\"faces_total\":5,\"later\":[\"golgiBody\",\"golgiHetzner\",\"golgiVultrAtl\",\"golgiVultr\"],\"later_when\":\"same plasmid then extra A — never empty boxes\",\"beat\":\"stale-if-error holds long-form while origin restarts\",\"gis\":\"no-store living instrument\"}".into()
+    "{\"ok\":true,\"origin\":\"golgiSydney\",\"port\":80,\"faces_live\":2,\"faces_total\":5,\"live\":[\"golgiSydney\",\"golgiHetzner\"],\"later\":[\"golgiBody\",\"golgiVultrAtl\",\"golgiVultr\"],\"later_when\":\"same plasmid then extra A — never empty boxes\",\"beat\":\"stale-if-error holds long-form while origin restarts\",\"gis\":\"no-store living instrument\"}".into()
 }
 
 pub fn indexnow_key(host: &str) -> &'static str {
@@ -75,7 +75,7 @@ pub fn sitemap(host: &str, repo: &Path) -> String {
         ("https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION", "0.8"),
         ("https://kevin.primals.eco/", "0.8"),
         ("https://water.primals.eco/", "0.7"),
-        ("https://wiki.primals.eco/", "0.7"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://tuebor.primals.eco/", "0.9"), ("https://hud.primals.eco/cellmembrane", "0.8"),
+        ("https://wiki.primals.eco/", "0.7"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://tuebor.primals.eco/", "0.9"), ("https://hud.primals.eco/cellmembrane", "0.8"), ("https://hud.primals.eco/amoeba", "0.7"),
         ("https://anderson.primals.eco/", "0.7"),
         ("https://nestgate.io/", "0.9"),
         ("https://nestgate.io/rss", "0.6"),
