@@ -26,6 +26,7 @@ mod mcp_agent;
 mod mesh_crosstalk;
 mod neural_rpc;
 mod neutrino;
+mod noaa_reality;
 mod org_bone;
 mod pony;
 mod petal_human_face;

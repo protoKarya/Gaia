@@ -19,8 +19,9 @@
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
     g.addColorStop(0, '#f472b6'); g.addColorStop(0.28, '#9d174d'); g.addColorStop(0.72, '#0b1c2e'); g.addColorStop(1, '#16324a');
     ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    const noaa = window.GaiaNoaaReality && window.GaiaNoaaReality.paintGlobe(ctx, cx, cy, R);
     const land = state.earth && state.earth.land;
-    if (land) {
+    if (land && !noaa) {
       ctx.fillStyle = 'rgba(22,101,52,0.92)'; ctx.strokeStyle = 'rgba(134,239,172,0.7)'; ctx.lineWidth = 0.5;
       land.forEach(function (flat) {
         ctx.beginPath(); let on = false;
@@ -32,7 +33,7 @@
         ctx.closePath(); ctx.fill();
       });
     }
-    if (sm && sm.sun) {
+    if (sm && sm.sun && !noaa) {
       const sun = ortho(sm.sun.lat, sm.sun.lon, cx, cy, R, lon0) || { x: cx - R, y: cy };
       const ng = ctx.createRadialGradient(sun.x, sun.y, R * 0.2, sun.x, sun.y, R * 1.6);
       ng.addColorStop(0, 'rgba(253,224,71,0.18)'); ng.addColorStop(1, 'rgba(2,6,14,0.5)');

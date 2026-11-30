@@ -62,8 +62,12 @@
 
     ctx.clearRect(0, 0, Wc, Hc);
 
+    // 0. NOAA NESDIS live Earth — backend to reality (GeoColor already has terminator + city lights)
+    var liveEarth = W.GaiaNoaaReality && W.GaiaNoaaReality.paintGlobe(ctx, cx, cy, innerR);
+
     // 1. Night / Day Solar Illumination Sector inside the Flat Circle
     var sunTheta = (wrapLon(sm.sun.lon) + 180) * DEG - Math.PI / 2;
+    if (liveEarth) { /* NOAA is the illumination */ } else {
     var dayGrad = ctx.createRadialGradient(
       cx + Math.cos(sunTheta) * innerR * 0.45,
       cy + Math.sin(sunTheta) * innerR * 0.45,
@@ -77,6 +81,7 @@
     ctx.beginPath();
     ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
     ctx.fill();
+    }
 
     // 2. Solar Visible Color Spectrum Dispersion Fan (from Sol through the Null Center!)
     if (state.showSpectrum) {
@@ -137,7 +142,7 @@
           ctx.stroke();
         });
       };
-      drawPolySet(state.earth.land, 'rgba(74, 222, 128, 0.36)', 'rgba(22, 101, 52, 0.18)', 0.9);
+      drawPolySet(state.earth.land, 'rgba(74, 222, 128, 0.36)', liveEarth ? null : 'rgba(22, 101, 52, 0.18)', 0.9);
       if (state.earth.lakes) drawPolySet(state.earth.lakes, 'rgba(56, 189, 248, 0.45)', 'rgba(7, 16, 28, 0.75)', 0.7);
       ctx.restore();
     }
@@ -345,6 +350,7 @@
     ctx.beginPath();
     ctx.rect(rect.x, rect.y, rect.w, rect.h);
     ctx.clip();
+    var liveMap = W.GaiaNoaaReality && W.GaiaNoaaReality.paintMerc(ctx, rect, projectMercator);
 
     // 1. Conformal Mercator Graticule (Meridians every 30°, Parallels at ±60°, ±45°, ±30°, ±15°, 0°)
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
@@ -395,10 +401,10 @@
         });
       };
 
-      drawMercPolys(state.earth.land, 'rgba(134, 239, 172, 0.95)', 'rgba(22, 101, 52, 0.92)', 1.2);
+      drawMercPolys(state.earth.land, liveMap ? 'rgba(134, 239, 172, 0.28)' : 'rgba(134, 239, 172, 0.95)', liveMap ? null : 'rgba(22, 101, 52, 0.92)', 1.2);
       if (state.earth.borders) drawMercPolys(state.earth.borders, 'rgba(148, 163, 184, 0.18)', null, 0.6);
       if (state.earth.states) drawMercPolys(state.earth.states, 'rgba(148, 163, 184, 0.16)', null, 0.5);
-      if (state.earth.lakes) drawMercPolys(state.earth.lakes, 'rgba(56, 189, 248, 0.55)', '#071222', 0.8);
+      if (state.earth.lakes) drawMercPolys(state.earth.lakes, 'rgba(56, 189, 248, 0.55)', liveMap ? null : '#071222', 0.8);
     }
 
     // 3. Astronomical Sinusoidal Day/Night Terminator Curve from gaiaSky(now)

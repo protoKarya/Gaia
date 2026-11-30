@@ -63,7 +63,7 @@
         <button class="grx-vbtn" data-gis="fsn">FSN</button>
         <button class="grx-vbtn" data-gis="nrt">NRT</button>
         <button class="grx-vbtn" data-gis="ynp">♨ Yellowstone · ME</button>
-        <a class="grx-vbtn" id="sn-gis-earth" href="https://earth.google.com/web/@-33.8688,151.2093,4000000a,0d,35y,0h,0t,0r" target="_blank" rel="noopener">🌍 SYD Earth ↗</a>
+        <a class="grx-vbtn" id="sn-gis-earth" href="https://nesdis.noaa.gov/imagery/satellite-maps/earth-real-time" target="_blank" rel="noopener">🛰 NESDIS ↗</a>
       </div>`;
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-gis]'); if (b) zoomGis(b.dataset.gis); });
     const host = document.getElementById('hud-ouroboros'); if (host) host.prepend(el); return el;
