@@ -15,7 +15,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 fn cache_pol(path: &str, ct: &str, host: &str) -> &'static str {
-    if path == "/robots.txt" || path.contains("sitemap") || path == "/api/heart" { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if path == "/robots.txt" || path.contains("sitemap") || path == "/api/heart" || path.ends_with(".txt") { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
     if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gis.") || host.starts_with("in.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
     if ct.contains("javascript") || ct.contains("css") { return "public, max-age=30, stale-if-error=3600"; }
     "no-store, no-cache, must-revalidate, max-age=0"
@@ -29,8 +29,7 @@ fn send(mut s: TcpStream, code: u16, ct: &str, body: &[u8], path: &str, host: &s
         "HTTP/1.1 {st}\r\nContent-Type: {ct}\r\nContent-Length: {}\r\nCache-Control: {cache}\r\nCDN-Cache-Control: {cache}\r\nCloudflare-CDN-Cache-Control: {cache}\r\n{eat}Access-Control-Allow-Origin: *\r\nAccess-Control-Allow-Headers: Content-Type, Accept, MCP-Protocol-Version, Authorization, X-Gaia-Face, X-Forwarded-Host\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nConnection: close\r\n\r\n",
         body.len()
     );
-    let _ = s.write_all(hdr.as_bytes());
-    let _ = s.write_all(body);
+    let _ = s.write_all(hdr.as_bytes()).and_then(|_| s.write_all(body));
 }
 
 fn hdr_val(hdr_block: &str, name: &str) -> String {
@@ -69,9 +68,11 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let authed = mcp_authed(query, &hdr_val(hdr_block, "authorization:"), loopback && local_host);
     let cc = hdr_val(hdr_block, "cf-ipcountry:");
     let loc = if !cc.is_empty() { cc } else if loopback || host.starts_with("192.168") { "lan".into() } else { "wan".into() };
-    observe_request(&path, &ua);
-    record_drop(&veil, &wkind, &host, &path, &ua, &loc, tier, thymic);
+    observe_request(&path, &ua); record_drop(&veil, &wkind, &host, &path, &ua, &loc, tier, thymic);
     if path.starts_with("/mcp") && method == "POST" && body.contains("notifications/initialized") { return send(stream, 202, "text/plain", b"", &path, &host); }
+    if let Some(k) = crate::seo_protocol::indexnow_file(&host, &path) {
+        return send(stream, 200, "text/plain; charset=utf-8", k.as_bytes(), &path, &host);
+    }
     match path.as_str() {
         "/robots.txt" => { let b = crate::seo_protocol::robots(&host); return send(stream, 200, "text/plain; charset=utf-8", b.as_bytes(), &path, &host); }
         "/sitemap.xml" => { let b = crate::seo_protocol::sitemap(&host, &repo); return send(stream, 200, "application/xml; charset=utf-8", b.as_bytes(), &path, &host); }

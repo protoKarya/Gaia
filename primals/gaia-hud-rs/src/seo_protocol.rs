@@ -35,6 +35,21 @@ pub fn heart() -> String {
     "{\"ok\":true,\"origin\":\"golgiSydney\",\"port\":80,\"faces_live\":1,\"faces_total\":5,\"later\":[\"golgiBody\",\"golgiHetzner\",\"golgiVultrAtl\",\"golgiVultr\"],\"later_when\":\"same plasmid then extra A — never empty boxes\",\"beat\":\"stale-if-error holds long-form while origin restarts\",\"gis\":\"no-store living instrument\"}".into()
 }
 
+pub fn indexnow_key(host: &str) -> &'static str {
+    if host.contains("detroit") { "de552b8179f84854854cd2e02788a130" }
+    else if host.contains("sporeprint") { "0CB4A351F4F113D99E0E1970B2AA29A6" }
+    else if host.contains("signal") { "e90c296af5c34deeabf37676d310337b" }
+    else if host.contains("tuebor") { "f30f6e41e4354a6db678aa4790c57288" }
+    else if host.ends_with("nestgate.io") { "b8e41c0a7d2f4e9c8a1b6d5f3c2e0a79" }
+    else { "dc933adf625c4dea96d5ed21dc6b399b" }
+}
+
+pub fn indexnow_file(host: &str, path: &str) -> Option<String> {
+    let key = indexnow_key(host);
+    let p = path.trim_start_matches('/');
+    if p.eq_ignore_ascii_case("indexnow-key.txt") || p.eq_ignore_ascii_case(&format!("{key}.txt")) { Some(key.into()) } else { None }
+}
+
 fn loc(url: &str, pri: &str) -> String {
     format!("<url><loc>{}</loc><changefreq>hourly</changefreq><priority>{pri}</priority></url>\n", esc(url))
 }
@@ -67,14 +82,14 @@ pub fn sitemap(host: &str, repo: &Path) -> String {
         ("https://primals.eco/", "1.0"),
     ] { out.push_str(&loc(u, p)); }
     out.push_str(&loc(&canon(host, "/"), "0.8"));
-    if let Ok(rd) = std::fs::read_dir(repo.join("data/organs")) {
+    if let Ok(rd) = std::fs::read_dir(repo.join("publicRecord/site/content/analysis")) {
         let mut n = 0usize;
         for e in rd.flatten() {
-            if n >= 24 { break; }
+            if n >= 36 { break; }
             let name = e.file_name().to_string_lossy().into_owned();
-            if let Some(stem) = name.strip_suffix(".json") {
-                if stem.starts_with('_') || stem == "webb-worn" { continue; }
-                out.push_str(&loc(&format!("https://hud.primals.eco/{stem}"), "0.5"));
+            if let Some(stem) = name.strip_suffix(".md") {
+                if stem.starts_with('_') { continue; }
+                out.push_str(&loc(&format!("https://detroit.primals.eco/analysis/{stem}"), "0.6"));
                 n += 1;
             }
         }
