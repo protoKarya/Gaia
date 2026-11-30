@@ -1,0 +1,26 @@
+/* phi-panels.css — n panels 1 · 12 · 123 · 12345. φ widths · π budget. (<100L) */
+:root { --phi: 1.6180339887; --phi-inv: .6180339887; --pi: 3.1415926535; --pi-inv: .318309886; }
+.phi-face {
+  display: grid;
+  gap: calc(1rem * var(--phi-inv));
+  align-items: stretch;
+  min-height: calc(100dvh - 5.236rem);
+  padding: calc(1rem * var(--pi-inv));
+  width: 100%;
+  box-sizing: border-box;
+}
+.phi-face > * { min-width: 0; min-height: 0; overflow: auto; }
+.phi-face[data-phi='1'] { grid-template-columns: minmax(0,1fr); }
+.phi-face[data-phi='12'] { grid-template-columns: minmax(0,1.618fr) minmax(0,1fr); }
+.phi-face[data-phi='123'] { grid-template-columns: minmax(0,1fr) minmax(0,1.618fr) minmax(0,1fr); }
+.phi-face[data-phi='1234'] { grid-template-columns: minmax(0,.618fr) minmax(0,1fr) minmax(0,1.618fr) minmax(0,1fr); }
+.phi-face[data-phi='12345'] { grid-template-columns: minmax(0,.618fr) minmax(0,1fr) minmax(0,1.618fr) minmax(0,1fr) minmax(0,.618fr); }
+.phi-face canvas.sn-frame, .phi-face iframe.sn-frame { width: 100%; height: 100%; min-height: 61.8vh; background: #02060e; border: 1px solid var(--line, #1e2228); border-radius: 13px; }
+#sn-addr { display: flex; gap: .382rem; flex-wrap: wrap; margin: 0 0 .618rem; }
+#sn-addr input { flex: 1 1 12rem; min-width: 0; background: #071018; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 8px; padding: .382rem .618rem; font: inherit; }
+@media (max-width: 900px) {
+  .phi-face, .phi-face[data-phi='12'], .phi-face[data-phi='123'], .phi-face[data-phi='1234'], .phi-face[data-phi='12345'] {
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+  }
+}

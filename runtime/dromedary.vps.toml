@@ -9,7 +9,7 @@ acme_email = "gaia@primals.eco"
 cert_dir = "/var/lib/dromedary/certs"
 
 [[sites]]
-hostnames = ["hud.primals.eco", "kevin.primals.eco", "primals.eco", "www.primals.eco", "nestgate.io", "www.nestgate.io", "*"]
+hostnames = ["hud.primals.eco", "gaia.primals.eco", "kevin.primals.eco", "primals.eco", "www.primals.eco", "nestgate.io", "www.nestgate.io", "hud.nestgate.io", "gaia.nestgate.io", "*"]
 compress = true
 [sites.backend]
 type = "proxy"

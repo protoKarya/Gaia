@@ -18,7 +18,7 @@ mod gpu_thermal; mod hubble_nadir;
 mod http_srv;
 mod hypothesis_lab;
 mod json_min; mod librarian_roll; mod book_dewey; mod museum_hall; mod history_atlas;
-mod living_organs;
+mod living_organs; mod host_faces;
 mod living_shells;
 mod litho_desks;
 mod md_living;

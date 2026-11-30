@@ -18,7 +18,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
             lab => lab.to_string(),
         };
     }
-    if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") {
+    if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") && !host.starts_with("gaia.") {
         match raw_slug { "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" | "hire" | "me" | "cv" | "resume" | "watering" | "maze" | "membrane" | "paintings" | "anchor" | "signal" | "atlas" | "pi" | "body" | "gate" | "tube" | "nestgate" | "nest" => return "nestgate".into(), _ => {} }
     }
     match raw_slug {
@@ -51,7 +51,8 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
 }
 
 pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<String> {
-    if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") {
+    if let Some(face) = crate::host_faces::render(host, path) { return Some(face); }
+    if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") && !host.starts_with("gaia.") {
         return render_core_shell("nestgate");
     }
     if let Some(zh) = try_render_zola_or_hugo(repo, host, path) {
