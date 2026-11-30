@@ -45,19 +45,32 @@
     ctx.beginPath(); ctx.arc(cx, cy, Math.max(2.5, R * 0.18), 0, Math.PI * 2);
     ctx.fillStyle = '#f472b6'; ctx.fill();
   }
+  function sphereOrtho(ctx, cx, cy, R) {
+    const τ = Math.PI * 2;
+    ctx.save();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.1;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, τ); ctx.stroke();
+    ctx.strokeStyle = '#67e8f9'; ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.22, R, 0, 0, τ); ctx.stroke();
+    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.22, 0, 0, τ); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 9px ui-monospace, monospace';
+    ctx.fillText('circle ⟂ circle = sphere · nestgate corona is this ecliptic', cx - R * 0.62, cy + R + 14);
+    ctx.restore();
+  }
   function orrery(ctx, cx, cy, tR, span, lon0, state) {
-    const have = {};
+    const have = {}, τ = Math.PI * 2;
     (state.skyBodies || []).forEach(function (b) { have[b.id] = b; have[String(b.id).toLowerCase()] = b; });
+    sphereOrtho(ctx, cx, cy, tR);
     RING.forEach(function (row) {
-      const a = tR + row[1] * (span - tR), ry = Math.max(4, a * 0.16);
-      ctx.beginPath(); ctx.ellipse(cx, cy, a, ry, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = row[2] + '55'; ctx.lineWidth = 1; ctx.stroke();
+      const a = tR + row[1] * (span - tR);
+      ctx.beginPath(); ctx.arc(cx, cy, a, 0, τ);
+      ctx.strokeStyle = row[2] + '66'; ctx.lineWidth = 1; ctx.stroke();
       const b = have[row[0]] || have[row[0].toLowerCase()];
-      const lon = b ? b.lon : 0;
-      const ang = wrap(lon - lon0) * D;
-      const x = cx + a * Math.sin(ang), y = cy - ry * Math.cos(ang);
+      const ang = wrap((b ? b.lon : 0) - lon0) * D;
+      const x = cx + a * Math.sin(ang), y = cy - a * Math.cos(ang);
       const rad = row[0] === 'Sun' ? 9 : row[0] === 'Luna' ? 4 : 3.2;
-      ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fillStyle = row[2]; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, τ); ctx.fillStyle = row[2]; ctx.fill();
       ctx.font = 'bold 8px ui-monospace, monospace'; ctx.fillStyle = row[2];
       ctx.fillText(row[0], x + 7, y - 2);
     });
@@ -65,9 +78,8 @@
   function paintWorld(ctx, cx, cy, R, sm, state) {
     if (!ctx || !state) return;
     const lon0 = (window.__GaiaOuroBase && window.__GaiaOuroBase.state && window.__GaiaOuroBase.state.mercCenterLon) || 0;
-    const span = R * 0.98;
-    orrery(ctx, cx, cy, R * 0.84, span, lon0, state);
-    if (window.GaiaNestLayers) window.GaiaNestLayers.paint(ctx, cx, cy, R * 0.84, span);
+    orrery(ctx, cx, cy, R * 0.84, R * 0.98, lon0, state);
+    if (window.GaiaNestLayers) window.GaiaNestLayers.paint(ctx, cx, cy, R * 0.84, R * 0.98);
   }
   function paint(ctx, rect) {
     if (!ctx || !rect) return;

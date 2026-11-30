@@ -71,12 +71,13 @@ pub fn build_nestgate_corona_json(repo: &Path, klein: bool) -> String {
 
     let svg = format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 286\" style=\"width:100%;height:auto;background:#050912;border-radius:10px;border:1px solid #4ade8055\">\
-         <text x=\"12\" y=\"18\" fill=\"#86efac\" font-size=\"9.8\" font-family=\"monospace\" font-weight=\"bold\">⬆ NESTGATE CORONA · Pure-Rust Ecliptic Sky + 8-Layer {} Tube ({utc})</text>\
+         <text x=\"12\" y=\"18\" fill=\"#86efac\" font-size=\"9.8\" font-family=\"monospace\" font-weight=\"bold\">⬆ NESTGATE CORONA · circle ⟂ circle = sphere ({utc})</text>\
          {rings_svg}{bodies_svg}\
+         <ellipse cx=\"{cx}\" cy=\"{cy}\" rx=\"16\" ry=\"{r_sky}\" fill=\"none\" stroke=\"#67e8f9\" stroke-width=\"1.6\" stroke-opacity=\"0.85\"/>\
          <circle cx=\"{cx}\" cy=\"{cy}\" r=\"7\" fill=\"#090d16\" stroke=\"#fde047\" stroke-width=\"2\"/>\
-         <text x=\"12\" y=\"276\" fill=\"#94a3b8\" font-size=\"8.3\" font-family=\"monospace\">Syzygy Δ={elong:.1}° · {phase_name} ({:.0}% lit) · Subsolar ({slat:.1}°, {slon:.1}°) · {alive}/15 Primals ({caps} caps)</text>\
+         <text x=\"12\" y=\"276\" fill=\"#94a3b8\" font-size=\"8.3\" font-family=\"monospace\">HUD globe ⟂ this ecliptic · Terra null · Syzygy Δ={elong:.1}° · {phase_name} ({:.0}% lit) · ({slat:.1}°, {slon:.1}°) · {alive}/15</text>\
          </svg>",
-        if klein { "KLEIN-INVERTED TRANS" } else { "CIS/TRANS" }, lit * 100.0
+        lit * 100.0
     );
     format!(
         "{{\"ok\":true,\"klein\":{klein},\"utc\":\"{}\",\"beats\":{beats},\"breaths\":{breaths},\"primals_alive\":{alive},\"moon_phase\":\"{phase_name}\",\"moon_lit_pct\":{:.1},\"wander\":[{}],\"corona_svg\":\"{}\"}}",

@@ -34,7 +34,7 @@
     host.innerHTML = `
       <div class="sn-box" style="border-color:#4ade8066">
         <h3>
-          <span>⬆ NESTGATE.IO · TRANS TUBE · not the HUD (${st.klein ? 'inverted' : 'upright'})</span>
+          <span>⬆ NESTGATE · circle ⟂ circle = sphere · same object as HUD globe ({st.klein ? 'inverted' : 'upright'})</span>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="grx-mini-btn ${st.klein ? 'on' : ''}" data-ng-klein="1">?? Klein Flip</button>
             <button class="grx-mini-btn" data-ng-art="1">🎨 Cycle 4th-Seat Planet</button>
