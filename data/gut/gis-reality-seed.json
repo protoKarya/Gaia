@@ -107,5 +107,8 @@
       "lon": -109.3497
     }
   ],
-  "garage_plan": "gut/garage-satellite-plan.json"
+  "garage_plan": "gut/garage-satellite-plan.json",
+  "canonical_footPrint": "https://github.com/protoKarya/footPrint",
+  "canonical_project": "projects/southgate-samantha.json",
+  "note_dedup": "Amalgamate GIS into protoKarya/footPrint \u2014 ecoPrimals/footPrint is redundant"
 }
