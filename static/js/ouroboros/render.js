@@ -57,9 +57,9 @@
     var ctx = O.getCircleCv().getContext('2d');
     var Wc = O.getCircleCv().width, Hc = O.getCircleCv().height;
     var cx = Wc / 2, cy = Hc / 2;
-    var R = Math.min(Wc, Hc) * 0.475;
-    var innerR = R * 0.81;
     var asGlobe = state.mode !== 'ouroboros';
+    var R = Math.min(Wc, Hc) * (asGlobe ? 0.498 : 0.475);
+    var innerR = R * (asGlobe ? 0.92 : 0.81);
     var project = function (lat, lon) {
       if (asGlobe && W.__GaiaOuroBase && W.__GaiaOuroBase.projectGlobe) {
         return W.__GaiaOuroBase.projectGlobe(lat, lon, cx, cy, innerR);
@@ -90,8 +90,8 @@
     ctx.fill();
     }
 
-    // 2. Solar Visible Color Spectrum Dispersion Fan (from Sol through the Null Center!)
-    if (state.showSpectrum) {
+    // 2. Solar Visible Color Spectrum Dispersion Fan — ouroboros only (dedup Dual Totality).
+    if (state.showSpectrum && !asGlobe) {
       var sunEdgeX = cx + Math.cos(sunTheta) * (R * 0.90);
       var sunEdgeY = cy + Math.sin(sunTheta) * (R * 0.90);
       SOLAR_BANDS.forEach(function (b, idx) {
@@ -158,17 +158,15 @@
     if (W.GaiaTriLock) W.GaiaTriLock.paintGlobe(ctx, cx, cy, innerR);
     if (W.GaiaMercGlobe && W.GaiaMercGlobe.paintWorld) W.GaiaMercGlobe.paintWorld(ctx, cx, cy, R, sm, state);
 
-    // Equator: polar r-circle in ouroboros; geographic diameter across the NOAA globe in Dual Totality.
+    // Equator as polar r-circle only in ouroboros. Dual Totality equator is the NOAA disk itself.
+    if (!asGlobe) {
     ctx.save();
     ctx.setLineDash([4, 4]);
     ctx.strokeStyle = 'rgba(250, 204, 21, 0.4)';
     ctx.lineWidth = 1;
-    if (asGlobe) {
-      ctx.beginPath(); ctx.moveTo(cx - innerR, cy); ctx.lineTo(cx + innerR, cy); ctx.stroke();
-    } else {
-      ctx.beginPath(); ctx.arc(cx, cy, innerR * 0.5, 0, Math.PI * 2); ctx.stroke();
-    }
+    ctx.beginPath(); ctx.arc(cx, cy, innerR * 0.5, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
+    }
 
     // 5. Synoptic Isobars & Jet-Stream Corridors inside Ouroboros
     if (state.showMeteo) {
@@ -252,8 +250,10 @@
       }
     });
 
-    // 8. THE ETERNAL OUTER CRON OUROBOROS RING (7 Concentric Cron Harmonics + Serpent Head Clasp!)
+    // 8. Eternal outer cron — ouroboros only. Dual Totality inflates the sphere; cron is extra.
     var secNow = ms / 1000;
+    var rimR = R * 0.985;
+    if (!asGlobe) {
     CRON_RINGS.forEach(function (cr, i) {
       var rr = innerR + 5 + i * ((R * 0.96 - innerR - 5) / CRON_RINGS.length);
       var phase = ((secNow % cr.periodSec) / cr.periodSec) * Math.PI * 2 - Math.PI / 2;
@@ -276,8 +276,6 @@
       ctx.fill();
     });
 
-    // Outer Ouroboros Serpent Rim + 60 Sexagesimal Ticks + Clasp at Top (00:00 UTC)
-    var rimR = R * 0.985;
     ctx.beginPath();
     ctx.arc(cx, cy, rimR, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(250, 204, 21, 0.72)';
@@ -312,8 +310,6 @@
     ctx.fill();
     ctx.restore();
 
-    // Sun & Moon live on the 3D orrery in Dual Totality. Polar rim hands only in ouroboros mode.
-    if (!asGlobe) {
     var sx = cx + Math.cos(sunTheta) * (rimR - 10);
     var sy = cy + Math.sin(sunTheta) * (rimR - 10);
     ctx.beginPath();
@@ -331,13 +327,12 @@
     ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
     ctx.fillStyle = '#e2e8f0';
     ctx.fill();
-    }
 
-    // Dual Totality: GAIA NULL = molten core. Ouroboros: north plumb.
     ctx.beginPath();
-    ctx.arc(cx, cy, asGlobe ? 3 : 4, 0, Math.PI * 2);
-    ctx.fillStyle = asGlobe ? '#f472b6' : '#38bdf8';
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#38bdf8';
     ctx.fill();
+    }
 
     var clkEl = D.getElementById('ob-cron-clock');
     if (clkEl) {

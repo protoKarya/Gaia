@@ -354,9 +354,10 @@
       var sy = (e.clientY - r.top) * (circleCv.height / r.height);
       var cx = circleCv.width / 2, cy = circleCv.height / 2, R = Math.min(cx, cy) - 8;
       var best = -1, bestD = 9999;
-      var earthR = R * 0.81;
+      var asGlobe = state.mode !== 'ouroboros';
+      var earthR = R * (asGlobe ? 0.92 : 0.81);
       FLEET_CLOUDS.forEach(function (st, idx) {
-        var p = (state.mode !== 'ouroboros' && B.projectGlobe)
+        var p = (asGlobe && B.projectGlobe)
           ? B.projectGlobe(st.lat, st.lon, cx, cy, earthR)
           : projectOuroboros(st.lat, st.lon, cx, cy, R);
         if (!p) return;
