@@ -7,13 +7,9 @@ use crate::petaltongue_live::{meta_primal_stamp, render_live_petal_banner};
 use std::path::{Path, PathBuf};
 
 fn find_md(base: &Path, sub: &str) -> Option<PathBuf> {
-    let clean = sub.trim_matches('/');
-    let cands = if clean.is_empty() {
-        vec![base.join("_index.md"), base.join("README.md"), base.join("index.md")]
-    } else {
-        vec![base.join(format!("{clean}.md")), base.join(clean).join("_index.md"), base.join(clean).join("index.md"), base.join(clean).join("README.md")]
-    };
-    cands.into_iter().find(|p| p.is_file())
+    let c = sub.trim_matches('/');
+    let v = vec![base.join(if c.is_empty() { "_index.md".into() } else { format!("{c}.md") }), base.join("README.md"), base.join(c).join("_index.md"), base.join(c).join("README.md"), base.join("index.md")];
+    v.into_iter().find(|p| p.is_file())
 }
 
 fn digest_flat_zola(dir: &Path, sub: &str) -> Option<(String, String)> {
@@ -27,7 +23,8 @@ fn digest_flat_zola(dir: &Path, sub: &str) -> Option<(String, String)> {
 }
 
 fn list_section_links(dir: &Path, url_prefix: &str) -> (usize, String) {
-    let Ok(rd) = std::fs::read_dir(dir) else { return (0, String::new()) };
+    let parent = if url_prefix.is_empty() { "/" } else { url_prefix };
+    let Ok(rd) = std::fs::read_dir(dir) else { return (1, format!("<div class='phi-cluster'><a class='grx-vbtn' href='{parent}'>⬆ parent</a></div>")) };
     let mut entries: Vec<(String, String)> = Vec::new();
     for e in rd.flatten() {
         let (p, name) = (e.path(), e.file_name().to_string_lossy().into_owned());
@@ -41,7 +38,8 @@ fn list_section_links(dir: &Path, url_prefix: &str) -> (usize, String) {
     entries.sort_by(|a, b| a.0.cmp(&b.0));
     let cnt = entries.len();
     let html: Vec<String> = entries.into_iter().take(80).map(|(lbl, href)| format!("<a class='grx-vbtn' href='{}'>{}</a>", esc(&href), esc(&lbl))).collect();
-    (cnt, format!("<div class='phi-cluster'>{}</div>", html.join("")))
+    let body = if cnt >= 2 { html.join("") } else { format!("<a class='grx-vbtn' href='{parent}'>⬆ parent</a>{}", html.join("")) };
+    (if cnt >= 2 { cnt } else { cnt + 1 }, format!("<div class='phi-cluster'>{body}</div>"))
 }
 fn sib_of(base: &Path, sub: &str, pref: &str) -> (usize, String) { let here = if sub.is_empty() { base.to_path_buf() } else { base.join(sub) }; let dir = if here.is_dir() { here } else { here.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| base.to_path_buf()) }; let rel = dir.strip_prefix(base).ok().and_then(|p| p.to_str()).unwrap_or(""); list_section_links(&dir, &if rel.is_empty() { pref.into() } else { format!("{pref}/{rel}") }) }
 fn edge_panel(sibs: &str) -> String { format!("<aside class='phi-minor' id='sn-edge'><div id='sn-family'></div><b>START</b>{sibs}<div id='sn-nest'></div><div id='sn-catalog'></div><div id='sn-glossary'></div></aside>") }

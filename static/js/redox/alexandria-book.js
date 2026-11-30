@@ -6,8 +6,9 @@
     const c = COL[n] || '#d4a574';
     return `<a class="grx-vbtn" href="${href}" style="border-color:${c};color:${c}">${lab}<small> · ${n || ''}</small></a>`;
   }
-  function card(call, title, author, subject, href) {
-    return `<article class="cat-card"><small>${call}</small><h4>${title}</h4><p class="cat-by">${author}</p><p>${subject}</p><a href="${href}">see ↗</a></article>`;
+  function card(call, title, author, subject, href, parent) {
+    const up = parent && parent.href ? `<a href="${parent.href}">⬆ parent · ${parent.name}</a>` : '';
+    return `<article class="cat-card"><small>${call}</small><h4>${title}</h4><p class="cat-by">${author}</p><p>${subject}</p>${up}<a href="${href}">see ↗</a></article>`;
   }
   function books(el, d) {
     if (!el) return;
@@ -28,24 +29,24 @@
     const terms = (d.glossary || []).slice().sort((a, b) => String(a.term).localeCompare(b.term));
     el.innerHTML = `<div class="sn-box" style="border-color:#4ade80"><h3><span>BOOK I · GLOSSARY · cross-pages of terms</span></h3><div class="cat-drawer">${terms.map(function (t) {
       const see = (t.pages || []).map((p) => `<a href="${p.href}">${p.label}</a>`).join(' · ');
-      return card('000.gloss.' + t.term, t.term, 'glossary', t.def + (see ? ' · see ' + see : ''), t.href);
+      return card('000.gloss.' + t.term, t.term, 'glossary', t.def + (see ? ' · see ' + see : ''), t.href, t.parent);
     }).join('')}</div></div>`;
   }
   function catalog(el, d) {
     if (!el) return;
     const faces = (d.faces || []).slice().sort((a, b) => String(a.name).localeCompare(b.name));
-    el.innerHTML = `<div class="sn-box" style="border-color:#c084fc"><h3><span>BOOK II · INDEX · every website</span></h3><div class="cat-drawer">${faces.map((f) => card(f.dewey + '.site.' + f.name, f.name, 'website', 'location in the book', f.href)).join('')}</div></div>`;
+    el.innerHTML = `<div class="sn-box" style="border-color:#c084fc"><h3><span>BOOK II · INDEX · every website</span></h3><div class="cat-drawer">${faces.map((f) => card(f.dewey + '.site.' + f.name, f.name, 'website', 'location in the book', f.href, f.parent)).join('')}</div></div>`;
   }
   function beasts(el, d) {
     if (!el) return;
     const all = d.bestiary || [];
-    el.innerHTML = `<div class="sn-box" style="border-color:#60a5fa"><h3><span>BOOK III · BESTIARY · every repo</span><a class="grx-vbtn" href="/bestiary">walk ↗</a></h3><div class="cat-drawer">${all.map((b) => card((b.dewey || '500') + '.' + (b.kingdom || '') + '.' + b.id, b.id, (b.org || b.kingdom || '') + ' · ' + (b.animal || ''), (b.habitat || '') + ' — ' + (b.how || b.role || ''), b.href || '/bestiary')).join('')}</div></div>`;
+    el.innerHTML = `<div class="sn-box" style="border-color:#60a5fa"><h3><span>BOOK III · BESTIARY · every repo</span><a class="grx-vbtn" href="/bestiary">walk ↗</a></h3><div class="cat-drawer">${all.map((b) => card((b.dewey || '500') + '.' + (b.kingdom || '') + '.' + b.id, b.id, (b.org || b.kingdom || '') + ' · ' + (b.animal || ''), (b.habitat || '') + ' — ' + (b.how || b.role || ''), b.href || '/bestiary', b.parent)).join('')}</div></div>`;
   }
   function drawer(el, d) {
     if (!el) return;
-    const sites = (d.faces || []).map((f) => card(f.dewey + '.site.' + f.name, f.name, 'website', 'index card', f.href));
-    const repos = (d.bestiary || []).map((b) => card((b.dewey || '500') + '.' + (b.kingdom || 'org') + '.' + b.id, b.id, b.org || '', (b.animal || '') + ' @ ' + (b.habitat || ''), b.href || '#'));
-    const terms = (d.glossary || []).map((t) => card('000.gloss.' + t.term, t.term, 'term', t.def, t.href));
+    const sites = (d.faces || []).map((f) => card(f.dewey + '.site.' + f.name, f.name, 'website', 'index card', f.href, f.parent));
+    const repos = (d.bestiary || []).map((b) => card((b.dewey || '500') + '.' + (b.kingdom || 'org') + '.' + b.id, b.id, b.org || '', (b.animal || '') + ' @ ' + (b.habitat || ''), b.href || '#', b.parent));
+    const terms = (d.glossary || []).map((t) => card('000.gloss.' + t.term, t.term, 'term', t.def, t.href, t.parent));
     el.innerHTML = `<div class="sn-box" style="border-color:#d4a574"><h3><span>CARD CATALOGUE · libraries of old</span></h3><p class="text-muted">Three drawers: websites · repos · terms. Call number on the corner.</p><div class="cat-drawer">${sites.concat(repos, terms).join('')}</div></div>`;
   }
   function edgeList(el, title, items) { if (!el) return; el.innerHTML = '<b>' + title + '</b>' + items.join(''); }

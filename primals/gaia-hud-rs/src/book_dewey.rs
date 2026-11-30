@@ -18,7 +18,7 @@ pub fn page(slug: &str) -> String {
     format!("<!DOCTYPE html><html lang='en' data-phi='1'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Alexandria · {focus}</title>{seo}<link rel='stylesheet' href='/static/css/gaia-unify.css?v={v}'></head>\
 <body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell phi-face' data-book='{focus}'>\
 <div class='phi-major'><h1>Alexandria · the first three books of Gaia</h1>\
-<p class='text-muted'>Book I Glossary is terms and concepts that cross pages. Book II Index is every website. Book III Bestiary is every repo. The card catalogue is the old library.</p>\
+<p class='text-muted'>Book I Glossary is terms and concepts that cross pages. Book II Index is every website. Book III Bestiary is every repo. The card catalogue is the old library. 0 is NULL · always a sibling or a parent · no true orphans.</p>\
 <nav class='sn-self-wide'><b>000</b><a class='grx-vbtn' href='/alexandria'>library</a><a class='grx-vbtn' href='/glossary'>I · glossary</a><a class='grx-vbtn' href='/catalog'>II · index</a><a class='grx-vbtn' href='/bestiary'>III · bestiary</a><a class='grx-vbtn' href='/catalogue'>☰ cards</a></nav>\
 <div id='sn-books'></div><div id='sn-gloss-hall'></div><div id='sn-index-hall'></div><div id='sn-beast-hall'></div><div id='sn-card-drawer'></div><div id='sn-dewey'></div></div>\
 <aside class='phi-minor' id='sn-edge'><b>BROWSE</b><div id='sn-family'></div><div id='sn-catalog'></div><div id='sn-glossary'></div></aside></main>\

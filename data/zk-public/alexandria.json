@@ -3,7 +3,7 @@
   "organ": "alexandria",
   "shape": "dewey",
   "walk": "out and back",
-  "law": "Book I glossary = terms that cross pages · Book II index = every website · Book III bestiary = every repo · cards are the old catalogue",
+  "law": "0 is NULL · always a sibling or a parent · no true orphans",
   "books": [
     {
       "n": "I",
@@ -84,265 +84,441 @@
       "dewey": "000",
       "name": "alexandria",
       "href": "https://hud.primals.eco/alexandria",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "000",
       "name": "glossary",
       "href": "https://hud.primals.eco/glossary",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "000",
       "name": "index",
       "href": "https://hud.primals.eco/catalog",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "000",
       "name": "catalogue",
       "href": "https://hud.primals.eco/catalogue",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "000",
       "name": "family",
       "href": "https://hud.primals.eco/family",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "000",
       "name": "wiki",
       "href": "https://wiki.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "000",
       "name": "museum",
       "href": "https://hud.primals.eco/museum",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "000",
       "name": "library",
       "href": "https://hud.primals.eco/alexandria",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     },
     {
       "dewey": "100",
       "name": "coGen",
       "href": "https://sporeprint.primals.eco/cogen/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "100",
       "name": "hypothesis",
       "href": "https://sporeprint.primals.eco/hypothesis/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "100",
       "name": "H1",
       "href": "https://hud.primals.eco/senses#hypothesis",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "100",
       "name": "membrane",
       "href": "https://hud.primals.eco/senses#membrane",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "200",
       "name": "nestgate",
       "href": "https://nestgate.io/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "nestgate",
+        "href": "https://nestgate.io/"
+      }
     },
     {
       "dewey": "200",
       "name": "water",
       "href": "https://water.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "nestgate",
+        "href": "https://nestgate.io/"
+      }
     },
     {
       "dewey": "200",
       "name": "rss",
       "href": "https://nestgate.io/rss",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "nestgate",
+        "href": "https://nestgate.io/"
+      }
     },
     {
       "dewey": "200",
       "name": "wateringHole",
       "href": "https://github.com/ecoPrimals/wateringHole",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "nestgate",
+        "href": "https://nestgate.io/"
+      }
     },
     {
       "dewey": "300",
       "name": "detroit",
       "href": "https://detroit.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "dewey": "300",
       "name": "tuebor",
       "href": "https://tuebor.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "dewey": "300",
       "name": "clutch",
       "href": "https://clutch.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "dewey": "300",
       "name": "gorilla",
       "href": "https://gorilla.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "dewey": "300",
       "name": "lansing",
       "href": "https://lansing.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "dewey": "300",
       "name": "publicRecord",
       "href": "https://detroit.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "dewey": "400",
       "name": "lossy",
       "href": "https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "coGen",
+        "href": "https://sporeprint.primals.eco/cogen/"
+      }
     },
     {
       "dewey": "400",
       "name": "epitope",
       "href": "https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "coGen",
+        "href": "https://sporeprint.primals.eco/cogen/"
+      }
     },
     {
       "dewey": "500",
       "name": "sporePrint",
       "href": "https://sporeprint.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "500",
       "name": "anderson",
       "href": "https://anderson.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "500",
       "name": "LTEE",
       "href": "https://ltee.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "500",
       "name": "bestiary",
       "href": "https://hud.primals.eco/bestiary",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "500",
       "name": "campus",
       "href": "https://hud.primals.eco/campus",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "sporePrint",
+        "href": "https://sporeprint.primals.eco/"
+      }
     },
     {
       "dewey": "600",
       "name": "HUD",
       "href": "https://hud.primals.eco/senses",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "HUD",
+        "href": "https://hud.primals.eco/senses"
+      }
     },
     {
       "dewey": "600",
       "name": "mesh",
       "href": "https://hud.primals.eco/senses#mesh",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "HUD",
+        "href": "https://hud.primals.eco/senses"
+      }
     },
     {
       "dewey": "600",
       "name": "maze",
       "href": "https://hud.primals.eco/senses#maze",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "HUD",
+        "href": "https://hud.primals.eco/senses"
+      }
     },
     {
       "dewey": "600",
       "name": "atlas",
       "href": "https://hud.primals.eco/atlas",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "HUD",
+        "href": "https://hud.primals.eco/senses"
+      }
     },
     {
       "dewey": "700",
       "name": "me",
       "href": "https://kevin.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "me",
+        "href": "https://kevin.primals.eco/"
+      }
     },
     {
       "dewey": "700",
       "name": "paintings",
       "href": "https://hud.primals.eco/paintings",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "me",
+        "href": "https://kevin.primals.eco/"
+      }
     },
     {
       "dewey": "700",
       "name": "signal",
       "href": "https://signal.primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "me",
+        "href": "https://kevin.primals.eco/"
+      }
     },
     {
       "dewey": "700",
       "name": "cards",
       "href": "https://hud.primals.eco/cards",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "me",
+        "href": "https://kevin.primals.eco/"
+      }
     },
     {
       "dewey": "800",
       "name": "telling",
       "href": "https://sporeprint.primals.eco/cogen/THE_TELLING",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "coGen",
+        "href": "https://sporeprint.primals.eco/cogen/"
+      }
     },
     {
       "dewey": "800",
       "name": "whalefall",
       "href": "https://sporeprint.primals.eco/cogen/WHALEFALL",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "coGen",
+        "href": "https://sporeprint.primals.eco/cogen/"
+      }
     },
     {
       "dewey": "900",
       "name": "history",
       "href": "https://hud.primals.eco/history",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "history",
+        "href": "https://hud.primals.eco/history"
+      }
     },
     {
       "dewey": "900",
       "name": "ptolemy",
       "href": "https://hud.primals.eco/history#ptolemy",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "history",
+        "href": "https://hud.primals.eco/history"
+      }
     },
     {
       "dewey": "900",
       "name": "inner",
       "href": "https://hud.primals.eco/inner",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "history",
+        "href": "https://hud.primals.eco/history"
+      }
     },
     {
       "dewey": "900",
       "name": "outer",
       "href": "https://hud.primals.eco/outer",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "history",
+        "href": "https://hud.primals.eco/history"
+      }
     },
     {
       "dewey": "000",
       "name": "primals",
       "href": "https://primals.eco/",
-      "kind": "site"
+      "kind": "site",
+      "parent": {
+        "name": "Alexandria",
+        "href": "https://hud.primals.eco/alexandria"
+      }
     }
   ],
   "glossary": [
@@ -363,7 +539,11 @@
           "label": "index",
           "href": "https://hud.primals.eco/catalog"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Glossary",
@@ -378,7 +558,11 @@
           "label": "LOSSY",
           "href": "https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Index",
@@ -393,7 +577,11 @@
           "label": "alexandria",
           "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Bestiary",
@@ -408,7 +596,11 @@
           "label": "museum",
           "href": "https://hud.primals.eco/museum"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "card catalogue",
@@ -423,7 +615,11 @@
           "label": "alexandria",
           "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "FAMILY",
@@ -442,7 +638,11 @@
           "label": "detroit",
           "href": "https://detroit.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "CIS",
@@ -457,7 +657,11 @@
           "label": "nestgate",
           "href": "https://nestgate.io/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "TRANS",
@@ -472,7 +676,11 @@
           "label": "HUD",
           "href": "https://hud.primals.eco/senses"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "clutch",
@@ -487,7 +695,11 @@
           "label": "detroit",
           "href": "https://detroit.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Dewey",
@@ -502,7 +714,11 @@
           "label": "index",
           "href": "https://hud.primals.eco/catalog"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Dual Totality",
@@ -517,7 +733,11 @@
           "label": "NOAA",
           "href": "https://hud.primals.eco/senses"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "epitope",
@@ -532,7 +752,11 @@
           "label": "glossary",
           "href": "https://hud.primals.eco/glossary"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "GAIA NULL",
@@ -547,7 +771,11 @@
           "label": "history",
           "href": "https://hud.primals.eco/history"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "i",
@@ -562,7 +790,11 @@
           "label": "H1",
           "href": "https://hud.primals.eco/senses#hypothesis"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Klein",
@@ -577,7 +809,11 @@
           "label": "HUD",
           "href": "https://hud.primals.eco/senses"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "LOSSY",
@@ -596,7 +832,11 @@
           "label": "glossary",
           "href": "https://hud.primals.eco/glossary"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "NOAA",
@@ -611,7 +851,11 @@
           "label": "history",
           "href": "https://hud.primals.eco/history"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "oral",
@@ -626,7 +870,11 @@
           "label": "water",
           "href": "https://water.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "written",
@@ -641,7 +889,11 @@
           "label": "spore",
           "href": "https://sporeprint.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "plasmid",
@@ -651,8 +903,16 @@
         {
           "label": "HUD",
           "href": "https://hud.primals.eco/senses"
+        },
+        {
+          "label": "Alexandria",
+          "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "SURFACE NULL",
@@ -667,7 +927,11 @@
           "label": "HUD",
           "href": "https://hud.primals.eco/senses"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "tense",
@@ -677,8 +941,16 @@
         {
           "label": "#14",
           "href": "https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION"
+        },
+        {
+          "label": "Alexandria",
+          "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "THRU",
@@ -693,7 +965,11 @@
           "label": "alexandria",
           "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "tuebor",
@@ -708,7 +984,11 @@
           "label": "detroit",
           "href": "https://detroit.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "locale",
@@ -723,7 +1003,11 @@
           "label": "amicus",
           "href": "https://github.com/amicusContra"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Cash for Kids",
@@ -738,7 +1022,11 @@
           "label": "clutch",
           "href": "https://clutch.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "buckler",
@@ -748,8 +1036,16 @@
         {
           "label": "tuebor",
           "href": "https://tuebor.primals.eco/"
+        },
+        {
+          "label": "Alexandria",
+          "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "inner",
@@ -764,7 +1060,11 @@
           "label": "footPrint",
           "href": "https://hud.primals.eco/inner"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "outer",
@@ -779,7 +1079,11 @@
           "label": "HUD",
           "href": "https://hud.primals.eco/senses"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "museum",
@@ -794,7 +1098,11 @@
           "label": "bestiary",
           "href": "https://hud.primals.eco/bestiary"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "footPrint",
@@ -809,7 +1117,11 @@
           "label": "Gaia",
           "href": "https://hud.primals.eco/senses"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Ptolemy",
@@ -824,7 +1136,11 @@
           "label": "alexandria",
           "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Skellig",
@@ -834,8 +1150,16 @@
         {
           "label": "history",
           "href": "https://hud.primals.eco/history"
+        },
+        {
+          "label": "Alexandria",
+          "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "Rapa Nui",
@@ -845,8 +1169,16 @@
         {
           "label": "history",
           "href": "https://hud.primals.eco/history"
+        },
+        {
+          "label": "Alexandria",
+          "href": "https://hud.primals.eco/alexandria"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "THEN",
@@ -861,7 +1193,11 @@
           "label": "NOW",
           "href": "https://hud.primals.eco/history"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "archaea",
@@ -876,7 +1212,11 @@
           "label": "bestiary",
           "href": "https://hud.primals.eco/bestiary"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "springs",
@@ -891,7 +1231,11 @@
           "label": "bestiary",
           "href": "https://hud.primals.eco/bestiary"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "amoeba",
@@ -906,7 +1250,11 @@
           "label": "spore",
           "href": "https://sporeprint.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "gorilla",
@@ -921,7 +1269,11 @@
           "label": "detroit",
           "href": "https://detroit.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "stand",
@@ -936,7 +1288,11 @@
           "label": "tuebor",
           "href": "https://tuebor.primals.eco/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "sibling",
@@ -951,7 +1307,11 @@
           "label": "cogen",
           "href": "https://sporeprint.primals.eco/cogen/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "sporePrint",
@@ -970,7 +1330,11 @@
           "label": "hypothesis",
           "href": "https://sporeprint.primals.eco/hypothesis/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "coGen",
@@ -989,7 +1353,11 @@
           "label": "family",
           "href": "https://hud.primals.eco/family"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "hypothesis",
@@ -1004,7 +1372,11 @@
           "label": "H1",
           "href": "https://hud.primals.eco/senses#hypothesis"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     },
     {
       "term": "HUD",
@@ -1019,7 +1391,49 @@
           "label": "nestgate",
           "href": "https://nestgate.io/"
         }
-      ]
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
+    },
+    {
+      "term": "NULL",
+      "def": "0 is NULL. Not an orphan. Always a sibling or a parent.",
+      "href": "https://hud.primals.eco/family",
+      "pages": [
+        {
+          "label": "family",
+          "href": "https://hud.primals.eco/family"
+        },
+        {
+          "label": "Alexandria",
+          "href": "https://hud.primals.eco/alexandria"
+        }
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
+    },
+    {
+      "term": "orphan",
+      "def": "Forbidden. 0 kin is NULL. Attach a parent or a sibling.",
+      "href": "https://hud.primals.eco/family",
+      "pages": [
+        {
+          "label": "family",
+          "href": "https://hud.primals.eco/family"
+        },
+        {
+          "label": "NULL",
+          "href": "https://hud.primals.eco/glossary"
+        }
+      ],
+      "parent": {
+        "name": "Glossary",
+        "href": "https://hud.primals.eco/glossary"
+      }
     }
   ],
   "bestiary": [
@@ -1035,7 +1449,11 @@
       "how": "orchestrate compositions",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/biomeOS",
-      "walk": "/bestiary#biomeOS"
+      "walk": "/bestiary#biomeOS",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "bearDog",
@@ -1049,7 +1467,11 @@
       "how": "sign · keys · lineage",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/bearDog",
-      "walk": "/bestiary#bearDog"
+      "walk": "/bestiary#bearDog",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "songBird",
@@ -1063,7 +1485,11 @@
       "how": "TLS · mDNS",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/songBird",
-      "walk": "/bestiary#songBird"
+      "walk": "/bestiary#songBird",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "squirrel",
@@ -1077,7 +1503,11 @@
       "how": "MCP fragment",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/squirrel",
-      "walk": "/bestiary#squirrel"
+      "walk": "/bestiary#squirrel",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "skunkBat",
@@ -1091,7 +1521,11 @@
       "how": "defense · night patrol",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/skunkBat",
-      "walk": "/bestiary#skunkBat"
+      "walk": "/bestiary#skunkBat",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "toadStool",
@@ -1105,7 +1539,11 @@
       "how": "GPU · silicon",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/toadStool",
-      "walk": "/bestiary#toadStool"
+      "walk": "/bestiary#toadStool",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "coralReef",
@@ -1119,7 +1557,11 @@
       "how": "shaders · colony",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/coralReef",
-      "walk": "/bestiary#coralReef"
+      "walk": "/bestiary#coralReef",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "barraCuda",
@@ -1133,7 +1575,11 @@
       "how": "pure math hunt",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/barraCuda",
-      "walk": "/bestiary#barraCuda"
+      "walk": "/bestiary#barraCuda",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "wateringHole",
@@ -1147,7 +1593,11 @@
       "how": "docs · registry",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/wateringHole",
-      "walk": "/bestiary#wateringHole"
+      "walk": "/bestiary#wateringHole",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "nestGate",
@@ -1161,7 +1611,11 @@
       "how": "CAS store · never iframe HUD",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/nestGate",
-      "walk": "/bestiary#nestGate"
+      "walk": "/bestiary#nestGate",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "petalTongue",
@@ -1175,7 +1629,11 @@
       "how": "UI · living markdown",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/petalTongue",
-      "walk": "/bestiary#petalTongue"
+      "walk": "/bestiary#petalTongue",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "loamSpine",
@@ -1189,7 +1647,11 @@
       "how": "// path · loam ledger",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/loamSpine",
-      "walk": "/bestiary#loamSpine"
+      "walk": "/bestiary#loamSpine",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "rhizoCrypt",
@@ -1203,7 +1665,11 @@
       "how": "ephemeral DAG",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/rhizoCrypt",
-      "walk": "/bestiary#rhizoCrypt"
+      "walk": "/bestiary#rhizoCrypt",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "sweetGrass",
@@ -1217,7 +1683,11 @@
       "how": "attribution",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/sweetGrass",
-      "walk": "/bestiary#sweetGrass"
+      "walk": "/bestiary#sweetGrass",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "bingoCube",
@@ -1231,7 +1701,11 @@
       "how": "trust handshake",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/bingoCube",
-      "walk": "/bestiary#bingoCube"
+      "walk": "/bestiary#bingoCube",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "swarmVine",
@@ -1245,7 +1719,11 @@
       "how": "& gossip",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/swarmVine",
-      "walk": "/bestiary#swarmVine"
+      "walk": "/bestiary#swarmVine",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "hud",
@@ -1259,7 +1737,11 @@
       "how": "GIS + SENSES face",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/hud",
-      "walk": "/bestiary#hud"
+      "walk": "/bestiary#hud",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "whitePaper",
@@ -1273,7 +1755,11 @@
       "how": "ancestral papers",
       "org": "ecoPrimals",
       "href": "https://github.com/ecoPrimals/whitePaper",
-      "walk": "/bestiary#whitePaper"
+      "walk": "/bestiary#whitePaper",
+      "parent": {
+        "name": "ecoPrimals",
+        "href": "https://github.com/ecoPrimals"
+      }
     },
     {
       "id": "coralForge",
@@ -1287,7 +1773,11 @@
       "how": "AlphaFold · GPU",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/coralForge",
-      "walk": "/bestiary#coralForge"
+      "walk": "/bestiary#coralForge",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "hotSpring",
@@ -1301,7 +1791,11 @@
       "how": "Yellowstone plume",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/hotSpring",
-      "walk": "/bestiary#hotSpring"
+      "walk": "/bestiary#hotSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "airSpring",
@@ -1315,7 +1809,11 @@
       "how": "air column",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/airSpring",
-      "walk": "/bestiary#airSpring"
+      "walk": "/bestiary#airSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "wetSpring",
@@ -1329,7 +1827,11 @@
       "how": "wet chemistry",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/wetSpring",
-      "walk": "/bestiary#wetSpring"
+      "walk": "/bestiary#wetSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "groundSpring",
@@ -1343,7 +1845,11 @@
       "how": "ground truth",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/groundSpring",
-      "walk": "/bestiary#groundSpring"
+      "walk": "/bestiary#groundSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "primalSpring",
@@ -1357,7 +1863,11 @@
       "how": "capability registry",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/primalSpring",
-      "walk": "/bestiary#primalSpring"
+      "walk": "/bestiary#primalSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "ludoSpring",
@@ -1371,7 +1881,11 @@
       "how": "ludic chemistry",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/ludoSpring",
-      "walk": "/bestiary#ludoSpring"
+      "walk": "/bestiary#ludoSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "benchScale",
@@ -1385,7 +1899,11 @@
       "how": "bench reactions",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/benchScale",
-      "walk": "/bestiary#benchScale"
+      "walk": "/bestiary#benchScale",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "agentReagents",
@@ -1399,7 +1917,11 @@
       "how": "reagent agents",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/agentReagents",
-      "walk": "/bestiary#agentReagents"
+      "walk": "/bestiary#agentReagents",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "rustChip",
@@ -1413,7 +1935,11 @@
       "how": "rust on silicon",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/rustChip",
-      "walk": "/bestiary#rustChip"
+      "walk": "/bestiary#rustChip",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "neuralSpring",
@@ -1427,7 +1953,11 @@
       "how": "neural chemistry",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/neuralSpring",
-      "walk": "/bestiary#neuralSpring"
+      "walk": "/bestiary#neuralSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "healthSpring",
@@ -1441,7 +1971,11 @@
       "how": "health chemistry",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/healthSpring",
-      "walk": "/bestiary#healthSpring"
+      "walk": "/bestiary#healthSpring",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "ionChannel",
@@ -1455,7 +1989,11 @@
       "how": "ion flow",
       "org": "syntheticChemistry",
       "href": "https://github.com/syntheticChemistry/ionChannel",
-      "walk": "/bestiary#ionChannel"
+      "walk": "/bestiary#ionChannel",
+      "parent": {
+        "name": "syntheticChemistry",
+        "href": "https://github.com/syntheticChemistry"
+      }
     },
     {
       "id": "Gaia",
@@ -1469,7 +2007,11 @@
       "how": "the organism · walk HUD",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/Gaia",
-      "walk": "/bestiary#Gaia"
+      "walk": "/bestiary#Gaia",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "amoeba",
@@ -1483,7 +2025,11 @@
       "how": "PNS shapeshift",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/amoeba",
-      "walk": "/bestiary#amoeba"
+      "walk": "/bestiary#amoeba",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "cellMembrane",
@@ -1497,7 +2043,11 @@
       "how": "secretory skin",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/cellMembrane",
-      "walk": "/bestiary#cellMembrane"
+      "walk": "/bestiary#cellMembrane",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "dromedary",
@@ -1511,7 +2061,11 @@
       "how": "HTTP reverse proxy",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/dromedary",
-      "walk": "/bestiary#dromedary"
+      "walk": "/bestiary#dromedary",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "footPrint",
@@ -1525,7 +2079,11 @@
       "how": "local GIS · WLAN private",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/footPrint",
-      "walk": "/bestiary#footPrint"
+      "walk": "/bestiary#footPrint",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "tideGlass",
@@ -1539,7 +2097,11 @@
       "how": "ADDRC · GPS4Drug",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/tideGlass",
-      "walk": "/bestiary#tideGlass"
+      "walk": "/bestiary#tideGlass",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "esotericWebb",
@@ -1553,7 +2115,11 @@
       "how": "crushed trails as rooms",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/esotericWebb",
-      "walk": "/bestiary#esotericWebb"
+      "walk": "/bestiary#esotericWebb",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "sourDough",
@@ -1567,7 +2133,11 @@
       "how": "scaffold a new primal",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/sourDough",
-      "walk": "/bestiary#sourDough"
+      "walk": "/bestiary#sourDough",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "inkFish",
@@ -1581,7 +2151,11 @@
       "how": "who/where/why",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/inkFish",
-      "walk": "/bestiary#inkFish"
+      "walk": "/bestiary#inkFish",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "octoPus",
@@ -1595,7 +2169,11 @@
       "how": "each VPS is an arm",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/octoPus",
-      "walk": "/bestiary#octoPus"
+      "walk": "/bestiary#octoPus",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "sporePrint",
@@ -1609,7 +2187,11 @@
       "how": "academic · immortal",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/sporePrint",
-      "walk": "/bestiary#sporePrint"
+      "walk": "/bestiary#sporePrint",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "hypothesis",
@@ -1623,7 +2205,11 @@
       "how": "H1 lives here",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/hypothesis",
-      "walk": "/bestiary#hypothesis"
+      "walk": "/bestiary#hypothesis",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "lithoSpore",
@@ -1637,7 +2223,11 @@
       "how": "lithic spore",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/lithoSpore",
-      "walk": "/bestiary#lithoSpore"
+      "walk": "/bestiary#lithoSpore",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "alexandria",
@@ -1651,7 +2241,11 @@
       "how": "Dewey out and back",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/alexandria",
-      "walk": "/bestiary#alexandria"
+      "walk": "/bestiary#alexandria",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "projectNUCLEUS",
@@ -1665,7 +2259,11 @@
       "how": "composition home",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/projectNUCLEUS",
-      "walk": "/bestiary#projectNUCLEUS"
+      "walk": "/bestiary#projectNUCLEUS",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "projectFOUNDATION",
@@ -1679,7 +2277,11 @@
       "how": "LAN mesh private",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/projectFOUNDATION",
-      "walk": "/bestiary#projectFOUNDATION"
+      "walk": "/bestiary#projectFOUNDATION",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "cursorIDE",
@@ -1693,7 +2295,11 @@
       "how": "the artisan desk",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/cursorIDE",
-      "walk": "/bestiary#cursorIDE"
+      "walk": "/bestiary#cursorIDE",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "signal",
@@ -1707,7 +2313,11 @@
       "how": "C Fe N P S",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/signal",
-      "walk": "/bestiary#signal"
+      "walk": "/bestiary#signal",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "deploy-fabric",
@@ -1721,7 +2331,11 @@
       "how": "deploy fabric",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/deploy-fabric",
-      "walk": "/bestiary#deploy-fabric"
+      "walk": "/bestiary#deploy-fabric",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "seaFloor",
@@ -1735,7 +2349,11 @@
       "how": "sea floor",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/seaFloor",
-      "walk": "/bestiary#seaFloor"
+      "walk": "/bestiary#seaFloor",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "pns-amoeba",
@@ -1749,7 +2367,11 @@
       "how": "peripheral nervous",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/pns-amoeba",
-      "walk": "/bestiary#pns-amoeba"
+      "walk": "/bestiary#pns-amoeba",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "atlasHugged",
@@ -1763,7 +2385,11 @@
       "how": "hugged globe",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/atlasHugged",
-      "walk": "/bestiary#atlasHugged"
+      "walk": "/bestiary#atlasHugged",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "gaia-mcp",
@@ -1777,7 +2403,11 @@
       "how": "MCP living mouth",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/gaia-mcp",
-      "walk": "/bestiary#gaia-mcp"
+      "walk": "/bestiary#gaia-mcp",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "initioChem",
@@ -1791,7 +2421,11 @@
       "how": "ab initio",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/initioChem",
-      "walk": "/bestiary#initioChem"
+      "walk": "/bestiary#initioChem",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "metalForge",
@@ -1805,7 +2439,11 @@
       "how": "metal work",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/metalForge",
-      "walk": "/bestiary#metalForge"
+      "walk": "/bestiary#metalForge",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "helixVision",
@@ -1819,7 +2457,11 @@
       "how": "helix sight",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/helixVision",
-      "walk": "/bestiary#helixVision"
+      "walk": "/bestiary#helixVision",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "blueFish",
@@ -1833,7 +2475,11 @@
       "how": "blue fish",
       "org": "protoKarya",
       "href": "https://github.com/protoKarya/blueFish",
-      "walk": "/bestiary#blueFish"
+      "walk": "/bestiary#blueFish",
+      "parent": {
+        "name": "protoKarya",
+        "href": "https://github.com/protoKarya"
+      }
     },
     {
       "id": "guerillaGorilla",
@@ -1847,7 +2493,11 @@
       "how": "methodology · Virunga",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/guerillaGorilla",
-      "walk": "/bestiary#guerillaGorilla"
+      "walk": "/bestiary#guerillaGorilla",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "clutch",
@@ -1861,7 +2511,11 @@
       "how": "eats detroit network",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/clutch",
-      "walk": "/bestiary#clutch"
+      "walk": "/bestiary#clutch",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "talos",
@@ -1875,7 +2529,11 @@
       "how": "NP maze · Knossos",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/talos",
-      "walk": "/bestiary#talos"
+      "walk": "/bestiary#talos",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "lansing",
@@ -1889,7 +2547,11 @@
       "how": "lansing face",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/lansing",
-      "walk": "/bestiary#lansing"
+      "walk": "/bestiary#lansing",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "mi7-brief",
@@ -1903,7 +2565,11 @@
       "how": "MI7 brief",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/mi7-brief",
-      "walk": "/bestiary#mi7-brief"
+      "walk": "/bestiary#mi7-brief",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "bluegate-tenancy",
@@ -1917,7 +2583,11 @@
       "how": "blue gate",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/bluegate-tenancy",
-      "walk": "/bestiary#bluegate-tenancy"
+      "walk": "/bestiary#bluegate-tenancy",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "scyBorg",
@@ -1931,7 +2601,11 @@
       "how": "scyBorg",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/scyBorg",
-      "walk": "/bestiary#scyBorg"
+      "walk": "/bestiary#scyBorg",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "poison-pill",
@@ -1945,7 +2619,11 @@
       "how": "poison pill",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/poison-pill",
-      "walk": "/bestiary#poison-pill"
+      "walk": "/bestiary#poison-pill",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "briefs",
@@ -1959,7 +2637,11 @@
       "how": "legal briefs",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/briefs",
-      "walk": "/bestiary#briefs"
+      "walk": "/bestiary#briefs",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "lansingPride",
@@ -1973,7 +2655,11 @@
       "how": "lansing pride",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/lansingPride",
-      "walk": "/bestiary#lansingPride"
+      "walk": "/bestiary#lansingPride",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "tuebor-local",
@@ -1987,7 +2673,11 @@
       "how": "local tuebor",
       "org": "amicusContra",
       "href": "https://github.com/amicusContra/tuebor-local",
-      "walk": "/bestiary#tuebor-local"
+      "walk": "/bestiary#tuebor-local",
+      "parent": {
+        "name": "amicusContra",
+        "href": "https://github.com/amicusContra"
+      }
     },
     {
       "id": "publicRecord",
@@ -2001,7 +2691,11 @@
       "how": "506 md · keep the webpages",
       "org": "defendDetroit",
       "href": "https://github.com/defendDetroit/publicRecord",
-      "walk": "/bestiary#publicRecord"
+      "walk": "/bestiary#publicRecord",
+      "parent": {
+        "name": "defendDetroit",
+        "href": "https://github.com/defendDetroit"
+      }
     },
     {
       "id": "detroit",
@@ -2015,7 +2709,11 @@
       "how": "Cash for Kids 2",
       "org": "defendDetroit",
       "href": "https://github.com/defendDetroit/detroit",
-      "walk": "/bestiary#detroit"
+      "walk": "/bestiary#detroit",
+      "parent": {
+        "name": "defendDetroit",
+        "href": "https://github.com/defendDetroit"
+      }
     },
     {
       "id": "tuebor",
@@ -2029,7 +2727,11 @@
       "how": "WIDE defense · I will defend",
       "org": "defendDetroit",
       "href": "https://github.com/defendDetroit/tuebor",
-      "walk": "/bestiary#tuebor"
+      "walk": "/bestiary#tuebor",
+      "parent": {
+        "name": "defendDetroit",
+        "href": "https://github.com/defendDetroit"
+      }
     }
   ]
 }

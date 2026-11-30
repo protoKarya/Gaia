@@ -8,8 +8,12 @@
     { id: 'amicusContra', org: 'amicusContra', ch: 'w', kids: [['Cash for Kids', 'https://detroit.primals.eco/', 'w'], ['gorilla', 'https://gorilla.primals.eco/', 'w'], ['clutch', 'https://clutch.primals.eco/', 'w'], ['lansing', 'https://lansing.primals.eco/', 'w']] },
     { id: 'defendDetroit', org: 'defendDetroit', ch: 'w', kids: [['detroit', 'https://detroit.primals.eco/', 'w'], ['tuebor', 'https://tuebor.primals.eco/', 'w'], ['publicRecord', 'https://detroit.primals.eco/', 'w']] },
     { id: 'oral', org: 'ecoPrimals', ch: 'o', kids: [['HUD', 'https://hud.primals.eco/senses', 'o'], ['nestgate', 'https://nestgate.io/', 'o'], ['water', 'https://water.primals.eco/', 'o'], ['maze', 'https://hud.primals.eco/senses#maze', 'o'], ['mesh', 'https://hud.primals.eco/senses#mesh', 'o']] },
-    { id: 'ecoPrimals', org: 'ecoPrimals', ch: 'o', kids: [['ecoPrimals', 'https://github.com/ecoPrimals', 'o'], ['wateringHole', 'https://github.com/ecoPrimals/wateringHole', 'o']] },
-    { id: 'springs', org: 'syntheticChemistry', ch: 'o', kids: [['springs', 'https://github.com/syntheticChemistry', 'o']] }
+    { id: 'ecoPrimals', org: 'ecoPrimals', ch: 'o', kids: [['HUD', 'https://hud.primals.eco/senses', 'o'], ['nestgate', 'https://nestgate.io/', 'o'], ['wateringHole', 'https://github.com/ecoPrimals/wateringHole', 'o']] },
+    { id: 'springs', org: 'syntheticChemistry', ch: 'o', kids: [['coralForge', 'https://github.com/syntheticChemistry/coralForge', 'o'], ['hotSpring', 'https://github.com/syntheticChemistry/hotSpring', 'o'], ['primalSpring', 'https://github.com/syntheticChemistry/primalSpring', 'o']] },
+    { id: 'alexandria', org: 'ecoPrimals', ch: 'w', kids: [['glossary', 'https://hud.primals.eco/glossary', 'w'], ['index', 'https://hud.primals.eco/catalog', 'w'], ['bestiary', 'https://hud.primals.eco/bestiary', 'w'], ['catalogue', 'https://hud.primals.eco/catalogue', 'w']] },
+    { id: 'science', org: 'protoKarya', ch: 'w', kids: [['anderson', 'https://anderson.primals.eco/', 'w'], ['LTEE', 'https://ltee.primals.eco/', 'w'], ['campus', 'https://hud.primals.eco/campus', 'w'], ['signal', 'https://signal.primals.eco/', 'w']] },
+    { id: 'place', org: 'ecoPrimals', ch: 'w', kids: [['history', 'https://hud.primals.eco/history', 'w'], ['atlas', 'https://hud.primals.eco/atlas', 'w'], ['inner', 'https://hud.primals.eco/inner', 'w'], ['outer', 'https://hud.primals.eco/outer', 'w']] },
+    { id: 'arts', org: 'ecoPrimals', ch: 'i', kids: [['me', 'https://kevin.primals.eco/', 'i'], ['paintings', 'https://hud.primals.eco/paintings', 'i'], ['cards', 'https://hud.primals.eco/cards', 'i']] }
   ];
   const P = [
     ['LOSSY_IS_CREATIVE', 'o'], ['NP_EQUALS_FUN', 'o'], ['DISCONTINUITY_IS_HALTING', 'o'],
@@ -32,12 +36,18 @@
     if (h.startsWith('cogen') || p.indexOf('/cogen') === 0) return 'cogen';
     if (h.startsWith('hypothesis') || p.indexOf('/hypothesis') === 0) return 'hypothesis';
     if (h.startsWith('spore') || p.indexOf('/sporeprint') === 0) return 'spore';
+    if (h.startsWith('anderson') || h.startsWith('ltee') || h.startsWith('signal')) return 'science';
+    if (h.startsWith('kevin')) return 'arts';
+    if (/\/(alexandria|glossary|catalog|catalogue|museum|bestiary|family)/.test(p)) return 'alexandria';
+    if (/\/(history|atlas|inner|outer|campus)/.test(p)) return 'place';
+    if (/\/(paintings|cards)/.test(p)) return 'arts';
     return 'hud';
   }
   function famOf(who) {
     if (who === 'cogen' || who === 'hypothesis' || who === 'spore') return 'sporePrint';
     if (who === 'detroit' || who === 'amicus') return 'amicusContra';
     if (who === 'tuebor') return 'defendDetroit';
+    if (who === 'science' || who === 'alexandria' || who === 'place' || who === 'arts') return who;
     return 'oral';
   }
   function chip(href, lab, ch) {
