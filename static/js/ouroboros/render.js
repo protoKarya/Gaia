@@ -147,6 +147,7 @@
       ctx.restore();
     }
     if (W.GaiaTriLock) W.GaiaTriLock.paintGlobe(ctx, cx, cy, innerR);
+    if (W.GaiaMercGlobe && W.GaiaMercGlobe.paintWorld) W.GaiaMercGlobe.paintWorld(ctx, cx, cy, R, sm, state);
 
     // Equator (0°) dashed gold circle
     ctx.save();

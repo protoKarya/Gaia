@@ -75,8 +75,8 @@
     if (document.documentElement.dataset.face !== 'human') document.documentElement.dataset.face = 'gis';
     const css = document.createElement('style');
     css.textContent = `html[data-face=gis] #sn-ygg,html[data-face=gis] #gaia-petal-mic{display:none!important}
-html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:20}html[data-face=gis] #hud-stage{display:block!important;position:relative;z-index:30}html[data-face=gis] #ob-circle-cv,html[data-face=gis] #sn-pi-orbit,html[data-face=gis] #sn-solar,html[data-face=gis] #sn-polaris,html[data-face=gis] #sn-sky{display:block!important}html[data-face=gis] #ob-merc-cv{width:100%;min-height:28vh;background:#02060e}
-html.gaia-klein-inverted #ob-merc-cv{transform:rotateY(180deg);transform-origin:center}html.gaia-klein-inverted[data-face=gis]{background:radial-gradient(ellipse at 50% 38%,#16324a,#02060e 72%)}
+html[data-face=gis] #hud-ouroboros{display:block!important;position:relative;z-index:20}html[data-face=gis] #hud-stage{display:block!important;position:relative;z-index:30}html[data-face=gis] #ob-circle-cv,html[data-face=gis] #sn-pi-orbit,html[data-face=gis] #sn-solar,html[data-face=gis] #sn-polaris,html[data-face=gis] #sn-sky{display:block!important}html[data-face=gis] #ob-merc-cv{background:#02060e}
+html.gaia-klein-inverted[data-face=gis]{background:radial-gradient(ellipse at 50% 38%,#16324a,#02060e 72%)}
 html[data-fold=open] #hud-klein-split{display:grid;grid-template-columns:1fr 12px 1fr;min-height:72vh}html[data-fold=open] #hud-klein-fold{background:linear-gradient(180deg,#fde047,#4ade80 50%,#c084fc);box-shadow:0 0 16px #fde04799}html[data-fold=open] #hud-cis{min-width:0;padding-right:8px}html[data-fold=open] #hud-trans{min-width:0;padding-left:8px;background:#120818}html[data-fold=open] #hud-trans .klein-mirror{transform:scaleX(-1)}`;
     document.head.appendChild(css);
     if (!window.GaiaMercGlobe) {

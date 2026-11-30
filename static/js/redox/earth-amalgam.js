@@ -14,25 +14,24 @@
   }
   function size() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cv = document.getElementById('ob-merc-cv');
-    if (cv) {
-      const cssW = cv.clientWidth || 820;
-      const cssH = Math.round(cssW / 2.1);
-      const w = Math.max(720, Math.round(cssW * dpr));
-      const h = Math.max(340, Math.round(cssH * dpr));
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    }
     const circ = document.getElementById('ob-circle-cv');
     if (circ) {
-      const side = Math.max(420, Math.round((circ.clientWidth || 520) * dpr));
+      const css = Math.max(560, Math.min(circ.clientWidth || 640, window.innerHeight * 0.78));
+      const side = Math.round(css * dpr);
       if (circ.width !== side) { circ.width = side; circ.height = side; }
+    }
+    const cv = document.getElementById('ob-merc-cv');
+    if (cv) {
+      const w = Math.max(240, Math.round((cv.clientWidth || 260) * dpr));
+      const h = Math.max(120, Math.round(w / 2));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     }
   }
   function boot() {
     if (document.documentElement.dataset.face !== 'human') document.documentElement.dataset.face = 'gis';
     if (!document.getElementById('sn-earth-css')) {
       const s = document.createElement('style'); s.id = 'sn-earth-css';
-      s.textContent = '#hud-ouroboros .ob-matrix-card{display:none!important}#hud-one{max-width:none!important;width:calc(100vw - 2*var(--rail,56px))!important}#ob-circle-cv{display:block!important;max-width:none!important}#ob-merc-cv{width:100%!important;min-height:28vh!important}#hud-ouroboros .ob-left-col,#hud-ouroboros .ob-topbar,#sn-pi-orbit,#sn-solar,#sn-polaris,#sn-sky{display:block!important}';
+      s.textContent = '#hud-one{max-width:none!important;width:calc(100vw - 2*var(--rail,56px))!important}';
       document.head.appendChild(s);
     }
     size(); window.addEventListener('resize', size);

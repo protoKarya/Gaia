@@ -62,20 +62,18 @@
       ctx.fillText(row[0], x + 7, y - 2);
     });
   }
-  function paint(ctx, rect, sm, state) {
-    if (!ctx || !rect || !state) return;
-    const B = window.__GaiaOuroBase;
-    const eq = B && B.projectMercator ? B.projectMercator(0, state.mercCenterLon, rect) : { y: rect.y + rect.h / 2 };
-    const cx = rect.x + rect.w * 0.5, cy = eq.y, lon0 = state.mercCenterLon || 0;
-    const span = Math.min(rect.w, rect.h) * 0.48;
-    const tR = Math.max(10, Math.min(rect.w, rect.h) * 0.055);
-    ctx.beginPath(); ctx.moveTo(rect.x, cy); ctx.lineTo(rect.x + rect.w, cy);
-    ctx.strokeStyle = 'rgba(244,114,182,0.35)'; ctx.lineWidth = 1; ctx.stroke();
-    orrery(ctx, cx, cy, tR, span, lon0, state);
-    if (window.GaiaNestLayers) window.GaiaNestLayers.paint(ctx, cx, cy, tR, span);
-    terra(ctx, cx, cy, tR, lon0, sm, state);
-    ctx.font = 'bold 9px ui-monospace, monospace'; ctx.fillStyle = '#f472b6';
-    ctx.fillText('MAP looks huge (knowledge) · is tiny on Terra · ORRERY seems small · is huge · Terra = shared object of NULL SIZE', rect.x + 8, rect.y + 14);
+  function paintWorld(ctx, cx, cy, R, sm, state) {
+    if (!ctx || !state) return;
+    const lon0 = (window.__GaiaOuroBase && window.__GaiaOuroBase.state && window.__GaiaOuroBase.state.mercCenterLon) || 0;
+    const span = R * 0.98;
+    orrery(ctx, cx, cy, R * 0.84, span, lon0, state);
+    if (window.GaiaNestLayers) window.GaiaNestLayers.paint(ctx, cx, cy, R * 0.84, span);
   }
-  window.GaiaMercGlobe = { paint };
+  function paint(ctx, rect) {
+    if (!ctx || !rect) return;
+    ctx.font = 'bold 8px ui-monospace, monospace'; ctx.fillStyle = '#4ade80';
+    ctx.fillText('MINIMAP · image+data only', rect.x + 6, rect.y + 12);
+    ctx.fillStyle = '#f87171'; ctx.fillText('N', rect.x + rect.w * 0.5 - 3, rect.y + 12);
+  }
+  window.GaiaMercGlobe = { paint, paintWorld };
 })();
