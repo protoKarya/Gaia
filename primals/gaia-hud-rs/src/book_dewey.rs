@@ -30,6 +30,8 @@ const FACE: &[(&str, &str, &str)] = &[
     ("800", "telling", "https://cogen.primals.eco/THE_TELLING"), ("800", "whalefall", "https://cogen.primals.eco/WHALEFALL"),
     ("900", "atlas", "https://hud.primals.eco/atlas"), ("900", "lansing", "https://lansing.primals.eco/"),
     ("900", "inner", "https://hud.primals.eco/inner"), ("900", "outer", "https://hud.primals.eco/outer"),
+    ("500", "archaea", "https://github.com/ecoPrimals"), ("500", "springs", "https://github.com/syntheticChemistry"),
+    ("500", "amoeba", "https://github.com/protoKarya"), ("300", "gorilla", "https://github.com/amicusContra"), ("300", "stand", "https://github.com/defendDetroit"),
 ];
 const GLOSS: &[(&str, &str, &str)] = &[
     ("Alexandria", "The library. Walk Dewey out and back to here.", "/alexandria"),
@@ -76,8 +78,8 @@ pub fn page(slug: &str) -> String {
     format!("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Alexandria · {focus}</title>{seo}<link rel='stylesheet' href='/static/css/gaia-unify.css?v={v}'></head>\
 <body>{THRU}<div id='sn-self-sort'></div><main class='gaia-shell' data-book='{focus}'>\
 <h1>Alexandria · the book of sites</h1>\
-<p class='text-muted'>Dewey is the shape. Glossary is the epitope of words. Index is location. Walk 000 out to 900 and back to the library.</p>\
-<nav class='sn-self-wide'><b>000</b><a class='grx-vbtn' href='/alexandria'>library</a><a class='grx-vbtn' href='/glossary'>glossary</a><a class='grx-vbtn' href='/catalog'>index</a><a class='grx-vbtn' href='/dewey'>dewey</a><a class='grx-vbtn' href='https://clutch.primals.eco/'>clutch ↗</a></nav>\
-<div id='sn-dewey'></div><div id='sn-glossary'></div><div id='sn-catalog'></div></main>\
+<p class='text-muted'>Dewey is the shape. Glossary is the epitope. Index is location. Bestiary is the animal. Walk 000 out to 900 and back.</p>\
+<nav class='sn-self-wide'><b>000</b><a class='grx-vbtn' href='/alexandria'>library</a><a class='grx-vbtn' href='/glossary'>glossary</a><a class='grx-vbtn' href='/catalog'>index</a><a class='grx-vbtn' href='/bestiary'>bestiary</a><a class='grx-vbtn' href='/dewey'>dewey</a></nav>\
+<div id='sn-dewey'></div><div id='sn-glossary'></div><div id='sn-catalog'></div><div id='sn-beasts'></div></main>\
 <script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/alexandria-book.js?v={v}'></script></body></html>")
 }

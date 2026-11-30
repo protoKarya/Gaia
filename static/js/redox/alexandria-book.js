@@ -28,18 +28,30 @@
     const faces = (d.faces || []).slice().sort((a, b) => String(a.name).localeCompare(b.name));
     const links = faces.map((f) => chip(f.href, f.name, f.dewey)).join('');
     el.innerHTML = `<div class="sn-box" style="border-color:#c084fc"><h3><span>INDEX · location in the book</span></h3>\
-      <div class="sn-kv">Alphabet last. Dewey number is the shelf. Click walks the face.</div>\
+      <div class="sn-kv">Alphabet last. Dewey number is the shelf. Bestiary is the animal in its habitat.</div>\
+      <nav class="sn-self-wide">${links}</nav></div>`;
+  }
+  function beasts(el, m) {
+    if (!el) return;
+    const links = (m.bestiary || []).map((b) => chip(b.walk || '/bestiary', `${b.id} · ${b.animal || ''} @ ${b.habitat || ''}`, b.dewey)).join('');
+    el.innerHTML = `<div class="sn-box" style="border-color:#60a5fa"><h3><span>BESTIARY · animals of the mesh</span><a class="grx-vbtn" href="/bestiary">walk ↗</a></h3>\
+      <div class="sn-kv">bearDog in the mountains. songBird in the forest. How-to is the future walk.</div>\
       <nav class="sn-self-wide">${links}</nav></div>`;
   }
   async function boot() {
     const d = await fetch('/api/dewey', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ classes: [], faces: [], glossary: [] }));
+    const m = await fetch('/api/museum', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ bestiary: [] }));
+    const extra = (m.bestiary || []).map((b) => ({ term: b.id, def: `${b.animal || b.role} · ${b.habitat || ''} · ${b.how || b.role}`, href: b.walk || '/bestiary' }));
+    d.glossary = (d.glossary || []).concat(extra);
     const focus = (document.querySelector('main[data-book]') || {}).dataset && document.querySelector('main[data-book]').dataset.book || 'all';
     const dew = document.getElementById('sn-dewey');
     const glo = document.getElementById('sn-glossary');
     const cat = document.getElementById('sn-catalog');
+    const be = document.getElementById('sn-beasts');
     if (focus === 'all' || focus === 'dewey') dewey(dew, d); else if (dew) dew.remove();
     if (focus === 'all' || focus === 'glossary') gloss(glo, d); else if (glo) glo.remove();
     if (focus === 'all' || focus === 'index') catalog(cat, d); else if (cat) cat.remove();
+    if (focus === 'all' || focus === 'index' || focus === 'glossary') beasts(be, m); else if (be) be.remove();
   }
   window.GaiaAlexandria = { boot };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

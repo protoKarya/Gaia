@@ -22,7 +22,7 @@
     const kings = d.kingdoms || [];
     const all = d.bestiary || [];
     const rows = (kings.length ? kings : [{ id: 'archaea', org: 'ecoPrimals', hold: 'rust core', href: 'https://github.com/ecoPrimals' }]).map(function (k) {
-      const links = all.filter((b) => b.kingdom === k.id).map((b) => chip(b.href, b.id + ' · ' + b.role, b.dewey)).join('');
+      const links = all.filter((b) => b.kingdom === k.id).map((b) => chip(b.href, `${b.id} · ${b.animal || b.role} @ ${b.habitat || ''} — ${b.how || b.role}`, b.dewey)).join('');
       return `<section class="sn-self-wide"><b>${k.id}</b><a class="grx-vbtn" href="${k.href}">${k.org} ↗</a><span class="sn-pill">${k.hold}</span>${links}</section>`;
     }).join('');
     box(el, 'BESTIARY · kingdoms from commit activity', '#60a5fa', rows || '<div class="sn-kv">empty</div>');
