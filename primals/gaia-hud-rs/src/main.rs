@@ -48,7 +48,7 @@ mod static_fs;
 mod vantage;
 mod vine_gossip;
 mod watering_hole;
-mod seo_protocol;
+mod seo_protocol; mod shadow_cast;
 mod webb_walk; mod voice_petal;
 mod zola_hugo_live;
 

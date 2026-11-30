@@ -13,6 +13,7 @@ Restart=always
 RestartSec=1
 TimeoutStopSec=2
 Environment=RUST_LOG=info
+Environment=GAIA_FACE=golgiSydney
 
 [Install]
 WantedBy=multi-user.target

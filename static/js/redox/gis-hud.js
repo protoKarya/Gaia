@@ -31,8 +31,10 @@
       });
     }
     B.state.skyBodies = bodies;
-    const keep = (B.state.gisPins || []).filter((p) => p && p.id && !GIS.some((g) => g.id === p.id) && p.id !== 'SURFACE');
-    B.state.gisPins = GIS.concat([SURF], keep);
+    fetch('/api/shadow', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+      const vis = (d.pins || []).map((p) => ({ id: p.id, lat: p.lat, lon: p.lon, col: p.you ? '#fde047' : '#67e8f9', kind: 'visitor' }));
+      if (window.__GaiaOuroBase && window.__GaiaOuroBase.state) window.__GaiaOuroBase.state.gisPins = GIS.concat([SURF], vis);
+    }).catch(() => { B.state.gisPins = GIS.concat([SURF]); });
     const moon = document.getElementById('sn-gis-moon');
     if (moon) moon.textContent = '☾ ' + Math.round((sm.lit || 0) * 100) + '% lit · sun shadow ' + ll(sm.sun.lat, sm.sun.lon);
   }
@@ -88,10 +90,7 @@ html[data-fold=open] #hud-klein-split{display:grid;grid-template-columns:1fr 12p
       const cov = d.coverage || {}; const pill = document.getElementById('sn-gis-cov');
       if (pill) pill.textContent = `${cov.sphere_pct || 8.2}% live · NEXT ${cov.place_next || 'SYD'} · south ${cov.south_pct || 0}%`;
     }).catch(() => {});
-    fetch('/api/corona', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
-      const moon = document.getElementById('sn-gis-moon');
-      if (moon && d.moon_phase) moon.textContent = `☾ ${d.moon_phase} ${d.moon_lit_pct || 0}% lit · sun shadow overlays the same lat/lon`;
-    }).catch(() => {});
+    fetch('/api/corona', { cache: 'no-store' }).then((r) => r.json()).then((d) => { const moon = document.getElementById('sn-gis-moon'); if (moon && d.moon_phase) moon.textContent = `☾ ${d.moon_phase} ${d.moon_lit_pct || 0}% lit · sun shadow overlays the same lat/lon`; }).catch(() => {});
   }
   window.GaiaGisHud = { zoomGis, skyTick, ll };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

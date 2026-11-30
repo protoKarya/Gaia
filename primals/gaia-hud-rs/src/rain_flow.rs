@@ -28,7 +28,7 @@ pub fn classify_kind(hdr_kind: &str, ua: &str, path: &str) -> &'static str {
 }
 
 pub fn record_drop(veil: &str, hdr_kind: &str, host: &str, path: &str, ua: &str, loc: &str, tier: u8, thymic: f64) {
-    if matches!(path, "/api/rain" | "/api/thymus/surface" | "/chiasm" | "/api/chiasm" | "/api/senses")
+    if matches!(path, "/api/rain" | "/api/thymus/surface" | "/api/shadow" | "/api/welcome" | "/api/heart" | "/chiasm" | "/api/chiasm" | "/api/senses")
         || path.starts_with("/static/") || path.ends_with(".js") || path.ends_with(".css") || path.ends_with(".png") || path.ends_with(".ico") { return; }
     let seq = SEQ.fetch_add(1, Ordering::Relaxed) + 1;
     let v = if veil.is_empty() {
@@ -44,6 +44,10 @@ fn tally(map: HashMap<String, usize>, n: usize) -> String {
     let mut v: Vec<_> = map.into_iter().collect();
     v.sort_by(|a, b| b.1.cmp(&a.1));
     v.into_iter().take(n).map(|(k, c)| format!("{{\"k\":\"{}\",\"n\":{c}}}", esc(&k))).collect::<Vec<_>>().join(",")
+}
+
+pub fn snapshot() -> Vec<RainDrop> {
+    ring().lock().map(|q| q.iter().cloned().collect()).unwrap_or_default()
 }
 
 pub fn build_rain_json(since_seq: u64) -> String {
