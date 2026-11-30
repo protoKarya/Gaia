@@ -8,17 +8,15 @@ use std::path::Path;
 
 fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
     if raw_slug.is_empty() || raw_slug == "index" {
-        if host.starts_with("primals.") || host.starts_with("www.primals.") { return "primals"; }
-        if host.starts_with("water.") { return "water"; }
-        if host.starts_with("hypothesis.") { return "hypothesis"; }
-        if host.starts_with("signal.") { return "signal"; }
-        if host.starts_with("kevin.") { return "me"; }
-        if host.starts_with("gallery.") || host.starts_with("art.") { return "paintings"; }
-        if host.starts_with("library.") { return "alexandria"; }
-        if host.starts_with("clutch.") || host.starts_with("detroit.") { return "clutch"; }
-        if host == "out.nestgate.io" { return "nestgate"; }
-        if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") { return "nestgate"; }
-        return "senses";
+        if host.starts_with("hud.") || host.starts_with("in.") || host.starts_with("gis.") { return "senses"; }
+        if host.ends_with("nestgate.io") && !host.starts_with("hud.") { return "nestgate"; }
+        return match host.split('.').next().unwrap_or("") {
+            "primals" | "www" => "primals", "water" => "water", "hypothesis" | "questions" => "hypothesis",
+            "signal" => "signal", "kevin" => "me", "gallery" | "art" => "paintings", "library" => "alexandria",
+            "sporeprint" | "spore" | "print" | "footprint" => "sporeprint",
+            "detroit" | "evidence" | "cashforkids" => "detroit", "clutch" => "clutch", "tuebor" => "tuebor", "lansing" => "lansing",
+            _ => "senses",
+        };
     }
     if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") {
         match raw_slug { "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" | "hire" | "me" | "cv" | "resume" | "watering" | "maze" | "membrane" | "paintings" | "anchor" | "signal" | "atlas" | "pi" | "body" | "gate" | "tube" | "nestgate" | "nest" => return "nestgate", _ => {} }
@@ -85,7 +83,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     let ribbon = format!(
         "<div class='sn-top' style='font:11px monospace;color:#99f6e4'>\
 <span>🌸 <b>LIVE PETALTONGUE RENDER</b> (/{s} · {fl:.0}L static HTML eliminated → 0L static) · petalTongue:{pt_ok} · loamSpine:{ls_ok} · coralReef:{cr_ok}</span>\
-<span style='display:flex;gap:8px'><a href='/senses' style='color:#86efac'>👁 HUD</a><a href='/sporeprint' style='color:#7dd3fc'>📚 Zola</a><a href='/wateringhole' style='color:#fde68a'>🌊 Hugo</a><a href='/anchor' style='color:#f472b6'>📱 Anchor</a></span></div>\
+<span style='display:flex;gap:8px'><a href='https://hud.primals.eco/senses' style='color:#86efac'>👁 HUD</a><a href='https://sporeprint.primals.eco/' style='color:#7dd3fc'>📚 spore</a><a href='https://detroit.primals.eco/' style='color:#f87171'>detroit</a><a href='https://water.primals.eco/' style='color:#fde68a'>🌊 water</a></span></div>\
 <details style='max-width:1100px;margin:8px auto;padding:0 14px;font:11px monospace;color:#7dd3fc'><summary style='cursor:pointer'>📊 View Live petalTongue v1.7.0 Grammar-of-Graphics SVG for /{s}</summary><div style='margin-top:6px;max-width:680px'>{petal_svg}</div></details>",
         s = esc(slug), fl = fossil_lines
     );
@@ -93,7 +91,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>{}</title><meta name='description' content='{}'>{json_ld}<link rel='stylesheet' href='/static/css/senses-redox.css?v=13'><style>{styles}</style></head>\
-<body><div class='sn-angle'>∠</div><aside class='sn-left'><a href='/senses'>HUD</a><a href='/sporeprint'>spore</a><a href='/detroit'>detroit</a><a href='/nestgate'>nest</a><a href='/globe'>π</a></aside>{ribbon}{body_inner}{extra_chiasm}</body></html>",
+<body><div class='sn-angle'>∠</div><aside class='sn-left'><a href='https://hud.primals.eco/senses'>HUD</a><a href='https://sporeprint.primals.eco/'>spore</a><a href='https://detroit.primals.eco/'>detroit</a><a href='https://nestgate.io/' rel='noopener'>nest</a></aside>{ribbon}{body_inner}{extra_chiasm}</body></html>",
         esc(&title), esc(&desc)
     ))
 }
