@@ -69,7 +69,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>{}</title>{seo}{json_ld}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=71'><style>{styles}</style></head>\
-<body>{THRU}{body_inner}<script src='/static/js/redox/shadow-cast.js?v=71'></script></body></html>",
+<body>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/epitope-sort.js?v=72'></script><script src='/static/js/redox/cogen-facets.js?v=72'></script><script src='/static/js/redox/shadow-cast.js?v=72'></script></body></html>",
         esc(&title)
     ))
 }

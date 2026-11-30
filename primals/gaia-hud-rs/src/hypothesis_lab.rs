@@ -57,3 +57,7 @@ pub fn json(repo: &Path) -> String {
         probes.join(",")
     )
 }
+
+pub fn cogen_self() -> String {
+    "{\"ok\":true,\"organ\":\"cogen\",\"how\":\"this is how we sort self\",\"law\":\"H(D|tense)<H(D|epitope)<H(D|alpha)\",\"self\":{\"is\":[\"hud\",\"h1\",\"claim\",\"nestgate\",\"me\",\"cogen\"],\"was\":[\"detroit\",\"spore\",\"clutch\",\"anderson\",\"wiki\",\"ltee\"],\"will\":[\"water\",\"maze\",\"membrane\"]},\"cogen\":\"https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION\"}".into()
+}
