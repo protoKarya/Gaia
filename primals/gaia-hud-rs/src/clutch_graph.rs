@@ -23,6 +23,8 @@ const NODES: &[(&str, &str, &str, &str, f64, f64)] = &[
     ("clutch", "CLUTCH", "institutional", "shared", 42.6890, -84.5431),
 ];
 
+pub fn node_n() -> usize { NODES.len() }
+
 const EDGES: &[(&str, &str, &str)] = &[
     ("capitol", "banks-llc", "money"),
     ("banks-llc", "dpsa", "money"),

@@ -46,6 +46,11 @@
       mount('sn-membrane-earth', window.GaiaMembraneEarth && window.GaiaMembraneEarth.mount);
       return;
     }
+    if (tab === 'hypothesis' || tab === 'h1' || tab === 'h0' || tab === 'validate' || tab === 'lab') {
+      stage.innerHTML = `<div id="sn-h1-lab"></div>`;
+      mount('sn-h1-lab', window.GaiaHypothesisLab && window.GaiaHypothesisLab.mount);
+      return;
+    }
     if (tab === 'resume') {
       document.documentElement.dataset.face = 'human';
       stage.innerHTML = `<div id="sn-resume-mount"></div>`;

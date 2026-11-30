@@ -50,6 +50,7 @@
     if (MAZE.includes(h)) return 'maze';
     if (CLUTCH.includes(h) || /\/clutch|\/detroit/.test(p)) return 'clutch';
     if (/^(mesh|footprint|tideglass|sign|wlan|gps)$/.test(h) || /\/(footprint|tideglass)/.test(p)) return 'mesh';
+    if (/^(hypothesis|h1|h0|validate|lab)$/.test(h)) return 'hypothesis';
     if (CV.includes(h) || /\/(resume|cv|hire)/.test(p)) return 'resume';
     if (h === 'membrane' || /\/(neural|neural-api)/.test(p)) return 'membrane';
     if (GATE.includes(h) || /\/(globe|sphere|earth|outer-face|desk|ide|pi|body|gate|tube)/.test(p)) return 'layers';
@@ -94,6 +95,5 @@
   }
 
   window.hudOne = { show, refresh, state: st };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
