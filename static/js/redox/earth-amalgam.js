@@ -1,7 +1,7 @@
 // redox/earth-amalgam.js — One Earth. Every GIS/globe/spore map feeds this Mercator. (<100L)
 (function () {
   if (window.GaiaEarthAmalgam) return;
-  function pin(id, lat, lon, col) { return { id: id, lat: lat, lon: lon, col: col || '#4ade80' }; }
+  function pin(id, lat, lon, col, href) { return { id: id, lat: lat, lon: lon, col: col || '#4ade80', href: href }; }
   function merge(list) {
     const B = window.__GaiaOuroBase; if (!B || !B.state) return;
     const have = {}; const out = [];
@@ -36,6 +36,18 @@
     }
     size(); window.addEventListener('resize', size);
     setInterval(size, 2000);
+    document.addEventListener('click', function (ev) {
+      const cv = document.getElementById('ob-circle-cv'); const B = window.__GaiaOuroBase;
+      if (!cv || !B || !B.projectGlobe || !cv.contains(ev.target)) return;
+      const r = cv.getBoundingClientRect(), px = (ev.clientX - r.left) * cv.width / r.width, py = (ev.clientY - r.top) * cv.height / r.height;
+      const cx = cv.width / 2, cy = cv.height / 2, R = cx * 0.92;
+      let best = null, bd = 22;
+      (B.state.gisPins || []).forEach(function (p) {
+        const q = B.projectGlobe(p.lat, p.lon, cx, cy, R); if (!q) return;
+        const d = Math.hypot(q.x - px, q.y - py); if (d < bd) { bd = d; best = p; }
+      });
+      if (best && best.href) location.href = best.href;
+    });
     Promise.all([
       fetch('/api/gis/cloud', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})),
       fetch('/static/atlas-earth.json').then((r) => r.ok ? r.json() : null).catch(() => null),

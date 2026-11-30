@@ -12,8 +12,9 @@ pub struct DocMeta {
     pub heading_count: usize,
 }
 
-fn inline_md(s: &str) -> String {
-    let mut out = esc(s).replace("(@/", "(/sporeprint/").replace(".md)", ")");
+fn inline_md(s: &str, fallback_title: &str) -> String {
+    let root = if fallback_title.contains("detroit") || fallback_title.contains("publicrecord") { "https://detroit.primals.eco/" } else { "/sporeprint/" };
+    let mut out = esc(s).replace("(@/", &format!("({root}")).replace(".md)", ")");
     while let (Some(a), Some(b)) = (out.find('`'), out.rfind('`')) {
         if a >= b { break; }
         let m = out[a + 1..].find('`').unwrap() + a + 1;
@@ -69,22 +70,22 @@ pub fn compile_zola_hugo_md(raw: &str, fallback_title: &str) -> DocMeta {
         if l.starts_with('|') && l.ends_with('|') {
             if l.contains("---") { continue; }
             if !in_tbl { html.push_str("<table class='zh-tbl'>"); in_tbl = true; }
-            let cols: Vec<String> = l.trim_matches('|').split('|').map(|c| format!("<td>{}</td>", inline_md(c.trim()))).collect();
+            let cols: Vec<String> = l.trim_matches('|').split('|').map(|c| format!("<td>{}</td>", inline_md(c.trim(), fallback_title))).collect();
             html.push_str(&format!("<tr>{}</tr>", cols.join("")));
             continue;
         } else if in_tbl { html.push_str("</table>"); in_tbl = false; }
         if let Some(h) = l.strip_prefix("# ") {
             if title.is_empty() { title = h.trim().to_string(); }
-            headings += 1; html.push_str(&format!("<h1>{}</h1>", inline_md(h)));
-        } else if let Some(h) = l.strip_prefix("## ") { headings += 1; html.push_str(&format!("<h2>{}</h2>", inline_md(h))); }
-        else if let Some(h) = l.strip_prefix("### ") { headings += 1; html.push_str(&format!("<h3>{}</h3>", inline_md(h))); }
+            headings += 1; html.push_str(&format!("<h1>{}</h1>", inline_md(h, fallback_title)));
+        } else if let Some(h) = l.strip_prefix("## ") { headings += 1; html.push_str(&format!("<h2>{}</h2>", inline_md(h, fallback_title))); }
+        else if let Some(h) = l.strip_prefix("### ") { headings += 1; html.push_str(&format!("<h3>{}</h3>", inline_md(h, fallback_title))); }
         else if let Some(li) = l.trim_start().strip_prefix("- ").or_else(|| l.trim_start().strip_prefix("* ")) {
             if !in_ul { html.push_str("<ul>"); in_ul = true; }
-            html.push_str(&format!("<li>{}</li>", inline_md(li)));
+            html.push_str(&format!("<li>{}</li>", inline_md(li, fallback_title)));
         } else {
             if in_ul { html.push_str("</ul>"); in_ul = false; }
-            if let Some(q) = l.strip_prefix("> ") { html.push_str(&format!("<blockquote>{}</blockquote>", inline_md(q))); }
-            else if !l.trim().is_empty() { html.push_str(&format!("<p>{}</p>", inline_md(l))); }
+            if let Some(q) = l.strip_prefix("> ") { html.push_str(&format!("<blockquote>{}</blockquote>", inline_md(q, fallback_title))); }
+            else if !l.trim().is_empty() { html.push_str(&format!("<p>{}</p>", inline_md(l, fallback_title))); }
         }
     }
     if in_ul { html.push_str("</ul>"); }

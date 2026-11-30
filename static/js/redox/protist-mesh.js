@@ -4,8 +4,9 @@
   let mesh = null;
   function pinsOf(m) {
     const out = [];
-    ((m.footprint && m.footprint.prints) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'outer' ? '#fde047' : p.kind === 'watering' ? '#22d3ee' : '#38bdf8' }); });
-    ((m.tideglass && m.tideglass.pins) || []).forEach(function (p) { out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#c084fc' }); });
+    ((m.footprint && m.footprint.prints) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'outer' ? '#fde047' : p.kind === 'watering' ? '#22d3ee' : '#38bdf8', href: p.href }); });
+    ((m.tideglass && m.tideglass.pins) || []).forEach(function (p) { out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#c084fc', href: p.href }); });
+    ((m.footprint && m.footprint.anchors) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'written' ? '#d4a574' : '#4ade80', href: p.href }); });
     return out;
   }
   function paintMerc(ctx, rect, project) {
@@ -46,7 +47,7 @@
     fetch('/api/museum', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (m) {
       const extra = (m.bestiary || []).filter(function (b) { return typeof b.lat === 'number'; }).map(function (b) {
         const col = b.kingdom === 'springs' ? '#fbbf24' : b.kingdom === 'gorilla' ? '#86efac' : b.kingdom === 'stand' ? '#d4a574' : b.kingdom === 'amoeba' ? '#c084fc' : '#4ade80';
-        return { id: b.id, lat: b.lat, lon: b.lon, col: col };
+        return { id: b.id, lat: b.lat, lon: b.lon, col: col, href: b.walk || b.href };
       });
       const amalgam = window.GaiaEarthAmalgam;
       if (amalgam && amalgam.merge && extra.length) amalgam.merge(extra);
