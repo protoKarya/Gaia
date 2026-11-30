@@ -351,6 +351,7 @@
     ctx.rect(rect.x, rect.y, rect.w, rect.h);
     ctx.clip();
     var liveMap = W.GaiaNoaaReality && W.GaiaNoaaReality.paintMerc(ctx, rect, projectMercator);
+    if (W.GaiaProtistMesh) W.GaiaProtistMesh.paintMerc(ctx, rect, projectMercator);
 
     // 1. Conformal Mercator Graticule (Meridians every 30°, Parallels at ±60°, ±45°, ±30°, ±15°, 0°)
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';

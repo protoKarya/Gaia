@@ -1,0 +1,49 @@
+// redox/protist-mesh.js — Enmesh footPrint + tideGlass + WAN/WLAN on NOAA GIS. Never iframe. (<100L)
+(function () {
+  if (window.GaiaProtistMesh) return;
+  let mesh = null;
+  function pinsOf(m) {
+    const out = [];
+    ((m.footprint && m.footprint.prints) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'watering' ? '#22d3ee' : '#38bdf8' }); });
+    ((m.tideglass && m.tideglass.pins) || []).forEach(function (p) { out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#c084fc' }); });
+    return out;
+  }
+  function paintMerc(ctx, rect, project) {
+    if (!mesh || !project) return false;
+    const prints = (mesh.footprint && mesh.footprint.prints) || [];
+    prints.forEach(function (p) {
+      if (!p.ring) return;
+      ctx.beginPath();
+      p.ring.forEach(function (ll, i) {
+        const q = project(ll[0], ll[1], rect);
+        if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.4;
+      ctx.fill(); ctx.stroke();
+    });
+    return true;
+  }
+  function mount(el) {
+    if (!el || !mesh) return;
+    const src = ((mesh.footprint && mesh.footprint.sources) || []).map(function (s) { return '<span class="sn-pill">' + s.name + '</span>'; }).join('');
+    const mods = ((mesh.tideglass && mesh.tideglass.modules) || []).map(function (s) { return '<span class="sn-pill">' + s.label + '</span>'; }).join('');
+    el.innerHTML = '<div class="sn-box" style="border-color:#38bdf8"><h3><span>⬡ SHARED SYSTEM · land-sign · gene-sign · WLAN private</span><span class="sn-pill">gossip · never iframe</span></h3>\
+      <div class="sn-kv">NOAA is Terra. footPrint draws the crust. tideGlass is the GPS signature. WLAN stays off the public map.</div>\
+      <div class="sn-kv"><b style="color:#38bdf8">footPrint WAN</b> ' + src + ' <a class="grx-vbtn" href="https://footprint.primals.eco/" target="_blank" rel="noopener">footPrint ↗</a></div>\
+      <div class="sn-kv"><b style="color:#c084fc">tideGlass SIGN</b> ' + mods + ' <a class="grx-vbtn" href="https://tideglass.primals.eco/" target="_blank" rel="noopener">tideGlass ↗</a></div>\
+      <div class="sn-kv" style="color:#94a3b8">WLAN · chromatic GIS · wifi radar · vis=lan · not painted</div></div>';
+  }
+  function apply(m) {
+    mesh = m;
+    const amalgam = window.GaiaEarthAmalgam;
+    if (amalgam && amalgam.merge) amalgam.merge(pinsOf(m));
+    const B = window.__GaiaOuroBase;
+    if (B && B.state && window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.kick) window.GaiaOuroborosHUD.kick();
+  }
+  function boot() {
+    fetch('/api/gis/mesh', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(apply).catch(function () {});
+  }
+  window.GaiaProtistMesh = { paintMerc, mount, pins: function () { return mesh ? pinsOf(mesh) : []; } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

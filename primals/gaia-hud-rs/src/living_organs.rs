@@ -25,8 +25,7 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
     }
     match raw_slug {
         "cv" | "hire" | "portfolio" | "resume" | "resume-short" | "one-page" | "resume-pdf" => "senses",
-        "research" | "research-engine" | "gonzalez" | "gonzales" | "ltee" | "lenski" | "anderson-lab" => "senses",
-        "chipmunk" => "senses",
+        "research" | "research-engine" | "gonzalez" | "gonzales" | "ltee" | "lenski" | "anderson-lab" | "footprint" | "tideglass" | "sign" | "wlan" | "chipmunk" => "senses",
         "eco" => "primals",
         "watering-hole" | "entrance" => "water",
         "library" => "alexandria",
@@ -43,10 +42,9 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         "neural" | "api" | "neural-api" => "senses",
         "observatory" | "dock" => "spacedock",
         "outer" | "klein-face" | "orrery" | "outer-face" => "senses",
-        "radar" | "wifi-radar" => "beacon-eyes",
         "tv" | "room" => "tv-face",
         "desk" | "desks" | "gaia-ide" | "ide" | "code" | "globe" | "sphere" | "earth" | "senses-globe" | "pi" | "body" | "gate" | "pi-body" | "pibody" | "tube" => "senses",
-        "chromatic" | "lan-map" => "chromatic-gis",
+        "chromatic" | "lan-map" | "wifi" | "wifi-radar" | "radar" => "senses",
         "bingo" | "trust" => "bingo-trust",
         "talos" | "minotaur" | "maze" | "labyrinth" | "bingo-maze" => "senses",
         "michigan-map" => "tuebor-map",

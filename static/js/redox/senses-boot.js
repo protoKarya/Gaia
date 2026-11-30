@@ -6,7 +6,7 @@
   const WATER = ['watering','water','pool','neutrino','neutron','pony'];
   const MAZE = ['maze','talos','minotaur','labyrinth','bingo','chase','tracer'];
   const CLUTCH = ['clutch','investigate','investigation','detroit','banks'];
-  const GIS = ['ouroboros','mercator','matrix','hubble','nadir','gps','map','sky','yellowstone','ynp','mammoth','bison','gis'];
+  const GIS = ['ouroboros','mercator','matrix','hubble','nadir','map','sky','yellowstone','ynp','mammoth','bison','gis'];
   const CV = ['resume','cv','hire','me'];
 
   function syncVisibility() {
@@ -49,6 +49,7 @@
     if (WATER.includes(h)) return 'watering';
     if (MAZE.includes(h)) return 'maze';
     if (CLUTCH.includes(h) || /\/clutch|\/detroit/.test(p)) return 'clutch';
+    if (/^(mesh|footprint|tideglass|sign|wlan|gps)$/.test(h) || /\/(footprint|tideglass)/.test(p)) return 'mesh';
     if (CV.includes(h) || /\/(resume|cv|hire)/.test(p)) return 'resume';
     if (h === 'membrane' || /\/(neural|neural-api)/.test(p)) return 'membrane';
     if (GATE.includes(h) || /\/(globe|sphere|earth|outer-face|desk|ide|pi|body|gate|tube)/.test(p)) return 'layers';

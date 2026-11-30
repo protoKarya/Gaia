@@ -9,6 +9,12 @@
     if (!stage) return;
     const d = data || {};
     const Vine = window.GaiaVineGossipDeck;
+    if (tab === 'mesh' || tab === 'footprint' || tab === 'tideglass' || tab === 'sign' || tab === 'wlan') {
+      stage.innerHTML = `<div id="sn-protist-mesh"></div><div id="sn-nest-layers"></div>`;
+      mount('sn-protist-mesh', window.GaiaProtistMesh && window.GaiaProtistMesh.mount);
+      mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
+      return;
+    }
     if (tab === 'clutch' || tab === 'investigate' || tab === 'detroit') {
       stage.innerHTML = `<div id="sn-nest-layers"></div>`;
       mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
