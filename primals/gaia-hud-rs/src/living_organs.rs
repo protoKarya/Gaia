@@ -15,6 +15,7 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         if host.starts_with("kevin.") { return "me"; }
         if host.starts_with("gallery.") || host.starts_with("art.") { return "paintings"; }
         if host.starts_with("library.") { return "alexandria"; }
+        if host.starts_with("clutch.") || host.starts_with("detroit.") { return "clutch"; }
         if host == "out.nestgate.io" { return "nestgate"; }
         if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") { return "nestgate"; }
         return "senses";
@@ -32,6 +33,7 @@ fn map_alias<'a>(host: &str, raw_slug: &'a str) -> &'a str {
         "digestion" | "tract" => "digestive-tract",
         "dykema" | "pac-archive" => "dykema-pac-archive",
         "self" => "gaia",
+        "clutch" | "investigate" | "investigation" => "clutch",
         "ghost" | "overlay" => "ghost-overlay",
         "games" | "gut-game" => "gut-games",
         "hypotheses" => "hypothesis",
