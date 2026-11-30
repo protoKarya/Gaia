@@ -55,6 +55,11 @@ const GLOSS: &[(&str, &str, &str)] = &[
     ("museum", "Halls open. Cards, bestiary, campus on Dewey shelves.", "/museum"),
     ("bestiary", "Living primals. Zoology of the mesh.", "/bestiary"),
     ("footPrint", "Land-sign on Terra. Inner local ⟂ outer WAN. Never iframe.", "/inner"),
+    ("archaea", "ecoPrimals. Rust core. The 15 primals.", "https://github.com/ecoPrimals"),
+    ("springs", "syntheticChemistry. The Springs.", "https://github.com/syntheticChemistry"),
+    ("amoeba", "protoKarya. Developer organisms.", "https://github.com/protoKarya"),
+    ("gorilla", "amicusContra. guerillaGorilla in action.", "https://github.com/amicusContra"),
+    ("stand", "defendDetroit. FIRST stand.", "https://github.com/defendDetroit"),
 ];
 
 pub fn json() -> String {

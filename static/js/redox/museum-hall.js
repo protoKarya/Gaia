@@ -19,8 +19,17 @@
     box(el, 'CARDS · ectoderm + system + campus', '#f472b6', `<nav class="sn-self-wide">${links}<a class="grx-vbtn" href="/paintings">365 gallery ↗</a></nav>`);
   }
   function beasts(el, d) {
-    const links = (d.bestiary || []).map((b) => chip(b.href + '#' + b.id, b.id + ' · ' + b.role, b.dewey)).join('');
-    box(el, 'BESTIARY · living primals', '#60a5fa', `<nav class="sn-self-wide">${links}</nav>`);
+    const kings = d.kingdoms || [];
+    const all = d.bestiary || [];
+    const rows = (kings.length ? kings : [{ id: 'archaea', org: 'ecoPrimals', hold: 'rust core', href: 'https://github.com/ecoPrimals' }]).map(function (k) {
+      const links = all.filter((b) => b.kingdom === k.id).map((b) => chip(b.href, b.id + ' · ' + b.role, b.dewey)).join('');
+      return `<section class="sn-self-wide"><b>${k.id}</b><a class="grx-vbtn" href="${k.href}">${k.org} ↗</a><span class="sn-pill">${k.hold}</span>${links}</section>`;
+    }).join('');
+    box(el, 'BESTIARY · kingdoms from commit activity', '#60a5fa', rows || '<div class="sn-kv">empty</div>');
+  }
+  function kings(el, d) {
+    const links = (d.kingdoms || []).map((k) => chip(k.href, k.org + ' · ' + k.hold, '500')).join('');
+    box(el, 'KINGDOMS · archaea ⟂ springs ⟂ amoeba ⟂ gorilla ⟂ FIRST stand', '#c084fc', `<nav class="sn-self-wide">${links}</nav>`);
   }
   function campus(el, d) {
     const links = (d.campus || []).map((p) => chip('/senses#mesh', p.label + ' ' + p.lat.toFixed(3) + '°', p.dewey)).join('');
@@ -44,6 +53,7 @@
     const focus = ((document.querySelector('main[data-hall]') || {}).dataset || {}).hall || 'all';
     const all = focus === 'all';
     keep('sn-halls', all || focus === 'museum', halls, d);
+    keep('sn-kings', all || focus === 'bestiary' || focus === 'museum', kings, d);
     keep('sn-cards', all || focus === 'cards', cards, d);
     keep('sn-bestiary', all || focus === 'bestiary', beasts, d);
     keep('sn-campus', all || focus === 'campus' || focus === 'inner', campus, d);
