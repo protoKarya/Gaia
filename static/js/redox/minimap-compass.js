@@ -26,7 +26,7 @@ html[data-face=gis] #hud-stage{max-height:16vh;overflow:auto}`;
     const head = card.querySelector('.ob-card-head strong');
     if (head) head.textContent = 'MINIMAP · COMPASS POST · data space';
     const badge = document.querySelector('#hud-ouroboros .ob-badge');
-    if (badge) badge.textContent = 'GLOBE + ORRERY = WORLD · map is minimap';
+    if (badge) badge.textContent = 'GLOBE OF EARTH + SOLAR SYSTEM · map is minimap';
   }
   function boot() {
     if (!document.getElementById('sn-minimap-css')) {

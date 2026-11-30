@@ -46,8 +46,10 @@
     return true;
   }
   function paintGlobe(ctx, cx, cy, R) {
-    const B = window.__GaiaOuroBase; if (!B || !B.projectOuroboros || !ctx) return false;
-    const P = function (lat, lon) { return B.projectOuroboros(lat, lon, cx, cy, R); };
+    const B = window.__GaiaOuroBase; if (!B || !ctx) return false;
+    const proj = B.projectGlobe || B.projectOuroboros;
+    if (!proj) return false;
+    const P = function (lat, lon) { return proj(lat, lon, cx, cy, R); };
     const t = Date.now() / 700;
     strokeTri(ctx, INNER, P, 'rgba(74,222,128,0.9)', false, t);
     strokeTri(ctx, OUTER, P, 'rgba(253,224,71,0.75)', true, -t);

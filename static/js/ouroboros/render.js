@@ -59,6 +59,13 @@
     var cx = Wc / 2, cy = Hc / 2;
     var R = Math.min(Wc, Hc) * 0.475;
     var innerR = R * 0.81;
+    var asGlobe = state.mode !== 'ouroboros';
+    var project = function (lat, lon) {
+      if (asGlobe && W.__GaiaOuroBase && W.__GaiaOuroBase.projectGlobe) {
+        return W.__GaiaOuroBase.projectGlobe(lat, lon, cx, cy, innerR);
+      }
+      return projectOuroboros(lat, lon, cx, cy, R);
+    };
 
     ctx.clearRect(0, 0, Wc, Hc);
 
@@ -100,7 +107,8 @@
       });
     }
 
-    // 3. 8 Body / Atmospheric Layer Concentric Circles + 8 Octant Meridians
+    // 3. Polar tissue + octants only in ouroboros cross-section. Dual Totality is the globe — 3D hoops live in nest-layers.
+    if (!asGlobe) {
     LAYERS.forEach(function (layer) {
       var lr = R * layer.rFrac;
       ctx.beginPath();
@@ -118,9 +126,10 @@
       ctx.lineWidth = 1;
       ctx.stroke();
     });
+    }
 
-    // 4. Real World Continents & Great Lakes Projected Inside the Ouroboros Cross-Section!
-    if (state.earth) {
+    // 4. Continents: NOAA already is the globe. Polar land only when NOAA is dark and we are in ouroboros mode.
+    if (state.earth && !liveEarth) {
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
@@ -132,31 +141,33 @@
         if (fill) ctx.fillStyle = fill;
         polys.forEach(function (flat) {
           ctx.beginPath();
+          var on = false;
           for (var i = 0; i < flat.length; i += 2) {
-            var lon = flat[i] / 100, lat = flat[i + 1] / 100;
-            var p = projectOuroboros(lat, lon, cx, cy, R);
-            if (i === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
+            var p = project(flat[i + 1] / 100, flat[i] / 100);
+            if (!p) { on = false; continue; }
+            if (!on) { ctx.moveTo(p.x, p.y); on = true; } else ctx.lineTo(p.x, p.y);
           }
           if (fill) ctx.fill();
           ctx.stroke();
         });
       };
-      drawPolySet(state.earth.land, 'rgba(74, 222, 128, 0.36)', liveEarth ? null : 'rgba(22, 101, 52, 0.18)', 0.9);
+      drawPolySet(state.earth.land, 'rgba(74, 222, 128, 0.36)', 'rgba(22, 101, 52, 0.18)', 0.9);
       if (state.earth.lakes) drawPolySet(state.earth.lakes, 'rgba(56, 189, 248, 0.45)', 'rgba(7, 16, 28, 0.75)', 0.7);
       ctx.restore();
     }
     if (W.GaiaTriLock) W.GaiaTriLock.paintGlobe(ctx, cx, cy, innerR);
     if (W.GaiaMercGlobe && W.GaiaMercGlobe.paintWorld) W.GaiaMercGlobe.paintWorld(ctx, cx, cy, R, sm, state);
 
-    // Equator (0°) dashed gold circle
+    // Equator: polar r-circle in ouroboros; geographic diameter across the NOAA globe in Dual Totality.
     ctx.save();
     ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.arc(cx, cy, innerR * 0.5, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.4)';
     ctx.lineWidth = 1;
-    ctx.stroke();
+    if (asGlobe) {
+      ctx.beginPath(); ctx.moveTo(cx - innerR, cy); ctx.lineTo(cx + innerR, cy); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(cx, cy, innerR * 0.5, 0, Math.PI * 2); ctx.stroke();
+    }
     ctx.restore();
 
     // 5. Synoptic Isobars & Jet-Stream Corridors inside Ouroboros
@@ -168,9 +179,11 @@
         if (!a || !b) return;
         var pts = greatCirclePoints(a, b, 24);
         ctx.beginPath();
-        pts.forEach(function (pt, idx) {
-          var p = projectOuroboros(pt.lat, pt.lon, cx, cy, R);
-          if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+        var on = false;
+        pts.forEach(function (pt) {
+          var p = project(pt.lat, pt.lon);
+          if (!p) { on = false; return; }
+          if (!on) { ctx.moveTo(p.x, p.y); on = true; } else ctx.lineTo(p.x, p.y);
         });
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
         ctx.lineWidth = 1.4;
@@ -178,28 +191,28 @@
 
         // Moving packet / wind parcel along jet stream
         var pIdx = Math.floor(((state.animPhase * 8) % 1) * pts.length);
-        var mPt = projectOuroboros(pts[pIdx].lat, pts[pIdx].lon, cx, cy, R);
+        var mPt = project(pts[pIdx].lat, pts[pIdx].lon);
+        if (mPt) {
         ctx.fillStyle = '#fde047';
         ctx.beginPath();
         ctx.arc(mPt.x, mPt.y, 2.2, 0, Math.PI * 2);
         ctx.fill();
+        }
       });
       ctx.restore();
     }
 
-    // 6. Orthogonal Selected Dot Crosshairs (Radial r_layer ⟂ Angular θ_lon)
+    // 6. Polar r ⟂ θ crosshairs only in ouroboros mode (they flatten the globe).
     var sel = FLEET_CLOUDS[state.selectedIdx];
-    if (sel) {
+    if (sel && !asGlobe) {
       var sp = projectOuroboros(sel.lat, sel.lon, cx, cy, R);
       ctx.save();
       ctx.setLineDash([3, 3]);
       ctx.strokeStyle = '#4ade80';
       ctx.lineWidth = 1.3;
-      // Orthogonal Circle (constant r)
       ctx.beginPath();
       ctx.arc(cx, cy, sp.r, 0, Math.PI * 2);
       ctx.stroke();
-      // Orthogonal Ray (constant θ)
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(cx + Math.cos(sp.theta) * (R * 0.98), cy + Math.sin(sp.theta) * (R * 0.98));
@@ -209,7 +222,8 @@
 
     // 7. Fleet Cloud Station Dots & Pressure Rings
     FLEET_CLOUDS.forEach(function (st, idx) {
-      var p = projectOuroboros(st.lat, st.lon, cx, cy, R);
+      var p = project(st.lat, st.lon);
+      if (!p) return;
       var wx = computeStationWeather(st, ms);
       var isSel = idx === state.selectedIdx;
       var alt = solarAltitudeDeg(st.lat, st.lon, sm.sun);
@@ -298,7 +312,8 @@
     ctx.fill();
     ctx.restore();
 
-    // Sun & Moon hands on the Eternal Cron Rim
+    // Sun & Moon live on the 3D orrery in Dual Totality. Polar rim hands only in ouroboros mode.
+    if (!asGlobe) {
     var sx = cx + Math.cos(sunTheta) * (rimR - 10);
     var sy = cy + Math.sin(sunTheta) * (rimR - 10);
     ctx.beginPath();
@@ -316,11 +331,12 @@
     ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
     ctx.fillStyle = '#e2e8f0';
     ctx.fill();
+    }
 
-    // Null Plumb Center Dot (0.00 / +90°N)
+    // Dual Totality: GAIA NULL = molten core. Ouroboros: north plumb.
     ctx.beginPath();
-    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-    ctx.fillStyle = '#38bdf8';
+    ctx.arc(cx, cy, asGlobe ? 3 : 4, 0, Math.PI * 2);
+    ctx.fillStyle = asGlobe ? '#f472b6' : '#38bdf8';
     ctx.fill();
 
     var clkEl = D.getElementById('ob-cron-clock');

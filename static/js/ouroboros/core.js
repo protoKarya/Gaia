@@ -59,7 +59,7 @@
       '    <span class="ob-sub">Public VPS GIS inner · celestial outer · wheel zoom · drag pan · LAN private</span>',
       '  </div>',
       '  <div class="ob-controls">',
-      '    <button type="button" class="ob-btn active" data-mode="dual" title="Side-by-side Ouroboros Flat-Circle Cross-Section + Conformal Mercator Map + 8×8 Dot⊥Matrix">🐍⟂⊞ Dual Totality</button>',
+      '    <button type="button" class="ob-btn active" data-mode="dual" title="Globe of Earth + solar system. Mercator is the corner minimap. Nestgate corona is the face-on ecliptic.">🌍 Dual Totality</button>',
       '    <button type="button" class="ob-btn" data-mode="ouroboros" title="Full-scale Ouroboros Flat-Circle Cross-Section">🐍 Ouroboros Circle</button>',
       '    <button type="button" class="ob-btn" data-mode="mercator" title="Full-scale Conformal Mercator World & Fleet Meteorology Projection">⊞ Mercator Map</button>',
       '    <button type="button" class="ob-btn" data-mode="matrix" title="0D Dot Singularity orthogonal to 2D 8×8 Layer×Octant Matrix">·⟂⊞ Dot × Matrix</button>',
@@ -354,8 +354,12 @@
       var sy = (e.clientY - r.top) * (circleCv.height / r.height);
       var cx = circleCv.width / 2, cy = circleCv.height / 2, R = Math.min(cx, cy) - 8;
       var best = -1, bestD = 9999;
+      var earthR = R * 0.81;
       FLEET_CLOUDS.forEach(function (st, idx) {
-        var p = projectOuroboros(st.lat, st.lon, cx, cy, R);
+        var p = (state.mode !== 'ouroboros' && B.projectGlobe)
+          ? B.projectGlobe(st.lat, st.lon, cx, cy, earthR)
+          : projectOuroboros(st.lat, st.lon, cx, cy, R);
+        if (!p) return;
         var d = Math.hypot(p.x - sx, p.y - sy);
         if (d < bestD) { bestD = d; best = idx; }
       });

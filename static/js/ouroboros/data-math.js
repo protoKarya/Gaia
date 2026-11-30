@@ -347,6 +347,19 @@
     };
   }
 
+  // Dual Totality globe: orthographic from GOES nadir (matches NOAA full-disk). R = Earth limb radius. Back-face → null.
+  function nadirLon() {
+    var lon = (state && state.mercCenterLon) || -75;
+    return (lon < -110 || lon > 40) ? -137 : -75.2;
+  }
+  function projectGlobe(lat, lon, cx, cy, R) {
+    var φ = lat * DEG, λ = wrapLon(lon - nadirLon()) * DEG;
+    var cosc = Math.cos(φ) * Math.cos(λ);
+    if (cosc < -0.02) return null;
+    var x = R * Math.cos(φ) * Math.sin(λ), y = -R * Math.sin(φ);
+    return { x: cx + x, y: cy + y, z: cosc, r: Math.sqrt(x * x + y * y), theta: Math.atan2(x, -y) };
+  }
+
   function greatCirclePoints(a, b, steps) {
     var lat1 = a.lat * DEG, lon1 = a.lon * DEG;
     var lat2 = b.lat * DEG, lon2 = b.lon * DEG;
@@ -519,7 +532,8 @@
     googleStreetViewUrl: googleStreetViewUrl, exportGaiaKml: exportGaiaKml, clamp: clamp,
     wrapLon: wrapLon, latToMercNorm: latToMercNorm, mercNormToLat: mercNormToLat,
     projectMercator: projectMercator, unprojectMercator: unprojectMercator,
-    projectOuroboros: projectOuroboros, greatCirclePoints: greatCirclePoints, nowMs: nowMs,
+    projectOuroboros: projectOuroboros, projectGlobe: projectGlobe, nadirLon: nadirLon,
+    greatCirclePoints: greatCirclePoints, nowMs: nowMs,
     getSunMoon: getSunMoon, solarAltitudeDeg: solarAltitudeDeg, bandForAltitude: bandForAltitude,
     ensureAudio: ensureAudio, playSolarBand: playSolarBand, playSolarChord: playSolarChord,
     computeStationWeather: computeStationWeather, syncLiveMeteorology: syncLiveMeteorology

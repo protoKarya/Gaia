@@ -7,17 +7,13 @@
   }
   function paint(ctx, cx, cy, tR, span) {
     if (!ctx) return;
-    const outer = Math.max(tR + 8, span * 0.38);
+    const outer = Math.max(tR + 8, span * 0.38), INC = 0.58, τ = Math.PI * 2;
     rings().forEach(function (layer) {
       const r = tR + (layer.n / 8) * (outer - tR);
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = layer.color; ctx.globalAlpha = 0.42; ctx.lineWidth = layer.n === 4 ? 2.4 : 1.3; ctx.stroke();
-      ctx.globalAlpha = 0.85; ctx.font = 'bold 8px ui-monospace, monospace'; ctx.fillStyle = layer.color;
-      ctx.fillText('L' + layer.n + ' ' + layer.id, cx + r * 0.72, cy - 4 - layer.n);
+      ctx.beginPath(); ctx.ellipse(cx, cy, r, r * INC, 0, 0, τ);
+      ctx.strokeStyle = layer.color; ctx.globalAlpha = 0.38; ctx.lineWidth = layer.n === 4 ? 2.2 : 1.1; ctx.stroke();
     });
     ctx.globalAlpha = 1;
-    ctx.font = 'bold 9px ui-monospace, monospace'; ctx.fillStyle = '#f87171';
-    ctx.fillText('clutch nested · guts L4', cx - 54, cy + outer * 0.22);
   }
   function mount(el) {
     if (!el) return;

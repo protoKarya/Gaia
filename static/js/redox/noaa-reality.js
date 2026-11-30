@@ -29,7 +29,15 @@
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
     const s = R * 2.02;
     ctx.drawImage(im, cx - s / 2, cy - s / 2, s, s);
+    const g = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.22, R * 0.12, cx, cy, R);
+    g.addColorStop(0, 'rgba(255,255,255,0.10)');
+    g.addColorStop(0.52, 'rgba(0,0,0,0)');
+    g.addColorStop(0.82, 'rgba(0,0,8,0.22)');
+    g.addColorStop(1, 'rgba(0,0,8,0.72)');
+    ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
     ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(253,224,71,0.9)'; ctx.lineWidth = 2.4; ctx.stroke();
     return true;
   }
   function paintMerc(ctx, rect, project) {
