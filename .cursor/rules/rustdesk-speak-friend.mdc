@@ -22,8 +22,12 @@ Permanent password is the gate name in lowercase — same as SSH. Do not store n
 
 ## When adding a gate
 
-1. Install RustDesk
-2. Copy `data/zk-public/rustdesk-client.toml` onto that gate
-3. Enable LAN discovery + direct 21118
-4. `rustdesk --password <gatename-lowercase>`
-5. Never dump homestead faces. Never dump the VPS private key.
+Drink protoKarya/amoeba, never vanilla RustDesk. Same pin on every gate.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/protoKarya/amoeba/master/plasmid/drink.sh | sh
+```
+
+Windows: `irm https://raw.githubusercontent.com/protoKarya/amoeba/master/plasmid/drink.ps1 | iex`
+
+Never dump homestead faces. Never dump the VPS private key.
