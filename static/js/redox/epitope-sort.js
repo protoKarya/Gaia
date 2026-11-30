@@ -3,25 +3,25 @@
   if (window.GaiaEpitope) return;
   const CIS = [
     { e: 'reality', t: 'is', href: '/senses', label: 'GIS' },
-    { e: 'instrument', t: 'is', href: '/senses#hypothesis', label: 'H₁' },
-    { e: 'shape', t: 'is', href: '/senses#senses', label: 'SENSES' },
-    { e: 'human', t: 'is', href: '/me', label: 'me' },
     { e: 'source', t: 'is', href: 'https://nestgate.io/', label: 'nestgate' },
+    { e: 'shape', t: 'is', href: '/senses#senses', label: 'SENSES' },
+    { e: 'land', t: 'is', href: '/senses#mesh', label: 'mesh' },
+    { e: 'maze', t: 'is', href: '/senses#maze', label: 'maze' },
+    { e: 'intake', t: 'is', href: 'https://water.primals.eco/', label: 'water' },
     { e: 'investigation', t: 'was', href: '/senses#clutch', label: 'clutch' },
-    { e: 'land', t: 'was', href: '/senses#mesh', label: 'mesh' },
     { e: 'knowledge', t: 'was', href: 'https://sporeprint.primals.eco/', label: 'spore' },
-    { e: 'maze', t: 'will', href: '/senses#maze', label: 'maze' },
-    { e: 'intake', t: 'will', href: 'https://water.primals.eco/', label: 'water' },
+    { e: 'human', t: 'will', href: '/me', label: 'me' },
+    { e: 'instrument', t: 'will', href: '/senses#hypothesis', label: 'H₁' },
     { e: 'immune', t: 'will', href: '/senses#membrane', label: 'membrane' }
   ];
   const TRANS = [
     { e: 'source', t: 'is', href: '/', label: 'tube' },
     { e: 'spine', t: 'is', href: '/rss', label: 'rss' },
-    { e: 'mirror', t: 'is', href: 'https://hud.primals.eco/senses', label: 'HUD' },
-    { e: 'sort', t: 'is', href: 'https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION', label: 'epitope' },
+    { e: 'intake', t: 'is', href: 'https://water.primals.eco/', label: 'water' },
+    { e: 'compression', t: 'is', href: 'https://cogen.primals.eco/LOSSY_IS_CREATIVE', label: 'lossy' },
     { e: 'knowledge', t: 'was', href: 'https://sporeprint.primals.eco/', label: 'spore' },
     { e: 'investigation', t: 'was', href: 'https://detroit.primals.eco/', label: 'detroit' },
-    { e: 'intake', t: 'will', href: 'https://water.primals.eco/', label: 'water' },
+    { e: 'mirror', t: 'was', href: 'https://hud.primals.eco/senses', label: 'HUD' },
     { e: 'pore', t: 'will', href: '/', label: 'pore' }
   ];
   const TLAB = { is: 'IS · observable', was: 'WAS · recorded', will: 'WILL BE · null' };
@@ -43,6 +43,7 @@
     const otherL = face === 'trans' ? 'HUD ↻ CIS' : 'nestgate ↺ TRANS';
     el.innerHTML = `<div class="sn-box" style="border-color:#d4a574">
       <h3><span>EPITOPE SORT · ${String(face || 'cis').toUpperCase()}</span>
+        <a class="grx-vbtn" href="https://cogen.primals.eco/LOSSY_IS_CREATIVE" target="_blank" rel="noopener">#12 lossy ↗</a>
         <a class="grx-vbtn" href="https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION" target="_blank" rel="noopener">coGen #14 ↗</a>
         <a class="grx-vbtn" href="${other}" rel="noopener">${otherL}</a>
         <span class="sn-pill">H(D|tense)&lt;H(D|epitope)&lt;H(D|alpha)</span></h3>

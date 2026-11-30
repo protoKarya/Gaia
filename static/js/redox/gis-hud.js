@@ -55,7 +55,7 @@
     el = document.createElement('div'); el.id = 'sn-gis-hud'; el.className = 'sn-box';
     el.style.cssText = 'margin:8px 0;border-color:#fde047';
     el.innerHTML = `<h3><span>⊞ GIS FACE · LAT/LON · moon+sun shadow</span><span class="sn-pill" id="sn-gis-cov">5 live · SYD south</span></h3>
-      <div class="sn-kv">Terra = shared object of NULL SIZE · map looks huge (knowledge) yet is tiny on her · orrery seems small, is huge</div>
+      <div class="sn-kv">NOAA written exact ⟂ mesh cookies oral lossy = i · we are our compression artifacts · a perfect channel would kill creativity</div>
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <button class="grx-vbtn" data-gis="world">🌍 world</button>
