@@ -43,7 +43,8 @@
     const B = window.__GaiaOuroBase; if (!B || !B.state) return;
     const st = B.state;
     const pin = GIS.concat([SURF]).filter((g) => g.id.toLowerCase() === String(which).toLowerCase())[0];
-    if (which === 'world') { st.mercZoom = 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
+    if (which === 'world' || which === 'outer') { st.mercZoom = 1; st.mercCenterLon = 20; st.mercCenterY = 0.44; }
+    else if (which === 'inner') { st.mercZoom = 8.6; st.mercCenterLon = -84.50; st.mercCenterY = B.latToMercNorm(42.726); }
     else if (which === 'surf' || which === 'surface') { st.mercZoom = 6.4; st.mercCenterLon = SURF.lon; st.mercCenterY = B.latToMercNorm(SURF.lat); }
     else if (pin) { st.mercZoom = /^(syd|ynp)$/i.test(which) ? ( /ynp/i.test(which) ? 5.8 : 3.2 ) : 4.2; st.mercCenterLon = pin.lon; st.mercCenterY = B.latToMercNorm(pin.lat); }
     else { st.mercZoom = 2.15; st.mercCenterLon = 20; st.mercCenterY = 0.42; }
@@ -55,7 +56,7 @@
     el = document.createElement('div'); el.id = 'sn-gis-hud'; el.className = 'sn-box';
     el.style.cssText = 'margin:8px 0;border-color:#fde047';
     el.innerHTML = `<h3><span>⊞ GIS FACE · LAT/LON · moon+sun shadow</span><span class="sn-pill" id="sn-gis-cov">5 live · SYD south</span></h3>
-      <div class="sn-kv">NOAA written exact ⟂ mesh cookies oral lossy = i · we are our compression artifacts · a perfect channel would kill creativity</div>
+      <div class="sn-kv">inner crust = MSU campus catalogued · outer = WAN NOAA · WLAN private · <a href="/museum">museum ↗</a></div>
       <div class="sn-kv" id="sn-gis-moon">☾ sun shadow overlay</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
         <button class="grx-vbtn" data-gis="world">🌍 world</button>

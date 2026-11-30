@@ -4,7 +4,7 @@
   let mesh = null;
   function pinsOf(m) {
     const out = [];
-    ((m.footprint && m.footprint.prints) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'watering' ? '#22d3ee' : '#38bdf8' }); });
+    ((m.footprint && m.footprint.prints) || []).forEach(function (p) { if (typeof p.lat === 'number') out.push({ id: p.id, lat: p.lat, lon: p.lon, col: p.kind === 'outer' ? '#fde047' : p.kind === 'watering' ? '#22d3ee' : '#38bdf8' }); });
     ((m.tideglass && m.tideglass.pins) || []).forEach(function (p) { out.push({ id: p.id, lat: p.lat, lon: p.lon, col: '#c084fc' }); });
     return out;
   }
@@ -29,8 +29,8 @@
     const src = ((mesh.footprint && mesh.footprint.sources) || []).map(function (s) { return '<span class="sn-pill">' + s.name + '</span>'; }).join('');
     const mods = ((mesh.tideglass && mesh.tideglass.modules) || []).map(function (s) { return '<span class="sn-pill">' + s.label + '</span>'; }).join('');
     el.innerHTML = '<div class="sn-box" style="border-color:#38bdf8"><h3><span>⬡ SHARED SYSTEM · land-sign · gene-sign · WLAN private</span><span class="sn-pill">gossip · never iframe</span></h3>\
-      <div class="sn-kv">NOAA is Terra. footPrint draws the crust. tideGlass is the GPS signature. WLAN stays off the public map.</div>\
-      <div class="sn-kv"><b style="color:#38bdf8">footPrint WAN</b> ' + src + ' <a class="grx-vbtn" href="https://footprint.primals.eco/" target="_blank" rel="noopener">footPrint ↗</a></div>\
+      <div class="sn-kv">inner = local crust + public MSU campus. outer = WAN NOAA + VPS. WLAN stays off the public map.</div>\
+      <div class="sn-kv"><b style="color:#38bdf8">INNER</b> <a class="grx-vbtn" href="/inner">museum inner ↗</a> <b style="color:#fde047">OUTER</b> <a class="grx-vbtn" href="/outer">museum outer ↗</a> ' + src + '</div>\
       <div class="sn-kv"><b style="color:#c084fc">tideGlass SIGN</b> ' + mods + ' <a class="grx-vbtn" href="https://tideglass.primals.eco/" target="_blank" rel="noopener">tideGlass ↗</a></div>\
       <div class="sn-kv" style="color:#94a3b8">WLAN · chromatic GIS · wifi radar · vis=lan · not painted</div></div>';
   }

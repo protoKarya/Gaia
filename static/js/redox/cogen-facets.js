@@ -11,7 +11,8 @@
     ['anderson', 'https://anderson.primals.eco/', 'written'], ['wiki', 'https://wiki.primals.eco/', 'written'],
     ['ltee', 'https://ltee.primals.eco/', 'written'], ['gorilla', 'https://gorilla.primals.eco/', 'written'],
     ['alexandria', 'https://hud.primals.eco/alexandria', 'written'], ['glossary', 'https://hud.primals.eco/glossary', 'written'],
-    ['index', 'https://hud.primals.eco/catalog', 'written'],
+    ['index', 'https://hud.primals.eco/catalog', 'written'], ['museum', 'https://hud.primals.eco/museum', 'written'],
+    ['bestiary', 'https://hud.primals.eco/bestiary', 'written'], ['cards', 'https://hud.primals.eco/cards', 'written'],
     ['me', 'https://kevin.primals.eco/', 'i'], ['H₁', 'https://hud.primals.eco/senses#hypothesis', 'i'],
     ['claim', 'https://hypothesis.primals.eco/', 'i'], ['cogen', BASE + 'LOSSY_IS_CREATIVE', 'i'],
     ['membrane', 'https://hud.primals.eco/senses#membrane', 'i'], ['signal', 'https://signal.primals.eco/', 'i']

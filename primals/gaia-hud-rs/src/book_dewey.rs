@@ -4,30 +4,32 @@ use crate::living_shells::THRU;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const CLASS: &[(&str, &str, &str)] = &[
-    ("000", "Alexandria", "the book itself · glossary · index · wiki · librarian"),
+    ("000", "Alexandria", "the book itself · glossary · index · wiki · museum"),
     ("100", "Thought", "coGen · hypothesis · H₁ · membrane · null"),
     ("200", "Source", "nestgate · oral · RSS · water leak"),
     ("300", "Society", "detroit · clutch · gorilla · public record"),
     ("400", "Language", "epitope · petalTongue · LOSSY · tense"),
-    ("500", "Science", "spore · anderson · LTEE · NOAA residual"),
+    ("500", "Science", "spore · anderson · LTEE · campus · bestiary"),
     ("600", "Instrument", "HUD GIS · Dual Totality · mesh · maze"),
-    ("700", "Arts", "paintings · me · signal · 365"),
+    ("700", "Arts", "paintings · cards · me · signal"),
     ("800", "Telling", "whalefall · THE_TELLING · spore stories"),
-    ("900", "Place", "atlas · geodesic · lansing · wiki geo"),
+    ("900", "Place", "atlas · inner crust · outer WAN · lansing"),
 ];
 const FACE: &[(&str, &str, &str)] = &[
     ("000", "alexandria", "https://hud.primals.eco/alexandria"), ("000", "glossary", "https://hud.primals.eco/glossary"),
-    ("000", "index", "https://hud.primals.eco/catalog"), ("000", "wiki", "https://wiki.primals.eco/"),
+    ("000", "index", "https://hud.primals.eco/catalog"), ("000", "wiki", "https://wiki.primals.eco/"), ("000", "museum", "https://hud.primals.eco/museum"),
     ("100", "coGen", "https://cogen.primals.eco/LOSSY_IS_CREATIVE"), ("100", "H1", "https://hud.primals.eco/senses#hypothesis"),
     ("100", "claim", "https://hypothesis.primals.eco/"), ("100", "membrane", "https://hud.primals.eco/senses#membrane"),
     ("200", "nestgate", "https://nestgate.io/"), ("200", "water", "https://water.primals.eco/"), ("200", "rss", "https://nestgate.io/rss"),
     ("300", "detroit", "https://detroit.primals.eco/"), ("300", "clutch", "https://clutch.primals.eco/"), ("300", "gorilla", "https://gorilla.primals.eco/"),
     ("400", "epitope", "https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION"), ("400", "lossy", "https://cogen.primals.eco/LOSSY_IS_CREATIVE"),
     ("500", "spore", "https://sporeprint.primals.eco/"), ("500", "anderson", "https://anderson.primals.eco/"), ("500", "LTEE", "https://ltee.primals.eco/"),
+    ("500", "bestiary", "https://hud.primals.eco/bestiary"), ("500", "campus", "https://hud.primals.eco/campus"), ("700", "cards", "https://hud.primals.eco/cards"),
     ("600", "HUD", "https://hud.primals.eco/senses"), ("600", "mesh", "https://hud.primals.eco/senses#mesh"), ("600", "maze", "https://hud.primals.eco/senses#maze"),
     ("700", "me", "https://kevin.primals.eco/"), ("700", "paintings", "https://hud.primals.eco/paintings"), ("700", "signal", "https://signal.primals.eco/"),
     ("800", "telling", "https://cogen.primals.eco/THE_TELLING"), ("800", "whalefall", "https://cogen.primals.eco/WHALEFALL"),
     ("900", "atlas", "https://hud.primals.eco/atlas"), ("900", "lansing", "https://lansing.primals.eco/"),
+    ("900", "inner", "https://hud.primals.eco/inner"), ("900", "outer", "https://hud.primals.eco/outer"),
 ];
 const GLOSS: &[(&str, &str, &str)] = &[
     ("Alexandria", "The library. Walk Dewey out and back to here.", "/alexandria"),
@@ -48,6 +50,11 @@ const GLOSS: &[(&str, &str, &str)] = &[
     ("tense", "is / was / will-be. Maximal sort.", "https://cogen.primals.eco/EPITOPE_SORT_COMPRESSION"),
     ("THRU", "The nav that walks every long-form page.", "/catalog"),
     ("written", "Exact persistence. Public record. Bones.", "https://detroit.primals.eco/"),
+    ("inner", "Local crust. Public MSU campus. WLAN private. gardens/proto/footPrint.", "/inner"),
+    ("outer", "WAN GIS. NOAA. Public VPS. HUD mirror of the land-sign.", "/outer"),
+    ("museum", "Halls open. Cards, bestiary, campus on Dewey shelves.", "/museum"),
+    ("bestiary", "Living primals. Zoology of the mesh.", "/bestiary"),
+    ("footPrint", "Land-sign on Terra. Inner local ⟂ outer WAN. Never iframe.", "/inner"),
 ];
 
 pub fn json() -> String {

@@ -1,0 +1,54 @@
+// redox/museum-hall.js — Open halls. Cards · bestiary · campus. Inner ⟂ outer. (<100L)
+(function () {
+  if (window.GaiaMuseum) return;
+  const COL = { '000': '#fde047', '100': '#c084fc', '200': '#4ade80', '300': '#d4a574', '400': '#67e8f9', '500': '#60a5fa', '600': '#fb923c', '700': '#f472b6', '800': '#a3e635', '900': '#94a3b8' };
+  function chip(href, lab, n) {
+    const c = COL[n] || '#d4a574';
+    return `<a class="grx-vbtn" href="${href}" style="border-color:${c};color:${c}">${lab}<small> · ${n || ''}</small></a>`;
+  }
+  function box(el, title, col, body) {
+    if (!el) return;
+    el.innerHTML = `<div class="sn-box" style="border-color:${col}"><h3><span>${title}</span></h3>${body}</div>`;
+  }
+  function halls(el, d) {
+    const links = (d.halls || []).map((h) => chip(h.href, h.name, h.dewey)).join('');
+    box(el, 'HALLS · museums open', '#fde047', `<nav class="sn-self-wide">${links}</nav><div class="sn-kv">${d.paintings || 0} paintings · ${d.organs || 0} organs · ${((d.bestiary) || []).length} beasts · ${((d.campus) || []).length} campus pins</div>`);
+  }
+  function cards(el, d) {
+    const links = (d.cards || []).map((c) => chip(c.href, c.label, c.dewey)).join('');
+    box(el, 'CARDS · ectoderm + system + campus', '#f472b6', `<nav class="sn-self-wide">${links}<a class="grx-vbtn" href="/paintings">365 gallery ↗</a></nav>`);
+  }
+  function beasts(el, d) {
+    const links = (d.bestiary || []).map((b) => chip(b.href + '#' + b.id, b.id + ' · ' + b.role, b.dewey)).join('');
+    box(el, 'BESTIARY · living primals', '#60a5fa', `<nav class="sn-self-wide">${links}</nav>`);
+  }
+  function campus(el, d) {
+    const links = (d.campus || []).map((p) => chip('/senses#mesh', p.label + ' ' + p.lat.toFixed(3) + '°', p.dewey)).join('');
+    box(el, 'CAMPUS · MSU catalogued · not floating', '#67e8f9', `<div class="sn-kv">Inner GIS locks here. Public science only. WLAN never painted.</div><nav class="sn-self-wide">${links}<a class="grx-vbtn" href="/senses#mesh">lock inner GIS ↗</a></nav>`);
+  }
+  function prints(el, d) {
+    const f = d.footprint || {};
+    const inn = f.inner || {}; const out = f.outer || {};
+    box(el, 'FOOTPRINT · inner crust ⟂ outer WAN', '#38bdf8', `<nav class="sn-self-wide">\
+<a class="grx-vbtn" href="/inner">INNER · ${inn.role || 'local crust'}</a>\
+<a class="grx-vbtn" href="/outer">OUTER · ${out.role || 'WAN GIS'}</a>\
+<a class="grx-vbtn" href="/senses#mesh">GIS mesh ↗</a></nav>\
+<div class="sn-kv">inner lives ${inn.lives || 'local'} · outer lives ${out.lives || 'HUD'} · they gossip · never iframe</div>`);
+  }
+  function keep(id, yes, fn, d) {
+    const el = document.getElementById(id);
+    if (yes) fn(el, d); else if (el) el.remove();
+  }
+  async function boot() {
+    const d = await fetch('/api/museum', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({ halls: [], cards: [], bestiary: [], campus: [], footprint: {} }));
+    const focus = ((document.querySelector('main[data-hall]') || {}).dataset || {}).hall || 'all';
+    const all = focus === 'all';
+    keep('sn-halls', all || focus === 'museum', halls, d);
+    keep('sn-cards', all || focus === 'cards', cards, d);
+    keep('sn-bestiary', all || focus === 'bestiary', beasts, d);
+    keep('sn-campus', all || focus === 'campus' || focus === 'inner', campus, d);
+    keep('sn-print', all || focus === 'inner' || focus === 'outer', prints, d);
+  }
+  window.GaiaMuseum = { boot };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
