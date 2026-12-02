@@ -94,7 +94,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
                 "/static/js/redox/gis-hud.js",
                 "/static/js/redox/earth-amalgam.js",
                 "/static/js/redox/orrery-orbits.js",
-                "/static/js/redox/footprint-relief.js",
+                "/static/js/redox/footprint-relief.js", // footprint-inject
                 "/static/js/redox/city-geode.js",
                 "/static/js/redox/resume-phi.js",
                 "/static/js/redox/resume-trace.js",
