@@ -1,6 +1,6 @@
 // redox/amalgam-bus.js — unify window.Gaia* petals → one register (protein · <100L)
 (function () {
-  if (window.GaiaAmalgam && window.GaiaAmalgam.v >= 8) return;
+  if (window.GaiaAmalgam && window.GaiaAmalgam.v >= 11) return;
   const reg = Object.create(null);
   let totality = false;
   function register(id, api) {
@@ -13,9 +13,19 @@
     if (api.legacyGlobal && !window[api.legacyGlobal] && !totality) window[api.legacyGlobal] = api;
     return { ok: true, id: id };
   }
+  function bridgeHard() {
+    Object.keys(reg).forEach(function (id) {
+      const g = reg[id] && reg[id].legacyGlobal; if (!g) return;
+      try { try { delete window[g]; } catch (_) {}
+        Object.defineProperty(window, g, { configurable: true, enumerable: false,
+          get: function () { return reg[id]; }, set: function (v) { reg[id] = v; if (v) v.legacyGlobal = g; } });
+      } catch (_) {}
+    });
+  }
   function cutover(mode) {
     totality = mode === 'hard'; document.documentElement.dataset.amalgam = mode || 'meitou';
     document.documentElement.dataset.totality = totality ? 'hard' : 'dual';
+    if (totality) bridgeHard();
     return { ok: true, mode: mode || 'meitou', totality: totality };
   }
   function get(id) { return reg[id] || null; }
@@ -40,56 +50,24 @@
   function loadGut() {
     loadWave([R('vine-gossip-deck'), R('signal-atomic'), R('ectoderm-skin'), R('ectoderm-lightbox'), R('tube-renvois'), R('rain-surface'), R('guidestone-spectrum'), R('anderson-rebalance')]);
   }
-  function loadBody() {
-    loadWave([R('mobile-anchor'), R('mic-petaltongue-chipmunk'), R('io-bus')]);
-  }
+  function loadBody() { loadWave([R('mobile-anchor'), R('mic-petaltongue-chipmunk'), R('io-bus')]); }
   function loadWood() {
-    loadWave([
-      R('campfire-skin', 1), R('campfire-stories', 4), R('senses-shell'), R('desk-p-np', 1), R('nest-unify', 1),
-      R('peace-trefoil'), R('selective-perm'), R('pi-windows'), R('aperture-pair'), R('aperture-shannon'),
-      R('desk-book', 1), R('desk-knn'), R('kevin-desk'), R('kenshi-desk'), R('hud-head', 1),
-      R('epitope-sort', 1), R('footprint-live'), R('gis-vcad'), R('hibiscus'), R('history-atlas'),
-      R('layers-data', 1), R('nestgate-corona'), R('planet-water'), R('read-type', 1), R('reagent-mise'),
-      R('reedit'), R('street-town'), R('tetra-knn', 1), R('tube-feet'), R('core-wheel'),
-      R('bench-cicd', 1), R('cad-osint', 1)
-    ]);
+    'campfire-skin:1,campfire-stories:4,senses-shell,desk-p-np:1,nest-unify:1,peace-trefoil,selective-perm,pi-windows,aperture-pair,aperture-shannon,desk-book:1,desk-knn,kevin-desk,kenshi-desk,hud-head:1,epitope-sort:1,footprint-live,gis-vcad,hibiscus,history-atlas,layers-data:1,nestgate-corona,planet-water,read-type:1,reagent-mise,reedit,street-town,tetra-knn:1,tube-feet,core-wheel,bench-cicd:1,cad-osint:1'
+      .split(',').forEach(function (x) { const p = x.split(':'); ensure(R(p[0], p[1] ? +p[1] : 2)); });
   }
   function loadEmitted() {
-    const E = function (n) { return '/static/js/redox/emitted/' + n + '.js?v=2'; };
-    'nest-unify,ide-tri,litho-data,io-bus,mobile-anchor,mic-petaltongue,vine-gossip,signal-atomic,globe-live-feeds,chiasm-core,earth-amalgam,membrane-earth,layers-data,desk-p-np,desks-eyes,mesh-crosstalk,rain-surface,selective-perm,pi-windows,campfire'
-      .split(',').forEach(function (n) { ensure(E(n)); });
+    // Prefer RNA protein: one index loads every emitted petal (EMIT-manifest twin).
+    ensure('/static/js/redox/emitted/_all.js?v=5');
   }
   function absorb() {
-    const map = [
-      ['globe-live-feeds', 'GaiaGlobeLiveFeeds'], ['chiasm-core', 'GaiaChiasmCore'], ['senses-views', 'GaiaSensesViews'],
-      ['rr-cube', 'GaiaRrCube'], ['desk-p-np', 'GaiaDeskPNP'], ['campfire', 'GaiaCampfire'], ['campfire-skin', 'GaiaCampfireSkin'],
-      ['biomegate-heart', 'GaiaBiomeHeart'], ['outer-heart', 'GaiaOuterHeart'], ['nest-unify', 'GaiaNestUnify'], ['ide-tri', 'GaiaIdeTri'],
-      ['desks-eyes', 'GaiaDesksEyes'], ['mesh-crosstalk', 'GaiaMeshCrosstalk'], ['litho-data', 'GaiaLithoData'],
-      ['litho-table', 'GaiaLithoTable'], ['litho-desk', 'GaiaLithoDesk'], ['litho-rhythm', 'GaiaLithoRhythm'],
-      ['earth-amalgam', 'GaiaEarthAmalgam'], ['membrane-earth', 'GaiaMembraneEarth'], ['pi-senses', 'GaiaPiSenses'],
-      ['mercator-globe', 'GaiaMercGlobe'], ['hubble-nadir', 'GaiaHubbleNadir'], ['atlas-geodesic', 'GaiaAtlasGeodesic'],
-      ['at-home', 'GaiaAtHome'], ['minimap', 'GaiaMinimap'], ['vine-gossip', 'GaiaVineGossipDeck'],
-      ['signal-atomic', 'GaiaSignalAtomic'], ['ectoderm-skin', 'GaiaEctodermSkin'], ['ectoderm-lightbox', 'GaiaEctodermLightbox'],
-      ['tube-renvois', 'GaiaTubeRenvois'], ['rain-surface', 'GaiaRainSurface'], ['guidestone-spectrum', 'GaiaSpectrum'],
-      ['anderson-rebalance', 'GaiaAndersonRebalance'], ['mobile-anchor', 'GaiaMobileAnchor'],
-      ['mic-petaltongue', 'GaiaPetalMic'], ['io-bus', 'GaiaIO'], ['peace-trefoil', 'GaiaPeaceKnot'],
-      ['selective-perm', 'GaiaPerm'], ['pi-windows', 'GaiaPiWindows'], ['aperture-pair', 'GaiaAperturePair'],
-      ['aperture-shannon', 'GaiaAperture'], ['desk-book', 'GaiaDeskBook'], ['desk-knn', 'GaiaDeskKnn'],
-      ['kevin-desk', 'GaiaKevinDesk'], ['kenshi-desk', 'GaiaKenshiDesk'], ['hud-head', 'GaiaHudHead'],
-      ['epitope-sort', 'GaiaEpitope'], ['footprint-live', 'GaiaFootLive'], ['gis-vcad', 'GaiaVcad'],
-      ['hibiscus', 'GaiaHibiscus'], ['history-atlas', 'GaiaHistory'], ['layers-data', 'GaiaRedoxLayers'],
-      ['nestgate-corona', 'GaiaNestGateCorona'], ['planet-water', 'GaiaPlanetWater'], ['read-type', 'GaiaReadType'],
-      ['reagent-mise', 'GaiaReagents'], ['reedit', 'GaiaReedit'], ['street-town', 'GaiaStreet'],
-      ['tetra-knn', 'GaiaTetraKnn'], ['tube-feet', 'GaiaTubeFeet'], ['core-wheel', 'GaiaCoreWheel'],
-      ['bench-cicd', 'GaiaBenchCI'], ['cad-osint', 'GaiaCadOsint']
-    ];
-    map.forEach(function (row) {
-      const api = window[row[1]];
-      if (api && !reg[row[0]]) { api.legacyGlobal = api.legacyGlobal || row[1]; register(row[0], api); }
-    });
+    'globe-live-feeds:GaiaGlobeLiveFeeds,chiasm-core:GaiaChiasmCore,senses-views:GaiaSensesViews,rr-cube:GaiaRrCube,desk-p-np:GaiaDeskPNP,campfire:GaiaCampfire,campfire-skin:GaiaCampfireSkin,biomegate-heart:GaiaBiomeHeart,outer-heart:GaiaOuterHeart,neutrino-mesh-pass:GaiaNeutrinoPass,catch-release-drop:GaiaCatchRelease,nest-unify:GaiaNestUnify,ide-tri:GaiaIdeTri,desks-eyes:GaiaDesksEyes,mesh-crosstalk:GaiaMeshCrosstalk,litho-data:GaiaLithoData,litho-table:GaiaLithoTable,litho-desk:GaiaLithoDesk,litho-rhythm:GaiaLithoRhythm,earth-amalgam:GaiaEarthAmalgam,membrane-earth:GaiaMembraneEarth,pi-senses:GaiaPiSenses,mercator-globe:GaiaMercGlobe,hubble-nadir:GaiaHubbleNadir,atlas-geodesic:GaiaAtlasGeodesic,at-home:GaiaAtHome,minimap:GaiaMinimap,vine-gossip:GaiaVineGossipDeck,signal-atomic:GaiaSignalAtomic,ectoderm-skin:GaiaEctodermSkin,ectoderm-lightbox:GaiaEctodermLightbox,tube-renvois:GaiaTubeRenvois,rain-surface:GaiaRainSurface,guidestone-spectrum:GaiaSpectrum,anderson-rebalance:GaiaAndersonRebalance,mobile-anchor:GaiaMobileAnchor,mic-petaltongue:GaiaPetalMic,io-bus:GaiaIO,peace-trefoil:GaiaPeaceKnot,selective-perm:GaiaPerm,pi-windows:GaiaPiWindows,aperture-pair:GaiaAperturePair,aperture-shannon:GaiaAperture,desk-book:GaiaDeskBook,desk-knn:GaiaDeskKnn,kevin-desk:GaiaKevinDesk,kenshi-desk:GaiaKenshiDesk,hud-head:GaiaHudHead,epitope-sort:GaiaEpitope,footprint-live:GaiaFootLive,gis-vcad:GaiaVcad,hibiscus:GaiaHibiscus,history-atlas:GaiaHistory,layers-data:GaiaRedoxLayers,nestgate-corona:GaiaNestGateCorona,planet-water:GaiaPlanetWater,read-type:GaiaReadType,reagent-mise:GaiaReagents,reedit:GaiaReedit,street-town:GaiaStreet,tetra-knn:GaiaTetraKnn,tube-feet:GaiaTubeFeet,core-wheel:GaiaCoreWheel,bench-cicd:GaiaBenchCI,cad-osint:GaiaCadOsint'
+      .split(',').forEach(function (pair) {
+        const p = pair.split(':'), api = window[p[1]];
+        if (api && !reg[p[0]]) { api.legacyGlobal = api.legacyGlobal || p[1]; register(p[0], api); }
+      });
   }
   window.GaiaAmalgam = {
-    v: 8, register: register, get: get, mount: mount, list: list, ensure: ensure, loadWave: loadWave,
+    v: 11, register: register, get: get, mount: mount, list: list, ensure: ensure, loadWave: loadWave,
     loadEarth: loadEarth, loadDesk: loadDesk, loadGut: loadGut, loadBody: loadBody, loadWood: loadWood,
     loadEmitted: loadEmitted, cutover: cutover, absorb: absorb
   };

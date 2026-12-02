@@ -1,4 +1,4 @@
-//! neutrino.rs — shared trefoil on the VPS prism. Raw JSON. Any gate sees and posts.
+//! neutrino.rs — trefoil · WATER+SMTP+gate/agent/mesh pass. Raw JSON. (<100L)
 
 use crate::json_min::{esc, str_field};
 use std::io::Write;
@@ -7,16 +7,33 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 const MAX: usize = 4000;
 const CAP: u64 = 2_000_000;
-const CHANS: &[&str] = &["inbox", "wire", "notes", "pony", "pony-express"];
+const CHANS: &[&str] = &["inbox", "wire", "notes", "pony", "pony-express", "reedit"];
 
 fn chan(s: &str) -> Option<&'static str> {
     let t = s.trim().to_ascii_lowercase();
-    if matches!(t.as_str(), "watering" | "pool" | "hud" | "mail" | "smtp") { return Some("inbox"); }
+    if matches!(t.as_str(), "watering" | "pool" | "hud" | "mail" | "smtp" | "water") {
+        return Some("inbox");
+    }
+    if matches!(t.as_str(), "discuss" | "ask" | "giscus" | "thread" | "comment") {
+        return Some("reedit");
+    }
+    if matches!(t.as_str(), "mesh" | "agent" | "gate" | "pass" | "crosstalk") {
+        return Some("wire");
+    }
     CHANS.iter().copied().find(|c| *c == t)
 }
 
 fn redact(s: &str) -> String {
     s.replace("192.168.", "lan.").replace("10.13.37.", "lan.")
+}
+
+fn append(path: &Path, line: &str) {
+    if path.metadata().map(|m| m.len()).unwrap_or(0) > CAP {
+        return;
+    }
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+        let _ = f.write_all(line.as_bytes());
+    }
 }
 
 fn tail_json(repo: &Path, name: &str, n: usize) -> String {
@@ -31,7 +48,7 @@ pub fn get(repo: &Path) -> String {
     let wire = tail_json(repo, "wire", 24);
     let notes = tail_json(repo, "notes", 12);
     let pony = tail_json(repo, "pony", 16);
-    format!("{{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"share\":true,\"wake_sleep\":true,\"inbox\":[{inbox}],\"wire\":[{wire}],\"notes\":[{notes}],\"pony\":[{pony}]}}")
+    format!("{{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"share\":true,\"wake_sleep\":true,\"pass\":[\"gate\",\"agent\",\"mesh\",\"water\",\"smtp\"],\"inbox\":[{inbox}],\"wire\":[{wire}],\"notes\":[{notes}],\"pony\":[{pony}]}}")
 }
 
 pub fn post(repo: &Path, body: &str) -> String {
@@ -40,41 +57,41 @@ pub fn post(repo: &Path, body: &str) -> String {
         return "{\"ok\":false,\"error\":\"channel\"}".into();
     };
     let author = str_field(body, "author").unwrap_or_else(|| "unknown".into());
+    let title = str_field(body, "title").unwrap_or_default();
     let text = str_field(body, "body").unwrap_or_default();
+    let gate = str_field(body, "from_gate").or_else(|| str_field(body, "gate")).unwrap_or_else(|| "POLARIS".into());
+    let agent = str_field(body, "agent").unwrap_or_else(|| "hud-agent".into());
     if text.is_empty() || text.len() > MAX {
         return "{\"ok\":false,\"error\":\"body\"}".into();
     }
     let dir = repo.join("data/neutron");
     let _ = std::fs::create_dir_all(&dir);
+    let _ = std::fs::create_dir_all(repo.join("data/hands"));
+    let t = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    let line = format!(
+        "{{\"ts\":{t},\"author\":\"{}\",\"title\":\"{}\",\"body\":\"{}\",\"channel\":\"{name}\",\"from_gate\":\"{}\",\"agent\":\"{}\",\"via\":\"neutrino\"}}\n",
+        esc(&author), esc(&title), esc(&text), esc(&gate), esc(&agent)
+    );
     let path = dir.join(format!("{name}.jsonl"));
     if path.metadata().map(|m| m.len()).unwrap_or(0) > CAP {
         return "{\"ok\":false,\"error\":\"full\"}".into();
     }
-    let t = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
-    let line = format!(
-        "{{\"ts\":{t},\"author\":\"{}\",\"body\":\"{}\",\"channel\":\"{name}\",\"via\":\"prism\"}}\n",
-        esc(&author),
-        esc(&text)
-    );
-    match std::fs::OpenOptions::new().create(true).append(true).open(&path) {
-        Ok(mut f) => {
-            if f.write_all(line.as_bytes()).is_err() {
-                return "{\"ok\":false,\"error\":\"write\"}".into();
-            }
-        }
-        Err(_) => return "{\"ok\":false,\"error\":\"open\"}".into(),
+    append(&path, &line);
+    if name == "reedit" || name == "inbox" {
+        append(&dir.join("inbox.jsonl"), &line);
     }
-    if name == "inbox" {
-        let p = dir.join("pony.jsonl");
+    if matches!(name, "inbox" | "wire" | "pony") {
         let dual = format!(
-            "{{\"ts\":\"{t}\",\"author\":\"{}\",\"to\":\"all-gates\",\"body\":\"{}\",\"channel\":\"pony\"}}\n",
-            esc(&author), esc(&text)
+            "{{\"ts\":\"{t}\",\"author\":\"{}\",\"to\":\"all-gates\",\"body\":\"{}\",\"channel\":\"pony\",\"from_gate\":\"{}\",\"agent\":\"{}\"}}\n",
+            esc(&author), esc(&text), esc(&gate), esc(&agent)
         );
-        if p.metadata().map(|m| m.len()).unwrap_or(0) <= CAP {
-            if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&p) {
-                let _ = f.write_all(dual.as_bytes());
-            }
-        }
+        append(&dir.join("pony.jsonl"), &dual);
+        append(&dir.join("pony-express.jsonl"), &dual);
+        let mesh = format!(
+            "{{\"ts\":{t},\"from_gate\":\"{}\",\"agent\":\"{}\",\"to_gate\":\"all-gates\",\"topic\":\"water-pass\",\"msg\":\"{}\"}}\n",
+            esc(&gate), esc(&agent), esc(&text)
+        );
+        append(&repo.join("data/hands/mesh-crosstalk.jsonl"), &mesh);
     }
-    format!("{{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"channel\":\"{name}\",\"dual\":\"pony\"}}")
+    "{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"pass\":\"gate+agent+mesh+water\",\"dual\":\"pony+mesh\"}".into()
 }

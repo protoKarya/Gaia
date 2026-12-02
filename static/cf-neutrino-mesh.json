@@ -1,0 +1,22 @@
+{
+  "law": "WATER ↔ neutrino ↔ SMTP ↔ gate + agent + mesh message pass",
+  "stamp": "2026-12-02T21:00:00Z",
+  "ternary": "1 > .000 < 0",
+  "organs": {
+    "neutrino": "/api/neutron · /api/neutrino",
+    "smtp": "mail.primals.eco · gaia-neutrino-smtp :25/:587/:2525",
+    "mail": "/api/mail",
+    "pony": "/api/pony",
+    "mesh": "/api/mesh/crosstalk",
+    "water": "/api/watering-hole · #watering",
+    "outer": "/api/outer/ask · OUTER heart DOWN"
+  },
+  "pass": ["gate", "agent", "mesh", "water", "smtp"],
+  "flow": [
+    "HUD / ν PASS pour → neutrino + pony + mail + mesh",
+    "SMTP delivery → Maildir + pony-express + mesh-crosstalk",
+    "mesh crosstalk → dual inbox/pony/pony-express",
+    "WATER down LAN fan-out drinks the same beads"
+  ],
+  "hud": "/static/js/redox/neutrino-mesh-pass.js"
+}

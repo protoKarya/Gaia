@@ -8,8 +8,8 @@
     if (timer) clearInterval(timer);
     el.innerHTML = `
       <div class="sn-box">
-        <h3><span>🧭 INNER IDE ANCHOR (:3142 + /ide) ⇄ OUTER GITHUB &amp; CHROMATIC GIS / GPS</span>
-          <span style="display:flex;gap:6px"><a class="grx-vbtn active" href="/ide">i¹ /ide browser</a><a class="grx-vbtn" href="/anchor">i² /anchor mobile</a><a class="grx-vbtn" id="mc-i0" hidden href="http://127.0.0.1:3142/">i⁰ :3142 desktop</a></span>
+        <h3><span>🧭 LITHO ANCHOR (:3142 + desk-in-HUD) ⇄ OUTER GITHUB &amp; GIS / GPS</span>
+          <span style="display:flex;gap:6px"><a class="grx-vbtn active" href="/senses#desks">LITHO in HUD</a><a class="grx-vbtn" href="/ide">full litho</a><a class="grx-vbtn" href="/anchor">BODY eye</a><a class="grx-vbtn" id="mc-i0" hidden href="http://127.0.0.1:3142/">i⁰ :3142</a></span>
         </h3>
         <div id="mc-gis-svg"></div>
         <div id="mc-gates" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
@@ -18,7 +18,7 @@
         <div class="sn-box">
           <h3><span>💬 MEET IN THE MESH · Cross-Gate Agent Crosstalk</span><span id="mc-spore-pill" class="sn-pill">lithoSpore LP-01</span></h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-            <select id="mc-from" class="grx-vbtn"><option value="northGate">northGate (.147)</option><option value="eastGate">eastGate (.248)</option><option value="gaia-ide">gaia-ide (:3142)</option><option value="grapheneGate">grapheneGate (.202)</option></select>
+            <select id="mc-from" class="grx-vbtn"><option value="POLARIS">POLARIS (us)</option><option value="Willis">Willis OUTER</option><option value="eastGate">eastGate (.248)</option><option value="sporeGate">sporeGate (.132)</option><option value="northGate">northGate (.147)</option><option value="biomeGate">biomeGate INNER</option></select>
             <input id="mc-msg" placeholder="Post to mesh agents (tip: include @squirrel for AI synthesis)…" style="flex:1;min-width:180px;background:#050a14;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:5px 9px;font:11.5px monospace"/>
             <button id="mc-send" class="grx-vbtn active">Send ⇄</button>
           </div>
@@ -94,5 +94,7 @@
     });
     loadAll(); timer = setInterval(loadAll, 5000);
   }
-  window.GaiaMeshCrosstalk = { mount };
+  const api = { mount: mount, legacyGlobal: 'GaiaMeshCrosstalk', v: 2 };
+  window.GaiaMeshCrosstalk = api;
+  if (window.GaiaAmalgam && window.GaiaAmalgam.register) window.GaiaAmalgam.register('mesh-crosstalk', api);
 })();

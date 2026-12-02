@@ -128,6 +128,8 @@ SSH key (desk): `~/.ssh/id_ed25519_vps` · sporeGate LAN alias `sporegate`.
 | `TERNARY_1_000_0_2026-12-02.md` | `1 > .000 < 0` · returns 0 is FALSE |
 | `BIOMEGATE_POWERHOUSE_HEART_2026-12-02.md` | biomeGate heart · Node Atomic full render |
 | `WILLIS_OUTER_HEART_ENMESH_2026-12-02.md` | Willis OUTER heart · ask/ack DOWN · data backend later |
+| `WATER_DOWN_LAN_FANOUT_2026-12-02.md` | UP GitHub → DOWN water → LAN + POLARIS |
+| `NEUTRINO_SMTP_MESH_PASS_2026-12-02.md` | WATER ↔ neutrino ↔ SMTP ↔ gate/agent/mesh |
 | `OUTER_MEMBRANE_LARAVEL_RUST_2026-12-02.md` | Laravel Rust outer shelf |
 | `EXTERNAL_LARAVEL_RUST_PROFILE_2026-12-02.md` | Why Laravel Rust / lean-on |
 | `DUAL_IDE_ANCHOR_TRIAD_2026-12-02.md` | Dual IDE + triad |

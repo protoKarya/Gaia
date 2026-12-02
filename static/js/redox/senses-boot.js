@@ -56,7 +56,7 @@
   }
 
   function boot() {
-    ['amalgam-bus.js?v=8', 'chiasm-core.js?v=3', 'rr-cube.js?v=2', 'biomegate-heart.js?v=1', 'outer-heart.js?v=1', 'globe-live-feeds.js?v=2']
+    ['amalgam-bus.js?v=10', 'chiasm-core.js?v=3', 'rr-cube.js?v=2', 'biomegate-heart.js?v=1', 'outer-heart.js?v=1', 'neutrino-mesh-pass.js?v=1', 'globe-live-feeds.js?v=2']
       .forEach(function (n) { ensure('/static/js/redox/' + n); });
     if (window.GaiaAmalgam) {
       if (window.GaiaAmalgam.loadEarth) window.GaiaAmalgam.loadEarth();
@@ -64,9 +64,10 @@
       if (window.GaiaAmalgam.loadGut) window.GaiaAmalgam.loadGut();
       if (window.GaiaAmalgam.loadBody) window.GaiaAmalgam.loadBody();
       if (window.GaiaAmalgam.loadWood) window.GaiaAmalgam.loadWood();
-      if (window.GaiaAmalgam.loadEmitted) window.GaiaAmalgam.loadEmitted();
       if (window.GaiaAmalgam.absorb) window.GaiaAmalgam.absorb();
-      if (window.GaiaAmalgam.cutover) window.GaiaAmalgam.cutover('meitou');
+      // Prefer emitted RNA protein (upgrades hand petals via api.rna), then hard cutover.
+      if (window.GaiaAmalgam.loadEmitted) window.GaiaAmalgam.loadEmitted();
+      if (window.GaiaAmalgam.cutover) window.GaiaAmalgam.cutover('hard');
     }
     const tab = pickTab(); if (tab == null) return; st.tab = tab;
     document.addEventListener('click', function (ev) {
