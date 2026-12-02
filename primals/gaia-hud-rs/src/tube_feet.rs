@@ -13,6 +13,8 @@ const FEET: &[(&str, &str, &str, &str)] = &[
     ("https://protokarya.github.io/sporePrint/methodology/k-nome-programming/", "kantheosis UPPER", "sporePrint/content/methodology/_index.md", "https://protokarya.github.io/sporePrint/"),
     ("https://protokarya.github.io/sporePrint/methodology/knome-evolution/", "knome UPPER", "sporePrint/content/methodology/_index.md", "https://protokarya.github.io/sporePrint/"),
     ("https://protokarya.github.io/sporePrint/lab/living-systems/", "living-systems UPPER", "sporePrint/content/lab/living-systems.md", "https://protokarya.github.io/sporePrint/"),
+    ("https://protokarya.github.io/sporePrint/hypothesis/", "hypothesis UPPER", "sporePrint/content/hypothesis/_index.md", "https://protokarya.github.io/sporePrint/"),
+    ("https://protokarya.github.io/sporePrint/cogen/", "cogen UPPER", "sporePrint/content/cogen/_index.md", "https://protokarya.github.io/sporePrint/"),
     ("https://protokarya.github.io/sporePrint/pseudospore/", "pseudospore UPPER", "sporePrint/content/pseudospore/_index.md", "https://protokarya.github.io/sporePrint/"),
     ("https://thesis.primals.eco/", "thesis door", "sporePrint/content/thesis/_index.md", "https://sporeprint.primals.eco/"),
     ("https://hypothesis.primals.eco/", "hypothesis door", "sporePrint/content/hypothesis/_index.md", "https://sporeprint.primals.eco/"),
@@ -29,8 +31,8 @@ const FEET: &[(&str, &str, &str, &str)] = &[
 /// fail → live UPPER/HUD (404/502/521 · unpublished UPPER)
 const CATCH: &[(&str, &str, &str)] = &[
     ("https://protokarya.github.io/thesis/", "https://protokarya.github.io/sporePrint/thesis/", "https://hud.primals.eco/senses#hypothesis"),
-    ("https://protokarya.github.io/sporePrint/hypothesis/", "https://hypothesis.primals.eco/", "https://hud.primals.eco/senses#hypothesis"),
-    ("https://protokarya.github.io/sporePrint/cogen/", "https://cogen.primals.eco/", "https://hud.primals.eco/senses"),
+    ("https://protokarya.github.io/sporePrint/hypothesis/", "https://protokarya.github.io/sporePrint/hypothesis/", "https://hud.primals.eco/senses#hypothesis"),
+    ("https://protokarya.github.io/sporePrint/cogen/", "https://protokarya.github.io/sporePrint/cogen/", "https://hud.primals.eco/senses"),
     ("https://protokarya.github.io/sporePrint/kantheosis/", "https://protokarya.github.io/sporePrint/methodology/k-nome-programming/", "https://hud.primals.eco/senses"),
     ("https://thesis.primals.eco/", "https://protokarya.github.io/sporePrint/thesis/", "https://hud.primals.eco/senses"),
     ("https://hypothesis.primals.eco/", "https://hypothesis.primals.eco/", "https://hud.primals.eco/senses#hypothesis"),
