@@ -24,11 +24,11 @@ const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw �
 <a href='/ide' title='window pane'>⧉ pane</a></footer>";
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=76'></script>")).collect();
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=77'></script>")).collect();
     format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
-<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=76'></head>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=77'></head>\
 <body class='sn-pane sn-trefoil' data-pane='i' data-knot='trefoil'>{LEFT}{OBTUSE}\
 <header class='sn-top' data-stereo='D' title='TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY'>\
 <div class='sn-brand'><strong>{}</strong>{NAV}</div>\
@@ -94,7 +94,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
                 "/static/js/redox/gis-hud.js",
                 "/static/js/redox/earth-amalgam.js",
                 "/static/js/redox/orrery-orbits.js",
-                "/static/js/redox/footprint-relief.js", // footprint-inject v76-celestial
+                "/static/js/redox/footprint-relief.js", // footprint-inject v77-invert-inward
                 "/static/js/redox/city-geode.js",
                 "/static/js/redox/resume-phi.js",
                 "/static/js/redox/resume-trace.js",
