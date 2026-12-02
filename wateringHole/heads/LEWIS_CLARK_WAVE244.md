@@ -23,7 +23,7 @@
 | IP | (none listed) | 192.168.4.100 (inherited from blueGate) |
 | WiFi SSID | — | ApertureScience (5GHz, 802.11ax) |
 
-**Location:** House 2 (641 Samantha Ave) — South Pole, near Omada + Flint 2
+**Location:** House 2 (South Pole) — South Pole, near Omada + Flint 2
 
 ---
 

@@ -89,13 +89,13 @@ gates = []
 note = "Bridge mode ACTIVE (Jun 17 18:30). WiFi clients get 192.168.4.x from sporeGate DHCP. No more 10.0.7.x NAT."
 
 [sites.house1]
-address = "4422 Southgate Ave, Lansing MI 48910"
+address = "House 1 (Brain Side) 48910"
 description = "Corner lot, 1920 build. [ISP] fiber drop, CRS310, sporeGate router. PLANNED: [ISP] gateway + DS224+ moving to basement Aug 2."
 role = "primary_periplasm"
 planned_move = "Aug 2, 2026: [ISP] BGW320 + Synology DS224+ relocating from 1st floor to basement. Planned eth disruption window for troubleshooting + G29 validation. Post-move: all house1 infrastructure in basement ([ISP] gateway, CRS310, sporeGate) except WiFi/Eero on 1st floor."
 
 [sites.house2]
-address = "641 Samantha Ave, Lansing MI 48910"
+address = "House 2 (South Pole) 48910"
 description = "Adjacent west of House 1. 1920 build. Omada switch, compute towers."
 role = "compute_farm"
 link_to_house1 = "80m AOC (10G SFP+), ~20m physical distance (adjacent lots)"
@@ -120,7 +120,7 @@ note = "Flat /22 spans both houses via 10G AOC trunk. sporeGate (house1) is the 
 subnet = "192.168.5.0/24"
 gateway = "192.168.5.1"
 transport = "10g_aoc_80m"
-description = "House 2 (641 Samantha) compute farm — towers, NUCs via Omada switch"
+description = "House 2 (South Pole) compute farm — towers, NUCs via Omada switch"
 router = "marshGate (future, currently flat /22 via sporeGate)"
 switch = "Omada SFP+"
 gates = ["eastGate", "fieldGate"]

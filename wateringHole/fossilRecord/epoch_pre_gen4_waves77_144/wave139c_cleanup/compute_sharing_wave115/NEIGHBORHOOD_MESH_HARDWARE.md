@@ -2,11 +2,11 @@
 
 **Date**: 2026-06-17 | **Wave**: 115
 **Context**: Old Everett, Lansing MI. 1920s houses, first on the block.
-**Properties**: 4422 Southgate Ave (corner lot, House 1) + 641 Samantha Ave (adjacent west, House 2)
+**Properties**: House 1 (Brain Side) (corner lot, House 1) + House 2 (South Pole) (adjacent west, House 2)
 
 ---
 
-## Site Profile — 4422 Southgate / 641 Samantha
+## Site Profile — House 1 (Brain Side) / House 2 (South Pole)
 
 ```
                     N
@@ -94,7 +94,7 @@ but the AOC holds until then.
 
 ## Expansion Topology — Block Loop
 
-The block around 4422 Southgate / 641 Samantha forms a natural mesh ring:
+The block around House 1 (Brain Side) / House 2 (South Pole) forms a natural mesh ring:
 
 ```
            ~250m

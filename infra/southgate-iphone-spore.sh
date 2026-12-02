@@ -4,7 +4,7 @@
 # ═══════════════════════════════════════════════════════════
 #
 # southGate = iPhone XS, iOS 18.7.9, (586) 453-7233
-# Pinned to 4422 Southgate Ave — Kevin's house. THE LANDLINE.
+# Pinned to House 1 (Brain Side) — Kevin's house. THE LANDLINE.
 # Where northGate lives. Where eastGate runs. Where YOU are.
 #
 # The iPhone has NO ADB, NO SSH, NO root.
@@ -26,7 +26,7 @@
 #   IP: 192.168.4.148 (wired USB) or WiFi
 #   Role: HOME PHONE / LEFT EYE / LANDLINE
 #   MAC: varies (Apple randomizes WiFi MACs)
-#   House: 4422 Southgate Ave (North Pole / Polaris Basecamp)
+#   House: House 1 (Brain Side) (North Pole / Polaris Basecamp)
 # ═══════════════════════════════════════════════════════════
 
 set -e
@@ -39,7 +39,7 @@ GAIA_DATA="http://${GAIA_GATE}:8080"
 
 echo "╔══════════════════════════════════════════╗"
 echo "║  southGate iPhone Spore                   ║"
-echo "║  HOME PHONE at 4422 Southgate Ave         ║"
+echo "║  HOME PHONE at House 1 (Brain Side)         ║"
 echo "╚══════════════════════════════════════════╝"
 echo ""
 echo "  Gate URL: ${GAIA_URL}"
@@ -126,7 +126,7 @@ IDENTITY=$(cat << JSON
   "ios": "18.7.9",
   "phone": "(586) 453-7233",
   "role": "HOME_PHONE",
-  "house": "4422 Southgate Ave",
+  "house": "House 1 (Brain Side)",
   "alias": "North Pole Landline",
   "ip": "${SOUTH_IP}",
   "mac_policy": "randomized (Apple Privacy)",
@@ -182,7 +182,7 @@ echo "║  SPORE PLANTED                            ║"
 echo "╠══════════════════════════════════════════╣"
 echo "║  Gate:  southGate (iPhone XS)             ║"
 echo "║  Phone: (586) 453-7233                    ║"
-echo "║  House: 4422 Southgate Ave                ║"
+echo "║  House: House 1 (Brain Side)                ║"
 echo "║  Role:  HOME PHONE / LEFT EYE             ║"
 echo "║                                           ║"
 echo "║  To activate on iPhone:                   ║"
