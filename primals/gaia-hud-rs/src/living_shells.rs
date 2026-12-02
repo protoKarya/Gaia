@@ -17,18 +17,18 @@ const LEFT: &str = "<div class='sn-angle' title='₃₁ trefoil · acute'>₃₁
 const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div>\
 <div class='sn-ne' title='+90 = +i'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
 <aside class='sn-right' aria-label='sky right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button>\
-<button data-sky='aurora'>aurora</button><a href='/rss' title='GUT mouth'>rss</a><a href='https://water.primals.eco/'>water</a></aside>\
+<button data-sky='aurora'>aurora</button><a href='/rss' title='GUT mouth'>rss</a><a href='/water' title='watering hole'>water</a></aside>\
 <footer class='sn-bottom' data-stereo='A' aria-label='GUT tube · mouth→pore'>\
 <span class='sn-strand-tag'>GUT TUBE</span>\
-<a href='/senses#mesh'>mouth</a><a href='/senses#mesh'>pylorus</a><a href='/rss'>anus</a><a href='/senses#membrane'>pore</a>\
+<a href='/senses#mesh'>mouth</a><a href='/rss'>anus</a><a href='/senses#membrane'>pore</a>\
 <a href='/ide' title='window pane'>⧉ pane</a></footer>";
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=77'></script>")).collect();
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=78'></script>")).collect();
     format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
-<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=77'></head>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=78'></head>\
 <body class='sn-pane sn-trefoil' data-pane='i' data-knot='trefoil'>{LEFT}{OBTUSE}\
 <header class='sn-top' data-stereo='D' title='TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY'>\
 <div class='sn-brand'><strong>{}</strong>{NAV}</div>\
@@ -94,7 +94,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
                 "/static/js/redox/gis-hud.js",
                 "/static/js/redox/earth-amalgam.js",
                 "/static/js/redox/orrery-orbits.js",
-                "/static/js/redox/footprint-relief.js", // footprint-inject v77-invert-inward
+                "/static/js/redox/footprint-relief.js", // footprint-inject v78-purge-dead
                 "/static/js/redox/city-geode.js",
                 "/static/js/redox/resume-phi.js",
                 "/static/js/redox/resume-trace.js",
@@ -148,8 +148,8 @@ pub fn render_catch_release_shell() -> String {
     doc_wrap(
         "💧 Uncollapsed · GUT catch & release",
         "<style>#bg-super{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}.cr-wrap{position:relative;z-index:2;max-width:680px;margin:4vh auto 0;padding:20px;text-align:center}.cr-drop{width:22px;height:22px;margin:0 auto 12px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:radial-gradient(circle at 35% 35%,#a5f3fc,#2dd4bf 55%,#0284c7);box-shadow:0 0 28px #2dd4bf}.cr-panel{background:rgba(7,13,25,.8);backdrop-filter:blur(8px);border:1px solid rgba(45,212,191,.38);border-radius:16px;padding:20px}</style>",
-        "💧 GUT · CATCH &amp; RELEASE", "ψ → water.primals.eco",
-        "<canvas id='bg-super'></canvas><main class='cr-wrap'><div class='cr-drop'></div><section class='cr-panel'><div style='font-size:11px;letter-spacing:.14em;color:#5eead4'>GUT STRAND · CATCH &amp; RELEASE</div><h1 id='cr-title' style='font-size:24px;color:#ecfeff;margin:6px 0'>ψ(path) Uncollapsed Superposition</h1><p style='color:#94a3b8;font-size:12.5px'>Unmapped paths enter the GUT — condensing into <b>water.primals.eco</b>. Trefoil still holds.</p><div id='cr-metrics' style='margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px'>Sampling…</div><div style='display:flex;gap:8px;justify-content:center;flex-wrap:wrap'><a id='cr-splash-now' class='grx-vbtn active' href='https://water.primals.eco'>💧 Splash (<span id='cr-sec'>9</span>s)</a><button id='cr-hold-btn' class='grx-vbtn'>Hold</button><a class='grx-vbtn' href='/senses'>₃₁ Trefoil HUD</a><a class='grx-vbtn' href='/ide'>⧉ DESK</a></div><div id='cr-renvois' style='display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px'></div></section></main>",
+        "💧 GUT · CATCH &amp; RELEASE", "ψ → /water",
+        "<canvas id='bg-super'></canvas><main class='cr-wrap'><div class='cr-drop'></div><section class='cr-panel'><div style='font-size:11px;letter-spacing:.14em;color:#5eead4'>GUT STRAND · CATCH &amp; RELEASE</div><h1 id='cr-title' style='font-size:24px;color:#ecfeff;margin:6px 0'>ψ(path) Uncollapsed Superposition</h1><p style='color:#94a3b8;font-size:12.5px'>Unmapped paths enter the GUT — condensing into <b>/water</b>. Trefoil still holds.</p><div id='cr-metrics' style='margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px'>Sampling…</div><div style='display:flex;gap:8px;justify-content:center;flex-wrap:wrap'><a id='cr-splash-now' class='grx-vbtn active' href='/water'>💧 Splash (<span id='cr-sec'>9</span>s)</a><button id='cr-hold-btn' class='grx-vbtn'>Hold</button><a class='grx-vbtn' href='/senses'>₃₁ Trefoil HUD</a><a class='grx-vbtn' href='/ide'>⧉ DESK</a></div><div id='cr-renvois' style='display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px'></div></section></main>",
         &["/static/js/redox/catch-release-drop.js"],
     )
 }

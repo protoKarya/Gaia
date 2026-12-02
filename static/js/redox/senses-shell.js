@@ -7,9 +7,11 @@
     const d = data || {};
     const Vine = window.GaiaVineGossipDeck;
 
-    // wateringHole — poll ALL gates' work (alone is harder than learning from others)
-    if (tab === 'watering' || tab === 'hole' || tab === 'wateringhole' || tab === 'waterhole') {
-      stage.innerHTML = `<div id="sn-watering-mount"></div>`;
+    // ONE pool: northGate watering-pool (neutrino) ∪ eastGate wateringHole (pony+poll)
+    if (tab === 'watering' || tab === 'hole' || tab === 'wateringhole' || tab === 'waterhole' || tab === 'pool' || tab === 'neutrino' || tab === 'water') {
+      stage.innerHTML = `<div id="sn-water-mount"></div><div id="sn-watering-mount" style="margin-top:10px"></div>`;
+      const goPool = () => window.GaiaWateringPool && window.GaiaWateringPool.mount(document.getElementById('sn-water-mount'));
+      if (window.GaiaWateringPool) goPool(); else setTimeout(goPool, 160);
       if (window.GaiaWateringHole) window.GaiaWateringHole.mount(document.getElementById('sn-watering-mount'));
       return;
     }
@@ -20,7 +22,7 @@
           <h3><span>LITHO DESK · INSIDE THE HUD</span>
             <span style="display:flex;gap:6px;flex-wrap:wrap">
               <a class="grx-vbtn active" href="/ide">open full ↗</a>
-              <a class="grx-vbtn" href="https://nestgate.io/" target="_blank">GUT rhythm ↗</a>
+              <a class="grx-vbtn" href="/nestgate">GUT rhythm ↗</a>
               <a class="grx-vbtn" href="/senses#skunky">gossip</a>
             </span>
           </h3>
