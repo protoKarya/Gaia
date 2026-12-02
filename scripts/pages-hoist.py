@@ -36,8 +36,10 @@ MAX_FILE, MAX_TOTAL, MAX_FILES, MAX_DEPTH = 4 << 20, 96 << 20, 2000, 3
 PAGES_A = {"185.199.108.153", "185.199.109.153", "185.199.110.153", "185.199.111.153"}
 
 SITES = {
+    # ANCHOR_TRIAD: github.io/hud is a VISIT → free-float hud.primals.eco (pages-visit bounce).
+    # Senses Dual Totality + instruments live on the free-float Earth mouth, not as a second Pages origin.
     "hud": {"repo": "ecoPrimals/hud", "branch": "gh-pages", "domain": "hud.primals.eco",
-            "root": "senses.html", "also_as": ["senses.html"], "keep_old_root_as": "pane.html",
+            "root": "pages-visit.html", "also_as": ["index.html"], "keep_old_root_as": "pane.html",
             # a route the face reaches from a script rather than an anchor (the far eye: GATE + '/canvas')
             "gate_links": ["/canvas"]},
     "nestgate": {"repo": "ecoPrimals/nestgate.io", "branch": "main", "domain": "nestgate.io",

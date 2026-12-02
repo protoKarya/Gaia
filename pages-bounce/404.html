@@ -55,9 +55,10 @@ body{background:#010409;color:#8b949e;font-family:ui-monospace,'SF Mono','Cascad
 (function () {
   'use strict';
   var SITES = ['/hud/', '/nestgate.io/', '/sporePrint/'];   // the faces on this origin; '/' is the org's own root
-  var HOME = '/hud/';                                        // where the old HUD's root-absolute asks belong
+  var HOME = 'https://hud.primals.eco/';                    // Earth HUD is free-float — github.io/hud is a visit
   var HOUSE = 'https://primals.eco';                         // the house: the gate that still holds what Pages lacks
   var LEARNED = '/hud/thymus/asks.json';                     // what the thymus has already placed, and what is known open
+  // ANCHOR_TRIAD: D in · HUD out. Prefer free-float Earth over Pages /hud/ fossil.
   var MAX_PROBES = 12, HOPS = 2;
 
   var p = location.pathname, tail = location.search + location.hash;
