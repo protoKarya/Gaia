@@ -56,12 +56,17 @@
   }
 
   function boot() {
-    ['amalgam-bus.js?v=3', 'chiasm-core.js?v=3', 'rr-cube.js?v=2', 'desk-p-np.js?v=1', 'campfire-stories.js?v=3', 'biomegate-heart.js?v=1', 'globe-live-feeds.js?v=2']
+    ['amalgam-bus.js?v=8', 'chiasm-core.js?v=3', 'rr-cube.js?v=2', 'biomegate-heart.js?v=1', 'outer-heart.js?v=1', 'globe-live-feeds.js?v=2']
       .forEach(function (n) { ensure('/static/js/redox/' + n); });
     if (window.GaiaAmalgam) {
       if (window.GaiaAmalgam.loadEarth) window.GaiaAmalgam.loadEarth();
       if (window.GaiaAmalgam.loadDesk) window.GaiaAmalgam.loadDesk();
+      if (window.GaiaAmalgam.loadGut) window.GaiaAmalgam.loadGut();
+      if (window.GaiaAmalgam.loadBody) window.GaiaAmalgam.loadBody();
+      if (window.GaiaAmalgam.loadWood) window.GaiaAmalgam.loadWood();
+      if (window.GaiaAmalgam.loadEmitted) window.GaiaAmalgam.loadEmitted();
       if (window.GaiaAmalgam.absorb) window.GaiaAmalgam.absorb();
+      if (window.GaiaAmalgam.cutover) window.GaiaAmalgam.cutover('meitou');
     }
     const tab = pickTab(); if (tab == null) return; st.tab = tab;
     document.addEventListener('click', function (ev) {

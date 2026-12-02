@@ -3,18 +3,18 @@
 **Date:** 2026-12-02  
 **Law:** biomeGate is the **powerhouse heart** for the HUD. Full live render rides **NODE ATOMIC** when the heart seats.
 
-## LAN sniff (desk)
+## LAN sniff (desk) — RJ45 → MikroTik **LIVE**
 
 | Seat | Result |
 |------|--------|
-| Desk Ethernet | `192.168.4.147` (northGate) **UP** |
-| Desk Wi-Fi | `192.168.1.231` **UP** |
-| `192.168.4.3` biomeGate LAN | **timeout** from desk |
-| `10.13.37.3` WG | **timeout** (WG marked dissolved on desk SSH config) |
-| `192.168.4.248` eastGate | **timeout** |
-| Other 4.x | mostly unreachable — switch/path split |
+| Desk Ethernet 2 | **Up 2.5Gbps** · `192.168.4.147` + `.112` |
+| Desk Wi-Fi | `192.168.1.231` (POLARIS) |
+| `192.168.4.2` / `.3` | **MikroTik RouterOS (Tik)** · :22 :80 :8291 — **not** biomeGate |
+| `192.168.4.248` eastGate | **UP** · Gaia HUD :8095 |
+| `192.168.4.132` sporeGate | **UP** · also Wi-Fi `.184` |
+| biomeGate compute | **SEEKING** DHCP seat (not Tik) · Node Atomic when IP seats |
 
-Heart module still probes LAN → WG → proxy → WAN echo.
+Heart probes compute seats (not RouterOS HTML).
 
 ## HUD
 

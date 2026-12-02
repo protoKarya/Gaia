@@ -1,10 +1,12 @@
 // redox/biomegate-heart.js — biomeGate = POWERHOUSE heart · Node Atomic full render (<100L)
 (function () {
   if (window.GaiaBiomeHeart && window.GaiaBiomeHeart.v >= 1) return;
+  // NOTE: 192.168.4.2 / .3 are MikroTik RouterOS (Tik) — NOT the compute heart
   const SEATS = [
-    { id: 'LAN', url: 'http://192.168.4.3:8095/api/senses' },
+    { id: 'LAN8095', url: 'http://192.168.4.111:8095/api/senses' },
+    { id: 'LAN132', url: 'http://192.168.4.132:8095/api/senses' },
     { id: 'WG', url: 'http://10.13.37.3:8095/api/senses' },
-    { id: 'LAN8080', url: 'http://192.168.4.3:8080/api/senses' },
+    { id: 'east', url: 'http://192.168.4.248:8095/api/senses' },
     { id: 'proxy', url: '/api/senses?vantage=biomegate' }
   ];
   const CSS = `#biome-heart{margin:8px 0;padding:10px;border:1px solid #f08a2466;border-radius:12px;background:#0a0c10;color:#e0dcd6;font:11px/1.35 ui-monospace,monospace}

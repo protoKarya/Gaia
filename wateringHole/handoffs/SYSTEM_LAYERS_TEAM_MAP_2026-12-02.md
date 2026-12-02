@@ -126,6 +126,8 @@ SSH key (desk): `~/.ssh/id_ed25519_vps` · sporeGate LAN alias `sporegate`.
 | `DESK_P_NP_TOP_HANG_2026-12-02.md` | Desk UP TOP off P/NP · SW is −i not desk |
 | `CAMPFIRE_WIDE_BARS_2026-12-02.md` | Campfire = WIDE bars · not corner list |
 | `TERNARY_1_000_0_2026-12-02.md` | `1 > .000 < 0` · returns 0 is FALSE |
+| `BIOMEGATE_POWERHOUSE_HEART_2026-12-02.md` | biomeGate heart · Node Atomic full render |
+| `WILLIS_OUTER_HEART_ENMESH_2026-12-02.md` | Willis OUTER heart · ask/ack DOWN · data backend later |
 | `OUTER_MEMBRANE_LARAVEL_RUST_2026-12-02.md` | Laravel Rust outer shelf |
 | `EXTERNAL_LARAVEL_RUST_PROFILE_2026-12-02.md` | Why Laravel Rust / lean-on |
 | `DUAL_IDE_ANCHOR_TRIAD_2026-12-02.md` | Dual IDE + triad |
