@@ -2,7 +2,7 @@
 
 **Date**: 2026-06-17 | **Wave**: 115
 **Target Area**: Cavanaugh Rd (N) → Jolly Rd (S) → Cedar St (W) → Pennsylvania Ave (E)
-**Operator**: sporeGate team (4422 Southgate / 641 Samantha)
+**Operator**: sporeGate team (House 1 (Brain Side) / House 2 (South Pole))
 **Model**: Community-owned sovereign mesh — Lansing's first neighborhood-scale fabric
 
 ---
@@ -89,7 +89,7 @@ t   │                                                          │  v
 ### Layer 1: Backbone (High-Capacity Links)
 
 ```
-            [SUPERNODE: 4422 Southgate]
+            [SUPERNODE: House 1 (Brain Side)]
             [ISP] fiber → sporeGate → CRS310
                     │
         ┌───────────┼───────────┐
@@ -99,7 +99,7 @@ t   │                                                          │  v
    Cedar side   Jolly side   Penn side
 ```
 
-**Supernode** = your property (4422 Southgate, corner lot with [ISP] fiber).
+**Supernode** = your property (House 1 (Brain Side), corner lot with [ISP] fiber).
 High-power sector antennas on your roof cover the entire rectangle.
 
 | Component | Hardware | Coverage |
@@ -150,7 +150,7 @@ Each household that joins gets:
 
 ## Coverage Map — From Your Roof
 
-From the roof peak at 4422 Southgate (~8m height, corner lot = minimal obstruction):
+From the roof peak at House 1 (Brain Side) (~8m height, corner lot = minimal obstruction):
 
 ```
                 800m radius (conservative, 5 GHz sector)
@@ -182,7 +182,7 @@ Relays only needed for houses with heavy tree obstruction or no line-of-sight.
 ## Phased Deployment
 
 ### Phase 0: Proof of Concept (NOW — existing)
-- 2 houses (4422 Southgate + 641 Samantha)
+- 2 houses (House 1 (Brain Side) + House 2 (South Pole))
 - 80m AOC 10G backbone
 - sporeGate sovereign routing, 13 primals
 - Cost: already deployed

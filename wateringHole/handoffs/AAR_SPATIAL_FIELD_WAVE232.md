@@ -146,7 +146,7 @@ Graph Laplacian: L = D - A
 |----|------|-------|
 | .100 | blueGate | DHCP + ARP but ICMP blocked — Windows firewall? |
 | .114 | Xbox | DHCP lease only — no ARP, powered off |
-| — | swiftGate | ASLEEP at 641 Samantha — needs Kevin |
+| — | swiftGate | ASLEEP at House 2 (South Pole) — needs Kevin |
 | — | golgi VPS | DEAD |
 | — | Corsair BT | NOT FOUND after 3 scans |
 | 9.126 | Unknown | Random MAC on Gaia WiFi |
@@ -157,8 +157,8 @@ Graph Laplacian: L = D - A
 ## 5. footPrint — Geolocation
 
 - **Coordinates**: 42.3314°N, 83.0458°W — Dearborn, MI
-- **House 1**: 4422 Southgate Ave — Brain Side (192.168.4.0/24)
-- **House 2**: 641 Samantha Ave — South Pole (192.168.9.0/24)
+- **House 1**: House 1 (Brain Side) — Brain Side (192.168.4.0/24)
+- **House 2**: House 2 (South Pole) — South Pole (192.168.9.0/24)
 - **Backbone**: 10G SFP+ fiber across property line, 0.87ms latency
 - **Property line**: divides the two subnets physically and logically
 

@@ -77,7 +77,7 @@
 ## The Flow (when Kevin picks up the Samsung)
 
 1. Kevin picks up Samsung phone at House 1
-2. Walks to House 2 (641 Samantha)
+2. Walks to House 2 (South Pole)
 3. USB tethers Samsung to swiftGate → swiftGate gets WAN
 4. grapheneGate (Pixel) stays at House 1 or goes with Kevin
 5. Pixel's null eye reports sensor data continuously

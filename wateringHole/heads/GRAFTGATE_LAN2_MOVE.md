@@ -13,7 +13,7 @@ Kevin is physically walking the Mac Mini M4 (graftGate) from House 1 to House 2.
 ### Step-by-Step
 
 1. **Kevin unplugs graftGate** from House 1 (already done — .107 not pinging)
-2. **Walks to House 2** (641 Samantha Ave)
+2. **Walks to House 2** (House 2 (South Pole))
 3. **RJ45 into Flint 2** (or JetStream .111) at House 2
 4. **swiftGate first** — verify .100 is alive and ready
 5. **Power on graftGate** — will get DHCP lease on /22 mesh

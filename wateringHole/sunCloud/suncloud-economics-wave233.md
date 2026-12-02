@@ -110,4 +110,4 @@ The answer: less than two months of what the world currently pays for cloud stor
 
 Help others to help self. The pattern holds at every scale.
 
-*Wave 233 — sunCloud Economics — northGate, 4422 Southgate Ave, Michigan*
+*Wave 233 — sunCloud Economics — northGate, House 1 (Brain Side), Michigan*

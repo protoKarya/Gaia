@@ -22,7 +22,7 @@
 - sporeGate (.3) ALIVE via Pixel ARP — previously unknown
 
 ## FULL GIS — 19 KNOWN DEVICES
-### HOUSE 1 (641 Samantha)
+### HOUSE 1 (House 2 (South Pole))
 | IP | Gate | Hardware | Status |
 |----|------|----------|--------|
 | .1 | Flint 1 | GL-MT6000 | ✅ Router, GAIA WiFi |
