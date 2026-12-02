@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""_body_endpoints.pi — Body data endpoints for the organism card deck, directory, genome.
+
+Extracted from gaia_gate.pi to stay under the 1000-line cap.
+Max file size: 1000 lines, working target ~800.
+
+Physical Geography:
+  House 1 = LAN 1 (Brain Side) — southGate (iPhone) lives here
+  House 2 = LAN 2 (South Pole) — blueGate (Windows) lives here
+"""
+
+<<<<<<< HEAD
+import json, os, socket, time
+
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+=======
+import json, os, socket, sys, time
+
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from pi_ports import ip as _pip, port as _pport
+except ImportError:
+    def _pip(r): return "192.168.4.244"
+    def _pport(s): return {"rustdesk_hbbs":21115,"rustdesk_hbbr":21117}.get(s,s)
+>>>>>>> 918be8714982f930b665c8ef220910e03e32cd9f
+
+
+def amoeba_status():
+    """Check AMOEBA relay status — RustDesk sovereign."""
+<<<<<<< HEAD
+    relay_host = "192.168.4.244"
+    ports = {"hbbs_tcp": 21115, "hbbs_udp": 21116, "hbbr_tcp": 21117, "hbbr_udp": 21118}
+=======
+    relay_host = _pip("eastGate")
+    ports = {"hbbs_tcp": _pport("rustdesk_hbbs"), "hbbs_udp": _pport("rustdesk_hbbs")+1, "hbbr_tcp": _pport("rustdesk_hbbr"), "hbbr_udp": _pport("rustdesk_hbbr")+1}
+>>>>>>> 918be8714982f930b665c8ef220910e03e32cd9f
+    status = {}
+    for name, port in ports.items():
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            s.settimeout(2)
+            s.connect((relay_host, port))
+            s.close()
+            status[name] = {"open": True, "port": port}
+        except:
+            status[name] = {"open": False, "port": port}
+    alive = sum(1 for v in status.values() if v["open"])
+    return {
+        "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "relay": f"{relay_host}:21116", "ports": status,
+        "alive": f"{alive}/4", "healthy": alive == 4,
+        "bootstrap": "/amoeba-bootstrap (curl | bash on any Linux gate)",
+        "geography": {
+            "house_1": "House 1 — LAN 1, Brain Side (southGate lives here!)",
+            "house_2": "House 2 — LAN 2, South Pole (blueGate lives here!)"
+        }
+    }
+
+
+def load_body(filename):
+    """Load any body JSON file as a first-class endpoint."""
+    p = os.path.join(_REPO, "data", "body", filename)
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except:
+        return {"error": f"body file not found: {filename}"}
+
+
+def load_body_section(filename, section):
+    """Load a section from a body JSON file."""
+    d = load_body(filename)
+    if section in d:
+        return {"section": section, "data": d[section], "source": filename}
+    return {"error": f"section {section} not found in {filename}"}
+
+
+def load_gut(filename, repo=None):
+    """Load any gut JSON file as a first-class endpoint."""
+    r = repo or _REPO
+    p = os.path.join(r, "data", "gut", filename)
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except:
+        return {"error": f"gut file not found: {filename}"}
+
+
+
+# Usage from gaia_gate.pi:
+#   _be = _load("_body_endpoints", "_body_endpoints.pi")
+#   ("/directory",): lambda: _be.load_body("public-directory.json"),
+#   ("/amoeba-status",): lambda: _be.amoeba_status(),

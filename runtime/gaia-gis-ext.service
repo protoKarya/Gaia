@@ -1,0 +1,17 @@
+[Unit]
+Description=Gaia GIS /ext sidecar (loopback · public GIS hosts · eastGate mesh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/Gaia
+ExecStart=/usr/bin/python3 /opt/Gaia/runtime/gis_ext_proxy.py
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+Environment=GAIA_GIS_CACHE=/opt/Gaia/runtime/gis-cache
+
+[Install]
+WantedBy=multi-user.target

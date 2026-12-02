@@ -1,0 +1,15 @@
+{
+  "ts": "2026-11-29T18:37:32Z",
+  "type": "desk-window-pane",
+  "thesis": "THE IDE IS THE BROWSER IS THE WINDOW PANE \u2014 human + agent + Gaia cross-touching",
+  "equation": "IDE \u2261 BROWSER \u2261 WINDOW PANE \u2261 cross-touch of three gazes",
+  "gazes": [
+    "human",
+    "agent",
+    "gaia"
+  ],
+  "desk": "https://hud.primals.eco/ide",
+  "cis": "https://hud.primals.eco/senses",
+  "trans": "https://nestgate.io/",
+  "bridge": "https://hud.primals.eco/membrane-redox (Pixel)"
+}

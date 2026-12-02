@@ -1,0 +1,70 @@
+{
+  "ts": "2026-11-29T19:00:00Z",
+  "type": "challenge-audit",
+  "prompt": "what should NOT be · what ISN'T that should · redox · resolve · amalgam · unify",
+  "should_NOT_be": [
+    {
+      "what": "/desk → senses HUD",
+      "why": "desk means LITHO DESK not the full senses braid",
+      "fix": "alias desk|desks → ide · THEN desk INTO HUD as home tab"
+    },
+    {
+      "what": "/litho /window /pane /see /face /agent → catch&release water drop",
+      "why": "those names ARE the window-pane thesis",
+      "fix": "alias all → ide"
+    },
+    {
+      "what": "hardcoded ♥ 72 BPM",
+      "why": "claims nestgate rhythm then fakes the heart",
+      "fix": "live beats/bpm from senses/pi APIs"
+    },
+    {
+      "what": "PANE → /senses while desk is /ide",
+      "why": "pane = litho window pane",
+      "fix": "PANE → /ide, HUD → /senses"
+    },
+    {
+      "what": "organ ide.json megastring",
+      "why": "33KB JSON with inline CSS+JS unmaintainable",
+      "fix": "split → litho-desk.css + litho-desk.js · thin genome"
+    },
+    {
+      "what": "Pixel Gaia.html unlabeled, metal-only eye",
+      "why": "left eye is BODY strand of trefoil",
+      "fix": "trefoil chrome · prefer /anchor|/ide · metal :3142 fallback"
+    }
+  ],
+  "ISNT_that_SHOULD": [
+    {
+      "what": "one name → one desk → inside HUD",
+      "now": "aliases → /ide · HUD home = LITHO·desk iframe"
+    },
+    {
+      "what": "real heart on chrome",
+      "now": "sn-heart from live API"
+    },
+    {
+      "what": "amalgam index",
+      "now": "AMALGAM-unify.json"
+    },
+    {
+      "what": "split litho organ",
+      "now": "/static/css/litho-desk.css + /static/js/redox/litho-desk.js"
+    },
+    {
+      "what": "Pixel face trefoil-labeled",
+      "now": "/static/Gaia.html data-knot=trefoil · BODY left eye"
+    }
+  ],
+  "still_open": [
+    "ecoPrimals monorepo sync (absorb path = Gaia.git; light copy of gut+Gaia.html this pass)",
+    "ide.json body_inner HTML still inline (~4KB) — OK; styles+script external",
+    "on-device Pixel push of Gaia.html via ADB when grapheneGate reachable"
+  ],
+  "closed_this_pass": [
+    "senses default skunky → LITHO·desk",
+    "ide.json megastring split",
+    "Pixel Gaia.html trefoil label",
+    "gaia-ide display language → litho seat (metal port kept)"
+  ]
+}

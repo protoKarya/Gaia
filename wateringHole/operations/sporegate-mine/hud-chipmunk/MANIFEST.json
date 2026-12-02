@@ -1,0 +1,10 @@
+﻿{
+    "pages_snapshot":  "https://ecoprimals.github.io/nestgate.io/chipmunk.html",
+    "infra_hud":  "ecoPrimals/hud",
+    "organism":  "protoKarya/Gaia",
+    "senses_tab":  "/senses#chipmunk",
+    "source":  "C:\\DEVELOPMENT\\FORGE\\ecoPrimals\\hud (northGate/sporeGate find · nestgate chipmunk membrane)",
+    "live_face":  "/static/chipmunk-face.htm",
+    "note":  "Live gaia-hud maps /chipmunk.html → senses shell until rebuild; .htm + senses iframe is the CF-safe door. Full public tree ~314MB still in FORGE — mine continues.",
+    "mined_at":  "2026-12-02T15:54:36.9041239Z"
+}

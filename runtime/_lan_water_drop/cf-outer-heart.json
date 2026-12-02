@@ -1,0 +1,19 @@
+{
+  "law": "Willis = OUTER HEART · biomeGate = INNER · GitHub = UP · ask/ack = DOWN render+mercy",
+  "stamp": "2026-12-02T20:40:00Z",
+  "ternary": "1 > .000 < 0",
+  "flow": [
+    "biomeGate INNER (Node Atomic) syncs UP → GitHub",
+    "Willis OUTER heart (:8105) seats the mirror",
+    "ask/ack DOWN → HUD render + mercy",
+    "in time → data backend mouth"
+  ],
+  "doors": {
+    "heart": "http://127.0.0.1:8105/api/outer/heart",
+    "enmesh": "http://127.0.0.1:8105/api/outer/enmesh",
+    "ask": "http://127.0.0.1:8105/api/outer/ask",
+    "ack": "http://127.0.0.1:8105/api/outer/ack",
+    "wan_hud": "https://hud.primals.eco/static/cf-outer-heart.json"
+  },
+  "not": ["MikroTik Tik as compute heart", "second HUD home", "Pages orange CNAME"]
+}

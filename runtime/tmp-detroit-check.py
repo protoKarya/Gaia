@@ -1,0 +1,23 @@
+import json, re, sys
+raw = open("/tmp/graph.json", encoding="utf-8").read()
+print("graph_len", len(raw))
+try:
+    d = json.loads(raw)
+    print("eaten", d.get("eaten"))
+    print("stats", d.get("stats"))
+    print("law", d.get("law"))
+    print("nodes", len(d.get("nodes") or []))
+    print("edges", len(d.get("edges") or []))
+except Exception as e:
+    print("JSON_ERR", e)
+    print(raw[max(0, 42080):42220])
+b = open("/tmp/net.html", encoding="utf-8").read()
+print("net_len", len(b))
+print("mermaid_fossil", "{% mermaid" in b)
+print("graph_tb", "graph TB" in b)
+print("eaten_chip", "eaten into clutch" in b or "clutch ate" in b)
+print("gis_hud", "GIS HUD" in b)
+print("welcome_shadow", "shadows on Terra" in b)
+print("petal_false", "petalTongue:false" in b)
+print("thru_lossy", "data-sort='lossy'" in b or "gaia · oral" in b)
+print("thru_old", "gaia · is" in b)

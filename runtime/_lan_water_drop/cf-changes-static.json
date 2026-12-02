@@ -1,0 +1,68 @@
+{
+  "law": "1=change\u2192rerun \u00b7 follow until static surfaces settle",
+  "ternary": "1 > .000 < 0",
+  "static": 1,
+  "live_still_moving": 0,
+  "live_deltas_last": 0,
+  "rounds": 3,
+  "note": "living buses may keep appending; static RR surfaces settled",
+  "static_snap": {
+    "static_Willis": {
+      "/opt/Gaia/static/cf-neutrino-mesh.json": "6e3567e6fefde87d",
+      "/opt/Gaia/static/cf-water-down.json": "200c6260a4a3ed98",
+      "/opt/Gaia/static/cf-outer-heart.json": "64df5c2cff1c8120",
+      "/opt/Gaia/static/cf-outer-heart-live.json": "00dd44b72c9e3390",
+      "/opt/Gaia/static/cf-biomegate.json": "9842fd713abdcebd",
+      "/opt/Gaia/static/js/redox/neutrino-mesh-pass.js": "90d4930ce5b0c372",
+      "/opt/Gaia/static/js/redox/senses-boot.js": "3cfffd66200d9018",
+      "/opt/Gaia/static/js/redox/senses-shell.js": "653f8a88d9c595dd",
+      "/opt/Gaia/static/js/redox/outer-heart.js": "afdecad073082fe8",
+      "/opt/Gaia/static/js/redox/hibiscus.js": "810e01caaeb2ff7f",
+      "/opt/Gaia/static/js/redox/mesh-crosstalk-ide.js": "e437ea7cafdbcf1b"
+    },
+    "seats": {
+      "http://127.0.0.1:8095/api/outer/heart": "6b8786097d893998",
+      "http://127.0.0.1:8105/api/outer/heart": "da8717d3fd3cf0ff",
+      "http://127.0.0.1:8105/api/outer/ack": "72067ee21ec0937c"
+    },
+    "static_2.28.141.35": {
+      "/opt/Gaia/static/cf-neutrino-mesh.json": "6e3567e6fefde87d",
+      "/opt/Gaia/static/cf-water-down.json": "200c6260a4a3ed98",
+      "/opt/Gaia/static/cf-outer-heart.json": "64df5c2cff1c8120",
+      "/opt/Gaia/static/cf-outer-heart-live.json": "00dd44b72c9e3390",
+      "/opt/Gaia/static/cf-biomegate.json": "9842fd713abdcebd",
+      "/opt/Gaia/static/js/redox/neutrino-mesh-pass.js": "90d4930ce5b0c372",
+      "/opt/Gaia/static/js/redox/senses-boot.js": "3cfffd66200d9018",
+      "/opt/Gaia/static/js/redox/senses-shell.js": "653f8a88d9c595dd",
+      "/opt/Gaia/static/js/redox/outer-heart.js": "afdecad073082fe8",
+      "/opt/Gaia/static/js/redox/hibiscus.js": "810e01caaeb2ff7f",
+      "/opt/Gaia/static/js/redox/mesh-crosstalk-ide.js": "e437ea7cafdbcf1b"
+    },
+    "static_155.138.203.137": {
+      "/opt/Gaia/static/cf-neutrino-mesh.json": "6e3567e6fefde87d",
+      "/opt/Gaia/static/cf-water-down.json": "200c6260a4a3ed98",
+      "/opt/Gaia/static/cf-outer-heart.json": "64df5c2cff1c8120",
+      "/opt/Gaia/static/cf-outer-heart-live.json": "00dd44b72c9e3390",
+      "/opt/Gaia/static/cf-biomegate.json": "9842fd713abdcebd",
+      "/opt/Gaia/static/js/redox/neutrino-mesh-pass.js": "90d4930ce5b0c372",
+      "/opt/Gaia/static/js/redox/senses-boot.js": "3cfffd66200d9018",
+      "/opt/Gaia/static/js/redox/senses-shell.js": "653f8a88d9c595dd",
+      "/opt/Gaia/static/js/redox/outer-heart.js": "afdecad073082fe8",
+      "/opt/Gaia/static/js/redox/hibiscus.js": "810e01caaeb2ff7f",
+      "/opt/Gaia/static/js/redox/mesh-crosstalk-ide.js": "e437ea7cafdbcf1b"
+    },
+    "static_40.160.96.29": {
+      "/opt/Gaia/static/cf-neutrino-mesh.json": "6e3567e6fefde87d",
+      "/opt/Gaia/static/cf-water-down.json": "200c6260a4a3ed98",
+      "/opt/Gaia/static/cf-outer-heart.json": "64df5c2cff1c8120",
+      "/opt/Gaia/static/cf-outer-heart-live.json": "00dd44b72c9e3390",
+      "/opt/Gaia/static/cf-biomegate.json": "9842fd713abdcebd",
+      "/opt/Gaia/static/js/redox/neutrino-mesh-pass.js": "90d4930ce5b0c372",
+      "/opt/Gaia/static/js/redox/senses-boot.js": "3cfffd66200d9018",
+      "/opt/Gaia/static/js/redox/senses-shell.js": "653f8a88d9c595dd",
+      "/opt/Gaia/static/js/redox/outer-heart.js": "afdecad073082fe8",
+      "/opt/Gaia/static/js/redox/hibiscus.js": "810e01caaeb2ff7f",
+      "/opt/Gaia/static/js/redox/mesh-crosstalk-ide.js": "e437ea7cafdbcf1b"
+    }
+  }
+}

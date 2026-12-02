@@ -1,0 +1,51 @@
+{
+ "label": "turbo-locked",
+ "ts": "2026-11-24T12:02:57",
+ "metrics": {
+  "ram_to_ram_64mb": 21.38,
+  "pageable_ram_to_vram_64mb": 14.59,
+  "pageable_vram_to_ram_64mb": 13.96,
+  "pinned_ram_to_vram_64mb": 26.79,
+  "pinned_vram_to_ram_64mb": 26.59,
+  "vram_to_vram_64mb": 806.45,
+  "ram_to_ram_256mb": 13.57,
+  "pageable_ram_to_vram_256mb": 14.66,
+  "pageable_vram_to_ram_256mb": 8.47,
+  "pinned_ram_to_vram_256mb": 26.77,
+  "pinned_vram_to_ram_256mb": 26.63,
+  "vram_to_vram_256mb": 691.18,
+  "ram_to_ram_1024mb": 14.07,
+  "pageable_ram_to_vram_1024mb": 16.19,
+  "pageable_vram_to_ram_1024mb": 9.94,
+  "pinned_ram_to_vram_1024mb": 26.87,
+  "pinned_vram_to_ram_1024mb": 26.67,
+  "vram_to_vram_1024mb": 702.79,
+  "ram_to_ram_4096mb": 14.07,
+  "pageable_ram_to_vram_4096mb": 15.8,
+  "pageable_vram_to_ram_4096mb": 10.56,
+  "pinned_ram_to_vram_4096mb": 26.93,
+  "pinned_vram_to_ram_4096mb": 26.73,
+  "vram_to_vram_4096mb": 689.37
+ },
+ "pointers": {
+  "card_pointer_into_ddr5": {
+   "works": true,
+   "card_reads_ddr5_gbs": 26.89,
+   "card_fills_ddr5_gbs": 24.59,
+   "same_address": true
+  },
+  "one_address_both_sides": {
+   "works": true,
+   "cpu_first_write_gbs": 0.11,
+   "card_reads_after_cpu_wrote_gbs": 1.45,
+   "card_writes_gbs": 261.42,
+   "cpu_reads_after_card_wrote_gbs": 0.1
+  }
+ },
+ "vram_free_gb": 30.3,
+ "vram_total_gb": 31.8,
+ "link_under_load": {
+  "gen": 5,
+  "width": 8
+ }
+}

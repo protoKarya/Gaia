@@ -1,0 +1,90 @@
+//! gate_thymus.rs — eaten gaia_gate.pi organs. Health, pulse, robots, heart. biomeOS is home.
+
+use std::path::Path;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+fn now() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+fn pulse() -> String {
+    let t = now();
+    format!(
+        "{{\"ok\":true,\"gate\":\"gaia-hud\",\"stack\":\"biomeOS\",\"petaltongue\":\"live\",\"beats\":{},\"bpm\":72,\"engine\":\"gaia-hud-rs+petalTongue\",\"home\":\"gaia@home\"}}",
+        t % 100_000
+    )
+}
+
+fn organ(repo: &Path, slug: &str) -> String {
+    let name = slug.trim_start_matches('/');
+    let p = repo.join("data/organs").join(format!("{name}.json"));
+    if let Ok(raw) = std::fs::read_to_string(&p) {
+        if raw.trim().starts_with('{') {
+            return raw;
+        }
+    }
+    format!("{{\"ok\":true,\"organ\":\"{name}\",\"stack\":\"biomeOS\",\"render\":\"petalTongue\",\"html\":0}}")
+}
+
+const ROBOTS: &str = "User-agent: *\nAllow: /\nSitemap: https://hud.primals.eco/sitemap.xml\nSitemap: https://primals.eco/sitemap.xml\n";
+
+fn campfire() -> String { crate::campfire_travel::json() }
+
+pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) -> Option<(&'static str, String)> {
+    const JSON: &str = "application/json; charset=utf-8";
+    if let Some(r) = crate::gis_ext::dispatch(method, path, query, body, repo) { return Some(r); }
+    if matches!(path, "/api/neutron" | "/neutron" | "/api/neutrino") {
+        let payload = if method == "POST" { crate::neutrino::post(repo, body) } else { crate::neutrino::get(repo) };
+        return Some((JSON, payload));
+    }
+    if matches!(path, "/api/pony" | "/pony") {
+        let payload = if method == "POST" { crate::pony::post(repo, body) } else { crate::pony::get(repo) };
+        return Some((JSON, payload));
+    }
+    if matches!(path, "/api/mail" | "/mail") {
+        let payload = if method == "POST" { crate::mail_prism::post(repo, body) } else { crate::mail_prism::get(repo) };
+        return Some((JSON, payload));
+    }
+    if matches!(path, "/api/bench" | "/api/stack" | "/api/reagents") {
+        return Some((JSON, crate::stack_bench::handle(method, body)));
+    }
+    if method != "GET" && method != "HEAD" {
+        return None;
+    }
+    if path.starts_with("/api/talos") || path.starts_with("/api/maze") || path.starts_with("/api/minotaur") {
+        return Some((JSON, crate::talos_maze::json(path)));
+    }
+    match path {
+        "/healthz" | "/ready" | "/status" => Some((JSON, "{\"ok\":true,\"gate\":\"gaia-hud\",\"stack\":\"biomeOS\"}".into())),
+        "/pulse" | "/api/pulse" | "/clock" | "/cron" | "/rings" | "/temporal" => Some((JSON, pulse())),
+        "/api/gpu" | "/api/thermal" | "/gpu.json" => Some((JSON, crate::gpu_thermal::envelope())),
+        "/api/fossils/py" | "/api/py-fossils" => Some((JSON, crate::py_fossils::list(repo))),
+        "/api/webb" | "/api/walk" => Some((JSON, crate::webb_walk::json(repo, path.trim_start_matches('/')))),
+        "/api/wateringhole" | "/api/watering-hole" => Some((JSON, crate::watering_hole::build_watering_hole_json(repo))),
+        "/api/snapshot" | "/snapshot.json" => Some((JSON, crate::rain_flow::membrane_json())),
+        "/api/graph.json" | "/graph.json" | "/api/graph" | "/api/clutch" => Some((JSON, crate::clutch_graph::json(repo))),
+        "/api/gis/reality" | "/api/noaa" | "/api/nesdis" => Some((JSON, crate::noaa_reality::json())),
+        "/api/gis/mesh" | "/api/footprint" | "/api/tideglass" | "/api/gis/local" | "/api/gates" => Some((JSON, crate::protist_mesh::json(repo))),
+        "/api/kenshi/towns" | "/api/kenshi" => Some((JSON, crate::protist_mesh::kenshi())),
+        "/api/kenshi/plate" => Some((JSON, crate::protist_mesh::plate(repo))),
+        "/api/hypothesis" | "/api/h1" | "/hypothesis.json" => Some((JSON, crate::hypothesis_lab::json(repo))),
+        "/api/cogen" | "/cogen.json" => Some((JSON, crate::hypothesis_lab::cogen_self())),
+        "/api/dewey" | "/api/glossary" | "/api/index" | "/api/alexandria" | "/dewey.json" | "/api/catalogue" => Some((JSON, crate::book_dewey::json(repo))),
+        "/api/museum" | "/api/bestiary" | "/api/cards" | "/api/campus" | "/api/inner" | "/api/outer" => Some((JSON, crate::museum_hall::json(repo))),
+        "/api/history" | "/api/ptolemy" | "/api/anchors" | "/api/skellig" | "/api/rapanui" => Some((JSON, crate::history_atlas::json())),
+        "/api/thymus/self" | "/api/thymus" => Some((JSON, "{\"ok\":true,\"organ\":\"thymus\",\"law\":\"self is not food\",\"self\":[\"sn-corpus\",\"site-nav\",\"site-main\",\"hero\"],\"unject\":[\"investigate\",\"investigation-game\",\"investigation-canvas\",\"game-journal\"],\"food\":[\"sn-clutch-graph\"],\"feet\":\"/api/thymus/feet\",\"opsonin\":\"data-mhc=I\",\"negative_selection\":\"do not clone a living game\"}".into())),
+        "/api/thymus/feet" | "/api/feet" => Some((JSON, crate::tube_feet::json(repo))),
+        "/api/campfire" | "/api/visitors" | "/campfire.json" => Some((JSON, campfire())),
+        "/robots.txt" => Some(("text/plain; charset=utf-8", ROBOTS.into())),
+        "/heart" | "/home" | "/cascade" | "/barriers" | "/golgi" | "/thymus" => Some((JSON, organ(repo, path))),
+        "/api/hpc" | "/api/hardware" | "/hardware.json" => Some((JSON, crate::kevin_hpc::json())),
+        "/api/nest" | "/api/composite" | "/nest.json" => Some((JSON, crate::nest_unify::json())),
+        "/api/book" | "/api/address-book" | "/book.json" | "/api/relay" | "/relay.json" => Some((JSON, crate::desk_book::json())),
+        "/api/reedit" | "/api/discuss" | "/reedit.json" => Some((JSON, if method == "POST" { crate::reedit::post(repo, body) } else { crate::reedit::json(repo) })),
+        "/api/bill" | "/api/faces" | "/bill.json" => Some((JSON, crate::kevin_bill::json())),
+        "/api/detroit" | "/api/public-record" | "/detroit.json" => Some((JSON, crate::detroit_bill::json())),
+        "/api/bay" | "/api/beardog" | "/api/zk-bay" => Some((JSON, crate::kevin_bay::json(repo))),
+        "/api/resume" | "/resume.json" => Some((JSON, "{\"ok\":true,\"trace\":\"ME\",\"first_human\":true,\"hire\":true,\"funding\":true,\"who\":\"Kevin Mok\",\"orcid\":\"0009-0004-2141-0321\",\"email\":\"gaia@primals.eco\",\"mail\":\"mailto:gaia@primals.eco?subject=Hire%20Kevin%20Mok\",\"pm\":\"mailto:ecoprimal@pm.me?subject=Hire%20Kevin%20Mok\",\"site\":\"https://kevin.primals.eco/\",\"cv\":\"/hire\",\"come\":\"I am open to funding and work. You just gotta come to me.\",\"hpc\":\"/api/hpc\",\"bay\":\"/api/bay\",\"zk\":\"https://kevin.primals.eco/#zk\",\"h1\":\"https://hypothesis.primals.eco/\",\"roles\":[\"MS Data Science · MSU\",\"BS Microbiology · MSU\",\"Sandia research fellow\",\"PFAS research specialist\",\"MSUBI biotechnician\",\"U.S. Army infantryman\"],\"doors\":[{\"id\":\"gaia\",\"href\":\"mailto:gaia@primals.eco?subject=Hire%20Kevin%20Mok\",\"label\":\"gaia@primals.eco\"},{\"id\":\"pm\",\"href\":\"mailto:ecoprimal@pm.me?subject=Hire%20Kevin%20Mok\",\"label\":\"ecoprimal@pm.me\"},{\"id\":\"zk\",\"href\":\"https://sporeprint.primals.eco/science/79_zk_np_solved/\",\"label\":\"ZK-SNARK p79\"},{\"id\":\"h1\",\"href\":\"https://hypothesis.primals.eco/\",\"label\":\"hypothesis\"}]}".into())),
+        _ => None,
+    }
+}

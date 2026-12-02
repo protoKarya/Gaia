@@ -336,21 +336,10 @@ const ORGAN_CONFIG = {
   muscular:  { icon: '💪', name: 'MUSCULAR',  color: '#d4a017' }
 };
 
-async function fetchJson(url) {
-  const response = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!response.ok) {
-    throw new Error(`${url}: HTTP ${response.status}`);
-  }
-  const contentType = response.headers.get('content-type') || '';
-  if (!contentType.toLowerCase().includes('json')) {
-    throw new Error(`${url}: expected JSON, received ${contentType || 'unknown content type'}`);
-  }
-  return response.json();
-}
-
 async function loadForge() {
   try {
-    const forge = await fetchJson('data/forge.json');
+    const res = await fetch('data/forge.json');
+    const forge = await res.json();
 
     // Roles
     const rolesDiv = document.getElementById('roles');
@@ -421,7 +410,8 @@ async function loadForge() {
 
     // Load Fusion-Fission Engine
     try {
-      const ff = await fetchJson('data/fusion-fission.json');
+      const ffRes = await fetch('data/fusion-fission.json');
+      const ff = await ffRes.json();
       
       const fusionsDiv = document.getElementById('fusions');
       const fusionIcons = {
@@ -444,7 +434,8 @@ async function loadForge() {
       // ZK Hammer stats — show live proof
       const hammerStats = document.getElementById('hammer-stats');
       try {
-        const zk = await fetchJson('data/zk-hammer-r2.json');
+        const zkRes = await fetch('data/zk-hammer-r2.json');
+        const zk = await zkRes.json();
         const sp = zk.round_2_detail.the_sparks;
         hammerStats.innerHTML = `
           <div style="margin:6px 0">
@@ -474,29 +465,12 @@ async function loadForge() {
       console.log('[fusion] loaded:', Object.keys(ff.fusions).length, 'fusions');
     } catch (ffErr) {
       console.warn('[fusion] failed:', ffErr);
-      document.getElementById('fusions').innerHTML =
-        '<div class="fusion-card"><div class="fusion-name">manifest unavailable</div>' +
-        '<div class="fusion-what">Fusion data is not published on this node yet.</div></div>';
-      document.getElementById('hammer-stats').textContent = ffErr.message;
     }
     
     console.log('[forge] loaded:', forge.ts);
   } catch (err) {
     console.error('[forge] failed:', err);
-    const notice = document.createElement('div');
-    notice.className = 'organ';
-    const title = document.createElement('span');
-    title.className = 'organ-name';
-    title.textContent = 'Forge manifest unavailable';
-    const detail = document.createElement('div');
-    detail.className = 'organ-map';
-    detail.textContent = err.message;
-    const explanation = document.createElement('div');
-    explanation.className = 'organ-gaia';
-    explanation.textContent =
-      'The page shell is healthy, but this node has not published its forge data yet.';
-    notice.append(title, detail, explanation);
-    document.getElementById('organs').replaceChildren(notice);
+    document.getElementById('organs').innerHTML = '<p style="color:red;padding:20px">failed to load forge data: ' + err.message + '</p>';
   }
 }
 

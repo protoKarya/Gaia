@@ -1,0 +1,39 @@
+{
+  "type": "seo",
+  "ts": "2026-12-02T21:00:00Z",
+  "landing": "https://kevin.primals.eco/",
+  "outer_triad": {
+    "kevin": "https://kevin.primals.eco/",
+    "hud": "https://hud.primals.eco/senses",
+    "water": "https://water.primals.eco/"
+  },
+  "law": "kevin = ME SEO door · hud + water = outer triad hop-1 · philosophy/thesis ≤3 hops from kevin",
+  "domains": {
+    "kevin.primals.eco": {
+      "status": "LIVE",
+      "role": "ME landing · SEO door"
+    },
+    "hud.primals.eco": {
+      "status": "LIVE",
+      "role": "Earth instrument"
+    },
+    "water.primals.eco": {
+      "status": "LIVE",
+      "role": "Old Faithful GUT"
+    },
+    "primals.eco": {
+      "status": "LIVE",
+      "port_80": "→ :8443",
+      "port_443": "→ :8443"
+    },
+    "nestgate.io": {
+      "status": "LIVE",
+      "role": "visit-only TRANS · not amalgam"
+    }
+  },
+  "robots": "User-agent: *\nAllow: /\nSitemap: https://kevin.primals.eco/sitemap.xml\n",
+  "sitemap": "/sitemap.xml",
+  "llms": "/llms.txt",
+  "pulse": "https://hud.primals.eco/pulse",
+  "catalog": "/static/outer-triad-landing.json"
+}

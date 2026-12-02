@@ -33,7 +33,7 @@ The mesh syncs through wateringHole like blood through the Circle of Willis.
 ### Hardware Confirmed
 - Ryzen 5800X + RTX 3070 FE (8GB VRAM) + 16GB RAM
 - NZXT H1 V2 Mini-ITX, WiFi-only (ApertureScience 5GHz)
-- IP: .100 (House 2, 641 Samantha Ave)
+- IP: .100 (House 2, House 2 (South Pole))
 - Ollama v0.40.16 — 5 models, 71.7 tok/s on RTX 3070
 
 ### Tissue Models Created (LOCAL on swiftGate)

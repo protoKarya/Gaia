@@ -1,0 +1,16 @@
+[Unit]
+Description=Gaia Neutrino SMTP (eastGate door on Willis · one mailbox)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/Gaia
+ExecStart=/usr/bin/python3 /opt/Gaia/runtime/neutrino_smtp_vps.py
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

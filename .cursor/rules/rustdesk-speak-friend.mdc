@@ -1,35 +1,35 @@
 # RustDesk — Speak Friend and Enter
 
-Handshake on the VPS. Punch on LAN. EastGate is not the hub.
+## The Rule
+Every gate's RustDesk permanent password IS its gate name in lowercase — same as SSH.
 
-## Relay (public)
+| Gate | IP | RustDesk ID | Password | Status |
+|---|---|---|---|---|
+| northGate | .147 | 132831540 | `northgate` | ✅ SET |
+| eastGate | .248 wire / 192.168.1.103 Wi-Fi (was .244) | 19091278 | `eastgate` | ✅ SET — THE HUB |
+| sporeGate | .3 | 1871544996 | `sporegate` | ⚠️ SET, but no desktop to show: no monitor attached, login session dies on start (Nov 22) |
+| ironGate | .237 | (check) | `irongate` | ❌ SSH pubkey-only, no password auth |
+| graftGate | .107 | (check) | `graftgate` | ❓ unreachable this session |
+| blueGate | .100 | (check) | `bluegate` | ❓ DOWN |
 
-- ID / punch: golgiSydney `170.64.190.68:21116` tcp+udp
-- Relay: golgiSydney `170.64.190.68:21117` tcp
-- Key: `XbkR1oIh3XMR8CwuDZq9GdKz3jQPneK0tY3Z2QVA0Y4=`
-- Plasmid: `data/zk-public/rustdesk-client.toml`
+## Config
+- Rendezvous + relay: eastGate, the hub — 192.168.4.248:21116 (her pinned wire face; .244 is dead)
+- Mesh state: `data/gut/rustdesk-mesh.json` (northGate is the foreman; last sweep Nov 22)
+- LAN discovery: ON
+- Direct access port: 21118
+- Verification: permanent password (not one-time)
+- Old public relay (rs-ny.rustdesk.com): removed Nov 14
 
-## After handshake
+## SSH Auth Notes
+- ironGate only accepts publickey SSH — no gate has the right key
+- sporeGate SSH user is `sporegate` (not `root`), needs ProxyJump through eastGate
+- eastGate SSH user is `eastgate`, needs sudo for RustDesk admin commands
+- eastGate has keys for sporeGate (`id_ed25519`) but NOT for ironGate
 
-- LAN discovery ON
-- Direct access port 21118
-- Same-LAN peers hole-punch. Relay is only the fallback.
-- Do not point rendezvous at a sleeping gate.
-
-## Password pattern
-
-Permanent password is the gate name in lowercase — same as SSH. Do not store numeric IDs, lot faces, or LAN in this rule.
-
-## When adding a gate
-
-Drink protoKarya/amoeba, never vanilla RustDesk. Same pin on every gate.
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/protoKarya/amoeba/master/plasmid/drink.sh | sh
-```
-
-Windows: `irm https://raw.githubusercontent.com/protoKarya/amoeba/master/plasmid/drink.ps1 | iex`
-
-Screened gates (not fully headless): plug lithoSpore, double-click `amoeba\START.bat` (Windows) or `bash amoeba/START.sh` (Linux). Offline. Private key never on the stick. Do not run relay from USB.
-
-Never dump homestead faces. Never dump the VPS private key.
+## When Adding a New Gate
+1. Install RustDesk
+2. Set rendezvous: 192.168.4.248
+3. Set relay: 192.168.4.248
+4. Enable LAN discovery
+5. Set permanent password to gate name: `rustdesk --password <gatename>`
+6. Enable direct access on port 21118

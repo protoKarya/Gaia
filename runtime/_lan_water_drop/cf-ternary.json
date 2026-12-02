@@ -1,0 +1,15 @@
+{
+  "law": "1 > .000 < 0",
+  "read": {
+    "1": "true",
+    "0": "false",
+    ".000": "π-range · null seat · not false"
+  },
+  "campfire": {
+    "returns_0": "FALSE — do not paint as a count",
+    "returns_gte_1": "TRUE return · show ↺1",
+    "no_return_yet": ".000 π-range · first seat"
+  },
+  "stamp": "2026-12-02T20:00:00Z",
+  "hud": "/static/js/redox/campfire-stories.js?v=3"
+}

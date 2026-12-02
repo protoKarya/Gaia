@@ -1,0 +1,37 @@
+{
+  "law": "biomeGate = POWERHOUSE HEART for HUD · full render via NODE ATOMIC",
+  "stamp": "2026-12-02T20:15:00Z",
+  "gate": {
+    "id": "biomeGate",
+    "role": "powerhouse-heart",
+    "lan": "SEEKING",
+    "wg": "10.13.37.3",
+    "notes": "Threadripper 3970X · GPU crankshaft · Tower/Node Atomic · NOT MikroTik"
+  },
+  "mikrotik_tik": {
+    "rj45": true,
+    "hosts": [
+      { "ip": "192.168.4.2", "title": "RouterOS", "ports": [22, 80, 8291] },
+      { "ip": "192.168.4.3", "title": "RouterOS", "ports": [22, 80, 8291] }
+    ],
+    "desk": { "ethernet2": "Up 2.5Gbps", "ips": ["192.168.4.147", "192.168.4.112"] },
+    "alive_with_us": ["192.168.4.2", "192.168.4.3", "192.168.4.132", "192.168.4.147", "192.168.4.248"]
+  },
+  "node_atomic": {
+    "trio": ["toadStool", "barraCuda", "coralReef"],
+    "tower": ["bearDog", "songBird", "skunkBat"],
+    "hud": "full render LIVE when heart quorum seats"
+  },
+  "ternary": "1 > .000 < 0",
+  "lan_sniff_desk": {
+    "ethernet": "192.168.4.147 northGate desk",
+    "wifi": "192.168.1.231",
+    "4x_reachable": ["192.168.4.147"],
+    "eastgate_248": "timeout from desk",
+    "biomegate_3": "timeout from desk — heart module still probes"
+  },
+  "hud": {
+    "js": "/static/js/redox/biomegate-heart.js?v=1",
+    "mount": "#biome-heart"
+  }
+}

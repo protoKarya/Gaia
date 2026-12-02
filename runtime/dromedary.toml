@@ -85,14 +85,16 @@ upstream = "http://127.0.0.1:8443"
 
 # ═══════════════════════════════════════════
 # SUBDOMAIN: sporeprint.primals.eco
+# One home: protokarya.github.io/sporePrint (protoKarya/sporePrint origin).
+# Do not proxy this into Gaia paint. Visiting is not dual home.
 # ═══════════════════════════════════════════
 
 [[sites]]
 hostnames = ["sporeprint.primals.eco"]
 compress = true
 [sites.backend]
-type = "proxy"
-upstream = "http://127.0.0.1:8443"
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/"
 
 # ═══════════════════════════════════════════
 # SUBDOMAIN: gis.primals.eco
@@ -233,33 +235,23 @@ type = "redirect"
 target = "https://primals.eco"
 
 # ═══════════════════════════════════════════
-# NESTGATE.IO — MCP / Agent / Chat Face
+# NESTGATE.IO — face home is Pages; MCP subdomains stay proxied.
+# One home: ecoprimals.github.io/nestgate.io (ecoPrimals/nestgate.io origin).
+# Apex must not paint the corona as a second body. Subroute keeps /forge.
 # ═══════════════════════════════════════════
 
 [[sites]]
 hostnames = ["nestgate.io", "www.nestgate.io"]
 compress = true
 [sites.backend]
-type = "proxy"
-upstream = "http://127.0.0.1:8443"
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/"
 
 [[sites.routes]]
-path = "/mcp"
+path = "/forge"
 [sites.routes.backend]
-type = "proxy"
-upstream = "http://127.0.0.1:8095"
-
-[[sites.routes]]
-path = "/mcp/*"
-[sites.routes.backend]
-type = "proxy"
-upstream = "http://127.0.0.1:8095"
-
-[[sites.routes]]
-path = "/.well-known/mcp.json"
-[sites.routes.backend]
-type = "proxy"
-upstream = "http://127.0.0.1:8095"
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/forge/"
 
 [[sites]]
 hostnames = ["mcp.nestgate.io"]

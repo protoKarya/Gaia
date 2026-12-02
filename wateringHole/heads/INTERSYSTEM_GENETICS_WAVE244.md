@@ -7,7 +7,7 @@
 
 ### swiftGate is ALIVE and FULL
 - **Hardware**: Ryzen 5800X + RTX 3070 FE (8GB) + 16GB DDR4
-- **Location**: House 2, 641 Samantha Ave, .100 on 192.168.4.x
+- **Location**: House 2, House 2 (South Pole), .100 on 192.168.4.x
 - **Ollama**: 5 tissue models local (cortex 71.7 tok/s, heart, code + base)
 - **Steam**: Logged in as Tamison, library visible, Remote Play DISCOVERED
 - **RustDesk**: ID 346900424, service running, 3 peers saved

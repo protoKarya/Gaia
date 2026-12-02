@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>💧 Uncollapsed Superposition · Catch &amp; Release → water.primals.eco</title>
+  <link rel="stylesheet" href="/static/css/senses-redox.css?v=11">
+  <style>
+    body { overflow-x: hidden; background: #05080f; }
+    #bg-super { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; }
+    .cr-wrap { position: relative; z-index: 2; max-width: 680px; margin: 4vh auto 0; padding: 20px; text-align: center; font-family: monospace; }
+    .cr-drop { width: 22px; height: 22px; margin: 0 auto 12px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: radial-gradient(circle at 35% 35%, #a5f3fc, #2dd4bf 55%, #0284c7); box-shadow: 0 0 28px #2dd4bf, 0 0 60px rgba(56,189,248,.45); animation: fall 2.8s ease-in-out infinite; }
+    @keyframes fall { 0%,100% { transform: translateY(-6px) rotate(-45deg) scale(0.95); } 55% { transform: translateY(14px) rotate(-45deg) scale(1.08); } }
+    .cr-panel { background: rgba(7,13,25,0.78); backdrop-filter: blur(8px); border: 1px solid rgba(45,212,191,0.38); border-radius: 16px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <canvas id="bg-super"></canvas>
+  <header class="grx-hdr" style="position:relative;z-index:3">
+    <a class="grx-brand" href="/senses" style="text-decoration:none">gaia · catch &amp; release</a>
+    <span style="font-size:11px;color:#5eead4">AlphaFold Torsion Lattice · Uncollapsed Anderson Superposition</span>
+    <a class="grx-vbtn active" href="https://water.primals.eco" style="margin-left:auto">💧 water.primals.eco →</a>
+  </header>
+
+  <main class="cr-wrap">
+    <div class="cr-drop" id="cr-drop"></div>
+    <section class="cr-panel">
+      <div style="font-size:11px;letter-spacing:.14em;color:#5eead4;text-transform:uppercase">Catch &amp; Release · Not an Error</div>
+      <h1 id="cr-title" style="font-size:26px;color:#ecfeff;margin:6px 0">ψ(path) Uncollapsed Superposition</h1>
+      <p id="cr-sub" style="color:#94a3b8;font-size:12.5px;line-height:1.55">
+        Every unmapped path enters Anderson quantum superposition across the AlphaFold contact lattice behind you — condensing as a living drop falling into <b>water.primals.eco</b>.
+      </p>
+      <div id="cr-metrics" style="margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px">Sampling Anderson Hamiltonian…</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+        <a id="cr-splash-now" class="grx-vbtn active" href="https://water.primals.eco">💧 Splash into water.primals.eco (<span id="cr-sec">9</span>s)</a>
+        <button id="cr-hold-btn" class="grx-vbtn">🔬 Hold Superposition Here</button>
+        <a class="grx-vbtn" href="/senses">👁 Open 4-Seat HUD</a>
+        <a class="grx-vbtn" href="/anchor">📱 Mobile Anchor</a>
+      </div>
+      <div id="cr-renvois" style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px"></div>
+    </section>
+  </main>
+
+  <script src="/static/js/redox/catch-release-drop.js?v=11"></script>
+</body>
+</html>

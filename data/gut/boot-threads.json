@@ -1,36 +1,36 @@
 ﻿{
-    "ts":  "2026-11-29T14:33:56-05:00",
+    "ts":  "2026-11-27T09:15:04-05:00",
     "wave":  "262+",
     "host":  "POLARIS",
-    "boot":  "2026-11-29T14:33:24",
+    "boot":  "2026-11-27T09:14:30",
     "tasks":  {
                   "GaiaLeftEyeWake":  {
-                                          "last":  "2026-11-29T14:33:43",
+                                          "last":  "2026-11-27T09:14:49",
                                           "result":  "0x1",
                                           "state":  "Ready"
                                       },
                   "GaiaRedoxSense":  {
-                                         "last":  "2026-11-29T14:33:43",
-                                         "result":  "0xFFFD0000",
+                                         "last":  "2026-11-27T09:14:49",
+                                         "result":  "0x0",
                                          "state":  "Ready"
                                      },
                   "Gaia-Startup-Watcher":  {
-                                               "last":  "2026-11-29T14:33:43",
+                                               "last":  "2026-11-27T09:14:49",
                                                "result":  "0x41301",
                                                "state":  "Running"
                                            },
                   "GaiaTor":  {
-                                  "last":  "2026-11-29T14:33:43",
+                                  "last":  "2026-11-27T09:14:49",
                                   "result":  "0x41301",
                                   "state":  "Running"
                               },
                   "GaiaGate":  {
-                                   "last":  "2026-11-29T14:33:43",
-                                   "result":  "0xFFFD0000",
+                                   "last":  "2026-11-27T09:14:49",
+                                   "result":  "0x0",
                                    "state":  "Ready"
                                },
                   "GaiaPostReboot":  {
-                                         "last":  "2026-11-29T14:33:43",
+                                         "last":  "2026-11-27T09:14:49",
                                          "result":  "0x0",
                                          "state":  "Ready"
                                      }
@@ -76,11 +76,11 @@
                       "11434":  false,
                       "9050":  true,
                       "9201":  false,
-                      "8080":  false,
+                      "8080":  true,
                       "7700":  false,
                       "9200":  false,
                       "31415":  false,
-                      "8443":  false
+                      "8443":  true
                   },
     "eyes":  {
                  "eastGate_wire":  {
@@ -91,8 +91,8 @@
                                    },
                  "rj45_ipv4":  true,
                  "northGate":  {
-                                   "gate8443":  false,
-                                   "data8080":  false,
+                                   "gate8443":  true,
+                                   "data8080":  true,
                                    "nucleus":  false
                                },
                  "eastGate_wifi":  {
@@ -102,10 +102,10 @@
                                    }
              },
     "repo":  {
-                 "eastgate":  "b1a0dedae",
-                 "ahead":  42,
-                 "head":  "02c6d0ba1",
-                 "uncommitted":  331
+                 "eastgate":  "5f594652d",
+                 "ahead":  0,
+                 "head":  "5f594652d",
+                 "uncommitted":  51
              },
     "new_seams":  {
                       "tasks":  [
@@ -115,8 +115,7 @@
 
                                   ],
                       "run_keys":  [
-                                       "EPLTarget\\P0000000000000002",
-                                       "EPSDNMON"
+
                                    ]
                   },
     "inventory":  {
@@ -137,15 +136,13 @@
                                        "Discord",
                                        "Steam",
                                        "Teams",
+                                       "EPLTarget\\P0000000000000000",
+                                       "EPLTarget\\P0000000000000001",
                                        "Mozilla-Firefox-308046B0AF4A39CB",
                                        "OneDrive",
                                        "AMDNoiseSuppression",
                                        "GoogleChromeAutoLaunch_2CAEEF3CAD647B7CF349AD7ACBF657CB",
                                        "Microsoft.Lists",
-                                       "EPLTarget\\P0000000000000001",
-                                       "EPLTarget\\P0000000000000002",
-                                       "EPLTarget\\P0000000000000000",
-                                       "EPSDNMON",
                                        "MicrosoftEdgeAutoLaunch_94203F58A7DF823B7C8AC88D331CECBC"
                                    ]
                   }

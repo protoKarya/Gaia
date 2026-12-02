@@ -1,0 +1,29 @@
+# benchScale topology stub — RustDesk key lab (docker backend)
+# Full desktop VMs: pair with agentReagents templates/test-ubuntu24-rustdesk-only.yaml via libvirt later.
+name: rustdesk-key-lab
+description: >
+  Two isolated hbbs/hbbr pins (alpha/beta) so clients can feel keys_confirmed mismatch
+  without touching homestead or Willis production mouths.
+version: 1
+hypervisor: docker
+network:
+  preset: localhost
+nodes:
+  - name: hbbs-alpha
+    role: id-server
+    image: rustdesk/rustdesk-server:latest
+    ports: ["31116:21116", "31117:21117"]
+  - name: hbbs-beta
+    role: id-server
+    image: rustdesk/rustdesk-server:latest
+    ports: ["32116:21116", "32117:21117"]
+experiments:
+  - id: key-mismatch
+    feel: "Retarget client alpha→beta without clearing keys_confirmed"
+  - id: keyless-single-pin
+    feel: "One ID pin, empty key, clear confirmed once"
+references:
+  agentReagents:
+    - templates/test-ubuntu24-rustdesk-only.yaml
+    - templates/ionchannel-ubuntu24-rustdesk.yaml
+  law: wateringHole/handoffs/RUSTDESK_PURGE_REBUILD_2026-12-02.md

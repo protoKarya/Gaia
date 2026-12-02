@@ -1,0 +1,62 @@
+# Local RustDesk KEY lab — feel Key mismatch without touching homestead gates.
+# benchScale docker backend / agentReagents rustdesk templates inspired this.
+#
+#   docker compose -f runtime/rd-sandbox/docker-compose.yml up -d
+#
+# Ports (host):
+#   alpha ID 127.0.0.1:31116  relay 31117
+#   beta  ID 127.0.0.1:32116  relay 32117
+# Keys are generated inside each hbbs volume — DIFFERENT pins on purpose.
+
+services:
+  hbbs-alpha:
+    image: rustdesk/rustdesk-server:latest
+    container_name: rd-sandbox-hbbs-alpha
+    command: hbbs -r hbbr-alpha:21117
+    volumes:
+      - alpha-data:/root
+    networks: [rdlab]
+    ports:
+      - "31115:21115"
+      - "31116:21116"
+      - "31118:21118"
+
+  hbbr-alpha:
+    image: rustdesk/rustdesk-server:latest
+    container_name: rd-sandbox-hbbr-alpha
+    command: hbbr
+    volumes:
+      - alpha-data:/root
+    networks: [rdlab]
+    ports:
+      - "31117:21117"
+
+  hbbs-beta:
+    image: rustdesk/rustdesk-server:latest
+    container_name: rd-sandbox-hbbs-beta
+    command: hbbs -r hbbr-beta:21117
+    volumes:
+      - beta-data:/root
+    networks: [rdlab]
+    ports:
+      - "32115:21115"
+      - "32116:21116"
+      - "32118:21118"
+
+  hbbr-beta:
+    image: rustdesk/rustdesk-server:latest
+    container_name: rd-sandbox-hbbr-beta
+    command: hbbr
+    volumes:
+      - beta-data:/root
+    networks: [rdlab]
+    ports:
+      - "32117:21117"
+
+networks:
+  rdlab:
+    name: rd-sandbox-net
+
+volumes:
+  alpha-data:
+  beta-data:
