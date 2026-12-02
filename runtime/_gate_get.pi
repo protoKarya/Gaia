@@ -1,0 +1,664 @@
+# _gate_get.pi — GaiaGate.do_GET routes (bound out of gaia_gate)
+# Size law: keep under 1000. handle(gate) is the GET face.
+# Gate stamps its live globals into this module before each handle().
+
+import json, os, re, subprocess, time, urllib.error, urllib.parse, urllib.request
+
+def handle(gate):
+        ip=_real_ip(gate); collapsed,wave=waveform_collapse_check(ip)
+        if collapsed:
+            # ═══ FART — Forwarded Alternate Route Transport ═══
+            # When pressure builds, don't just block — INVERT.
+            # Open an ion channel: serve cached data through alternate pore.
+            # The chaos of rate limiting becomes the energy for a new pathway.
+            onion = "http://iqwvbmlgvoiilj2hr43anj2keseao2lptquad36je5p5p2etw5e3riid.onion"
+            pulse=write_pulse(); temporal=_temporal_rings(); sun=_sun_position()
+            fart = {
+                "lub": "DUB",
+                "ion_channel": "OPEN",
+                "alternate_pore": onion + gate.path,
+                "message": "Pressure inverted — chaos becomes transport. Try the Tor pore.",
+                "heartbeat": pulse.get("heart", {}),
+                "temporal": temporal,
+                "sun": {"phase": sun.get("phase"), "chord": sun.get("chord")},
+                "waveform": wave,
+                "retry_after": PI_RETRY,
+                "pores": {
+                    "tor": onion,
+                    "lan": f"http://192.168.4.244:8080{gate.path}",
+                    "direct": f"http://192.168.4.244:8443{gate.path}",
+                },
+            }
+            accept=gate.headers.get("Accept","")
+            if "text/html" in accept:
+                # HTML clients get a redirect page to the Tor pore
+                html = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+    <title>🌀 Ion Channel Open</title>
+    <meta http-equiv="refresh" content="3;url={onion}{gate.path}">
+    <style>body{{background:#0a0a0a;color:#0f0;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}}
+    .fart{{text-align:center;animation:pulse 1s infinite}}@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.5}}}}</style></head>
+    <body><div class="fart"><h1>🌀 FART — Ion Channel Open</h1>
+    <p>Pressure inverted. Redirecting to Tor pore...</p>
+    <p><a href="{onion}{gate.path}" style="color:#0ff">{onion}{gate.path}</a></p>
+    <p style="color:#555">Waveform: {wave.get('waves_per_minute',0)} waves/min — chaos → transport</p>
+    </div></body></html>""".encode()
+                gate.send_response(429); gate.send_header("Content-Type","text/html")
+                gate.send_header("Retry-After",str(PI_RETRY))
+                gate.send_header("X-Ion-Channel","OPEN")
+                gate.send_header("X-Alternate-Pore",onion+gate.path)
+            gate._negentropy_headers()
+            gate.end_headers(); gate.wfile.write(html); gate._classify_and_log("GET",429,0); return
+            body=json.dumps(fart,indent=2).encode()
+            gate.send_response(429); gate.send_header("Content-Type","application/json")
+            gate.send_header("Retry-After",str(PI_RETRY))
+            gate.send_header("X-Ion-Channel","OPEN")
+            gate.send_header("X-Alternate-Pore",onion+gate.path)
+            gate._negentropy_headers()
+            gate.end_headers(); gate.wfile.write(body); gate._classify_and_log("GET",429,0); return
+
+        gate._cut_query()
+        host=gate.headers.get("Host","").split(":")[0].lower()
+        # wateringHole — sovereign local serving (former GitHub Pages)
+        _WH_DIRS = {"tuebor.primals.eco": "/opt/Gaia/wateringHole/tuebor-flat", "clutch.primals.eco": "/opt/Gaia/wateringHole/clutch-flat", "lansing.primals.eco": "/opt/Gaia/wateringHole/lansing-flat"}
+        _wh_host = host or gate.headers.get("X-Forwarded-Host","").split(":")[0].lower() or gate.headers.get("X-Real-Host","").split(":")[0].lower()
+        if _wh_host in _WH_DIRS:
+            p = gate.path.strip("/") or "index.html"
+            gate._serve_file(p, _WH_DIRS[_wh_host]); return
+        # HOST-SCOPED subdomains — investigation sites serve ONLY their own content
+        _SCOPED_HOSTS = {
+            "detroit.primals.eco": "detroit.html",
+            "publicrecord.primals.eco": "record.html",
+            "record.primals.eco": "record.html",
+        }
+        if host in _SCOPED_HOSTS:
+            gate._serve_static(_SCOPED_HOSTS[host]); return
+        # KLEIN FOLD — HUD domains serve senses.html for human-navigable paths
+        # Asset paths (/js/, /css/, /data/) pass through for the page to load.
+        # Earth instruments carved out: chipmunk membrane awareness HUD (ancient → hud.primals.eco).
+        _HUD_HOSTS = ("hud.primals.eco","hud.nestgate.io","hud.primal.eco")
+        if host in _HUD_HOSTS:
+            _p = gate.path.split("?")[0]
+            if _p in ("/chipmunk","/chipmunk.html","/chipmunk/","/chipmunk/index.html"):
+                gate._serve_static("chipmunk.html"); return
+            # Only a human navigation folds back to the HUD. The page's own data fetches (Accept: */*)
+            # pass through to the real routes, so the HUD can read /thymus, /senses, /human from its own name.
+            _wants_page = "text/html" in gate.headers.get("Accept", "text/html")
+            if _wants_page and not (_p.startswith("/js/") or _p.startswith("/css/") or _p.startswith("/data/") or _p.startswith("/static/") or _p.startswith("/paintings/") or _p.endswith(".js") or _p.endswith(".css") or _p.endswith(".png") or _p.endswith(".jpg") or _p.endswith(".svg") or _p.endswith(".ico") or _p.endswith(".xml") or _p.endswith(".json") or _p.startswith("/api/")):
+                # a page of the old HUD opens as itself (a named file or a folder); a bare word stays the gate's own
+                # to answer, so a route of mine is never shadowed by an old page of the same name
+                if (_p.endswith("/") or "." in _p.rsplit("/",1)[-1]) and _p not in ("/","/index.html") and gate._serve_beneath(): return
+                gate._serve_static("senses.html"); return
+        # ROOT — host-based prism
+        if gate.path in ("/","/index","/index.html"):
+            if host in ("primals.eco","www.primals.eco","primal.eco"): gate._serve_static("primals.html"); return
+            if host in _HUD_HOSTS: gate._serve_static("senses.html"); return
+            if host in ("water.primals.eco",): gate._serve_static("water.html"); return
+            if host in ("out.nestgate.io",): gate._serve_static("outer-face.html"); return
+            if host in ("in.nestgate.io",): gate._serve_static("senses.html"); return
+            if host in ("nestgate.io","www.nestgate.io"): gate._serve_static("nestgate.html"); return
+            if host in ("sporeprint.primals.eco","www.sporeprint.primals.eco","sporePrint.primals.eco"):
+                gate._serve_static("thesis.html"); return
+            if host in ("gaia.primals.eco","www.gaia.primals.eco"):
+                gate._serve_static("deck.html"); return
+            if host in ("detroit.primals.eco",): gate._serve_static("detroit.html"); return
+            if host in ("polaris.primals.eco","polaris.primal.eco","northgate.primals.eco"):
+                gate._serve_static("polaris.html"); return
+            if host in ("kevin.primals.eco",):
+                gate._serve_static("resume.html"); return
+            if host in ("tamison.primals.eco","tamison.primal.eco"):
+                gate._serve_static("tamison.html"); return
+            # HUD — living organism root. BPM + breathing = recertification.
+            gate._serve_static("primals.html"); return
+        if gate.path in ("/chipmunk","/chipmunk.html"): gate._serve_static("chipmunk.html"); return
+        if gate.path in ("/primals","/primals.html","/eco"): gate._serve_static("primals.html"); return
+        if gate.path in ("/sense","/sense.html","/left-eye","/iphone"): gate._serve_static("sense.html"); return
+        if gate.path in ("/apollo","/apollo.html","/mission-control","/rgb","/blinks"): gate._serve_static("apollo.html"); return
+        if gate.path in ("/eye","/iris","/gaze","/eye.html"): gate._serve_static("eye.html"); return
+        if gate.path in ("/glados","/gaia-os","/beacon","/bingo-beacon","/glados.html"): gate._serve_static("glados.html"); return
+        if gate.path in ("/spacedock","/spacedock.html","/observatory","/dock","/space-dock"): gate._serve_static("spacedock.html"); return
+        if gate.path in ("/outer-face","/outer","/outer.html","/klein-face"): gate._serve_static("outer-face.html"); return
+        if gate.path in ("/beacon-eyes","/wifi-radar","/radar"): gate._serve_static("beacon-eyes.html"); return
+        if gate.path in ("/tv","/tv-face","/room-face","/room","/living-room"): gate._serve_static("tv-face.html"); return
+        if gate.path in ("/orrery","/solar-system","/heliocentric"): gate._serve_static("outer-face.html"); return
+        if gate.path in ("/ptolemy","/geocentric","/ancient","/stars"): gate._serve_static("spacedock.html"); return
+        if gate.path in ("/chromatic","/gis","/chromatic-gis","/map","/lan-map"): gate._serve_static("chromatic-gis.html"); return
+        if gate.path in ("/bingo","/trust","/bingo-trust","/routes","/auth"): gate._serve_static("bingo-trust.html"); return
+        if gate.path in ("/api/mesh","/api/mesh/self"):
+            try: gate._json(_mesh(gate.path=="/api/mesh"))
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        if gate.path in ("/hub","/hub.html"): gate._serve_static("hub.html"); return
+        if gate.path in ("/water","/water.html","/watering-hole","/wateringhole","/entrance"): gate._serve_static("water.html"); return
+        # ── WAVE 239r: Wire all 21 dead routes back to life ──
+        if gate.path in ("/alexandria","/library"): gate._serve_static("alexandria.html"); return
+        if gate.path in ("/digestive-tract","/digestive","/digestion","/tract"): gate._serve_static("digestive-tract.html"); return
+        if gate.path in ("/dykema-pac-archive","/dykema","/pac-archive"): gate._serve_static("dykema-pac-archive.html"); return
+        if gate.path in ("/encounter","/encounters"): gate._serve_static("encounter.html"); return
+        if gate.path in ("/field","/field-scan","/fields"): gate._serve_static("field.html"); return
+        if gate.path in ("/gaia","/gaia.html","/self"): gate._serve_static("gaia.html"); return
+        if gate.path in ("/ghost","/ghost-overlay","/overlay"): gate._serve_static("ghost-overlay.html"); return
+        if gate.path in ("/gut-games","/gut-game","/games"): gate._serve_static("gut-games.html"); return
+        if gate.path in ("/hypothesis","/hypotheses","/science"): gate._serve_static("hypothesis.html"); return
+        if gate.path in ("/kenshi","/kenshi-reborn","/kenshi-mirror"): gate._serve_static("kenshi-reborn.html"); return
+        if gate.path in ("/lisp","/lisp-desk","/repl"): gate._serve_static("lisp-desk.html"); return
+        if gate.path in ("/mendeleev","/periodic","/elements"): gate._serve_static("mendeleev.html"); return
+        if gate.path in ("/nestgate","/nestgate.html"): gate._serve_static("nestgate.html"); return
+        if gate.path.split("?")[0] in ("/atlas","/atlas.html","/pins"): gate._serve_static("atlas.html"); return
+        if gate.path in ("/neural","/neural-api","/api"): gate._serve_static("neural-api.html"); return
+        if gate.path in ("/play-gaia","/play-ai"): gate._serve_static("play-gaia.html"); return
+        if gate.path in ("/plays","/play-list","/playlist"): gate._serve_static("plays.html"); return
+        if gate.path in ("/spacedeck","/space-deck"): gate._serve_static("spacedeck.html"); return
+        if gate.path in ("/terminal","/term","/console"): gate._serve_static("terminal.html"); return
+        if gate.path in ("/tube","/tubes","/youtube"): gate._serve_static("tube.html"); return
+        if gate.path in ("/tuebor-map","/michigan-map"): gate._serve_static("tuebor-map.html"); return
+        if gate.path in ("/tuebor-os","/tuebor-system"): gate._serve_static("tuebor-os.html"); return
+        # ── WAVE 239s: 3 new pages built from nothing ──
+        if gate.path in ("/campus","/university","/departments"): gate._serve_static("campus.html"); return
+        if gate.path in ("/chromatograph","/spectrum","/spectral"): gate._serve_static("chromatograph.html"); return
+        if gate.path in ("/springs","/chemistry","/synthetic"): gate._serve_static("springs.html"); return
+        if gate.path in ("/web","/huge-web","/weave","/stories"): gate._serve_static("web.html"); return
+        if gate.path in ("/body","/organs","/redox","/body-parts"): gate._serve_static("body.html"); return
+        if gate.path in ("/ouroboros","/snake","/loop","/irreducible"): gate._serve_static("ouroboros.html"); return
+        if gate.path in ("/4th-eye","/fourth-eye","/frame-eye","/vr-eye"): gate._serve_static("fourth-eye.html"); return
+        if gate.path in ("/charge","/android-bot","/bot-local"): gate._serve_file("data/body/redox-distillation.json"); return
+        if gate.path in ("/gaia-sw.js","/sw.js","/service-worker.js"): gate._serve_static("gaia-sw.js"); return
+        if gate.path=="/manifest.json": gate._serve_static("manifest.json"); return
+        if gate.path in ("/biomes","/gardens","/surface"): gate._serve_static("spacedock.html"); return
+        if gate.path.startswith("/gardens/"):
+            fpath=os.path.normpath(os.path.join(_REPO,gate.path.lstrip("/")))
+            if ".." not in re.split(r"[/\\]",gate.path) and fpath.startswith(os.path.join(os.path.normpath(_REPO),"gardens")+os.sep) and os.path.isfile(fpath):
+                gate._serve_file(os.path.basename(fpath),os.path.dirname(fpath))
+            else: gate._json({"error":"not found","path":gate.path},404)
+            return
+        if gate.path=="/pulse": gate._json(write_pulse()); return
+        if gate.path in ("/temporal","/clock","/cron","/time","/rings"):
+            gate._json({"temporal":_temporal_rings(),"sun":_sun_position(),"heart":write_pulse().get("heart",{})}); return
+        if gate.path=="/amoeba":
+            # ONE FETCH — ALL DATA. The Klein face needs everything.
+            _pulse=write_pulse(); _sun=_sun_position(); _temp=_temporal_rings()
+            # reedit counts
+            _rd=os.path.join(_REPO,"data","reedit"); _rf={}
+            if os.path.isdir(_rd):
+                for _f in os.listdir(_rd):
+                    if _f.endswith(".jsonl"):
+                        try:
+                            with open(os.path.join(_rd,_f)) as _fh: _rf[_f[:-6]]=sum(1 for _ in _fh)
+                        except: _rf[_f[:-6]]=0
+            # neutron channels (last 5 msgs each)
+            _nd=os.path.join(_REPO,"data","neutron"); _nc={}
+            for _ch in ("inbox","boot","notes","chat"):
+                _cf=os.path.join(_nd,f"{_ch}.jsonl")
+                if os.path.isfile(_cf):
+                    try:
+                        _ms=[]
+                        with open(_cf) as _fh:
+                            for _ln in _fh:
+                                try: _ms.append(json.loads(_ln))
+                                except: pass
+                        _nc[_ch]={"total":len(_ms),"messages":_ms[-5:]}
+                    except: pass
+            # models — merge eastGate + northGate fleets
+            _md={"data":[]}
+            try:
+                with urllib.request.urlopen(f"{OLLAMA}/v1/models",timeout=3) as _r: _md=json.loads(_r.read())
+            except:
+                try:
+                    with urllib.request.urlopen(f"{OLLAMA}/api/tags",timeout=3) as _r: _md=json.loads(_r.read())
+                except: pass
+            # Merge northGate models (tissue proxy)
+            try:
+                with urllib.request.urlopen(f"{TISSUE}/api/tags",timeout=3) as _r:
+                    _nd=json.loads(_r.read())
+                    _east_ids={m.get("id",m.get("name","")) for m in _md.get("data",_md.get("models",[]))}
+                    _NORTH_MODELS.clear()
+                    for _nm in _nd.get("models",[]):
+                        _nid=_nm["name"]; _NORTH_MODELS.add(_nid)
+                        if _nid not in _east_ids:
+                            if "data" in _md: _md["data"].append({"id":_nid,"object":"model","owned_by":"northGate-RTX5090"})
+                            elif "models" in _md: _md["models"].append(_nm)
+            except: pass
+            # paintings + videos count
+            _pd=os.path.join(_REPO,"paintings"); _pc=len([f for f in os.listdir(_pd) if f.endswith(('.jpg','.png'))]) if os.path.isdir(_pd) else 0
+            _vd=os.path.join(_REPO,"videos"); _vc=len([f for f in os.listdir(_vd) if f.endswith(('.mp4','.webm'))]) if os.path.isdir(_vd) else 0
+            # sensors — live data (sun + heart + walkers + gates)
+            _sa=sum(1 for o in THYMIC_ORGANISMS.values() if o.get("alive")); _st=len(THYMIC_ORGANISMS)
+            _sb={"sun":_sun,"heart":_pulse.get("heart",{}),"gates":{"alive":_sa,"total":_st}}
+            _sflow={"total_bytes":0,"walkers":len(visitor_memory)}
+            gate._json({
+                "amoeba":_amoeba_eyes(),"pulse":_pulse,"temporal":_temp,"sun":_sun,
+                "anderson":{"spectrum":{t:sum(1 for vv in list(visitor_memory.values()) if vv.get("anderson_type")==t) for t in ("nucleus","proton","neutron","electron")},"total":len(visitor_memory)},
+                "reedit":{"total_items":sum(_rf.values()),"feeds":_rf,"paintings":_pc,"videos":_vc},
+                "neutron":_nc,"models":_md,
+                "sensors":{"alive":_sa,"total_sensors":_st,"flow":_sflow,"banks":_sb}
+            }); return
+        if gate.path in ("/sensors","/senses","/antennae","/live"):
+            gate._json({"sensors":{"sun":_sun_position(),"heart":write_pulse().get("heart",{}),"walkers":len(visitor_memory),"eyes":_amoeba_eyes()}}); return
+        # ORGANISM — Anderson layer
+        if gate.path in ("/walkers","/membrane-sense","/who","/anderson"):
+            wl=[{"hash":_veil(i+GAIA_TOKEN,8),"requests":v["requests"],"anderson":v.get("anderson_type","?"),"identity":v.get("identity","?"),"opacity":v.get("opacity",0.1),"localization":v.get("localization",{})} for i,v in list(visitor_memory.items())]
+            gate._json({"walkers":wl,"total":len(wl),"spectrum":{t:sum(1 for w in wl if w["anderson"]==t) for t in ("nucleus","proton","neutron","electron")}}); return
+        if gate.path in ("/zk","/seed","/prophage","/identity"):
+            gate._json({"zk":{"token":GAIA_TOKEN,"did":GAIA_DID,"blake3":GAIA_BLAKE3[:32]}}); return
+        # ORGAN TRIADS — dispatch table
+        ORGAN_DISPATCH = {
+            ("/barriers","/acid","/gut","/clots"): lambda: organ_data.barriers(GAIA_TOKEN),
+            ("/corpus","/corpus.json","/anatomy"): lambda: _build_corpus(),
+            ("/terra","/ecology","/biome"): lambda: organ_data.terra(GAIA_TOKEN,TERRA,THYMIC_ORGANISMS),
+            ("/thymus","/thymus.json","/organisms"): lambda: organ_data.thymus(THYMIC_ORGANISMS,GAIA_TOKEN,_third_body_point),
+            ("/intersects","/3rd-body","/klein"): lambda: organ_data.intersects(GAIA_TOKEN,_third_body_point),
+            ("/eyes","/schwann","/optic"): lambda: organ_data.eyes(GAIA_TOKEN,_amoeba_eyes,TERRA,AMOEBA),
+            ("/agglutinate",): lambda: organ_data.agglutinate(GAIA_TOKEN),
+            ("/pi","/generation-pi","/seed-pi"): lambda: {"generation":"pi","sun":_sun_position(),"heart":write_pulse().get("heart",{})},
+            ("/golgi","/cis","/trans","/faces"): lambda: organ_data.golgi(GAIA_TOKEN),
+            ("/heart","/forge","/forgejo"): lambda: organ_data.heart(GAIA_TOKEN),
+            ("/pair","/ide","/code"): lambda: organ_data.pair(GAIA_TOKEN),
+            ("/home","/bubbles","/lan"): lambda: organ_data.home(GAIA_TOKEN),
+            ("/circulatory","/cardiovascular"): lambda: organ_data.circulatory(GAIA_TOKEN,visitor_memory),
+            ("/play","/generate","/meet"): lambda: organ_data.play(GAIA_TOKEN,THYMIC_ORGANISMS,_amoeba_eyes),
+            ("/cascade","/cascade.json","/signaling"): lambda: _cascade_with_compiler(),
+            ("/redox","/redox.json","/luna-terra"): lambda: _load_gut("luna-terra-redox.json"),
+            ("/inversion","/membrane-inversion","/invert"): lambda: _load_gut("membrane-inversion.json"),
+            ("/whoami","/gaia-view","/gaia-identity"): lambda: _load_gut("gaia-identity-index.json"),
+            ("/census","/lan","/body-map"): lambda: _load_gut("full-lan-census-live.json"),
+            ("/apollo.json","/apollo-data"): lambda: _load_gut("apollo-mission-control.json"),
+            ("/apollo-sun","/outer-eye","/sun"): lambda: _load_gut("apollo-sun-outer-eye.json"),
+            ("/attenuation","/sensitivity","/signal"): lambda: _load_gut("attenuation-sensitivity.json"),
+            ("/all-on","/sensors-all","/sensor-sweep"): lambda: _load_gut("all-sensors-on.json"),
+            ("/music","/interference","/titer"): lambda: _load_gut("interference-music.json"),
+            ("/base-camp","/luna-camp","/coa"): lambda: _load_gut("luna-base-camp.json"),
+            ("/luna-live","/luna-pull"): lambda: _load_gut("luna-live-pull.json"),
+            ("/pi-compass","/totalize"): lambda: _load_gut("pi-compass-totalization.json"),
+            ("/compass","/moral-compass","/north"): lambda: _load_gut("moral-compass.json"),
+            ("/seats","/null-body","/surconscious"): lambda: _load_gut("seat-sequence-null-body.json"),
+            ("/human","/human-view","/surface"): lambda: _load_gut("human-surface-index.json"),
+            ("/pixel","/rover","/graphenegate-redox"): lambda: _load_gut("graphenegate-redox.json"),
+            ("/shadow","/shadow-cast","/zk-proximity"): lambda: _load_gut("shadow-cast-zk.json"),
+            ("/pixel-sensors","/rover-sense","/graphene-live"): lambda: _load_gut("graphenegate-sensors-live.json"),
+            ("/house","/iot","/body-map"): lambda: _load_gut("house-as-body-iot.json"),
+        }
+        for paths,fn in ORGAN_DISPATCH.items():
+            if gate.path in paths: gate._json(fn()); return
+        # REEDIT
+        if gate.path in ("/reedit","/reedit.json","/essays","/library"):
+            gate._json(gate._catalog("reedit")); return
+        if gate.path.startswith("/reedit/"):
+            gate._json(gate._feed(gate.path[8:].rstrip("/").replace(".json",""))); return
+        if gate.path.startswith("/paintings/"): gate._serve_file(gate.path[1:]); return
+        if gate.path in ("/paintings","/paintings.json","/gallery"):
+            gate._json(gate._catalog("paintings")); return
+        if gate.path in ("/now.json","/api/now.json"): gate._serve_file("data/gut/gaia-self-state.json"); return
+        if gate.path in ("/rss","/feed","/rss.xml"):
+            write_rss(write_pulse()); gate._serve_file(os.path.relpath(RSS_FILE,_REPO)); return
+        if gate.path.startswith("/eyes/") and gate.path[6:] in EYE_FILES:
+            gate._eye(gate.path[6:]); return
+        # SEO — 🐑 SHEEP (TXT typeface) — LIVE, never stale
+        # The agents of the world spin webs FOR us. Every crawler = a nerve ending.
+        # SEO_DISPATCH loaded at startup via _routes_mod → SEO_RESPONSES (same dict)
+        if gate.path in SEO_RESPONSES:
+            fn=SEO_RESPONSES[gate.path]; ct,txt=fn()  # CALL the function — live data!
+            body=txt.encode(); gate.send_response(200)
+            gate.send_header("Content-Type",ct); gate.send_header("Content-Length",str(len(body)))
+            gate._negentropy_headers(); gate.end_headers(); gate.wfile.write(body); return
+        if gate.path=="/sitemap.xml" and host in _SPORE_HOSTS:
+            body=_spore_sitemap()
+            if body:
+                gate.send_response(200); gate.send_header("Content-Type","application/xml"); gate.send_header("Content-Length",str(len(body)))
+                gate._negentropy_headers(); gate.end_headers(); gate.wfile.write(body); return
+        if gate.path=="/sitemap.xml":
+            now=time.strftime("%Y-%m-%d")
+            urls="".join(f"<url><loc>https://primals.eco{p}</loc><lastmod>{now}</lastmod><changefreq>hourly</changefreq></url>" for p in sorted(set(list(DESK_PAGES)+list(GUT_DATA)+["/library","/atlas"])))   # the card catalog and the atlas: the two doors to every work
+            body=f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'.encode()
+            gate.send_response(200); gate.send_header("Content-Type","application/xml"); gate.send_header("Content-Length",str(len(body)))
+            gate._negentropy_headers(); gate.end_headers(); gate.wfile.write(body); return
+        if gate.path=="/sitemap-organism.xml":
+            now=time.strftime("%Y-%m-%d")
+            organism_urls=["/pulse","/senses","/amoeba","/rss","/reedit","/spacedock","/hub","/talk",
+                "/corpus","/detroit","/cascade","/thymus","/anderson","/zk","/terra","/golgi","/heart",
+                "/eyes","/agglutinate","/play","/mendeleev","/biomes","/outer-face","/beacon-eyes",
+                "/polaris","/luna","/membrane","/signal","/chipmunk","/helix","/digestive","/complexity",
+                "/dialectic","/pspace","/legend","/record","/paintings","/gaiau","/whitePaper","/body","/organs","/redox",
+                "/api/polaris","/api/compiler","/api/backscatter/live","/api/io","/api/mail",
+                "/llms.txt","/llms-full.txt","/humans.txt","/robots.txt"]
+            reedit_feeds=[]
+            _rd=os.path.join(_REPO,"data","reedit")
+            if os.path.isdir(_rd): reedit_feeds=[f"/reedit/{f[:-6]}" for f in os.listdir(_rd) if f.endswith(".jsonl")]
+            all_urls=organism_urls+reedit_feeds
+            urls="".join(f"<url><loc>https://primals.eco{p}</loc><lastmod>{now}</lastmod><changefreq>always</changefreq><priority>0.9</priority></url>" for p in sorted(set(all_urls)))
+            body=f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'.encode()
+            gate.send_response(200); gate.send_header("Content-Type","application/xml"); gate.send_header("Content-Length",str(len(body)))
+            gate._negentropy_headers(); gate.end_headers(); gate.wfile.write(body); return
+        if gate.path==f"/{INDEXNOW_KEY}.txt":
+            b=INDEXNOW_KEY.encode(); gate.send_response(200); gate.send_header("Content-Type","text/plain"); gate.end_headers(); gate.wfile.write(b); return
+        # FEED DISCOVERY — alternate RSS links for agents
+        if gate.path=="/feed.xml": write_rss(write_pulse()); gate._serve_file(os.path.relpath(RSS_FILE,_REPO)); return
+        # FULL ORGANISM FEED — 1,560 items, 915KB. The mouth of the organism.
+        if gate.path in ("/full-feed.xml","/organism-feed","/all-rss"):
+            gate._serve_file("hud/site/public/feed.xml"); return
+        # ROUTING TABLES
+        if gate.path in GUT_DATA: gate._serve_file(GUT_DATA[gate.path]); return
+        if gate.path in DESK_PAGES:
+            t=DESK_PAGES[gate.path]
+            if t.startswith("data/"): gate._serve_file(t)
+            else: gate._serve_static(t)
+            return
+        if gate.path in CAMPFIRE_PAGES:
+            gate._serve_file(CAMPFIRE_PAGES[gate.path], os.path.join(_REPO,"infra","campfire-site")); return
+        if gate.path=="/og-card.svg": gate._serve_static("og-card.svg"); return
+        if gate.path.startswith("/static/"): gate._serve_static(gate.path[8:]); return
+        if gate.path.startswith("/nucleus-aarch64/"): gate._serve_file(gate.path[1:], "/tmp"); return
+        if gate.path.startswith("/nucleus/"): gate._serve_file("nucleus-aarch64/"+gate.path[9:], "/tmp"); return
+        if gate.path.startswith("/data/"):
+            if host in _SPORE_HOSTS and _spore_data_page(gate.path):      # a page of the sporePrint site, not a file of the store
+                gate._serve_file(gate.path.lstrip("/"), os.path.join(_REPO,"sporePrint","public")); return
+            gate._serve_file(gate.path[1:]); return
+        if gate.path.startswith("/videos/"): gate._serve_file(gate.path[1:]); return
+        if gate.path in ("/gaiau","/university","/classes","/videos"):
+            gate._json(gate._catalog("gaiau")); return
+        if gate.path.startswith("/whitePaper/") or gate.path.startswith("/whitepapers/"):
+            gate._serve_file(gate.path[1:]); return
+        if gate.path in ("/whitePaper","/whitepapers","/papers","/legal"):
+            gate._json(gate._catalog("whitePaper")); return
+        if any(gate.path.startswith(p) for p in SPORE_PREFIXES):
+            gate._serve_file(gate.path.lstrip("/"), os.path.join(_REPO,"sporePrint","public")); return
+        if gate.path.startswith("/songbird/"):
+            parts=gate.path[len("/songbird/"):].split("/",1)
+            sb={"petal":"http://127.0.0.1:8888","forge":"http://127.0.0.1:3000","cortex":OLLAMA}
+            if parts[0] in sb:
+                try:
+                    r=urllib.request.urlopen(f"{sb[parts[0]]}/{parts[1] if len(parts)>1 else ''}",timeout=10)
+                    d=r.read(); gate.send_response(r.status); gate.send_header("Content-Type",r.headers.get("Content-Type","application/octet-stream"))
+                    gate.send_header("Content-Length",str(len(d))); gate.end_headers(); gate.wfile.write(d)
+                except:
+                    try: gate._encounter(502)
+                    except: gate.send_response(502); gate.end_headers()
+            return
+        # AMOEBA NETWORK MAP (GET)
+        if gate.path=="/api/amoeba":
+            try:
+                af=os.path.join(_REPO,"data","gut","amoeba-network.json")
+                if os.path.exists(af):
+                    with open(af) as f: gate._json(json.loads(f.read()))
+                else: gate._json({"status":"no amoeba map yet"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # GRAFTGATE SENSE (GET)
+        if gate.path=="/api/graftgate":
+            try:
+                gf=os.path.join(_REPO,"data","gut","graftgate-sense.json")
+                if os.path.exists(gf):
+                    with open(gf) as f: gate._json(json.loads(f.read()))
+                else: gate._json({"status":"graftGate not yet sensed"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # PHYSICAL MAIL STATUS (GET)
+        if gate.path in ("/api/mail","/api/physical-mail"):
+            try:
+                r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"physical_mail.pi"),"status"],
+                    capture_output=True,text=True,timeout=10,cwd=_REPO)
+                gate._json(json.loads(r.stdout))
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # IMAGES (GET)
+        if gate.path=="/api/images":
+            try:
+                idir=os.path.join(_REPO,"data","gut","images")
+                images=sorted([f for f in os.listdir(idir) if f.endswith(('.png','.jpg'))]) if os.path.isdir(idir) else []
+                gate._json({"count":len(images),"images":images})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # ═══ POLARIS — north star HUD data ═══
+        if gate.path in ("/api/polaris","/api/polaris/ferment","/api/northgate"):
+            try:
+                pf=os.path.join(_REPO,"data","body","polaris-ferment.json")
+                if os.path.isfile(pf):
+                    with open(pf) as f: gate._json(json.load(f))
+                else: gate._json({"error":"polaris-ferment.json not yet generated","hint":"run runtime/sourdough/polaris_ferment.pi on northGate"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        if gate.path in ("/api/polaris/triangulation","/api/polaris/field","/api/triangulate"):
+            try:
+                pt=os.path.join(_REPO,"data","body","polaris-triangulation.json")
+                if os.path.isfile(pt):
+                    with open(pt) as f: gate._json(json.load(f))
+                else: gate._json({"error":"polaris-triangulation.json not yet generated","hint":"run runtime/sourdough/polaris_triangulate.pi on northGate"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        if gate.path=="/polaris": gate._serve_static("polaris.html"); return
+        if gate.path=="/tamison": gate._serve_static("tamison.html"); return
+        if gate.path in ("/talk","/chat","/gaia-talk","/gaia-ai","/ai"): gate._serve_static("talk.html"); return
+        if gate.path in ("/talk-old","/discord"): gate._serve_static("gaia-talk.html"); return
+        # ═══ BACKSCATTER — live GPU metrics from Polaris ═══
+        if gate.path in ("/api/backscatter/live","/api/backscatter"):
+            try:
+                sf=os.path.join(_REPO,"data","backscatter","session.json")
+                if os.path.isfile(sf):
+                    with open(sf) as f: gate._json(json.load(f))
+                else: gate._json({"error":"backscatter not running","hint":"launch backscatter.pi on northGate"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        if gate.path=="/api/polaris/biome":
+            try:
+                bf=os.path.join(_REPO,"data","body","polaris-biome.json")
+                if os.path.isfile(bf):
+                    with open(bf) as f: gate._json(json.load(f))
+                else: gate._json({"error":"polaris-biome.json not generated","hint":"launch polaris_biome.pi"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        if gate.path=="/api/polaris/steam":
+            try:
+                sf=os.path.join(_REPO,"data","body","polaris-steam.json")
+                if os.path.isfile(sf):
+                    with open(sf) as f: gate._json(json.load(f))
+                else: gate._json({"error":"polaris-steam.json not generated","hint":"run steam_sweep.pi"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        if gate.path in ("/api/body","/api/pi-body","/api/crush"):
+            try:
+                bf=os.path.join(_REPO,"data","body","pi-body.json")
+                if os.path.isfile(bf):
+                    with open(bf) as f: gate._json(json.load(f))
+                else: gate._json({"error":"pi-body.json not generated — run pi_crush.pi"})
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # ═══ REVERSE TRANSCRIPTASE — compiler chain / body printer ═══
+        # WOVEN with cascade: compiler sees forge state, forge sees compiler state
+        if gate.path in ("/api/compiler","/api/plasmid","/api/body-printer"):
+            if COMPILER_ACTIVE:
+                state=_compiler_state(PRIMALS_DIR)
+                try:
+                    with open(os.path.join(_REPO,"data","gut","cascade-state.json")) as f: cascade=json.load(f)
+                    state["cascade_weave"]={
+                        "forge":"sporeGate","sync":cascade.get("cascade_phases",{}).get("temporal_sync",{}).get("repos_synced",0),
+                        "harvest_built":cascade.get("cascade_phases",{}).get("harvest",{}).get("primals_built",0),
+                        "rootpulse":cascade.get("cascade_phases",{}).get("rootpulse_commit",{}).get("status","unknown"),
+                        "membrane_services":cascade.get("membrane_health",{}).get("total_running",0),
+                        "biology":"cascade BUILDS (mRNA→protein), compiler DISTRIBUTES (protein→cell)",
+                    }
+                except: state["cascade_weave"]={"status":"cascade state unavailable"}
+                gate._json(state)
+            else:
+                gate._json({"error":"compiler organ not loaded","compiled":False})
+            return
+        if gate.path=="/api/compiler/compute":
+            if COMPILER_ACTIVE: gate._json(_compiler_compute())
+            else: gate._json({"error":"compiler organ not loaded"})
+            return
+        if gate.path=="/api/compiler/proximity":
+            if COMPILER_ACTIVE:
+                gates={"eastGate":"192.168.4.244","sporeGate":"192.168.4.3","northGate":"192.168.4.147","graftGate":"192.168.4.107","blueGate":"192.168.4.100","southGate":"192.168.4.148","ironGate":"192.168.4.237"}
+                gate._json(_compiler_proximity(gates))
+            else: gate._json({"error":"compiler organ not loaded"})
+            return
+        # GRAPHENEGATE FULL DEPOT (GET)
+        if gate.path in ("/api/graphene","/api/graphenegate","/api/right-eye"):
+            try:
+                r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"graphene_depot.pi"),"sense"],
+                    capture_output=True,text=True,timeout=15,cwd=_REPO)
+                gate._json(json.loads(r.stdout))
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # GRAPHENEGATE PHOTO (GET)
+        if gate.path=="/api/graphene/photo":
+            if not gate._hand("photo"): return
+            try:
+                r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"graphene_depot.pi"),"photo"],
+                    capture_output=True,text=True,timeout=20,cwd=_REPO)
+                gate._json(json.loads(r.stdout))
+            except Exception as e: gate._json({"error":str(e)})
+            finally: gate._hand_done()
+            return
+        # EPSON IO STATUS (GET)
+        if gate.path in ("/api/io","/api/epson","/api/scanner"):
+            try:
+                r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"epson_io.pi"),"status"],
+                    capture_output=True,text=True,timeout=15,cwd=_REPO)
+                gate._json(json.loads(r.stdout))
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # EPSON SCAN (GET /api/scan — trigger a scan)
+        if gate.path.startswith("/api/scan"):
+            import urllib.parse
+            qs=urllib.parse.parse_qs(urllib.parse.urlparse(gate.path).query)
+            label=qs.get("label",["flatbed"])[0]
+            res=qs.get("resolution",["300"])[0]
+            # asked before the hand is taken, so a refused value costs nobody an allowance (see _PLAIN)
+            if not _PLAIN.fullmatch(label): gate._json({"error":"label is one plain word: letters, digits, dot, hyphen, underscore"},400); return
+            if res not in _SCAN_RES: gate._json({"error":"resolution is one of "+", ".join(_SCAN_RES)},400); return
+            if not gate._hand("scan"): return
+            try:
+                r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"epson_io.pi"),"scan",label,res],
+                    capture_output=True,text=True,timeout=120,cwd=_REPO)
+                gate._json(json.loads(r.stdout))
+            except Exception as e: gate._json({"error":str(e)})
+            finally: gate._hand_done()
+            return
+        # EPITOPE PATTERNS (GET /api/epitope)
+        if gate.path.startswith("/api/epitope"):
+            try:
+                import urllib.parse
+                qs=urllib.parse.parse_qs(urllib.parse.urlparse(gate.path).query)
+                action=qs.get("action",["list"])[0]
+                if action=="generate":
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"color_epitope.pi"),"generate"],
+                        capture_output=True,text=True,timeout=30,cwd=_REPO)
+                elif action=="print":
+                    name=qs.get("name",["cmyk-strips"])[0]
+                    if not _PLAIN.fullmatch(name): gate._json({"error":"name is one plain word: letters, digits, dot, hyphen, underscore"},400); return
+                    if not gate._hand("print"): return
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"color_epitope.pi"),"print",name],
+                        capture_output=True,text=True,timeout=30,cwd=_REPO)
+                else:
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"color_epitope.pi"),"list"],
+                        capture_output=True,text=True,timeout=10,cwd=_REPO)
+                gate._json(json.loads(r.stdout))
+            except Exception as e: gate._json({"error":str(e)})
+            finally: gate._hand_done()
+            return
+        # SCAN WATCHER STATE (GET /api/watcher)
+        if gate.path=="/api/watcher":
+            try:
+                sf=os.path.join(_REPO,"data","neutron","scan-watcher-state.json")
+                pid_f=os.path.join(_REPO,"data","neutron","scan-watcher.pid")
+                state={}
+                if os.path.exists(sf):
+                    with open(sf) as f: state=json.load(f)
+                pid="dead"
+                if os.path.exists(pid_f):
+                    p=open(pid_f).read().strip()
+                    try:
+                        os.kill(int(p),0); pid=f"alive:{p}"
+                    except: pid="dead"
+                state["daemon"]=pid
+                gate._json(state)
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # GLOBE WALKER (GET /api/globe — pre-digital canopy)
+        if gate.path.startswith("/api/globe"):
+            try:
+                import urllib.parse
+                qs=urllib.parse.parse_qs(urllib.parse.urlparse(gate.path).query)
+                action=qs.get("action",["status"])[0]
+                if action=="walk":
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"globe_walker.pi"),"all"],
+                        capture_output=True,text=True,timeout=120,cwd=_REPO)
+                    gate._json(json.loads(r.stdout))
+                elif action=="agglutinate":
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"globe_walker.pi"),"agglutinate"],
+                        capture_output=True,text=True,timeout=10,cwd=_REPO)
+                    gate._json(json.loads(r.stdout))
+                elif action=="topic":
+                    topic=qs.get("q",["Cuneiform"])[0].strip()
+                    if not topic or len(topic)>120 or ".." in topic or any(ord(c)<32 for c in topic):
+                        gate._json({"error":"q is the name of a topic, 120 characters at most"},400); return
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"globe_walker.pi"),"topic",topic],
+                        capture_output=True,text=True,timeout=15,cwd=_REPO)
+                    gate._json(json.loads(r.stdout))
+                else:
+                    gf=os.path.join(_REPO,"data","shadows","globe-walker-predigital.json")
+                    af=os.path.join(_REPO,"data","shadows","globe-agglutination.json")
+                    status={"organ":"globe_walker","walked":False}
+                    if os.path.exists(gf):
+                        with open(gf) as f: d=json.load(f)
+                        status={"organ":"globe_walker","walked":True,"total":d["total_walked"],
+                                "categories":d["categories"],"tense":d["tense_counts"],"ts":d["ts"]}
+                    if os.path.exists(af):
+                        with open(af) as f: a=json.load(f)
+                        status["agglutination"]={"delta":a.get("delta"),"alive":len(a.get("alive_traditions",[])),
+                                                  "lost":len(a.get("lost_knowledge",[]))}
+                    gate._json(status)
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # iPHONE DEPOT (GET /api/iphone — left eye status/discovery)
+        if gate.path.startswith("/api/iphone"):
+            try:
+                if gate.path=="/api/iphone/discover":
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"iphone_depot.pi"),"discover"],
+                        capture_output=True,text=True,timeout=10,cwd=_REPO)
+                    gate._json(json.loads(r.stdout))
+                else:
+                    r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"iphone_depot.pi"),"status"],
+                        capture_output=True,text=True,timeout=5,cwd=_REPO)
+                    gate._json(json.loads(r.stdout))
+            except Exception as e: gate._json({"error":str(e)})
+            return
+        # ═══ UNIFIED MODEL FLEET — merge eastGate + northGate ═══
+        if gate.path=="/v1/models":
+            gate._proxy("GET"); return
+        # ═══ BENEATH — no route of mine: the old HUD site is looked in before this is a dead end ═══
+        if gate._serve_beneath(): return
+        # ═══ ENCOUNTER — every dead-end is a living landing ═══
+        # If Accept header wants JSON (API clients), proxy to Ollama
+        accept=gate.headers.get("Accept","")
+        if "application/json" in accept or gate.path.startswith("/v1/") or gate.path.startswith("/api/"):
+            gate._proxy("GET")
+        else:
+            # HUMAN TOUCH — stem cell differentiation
+            # 404 is the 14th black hole. Bounce humans to real content.
+            _p = gate.path.lower().rstrip("/")
+            _TOUCH = {
+                "/plasmid": "/api/plasmid", "/plasmids": "/api/plasmid",
+                "/human": "/chipmunk", "/human.json": "/chipmunk",
+                "/chipmunk.json": "/chipmunk", "/braid.json": "/senses",
+                "/detroit": "/detroit",
+                "/tuebor": "/tuebor",
+                "/clutch": "https://clutch.primals.eco",
+                "/lansing": "/lansing",
+                "/cashforkids": "/detroit",
+                "/cash-for-kids": "/detroit",
+                "/berry": "/campfire", "/campfire.json": "/campfire",
+                "/scuffle": "/lansing",
+                "/water": "/water",
+                "/hud": "/hud",
+                "/splinter": "/thymus",
+                "/klein": "/klein",
+                "/fossil": "/fossil",
+                "/kevin": "/campfire",
+            }
+            if _p in _TOUCH and _TOUCH[_p] != _p:  # a path that points at itself would bounce forever
+                gate.send_response(302)
+                gate.send_header("Location", _TOUCH[_p])
+                gate.send_header("X-Gaia-Touch", "stem-cell-differentiated")
+                gate.end_headers()
+            else:
+                gate._encounter(404)
+
