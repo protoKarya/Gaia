@@ -14,10 +14,14 @@
   ];
 
   var SCIENCE = [
-    { id: 'sporeprint', url: 'https://sporeprint.primals.eco',  label: 'sporePrint', desc: '504 pages' },
+    { id: 'sporeprint', url: 'https://sporeprint.primals.eco',  label: 'sporePrint', desc: 'door' },
     { id: 'upper',      url: 'https://protokarya.github.io/sporePrint/', label: 'UPPER', desc: 'github.io host' },
+    { id: 'thesis',     url: 'https://thesis.primals.eco',      label: 'thesis',     desc: 'answers' },
     { id: 'hypothesis', url: 'https://hypothesis.primals.eco',  label: 'hypothesis', desc: 'questions' },
-    { id: 'thesis',     url: 'https://thesis.primals.eco',      label: 'thesis',     desc: 'answers' }
+    { id: 'cogen',      url: 'https://cogen.primals.eco',       label: 'cogen',      desc: 'lossy=creative' },
+    { id: 'philosophy', url: 'https://philosophy.primals.eco',  label: 'philosophy', desc: 'atlasHugged' },
+    { id: 'kantheosis', url: 'https://kantheosis.primals.eco',  label: 'kantheosis', desc: 'K-NOME' },
+    { id: 'knome',      url: 'https://knome.primals.eco',       label: 'knome',      desc: 'evolution' }
   ];
 
   var MEMBRANE = [

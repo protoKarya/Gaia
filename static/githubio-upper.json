@@ -1,45 +1,62 @@
 {
-  "ts": "2026-12-02T22:00:00Z",
+  "ts": "2026-12-02T22:10:00Z",
   "type": "GITHUBIO-UPPER",
-  "law": "protokarya.github.io/sporePrint is UPPER written host · sporeprint.primals.eco redirects into it · feet CATCH failed gateways back into hud.primals.eco mesh",
+  "law": "protokarya.github.io/sporePrint is UPPER written host · primals doors redirect or live-render · CATCH unpublished UPPER + dead gateways into HUD mesh",
   "upper_door": "https://protokarya.github.io/sporePrint/",
   "primals_door": "https://sporeprint.primals.eco/",
   "hud_mesh": "https://hud.primals.eco/senses#mesh",
   "pages": {
     "home": "https://protokarya.github.io/sporePrint/",
+    "thesis": "https://protokarya.github.io/sporePrint/thesis/",
+    "philosophy": "https://protokarya.github.io/sporePrint/philosophy/",
+    "kantheosis": "https://protokarya.github.io/sporePrint/methodology/k-nome-programming/",
+    "knome": "https://protokarya.github.io/sporePrint/methodology/knome-evolution/",
     "living_systems": "https://protokarya.github.io/sporePrint/lab/living-systems/",
     "pseudospore": "https://protokarya.github.io/sporePrint/pseudospore/",
-    "thesis": "https://protokarya.github.io/sporePrint/thesis/"
+    "science": "https://protokarya.github.io/sporePrint/science/"
+  },
+  "live_not_upper_yet": {
+    "hypothesis": "https://hypothesis.primals.eco/",
+    "cogen": "https://cogen.primals.eco/",
+    "note": "content exists in sporePrint/content but Pages build has no /hypothesis/ or /cogen/ yet — doors stay on gaia-hud live"
+  },
+  "doors": {
+    "thesis": "https://thesis.primals.eco/",
+    "hypothesis": "https://hypothesis.primals.eco/",
+    "cogen": "https://cogen.primals.eco/",
+    "philosophy": "https://philosophy.primals.eco/",
+    "kantheosis": "https://kantheosis.primals.eco/",
+    "knome": "https://knome.primals.eco/"
   },
   "catch": [
     {
       "fail": "https://protokarya.github.io/thesis/",
-      "why": "wrong path · thesis lives under /sporePrint/thesis/",
+      "why": "wrong path",
       "live": "https://protokarya.github.io/sporePrint/thesis/",
       "hud": "https://hud.primals.eco/senses#hypothesis"
     },
     {
-      "fail": "https://protokarya.github.io/",
-      "why": "org root has no Pages site",
-      "live": "https://protokarya.github.io/sporePrint/",
-      "hud": "https://hud.primals.eco/senses#mesh"
+      "fail": "https://protokarya.github.io/sporePrint/hypothesis/",
+      "why": "UPPER not published yet",
+      "live": "https://hypothesis.primals.eco/",
+      "hud": "https://hud.primals.eco/senses#hypothesis"
     },
     {
-      "fail": "thesis.primals.eco 502",
-      "live": "https://protokarya.github.io/sporePrint/thesis/",
+      "fail": "https://protokarya.github.io/sporePrint/cogen/",
+      "why": "UPPER not published yet",
+      "live": "https://cogen.primals.eco/",
       "hud": "https://hud.primals.eco/senses"
     },
     {
-      "fail": "detroit.primals.eco 521",
-      "live": "https://detroit.primals.eco/",
+      "fail": "https://protokarya.github.io/sporePrint/kantheosis/",
+      "why": "path is methodology/k-nome-programming",
+      "live": "https://protokarya.github.io/sporePrint/methodology/k-nome-programming/",
+      "hud": "https://hud.primals.eco/senses"
+    },
+    {
+      "fail": "kantheosis/knome 521/timeout",
+      "live": "https://protokarya.github.io/sporePrint/methodology/knome-evolution/",
       "hud": "https://hud.primals.eco/senses"
     }
-  ],
-  "back_into_hud": [
-    "https://hud.primals.eco/",
-    "https://hud.primals.eco/senses",
-    "https://hud.primals.eco/senses#mesh",
-    "https://hud.primals.eco/js/hud-widget.js",
-    "https://hud.primals.eco/js/footer-ring.js"
   ]
 }
