@@ -1,0 +1,54 @@
+{
+  "ts": "2026-12-02T21:30:00Z",
+  "type": "DETROIT-PUBLIC-TRIAD",
+  "law": "detroit is public-record SEO landing · publicRecord is evidence organ · defendDetroit is defense org · supporting ≤3 hops from detroit · sibling to kevin outer triad",
+  "seo_door": "https://detroit.primals.eco/",
+  "triad": {
+    "detroit": {
+      "href": "https://detroit.primals.eco/",
+      "role": "SEO door · Cash for Kids 2 live face",
+      "hop": 0
+    },
+    "publicRecord": {
+      "href": "https://github.com/defendDetroit/publicRecord",
+      "clone": "https://git.primals.eco/publicRecord/detroit",
+      "role": "evidence library · clone/verify",
+      "hop": 1
+    },
+    "defendDetroit": {
+      "href": "https://github.com/defendDetroit",
+      "role": "defense org umbrella",
+      "hop": 1
+    }
+  },
+  "hops": {
+    "0": ["https://detroit.primals.eco/", "#record", "#defend", "#threat", "#clone"],
+    "1": [
+      "https://github.com/defendDetroit/publicRecord",
+      "https://github.com/defendDetroit",
+      "https://tuebor.primals.eco/",
+      "https://clutch.primals.eco/",
+      "https://gorilla.primals.eco/"
+    ],
+    "2": [
+      "https://detroit.primals.eco/analysis/under-threat/",
+      "https://detroit.primals.eco/analysis/the-enterprise/",
+      "https://github.com/defendDetroit/cash4kids",
+      "https://github.com/defendDetroit/blackbook"
+    ],
+    "3": [
+      "https://tuebor.primals.eco/investigate/",
+      "https://tuebor.primals.eco/actors/",
+      "https://tuebor.primals.eco/timeline/",
+      "https://nestgate.io/"
+    ]
+  },
+  "doors": {
+    "catalog": "/static/detroit-public-triad.json",
+    "detroit": "https://detroit.primals.eco/",
+    "publicRecord": "https://github.com/defendDetroit/publicRecord",
+    "defendDetroit": "https://github.com/defendDetroit",
+    "llms": "https://detroit.primals.eco/llms.txt",
+    "kevin_sibling": "https://kevin.primals.eco/"
+  }
+}

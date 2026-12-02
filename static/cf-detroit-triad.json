@@ -1,0 +1,16 @@
+{
+  "law": "detroit = public-record SEO door · publicRecord + defendDetroit = hop-1 · supporting ≤3 hops",
+  "stamp": "2026-12-02T21:30:00Z",
+  "ternary": "1 > .000 < 0",
+  "seo_door": "https://detroit.primals.eco/",
+  "triad": {
+    "detroit": "https://detroit.primals.eco/",
+    "publicRecord": "https://github.com/defendDetroit/publicRecord",
+    "defendDetroit": "https://github.com/defendDetroit"
+  },
+  "catalog": "/static/detroit-public-triad.json",
+  "feet": "/api/feet",
+  "api": "/api/detroit",
+  "llms": "https://detroit.primals.eco/llms.txt",
+  "sibling": "kevin outer triad"
+}
