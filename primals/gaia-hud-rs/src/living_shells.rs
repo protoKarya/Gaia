@@ -24,11 +24,11 @@ const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw �
 <a href='/ide' title='window pane'>⧉ pane</a></footer>";
 
 fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=32'></script>")).collect();
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=71'></script>")).collect();
     format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
-<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=32'></head>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=71'></head>\
 <body class='sn-pane sn-trefoil' data-pane='i' data-knot='trefoil'>{LEFT}{OBTUSE}\
 <header class='sn-top' data-stereo='D' title='TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY'>\
 <div class='sn-brand'><strong>{}</strong>{NAV}</div>\
@@ -52,7 +52,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <a class='sn-tri body' href='/anchor'><b>BODY</b><span>Human touches · INTO her+agent</span></a>\
 </div><div id='hud-tabs' class='sn-tabs'>\
 <button class='sn-tab active' data-tab='desks' data-strand='brain'>LITHO · desk</button>\
-<button class='sn-tab' data-tab='watering' data-strand='gut'>wateringHole</button>\
+<button class='sn-tab' data-tab='watering' data-strand='gut'>💧 watering · pool</button>\
 <button class='sn-tab' data-tab='skunky' data-strand='gut'>GUT · skunky</button>\
 <button class='sn-tab' data-tab='ectoderm' data-strand='gut'>GUT · ectoderm</button>\
 <button class='sn-tab' data-tab='mesh' data-strand='brain'>mesh</button>\
@@ -68,7 +68,38 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <a class='sn-tab' href='/wateringhole' style='text-decoration:none'>hugo hole</a>\
 <a class='sn-tab' href='/paintings' style='text-decoration:none'>365</a></div>\
 <section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
-            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/watering-hole.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
+            &[
+                "/static/js/redox/gpu-thermal.js",
+                "/static/js/nestgate-hud-bridge.js",
+                "/static/js/stereo-chiasm.js",
+                "/static/sky.js",
+                "/static/js/gaia-pt-host.js",
+                "/static/js/organism-pi-body.js",
+                "/static/js/globe-lithosphere.js",
+                "/static/js/ouroboros-orthogonal-hud.js",
+                "/static/js/redox/vine-gossip-deck.js",
+                "/static/js/redox/guidestone-spectrum.js",
+                "/static/js/redox/pi-senses-globe.js",
+                "/static/js/redox/pi-windows.js",
+                "/static/js/redox/selective-perm.js",
+                "/static/js/redox/desks-eyes.js",
+                "/static/js/redox/mesh-crosstalk-ide.js",
+                "/static/js/redox/ide-tri.js",
+                "/static/js/redox/rain-surface.js",
+                "/static/js/redox/watering-hole.js",
+                "/static/js/redox/talos-maze.js",
+                "/static/js/redox/anderson-rebalance.js",
+                "/static/js/redox/membrane-earth.js",
+                "/static/js/redox/hubble-nadir.js",
+                "/static/js/redox/gis-hud.js",
+                "/static/js/redox/earth-amalgam.js",
+                "/static/js/redox/city-geode.js",
+                "/static/js/redox/resume-phi.js",
+                "/static/js/redox/resume-trace.js",
+                "/static/js/redox/litho-edge.js",
+                "/static/js/redox/senses-shell.js",
+                "/static/js/redox/senses-boot.js",
+            ],
         )),
         "nestgate" => Some(doc_wrap(
             "nestgate.io — OUTER · GUT sees OUT · Trefoil TRANS face",
