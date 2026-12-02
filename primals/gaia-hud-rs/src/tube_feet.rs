@@ -1,42 +1,43 @@
-//! tube_feet.rs — Kevin outer triad + Detroit public triad ≤3 hops. (<100L)
+//! tube_feet.rs — Kevin/Detroit triads + github.io UPPER ≤3 hops · CATCH fail→HUD/mesh. (<100L)
 use crate::json_min::esc;
 use std::path::Path;
 /// href, title, src, parent
 const FEET: &[(&str, &str, &str, &str)] = &[
     ("https://kevin.primals.eco/", "artisan ME", "whitePaper/attsi/non-anon/who_what_where_why.md", "/"),
-    ("https://kevin.primals.eco/hire", "Hire CV", "whitePaper/attsi/non-anon/resume.md", "https://kevin.primals.eco/"),
-    ("https://hud.primals.eco/senses", "HUD GIS", "", "https://kevin.primals.eco/"),
+    ("https://hud.primals.eco/senses", "HUD GIS mesh", "", "https://kevin.primals.eco/"),
     ("https://water.primals.eco/", "water", "", "https://kevin.primals.eco/"),
-    ("https://sporeprint.primals.eco/", "sporePrint", "sporePrint/content/_index.md", "https://kevin.primals.eco/"),
-    ("https://sporeprint.primals.eco/philosophy/", "atlasHugged", "sporePrint/content/philosophy/_index.md", "https://kevin.primals.eco/"),
-    ("https://thesis.primals.eco/", "thesis", "sporePrint/content/thesis/_index.md", "https://kevin.primals.eco/"),
-    ("https://hud.primals.eco/senses#yellowstone", "Yellowstone", "whitePaper/attsi/non-anon/who_what_where_why.md#yellowstone", "https://kevin.primals.eco/"),
-    ("https://me.primals.eco/", "visitor ME", "whitePaper/attsi/non-anon/who_what_where_why.md", "https://kevin.primals.eco/"),
-    ("https://hud.primals.eco/paintings", "365 paintings", "", "https://hud.primals.eco/senses"),
-    ("https://hud.primals.eco/nest", "nest composite", "", "https://hud.primals.eco/senses"),
-    ("https://hud.primals.eco/museum", "museum", "", "https://hud.primals.eco/senses"),
+    ("https://sporeprint.primals.eco/", "sporePrint door", "sporePrint/content/_index.md", "https://kevin.primals.eco/"),
+    ("https://protokarya.github.io/sporePrint/", "UPPER sporePrint", "sporePrint/content/_index.md", "https://sporeprint.primals.eco/"),
+    ("https://protokarya.github.io/sporePrint/lab/living-systems/", "living-systems UPPER", "sporePrint/content/lab/living-systems.md", "https://protokarya.github.io/sporePrint/"),
+    ("https://protokarya.github.io/sporePrint/pseudospore/", "pseudospore UPPER", "sporePrint/content/pseudospore/_index.md", "https://protokarya.github.io/sporePrint/"),
+    ("https://protokarya.github.io/sporePrint/thesis/", "thesis UPPER", "sporePrint/content/thesis/_index.md", "https://protokarya.github.io/sporePrint/"),
+    ("https://thesis.primals.eco/", "thesis door", "sporePrint/content/thesis/_index.md", "https://sporeprint.primals.eco/"),
     ("https://hypothesis.primals.eco/", "hypothesis", "sporePrint/content/hypothesis/_index.md", "https://sporeprint.primals.eco/"),
-    ("https://nestgate.io/", "nestgate TRANS", "", "https://hud.primals.eco/nest"),
-    ("https://hud.primals.eco/glossary", "glossary", "", "https://hud.primals.eco/museum"),
+    ("https://hud.primals.eco/senses#mesh", "HUD mesh catch", "", "https://protokarya.github.io/sporePrint/"),
+    ("https://hud.primals.eco/senses#hypothesis", "HUD instrument", "", "https://hypothesis.primals.eco/"),
     ("https://detroit.primals.eco/", "detroit public record", "publicRecord/site/content/_index.md", "/"),
     ("https://github.com/defendDetroit/publicRecord", "publicRecord evidence", "publicRecord/README.md", "https://detroit.primals.eco/"),
     ("https://github.com/defendDetroit", "defendDetroit org", "", "https://detroit.primals.eco/"),
     ("https://tuebor.primals.eco/", "tuebor defend", "tuebor/site/content/_index.md", "https://detroit.primals.eco/"),
     ("https://clutch.primals.eco/", "clutch investigation", "", "https://detroit.primals.eco/"),
     ("https://gorilla.primals.eco/", "gorilla methodology", "", "https://detroit.primals.eco/"),
-    ("https://detroit.primals.eco/analysis/under-threat/", "under threat", "publicRecord/site/content/analysis/under-threat.md", "https://github.com/defendDetroit/publicRecord"),
-    ("https://detroit.primals.eco/analysis/the-enterprise/", "the enterprise", "publicRecord/site/content/analysis/the-enterprise.md", "https://github.com/defendDetroit/publicRecord"),
-    ("https://github.com/defendDetroit/cash4kids", "cash4kids", "", "https://github.com/defendDetroit"),
-    ("https://github.com/defendDetroit/blackbook", "blackbook", "", "https://github.com/defendDetroit"),
-    ("https://tuebor.primals.eco/investigate/", "FOIA investigate", "", "https://tuebor.primals.eco/"),
-    ("https://tuebor.primals.eco/actors/", "actors", "", "https://clutch.primals.eco/"),
-    ("https://tuebor.primals.eco/timeline/", "timeline", "", "https://detroit.primals.eco/analysis/under-threat/"),
+    ("https://nestgate.io/", "nestgate TRANS", "", "https://hud.primals.eco/senses"),
+    ("https://hud.primals.eco/museum", "museum", "", "https://hud.primals.eco/senses"),
+    ("https://kevin.primals.eco/hire", "Hire CV", "whitePaper/attsi/non-anon/resume.md", "https://kevin.primals.eco/"),
+];
+/// fail door → live UPPER/HUD catch (gateway 404/502/521)
+const CATCH: &[(&str, &str, &str)] = &[
+    ("https://protokarya.github.io/thesis/", "https://protokarya.github.io/sporePrint/thesis/", "https://hud.primals.eco/senses#hypothesis"),
+    ("https://protokarya.github.io/", "https://protokarya.github.io/sporePrint/", "https://hud.primals.eco/senses#mesh"),
+    ("https://thesis.primals.eco/", "https://protokarya.github.io/sporePrint/thesis/", "https://hud.primals.eco/senses"),
+    ("https://detroit.primals.eco/", "https://detroit.primals.eco/", "https://hud.primals.eco/senses"),
+    ("https://sporeprint.primals.eco/", "https://protokarya.github.io/sporePrint/", "https://hud.primals.eco/senses#mesh"),
 ];
 fn canon(h: &str) -> String { h.trim_end_matches('/').to_string() }
 fn bite(repo: &Path, src: &str) -> (u32, String) {
     if src.is_empty() { return (0, String::new()); }
     let path = src.split('#').next().unwrap_or(src);
-    let raw = match std::fs::read_to_string(repo.join(path)) { Ok(s) => s, Err(_) => return (0, "barren · not on this face yet".into()) };
+    let raw = match std::fs::read_to_string(repo.join(path)) { Ok(s) => s, Err(_) => return (0, "barren · catch → HUD mesh".into()) };
     let body = raw.split("+++\n").nth(2).unwrap_or(&raw);
     let words = body.split_whitespace().count() as u32;
     let mut out = String::new();
@@ -64,5 +65,8 @@ pub fn json(repo: &Path) -> String {
         let par = if parent.is_empty() { "/senses" } else { *parent };
         parts.push(format!("{{\"href\":\"{}\",\"title\":\"{}\",\"src\":\"{}\",\"parent\":\"{}\",\"words\":{words},\"bite\":\"{}\"}}", esc(href), esc(title), esc(src), esc(par), esc(&bite)));
     }
-    format!("{{\"ok\":true,\"organ\":\"thymus\",\"law\":\"kevin outer triad + detroit public triad · ≤3 hops · self is not food\",\"self\":{},\"dup\":{dup},\"cycle\":{cycle},\"orphan\":{orphan},\"feet\":[{}]}}", seen_h.len(), parts.join(","))
+    let catch: Vec<String> = CATCH.iter().map(|(f, live, hud)| {
+        format!("{{\"fail\":\"{}\",\"live\":\"{}\",\"hud\":\"{}\"}}", esc(f), esc(live), esc(hud))
+    }).collect();
+    format!("{{\"ok\":true,\"organ\":\"thymus\",\"law\":\"UPPER github.io ↔ HUD mesh · fail gateways CATCH to live · ≤3 hops · self is not food\",\"self\":{},\"dup\":{dup},\"cycle\":{cycle},\"orphan\":{orphan},\"catch\":[{}],\"feet\":[{}]}}", seen_h.len(), catch.join(","), parts.join(","))
 }

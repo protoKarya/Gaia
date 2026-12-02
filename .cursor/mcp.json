@@ -1,5 +1,8 @@
 {
   "mcpServers": {
+    "cloudflare": {
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
     "gaia": {
       "url": "https://hud.primals.eco/mcp"
     },
