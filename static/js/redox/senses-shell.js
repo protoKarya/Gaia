@@ -1,100 +1,105 @@
-// redox/senses-views.js — GIS + SENSES forefront. HUD ⟷ nestgate. Klein invert. (<100L)
+// redox/senses-shell.js — HUD stage panes · LITHO + membrane petals (<100L)
 (function () {
   if (window.GaiaSensesViews) return;
-  const SENSE = ['layers','tube','atlas','globe','sphere','pi','body','gate','senses','earth','skunky','ectoderm','anderson','chipmunk','research','paintings','art','windows','perm','desks','desk','mesh','crosstalk','ide','rain','thymus'];
 
-  function mount(id, fn) { const el = document.getElementById(id); if (el && fn) fn(el); }
+  function atHome(el) {
+    if (!el) return;
+    if (window.GaiaAtHome && window.GaiaAtHome.mount) return window.GaiaAtHome.mount(el);
+    el.innerHTML = '<div class="sn-box" style="border-color:#58a6ff66"><h3><span>GAIA@HOME</span>' +
+      '<span style="display:flex;gap:6px;flex-wrap:wrap"><a class="grx-vbtn" href="/senses?at=home#membrane">@home</a>' +
+      '<a class="grx-vbtn" href="/static/dual-ide.htm">dual IDE ↗</a>' +
+      '<a class="grx-vbtn" href="/static/cf-rr-cube.json" target="_blank" rel="noopener">▣ outer · ☮ inner ↗</a></span></h3>' +
+      '<p class="sn-kv">@ on blue bubble · OUTER cube · INNER ☮ tesseract · gates</p>' +
+      '<div id="rr-cube" data-geom="outer-cube-inner-peace"></div></div>';
+    if (window.GaiaRrCube) window.GaiaRrCube.mount(document.getElementById('rr-cube'));
+  }
+
+  function live(el) {
+    if (el && window.GaiaGlobeLiveFeeds) window.GaiaGlobeLiveFeeds.mount(el);
+  }
 
   function renderPane(tab, data, stage) {
     if (!stage) return;
     const d = data || {};
     const Vine = window.GaiaVineGossipDeck;
-    if (tab === 'mesh' || tab === 'footprint' || tab === 'tideglass' || tab === 'sign' || tab === 'wlan') {
-      stage.innerHTML = `<div id="sn-protist-mesh"></div><div id="sn-nest-layers"></div>`;
-      mount('sn-protist-mesh', window.GaiaProtistMesh && window.GaiaProtistMesh.mount);
-      mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
+
+    if (tab === 'desks' || tab === 'desk' || tab === 'litho' || tab === 'ide') {
+      stage.innerHTML =
+        '<div class="sn-box" style="border-color:#3aa0ff;margin-bottom:8px"><h3><span>LITHO DESK · INSIDE THE HUD</span>' +
+        '<span style="display:flex;gap:6px;flex-wrap:wrap"><a class="grx-vbtn active" href="/ide">open full ↗</a>' +
+        '<a class="grx-vbtn" href="/static/dual-ide.htm">dual IDE ↗</a>' +
+        '<a class="grx-vbtn" href="/static/cf-rr-cube.json" target="_blank" rel="noopener">▣ outer · ☮ ↗</a>' +
+        '<a class="grx-vbtn" href="/senses#skunky">gossip</a></span></h3>' +
+        '<div class="sn-kv" style="color:#e0b45a;margin-bottom:6px">OUTER cube · INNER ☮ tesseract · litho desk</div>' +
+        '<div id="biome-heart"></div><div id="rr-cube" data-geom="outer-cube-inner-peace"></div><div id="sn-campfire"></div><div id="sn-ide-tri"></div></div>' +
+        '<iframe id="sn-litho-frame" title="LITHO DESK" src="/ide?embed=1&in=hud" style="width:100%;height:min(72vh,820px);border:1px solid #e0b45a55;border-radius:8px;background:#050302"></iframe>' +
+        '<div id="sn-desks-mount" style="margin-top:10px"></div>';
+      if (window.GaiaBiomeHeart) window.GaiaBiomeHeart.mount(document.getElementById('biome-heart'));
+      if (window.GaiaRrCube) window.GaiaRrCube.mount(document.getElementById('rr-cube'));
+      if (window.GaiaCampfire) window.GaiaCampfire.mount(document.getElementById('sn-campfire'));
+      if (window.GaiaIdeTri) window.GaiaIdeTri.mount(document.getElementById('sn-ide-tri'));
+      if (window.GaiaDesksEyes) window.GaiaDesksEyes.mount(document.getElementById('sn-desks-mount'));
       return;
     }
-    if (tab === 'clutch' || tab === 'investigate' || tab === 'detroit') {
-      stage.innerHTML = `<div id="sn-nest-layers"></div>`;
-      mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
+    if (tab === 'skunky' || tab === 'senses') {
+      stage.innerHTML = '<div id="sn-campfire"></div>' + (Vine ? Vine.render(d) : '') +
+        '<div class="sn-grid2"><div class="sn-box">' + (d.hex_membrane_svg || '<img src="/api/membrane/svg" style="width:100%" alt="19-Hex Membrane"/>') +
+        '</div><div class="sn-box">' + (d.solar_atlas_svg || '<img src="/api/atlas/svg" style="width:100%" alt="Solar Atlas"/>') + '</div></div>';
+      if (window.GaiaCampfire) window.GaiaCampfire.mount(document.getElementById('sn-campfire'));
       return;
     }
-    if (SENSE.includes(tab)) {
-      stage.innerHTML = `<div id="sn-nest-layers"></div><div id="sn-pi-globe"></div><div id="sn-hubble"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div>`;
-      mount('sn-nest-layers', window.GaiaNestLayers && window.GaiaNestLayers.mount);
-      mount('sn-pi-globe', window.GaiaPiSenses && window.GaiaPiSenses.mount);
-      mount('sn-hubble', window.GaiaHubbleNadir && window.GaiaHubbleNadir.mount);
-      mount('sn-perm-mount', window.GaiaPerm && window.GaiaPerm.mount);
-      mount('sn-pi-win', window.GaiaPiWindows && window.GaiaPiWindows.mount);
+    if (tab === 'mesh' || tab === 'crosstalk') {
+      stage.innerHTML = '<div id="sn-mesh-mount"></div>';
+      if (window.GaiaMeshCrosstalk) window.GaiaMeshCrosstalk.mount(document.getElementById('sn-mesh-mount'));
       return;
     }
-    if (tab === 'watering' || tab === 'water' || tab === 'pool' || tab === 'neutrino') {
-      stage.innerHTML = `<div id="sn-water-mount"></div>`;
-      mount('sn-water-mount', window.GaiaWateringHole && window.GaiaWateringHole.mount);
+    if (tab === 'rain' || tab === 'thymus') {
+      stage.innerHTML = '<div id="sn-rain-mount"></div>';
+      if (window.GaiaRainSurface) window.GaiaRainSurface.mount(document.getElementById('sn-rain-mount'));
       return;
     }
-    if (tab === 'maze' || tab === 'talos' || tab === 'minotaur' || tab === 'labyrinth' || tab === 'bingo') {
-      stage.innerHTML = `<div id="sn-maze-mount"></div>`;
-      mount('sn-maze-mount', window.GaiaTalosMaze && window.GaiaTalosMaze.mount);
+    if (tab === 'anderson' || tab === 'research') {
+      stage.innerHTML = '<div class="sn-box"><h3><span>🔬 research · Anderson-QS</span></h3></div><div id="sn-anderson-mount"></div>';
+      if (window.GaiaAndersonRebalance) window.GaiaAndersonRebalance.mount(document.getElementById('sn-anderson-mount'));
+      return;
+    }
+    if (tab === 'ectoderm') {
+      stage.innerHTML = '<div id="sn-spectrum-mount"></div><div id="sn-ectoderm-mount"></div>';
+      if (window.GaiaSpectrum) window.GaiaSpectrum.mount(document.getElementById('sn-spectrum-mount'));
+      if (window.GaiaEctodermSkin) window.GaiaEctodermSkin.mount(document.getElementById('sn-ectoderm-mount'));
+      return;
+    }
+    if (tab === 'layers' || tab === 'tube' || tab === 'atlas' || tab === 'globe' || tab === 'sphere' || tab === 'gis' || tab === 'athome' || tab === 'home') {
+      stage.innerHTML = '<div id="sn-athome"></div><div id="sn-live-feeds"></div><div id="sn-perm-mount"></div><div id="sn-pi-win"></div><div id="sn-pi-globe"></div>';
+      atHome(document.getElementById('sn-athome'));
+      live(document.getElementById('sn-live-feeds'));
+      if (window.GaiaPerm) window.GaiaPerm.mount(document.getElementById('sn-perm-mount'));
+      if (window.GaiaPiWindows) window.GaiaPiWindows.mount(document.getElementById('sn-pi-win'));
+      if (window.GaiaPiSenses) window.GaiaPiSenses.mount(document.getElementById('sn-pi-globe'));
       return;
     }
     if (tab === 'membrane') {
-      stage.innerHTML = `<div id="sn-perm-mount"></div><div id="sn-membrane-earth"></div><div class="sn-box">${d.hex_membrane_svg || ''}</div>${Vine ? Vine.render(d) : ''}`;
-      mount('sn-perm-mount', window.GaiaPerm && window.GaiaPerm.mount);
-      mount('sn-membrane-earth', window.GaiaMembraneEarth && window.GaiaMembraneEarth.mount);
-      return;
-    }
-    if (tab === 'hypothesis' || tab === 'h1' || tab === 'h0' || tab === 'validate' || tab === 'lab') {
-      stage.innerHTML = `<div id="sn-h1-lab"></div><div id="sn-cogen-facets"></div>`;
-      mount('sn-h1-lab', window.GaiaHypothesisLab && window.GaiaHypothesisLab.mount);
-      mount('sn-cogen-facets', window.GaiaCogenFacets && window.GaiaCogenFacets.mount);
+      stage.innerHTML = '<div id="sn-athome"></div><div id="sn-live-feeds"></div><div id="sn-perm-mount"></div><div id="sn-membrane-earth"></div>' +
+        '<div class="sn-box">' + (d.hex_membrane_svg || '') + '</div>' + (Vine ? Vine.render(d) : '');
+      atHome(document.getElementById('sn-athome'));
+      live(document.getElementById('sn-live-feeds'));
+      if (window.GaiaPerm) window.GaiaPerm.mount(document.getElementById('sn-perm-mount'));
+      if (window.GaiaMembraneEarth) window.GaiaMembraneEarth.mount(document.getElementById('sn-membrane-earth'));
       return;
     }
     if (tab === 'resume') {
-      document.documentElement.dataset.face = 'human';
-      stage.innerHTML = `<div id="sn-resume-mount"></div>`;
-      mount('sn-resume-mount', window.GaiaResumeTrace && window.GaiaResumeTrace.mount);
+      stage.innerHTML = '<div class="sn-box"><h3><span>📄 CV is TRANS surface</span></h3><div class="sn-kv">kevin.primals.eco is the outer face.</div></div>';
+      return;
+    }
+    if (tab === 'chipmunk') {
+      stage.innerHTML =
+        '<div class="sn-box" style="border-color:#5ab87a66;margin-bottom:8px"><h3><span>🐿️ chipmunk · membrane primal</span>' +
+        '<span style="display:flex;gap:6px;flex-wrap:wrap"><a class="grx-vbtn" href="/static/chipmunk-face.htm" target="_blank" rel="noopener">full face ↗</a>' +
+        '<a class="grx-vbtn" href="/static/dual-ide.htm">dual IDE ↗</a></span></h3>' +
+        '<p class="sn-kv">π-ring · sort · braids · campfire · live gate at home</p></div>' +
+        '<iframe id="sn-chipmunk-face" title="chipmunk membrane" src="/static/chipmunk-face.htm" style="width:100%;height:min(78vh,900px);border:1px solid #5ab87a55;border-radius:8px;background:#0d1117"></iframe>';
     }
   }
 
-  function mountTrans(el) {
-    if (!el) return;
-    if (!el.dataset.bound) {
-      el.dataset.bound = '1';
-      el.innerHTML = `<div class="sn-box" id="sn-merc-fold" style="border-color:#fde047;height:100%;min-height:56vh">
-        <h3><span>INDEX · Mercator conformal</span>
-          <a class="grx-vbtn" href="https://en.wikipedia.org/wiki/Mercator_projection" target="_blank" rel="noopener">Mercator ↗</a></h3>
-        <div class="sn-kv">old + next curve · counter-time to the globe · split continents are the memory</div>
-        <div id="sn-merc-host" style="min-height:56vh;width:100%"></div></div>`;
-    }
-    function place(n) {
-      const host = document.getElementById('sn-merc-host');
-      if (host) {
-        const card = document.querySelector('.ob-merc-card');
-        if (card && card.parentElement !== host) host.appendChild(card);
-        const cvs = document.querySelectorAll('#ob-merc-cv');
-        let keep = host.querySelector('#ob-merc-cv');
-        cvs.forEach(function (cv) {
-          if (!keep) { host.appendChild(cv); keep = cv; return; }
-          if (cv !== keep) cv.remove();
-        });
-        if (!keep) {
-          keep = document.createElement('canvas'); keep.id = 'ob-merc-cv'; keep.width = 960; keep.height = 480;
-          host.appendChild(keep);
-        }
-      }
-      document.documentElement.dataset.fold = 'open';
-      if (window.GaiaPlates) window.GaiaPlates.set('kenshi');
-      const B = window.__GaiaOuroBase;
-      if (B && B.state) { B.state.mercZoom = 1; B.state.mercCenterY = 0.5; B.state.plateLayer = 'kenshi'; }
-      if (window.GaiaEarthAmalgam && window.GaiaEarthAmalgam.size) window.GaiaEarthAmalgam.size();
-      if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.setMode) window.GaiaOuroborosHUD.setMode('dual');
-      if (window.GaiaOuroborosHUD && window.GaiaOuroborosHUD.kick) window.GaiaOuroborosHUD.kick();
-      if (n < 40) setTimeout(function () { place(n + 1); }, 160);
-    }
-    place(0);
-  }
-
-  window.GaiaSensesViews = { renderPane, mountTrans };
+  window.GaiaSensesViews = { renderPane: renderPane };
 })();

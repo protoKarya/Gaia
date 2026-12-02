@@ -1,0 +1,30 @@
+{
+  "law": "OUTER = CUBE (CF RR square from the side) · INNER = PEACE SIGN = TESSERACT",
+  "stamp": "2026-12-02T19:15:00Z",
+  "outer": {
+    "name": "CUBE",
+    "view": "SQUARE",
+    "corners_lit": 4,
+    "corners": [
+      { "id": "Willis", "ip": "170.64.190.68", "seat": "NW", "lit": true },
+      { "id": "SYD", "ip": "2.28.141.35", "seat": "NE", "lit": true },
+      { "id": "FSN", "ip": "155.138.203.137", "seat": "SW", "lit": true },
+      { "id": "ATL", "ip": "40.160.96.29", "seat": "SE", "lit": true }
+    ],
+    "dark": [{ "id": "NRT", "ip": "108.160.128.29", "hold": true }],
+    "lie": "miss one square corner → Catch&Release HTML"
+  },
+  "inner": {
+    "name": "PEACE",
+    "glyph": "☮",
+    "geometry": "TESSERACT",
+    "read": "circle + stem + fork = 4-space folded into the eye · peace-trefoil / FOV knot on GIS",
+    "hooks": ["/static/js/redox/rr-cube.js", "/static/js/redox/peace-trefoil.js"]
+  },
+  "hud": {
+    "js": "/static/js/redox/rr-cube.js?v=2",
+    "dual": "/static/dual-ide.htm",
+    "senses": "/senses#membrane",
+    "data_geom": "outer-cube-inner-peace"
+  }
+}

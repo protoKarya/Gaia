@@ -1,89 +1,59 @@
-// redox/chiasm-core.js — Trinocular 3-Eye Optic Chiasm + Mobile Spotlight Sync (<100 lines).
+// redox/chiasm-core.js — Left eye (mobile) ⟂ Right eye (browser) lock · amalgam (<100L)
 (function () {
-  if (window.GaiaChiasmCore) return;
-  const Bus = window.GaiaRedoxBus;
-  const params = new URLSearchParams(location.search);
-  const isMobile = /Android|Pixel|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
+  if (window.GaiaChiasmCore && window.GaiaChiasmCore.v >= 3) return;
+  const bc = (function () { try { return new BroadcastChannel('gaia-stereo-chiasm'); } catch (_) { return null; } })();
+  const ideBc = (function () { try { return new BroadcastChannel('gaia-ide-focus'); } catch (_) { return null; } })();
+  const st = { role: 'third', vantage: 'local', locked: true, remotes: { north: '132831540', east: '19091278' } };
 
-  const state = {
-    roomId: params.get('chiasm') || params.get('room') || 'house',
-    role: params.get('eye') || localStorage.getItem('gaia.chiasm.role') || (isMobile ? 'left' : 'right'),
-    viewMode: localStorage.getItem('gaia.chiasm.mode') || 'third',
-    blinkEye: 'left',
-    locked: true,
-    lockPct: 86,
-    leftPaired: false,
-    sameEye90: false,
-    remote: null
-  };
-
-  const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('gaia_optic_chiasm') : null;
-  if (bc) bc.onmessage = (ev) => { if (ev.data && ev.data.eye) state.remote = ev.data; };
-
-  function applyVisualMode() {
-    const root = document.getElementById('hud-stage') || document.body;
-    if (state.viewMode === 'blink') {
-      state.blinkEye = state.blinkEye === 'left' ? 'right' : 'left';
-      root.style.filter = state.blinkEye === 'left' ? 'hue-rotate(-4deg) saturate(1.06)' : 'hue-rotate(4deg) saturate(1.06)';
-    } else if (state.viewMode === 'twin') {
-      root.style.filter = 'contrast(1.04) saturate(1.08)';
-    } else {
-      root.style.filter = '';
+  function apply() {
+    const b = document.body; if (!b) return;
+    b.setAttribute('data-eye-role', st.role);
+    b.setAttribute('data-stereo', st.locked ? 'locked' : 'float');
+    b.setAttribute('data-third-eye', 'open');
+    b.dataset.bodyState = st.locked ? 'locked' : 'float';
+    document.documentElement.dataset.chiasm = st.role;
+    let pill = document.getElementById('stereo-hud-pill');
+    if (!pill && document.getElementById('hud-one')) {
+      pill = document.createElement('div'); pill.id = 'stereo-hud-pill';
+      pill.style.cssText = 'position:fixed;top:8px;right:8px;z-index:1002;font:10px ui-monospace,monospace;padding:4px 8px;border-radius:8px;border:1px solid #5aad72;background:#0a0c10;color:#5aad72';
+      document.body.appendChild(pill);
+    }
+    if (pill) {
+      const lab = st.role === 'left' ? 'L·mobile' : st.role === 'right' ? 'R·browser' : '3rd·HUD';
+      pill.textContent = (st.locked ? '🔒 ' : '○ ') + lab + ' · ▣ outer · ☮ inner';
+      pill.classList.toggle('trinocular', st.locked);
     }
   }
 
-  async function syncChiasm() {
-    const payload = {
-      chiasm: state.roomId,
-      eye: state.role,
-      vantage: Bus ? Bus.state.vantage : 'local',
-      klein: Bus ? Bus.state.klein : false,
-      vergence: 0.88
-    };
-    if (bc) try { bc.postMessage(payload); } catch (_) {}
-    try {
-      const r = await fetch('/chiasm', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (r.ok) {
-        const j = await r.json();
-        state.sameEye90 = Boolean(j.same_eye_90deg);
-        state.leftPaired = Boolean(j.left_paired);
-        state.stereo_locked = Boolean(j.trinocular || j.left_paired);
-        state.lockPct = j.trinocular ? Math.max(94, Math.round(j.vergence || 96)) : 86;
-        if (j.left_paired && j.left && state.role !== 'left' && window.GaiaBingoVeil) {
-          const vm = (j.left.view === 'fog' || j.left.view === 'spotlight' || j.left.view === 'off') ? j.left.view : null;
-          window.GaiaBingoVeil.setRemoteGaze(j.left.gx, j.left.gy, vm);
-        }
-      }
-    } catch (_) {}
-    window.dispatchEvent(new CustomEvent('gaia:chiasm', { detail: state }));
+  function setRole(eye) {
+    st.role = eye === 'left' || eye === 'right' ? eye : 'third';
+    st.locked = true; apply();
+    const msg = { type: 'role', eye: st.role, locked: true, ts: Date.now() };
+    if (bc) try { bc.postMessage(msg); } catch (_) {}
+    if (ideBc) try { ideBc.postMessage({ ide: st.role === 'left' ? 'i2' : st.role === 'right' ? 'i0' : 'i1', eye: st.role, litho: true, ts: msg.ts }); } catch (_) {}
+  }
+  function setVantage(v) { st.vantage = v || 'local'; }
+
+  if (bc) bc.addEventListener('message', function (e) {
+    if (!e.data) return;
+    if (e.data.eye || e.data.role) { st.role = e.data.eye || e.data.role; st.locked = true; apply(); }
+  });
+
+  function boot() {
+    const q = new URLSearchParams(location.search || '');
+    const eye = (q.get('eye') || '').toLowerCase();
+    if (eye === 'left' || eye === 'right') setRole(eye);
+    else if (/Android|Pixel|iPhone|iPad|Mobile/i.test(navigator.userAgent || '')) setRole('left');
+    else setRole('right');
+    apply();
   }
 
-  function startHeartbeat() {
-    setInterval(() => {
-      if (Bus) Bus.stepPole(6);
-      if (state.viewMode === 'blink') applyVisualMode();
-    }, 1000);
-    setInterval(syncChiasm, 2200);
-    syncChiasm();
-  }
+  const api = { setRole: setRole, apply: apply, setVantage: setVantage, state: st, remotes: st.remotes, v: 3, legacyGlobal: 'GaiaChiasmCore', boot: boot };
+  window.GaiaChiasmCore = api;
+  window.GaiaRedoxBus = window.GaiaRedoxBus || { state: { vantage: 'local' }, setVantage: setVantage, setKlein: function () {} };
+  window.GaiaRedoxBus.setVantage = setVantage;
+  if (window.GaiaAmalgam && window.GaiaAmalgam.register) window.GaiaAmalgam.register('chiasm-core', api);
 
-  window.GaiaChiasmCore = {
-    state,
-    setRole(r) {
-      state.role = (r === 'left' || r === 'third') ? r : 'right';
-      try { localStorage.setItem('gaia.chiasm.role', state.role); } catch (_) {}
-      syncChiasm();
-    },
-    setViewMode(m) {
-      state.viewMode = (m === 'blink' || m === 'twin') ? m : 'third';
-      try { localStorage.setItem('gaia.chiasm.mode', state.viewMode); } catch (_) {}
-      applyVisualMode();
-      window.dispatchEvent(new CustomEvent('gaia:chiasm', { detail: state }));
-    },
-    startHeartbeat
-  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

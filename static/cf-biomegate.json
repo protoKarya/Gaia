@@ -1,0 +1,28 @@
+{
+  "law": "biomeGate = POWERHOUSE HEART for HUD · full render via NODE ATOMIC",
+  "stamp": "2026-12-02T20:15:00Z",
+  "gate": {
+    "id": "biomeGate",
+    "role": "powerhouse-heart",
+    "lan": "192.168.4.3",
+    "wg": "10.13.37.3",
+    "notes": "Threadripper 3970X · GPU crankshaft · Tower/Node Atomic"
+  },
+  "node_atomic": {
+    "trio": ["toadStool", "barraCuda", "coralReef"],
+    "tower": ["bearDog", "songBird", "skunkBat"],
+    "hud": "full render LIVE when heart quorum seats"
+  },
+  "ternary": "1 > .000 < 0",
+  "lan_sniff_desk": {
+    "ethernet": "192.168.4.147 northGate desk",
+    "wifi": "192.168.1.231",
+    "4x_reachable": ["192.168.4.147"],
+    "eastgate_248": "timeout from desk",
+    "biomegate_3": "timeout from desk — heart module still probes"
+  },
+  "hud": {
+    "js": "/static/js/redox/biomegate-heart.js?v=1",
+    "mount": "#biome-heart"
+  }
+}

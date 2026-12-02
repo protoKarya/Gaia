@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dual IDE · LITHO + CHIPMUNK · hud.primals.eco</title>
+<meta name="description" content="Parallel Earth instruments: litho desk IDE and chipmunk membrane sorter.">
+<link rel="canonical" href="https://hud.primals.eco/static/dual-ide.htm">
+<style>
+html,body{height:100%;margin:0;background:#050302;color:#e0dcd6;font:12px/1.4 ui-monospace,monospace}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid #1e2228;background:#0a0c10}
+.bar strong{color:#d4a574}
+.bar a{color:#8a857e;text-decoration:none;padding:4px 8px;border:1px solid #1e2228;border-radius:6px}
+.bar a:hover,.bar a.on{color:#f5f0e8;border-color:#d4a574}
+.split{display:grid;grid-template-columns:1fr 1fr;height:calc(100% - 42px)}
+@media(max-width:900px){.split{grid-template-columns:1fr;height:auto}
+iframe{min-height:48vh}}
+iframe{width:100%;height:100%;border:0;background:#08090b}
+.pane{display:flex;flex-direction:column;border-right:1px solid #1e2228}
+.pane:last-child{border-right:0}
+.lab{padding:4px 8px;background:#141719;color:#5aad72;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>DUAL IDE</strong>
+  <a class="on" href="/static/dual-ide.htm">split</a>
+  <a href="/ide">litho only</a>
+  <a href="/static/chipmunk-face.htm">chipmunk only</a>
+  <a href="/senses">senses</a>
+  <a href="/senses?at=home#membrane">@HOME</a>
+  <span style="margin-left:auto;color:#5aad72">ANCHOR_TRIAD · HUD out · parallel</span>
+  <span id="rd-both" style="color:#58a6ff">N↔E remotes live</span>
+  <a href="/static/cf-rr-cube.json" title="OUTER cube · INNER peace tesseract" style="color:#d4a574;border-color:#d4a57466">▣ OUTER · ☮ INNER</a>
+</div>
+<div id="rr-cube" data-geom="outer-cube-inner-peace"></div>
+<div class="split">
+  <div class="pane">
+    <div class="lab">A · RIGHT EYE · LITHO DESK</div>
+    <iframe title="litho desk" src="/ide?embed=1&in=dual&eye=right"></iframe>
+  </div>
+  <div class="pane">
+    <div class="lab">B · LEFT EYE · CHIPMUNK MEMBRANE</div>
+    <iframe title="chipmunk" src="/static/chipmunk-face.htm"></iframe>
+  </div>
+</div>
+<script src="/static/js/redox/chiasm-core.js?v=2"></script>
+<script src="/static/js/redox/rr-cube.js?v=2"></script>
+<script>
+(function(){
+  try {
+    if (window.GaiaChiasmCore) window.GaiaChiasmCore.setRole('third');
+    document.body.setAttribute('data-stereo','locked');
+    if (window.GaiaRrCube) window.GaiaRrCube.mount(document.getElementById('rr-cube'));
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

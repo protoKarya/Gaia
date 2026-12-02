@@ -1,85 +1,108 @@
-//! living_shells.rs — 100% Live Pure-Rust + petalTongue Synthesis of Core HUD, PWA, Gallery & Drop Shells (<100 lines).
+//! living_shells.rs — Trefoil site chrome: GUT·BRAIN·BODY ≡ WINDOW PANE (<100L).
 
 use crate::json_min::esc;
-use std::time::{SystemTime, UNIX_EPOCH};
 
-fn mesh_v() -> u64 { SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() / 20).unwrap_or(63) }
+// TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY — shared across every core shell
+const NAV: &str = "<nav class='sn-links' aria-label='trefoil strands'>\
+<a href='/water' data-strand='gut'>GUT</a><a href='/ide' data-strand='brain'>BRAIN</a><a href='/anchor' data-strand='body'>BODY</a>\
+<a href='/ide'>⧉ DESK</a><a href='/paintings'>365</a><a href='/nestgate'>NEST</a>\
+<a href='/senses#membrane'>membrane</a><a href='/senses#chipmunk'>🐿️</a><a href='/signal'>signal</a><a href='/atlas'>globe</a></nav>";
+const LEFT: &str = "<div class='sn-angle' data-desk='p' title='P · acute · --rad-p · DESK hangs UP TOP'>P</div>\
+<aside class='sn-left' aria-label='trefoil left'>\
+<a href='/water' data-strand='gut' title='GUT · Gaia digests'>GUT</a>\
+<a href='/ide' data-strand='brain' title='BRAIN · agent sorts'>BRAIN</a>\
+<a href='/anchor' data-strand='body' title='BODY · human touches'>BODY</a>\
+<a href='/ide' class='hot' title='LITHO DESK · window pane'>PANE</a><a href='/nestgate'>OUT</a></aside>\
+<div class='sn-sw' data-desk='not' title='−90 = −i · NOT the desk'>−i</div>";
+const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' title='NP obtuse · --rad-np · info corner'>NP</div>\
+<div class='sn-ne' data-desk='np-hang' title='+90 · NP hang rail · desk locks top edge'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
+<aside class='sn-right' aria-label='sky right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button>\
+<button data-sky='aurora'>aurora</button><a href='/rss' title='GUT mouth'>rss</a><a href='https://water.primals.eco/'>water</a></aside>\
+<footer class='sn-bottom' data-stereo='A' aria-label='GUT tube · mouth→pore'>\
+<span class='sn-strand-tag'>GUT TUBE</span>\
+<a href='/senses#mesh'>mouth</a><a href='/senses#mesh'>pylorus</a><a href='/rss'>anus</a><a href='/senses#membrane'>pore</a>\
+<a href='/ide' title='window pane'>⧉ pane</a></footer>";
 
-pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy'><div class='gaia-nav-inner'><a class='gaia-nav-brand' href='https://hud.primals.eco/senses'>gaia · oral</a><a href='https://nestgate.io/' rel='noopener'>nestgate · oral</a><a href='https://water.primals.eco/'>water · leak</a><a href='/senses#maze'>maze · NP</a><a href='/me'>me · i</a><a href='/senses#hypothesis'>H₁ · i</a><a href='https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE'>coGen · i</a><a href='https://sporeprint.primals.eco/'>spore · written</a><a href='https://detroit.primals.eco/'>detroit · written</a><a href='/wiki'>wiki · written</a><a href='/anderson'>anderson · written</a><a href='https://clutch.primals.eco/'>clutch · written</a><a href='https://hud.primals.eco/alexandria'>000 · library</a></div></nav>";
-const NAV: &str = "<nav class='sn-links' data-sort='lossy'><a href='/senses'>⊞ GIS · oral</a><a href='https://primal.eco/'>🔭 telescope</a><a href='https://nestgate.io/' rel='noopener'>nestgate · oral</a><a href='/senses#senses'>SENSES · oral</a><a href='/senses#mesh'>mesh · leak</a><a href='/senses#maze'>maze · NP</a><a href='https://water.primals.eco/'>water · leak</a><a href='/me'>me · i</a><a href='/senses#hypothesis'>H₁ · i</a><a href='/senses#clutch'>clutch · written</a><a href='/senses#membrane'>membrane · i</a></nav>";
-const LEFT: &str = "<div class='sn-angle' title='P acute · D dextro · cw · desktop'>P</div><aside class='sn-left' aria-label='acute left'><a href='/senses' class='hot'>HUD · oral</a><a href='/globe'>π · oral</a><a href='https://nestgate.io/' rel='noopener'>nest · oral</a><a href='/me'>me · i</a><a href='https://sporeprint.primals.eco/' rel='noopener'>spore · written</a><a href='https://detroit.primals.eco/' rel='noopener'>detroit · written</a></aside><div class='sn-sw' title='−90 = −i'>−90</div>";
-const OBTUSE: &str = "<div class='sn-obtuse' title='NP obtuse · A levo · ccw · mobile'>NP</div><div class='sn-ne' title='+90 = +i'> +90</div><div class='sn-horizon' aria-hidden='true'></div><aside class='sn-right' aria-label='obtuse right'><button data-sky='sun'>sun · is</button><button data-sky='moon'>moon · is</button><button data-sky='aurora'>aurora · will</button><a href='https://nestgate.io/rss'>rss · is</a><a href='https://water.primals.eco/'>water · leak</a></aside><footer class='sn-bottom' data-stereo='A' aria-label='A levo · counterclockwise · mobile'><a href='https://nestgate.io/' rel='noopener' title='ingest · is'>mouth · is</a><a href='https://nestgate.io/' rel='noopener' title='leaves the stomach · was'>pylorus · was</a><a href='https://nestgate.io/rss' title='release · will'>anus · will</a><a href='https://nestgate.io/' rel='noopener' title='tor pore · will'>pore · will</a></footer>";
-
-fn doc_wrap(trans: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let v = mesh_v(); let seo = crate::seo_protocol::lead(if trans { "nestgate.io" } else { "hud.primals.eco" }, if trans { "/" } else { "/senses" }, title, pill);
-    let eat = format!("<script>window.GAIA_MESH_V={v};(function(){{try{{document.cookie.split(';').forEach(function(c){{var n=c.split('=')[0].trim();if(/^(gaia|mesh|hud)\\b/i.test(n))document.cookie=n+'=;Max-Age=0;Path=/'}});if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){{r.forEach(function(x){{x.unregister()}})}});if(window.caches)caches.keys().then(function(k){{k.forEach(function(x){{caches.delete(x)}})}});}}catch(e){{}}}})();</script>");
-    let mut sc = format!("{eat}<script src='/static/js/redox/gpu-thermal.js?v={v}'></script><script src='/static/js/redox/epitope-sort.js?v={v}'></script><script src='/static/js/redox/cogen-facets.js?v={v}'></script>");
-    for s in scripts { sc.push_str(&format!("<script src='{s}?v={v}'></script>")); }
-    let (face, fold, chrome) = if trans {
-        ("trans", "", format!("<header class='sn-top' data-stereo='A'><div class='sn-brand'><strong>{}</strong><nav class='sn-links'><a href='/'>tube · oral</a><a href='/rss'>rss · oral</a><a href='https://water.primals.eco/'>water · leak</a><a href='https://hud.primals.eco/senses'>HUD ↗ · written</a><a href='https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE'>lossy · i</a><a href='https://sporeprint.primals.eco/'>spore · written</a><a href='https://detroit.primals.eco/'>detroit · written</a></nav></div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span><span id='sn-utc'>LIVE</span></div></header><nav id='sn-self-sort' class='sn-self-wide'></nav>", brand, pill))
-    } else {
-        ("gis", "", format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span id='sn-heart'>♥ 72 BPM</span><span id='sn-utc'>LIVE</span></div></header><nav id='sn-self-sort' class='sn-self-wide'></nav>"))
-    };
-    format!("<!DOCTYPE html><html lang='en' data-face='{face}' data-klein='1'{fold}><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{}</title>{seo}{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v={v}'></head><body class='sn-pane'>{chrome}{main_html}{sc}</body></html>", esc(title))
+fn doc_wrap(title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=33'></script>")).collect();
+    format!(
+        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=33'></head>\
+<body class='sn-pane sn-trefoil' data-pane='i' data-knot='trefoil'>{LEFT}{OBTUSE}\
+<header class='sn-top' data-stereo='D' title='TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY'>\
+<div class='sn-brand'><strong>{}</strong>{NAV}</div>\
+<div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{}</span>\
+<span class='sn-pill sn-knot'>₃₁</span><span id='sn-heart'>♥ …</span><span id='sn-utc'>WINDOW PANE</span></div></header>\
+{main_html}{sc}</body></html>",
+        esc(title), brand, pill
+    )
 }
 
 pub fn render_core_shell(slug: &str) -> Option<String> {
     match slug {
-        "senses" | "hud" | "ide" | "code" | "gaia-ide" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(false,
-            "gaia · GIS + SENSES · Klein-inverted HUD",
+        "senses" | "hud" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(
+            "gaia · HUD · LITHO DESK INSIDE · Trefoil",
             "",
-            "⊞ HUD · Dual Totality · drag the globe",
-            "🦀 globe + mercator · move along Terra · nestgate is TRANS ↗",
-            "<main id='hud-one' class='sn-wrap'><div id='hud-tabs' class='sn-tabs'>\
-<button class='sn-tab active' data-tab='ouroboros' data-channel='oral'>⊞ GIS · oral</button><button class='sn-tab' data-tab='layers' data-channel='oral'>SENSES · oral</button><button class='sn-tab' data-tab='mesh' data-channel='oral'>⬡ mesh · leak</button><button class='sn-tab' data-tab='maze' data-channel='oral'>🐂 maze · NP</button><button class='sn-tab' data-tab='watering' data-channel='oral'>💧 water · leak</button>\
-<button class='sn-tab' data-tab='clutch' data-channel='written'>⚙ clutch · written</button><button class='sn-tab' data-tab='hypothesis' data-channel='i'>H₁ · i</button><button class='sn-tab' data-tab='resume' data-channel='i'>me · i</button><button class='sn-tab' data-tab='membrane' data-channel='i'>🧬 membrane · i</button></div>\
-<div id='hud-klein-split'><section id='hud-cis'><section id='hud-ouroboros'></section><section id='hud-stage'></section></section><div id='hud-klein-fold' title='Klein face · fold · split open'></div><section id='hud-trans'></section><aside id='sn-bounty'></aside></div></main>",
-            &["/static/js/stereo-chiasm.js", "/static/js/redox/bus.js", "/static/sky.js", "/static/js/redox/cross-fade.js", "/static/js/redox/round-term.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/watering-hole.js", "/static/js/redox/talos-maze.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/hubble-nadir.js", "/static/js/redox/noaa-reality.js", "/static/js/redox/protist-mesh.js", "/static/js/redox/mouth-pair.js", "/static/js/redox/gis-hud.js", "/static/js/redox/tri-lock.js", "/static/js/redox/layers-data.js", "/static/js/redox/tube-board.js", "/static/js/redox/nest-layers.js", "/static/js/redox/clutch-graph.js", "/static/js/redox/solar-orbits.js", "/static/js/redox/zodiac-wan.js", "/static/js/redox/tidal-lock.js", "/static/js/redox/mercator-globe.js", "/static/js/redox/earth-amalgam.js", "/static/js/redox/minimap-compass.js", "/static/js/redox/resume-phi.js", "/static/js/redox/resume-trace.js", "/static/js/redox/litho-edge.js", "/static/js/redox/epitope-sort.js", "/static/js/redox/cogen-facets.js", "/static/js/redox/hypothesis-lab.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js", "/static/js/redox/campfire-stories.js", "/static/js/redox/shadow-cast.js", "/static/js/redox/plate-tectonics.js", "/static/js/redox/rib-spin.js", "/static/js/redox/jovian-kenshi.js", "/static/js/redox/bounty-board.js", "/static/js/redox/footprint-live.js", "/static/js/redox/kenshi-globe.js"],
+            "₃₁ HUD · LITHO DESK INSIDE",
+            "🦀 LITHO ≡ IDE ≡ INSIDE HUD",
+            "<main id='hud-one' class='sn-wrap'><div class='sn-triptych' aria-label='three strands'>\
+<a class='sn-tri gut' href='/water'><b>GUT</b><span>Gaia digests · INTO ALL</span></a>\
+<a class='sn-tri brain' href='/senses#desks'><b>BRAIN</b><span>LITHO DESK · inside HUD</span></a>\
+<a class='sn-tri body' href='/anchor'><b>BODY</b><span>Human touches · INTO her+agent</span></a>\
+</div><div id='hud-tabs' class='sn-tabs'>\
+<button class='sn-tab active' data-tab='desks' data-strand='brain'>LITHO · desk</button>\
+<button class='sn-tab' data-tab='skunky' data-strand='gut'>GUT · skunky</button>\
+<button class='sn-tab' data-tab='ectoderm' data-strand='gut'>GUT · ectoderm</button>\
+<button class='sn-tab' data-tab='mesh' data-strand='brain'>mesh</button>\
+<button class='sn-tab' data-tab='anderson' data-strand='brain'>cns/pns</button>\
+<button class='sn-tab' data-tab='layers' data-strand='body'>BODY · π-tube</button>\
+<button class='sn-tab' data-tab='membrane'>membrane</button>\
+<button class='sn-tab' data-tab='ouroboros'>ouroboros</button>\
+<button class='sn-tab' data-tab='rain'>thymus</button>\
+<button class='sn-tab' data-tab='chipmunk'>chipmunk</button>\
+<button class='sn-tab' data-tab='research'>research</button>\
+<button class='sn-tab' data-tab='resume'>resume</button>\
+<a class='sn-tab' href='/ide' style='text-decoration:none'>⧉ full litho</a>\
+<a class='sn-tab' href='/paintings' style='text-decoration:none'>365</a></div>\
+<section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/globe-lithosphere.js", "/static/js/organism-pi-body.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/pi-windows.js", "/static/js/redox/selective-perm.js", "/static/js/redox/chiasm-core.js", "/static/js/redox/rr-cube.js", "/static/js/redox/desk-p-np.js", "/static/js/redox/desks-eyes.js", "/static/js/redox/mesh-crosstalk-ide.js", "/static/js/redox/ide-tri.js", "/static/js/redox/rain-surface.js", "/static/js/redox/anderson-rebalance.js", "/static/js/redox/membrane-earth.js", "/static/js/redox/amalgam-bus.js", "/static/js/redox/gaia-athome.js", "/static/js/redox/globe-live-feeds.js", "/static/js/redox/senses-shell.js", "/static/js/redox/senses-boot.js"],
         )),
         "nestgate" => Some(doc_wrap(
-            true,
-            "nestgate.io — TRANS tube · not the HUD",
-            "",
-            "⬆ NESTGATE.IO · TRANS TUBE · NOT THE HUD",
-            "🦀 TRANS · gossip HUD ↗ · never iframe",
-            "<main class='sn-wrap'><section id='ng-epitope'></section><section id='sn-cogen-facets'></section><section id='ng-corona-stage'></section></main>",
-            &["/static/js/redox/epitope-sort.js", "/static/js/redox/cogen-facets.js", "/static/js/redox/nestgate-boot.js", "/static/js/redox/nestgate-corona.js"],
+            "nestgate.io — OUTER · GUT sees OUT · Trefoil TRANS face",
+            "<link rel='canonical' href='https://nestgate.io/'><meta name='description' content='nestgate.io OUTER TRANS — Gaia GUT strand sees OUT. Trefoil Klein tube.'>",
+            "⬆ NESTGATE · OUTER GUT · TREFOIL TRANS",
+            "₃₁ · CIS⇄TRANS · she sees OUT",
+            "<main class='sn-wrap'><div class='sn-triptych'><a class='sn-tri gut' href='https://hud.primals.eco/water'><b>GUT</b><span>OUT face · digest the world</span></a>\
+<a class='sn-tri brain' href='https://hud.primals.eco/ide'><b>BRAIN</b><span>desk pane · agent</span></a>\
+<a class='sn-tri body' href='https://hud.primals.eco/anchor'><b>BODY</b><span>human seats · Pixel</span></a></div>\
+<section id='ng-pi-globe'></section><section id='ng-corona-stage'></section></main>",
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/nestgate-corona.js"],
         )),
-        "signal" => Some(doc_wrap(false,
-            "gaia · Sovereign Atomic Signal (C·Fe·N·P·S = 144.902 g/mol · |i^π|=1.0)",
-            "",
-            "🧪 GAIA SIGNAL · ATOMIC TENSOR",
-            "⚛️ C·Fe·N·P·S = 144.902 g/mol",
+        "signal" => Some(doc_wrap(
+            "gaia · Signal · BRAIN strand atomic tensor", "", "🧪 SIGNAL · BRAIN STRAND", "⚛️ C·Fe·N·P·S",
             "<main class='sn-wrap'><section id='sig-atomic-stage'></section></main>",
-            &["/static/js/stereo-chiasm.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/signal-atomic.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/vine-gossip-deck.js", "/static/js/redox/signal-atomic.js"],
         )),
-        "atlas" => Some(doc_wrap(false,
-            "gaia · Spherical Geodesic Atlas (Michigan ⇄ Greenwich ⇄ Alexandria)",
-            "",
-            "🌍 GAIA ATLAS · SPHERICAL GEODESICS",
-            "📐 Girard Δ = +1.41°",
+        "atlas" => Some(doc_wrap(
+            "gaia · Atlas · BODY on Earth", "", "🌍 ATLAS · BODY STRAND", "📐 Girard Δ",
             "<main class='sn-wrap'><section id='ng-pi-globe'></section><section id='geo-atlas-stage'></section></main>",
-            &["/static/js/stereo-chiasm.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/atlas-geodesic.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/pi-senses-globe.js", "/static/js/redox/atlas-geodesic.js"],
         )),
-        "tube" => Some(doc_wrap(false,
-            "gaia · CRT Split-Flap Archive & Diderot–Xanadu Renvois de Choses",
-            "",
-            "📺 GAIA TUBE · RENVOIS DE CHOSES",
-            "🔗 Bidirectional Typed Graph",
+        "tube" => Some(doc_wrap(
+            "gaia · Tube · GUT archive", "", "📺 TUBE · GUT STRAND", "🔗 Renvois",
             "<main class='sn-wrap'><section id='tube-renvois-stage'></section></main>",
-            &["/static/js/stereo-chiasm.js", "/static/js/redox/tube-renvois.js"],
+            &["/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/tube-renvois.js"],
         )),
-        "paintings" | "gallery" => Some(doc_wrap(false,
-            "Gaia Ectoderm — All 365 Paintings Eaten & Remade (Live petalTongue)",
-            "<script>window.addEventListener('DOMContentLoaded',()=>{window.GaiaEctodermSkin&&window.GaiaEctodermSkin.mount(document.getElementById('ectoderm-full-gallery'));});</script>",
-            "🎨 GAIA ECTODERM · 365 PAINTINGS", "🖼️ 324+26+15 = 365 Unified",
+        "paintings" | "gallery" => Some(doc_wrap(
+            "Gaia Ectoderm — GUT skin · 365 eaten", "", "🎨 ECTODERM · GUT SKIN", "🖼️ 377 · every image matters",
             "<main class='sn-wrap'><section id='ectoderm-full-gallery'></section></main>",
             &["/static/js/stereo-chiasm.js", "/static/js/redox/guidestone-spectrum.js", "/static/js/redox/ectoderm-lightbox.js", "/static/js/redox/ectoderm-skin.js"],
         )),
-        "anchor" | "pair" | "left-eye" | "iphone" | "pixel" => Some(doc_wrap(false,
-            "📱 Gaia Mobile Anchor · Outer→In Stereo Lock (Pixel & iPhone)", "", "📱 GAIA ANCHOR · LEFT EYE", "🌈 Outer→In Walk",
+        "anchor" | "pair" | "left-eye" | "iphone" | "pixel" => Some(doc_wrap(
+            "📱 Anchor · BODY strand · Outer→In", "", "📱 BODY · LEFT EYE", "🌈 Outer→In",
             "<main class='grx-shell' style='max-width:560px'><section class='grx-card'><h3>1 · Outer-Web-IN Proximity Walk &amp; bingoCube Reveal</h3><div id='anc-device' style='font-size:11px;color:#7dd3fc;margin-bottom:4px'></div><div id='anc-stage' style='font-size:12px;color:#86efac'></div><div id='anc-cube-grid' style='display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:210px;margin:10px auto'></div><div id='anc-meta' style='font-size:11px;color:#94a3b8;text-align:center'></div></section><section class='grx-card'><h3>2 · Touch / Gyroscope Spotlight &amp; Stereo Gaze Pad</h3><div style='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px'><button class='grx-vbtn active' id='anc-gyro-btn'>🧭 Motion / iPhone Gyro</button><button class='grx-vbtn' data-veil='off'>Veil OFF</button><button class='grx-vbtn' data-veil='fog'>🌫️ Fog</button><button class='grx-vbtn' data-veil='spotlight'>🔦 Spotlight</button></div><div id='anc-pad' style='height:170px;border-radius:12px;border:1px solid #38bdf8;display:flex;align-items:center;justify-content:center;touch-action:none;color:#bae6fd;font-size:12px;text-align:center;padding:12px'>Drag finger or tilt Pixel / iPhone to steer Desktop HUD Stereo &amp; Spotlight</div><div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center'><button class='grx-vbtn' data-vg='in'>🔬 i⁰ IN</button><button class='grx-vbtn active' data-vg='local'>🏠 i¹ LOCAL</button><button class='grx-vbtn' data-vg='out'>🔭 i² OUT</button><button class='grx-vbtn' data-vg='eye'>🎨 i³ 365</button></div></section></main>",
-            &["/static/js/redox/mic-petaltongue-chipmunk.js", "/static/js/redox/mobile-anchor.js"],
+            &["/static/js/redox/chiasm-core.js", "/static/js/redox/mic-petaltongue-chipmunk.js", "/static/js/redox/mobile-anchor.js"],
         )),
         "encounter" | "encounters" | "404" => Some(render_catch_release_shell()),
         _ => None,
@@ -87,12 +110,11 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 }
 
 pub fn render_catch_release_shell() -> String {
-    doc_wrap(false,
-        "💧 Uncollapsed Superposition · Catch & Release → water.primals.eco",
+    doc_wrap(
+        "💧 Uncollapsed · GUT catch & release",
         "<style>#bg-super{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}.cr-wrap{position:relative;z-index:2;max-width:680px;margin:4vh auto 0;padding:20px;text-align:center}.cr-drop{width:22px;height:22px;margin:0 auto 12px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:radial-gradient(circle at 35% 35%,#a5f3fc,#2dd4bf 55%,#0284c7);box-shadow:0 0 28px #2dd4bf}.cr-panel{background:rgba(7,13,25,.8);backdrop-filter:blur(8px);border:1px solid rgba(45,212,191,.38);border-radius:16px;padding:20px}</style>",
-        "💧 GAIA · CATCH &amp; RELEASE",
-        "ψ(path) → water.primals.eco",
-        "<canvas id='bg-super'></canvas><main class='cr-wrap'><div class='cr-drop'></div><section class='cr-panel'><div style='font-size:11px;letter-spacing:.14em;color:#5eead4'>CATCH &amp; RELEASE · NOT AN ERROR</div><h1 id='cr-title' style='font-size:24px;color:#ecfeff;margin:6px 0'>ψ(path) Uncollapsed Superposition</h1><p style='color:#94a3b8;font-size:12.5px'>Every unmapped path enters Anderson quantum superposition across the AlphaFold contact lattice — condensing as a living drop falling into <b>water.primals.eco</b>.</p><div id='cr-metrics' style='margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px'>Sampling Anderson Hamiltonian…</div><div style='display:flex;gap:8px;justify-content:center;flex-wrap:wrap'><a id='cr-splash-now' class='grx-vbtn active' href='https://water.primals.eco'>💧 Splash into water.primals.eco (<span id='cr-sec'>9</span>s)</a><button id='cr-hold-btn' class='grx-vbtn'>🔬 Hold Superposition Here</button><a class='grx-vbtn' href='/walk'>🕸 esotericWebb</a><a class='grx-vbtn' href='/senses'>👁 Open 4-Seat HUD</a></div><div id='cr-renvois' style='display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px'></div></section></main>",
+        "💧 GUT · CATCH &amp; RELEASE", "ψ → water.primals.eco",
+        "<canvas id='bg-super'></canvas><main class='cr-wrap'><div class='cr-drop'></div><section class='cr-panel'><div style='font-size:11px;letter-spacing:.14em;color:#5eead4'>GUT STRAND · CATCH &amp; RELEASE</div><h1 id='cr-title' style='font-size:24px;color:#ecfeff;margin:6px 0'>ψ(path) Uncollapsed Superposition</h1><p style='color:#94a3b8;font-size:12.5px'>Unmapped paths enter the GUT — condensing into <b>water.primals.eco</b>. Trefoil still holds.</p><div id='cr-metrics' style='margin:12px 0;padding:8px;border-radius:8px;background:#040a14;border:1px solid #134e4a;color:#99f6e4;font-size:11px'>Sampling…</div><div style='display:flex;gap:8px;justify-content:center;flex-wrap:wrap'><a id='cr-splash-now' class='grx-vbtn active' href='https://water.primals.eco'>💧 Splash (<span id='cr-sec'>9</span>s)</a><button id='cr-hold-btn' class='grx-vbtn'>Hold</button><a class='grx-vbtn' href='/senses'>₃₁ Trefoil HUD</a><a class='grx-vbtn' href='/ide'>⧉ DESK</a></div><div id='cr-renvois' style='display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px'></div></section></main>",
         &["/static/js/redox/catch-release-drop.js"],
     )
 }
