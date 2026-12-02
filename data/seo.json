@@ -1,20 +1,39 @@
 {
   "type": "seo",
-  "ts": "2026-11-14T16:48:31.543178+00:00",
+  "ts": "2026-12-02T21:00:00Z",
+  "landing": "https://kevin.primals.eco/",
+  "outer_triad": {
+    "kevin": "https://kevin.primals.eco/",
+    "hud": "https://hud.primals.eco/senses",
+    "water": "https://water.primals.eco/"
+  },
+  "law": "kevin = ME SEO door · hud + water = outer triad hop-1 · philosophy/thesis ≤3 hops from kevin",
   "domains": {
-    "primals.eco": {
+    "kevin.primals.eco": {
       "status": "LIVE",
-      "port_80": "\u2192 :8443",
-      "port_443": "\u2192 :8443"
+      "role": "ME landing · SEO door"
     },
     "hud.primals.eco": {
-      "status": "DNS only"
+      "status": "LIVE",
+      "role": "Earth instrument"
+    },
+    "water.primals.eco": {
+      "status": "LIVE",
+      "role": "Old Faithful GUT"
+    },
+    "primals.eco": {
+      "status": "LIVE",
+      "port_80": "→ :8443",
+      "port_443": "→ :8443"
     },
     "nestgate.io": {
-      "status": "DNS only"
+      "status": "LIVE",
+      "role": "visit-only TRANS · not amalgam"
     }
   },
-  "robots": "User-agent: *\nAllow: /pulse\nAllow: /rss\nAllow: /feed.xml\nDisallow: /data/neutron/",
+  "robots": "User-agent: *\nAllow: /\nSitemap: https://kevin.primals.eco/sitemap.xml\n",
   "sitemap": "/sitemap.xml",
-  "pulse": "http://primals.eco:80/pulse"
+  "llms": "/llms.txt",
+  "pulse": "https://hud.primals.eco/pulse",
+  "catalog": "/static/outer-triad-landing.json"
 }

@@ -1,0 +1,60 @@
+{
+  "ts": "2026-12-02T21:00:00Z",
+  "type": "OUTER-TRIAD-LANDING",
+  "law": "kevin is ME SEO landing · hud is Earth instrument · water is Old Faithful GUT · philosophy/thesis/supporting ≤3 hops from kevin · who/what/why/where live and visible",
+  "seo_door": "https://kevin.primals.eco/",
+  "triad": {
+    "kevin": {
+      "href": "https://kevin.primals.eco/",
+      "role": "ME landing · SEO door · who/what/why/where",
+      "hop": 0
+    },
+    "hud": {
+      "href": "https://hud.primals.eco/senses",
+      "role": "Earth instrument · GIS · wateringHole",
+      "hop": 1
+    },
+    "water": {
+      "href": "https://water.primals.eco/",
+      "role": "Old Faithful · catch & release · GUT",
+      "hop": 1
+    }
+  },
+  "hops": {
+    "0": ["https://kevin.primals.eco/", "#who", "#what", "#why", "#where", "#hire", "#metal"],
+    "1": [
+      "https://kevin.primals.eco/hire",
+      "https://hud.primals.eco/senses",
+      "https://water.primals.eco/",
+      "https://sporeprint.primals.eco/",
+      "https://sporeprint.primals.eco/philosophy/",
+      "https://thesis.primals.eco/",
+      "https://hud.primals.eco/senses#yellowstone",
+      "https://me.primals.eco/"
+    ],
+    "2": [
+      "https://hud.primals.eco/nest",
+      "https://hud.primals.eco/paintings",
+      "https://hud.primals.eco/senses#anderson",
+      "https://hud.primals.eco/senses#watering",
+      "https://detroit.primals.eco/",
+      "https://kantheosis.primals.eco/",
+      "https://hypothesis.primals.eco/"
+    ],
+    "3": [
+      "https://hud.primals.eco/glossary",
+      "https://hud.primals.eco/catalog",
+      "https://hud.primals.eco/bestiary",
+      "https://footprint.primal.eco/",
+      "https://kenshi.primals.eco/",
+      "https://nestgate.io/"
+    ]
+  },
+  "doors": {
+    "catalog": "/static/outer-triad-landing.json",
+    "kevin": "https://kevin.primals.eco/",
+    "hud": "https://hud.primals.eco/senses",
+    "water": "https://water.primals.eco/",
+    "llms": "https://kevin.primals.eco/llms.txt"
+  }
+}
