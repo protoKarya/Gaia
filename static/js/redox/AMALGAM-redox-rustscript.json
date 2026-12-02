@@ -1,0 +1,56 @@
+{
+  "ts": "2026-12-02T21:05:00Z",
+  "type": "AMALGAM-redox-rustscript",
+  "age": "MEITOU",
+  "totality": "hard",
+  "coverage": "ALL+round",
+  "law": "DNA=Rust · RNA=rustScript · emit=esbuild · Protein=emitted/_all.js preferred · 100L · hard cutover",
+  "bus": { "js": "/static/js/redox/amalgam-bus.js", "global": "GaiaAmalgam", "v": 11 },
+  "emit": {
+    "cmd": "npm run meitou",
+    "out": "/static/js/redox/emitted/",
+    "index": "/static/js/redox/emitted/_all.js",
+    "petals": 65,
+    "manifest": "/static/js/redox/emitted/EMIT-manifest.json",
+    "index_v": 5
+  },
+  "round": {
+    "js_to_rustscript": [
+      "campfire-skin",
+      "outer-heart",
+      "neutrino-mesh-pass",
+      "senses-views←senses-shell",
+      "catch-release-drop (+lib/catch-release-rain)"
+    ]
+  },
+  "executed": {
+    "all": [
+      "RNA catch-up ALL on-bus petals",
+      "round: 5 JS gaps → rustScript RNA",
+      "emitted/_all.js prefer-emitted (v=5)",
+      "GaiaAmalgam.loadEmitted() → _all.js",
+      "cutover('hard') after prefer-emitted",
+      "bus v11"
+    ]
+  },
+  "waves": {
+    "1_pilot": "DONE",
+    "2_earth": "DONE",
+    "3_desk": "DONE",
+    "4_gut": "DONE",
+    "5_body": "DONE",
+    "wood_sweep": "DONE",
+    "meitou_emit": "DONE",
+    "meitou_cutover": "DONE",
+    "meitou_hard": "DONE",
+    "meitou_all": "DONE",
+    "meitou_round_js2rna": "DONE"
+  },
+  "next": ["declutter HUD composition (human/agent UX)", "nestgate Pages stay visit-only"],
+  "doors": {
+    "catalog": "/static/AMALGAM-redox-rustscript.json",
+    "emitted": "https://hud.primals.eco/static/js/redox/emitted/EMIT-manifest.json",
+    "all": "https://hud.primals.eco/static/js/redox/emitted/_all.js",
+    "hud": "https://hud.primals.eco/senses"
+  }
+}

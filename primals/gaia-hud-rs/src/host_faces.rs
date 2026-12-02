@@ -9,7 +9,7 @@ fn one(h: &str) -> bool { h == "primal.eco" || h.ends_with(".primal.eco") }
 fn wrap(host: &str, path: &str, trans: bool, title: &str, pill: &str, panels: &str, origin: &str, main: &str, scripts: &[&str]) -> String {
     let seo = crate::seo_protocol::lead(host, path, title, pill);
     let n = v();
-    let mut sc = format!("<script>window.GAIA_MESH_V={n}</script><script src='/static/js/redox/phi-panels.js?v={n}'></script><script src='/static/js/redox/mouth-pair.js?v={n}'></script><script src='/static/sky.js?v={n}'></script><script src='/static/js/redox/zodiac-wan.js?v={n}'></script><script src='/static/js/redox/tidal-lock.js?v={n}'></script>");
+    let mut sc = format!("<script>window.GAIA_MESH_V={n}</script><script src='/static/js/redox/amalgam-bus.js?v={n}'></script><script src='/static/js/redox/emitted/_all.js?v={n}'></script><script src='/static/sky.js?v={n}'></script><script src='/static/js/redox/emitted/tube-feet.js?v={n}'></script>");
     for s in scripts { sc.push_str(&format!("<script src='{s}?v={n}'></script>")); }
     let face = if trans { "trans" } else if host.starts_with("water.") { "water" } else if host.starts_with("gaia.") { "gaia" } else if one(host) { "zenith" } else { "gis" };
     let nav = if trans {

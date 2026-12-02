@@ -1,0 +1,25 @@
+{
+  "name": "@gaia/hud-rustscript",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HUD redox petals evolving JS → rustScript (RNA). DNA stays Rust. Protein emits to static/js/redox.",
+  "type": "module",
+  "exports": {
+    ".": "./src/amalgam-bus.ts",
+    "./petals/globe-live-feeds": "./src/petals/globe-live-feeds.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "emit": "node ./scripts/emit-protein.mjs",
+    "meitou": "tsc --noEmit && node ./scripts/emit-protein.mjs",
+    "catalog": "node ./scripts/emit-catalog.mjs"
+  },
+  "dependencies": {
+    "@protokarya/rustscript": "file:../../../../sporeGarden/rustscript"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  },
+  "license": "AGPL-3.0-or-later"
+}

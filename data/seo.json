@@ -1,13 +1,18 @@
 {
   "type": "seo",
-  "ts": "2026-12-02T21:00:00Z",
+  "ts": "2026-12-02T21:30:00Z",
   "landing": "https://kevin.primals.eco/",
   "outer_triad": {
     "kevin": "https://kevin.primals.eco/",
     "hud": "https://hud.primals.eco/senses",
     "water": "https://water.primals.eco/"
   },
-  "law": "kevin = ME SEO door · hud + water = outer triad hop-1 · philosophy/thesis ≤3 hops from kevin",
+  "detroit_public_triad": {
+    "detroit": "https://detroit.primals.eco/",
+    "publicRecord": "https://github.com/defendDetroit/publicRecord",
+    "defendDetroit": "https://github.com/defendDetroit"
+  },
+  "law": "kevin = ME SEO door · hud + water = outer triad hop-1 · detroit = public-record SEO door · publicRecord + defendDetroit hop-1 · supporting ≤3 hops",
   "domains": {
     "kevin.primals.eco": {
       "status": "LIVE",
@@ -21,6 +26,18 @@
       "status": "LIVE",
       "role": "Old Faithful GUT"
     },
+    "detroit.primals.eco": {
+      "status": "LIVE",
+      "role": "public-record SEO door · Cash for Kids 2"
+    },
+    "publicRecord": {
+      "status": "LIVE",
+      "role": "evidence organ · clone/verify"
+    },
+    "defendDetroit": {
+      "status": "LIVE",
+      "role": "defense org umbrella"
+    },
     "primals.eco": {
       "status": "LIVE",
       "port_80": "→ :8443",
@@ -31,9 +48,10 @@
       "role": "visit-only TRANS · not amalgam"
     }
   },
-  "robots": "User-agent: *\nAllow: /\nSitemap: https://kevin.primals.eco/sitemap.xml\n",
+  "robots": "User-agent: *\nAllow: /\nSitemap: https://kevin.primals.eco/sitemap.xml\nSitemap: https://detroit.primals.eco/sitemap.xml\n",
   "sitemap": "/sitemap.xml",
   "llms": "/llms.txt",
   "pulse": "https://hud.primals.eco/pulse",
-  "catalog": "/static/outer-triad-landing.json"
+  "catalog": "/static/outer-triad-landing.json",
+  "detroit_catalog": "/static/detroit-public-triad.json"
 }

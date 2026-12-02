@@ -1,4 +1,4 @@
-// redox/senses-boot.js — senses pulse + tabs + Dual IDE · Earth via GaiaAmalgam.loadEarth (<100L)
+// redox/senses-boot.js — senses pulse + tabs · emitted-only protein (hand JS fossilized) (<100L)
 (function () {
   if (window.hudOne) return;
   const st = { tab: 'desks', senses: null };
@@ -56,17 +56,11 @@
   }
 
   function boot() {
-    ['amalgam-bus.js?v=10', 'chiasm-core.js?v=3', 'rr-cube.js?v=2', 'biomegate-heart.js?v=1', 'outer-heart.js?v=1', 'neutrino-mesh-pass.js?v=1', 'globe-live-feeds.js?v=2']
-      .forEach(function (n) { ensure('/static/js/redox/' + n); });
+    // Hand redox JS fossilized → data/fossils/static_js/redox/. Protein = emitted only.
+    ensure('/static/js/redox/amalgam-bus.js?v=12');
     if (window.GaiaAmalgam) {
-      if (window.GaiaAmalgam.loadEarth) window.GaiaAmalgam.loadEarth();
-      if (window.GaiaAmalgam.loadDesk) window.GaiaAmalgam.loadDesk();
-      if (window.GaiaAmalgam.loadGut) window.GaiaAmalgam.loadGut();
-      if (window.GaiaAmalgam.loadBody) window.GaiaAmalgam.loadBody();
-      if (window.GaiaAmalgam.loadWood) window.GaiaAmalgam.loadWood();
-      if (window.GaiaAmalgam.absorb) window.GaiaAmalgam.absorb();
-      // Prefer emitted RNA protein (upgrades hand petals via api.rna), then hard cutover.
       if (window.GaiaAmalgam.loadEmitted) window.GaiaAmalgam.loadEmitted();
+      if (window.GaiaAmalgam.absorb) window.GaiaAmalgam.absorb();
       if (window.GaiaAmalgam.cutover) window.GaiaAmalgam.cutover('hard');
     }
     const tab = pickTab(); if (tab == null) return; st.tab = tab;
@@ -79,9 +73,9 @@
       }
       if (ev.target.closest('[data-skunky-pulse]')) refresh(true);
     });
-    setTimeout(syncVisibility, 60); refresh(false); setInterval(function () { refresh(false); }, 5000);
+    show(st.tab); refresh(false); setInterval(function () { refresh(false); }, 15000);
   }
 
-  window.hudOne = { show: show, refresh: refresh, state: st };
+  window.hudOne = { show: show, refresh: refresh, st: st, v: 12 };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

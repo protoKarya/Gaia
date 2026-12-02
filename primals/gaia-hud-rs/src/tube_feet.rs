@@ -1,13 +1,14 @@
-//! tube_feet.rs — thymus feet. OUTER TRIAD: kevin SEO root · hud+water hop-1 · ≤3 hops.
+//! tube_feet.rs — thymus feet. Kevin outer triad + Detroit public triad ≤3 hops.
 
 use crate::json_min::esc;
 use std::path::Path;
 
-/// href, title, src, parent. Sibling mouths are not food. Empty meal = barren, not orphan.
+/// href, title, src, parent.
 const FEET: &[(&str, &str, &str, &str)] = &[
-    // hop 0 — ME landing
+    // ===== KEVIN OUTER TRIAD =====
+    // hop 0
     ("https://kevin.primals.eco/", "artisan ME", "whitePaper/attsi/non-anon/who_what_where_why.md", "/"),
-    // hop 1 — outer triad + library doors
+    // hop 1
     ("https://kevin.primals.eco/hire", "Hire CV", "whitePaper/attsi/non-anon/resume.md", "https://kevin.primals.eco/"),
     ("https://hud.primals.eco/senses", "HUD GIS", "", "https://kevin.primals.eco/"),
     ("https://water.primals.eco/", "water", "", "https://kevin.primals.eco/"),
@@ -16,23 +17,40 @@ const FEET: &[(&str, &str, &str, &str)] = &[
     ("https://thesis.primals.eco/", "thesis", "sporePrint/content/thesis/_index.md", "https://kevin.primals.eco/"),
     ("https://hud.primals.eco/senses#yellowstone", "Yellowstone", "whitePaper/attsi/non-anon/who_what_where_why.md#yellowstone", "https://kevin.primals.eco/"),
     ("https://me.primals.eco/", "visitor ME", "whitePaper/attsi/non-anon/who_what_where_why.md", "https://kevin.primals.eco/"),
-    // hop 2 — via triad / spore / atlas
+    // hop 2 (kevin subgraph) — detroit linked as sibling door, not owner of detroit children
     ("https://hud.primals.eco/paintings", "365 paintings", "", "https://hud.primals.eco/senses"),
     ("https://hud.primals.eco/senses#anderson", "Anderson-QS", "sporePrint/content/science/01_anderson_qs.md", "https://hud.primals.eco/senses"),
     ("https://hud.primals.eco/nest", "nest composite", "", "https://hud.primals.eco/senses"),
     ("https://hud.primals.eco/senses#watering", "wateringHole", "", "https://hud.primals.eco/senses"),
-    ("https://detroit.primals.eco/", "detroit", "", "https://hud.primals.eco/senses"),
     ("https://kantheosis.primals.eco/", "kantheosis", "sporePrint/content/philosophy/the_knowledge_numeric.md", "https://sporeprint.primals.eco/philosophy/"),
     ("https://hypothesis.primals.eco/", "hypothesis", "sporePrint/content/hypothesis/_index.md", "https://sporeprint.primals.eco/"),
     ("https://sporeprint.primals.eco/science/79_zk_np_solved/", "ZK papers", "sporePrint/content/science/79_zk_np_solved.md", "https://sporeprint.primals.eco/"),
     ("https://hud.primals.eco/museum", "museum", "", "https://hud.primals.eco/senses"),
-    // hop 3 — leaves
+    // hop 3 kevin leaves
     ("https://kenshi.primals.eco/", "kenshi desk", "", "https://hud.primals.eco/nest"),
     ("https://footprint.primal.eco/", "footPrint GIS", "", "https://hud.primals.eco/nest"),
     ("https://nestgate.io/", "nestgate TRANS", "", "https://hud.primals.eco/nest"),
     ("https://hud.primals.eco/glossary", "glossary", "", "https://hud.primals.eco/museum"),
     ("https://hud.primals.eco/catalog", "index", "", "https://hud.primals.eco/museum"),
     ("https://hud.primals.eco/bestiary", "bestiary", "", "https://hud.primals.eco/museum"),
+    // ===== DETROIT PUBLIC TRIAD =====
+    // hop 0
+    ("https://detroit.primals.eco/", "detroit public record", "publicRecord/site/content/_index.md", "/"),
+    // hop 1
+    ("https://github.com/defendDetroit/publicRecord", "publicRecord evidence", "publicRecord/README.md", "https://detroit.primals.eco/"),
+    ("https://github.com/defendDetroit", "defendDetroit org", "", "https://detroit.primals.eco/"),
+    ("https://tuebor.primals.eco/", "tuebor defend", "tuebor/site/content/_index.md", "https://detroit.primals.eco/"),
+    ("https://clutch.primals.eco/", "clutch investigation", "", "https://detroit.primals.eco/"),
+    ("https://gorilla.primals.eco/", "gorilla methodology", "whitePaper/guerillaGorilla/_index.md", "https://detroit.primals.eco/"),
+    // hop 2
+    ("https://detroit.primals.eco/analysis/under-threat/", "under threat", "publicRecord/site/content/analysis/under-threat.md", "https://github.com/defendDetroit/publicRecord"),
+    ("https://detroit.primals.eco/analysis/the-enterprise/", "the enterprise", "publicRecord/site/content/analysis/the-enterprise.md", "https://github.com/defendDetroit/publicRecord"),
+    ("https://github.com/defendDetroit/cash4kids", "cash4kids", "", "https://github.com/defendDetroit"),
+    ("https://github.com/defendDetroit/blackbook", "blackbook", "", "https://github.com/defendDetroit"),
+    // hop 3
+    ("https://tuebor.primals.eco/investigate/", "FOIA investigate", "", "https://tuebor.primals.eco/"),
+    ("https://tuebor.primals.eco/actors/", "actors", "", "https://clutch.primals.eco/"),
+    ("https://tuebor.primals.eco/timeline/", "timeline", "", "https://detroit.primals.eco/analysis/under-threat/"),
 ];
 
 fn canon(h: &str) -> String {
@@ -123,7 +141,7 @@ pub fn json(repo: &Path) -> String {
     }
     let left = barren + orphan + cycle;
     format!(
-        "{{\"ok\":true,\"organ\":\"thymus\",\"law\":\"outer triad · kevin SEO root · hud+water hop-1 · philosophy/thesis ≤3 · self is not food\",\"self\":{},\"barren\":{barren},\"left\":{left},\"dup\":{dup},\"cycle\":{cycle},\"orphan\":{orphan},\"feet\":[{}]}}",
+        "{{\"ok\":true,\"organ\":\"thymus\",\"law\":\"kevin outer triad + detroit public triad · ≤3 hops · self is not food\",\"self\":{},\"barren\":{barren},\"left\":{left},\"dup\":{dup},\"cycle\":{cycle},\"orphan\":{orphan},\"feet\":[{}]}}",
         seen_h.len(),
         parts.join(",")
     )

@@ -1,6 +1,6 @@
-// redox/amalgam-bus.js — unify window.Gaia* petals → one register (protein · <100L)
+// redox/amalgam-bus.js — MEITOU protein bus · hand JS fossilized · emitted-only waves (v12 · <100L)
 (function () {
-  if (window.GaiaAmalgam && window.GaiaAmalgam.v >= 11) return;
+  if (window.GaiaAmalgam && window.GaiaAmalgam.v >= 12) return;
   const reg = Object.create(null);
   let totality = false;
   function register(id, api) {
@@ -25,8 +25,9 @@
   function cutover(mode) {
     totality = mode === 'hard'; document.documentElement.dataset.amalgam = mode || 'meitou';
     document.documentElement.dataset.totality = totality ? 'hard' : 'dual';
+    document.documentElement.dataset.protein = 'emitted';
     if (totality) bridgeHard();
-    return { ok: true, mode: mode || 'meitou', totality: totality };
+    return { ok: true, mode: mode || 'meitou', totality: totality, protein: 'emitted' };
   }
   function get(id) { return reg[id] || null; }
   function list() { return Object.keys(reg); }
@@ -40,25 +41,23 @@
     const s = document.createElement('script'); s.src = src; s.async = false; document.head.appendChild(s);
   }
   function loadWave(urls) { (urls || []).forEach(ensure); }
-  function R(n, v) { return '/static/js/redox/' + n + '.js?v=' + (v || 2); }
+  // Emitted RNA protein only — hand redox JS moved to data/fossils/static_js/redox/
+  function E(n, v) { return '/static/js/redox/emitted/' + n + '.js?v=' + (v || 6); }
   function loadEarth() {
-    loadWave([R('earth-amalgam'), R('membrane-earth'), R('pi-senses-globe'), R('mercator-globe'), R('hubble-nadir'), R('atlas-geodesic'), R('gaia-athome'), R('minimap-compass')]);
+    loadWave([E('earth-amalgam'), E('membrane-earth'), E('pi-senses'), E('mercator-globe'), E('hubble-nadir'), E('atlas-geodesic'), E('at-home'), E('minimap')]);
   }
   function loadDesk() {
-    loadWave([R('ide-tri'), R('desks-eyes'), R('mesh-crosstalk-ide'), R('litho-data', 1), R('litho-table', 1), R('litho-rhythm', 1), R('litho-desk')]);
+    loadWave([E('ide-tri'), E('desks-eyes'), E('mesh-crosstalk'), E('litho-data'), E('litho-table'), E('litho-rhythm'), E('litho-desk')]);
   }
   function loadGut() {
-    loadWave([R('vine-gossip-deck'), R('signal-atomic'), R('ectoderm-skin'), R('ectoderm-lightbox'), R('tube-renvois'), R('rain-surface'), R('guidestone-spectrum'), R('anderson-rebalance')]);
+    loadWave([E('vine-gossip'), E('signal-atomic'), E('ectoderm-skin'), E('ectoderm-lightbox'), E('tube-renvois'), E('rain-surface'), E('guidestone-spectrum'), E('anderson-rebalance')]);
   }
-  function loadBody() { loadWave([R('mobile-anchor'), R('mic-petaltongue-chipmunk'), R('io-bus')]); }
+  function loadBody() { loadWave([E('mobile-anchor'), E('mic-petaltongue'), E('io-bus')]); }
   function loadWood() {
-    'campfire-skin:1,campfire-stories:4,senses-shell,desk-p-np:1,nest-unify:1,peace-trefoil,selective-perm,pi-windows,aperture-pair,aperture-shannon,desk-book:1,desk-knn,kevin-desk,kenshi-desk,hud-head:1,epitope-sort:1,footprint-live,gis-vcad,hibiscus,history-atlas,layers-data:1,nestgate-corona,planet-water,read-type:1,reagent-mise,reedit,street-town,tetra-knn:1,tube-feet,core-wheel,bench-cicd:1,cad-osint:1'
-      .split(',').forEach(function (x) { const p = x.split(':'); ensure(R(p[0], p[1] ? +p[1] : 2)); });
+    'campfire-skin,campfire,senses-views,desk-p-np,nest-unify,peace-trefoil,selective-perm,pi-windows,aperture-pair,aperture-shannon,desk-book,desk-knn,kevin-desk,kenshi-desk,hud-head,epitope-sort,footprint-live,gis-vcad,hibiscus,history-atlas,layers-data,nestgate-corona,planet-water,read-type,reagent-mise,reedit,street-town,tetra-knn,tube-feet,core-wheel,bench-cicd,cad-osint,outer-heart,neutrino-mesh-pass,catch-release-drop,biomegate-heart,chiasm-core,rr-cube,globe-live-feeds'
+      .split(',').forEach(function (n) { ensure(E(n)); });
   }
-  function loadEmitted() {
-    // Prefer RNA protein: one index loads every emitted petal (EMIT-manifest twin).
-    ensure('/static/js/redox/emitted/_all.js?v=5');
-  }
+  function loadEmitted() { ensure('/static/js/redox/emitted/_all.js?v=6'); }
   function absorb() {
     'globe-live-feeds:GaiaGlobeLiveFeeds,chiasm-core:GaiaChiasmCore,senses-views:GaiaSensesViews,rr-cube:GaiaRrCube,desk-p-np:GaiaDeskPNP,campfire:GaiaCampfire,campfire-skin:GaiaCampfireSkin,biomegate-heart:GaiaBiomeHeart,outer-heart:GaiaOuterHeart,neutrino-mesh-pass:GaiaNeutrinoPass,catch-release-drop:GaiaCatchRelease,nest-unify:GaiaNestUnify,ide-tri:GaiaIdeTri,desks-eyes:GaiaDesksEyes,mesh-crosstalk:GaiaMeshCrosstalk,litho-data:GaiaLithoData,litho-table:GaiaLithoTable,litho-desk:GaiaLithoDesk,litho-rhythm:GaiaLithoRhythm,earth-amalgam:GaiaEarthAmalgam,membrane-earth:GaiaMembraneEarth,pi-senses:GaiaPiSenses,mercator-globe:GaiaMercGlobe,hubble-nadir:GaiaHubbleNadir,atlas-geodesic:GaiaAtlasGeodesic,at-home:GaiaAtHome,minimap:GaiaMinimap,vine-gossip:GaiaVineGossipDeck,signal-atomic:GaiaSignalAtomic,ectoderm-skin:GaiaEctodermSkin,ectoderm-lightbox:GaiaEctodermLightbox,tube-renvois:GaiaTubeRenvois,rain-surface:GaiaRainSurface,guidestone-spectrum:GaiaSpectrum,anderson-rebalance:GaiaAndersonRebalance,mobile-anchor:GaiaMobileAnchor,mic-petaltongue:GaiaPetalMic,io-bus:GaiaIO,peace-trefoil:GaiaPeaceKnot,selective-perm:GaiaPerm,pi-windows:GaiaPiWindows,aperture-pair:GaiaAperturePair,aperture-shannon:GaiaAperture,desk-book:GaiaDeskBook,desk-knn:GaiaDeskKnn,kevin-desk:GaiaKevinDesk,kenshi-desk:GaiaKenshiDesk,hud-head:GaiaHudHead,epitope-sort:GaiaEpitope,footprint-live:GaiaFootLive,gis-vcad:GaiaVcad,hibiscus:GaiaHibiscus,history-atlas:GaiaHistory,layers-data:GaiaRedoxLayers,nestgate-corona:GaiaNestGateCorona,planet-water:GaiaPlanetWater,read-type:GaiaReadType,reagent-mise:GaiaReagents,reedit:GaiaReedit,street-town:GaiaStreet,tetra-knn:GaiaTetraKnn,tube-feet:GaiaTubeFeet,core-wheel:GaiaCoreWheel,bench-cicd:GaiaBenchCI,cad-osint:GaiaCadOsint'
       .split(',').forEach(function (pair) {
@@ -67,9 +66,9 @@
       });
   }
   window.GaiaAmalgam = {
-    v: 11, register: register, get: get, mount: mount, list: list, ensure: ensure, loadWave: loadWave,
+    v: 12, register: register, get: get, mount: mount, list: list, ensure: ensure, loadWave: loadWave,
     loadEarth: loadEarth, loadDesk: loadDesk, loadGut: loadGut, loadBody: loadBody, loadWood: loadWood,
-    loadEmitted: loadEmitted, cutover: cutover, absorb: absorb
+    loadEmitted: loadEmitted, cutover: cutover, absorb: absorb, fossil: '/data/fossils/static_js/redox/'
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', absorb);
   else setTimeout(absorb, 0);

@@ -38,7 +38,7 @@ fn scrub(s: &str, wan: &str) -> String {
 pub fn paint(html: &str, sibs: &str, wan: &str) -> String {
     let html = scrub(html, wan);
     let right = if self_game(&html) { clutch_unject() } else { clutch_pane() };
-    let head = "<link rel='stylesheet' href='/static/css/gaia-unify.css?v=89'><link rel='stylesheet' href='/static/css/corpus-paint.css?v=89'><script src='/static/js/redox/thymus-self.js?v=89' defer></script><script src='/static/js/redox/epitope-sort.js?v=89' defer></script><script src='/static/js/redox/cogen-facets.js?v=89' defer></script><script src='/static/js/redox/clutch-graph.js?v=89' defer></script><script src='/static/js/redox/campfire-stories.js?v=89' defer></script><script src='/static/js/redox/alexandria-book.js?v=89' defer></script><script src='/static/js/redox/phi-nest.js?v=89' defer></script><script src='/static/js/redox/history-atlas.js?v=89' defer></script>";
+    let head = "<link rel='stylesheet' href='/static/css/gaia-unify.css?v=91'><link rel='stylesheet' href='/static/css/corpus-paint.css?v=91'><script src='/static/js/redox/amalgam-bus.js?v=12' defer></script><script src='/static/js/redox/emitted/_all.js?v=6' defer></script><script src='/static/js/redox/emitted/epitope-sort.js?v=6' defer></script><script src='/static/js/redox/emitted/campfire.js?v=6' defer></script><script src='/static/js/redox/emitted/history-atlas.js?v=6' defer></script><script src='/static/js/redox/emitted/tube-feet.js?v=6' defer></script>";
     let mut h = html.replacen("<html", "<html data-paint data-thymus='1'", 1);
     if h.contains("</head>") { h = h.replacen("</head>", &format!("{head}</head>"), 1); } else { h = h.replacen("<body", &format!("{head}<body"), 1); }
     let Some(b) = h.find("<body") else { return h };
