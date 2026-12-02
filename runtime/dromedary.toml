@@ -48,30 +48,152 @@ upstream = "http://127.0.0.1:8080"
 
 # detroit.primals.eco → gate serves fixed local copy
 
-# Face mesh — co-mingle without nesting (DROMEDARY_MESH.md)
+# Face mesh — FROM required + TO required (DROMEDARY_MESH.md)
+# Grammar: /from/{me|science|earth|tube}/to/{me|science|earth|tube}
+# Bare /to/{dst} = from=edge (deploy peer only; prefer explicit FROM)
+[[sites.routes]]
+path = "/from/me/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=me"
+
+[[sites.routes]]
+path = "/from/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/science/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=science"
+
+[[sites.routes]]
+path = "/from/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/earth/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/tube/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
 [[sites.routes]]
 path = "/to/me"
 [sites.routes.backend]
 type = "redirect"
-target = "https://kevin.primals.eco/"
+target = "https://kevin.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/science"
 [sites.routes.backend]
 type = "redirect"
-target = "https://protokarya.github.io/sporePrint/"
+target = "https://protokarya.github.io/sporePrint/?from=edge"
 
 [[sites.routes]]
 path = "/to/earth"
 [sites.routes.backend]
 type = "redirect"
-target = "https://hud.primals.eco/"
+target = "https://hud.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/tube"
 [sites.routes.backend]
 type = "redirect"
-target = "https://ecoprimals.github.io/nestgate.io/"
+target = "https://ecoprimals.github.io/nestgate.io/?from=edge"
 
 
 [[sites]]
@@ -134,30 +256,152 @@ target = "https://protokarya.github.io/sporePrint{uri}"
 # ═══════════════════════════════════════════
 
 
-# Face mesh — co-mingle without nesting (DROMEDARY_MESH.md)
+# Face mesh — FROM required + TO required (DROMEDARY_MESH.md)
+# Grammar: /from/{me|science|earth|tube}/to/{me|science|earth|tube}
+# Bare /to/{dst} = from=edge (deploy peer only; prefer explicit FROM)
+[[sites.routes]]
+path = "/from/me/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=me"
+
+[[sites.routes]]
+path = "/from/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/science/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=science"
+
+[[sites.routes]]
+path = "/from/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/earth/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/tube/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
 [[sites.routes]]
 path = "/to/me"
 [sites.routes.backend]
 type = "redirect"
-target = "https://kevin.primals.eco/"
+target = "https://kevin.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/science"
 [sites.routes.backend]
 type = "redirect"
-target = "https://protokarya.github.io/sporePrint/"
+target = "https://protokarya.github.io/sporePrint/?from=edge"
 
 [[sites.routes]]
 path = "/to/earth"
 [sites.routes.backend]
 type = "redirect"
-target = "https://hud.primals.eco/"
+target = "https://hud.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/tube"
 [sites.routes.backend]
 type = "redirect"
-target = "https://ecoprimals.github.io/nestgate.io/"
+target = "https://ecoprimals.github.io/nestgate.io/?from=edge"
 
 
 [[sites]]
@@ -272,30 +516,152 @@ upstream = "http://127.0.0.1:8443"
 # ═══════════════════════════════════════════
 
 
-# Face mesh — co-mingle without nesting (DROMEDARY_MESH.md)
+# Face mesh — FROM required + TO required (DROMEDARY_MESH.md)
+# Grammar: /from/{me|science|earth|tube}/to/{me|science|earth|tube}
+# Bare /to/{dst} = from=edge (deploy peer only; prefer explicit FROM)
+[[sites.routes]]
+path = "/from/me/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=me"
+
+[[sites.routes]]
+path = "/from/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/science/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=science"
+
+[[sites.routes]]
+path = "/from/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/earth/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/tube/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
 [[sites.routes]]
 path = "/to/me"
 [sites.routes.backend]
 type = "redirect"
-target = "https://kevin.primals.eco/"
+target = "https://kevin.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/science"
 [sites.routes.backend]
 type = "redirect"
-target = "https://protokarya.github.io/sporePrint/"
+target = "https://protokarya.github.io/sporePrint/?from=edge"
 
 [[sites.routes]]
 path = "/to/earth"
 [sites.routes.backend]
 type = "redirect"
-target = "https://hud.primals.eco/"
+target = "https://hud.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/tube"
 [sites.routes.backend]
 type = "redirect"
-target = "https://ecoprimals.github.io/nestgate.io/"
+target = "https://ecoprimals.github.io/nestgate.io/?from=edge"
 
 
 [[sites]]
@@ -310,30 +676,152 @@ upstream = "http://127.0.0.1:8443"
 # ═══════════════════════════════════════════
 
 
-# Face mesh — co-mingle without nesting (DROMEDARY_MESH.md)
+# Face mesh — FROM required + TO required (DROMEDARY_MESH.md)
+# Grammar: /from/{me|science|earth|tube}/to/{me|science|earth|tube}
+# Bare /to/{dst} = from=edge (deploy peer only; prefer explicit FROM)
+[[sites.routes]]
+path = "/from/me/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=me"
+
+[[sites.routes]]
+path = "/from/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/science/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=science"
+
+[[sites.routes]]
+path = "/from/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/earth/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/tube/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
 [[sites.routes]]
 path = "/to/me"
 [sites.routes.backend]
 type = "redirect"
-target = "https://kevin.primals.eco/"
+target = "https://kevin.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/science"
 [sites.routes.backend]
 type = "redirect"
-target = "https://protokarya.github.io/sporePrint/"
+target = "https://protokarya.github.io/sporePrint/?from=edge"
 
 [[sites.routes]]
 path = "/to/earth"
 [sites.routes.backend]
 type = "redirect"
-target = "https://hud.primals.eco/"
+target = "https://hud.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/tube"
 [sites.routes.backend]
 type = "redirect"
-target = "https://ecoprimals.github.io/nestgate.io/"
+target = "https://ecoprimals.github.io/nestgate.io/?from=edge"
 
 
 [[sites]]
@@ -367,30 +855,152 @@ type = "redirect"
 target = "https://ecoprimals.github.io/nestgate.io{uri}"
 
 
-# Face mesh — co-mingle without nesting (DROMEDARY_MESH.md)
+# Face mesh — FROM required + TO required (DROMEDARY_MESH.md)
+# Grammar: /from/{me|science|earth|tube}/to/{me|science|earth|tube}
+# Bare /to/{dst} = from=edge (deploy peer only; prefer explicit FROM)
+[[sites.routes]]
+path = "/from/me/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/me/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=me"
+
+[[sites.routes]]
+path = "/from/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=me"
+
+[[sites.routes]]
+path = "/from/science/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=science"
+
+[[sites.routes]]
+path = "/from/science/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=science"
+
+[[sites.routes]]
+path = "/from/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=science"
+
+[[sites.routes]]
+path = "/from/earth/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=earth"
+
+[[sites.routes]]
+path = "/from/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=earth"
+
+[[sites.routes]]
+path = "/from/tube/to/me"
+[sites.routes.backend]
+type = "redirect"
+target = "https://kevin.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/science"
+[sites.routes.backend]
+type = "redirect"
+target = "https://protokarya.github.io/sporePrint/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/earth"
+[sites.routes.backend]
+type = "redirect"
+target = "https://hud.primals.eco/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube/to/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
+[[sites.routes]]
+path = "/from/tube"
+[sites.routes.backend]
+type = "redirect"
+target = "https://ecoprimals.github.io/nestgate.io/?from=tube"
+
 [[sites.routes]]
 path = "/to/me"
 [sites.routes.backend]
 type = "redirect"
-target = "https://kevin.primals.eco/"
+target = "https://kevin.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/science"
 [sites.routes.backend]
 type = "redirect"
-target = "https://protokarya.github.io/sporePrint/"
+target = "https://protokarya.github.io/sporePrint/?from=edge"
 
 [[sites.routes]]
 path = "/to/earth"
 [sites.routes.backend]
 type = "redirect"
-target = "https://hud.primals.eco/"
+target = "https://hud.primals.eco/?from=edge"
 
 [[sites.routes]]
 path = "/to/tube"
 [sites.routes.backend]
 type = "redirect"
-target = "https://ecoprimals.github.io/nestgate.io/"
+target = "https://ecoprimals.github.io/nestgate.io/?from=edge"
 
 
 [[sites]]
@@ -434,7 +1044,7 @@ custom = [
   ["X-Organism", "Gaia"],
   ["X-Wave", "259"],
   ["X-BingoCube", "409d202b7763fc24"],
-  ["X-Face-Mesh", "me|science|earth|tube"],
+  ["X-Face-Mesh", "from|to|me|science|earth|tube"],
   ["X-Dromedary-Mesh", "deploy"]
 ]
 
