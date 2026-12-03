@@ -1,36 +1,41 @@
 ﻿{
-    "ts":  "2026-11-27T09:15:04-05:00",
+    "ts":  "2026-12-02T19:08:36-05:00",
     "wave":  "262+",
     "host":  "POLARIS",
-    "boot":  "2026-11-27T09:14:30",
+    "boot":  "2026-12-02T19:08:06",
     "tasks":  {
                   "GaiaLeftEyeWake":  {
-                                          "last":  "2026-11-27T09:14:49",
+                                          "last":  "2026-12-02T19:08:25",
                                           "result":  "0x1",
                                           "state":  "Ready"
                                       },
                   "GaiaRedoxSense":  {
-                                         "last":  "2026-11-27T09:14:49",
-                                         "result":  "0x0",
-                                         "state":  "Ready"
+                                         "last":  "2026-12-02T19:08:25",
+                                         "result":  "0x41301",
+                                         "state":  "Running"
                                      },
+                  "GaiaGpuEnvelope":  {
+                                          "last":  "2026-12-02T19:08:39",
+                                          "result":  "0x800710E0",
+                                          "state":  "Running"
+                                      },
                   "Gaia-Startup-Watcher":  {
-                                               "last":  "2026-11-27T09:14:49",
+                                               "last":  "2026-12-02T19:08:25",
                                                "result":  "0x41301",
                                                "state":  "Running"
                                            },
                   "GaiaTor":  {
-                                  "last":  "2026-11-27T09:14:49",
+                                  "last":  "2026-12-02T19:08:25",
                                   "result":  "0x41301",
                                   "state":  "Running"
                               },
                   "GaiaGate":  {
-                                   "last":  "2026-11-27T09:14:49",
+                                   "last":  "2026-12-02T19:08:25",
                                    "result":  "0x0",
                                    "state":  "Ready"
                                },
                   "GaiaPostReboot":  {
-                                         "last":  "2026-11-27T09:14:49",
+                                         "last":  "2026-12-02T19:08:25",
                                          "result":  "0x0",
                                          "state":  "Ready"
                                      }
@@ -42,12 +47,12 @@
                     "nestgate":  false,
                     "swarmvine":  false,
                     "biomeos":  false,
-                    "membrane-lens":  true,
+                    "membrane-lens":  false,
                     "sweetgrass":  false,
                     "songbird":  false,
                     "skunkbat":  false,
                     "rhizocrypt":  false,
-                    "gaia-hands":  true,
+                    "gaia-hands":  false,
                     "ollama":  false,
                     "loamspine":  false,
                     "squirrel":  false,
@@ -70,6 +75,8 @@
                             "sweetgrass",
                             "squirrel",
                             "petaltongue",
+                            "gaia-hands",
+                            "membrane-lens",
                             "ollama"
                         ],
     "listeners":  {
@@ -102,26 +109,28 @@
                                    }
              },
     "repo":  {
-                 "eastgate":  "5f594652d",
-                 "ahead":  0,
-                 "head":  "5f594652d",
-                 "uncommitted":  51
+                 "eastgate":  "e0ee28fcd",
+                 "ahead":  159,
+                 "head":  "e1a4d5465",
+                 "uncommitted":  128
              },
     "new_seams":  {
                       "tasks":  [
-
+                                    "GaiaGpuEnvelope"
                                 ],
                       "startup":  [
 
                                   ],
                       "run_keys":  [
-
+                                       "EPLTarget\\P0000000000000002",
+                                       "EPSDNMON"
                                    ]
                   },
     "inventory":  {
                       "tasks":  [
                                     "GaiaLeftEyeWake",
                                     "GaiaRedoxSense",
+                                    "GaiaGpuEnvelope",
                                     "Gaia-Startup-Watcher",
                                     "GaiaTor",
                                     "GaiaGate",
@@ -136,13 +145,15 @@
                                        "Discord",
                                        "Steam",
                                        "Teams",
-                                       "EPLTarget\\P0000000000000000",
-                                       "EPLTarget\\P0000000000000001",
                                        "Mozilla-Firefox-308046B0AF4A39CB",
                                        "OneDrive",
                                        "AMDNoiseSuppression",
                                        "GoogleChromeAutoLaunch_2CAEEF3CAD647B7CF349AD7ACBF657CB",
                                        "Microsoft.Lists",
+                                       "EPLTarget\\P0000000000000001",
+                                       "EPLTarget\\P0000000000000002",
+                                       "EPLTarget\\P0000000000000000",
+                                       "EPSDNMON",
                                        "MicrosoftEdgeAutoLaunch_94203F58A7DF823B7C8AC88D331CECBC"
                                    ]
                   }
