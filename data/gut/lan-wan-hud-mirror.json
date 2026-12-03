@@ -1,0 +1,79 @@
+{
+  "ts": "2026-12-03T12:30:00Z",
+  "type": "LAN-WAN-HUD-MIRROR",
+  "law": "LAN HUD and WAN HUD are mirrors · reorder and stabilize both · vis=lan private · homestead WAN unpainted",
+  "sovereign_browse": {
+    "role": "membrane browser for the organism",
+    "eats": "the role of Mozilla/Chromium/Edge for Gaia faces — not a day-one Blink rewrite",
+    "render_pods": "system browsers stay optional pods; HUD is the sovereign surface",
+    "scopes": ["lan", "wan", "local"]
+  },
+  "lan": {
+    "bind": "0.0.0.0:8795",
+    "gates": ["northGate", "eastGate", "swiftGate"],
+    "octets": { "northGate": ".147", "eastGate": ".248", "swiftGate": ".100" },
+    "base": "http://192.168.4.147:8795",
+    "as_path": "/as/{host}/{path}",
+    "start": "runtime/_lan_hud_start.ps1"
+  },
+  "wan": {
+    "base": "https://hud.primals.eco",
+    "faces": "Host header / CF → Willis RR square"
+  },
+  "mirrors": [
+    {
+      "id": "hud-senses",
+      "lan": "http://192.168.4.147:8795/as/hud.primals.eco/senses",
+      "wan": "https://hud.primals.eco/senses",
+      "local": "/senses"
+    },
+    {
+      "id": "footprint",
+      "lan": "http://192.168.4.147:8795/as/footprint.primal.eco/",
+      "wan": "https://footprint.primal.eco/",
+      "local": "/as/footprint.primal.eco/"
+    },
+    {
+      "id": "campfire",
+      "lan": "http://192.168.4.147:8795/api/campfire",
+      "wan": "https://hud.primals.eco/api/campfire",
+      "local": "/api/campfire"
+    },
+    {
+      "id": "gis-mesh",
+      "lan": "http://192.168.4.147:8795/api/gis/mesh",
+      "wan": "https://hud.primals.eco/api/gis/mesh",
+      "local": "/api/gis/mesh"
+    },
+    {
+      "id": "cogen-pnp",
+      "lan": "http://192.168.4.147:8795/as/cogen.primals.eco/",
+      "wan": "https://protokarya.github.io/sporePrint/cogen/p-np-modalities/",
+      "local": "/as/cogen.primals.eco/"
+    },
+    {
+      "id": "upper-sporeprint",
+      "lan": null,
+      "wan": "https://protokarya.github.io/sporePrint/",
+      "note": "UPPER github.io — WAN mirror; LAN drinks via WAN or future Pages sync"
+    },
+    {
+      "id": "nestgate-tube",
+      "lan": "http://192.168.4.147:8795/as/hud.nestgate.io/",
+      "wan": "https://nestgate.io/",
+      "local": "/as/hud.nestgate.io/"
+    },
+    {
+      "id": "kevin-me",
+      "lan": "http://192.168.4.147:8795/as/kevin.primals.eco/",
+      "wan": "https://kevin.primals.eco/",
+      "local": "/as/kevin.primals.eco/"
+    },
+    {
+      "id": "sovereign-browse",
+      "lan": "http://192.168.4.147:8795/browse",
+      "wan": "https://hud.primals.eco/browse",
+      "local": "/browse"
+    }
+  ]
+}

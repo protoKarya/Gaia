@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex};
 
 fn cache_pol(path: &str, ct: &str, host: &str) -> &'static str {
     if path == "/robots.txt" || path.contains("sitemap") || path.contains(".well-known") || path == "/api/heart" || path.ends_with(".txt") { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
-    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gaia.") || host.starts_with("primal.") || host.starts_with("water.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.") || host.starts_with("cogen.") || host.starts_with("sporeprint.") || host.starts_with("hypothesis.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gaia.") || host.starts_with("primal.") || host.starts_with("footprint.") || host.starts_with("water.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.") || host.starts_with("cogen.") || host.starts_with("sporeprint.") || host.starts_with("hypothesis.") || host.starts_with("kevin.") || host.starts_with("me.") || host.starts_with("thesis.") || host.starts_with("kantheosis.") || host.starts_with("philosophy.") || host.starts_with("reedit.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
     if ct.contains("javascript") || ct.contains("css") { return "public, max-age=30, stale-if-error=3600"; }
     "no-store, no-cache, must-revalidate, max-age=0"
 }
@@ -45,20 +45,31 @@ fn hdr_val(hdr_block: &str, name: &str) -> String {
 }
 
 pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex<HashMap<String, ChiasmRoom>>>) {
-    let mut buf = vec![0u8; 65536];
+    let mut buf = vec![0u8; 524288];
     let n = stream.read(&mut buf).unwrap_or(0);
     if n == 0 { return; }
     let req = String::from_utf8_lossy(&buf[..n]);
     let mut parts = req.lines().next().unwrap_or("").split_whitespace();
     let (method, target) = (parts.next().unwrap_or("GET"), parts.next().unwrap_or("/"));
     let (raw_path, query) = target.split_once('?').unwrap_or((target, ""));
-    let path = raw_path.replace("%20", " ");
+    let mut path = raw_path.replace("%20", " ");
     let (hdr_block, body) = req.split_once("\r\n\r\n").unwrap_or((&req, ""));
     let ua = hdr_val(hdr_block, "user-agent:");
     let host_hdr = hdr_val(hdr_block, "host:").split(':').next().unwrap_or("").to_ascii_lowercase();
     let xfh = hdr_val(hdr_block, "x-forwarded-host:").split(':').next().unwrap_or("").to_ascii_lowercase();
-    let host = if host_hdr.contains('.') && !host_hdr.starts_with(|c: char| c.is_ascii_digit()) { host_hdr } else if !xfh.is_empty() { xfh } else { host_hdr };
+    let mut host = if host_hdr.contains('.') && !host_hdr.starts_with(|c: char| c.is_ascii_digit()) { host_hdr } else if !xfh.is_empty() { xfh } else { host_hdr };
+    // sovereign browse: /as/{face.host}/path → rewrite Host so LAN HUD mirrors every WAN face
+    if let Some(rest) = path.strip_prefix("/as/") {
+        let mut it = rest.splitn(2, '/');
+        let face = it.next().unwrap_or("").to_ascii_lowercase();
+        let tail = it.next().map(|t| format!("/{t}")).unwrap_or_else(|| "/".into());
+        if face.contains('.') && !face.starts_with(|c: char| c.is_ascii_digit()) {
+            host = face;
+            path = tail;
+        }
+    }
     if host.starts_with("www.") { let loc = format!("https://{}{}", &host[4..], path); let _ = stream.write_all(format!("HTTP/1.1 301 Moved Permanently\r\nLocation: {loc}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()); return; }
+    if let Some(loc) = crate::nest_unify::location(&host, &path) { let _ = stream.write_all(format!("HTTP/1.1 302 Found\r\nLocation: {loc}\r\nCache-Control: no-store\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()); return; }
     if method == "OPTIONS" { return send(stream, 204, "text/plain", b"", "/", &host); }
     let mut veil = hdr_val(hdr_block, "x-visitor-veil:");
     let fetch = hdr_val(hdr_block, "sec-fetch-mode:").to_ascii_lowercase();
@@ -75,7 +86,8 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     if let Some(k) = crate::seo_protocol::indexnow_file(&host, &path) { return send(stream, 200, "text/plain; charset=utf-8", k.as_bytes(), &path, &host); }
     if let Some((ct, b)) = crate::mouth_pair::well_known(&host, &path) { return send(stream, 200, ct, b.as_bytes(), &path, &host); }
     match path.as_str() {
-        "/robots.txt" => { let b = crate::seo_protocol::robots(&host); return send(stream, 200, "text/plain; charset=utf-8", b.as_bytes(), &path, &host); }
+        "/robots.txt" => { let b = crate::llms_door::robots(&host); return send(stream, 200, "text/plain; charset=utf-8", b.as_bytes(), &path, &host); }
+        "/llms.txt" | "/ai.txt" => { let b = crate::llms_door::llms(&host); return send(stream, 200, "text/plain; charset=utf-8", b.as_bytes(), &path, &host); }
         "/sitemap.xml" => { let b = crate::seo_protocol::sitemap(&host, &repo); return send(stream, 200, "application/xml; charset=utf-8", b.as_bytes(), &path, &host); }
         "/api/heart" | "/heartbeat" => { let b = crate::seo_protocol::heart(); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
         "/api/seo" => { let b = crate::seo_protocol::seo_json(&host); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }

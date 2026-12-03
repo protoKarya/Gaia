@@ -75,6 +75,7 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         "/api/thymus/self" | "/api/thymus" => Some((JSON, "{\"ok\":true,\"organ\":\"thymus\",\"law\":\"self is not food\",\"self\":[\"sn-corpus\",\"site-nav\",\"site-main\",\"hero\"],\"unject\":[\"investigate\",\"investigation-game\",\"investigation-canvas\",\"game-journal\"],\"food\":[\"sn-clutch-graph\"],\"feet\":\"/api/thymus/feet\",\"opsonin\":\"data-mhc=I\",\"negative_selection\":\"do not clone a living game\"}".into())),
         "/api/thymus/feet" | "/api/feet" => Some((JSON, crate::tube_feet::json(repo))),
         "/api/campfire" | "/api/visitors" | "/campfire.json" | "/data/campfire.json" | "/data/berry-campfire.json" | "/data/campfire-ember.json" | "/api/campfire/ember" => Some((JSON, campfire())),
+        "/api/browse" | "/api/mirror/hud" | "/lan-wan-hud-mirror.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/lan-wan-hud-mirror.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"browse\"}".into()))),
         "/robots.txt" => Some(("text/plain; charset=utf-8", ROBOTS.into())),
         "/heart" | "/home" | "/cascade" | "/barriers" | "/golgi" | "/thymus" => Some((JSON, organ(repo, path))),
         "/api/hpc" | "/api/hardware" | "/hardware.json" => Some((JSON, crate::kevin_hpc::json())),

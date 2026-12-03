@@ -32,7 +32,7 @@ fn hub(atlas: &str) -> String {
 <body class='sn-pane'><aside class='sn-left'><a href='/senses'>HUD</a><a href='/me'>me</a><a href='/hire'>hire</a></aside>\
 <header class='sn-top'><div class='sn-brand'><strong>🕸 esotericWebb</strong></div><span class='sn-pill'>gaia_homestead · worn paths</span></header>\
 <main class='sn-wrap'><section class='phi-card'><h1>Walk the remaining mesh</h1><p>Crushed HTML trails become webb rooms. Living rust doors, never restored fossils.</p>\
-<div class='phi-hire'>{doors}</div></section></main></body></html>"
+<div class='phi-hire'>{doors}</div></section></main><script src='/static/js/redox/tube-feet.js?v=1'></script></body></html>"
     )
 }
 
@@ -44,6 +44,17 @@ pub fn render(repo: &Path, path: &str) -> Option<String> {
     let atlas = std::fs::read_to_string(repo.join("data/organs/webb-worn.json")).ok()?;
     if matches!(slug, "walk" | "webb" | "esotericwebb" | "esoteric-webb") {
         return Some(hub(&atlas));
+    }
+    if matches!(slug, "browse" | "sovereign-browse" | "sovereignbrowse" | "membrane-browser") {
+        return Some(
+            "<!DOCTYPE html><html lang='en' data-face='browse'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<title>sovereign browse · LAN ⟂ WAN ⟂ local</title><link rel='stylesheet' href='/static/css/senses-redox.css?v=27'></head>\
+<body class='sn-pane'><header class='sn-top'><div class='sn-brand'><strong>SOVEREIGN BROWSE</strong>\
+<nav class='sn-links'><a href='/senses'>HUD</a><a href='/api/browse'>mirrors</a><a href='/as/footprint.primal.eco/'>footPrint</a>\
+<a href='https://hud.primals.eco/browse'>WAN ↗</a></nav></div><span class='sn-pill'>membrane browser · not Blink day-one</span></header>\
+<main class='sn-wrap'><div id='sn-sovereign-browse'></div></main>\
+<script src='/static/js/redox/sovereign-browse.js?v=1'></script></body></html>".into(),
+        );
     }
     let live = field(&atlas, slug, "live");
     let room = field(&atlas, slug, "room");
@@ -60,7 +71,7 @@ pub fn render(repo: &Path, path: &str) -> Option<String> {
 <p>Room <b>{r}</b> · {l}</p>\
 <div class='phi-hire'><a class='grx-vbtn active' href='{h}'>Walk living door</a>\
 <a class='grx-vbtn' href='/me'>artisan ME</a><a class='grx-vbtn' href='/senses#yellowstone'>Yellowstone</a>\
-<a class='grx-vbtn' href='/encounter?from=/{s}'>catch &amp; release</a></div></section></main></body></html>",
+<a class='grx-vbtn' href='/encounter?from=/{s}'>catch &amp; release</a></div></section></main><script src='/static/js/redox/tube-feet.js?v=1'></script></body></html>",
         s = esc(slug), l = esc(if label.is_empty() { slug } else { label }), r = esc(if room.is_empty() { "worn_mesh" } else { room }), h = esc(live)
     ))
 }
