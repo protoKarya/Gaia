@@ -1,41 +1,41 @@
 ﻿{
-    "ts":  "2026-12-02T19:08:36-05:00",
+    "ts":  "2026-12-03T13:55:34-05:00",
     "wave":  "262+",
     "host":  "POLARIS",
-    "boot":  "2026-12-02T19:08:06",
+    "boot":  "2026-12-03T13:55:01",
     "tasks":  {
                   "GaiaLeftEyeWake":  {
-                                          "last":  "2026-12-02T19:08:25",
-                                          "result":  "0x1",
+                                          "last":  "2026-12-03T13:55:20",
+                                          "result":  "0x0",
                                           "state":  "Ready"
                                       },
                   "GaiaRedoxSense":  {
-                                         "last":  "2026-12-02T19:08:25",
+                                         "last":  "2026-12-03T13:55:20",
                                          "result":  "0x41301",
                                          "state":  "Running"
                                      },
                   "GaiaGpuEnvelope":  {
-                                          "last":  "2026-12-02T19:08:39",
+                                          "last":  "2026-12-03T13:55:34",
                                           "result":  "0x800710E0",
                                           "state":  "Running"
                                       },
                   "Gaia-Startup-Watcher":  {
-                                               "last":  "2026-12-02T19:08:25",
+                                               "last":  "2026-12-03T13:55:20",
                                                "result":  "0x41301",
                                                "state":  "Running"
                                            },
                   "GaiaTor":  {
-                                  "last":  "2026-12-02T19:08:25",
+                                  "last":  "2026-12-03T13:55:20",
                                   "result":  "0x41301",
                                   "state":  "Running"
                               },
                   "GaiaGate":  {
-                                   "last":  "2026-12-02T19:08:25",
+                                   "last":  "2026-12-03T13:55:20",
                                    "result":  "0x0",
                                    "state":  "Ready"
                                },
                   "GaiaPostReboot":  {
-                                         "last":  "2026-12-02T19:08:25",
+                                         "last":  "2026-12-03T13:55:20",
                                          "result":  "0x0",
                                          "state":  "Ready"
                                      }
@@ -110,20 +110,19 @@
              },
     "repo":  {
                  "eastgate":  "e0ee28fcd",
-                 "ahead":  159,
-                 "head":  "e1a4d5465",
-                 "uncommitted":  128
+                 "ahead":  169,
+                 "head":  "be6439a4d",
+                 "uncommitted":  233
              },
     "new_seams":  {
                       "tasks":  [
-                                    "GaiaGpuEnvelope"
+
                                 ],
                       "startup":  [
 
                                   ],
                       "run_keys":  [
-                                       "EPLTarget\\P0000000000000002",
-                                       "EPSDNMON"
+
                                    ]
                   },
     "inventory":  {
