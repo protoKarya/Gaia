@@ -1,0 +1,14 @@
+{
+  "ts": "2026-12-03T00:25:10Z",
+  "type": "AMALGAM-FRONTMATTER-TARGETS",
+  "law": "search dump \u2192 amalgamate cites \u2192 migrate living md with +++ frontMatter \u00b7 UPPER/HUD catch stays separate",
+  "targets": [
+    {
+      "target": "LOVELL",
+      "ts": "2026-12-03T00:25:10Z",
+      "hit_n": 1,
+      "page": "https://protokarya.github.io/sporePrint/science/lovell-amalgam/",
+      "src": "sporePrint/content/science/lovell-amalgam.md"
+    }
+  ]
+}
