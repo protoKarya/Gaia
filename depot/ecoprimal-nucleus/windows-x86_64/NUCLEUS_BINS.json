@@ -1,0 +1,186 @@
+﻿{
+    "law":  "FULL NUCLEUS atomics · deployable ecoPrimals bins · gates follow polaris",
+    "generated":  "2026-12-03T19:30:21.5816327Z",
+    "host":  "POLARIS",
+    "family":  "gaia-pi",
+    "node":  "polaris",
+    "target":  "windows-x86_64",
+    "depot":  "C:\\Users\\mokke\\Desktop\\Gaia\\depot\\ecoprimal-nucleus\\windows-x86_64",
+    "min_bytes":  524288,
+    "note_windows":  "PRIMAL_BIND_MODE=tcp · .sock timeout WARN is expected · ACTIVE via pid/TCP",
+    "count_ok":  21,
+    "count_miss":  0,
+    "missing":  [
+
+                ],
+    "bins":  [
+                 {
+                     "name":  "biomeos",
+                     "dest":  "biomeos.exe",
+                     "bytes":  15692800,
+                     "mb":  14.97,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\biomeOS\\plasmidBin\\primals\\biomeos.exe",
+                     "written":  "2026-12-03T19:29:58.6674241Z"
+                 },
+                 {
+                     "name":  "beardog",
+                     "dest":  "beardog.exe",
+                     "bytes":  7370240,
+                     "mb":  7.03,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\beardog.exe",
+                     "written":  "2026-11-05T23:29:35.4383433Z"
+                 },
+                 {
+                     "name":  "songbird",
+                     "dest":  "songbird.exe",
+                     "bytes":  16369152,
+                     "mb":  15.61,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\songbird.exe",
+                     "written":  "2026-11-16T15:06:15.2826001Z"
+                 },
+                 {
+                     "name":  "skunkbat",
+                     "dest":  "skunkbat.exe",
+                     "bytes":  1701888,
+                     "mb":  1.62,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\skunkbat.exe",
+                     "written":  "2026-11-01T20:55:12.9863887Z"
+                 },
+                 {
+                     "name":  "swarmvine",
+                     "dest":  "swarmvine.exe",
+                     "bytes":  2566144,
+                     "mb":  2.45,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\biomeOS\\plasmidBin\\primals\\swarmvine.exe",
+                     "written":  "2026-11-29T03:26:05.9472557Z"
+                 },
+                 {
+                     "name":  "toadstool",
+                     "dest":  "toadstool.exe",
+                     "bytes":  8858112,
+                     "mb":  8.45,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\toadstool.exe",
+                     "written":  "2026-11-14T11:00:06.2523336Z"
+                 },
+                 {
+                     "name":  "coralreef",
+                     "dest":  "coralreef.exe",
+                     "bytes":  3874816,
+                     "mb":  3.7,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\coralreef.exe",
+                     "written":  "2026-11-01T20:54:08.8940246Z"
+                 },
+                 {
+                     "name":  "barracuda",
+                     "dest":  "barracuda.exe",
+                     "bytes":  4923392,
+                     "mb":  4.7,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\barracuda.exe",
+                     "written":  "2026-11-01T20:54:48.2957081Z"
+                 },
+                 {
+                     "name":  "nestgate",
+                     "dest":  "nestgate.exe",
+                     "bytes":  4948992,
+                     "mb":  4.72,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\nestgate.exe",
+                     "written":  "2026-11-01T20:49:00.0241587Z"
+                 },
+                 {
+                     "name":  "rhizocrypt",
+                     "dest":  "rhizocrypt.exe",
+                     "bytes":  5870080,
+                     "mb":  5.6,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\rhizocrypt.exe",
+                     "written":  "2026-11-05T23:39:07.9977309Z"
+                 },
+                 {
+                     "name":  "loamspine",
+                     "dest":  "loamspine.exe",
+                     "bytes":  4339712,
+                     "mb":  4.14,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\loamspine.exe",
+                     "written":  "2026-11-05T23:29:26.1067901Z"
+                 },
+                 {
+                     "name":  "sweetgrass",
+                     "dest":  "sweetgrass.exe",
+                     "bytes":  8787456,
+                     "mb":  8.38,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\sweetgrass.exe",
+                     "written":  "2026-11-05T23:30:04.9538549Z"
+                 },
+                 {
+                     "name":  "squirrel",
+                     "dest":  "squirrel.exe",
+                     "bytes":  3612672,
+                     "mb":  3.45,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\squirrel.exe",
+                     "written":  "2026-11-01T20:47:05.7107881Z"
+                 },
+                 {
+                     "name":  "petaltongue",
+                     "dest":  "petaltongue.exe",
+                     "bytes":  15625216,
+                     "mb":  14.9,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\biomeOS\\plasmidBin\\primals\\petaltongue.exe",
+                     "written":  "2026-11-23T23:57:31.3908548Z"
+                 },
+                 {
+                     "name":  "gaia-hud",
+                     "dest":  "gaia-hud.exe",
+                     "bytes":  1351168,
+                     "mb":  1.29,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\biomeOS\\plasmidBin\\primals\\gaia-hud.exe",
+                     "written":  "2026-12-03T17:34:57.0783860Z"
+                 },
+                 {
+                     "name":  "membrane-lens",
+                     "dest":  "membrane-lens.exe",
+                     "bytes":  1451008,
+                     "mb":  1.38,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\biomeOS\\plasmidBin\\primals\\membrane-lens.exe",
+                     "written":  "2026-11-14T02:35:51.3812892Z"
+                 },
+                 {
+                     "name":  "gaia-hands",
+                     "dest":  "gaia-hands.exe",
+                     "bytes":  655872,
+                     "mb":  0.63,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\biomeOS\\plasmidBin\\primals\\gaia-hands.exe",
+                     "written":  "2026-11-27T02:41:11.8926488Z"
+                 },
+                 {
+                     "name":  "gaia-pin",
+                     "dest":  "gaia-pin.exe",
+                     "bytes":  184832,
+                     "mb":  0.18,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\squirrel\\target\\release\\gaia-pin.exe",
+                     "written":  "2026-11-16T12:42:02.2683637Z"
+                 },
+                 {
+                     "name":  "gaia-gpu-watch",
+                     "dest":  "gaia-gpu-watch.exe",
+                     "bytes":  288256,
+                     "mb":  0.27,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\gaia-hud-rs\\target\\release\\gaia-gpu-watch.exe",
+                     "written":  "2026-12-03T12:35:36.7765534Z"
+                 },
+                 {
+                     "name":  "bingocube",
+                     "dest":  "bingocube.exe",
+                     "bytes":  6007808,
+                     "mb":  5.73,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\bingocube.exe",
+                     "written":  "2026-11-14T09:26:22.8544507Z"
+                 },
+                 {
+                     "name":  "sourdough",
+                     "dest":  "sourdough.exe",
+                     "bytes":  1803264,
+                     "mb":  1.72,
+                     "source":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\sourdough-ball\\northgate-plasmid\\primals\\sourdough.exe",
+                     "written":  "2026-11-01T20:57:43.1240013Z"
+                 }
+             ]
+}
