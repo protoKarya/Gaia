@@ -38,6 +38,7 @@ mod py_fossils;
 mod qr_chromatic_svg;
 mod qr_matrix;
 mod campfire_travel;
+mod mirror_message;
 mod rain_flow;
 mod renvois_archive;
 mod routes_api;
@@ -51,7 +52,7 @@ mod vantage;
 mod vine_gossip;
 mod watering_hole;
 mod seo_protocol; mod shadow_cast; mod mouth_pair; mod llms_door;
-mod webb_walk; mod voice_petal; mod zola_hugo_live; mod corpus_paint; mod tube_feet; mod stack_bench; mod lab_shells; mod kevin_hpc; mod kevin_bay; mod kevin_bill; mod detroit_bill;
+mod webb_walk; mod voice_petal; mod zola_hugo_live; mod corpus_paint; mod tube_feet; mod stack_bench; mod lab_shells; mod kevin_hpc; mod kevin_bay; mod kevin_bill;
 
 use chiasm::ChiasmRoom;
 use std::collections::HashMap;

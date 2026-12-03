@@ -44,6 +44,7 @@ pub fn dispatch_api(
     let qp = |k: &str| query_param(query, k);
     let qf = |k: &str, d: f64| qp(k).and_then(|s| s.parse::<f64>().ok()).unwrap_or(d);
     match (method, path) {
+        ("POST", "/mirror-message" | "/api/mirror-message") => Some((JSON, crate::mirror_message::receive(repo, body))),
         ("POST", "/chiasm" | "/api/chiasm") => Some((JSON, apply_post(&mut rooms.lock().unwrap(), body))),
         ("GET", "/chiasm" | "/api/chiasm") => {
             let rid = qp("chiasm").or_else(|| qp("room")).unwrap_or_else(|| "house".into());
@@ -94,6 +95,6 @@ pub fn dispatch_api(
         }
         ("GET", "/geo-beacons" | "/api/geo-beacons") => Some((JSON, format!("{{\"ok\":true,\"investigation_gis\":{},\"shadowcast\":{}}}", std::fs::read_to_string(repo.join("data/shadows/investigation-gis.json")).unwrap_or_else(|_| "{}".into()), std::fs::read_to_string(repo.join("data/shadows/shadowcast-reality.json")).unwrap_or_else(|_| "{}".into())))),
         ("GET", "/api/amoeba") => { let (_, utc, _, _, beats, breaths) = solar_coords(); Some((JSON, format!("{{\"temporal\":{{\"sexagesimal\":\"{utc}\",\"golden_phase\":0.618,\"active_cron_rings\":[\"R0\",\"R1\",\"R3\",\"R6\"]}},\"heart\":{{\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72}},\"visitors\":3}}"))) }
-        _ => crate::gate_thymus::dispatch(method, path, repo, body),
+        _ => crate::gate_thymus::dispatch(method, path, query, repo, body),
     }
 }
