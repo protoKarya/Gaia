@@ -57,45 +57,82 @@ def read_text(p: Path) -> str:
         return ""
 
 
-def contexts(text: str, needle: str, window: int = 140) -> list[str]:
-    out = []
-    for m in re.finditer(re.escape(needle), text, flags=re.I):
-        a = max(0, m.start() - window)
-        b = min(len(text), m.end() + window)
-        snip = re.sub(r"\s+", " ", text[a:b]).strip()
-        if snip and snip not in out:
-            out.append(snip)
-        if len(out) >= 12:
-            break
-    return out
-
-
 def slugify(s: str) -> str:
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s.strip().lower()).strip("-")
     return s[:72] or "target"
 
 
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip(" .;")
+
+
 def bibliography_block(text: str, needle: str) -> list[str]:
-    """Pull short bibliography-ish lines that mention the target."""
-    lines = []
+    """Pull short bibliography-ish cite snippets that mention the target.
+
+    Plasmid fullText is often one long paragraph — do not rely on newlines.
+    Prefer Author, Name (YYYY)...ISBN windows; also [n] See Target YYYY, p. N.
+    """
+    out: list[str] = []
+    n = re.escape(needle)
+    patterns = [
+        # full bib: Lovell, Julia (2006). Title ... ISBN ...
+        rf"(?i){n}\s*,\s*[A-Z][a-zA-Z.\- ]{{1,40}}\(\d{{4}}\)\.?.{{0,160}}ISBN\s*[\d\-Xx]{{10,17}}",
+        # footnote: [19] Lovell 2006 , p. 15
+        rf"(?i)\[\d+\]\s*(?:See\s+)?{n}\s+\d{{4}}\s*,?\s*p{{1,2}}\.?\s*[\d\-–]+",
+        # compact: See Lovell 2006, p. 25
+        rf"(?i)See\s+{n}\s+\d{{4}}\s*,?\s*p{{1,2}}\.?\s*[\d\-–]+",
+    ]
+    for pat in patterns:
+        for m in re.finditer(pat, text):
+            clean = _norm(m.group(0))
+            if 16 <= len(clean) <= 280 and clean not in out:
+                out.append(clean)
+            if len(out) >= 8:
+                return out
+    # fallback: short line scan (for real markdown dumps)
     for line in text.splitlines():
         if needle.lower() not in line.lower():
             continue
-        clean = re.sub(r"\s+", " ", line).strip(" .;")
+        clean = _norm(line)
         if len(clean) < 24 or len(clean) > 280:
             continue
         if not (
             "ISBN" in clean
             or re.search(r"\(\d{4}\)", clean)
             or re.search(r"\bp\.?\s*\d", clean, flags=re.I)
-            or re.search(rf"{re.escape(needle)}\s*,", clean, flags=re.I)
         ):
             continue
-        if clean not in lines:
-            lines.append(clean)
-        if len(lines) >= 8:
+        if clean not in out:
+            out.append(clean)
+        if len(out) >= 8:
             break
-    return lines
+    return out
+
+
+def contexts(text: str, needle: str, window: int = 90) -> list[str]:
+    """Tight cite windows around the needle — prefer footnote/bib neighborhoods."""
+    out: list[str] = []
+    for m in re.finditer(re.escape(needle), text, flags=re.I):
+        a = max(0, m.start() - window)
+        b = min(len(text), m.end() + window)
+        # snap outward to nearby bracket/cite edges when present
+        left = text[a:m.start()]
+        br = left.rfind("[")
+        if br >= 0 and (m.start() - a - br) < 40:
+            a = a + br
+        snip = _norm(text[a:b])
+        # drop junk-heavy windows (URLs, archive noise)
+        if snip.count("http") > 1 or "Archived from the original" in snip:
+            # still keep if it has a page cite
+            if not re.search(r"\bp\.?\s*\d", snip, flags=re.I):
+                continue
+        if len(snip) > 220:
+            snip = snip[:217] + "…"
+        if snip and snip not in out:
+            out.append(snip)
+        if len(out) >= 8:
+            break
+    return out
 
 
 def amalgamate(target: str) -> dict:
@@ -139,7 +176,23 @@ def render_md(report: dict) -> str:
             if c not in ctx:
                 ctx.append(c)
     sources = "\n".join(f"- `{h['path']}` · hits={h['count']}" for h in report["hits"][:20]) or "- (none)"
-    bib_md = "\n".join(f"- {b}" for b in bib[:12]) or f"- (no ISBN/year lines for {target})"
+    # de-dupe near-identical footnotes (e.g. See X vs [14] See X)
+    deduped: list[str] = []
+    for b in bib:
+        key = re.sub(r"^\[\d+\]\s*", "", b, flags=re.I).lower()
+        if any(key in re.sub(r"^\[\d+\]\s*", "", x, flags=re.I).lower() for x in deduped):
+            continue
+        deduped.append(b)
+    bib = deduped
+    # light italicize full Author, Name (YYYY). Title … ISBN entries
+    bib_fmt = []
+    for b in bib[:12]:
+        m = re.match(r"^(.+?\(\d{4}\)\.\s+)(.+?)(\.\s+(?:.+?,\s+)?.+?ISBN\s*[\d\-Xx]+)$", b)
+        if m:
+            bib_fmt.append(f"- {m.group(1)}*{m.group(2).rstrip(' .')}*{m.group(3)}")
+        else:
+            bib_fmt.append(f"- {b}")
+    bib_md = "\n".join(bib_fmt) or f"- (no ISBN/year lines for {target})"
     ctx_md = "\n\n".join(f"> {c}" for c in ctx[:8]) or f"> No contexts for {target}."
     return f"""+++
 title = "{title}"
@@ -148,7 +201,7 @@ description = "{desc}"
 
 ## FAMILY · sporePrint science
 
-Search target **{target}**. Amalgamated from plasmids/dumps, then migrated into living frontMatter so Pages/Zola can eat it.
+Search target **{target}**. Amalgamated from plasmids/dumps, migrated into living frontMatter so Pages/Zola can eat it.
 
 Siblings: [science](@/science/_index.md) · [thesis](@/thesis/_index.md) · [hypothesis](@/hypothesis/_index.md). Back into HUD: [hud.primals.eco/senses#mesh](https://hud.primals.eco/senses#mesh).
 
@@ -170,8 +223,8 @@ Dumps cite. Living organs need `+++` doors. This page is the CATCH from raw sear
 
 ## Law
 
-1. Search the target.
-2. Amalgamate cite trails (no force-push fossils).
+1. Search the target (`python runtime/_amalgam_search_to_frontmatter.py {target} --write`).
+2. Amalgamate cite trails (no fossil force-push).
 3. Migrate to frontMatter so UPPER github.io / gaia-hud can serve it.
 """
 

@@ -19,6 +19,7 @@
     { id: 'thesis',     url: 'https://thesis.primals.eco',      label: 'thesis',     desc: 'answers' },
     { id: 'hypothesis', url: 'https://hypothesis.primals.eco',  label: 'hypothesis', desc: 'questions' },
     { id: 'cogen',      url: 'https://cogen.primals.eco',       label: 'cogen',      desc: 'lossy=creative' },
+    { id: 'lovell',     url: 'https://protokarya.github.io/sporePrint/science/lovell-amalgam/', label: 'LOVELL', desc: 'amalgam→frontMatter' },
     { id: 'philosophy', url: 'https://philosophy.primals.eco',  label: 'philosophy', desc: 'atlasHugged' },
     { id: 'kantheosis', url: 'https://kantheosis.primals.eco',  label: 'kantheosis', desc: 'K-NOME' },
     { id: 'knome',      url: 'https://knome.primals.eco',       label: 'knome',      desc: 'evolution' }
@@ -38,6 +39,7 @@
   function getCurrentSite() {
     var host = window.location.hostname;
     var path = window.location.pathname || '';
+    if (host.indexOf('github.io') >= 0 && path.indexOf('/sporePrint/science/lovell-amalgam') === 0) return 'lovell';
     if (host.indexOf('github.io') >= 0 && path.indexOf('/sporePrint') === 0) return 'upper';
     for (var i = 0; i < ALL.length; i++) {
       if (host.indexOf(ALL[i].id) === 0 || host === ALL[i].id + '.primals.eco') {
