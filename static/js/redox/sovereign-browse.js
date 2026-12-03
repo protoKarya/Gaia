@@ -44,6 +44,12 @@
       '<input id="sn-browse-addr" readonly style="width:100%;margin:4px 0;opacity:.8"/>' +
       '<iframe id="sn-pore" class="sn-frame" style="width:100%;min-height:70vh;border:1px solid #e0b45a55;border-radius:8px;background:#050302" title="Gaia pore"></iframe>' +
       '<div id="sn-browse-mirrors"></div>' +
+      '<div class="sn-box" style="margin-top:8px"><b>RENDER PODS · compare</b>' +
+      '<p class="text-muted">Chromium + Mozilla as scaffolds under the membrane — not DRM jailbreaks.</p>' +
+      '<button type="button" class="grx-vbtn" id="sn-pod-membrane">membrane pore</button> ' +
+      '<button type="button" class="grx-vbtn" id="sn-pod-chromium">open Chromium/WebView</button> ' +
+      '<button type="button" class="grx-vbtn" id="sn-pod-mozilla">open Firefox/Mozilla</button> ' +
+      '<a class="grx-vbtn" href="/browse/compare">compare desk ↗</a></div>' +
       '<p><a class="grx-vbtn" href="/senses">HUD</a> <a class="grx-vbtn" href="/api/browse">/api/browse</a> ' +
       '<a class="grx-vbtn" href="https://hud.primals.eco/senses">WAN mirror ↗</a></p></div>';
 
@@ -53,6 +59,22 @@
       go(poreUrl($('sn-browse-face').value, $('sn-browse-path').value));
       return false;
     };
+
+    function absNow() {
+      var a = $('sn-browse-addr');
+      var u = (a && a.value) || poreUrl('hud.primals.eco', '/senses');
+      if (u.indexOf('http') === 0) return u;
+      return location.origin + u;
+    }
+    function openPod(which) {
+      var u = absNow();
+      if (which === 'membrane') { go(u.replace(location.origin, '') || u); return; }
+      // scaffold launch: OS browser pods — ungoogled/Chromium vs Firefox for compare
+      window.open(u, 'gaia-pod-' + which);
+    }
+    if ($('sn-pod-membrane')) $('sn-pod-membrane').onclick = function () { openPod('membrane'); };
+    if ($('sn-pod-chromium')) $('sn-pod-chromium').onclick = function () { openPod('chromium'); };
+    if ($('sn-pod-mozilla')) $('sn-pod-mozilla').onclick = function () { openPod('mozilla'); };
 
     Promise.all([
       fetch(CAT, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),

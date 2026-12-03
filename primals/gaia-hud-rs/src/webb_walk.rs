@@ -50,10 +50,28 @@ pub fn render(repo: &Path, path: &str) -> Option<String> {
             "<!DOCTYPE html><html lang='en' data-face='browse'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>sovereign browse · LAN ⟂ WAN ⟂ local</title><link rel='stylesheet' href='/static/css/senses-redox.css?v=27'></head>\
 <body class='sn-pane'><header class='sn-top'><div class='sn-brand'><strong>SOVEREIGN BROWSE</strong>\
-<nav class='sn-links'><a href='/senses'>HUD</a><a href='/api/browse'>mirrors</a><a href='/as/footprint.primal.eco/'>footPrint</a>\
+<nav class='sn-links'><a href='/senses'>HUD</a><a href='/api/browse'>mirrors</a><a href='/browse/compare'>compare pods</a><a href='/as/footprint.primal.eco/'>footPrint</a>\
 <a href='https://hud.primals.eco/browse'>WAN ↗</a></nav></div><span class='sn-pill'>membrane browser · not Blink day-one</span></header>\
 <main class='sn-wrap'><div id='sn-sovereign-browse'></div></main>\
-<script src='/static/js/redox/sovereign-browse.js?v=1'></script></body></html>".into(),
+<script src='/static/js/redox/sovereign-browse.js?v=2'></script></body></html>".into(),
+        );
+    }
+    if matches!(slug, "browse/compare" | "compare" | "pods" | "render-pods") {
+        return Some(
+            "<!DOCTYPE html><html lang='en' data-face='browse'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<title>render pods · Chromium ⟂ Mozilla</title><link rel='stylesheet' href='/static/css/senses-redox.css?v=27'></head>\
+<body class='sn-pane'><header class='sn-top'><div class='sn-brand'><strong>COMPARE PODS</strong>\
+<nav class='sn-links'><a href='/browse'>browse</a><a href='/senses'>HUD</a></nav></div>\
+<span class='sn-pill'>scaffolds · ungoogled Chromium · Firefox</span></header>\
+<main class='sn-wrap'><article class='zh-body'><h1>Chromium scaffold ⟂ Mozilla scaffold</h1>\
+<p>Gaia membrane owns the walk. Engines are ribs. Same URL through both — compare layout, GIS, CSP.</p>\
+<p><b>Law:</b> open Chromium / WebView2 / Firefox embeds only — no DRM jailbreaks.</p>\
+<ol><li>Membrane pore: <a class='grx-vbtn' href='/browse'>/browse</a></li>\
+<li>Chromium pod: open same <code>/as/…</code> URL in Edge/WebView2 or ungoogled-chromium</li>\
+<li>Mozilla pod: open same URL in Firefox</li></ol>\
+<p>Handoff: <code>wateringHole/handoffs/SOVEREIGN_RENDER_PODS_CHROMIUM_MOZILLA_2026-12-03.md</code></p>\
+<div id='sn-sovereign-browse'></div></article></main>\
+<script src='/static/js/redox/sovereign-browse.js?v=2'></script></body></html>".into(),
         );
     }
     let live = field(&atlas, slug, "live");
