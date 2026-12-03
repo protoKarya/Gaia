@@ -1,0 +1,10 @@
+{
+  "ts": "2026-12-03T02:01:06Z",
+  "heat": "hot",
+  "ready": true,
+  "live_n": 19,
+  "hearth_n": 19,
+  "law": "hot coal \u00b7 keep campfires live",
+  "ear": "https://hud.primals.eco/mirror-message",
+  "pnp": "https://protokarya.github.io/sporePrint/cogen/p-np-modalities/"
+}

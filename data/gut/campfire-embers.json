@@ -1,0 +1,263 @@
+{
+  "ts": "2026-12-03T02:01:06Z",
+  "type": "CAMPFIRE-EMBERS",
+  "law": "check all campfires \u00b7 leave a hot coal \u00b7 keep them live and ready",
+  "ear": "https://hud.primals.eco/mirror-message",
+  "hearth_n": 19,
+  "live_n": 19,
+  "hearths": [
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 653,
+      "json": true,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "hud-api",
+      "url": "https://hud.primals.eco/api/campfire"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": true,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "hud-json",
+      "url": "https://hud.primals.eco/campfire.json"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": true,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "hud-data",
+      "url": "https://hud.primals.eco/data/campfire.json"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": true,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "hud-berry",
+      "url": "https://hud.primals.eco/data/berry-campfire.json"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": true,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "hud-ember",
+      "url": "https://hud.primals.eco/data/campfire-ember.json"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "hud-senses",
+      "url": "https://hud.primals.eco/senses"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "campfire-js",
+      "url": "https://hud.primals.eco/js/campfire.js"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "campfire-petal",
+      "url": "https://hud.primals.eco/js/redox/emitted/campfire.js"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "campfire-skin",
+      "url": "https://hud.primals.eco/js/redox/emitted/campfire-skin.js"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "campfire-stories",
+      "url": "https://hud.primals.eco/js/redox/campfire-stories.js"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "cogen-facets",
+      "url": "https://hud.primals.eco/js/redox/cogen-facets.js"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "desk-p-np",
+      "url": "https://hud.primals.eco/js/redox/emitted/desk-p-np.js"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "upper-cogen",
+      "url": "https://protokarya.github.io/sporePrint/cogen/"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "upper-pnp",
+      "url": "https://protokarya.github.io/sporePrint/cogen/p-np-modalities/"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "upper-lovell",
+      "url": "https://protokarya.github.io/sporePrint/science/lovell-amalgam/"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "upper-thesis",
+      "url": "https://protokarya.github.io/sporePrint/thesis/"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "upper-hypothesis",
+      "url": "https://protokarya.github.io/sporePrint/hypothesis/"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "cogen-door",
+      "url": "https://cogen.primals.eco/"
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "bytes": 800,
+      "json": false,
+      "html_catch": false,
+      "mirror": false,
+      "hud_ear": false,
+      "id": "sporeprint-door",
+      "url": "https://sporeprint.primals.eco/"
+    }
+  ],
+  "coals": [
+    {
+      "page": "/cogen/p-np-modalities/",
+      "status": 200,
+      "body": "{\"heard\":true,\"ember\":\"banked\"}",
+      "heard": true
+    },
+    {
+      "page": "/cogen/",
+      "status": 200,
+      "body": "{\"heard\":true,\"ember\":\"banked\"}",
+      "heard": true
+    },
+    {
+      "page": "/science/lovell-amalgam/",
+      "status": 200,
+      "body": "{\"heard\":true,\"ember\":\"banked\"}",
+      "heard": true
+    },
+    {
+      "page": "/thesis/",
+      "status": 200,
+      "body": "{\"heard\":true,\"ember\":\"banked\"}",
+      "heard": true
+    },
+    {
+      "page": "/hypothesis/",
+      "status": 200,
+      "body": "{\"heard\":true,\"ember\":\"banked\"}",
+      "heard": true
+    },
+    {
+      "page": "/senses#skunky",
+      "status": 200,
+      "body": "{\"heard\":true,\"ember\":\"banked\"}",
+      "heard": true
+    },
+    {
+      "page": "/api/campfire",
+      "status": 200,
+      "body": "{\"heard\":true,\"ember\":\"banked\"}",
+      "heard": true
+    }
+  ]
+}
