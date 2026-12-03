@@ -76,15 +76,23 @@ def slugify(s: str) -> str:
 
 
 def bibliography_block(text: str, needle: str) -> list[str]:
-    """Pull bibliography-ish lines that mention the target."""
+    """Pull short bibliography-ish lines that mention the target."""
     lines = []
     for line in text.splitlines():
-        if needle.lower() in line.lower() and (
-            "ISBN" in line or re.search(r"\(\d{4}\)", line) or "p." in line.lower()
+        if needle.lower() not in line.lower():
+            continue
+        clean = re.sub(r"\s+", " ", line).strip(" .;")
+        if len(clean) < 24 or len(clean) > 280:
+            continue
+        if not (
+            "ISBN" in clean
+            or re.search(r"\(\d{4}\)", clean)
+            or re.search(r"\bp\.?\s*\d", clean, flags=re.I)
+            or re.search(rf"{re.escape(needle)}\s*,", clean, flags=re.I)
         ):
-            clean = re.sub(r"\s+", " ", line).strip(" .;")
-            if clean and clean not in lines:
-                lines.append(clean)
+            continue
+        if clean not in lines:
+            lines.append(clean)
         if len(lines) >= 8:
             break
     return lines
