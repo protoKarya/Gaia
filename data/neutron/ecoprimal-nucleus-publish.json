@@ -1,0 +1,100 @@
+{
+  "ts": "2026-12-03T19:35:02.782575+00:00",
+  "type": "ecoprimal-nucleus-publish",
+  "law": "FULL NUCLEUS atomics \u00b7 gates follow polaris",
+  "count_ok": 21,
+  "count_miss": 0,
+  "zip": "ecoprimal-nucleus-windows-x86_64-20261203.zip",
+  "zip_bytes": 49994075,
+  "bins": [
+    "biomeos",
+    "beardog",
+    "songbird",
+    "skunkbat",
+    "swarmvine",
+    "toadstool",
+    "coralreef",
+    "barracuda",
+    "nestgate",
+    "rhizocrypt",
+    "loamspine",
+    "sweetgrass",
+    "squirrel",
+    "petaltongue",
+    "gaia-hud",
+    "membrane-lens",
+    "gaia-hands",
+    "gaia-pin",
+    "gaia-gpu-watch",
+    "bingocube",
+    "sourdough"
+  ],
+  "channels": {
+    "git": {
+      "commit": "7e07133ce",
+      "pushes": {
+        "origin": {
+          "ok": true,
+          "stderr": "gaia guard: 3 outgoing commit(s) to 'origin' checked against 14 stored values - clean\nTo github.com:protoKarya/Gaia.git\n   be6439a4d..7e07133ce  HEAD -> northgate/redox-living-mesh-2026-11-29\n",
+          "stdout": ""
+        },
+        "eastgate": {
+          "ok": true,
+          "stderr": "going commit(s) to 'eastgate' checked against 14 stored values - clean\nremote: \nremote: Create a new pull request for 'northgate/redox-living-mesh-2026-11-29':        \nremote:   http://192.168.4.248:3000/gaia/Gaia/compare/main...northgate/redox-living-mesh-2026-11-29        \nremote: \nTo http://192.168.4.248:3000/gaia/Gaia.git\n   9678f66b3..7e07133ce  HEAD -> northgate/redox-living-mesh-2026-11-29\n",
+          "stdout": ""
+        },
+        "forge-gaia": {
+          "ok": false,
+          "stderr": "fatal: repository 'https://forge.primals.eco/gaia/Gaia.git/' not found\n",
+          "stdout": ""
+        }
+      }
+    },
+    "github": {
+      "tag": "ecoprimal-nucleus-windows-20261203-1934",
+      "repos": {
+        "protoKarya/Gaia": {
+          "ok": true,
+          "stderr": "",
+          "stdout": "https://github.com/protoKarya/Gaia/releases/tag/ecoprimal-nucleus-windows-20261203-1934\n"
+        },
+        "ecoPrimal/Gaia": {
+          "ok": false,
+          "stderr": "a release with the same tag name already exists: ecoprimal-nucleus-windows-20261203-1934\n",
+          "stdout": "",
+          "upload": true
+        }
+      }
+    },
+    "inject": {
+      "eastgate@192.168.4.248": {
+        "ok": true,
+        "uploaded": 23,
+        "failed": [],
+        "dest": "/home/eastgate/Gaia/primals/biomeOS/plasmidBin/primals"
+      },
+      "eastgate@192.168.4.244": {
+        "ok": false,
+        "error": "timed out"
+      },
+      "irongate@192.168.4.237": {
+        "ok": false,
+        "error": "timed out"
+      },
+      "sporegate@192.168.4.3": {
+        "ok": true,
+        "uploaded": 23,
+        "failed": [],
+        "dest": "/home/sporegate/Gaia/primals/biomeOS/plasmidBin/primals"
+      },
+      "eastgate@192.168.4.3": {
+        "ok": false,
+        "error": "Authentication failed."
+      },
+      "southgate@192.168.4.148": {
+        "ok": false,
+        "error": "timed out"
+      }
+    }
+  }
+}
