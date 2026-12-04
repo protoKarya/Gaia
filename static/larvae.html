@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LARVAE — amalgam metamorphosis</title>
+<style>
+:root {
+  --bg: #0c1210; --fg: #d7e4dc; --dim: #6b7f72; --leaf: #7dba8a;
+  --gold: #c4a35a; --melt: #9b6b4a; --line: #1e2a24;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #1a2e22 0%, transparent 55%),
+    linear-gradient(165deg, #0c1210 0%, #121a16 40%, #0a0f0d 100%);
+  color: var(--fg);
+  font: 15px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+header {
+  padding: 2.5rem 1.5rem 1rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+header p.brand {
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-bottom: 0.75rem;
+}
+h1 {
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: -0.02em;
+  color: #eef6f0;
+}
+.law {
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+main { max-width: 42rem; margin: 0 auto; padding: 0 1.5rem 3rem; }
+section {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+.stack { display: grid; gap: 0.65rem; }
+.card {
+  border: 1px solid var(--line);
+  padding: 0.85rem 1rem;
+  background: rgba(18, 28, 22, 0.55);
+}
+.card b { color: var(--leaf); font-weight: 600; }
+.card .meta { color: var(--dim); font-size: 0.85rem; margin-top: 0.35rem; }
+.phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  text-align: center;
+}
+@media (max-width: 640px) { .phases { grid-template-columns: 1fr 1fr; } }
+.phases span {
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.35rem;
+  color: var(--dim);
+}
+.phases span em { display: block; color: var(--melt); font-style: normal; margin-top: 0.25rem; }
+#status { color: var(--dim); font-size: 0.85rem; margin-top: 0.5rem; }
+nav {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+nav a { color: var(--leaf); margin-right: 1rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">Gaia · LARVAE</p>
+  <h1>Amalgam metamorphosis</h1>
+  <p class="law" id="law">Primals are the butterfly. dromedary is the skin. cellMembrane is the crystal. LARVAE is the melt.</p>
+  <p id="status">loading plate…</p>
+</header>
+<main>
+  <section>
+    <h2>Chrysalis phases</h2>
+    <div class="phases">
+      <span>Caterpillar<em>inject / enroll / HTTP</em></span>
+      <span>Crystal<em>membrane + water-lock</em></span>
+      <span>Melt<em>crash / redox absorb</em></span>
+      <span>Butterfly<em>NUCLEUS atomics</em></span>
+    </div>
+  </section>
+  <section>
+    <h2>All three</h2>
+    <div class="stack" id="layers"></div>
+  </section>
+  <section>
+    <h2>Future-crash lessons</h2>
+    <div class="stack" id="lessons"></div>
+  </section>
+  <section>
+    <h2>Fail-closed</h2>
+    <p class="meta" style="color:var(--dim)">If this page or any larva process dies, dromedary + spore NAT + RustDesk keep the mesh. LARVAE never owns BTSP, depot, loamSpine, or nucleus-deploy. Slice 1 body = GaiaGate HTML/JSON; Laravel deferred.</p>
+  </section>
+  <nav>
+    <a href="/senses">senses</a>
+    <a href="/data/fleet/larvae-amalgam.json">plate</a>
+    <a href="/data/fleet/larvae-crash-lessons.json">lessons</a>
+    <a href="/chrysalis">chrysalis</a>
+  </nav>
+</main>
+<script>
+async function load() {
+  const st = document.getElementById('status');
+  const bases = ['/data/fleet/', '/footprint/data/fleet/'];
+  async function get(name) {
+    for (const b of bases) {
+      try {
+        const r = await fetch(b + name, { cache: 'no-store' });
+        if (r.ok) return r.json();
+      } catch (_) {}
+    }
+    return null;
+  }
+  const plate = await get('larvae-amalgam.json');
+  const crash = await get('larvae-crash-lessons.json');
+  if (plate) {
+    if (plate.law) document.getElementById('law').textContent = plate.law;
+    st.textContent = 'plate ' + (plate.updated || 'live') + ' · fail_closed=' + !!plate.fail_closed;
+    const L = plate.layers || {};
+    document.getElementById('layers').innerHTML = ['story','architecture','hybrid'].map(k =>
+      `<div class="card"><b>${k}</b><div class="meta">${L[k] || '—'}</div></div>`
+    ).join('');
+  } else {
+    st.textContent = 'plate unreachable — soft layer only; mesh should still stand';
+  }
+  const box = document.getElementById('lessons');
+  if (crash && Array.isArray(crash.lessons)) {
+    box.innerHTML = crash.lessons.map(x =>
+      `<div class="card"><b>${x.crash_class}</b>
+        <div class="meta"><em>melt:</em> ${x.melt}</div>
+        <div class="meta"><em>reform:</em> ${x.reform}</div>
+        <div class="meta">${x.aar || ''}</div></div>`
+    ).join('');
+  } else {
+    box.innerHTML = '<div class="card"><div class="meta">crash lessons plate not loaded</div></div>';
+  }
+}
+load();
+</script>
+</body>
+</html>
