@@ -7,10 +7,21 @@ import json, os, subprocess, sys, time, hashlib
 from datetime import datetime, timezone
 
 USB_SERIAL = "44251JEKB04957"
-# DHCP has moved the Pixel before (.104 -> .249 -> .170). Last-known first.
-# A WiFi endpoint is accepted ONLY if its serial matches USB_SERIAL, so Gaia
+# DHCP moves the Pixel. Where it has been seen on Wi-Fi is the house's business, not the
+# repo's: one endpoint per line (address or address:port), last known first, in a file that
+# git ignores. A Wi-Fi endpoint is accepted ONLY if its serial matches USB_SERIAL, so Gaia
 # never reads (or photographs) the wrong phone.
-WIFI_CANDIDATES = ["192.168.9.203:36135", "192.168.4.170", "192.168.4.249", "192.168.4.104"]
+WIFI_FILE = os.environ.get("GAIA_PHONE_WIFI_FILE", "/opt/Gaia/data/optic/phone-wifi.txt")
+
+def _wifi_candidates():
+    try:
+        with open(WIFI_FILE) as f:
+            lines = [line.strip() for line in f]
+    except OSError:
+        return []
+    return [line for line in lines if line and not line.startswith("#")]
+
+WIFI_CANDIDATES = _wifi_candidates()
 # Phone captures are private: gitignored, 700. NOT data/gut/images (tracked,
 # mirrored to public GitHub).
 IMAGE_DIR = "/opt/Gaia/data/optic"
@@ -366,24 +377,50 @@ D=/data/local/tmp/gaia-chimera
 cd $D || exit 1
 umask 077
 mkdir -p run/songbird
-[ -f run/family.seed ] || head -c 32 /dev/urandom > run/family.seed
-export FAMILY_ID=gaia-chimera-dev NODE_ID=chimera1
-export BEARDOG_FAMILY_SEED=$D/run/family.seed
+# Which family: run/family.id and run/node.id say so (put there from eastGate). Without them the
+# phone is a family of its own, for development.
+# run/family.seed is this device's own seed as hex text - never the family key. bearDog takes the
+# seed itself from its environment (not a path), and it is handed to bearDog alone.
+[ -s run/family.seed ] || head -c 32 /dev/urandom | od -An -v -tx1 | tr -d ' \n' > run/family.seed
+FAMILY_ID=gaia-chimera-dev; [ -s run/family.id ] && FAMILY_ID=$(cat run/family.id)
+NODE_ID=chimera1; [ -s run/node.id ] && NODE_ID=$(cat run/node.id)
+export FAMILY_ID NODE_ID SONGBIRD_FAMILY_ID=$FAMILY_ID
 export HOME=$D/run TMPDIR=$D/run XDG_RUNTIME_DIR=$D/run
 
 # stop any previous chimera processes (only ours, by path)
 for p in beardog songbird skunkbat; do pkill -f "$D/bin/$p" 2>/dev/null; done
 sleep 1
 
-nohup $D/bin/beardog server --bind-mode auto --listen 127.0.0.1:9100 --family-id $FAMILY_ID \
-  > run/beardog.log 2>&1 < /dev/null &
+# bearDog signs lineage proofs with a device key it derives from BEARDOG_MASTER_KEY. That value is
+# worked out here from this device's own seed, so it is the same at every start and needs no
+# further secret on the phone. (Same rule as family-mitobeacon/enroll.py on eastGate.)
+MASTER=$(printf 'beardog-master-key-v1:%s' "$(cat run/family.seed)" | sha256sum | cut -d' ' -f1)
+BEARDOG_MASTER_KEY=$MASTER BEARDOG_FAMILY_SEED=$(cat run/family.seed) nohup $D/bin/beardog server --bind-mode auto --listen 127.0.0.1:9100 \
+  --family-id $FAMILY_ID > run/beardog.log 2>&1 < /dev/null &
+MASTER=
 echo $! > run/beardog.pid
 sleep 2
 export SONGBIRD_FEDERATION_BIND=127.0.0.1 SONGBIRD_PRODUCTION_BIND_ADDRESS=127.0.0.1
-export SONGBIRD_SECURITY_PROVIDER=beardog BEARDOG_SOCKET=@biomeos_beardog BEARDOG_MODE=direct
+# bearDog listens on the abstract socket @ecosystem_beardog_<family> (Android allows no socket files).
+# Every songBird client that talks to it is pointed at that one name.
+BD=@ecosystem_beardog_$FAMILY_ID
+export SECURITY_ENDPOINT=unix://$BD SECURITY_PROVIDER_SOCKET=$BD CRYPTO_PROVIDER_SOCKET=$BD BEARDOG_SOCKET=$BD
+export SECURITY_PROVIDER_MODE=direct BEARDOG_MODE=direct
+# Lineage proof. run/anchor.pub is the family's public key and run/lineage.cert.json the family's
+# signature over this device's key; both are public and put there from eastGate. With them the
+# tower proves its family to peers and asks the same of any caller that is not on the phone itself.
+# Without them nothing changes.
+if [ -s run/anchor.pub ] && [ -s run/lineage.cert.json ]; then
+  export SONGBIRD_LINEAGE_ANCHOR=$D/run/anchor.pub SONGBIRD_LINEAGE_CERT=$D/run/lineage.cert.json
+  export RUST_LOG=error,songbird_orchestrator::app::http_server::lineage_door=info,songbird_orchestrator::trust::peer_trust=info
+  # run/lineage.enroller.cert.json (public, from eastGate, with an end date) lets this tower sign
+  # certificates for other devices. Only callers on the phone itself can ask it to.
+  [ -s run/lineage.enroller.cert.json ] && export SONGBIRD_LINEAGE_ENROLLER_CERT=$D/run/lineage.enroller.cert.json
+fi
 nohup $D/bin/songbird server --federation-port 7700 --bind 127.0.0.1 --listen 127.0.0.1:9200 --node-id $NODE_ID \
   --state-dir $D/run/songbird --pid-dir $D/run > run/songbird.log 2>&1 < /dev/null &
 echo $! > run/songbird.pid
+unset RUST_LOG
 nohup $D/bin/skunkbat server --bind-mode tcp-only --bind 127.0.0.1 --port 9140 \
   > run/skunkbat.log 2>&1 < /dev/null &
 echo $! > run/skunkbat.pid

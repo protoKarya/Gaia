@@ -1,0 +1,74 @@
+{
+  "ts": "2026-11-29T18:57:37Z",
+  "type": "AMALGAM-unify",
+  "equation": "ALL IDE \u2192 LITHO \u00b7 LITHO DESK \u2192 INSIDE HUD \u00b7 LITHO \u2261 /ide \u2261 BRAIN \u2261 WINDOW PANE",
+  "challenge": "/data/gut/challenge-audit.json",
+  "owned": {
+    "litho_desk": "/ide",
+    "trefoil_site": "living_shells + senses-redox.css",
+    "window_pane": "human\u27f7agent\u27f7Gaia",
+    "nestgate_rhythm": "/api/pi + corona",
+    "ectoderm": "377 paintings on the table",
+    "claim": "/data/gut/we-own-litho-desk.json"
+  },
+  "aliases_unified_to_ide": [
+    "desk",
+    "desks",
+    "ide",
+    "desk-ide",
+    "litho",
+    "lithodesk",
+    "litho-desk",
+    "window",
+    "pane",
+    "see",
+    "face",
+    "agent",
+    "triptych",
+    "trefoil-desk",
+    "gaia-ide",
+    "the-desk",
+    "code"
+  ],
+  "shards_folded": [
+    "desk-not-ide.json",
+    "desk-window-pane.json",
+    "desk-image-set.json",
+    "desk-design-from-paintings.json",
+    "window-pane-triptych.json",
+    "trefoil-triptych.json",
+    "trefoil-pause.json",
+    "site-trefoil-redox.json",
+    "litho-desk-redox.json",
+    "we-own-litho-desk.json",
+    "challenge-audit.json"
+  ],
+  "faces": {
+    "HUD_WITH_LITHO": "https://hud.primals.eco/",
+    "FULL_LITHO": "https://hud.primals.eco/ide",
+    "EMBED": "https://hud.primals.eco/ide?embed=1&in=hud"
+  },
+  "executed": {
+    "ide_into_litho": [
+      "membrane-redox\u2192ide",
+      "mesh no longer mounts separate IDE triad as primary",
+      "aliases already on /ide"
+    ],
+    "desk_into_hud": [
+      "HUD default tab=LITHO\u00b7desk",
+      "iframe /ide?embed=1&in=hud",
+      "embed mode strips double chrome",
+      "brand: LITHO DESK INSIDE"
+    ]
+  },
+  "open_items_redoxed": {
+    "skunky_default": "CLOSED \u2192 LITHO\u00b7desk home",
+    "ide_json_megastring": "SPLIT \u2192 litho-desk.css + litho-desk.js",
+    "pixel_face_trefoil": "LABELED /static/Gaia.html",
+    "gaia_ide_language": "\u2192 litho seat (port :3142 kept)",
+    "ecoprimals_sync": "LIGHT copy gut digests + Gaia.html + litho assets"
+  },
+  "still_open": [
+    "ADB push Gaia.html to grapheneGate when reachable"
+  ]
+}

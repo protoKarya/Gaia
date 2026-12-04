@@ -1,0 +1,72 @@
+{
+  "slug": "ide",
+  "title": "THE DESK — LITHO · IDE of the HUD · Trefoil · Nestgate Rhythm",
+  "description": "LITHO DESK = IDE of the HUD. BRAIN strand window pane. Pulses with nestgate.io globe·body rhythm (/api/pi + /api/desks). GUT·BRAIN·BODY trefoil.",
+  "json_ld": "",
+  "styles": "/* litho desk styles → /static/css/litho-desk.css */\n@import url('/static/css/litho-desk.css?v=1');",
+  "body_inner": "\n<div class=\"desk\" id=\"desk\" title=\"touch the membrane\">\n  <div class=\"skin\" id=\"skin\">\n    <img id=\"skin-img\" alt=\"\" src=\"/paintings/124-gallery-engagement-engine.jpg\"/>\n    <div class=\"warp\"></div>\n    <div class=\"grain\"></div>\n  </div>\n\n  <div class=\"hud\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 1000 1000\" preserveAspectRatio=\"xMidYMid meet\">\n      <circle cx=\"500\" cy=\"480\" r=\"210\" fill=\"none\" stroke=\"rgba(224,180,90,.18)\" stroke-width=\"1\" stroke-dasharray=\"3 7\"/>\n      <circle cx=\"500\" cy=\"480\" r=\"290\" fill=\"none\" stroke=\"rgba(224,180,90,.12)\" stroke-width=\"1\"/>\n      <circle cx=\"500\" cy=\"480\" r=\"360\" fill=\"none\" stroke=\"rgba(94,234,212,.08)\" stroke-width=\"1\" stroke-dasharray=\"1 6\"/>\n      <text class=\"lbl gold\" x=\"500\" y=\"92\" text-anchor=\"middle\">THE DESK · TREFOIL · GUT·BRAIN·BODY</text>\n      <text class=\"lbl\" x=\"500\" y=\"112\" text-anchor=\"middle\" id=\"hud-meta\">loading ectoderm…</text>\n    </svg>\n  </div>\n\n  <div class=\"addr\" id=\"addr\">\n    <button class=\"on\" data-addr=\"desk\" title=\"cards.desk = this table\">cards.desk</button>\n    <button data-addr=\"hand\" title=\"cards.hand = in your hand\">cards.hand</button>\n    <button data-addr=\"play\" title=\"cards.play = on the field\">cards.play</button>\n    <span class=\"pi\" id=\"pi-read\">π …</span>\n  </div>\n\n  <div class=\"orbit\" id=\"orbit\"></div>\n\n  <div class=\"ov-toggles\" id=\"ov-toggles\">\n    <button class=\"ov-toggle on\" data-ov=\"work\" title=\"work overlay\">W</button>\n    <button class=\"ov-toggle on\" data-ov=\"feel\" title=\"feel / touch vector\">F</button>\n    <button class=\"ov-toggle on\" data-ov=\"smell\" title=\"smell / material\">S</button>\n    <button class=\"ov-toggle on\" data-ov=\"pane\" title=\"window pane triptych\">⧉</button>\n    <button class=\"ov-toggle on\" data-ov=\"mantra\" title=\"mantra\">π</button>\n  </div>\n\n  <div class=\"overlays\" id=\"overlays\">\n    <div class=\"ov ov-work\" id=\"ov-work\">\n      <h3>WORK · FROM THE PAINTING</h3>\n      <p id=\"work-body\">Touch the membrane. A painting splatters. The desk inherits how it works.</p>\n      <div class=\"dim\" id=\"work-dim\">attract → touch → splatter → capture</div>\n    </div>\n    <div class=\"ov ov-feel\" id=\"ov-feel\">\n      <h3>FEEL · TOUCH VECTOR</h3>\n      <p id=\"feel-body\">intent · curious<br/>force · —<br/>timing · —<br/>location · —</p>\n      <div class=\"dim\">color = energy · feel = vector</div>\n    </div>\n    <div class=\"ov ov-smell\" id=\"ov-smell\">\n      <h3>SMELL · MATERIAL MEMORY</h3>\n      <p id=\"smell-body\">Cu COPPER / ELECTRIC<br/>metallurgical sieve waiting</p>\n      <div class=\"dim\">Gaia captures · π-sorts · integrates</div>\n    </div>\n    <div class=\"ov ov-pane\" id=\"ov-pane\" style=\"bottom:28%;left:3%;max-width:320px\">\n      <h3>TREFOIL · GUT · BRAIN · BODY</h3>\n      <p>BODY/HUMAN → into her + agent<br/>BRAIN/AGENT → into you + her<br/>GUT/GAIA → OUT + into ALL</p>\n      <div class=\"dim\">TRIPTYCH ≡ TREFOIL ≡ ₃₁ · 3 crossings · irreducible</div>\n    </div>\n    <div class=\"ov ov-mantra\" id=\"ov-mantra\">\n      <p id=\"mantra-body\">bring them to the art · when they touch, something splatters</p>\n    </div>\n  </div>\n\n  <div class=\"field\" id=\"field\">\n    <div class=\"rim\"></div>\n    <div class=\"play\" id=\"play\"></div>\n    <button class=\"gaia\" id=\"gaia-core\" title=\"Gaia observes · records\">\n      <b>GAIA</b><span>OBSERVES</span>\n    </button>\n  </div>\n\n  <div class=\"seats\" id=\"seats\"></div>\n  <div class=\"splats\" id=\"splats\"></div>\n\n  <form class=\"converse\" id=\"converse\" autocomplete=\"off\">\n    <input id=\"say\" placeholder=\"speak into the table · the splatter is the conversation…\" />\n    <button type=\"submit\">π-SORT</button>\n  </form>\n\n  <div class=\"hand\" id=\"hand-zone\">\n    <div class=\"label\">cards.hand · <b>primals = elements</b> · humans = cards · paintings in the palm</div>\n    <div class=\"row\" id=\"primal-row\"></div>\n    <div class=\"row paint-hand\" id=\"paint-hand\"></div>\n  </div>\n\n  <div class=\"whisper\">\n    hyperlocal table · everyone plays at their own desk ·\n    <a href=\"https://nestgate.io/paintings\">ectoderm</a>\n    <a href=\"/mendeleev\">mendeleev</a>\n    <a href=\"/senses\">senses</a>\n  </div>\n</div>\n<script src='/static/js/redox/litho-desk.js?v=1'></script>\n",
+  "fossil_lines": 0,
+  "model": {
+    "not": "vscode-ide",
+    "is": "hyperlocal-table",
+    "address": [
+      "cards.desk",
+      "cards.hand",
+      "cards.play"
+    ],
+    "overlays": [
+      "work",
+      "feel",
+      "smell",
+      "mantra",
+      "polar-hud",
+      "seats",
+      "splatter"
+    ],
+    "from_paintings": [
+      "engine-04-hyperlocal-table",
+      "engine-03-mendeleev-primals",
+      "127-gallery-touch-splatter",
+      "124-gallery-engagement-engine",
+      "dim-2d-the-surface",
+      "169-gaia-face-outer-membrane"
+    ]
+  },
+  "triptych": {
+    "equation": "IDE ≡ BROWSER ≡ WINDOW PANE",
+    "gazes": [
+      "human",
+      "agent",
+      "gaia"
+    ],
+    "map": "/data/gut/window-pane-triptych.json"
+  },
+  "trefoil": {
+    "equation": "TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY ≡ WINDOW PANE",
+    "strands": [
+      "GUT",
+      "BRAIN",
+      "BODY"
+    ],
+    "gazes": [
+      "gaia",
+      "agent",
+      "human"
+    ],
+    "map": "/data/gut/trefoil-triptych.json",
+    "paper": "118 The Trefoil Gut"
+  },
+  "litho": {
+    "role": "IDE of the HUD",
+    "api": [
+      "/api/desks",
+      "/api/lithospore",
+      "/api/pi"
+    ],
+    "rhythm": "nestgate globe + corona beats",
+    "equation": "LITHO ≡ /ide ≡ BRAIN strand ≡ window pane",
+    "css": "/static/css/litho-desk.css",
+    "js": "/static/js/redox/litho-desk.js",
+    "split": true
+  }
+}

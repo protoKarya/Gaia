@@ -1,0 +1,149 @@
+﻿{
+    "ts":  "2026-11-27T09:15:04-05:00",
+    "wave":  "262+",
+    "host":  "POLARIS",
+    "boot":  "2026-11-27T09:14:30",
+    "tasks":  {
+                  "GaiaLeftEyeWake":  {
+                                          "last":  "2026-11-27T09:14:49",
+                                          "result":  "0x1",
+                                          "state":  "Ready"
+                                      },
+                  "GaiaRedoxSense":  {
+                                         "last":  "2026-11-27T09:14:49",
+                                         "result":  "0x0",
+                                         "state":  "Ready"
+                                     },
+                  "Gaia-Startup-Watcher":  {
+                                               "last":  "2026-11-27T09:14:49",
+                                               "result":  "0x41301",
+                                               "state":  "Running"
+                                           },
+                  "GaiaTor":  {
+                                  "last":  "2026-11-27T09:14:49",
+                                  "result":  "0x41301",
+                                  "state":  "Running"
+                              },
+                  "GaiaGate":  {
+                                   "last":  "2026-11-27T09:14:49",
+                                   "result":  "0x0",
+                                   "state":  "Ready"
+                               },
+                  "GaiaPostReboot":  {
+                                         "last":  "2026-11-27T09:14:49",
+                                         "result":  "0x0",
+                                         "state":  "Ready"
+                                     }
+              },
+    "primals":  {
+                    "beardog":  false,
+                    "tor":  true,
+                    "coralreef":  false,
+                    "nestgate":  false,
+                    "swarmvine":  false,
+                    "biomeos":  false,
+                    "membrane-lens":  true,
+                    "sweetgrass":  false,
+                    "songbird":  false,
+                    "skunkbat":  false,
+                    "rhizocrypt":  false,
+                    "gaia-hands":  true,
+                    "ollama":  false,
+                    "loamspine":  false,
+                    "squirrel":  false,
+                    "petaltongue":  false,
+                    "toadstool":  false,
+                    "barracuda":  false
+                },
+    "primals_missing":  [
+                            "biomeos",
+                            "songbird",
+                            "beardog",
+                            "nestgate",
+                            "skunkbat",
+                            "swarmvine",
+                            "toadstool",
+                            "coralreef",
+                            "barracuda",
+                            "rhizocrypt",
+                            "loamspine",
+                            "sweetgrass",
+                            "squirrel",
+                            "petaltongue",
+                            "ollama"
+                        ],
+    "listeners":  {
+                      "11434":  false,
+                      "9050":  true,
+                      "9201":  false,
+                      "8080":  true,
+                      "7700":  false,
+                      "9200":  false,
+                      "31415":  false,
+                      "8443":  true
+                  },
+    "eyes":  {
+                 "eastGate_wire":  {
+                                       "forge":  true,
+                                       "gate":  true,
+                                       "ip":  "192.168.4.248",
+                                       "data":  true
+                                   },
+                 "rj45_ipv4":  true,
+                 "northGate":  {
+                                   "gate8443":  true,
+                                   "data8080":  true,
+                                   "nucleus":  false
+                               },
+                 "eastGate_wifi":  {
+                                       "forge":  false,
+                                       "ip":  "192.168.1.103",
+                                       "data":  false
+                                   }
+             },
+    "repo":  {
+                 "eastgate":  "5f594652d",
+                 "ahead":  0,
+                 "head":  "5f594652d",
+                 "uncommitted":  51
+             },
+    "new_seams":  {
+                      "tasks":  [
+
+                                ],
+                      "startup":  [
+
+                                  ],
+                      "run_keys":  [
+
+                                   ]
+                  },
+    "inventory":  {
+                      "tasks":  [
+                                    "GaiaLeftEyeWake",
+                                    "GaiaRedoxSense",
+                                    "Gaia-Startup-Watcher",
+                                    "GaiaTor",
+                                    "GaiaGate",
+                                    "GaiaPostReboot"
+                                ],
+                      "startup":  [
+                                      "biomeOS-AMALGAM-BOOT.bat",
+                                      "Proton Mail Bridge.lnk",
+                                      "RustDesk.lnk"
+                                  ],
+                      "run_keys":  [
+                                       "Discord",
+                                       "Steam",
+                                       "Teams",
+                                       "EPLTarget\\P0000000000000000",
+                                       "EPLTarget\\P0000000000000001",
+                                       "Mozilla-Firefox-308046B0AF4A39CB",
+                                       "OneDrive",
+                                       "AMDNoiseSuppression",
+                                       "GoogleChromeAutoLaunch_2CAEEF3CAD647B7CF349AD7ACBF657CB",
+                                       "Microsoft.Lists",
+                                       "MicrosoftEdgeAutoLaunch_94203F58A7DF823B7C8AC88D331CECBC"
+                                   ]
+                  }
+}

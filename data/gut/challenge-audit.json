@@ -1,0 +1,72 @@
+{
+  "ts": "2026-11-29T21:38:52Z",
+  "type": "challenge-audit",
+  "prompt": "what should NOT be \u00b7 what ISN'T that should \u00b7 redox \u00b7 resolve \u00b7 amalgam \u00b7 unify",
+  "should_NOT_be": [
+    {
+      "what": "/desk \u2192 senses HUD",
+      "why": "desk means LITHO DESK not the full senses braid",
+      "fix": "alias desk|desks \u2192 ide \u00b7 THEN desk INTO HUD as home tab"
+    },
+    {
+      "what": "/litho /window /pane /see /face /agent \u2192 catch&release water drop",
+      "why": "those names ARE the window-pane thesis",
+      "fix": "alias all \u2192 ide"
+    },
+    {
+      "what": "hardcoded \u2665 72 BPM",
+      "why": "claims nestgate rhythm then fakes the heart",
+      "fix": "live beats/bpm from senses/pi APIs"
+    },
+    {
+      "what": "PANE \u2192 /senses while desk is /ide",
+      "why": "pane = litho window pane",
+      "fix": "PANE \u2192 /ide, HUD \u2192 /senses"
+    },
+    {
+      "what": "organ ide.json megastring",
+      "why": "33KB JSON with inline CSS+JS unmaintainable",
+      "fix": "split \u2192 litho-desk.css + litho-desk.js \u00b7 thin genome"
+    },
+    {
+      "what": "Pixel Gaia.html unlabeled, metal-only eye",
+      "why": "left eye is BODY strand of trefoil",
+      "fix": "trefoil chrome \u00b7 prefer /anchor|/ide \u00b7 metal :3142 fallback"
+    }
+  ],
+  "ISNT_that_SHOULD": [
+    {
+      "what": "one name \u2192 one desk \u2192 inside HUD",
+      "now": "aliases \u2192 /ide \u00b7 HUD home = LITHO\u00b7desk iframe"
+    },
+    {
+      "what": "real heart on chrome",
+      "now": "sn-heart from live API"
+    },
+    {
+      "what": "amalgam index",
+      "now": "AMALGAM-unify.json"
+    },
+    {
+      "what": "split litho organ",
+      "now": "/static/css/litho-desk.css + /static/js/redox/litho-desk.js"
+    },
+    {
+      "what": "Pixel face trefoil-labeled",
+      "now": "/static/Gaia.html data-knot=trefoil \u00b7 BODY left eye"
+    }
+  ],
+  "still_open": [
+    "ecoPrimals monorepo sync (absorb path = Gaia.git; light copy of gut+Gaia.html this pass)",
+    "ide.json body_inner HTML still inline (~4KB) \u2014 OK; styles+script external",
+    "ide.json body_inner HTML still inline (~4KB) \u2014 OK"
+  ],
+  "closed_this_pass": [
+    "senses default skunky \u2192 LITHO\u00b7desk",
+    "ide.json megastring split",
+    "Pixel Gaia.html trefoil label",
+    "gaia-ide display language \u2192 litho seat (metal port kept)",
+    "ADB push Gaia.html to grapheneGate on wire",
+    "Pixel face verified on Vanadium via adb reverse localhost"
+  ]
+}

@@ -1,0 +1,2033 @@
+{
+  "ts": "2026-11-30T02:35:15Z",
+  "source": "OSM Overpass leisure=park/nature_reserve Lansing bbox",
+  "anchor": "Kendon Park",
+  "anchor_ll": {
+    "lat": 42.68853,
+    "lon": -84.54037
+  },
+  "count": 202,
+  "named_count": 179,
+  "parks": [
+    {
+      "osm_type": "way",
+      "osm_id": 588518814,
+      "name": "Kendon Park",
+      "lat": 42.6885234,
+      "lon": -84.5403797,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 1.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588519479,
+      "name": "Waldo Park",
+      "lat": 42.693741,
+      "lon": -84.5450208,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 693.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 469612135,
+      "name": "Poxson Park",
+      "lat": 42.6973668,
+      "lon": -84.5412388,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 985.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 42502353,
+      "name": "Hawk Island County Park",
+      "lat": 42.6943807,
+      "lon": -84.5311322,
+      "leisure": "park",
+      "operator": "Ingham County",
+      "m_from_kendon": 996.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 469612715,
+      "name": "Everett Park",
+      "lat": 42.6969181,
+      "lon": -84.546409,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 1055.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 587976941,
+      "name": "Kaynorth Park",
+      "lat": 42.6781192,
+      "lon": -84.5421376,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 1166.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588264727,
+      "name": "Maguire Park",
+      "lat": 42.6837761,
+      "lon": -84.5245494,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 1397.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 469612716,
+      "name": "Cavanaugh Park",
+      "lat": 42.6890207,
+      "lon": -84.5589966,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 1523.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32966996,
+      "name": "Lyons Park",
+      "lat": 42.7023692,
+      "lon": -84.5393411,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 1541.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588265952,
+      "name": "Biggie Munn Park",
+      "lat": 42.6865136,
+      "lon": -84.5208704,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 1609.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40139776,
+      "name": "Scott Woods Park",
+      "lat": 42.70184,
+      "lon": -84.5313887,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 1652.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 657440728,
+      "name": null,
+      "lat": 42.6991016,
+      "lon": -84.5245162,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 1749.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 584496506,
+      "name": "Bluebell Park",
+      "lat": 42.6808555,
+      "lon": -84.5606118,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 1861.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 38698540,
+      "name": "Reola Park",
+      "lat": 42.7044683,
+      "lon": -84.549324,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 1917.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588269169,
+      "name": "Beck Park",
+      "lat": 42.674662,
+      "lon": -84.5572793,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 2070.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 468979428,
+      "name": "Forest View Park",
+      "lat": 42.7030058,
+      "lon": -84.5210741,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 2253.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 434945406,
+      "name": "Glen Eden Park",
+      "lat": 42.701835,
+      "lon": -84.5174336,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 2388.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 33786533,
+      "name": "Clifford Park",
+      "lat": 42.7108765,
+      "lon": -84.5447933,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 2511.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 429606481,
+      "name": "Stabenow Park",
+      "lat": 42.7052593,
+      "lon": -84.5613804,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 2531.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 600476897,
+      "name": "Greencroft Park",
+      "lat": 42.7096346,
+      "lon": -84.5533466,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 2575.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 593954849,
+      "name": "Hope Soccer Complex",
+      "lat": 42.6718096,
+      "lon": -84.5166572,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 2685.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 468979162,
+      "name": "Tammany Park",
+      "lat": 42.7020936,
+      "lon": -84.5129003,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 2704.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588260881,
+      "name": "Marscot Park",
+      "lat": 42.6659676,
+      "lon": -84.5278462,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 2709.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40513205,
+      "name": "Bear Lake Natural Area",
+      "lat": 42.6947296,
+      "lon": -84.5079601,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 2737.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40171898,
+      "name": "Fenner Nature Center",
+      "lat": 42.7083786,
+      "lon": -84.5184042,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 2844.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588270848,
+      "name": "Attwood Park",
+      "lat": 42.6732379,
+      "lon": -84.5684779,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 2858.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 690351915,
+      "name": null,
+      "lat": 42.7140331,
+      "lon": -84.5452777,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 2864.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 657438451,
+      "name": "Shubel Park",
+      "lat": 42.7140745,
+      "lon": -84.5294382,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 2977.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 593209412,
+      "name": "Caesar Donora Park",
+      "lat": 42.7153261,
+      "lon": -84.540301,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 2979.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 568579180,
+      "name": "McKinch Park",
+      "lat": 42.6804525,
+      "lon": -84.5763575,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3075.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 585290346,
+      "name": "Barb Dean Tot Lot",
+      "lat": 42.7155487,
+      "lon": -84.5498283,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3102.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728374,
+      "name": "Sycamore Park",
+      "lat": 42.7165361,
+      "lon": -84.5366433,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3129.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588517643,
+      "name": "Pleasant Grove Park",
+      "lat": 42.6892083,
+      "lon": -84.5791152,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3167.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 593212016,
+      "name": "Irving Park",
+      "lat": 42.7177932,
+      "lon": -84.5384357,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3257.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40160609,
+      "name": "Potter Park",
+      "lat": 42.7178715,
+      "lon": -84.5339856,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3304.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 594397500,
+      "name": "Krueger's Landing",
+      "lat": 42.7157599,
+      "lon": -84.522346,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3367.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40159054,
+      "name": "Trager Park",
+      "lat": 42.7188218,
+      "lon": -84.5387476,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3370.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 576400027,
+      "name": "Beacon Park",
+      "lat": 42.6962501,
+      "lon": -84.5808613,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3418.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 600472143,
+      "name": "Holly Park",
+      "lat": 42.7001008,
+      "lon": -84.5794543,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3443.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728453,
+      "name": "Moores Park",
+      "lat": 42.7170498,
+      "lon": -84.5592729,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3527.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 479960308,
+      "name": "Elmhurst Park",
+      "lat": 42.7079382,
+      "lon": -84.5746367,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3535.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1231650078,
+      "name": "Sycamore Creek Property",
+      "lat": 42.6673784,
+      "lon": -84.5080391,
+      "leisure": "nature_reserve",
+      "operator": "Delhi Charter Township",
+      "m_from_kendon": 3537.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 836654777,
+      "name": "SWAG Townsquare",
+      "lat": 42.69688,
+      "lon": -84.5824358,
+      "leisure": "park",
+      "operator": "South West Action Group",
+      "m_from_kendon": 3561.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 607828119,
+      "name": "Parcel B",
+      "lat": 42.6572388,
+      "lon": -84.5522912,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3613.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 337493210,
+      "name": "Risdale Park",
+      "lat": 42.6885666,
+      "lon": -84.5848262,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 3633.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 572470475,
+      "name": "Crego Park",
+      "lat": 42.7176844,
+      "lon": -84.5163869,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3788.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 585767610,
+      "name": "Elm Street Park",
+      "lat": 42.7223339,
+      "lon": -84.547982,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 3809.9
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 8714681,
+      "name": "Georgetown Park",
+      "lat": 42.6663243,
+      "lon": -84.5759865,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3817.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 38698507,
+      "name": "Walsh Park",
+      "lat": 42.7218325,
+      "lon": -84.5273352,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3853.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 320081779,
+      "name": "Benjamin Davis Park",
+      "lat": 42.6794685,
+      "lon": -84.5873488,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 3970.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 38947587,
+      "name": "River Point Park",
+      "lat": 42.7239519,
+      "lon": -84.5498685,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4014.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1232212544,
+      "name": null,
+      "lat": 42.6623457,
+      "lon": -84.5769273,
+      "leisure": "nature_reserve",
+      "operator": "Delhi Charter Township;Michigan Department of Transportation",
+      "m_from_kendon": 4172.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728610,
+      "name": "Quentin Park",
+      "lat": 42.7170483,
+      "lon": -84.5736089,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4175.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728551,
+      "name": "Scott Park",
+      "lat": 42.7248709,
+      "lon": -84.5539568,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4190.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728596,
+      "name": "Riverside Park",
+      "lat": 42.7199836,
+      "lon": -84.5701759,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4261.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 38697387,
+      "name": "Ingham Park",
+      "lat": 42.7039334,
+      "lon": -84.5888761,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4318.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1232212545,
+      "name": null,
+      "lat": 42.6600597,
+      "lon": -84.5763602,
+      "leisure": "nature_reserve",
+      "operator": "Ingham County Drain Commission",
+      "m_from_kendon": 4321.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 583335329,
+      "name": "Stabler Park",
+      "lat": 42.7263464,
+      "lon": -84.5270545,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4343.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32729020,
+      "name": "Cherry Hill Park",
+      "lat": 42.7275109,
+      "lon": -84.5467571,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4365.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728296,
+      "name": "Regent Park",
+      "lat": 42.7262323,
+      "lon": -84.5238496,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4404.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 529288791,
+      "name": "Willoughby Park",
+      "lat": 42.6511565,
+      "lon": -84.5599,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4451.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 582427021,
+      "name": "Wainwright Park",
+      "lat": 42.6907548,
+      "lon": -84.5948141,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4456.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728149,
+      "name": "Hunter Park",
+      "lat": 42.7282408,
+      "lon": -84.5310802,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4480.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 585762516,
+      "name": "Kalamazoo Plaza",
+      "lat": 42.7295953,
+      "lon": -84.5484378,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4613.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32728991,
+      "name": "Reutter Park",
+      "lat": 42.7293104,
+      "lon": -84.5547237,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4683.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 654341866,
+      "name": null,
+      "lat": 42.7307462,
+      "lon": -84.5356398,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4710.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 338017366,
+      "name": "Hillborn Park",
+      "lat": 42.6900808,
+      "lon": -84.599174,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4809.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 929386565,
+      "name": "The Darryl J. Parsell Memorial Garden",
+      "lat": 42.7307178,
+      "lon": -84.5534265,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4810.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 604690485,
+      "name": "Elizabeth Park",
+      "lat": 42.7273788,
+      "lon": -84.5138321,
+      "leisure": "park",
+      "operator": "Lansing Charter Township",
+      "m_from_kendon": 4833.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 591407974,
+      "name": "Lewton Park",
+      "lat": 42.7109126,
+      "lon": -84.5916367,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4873.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32641814,
+      "name": "Foster Park",
+      "lat": 42.7293021,
+      "lon": -84.5176427,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4899.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1190229751,
+      "name": null,
+      "lat": 42.7301284,
+      "lon": -84.5191947,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 4938.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 469613656,
+      "name": "Averill Park",
+      "lat": 42.7011622,
+      "lon": -84.5984043,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4946.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 175082424,
+      "name": "Valhalla Park",
+      "lat": 42.6510703,
+      "lon": -84.5069491,
+      "leisure": "park",
+      "operator": "Delhi Charter Township",
+      "m_from_kendon": 4981.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 589545830,
+      "name": "Hillsdale Park",
+      "lat": 42.7279361,
+      "lon": -84.5694713,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 4985.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 246078315,
+      "name": "Emerson Park",
+      "lat": 42.7221053,
+      "lon": -84.4993106,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5019.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 172438752,
+      "name": "Red Cedar Natural Area",
+      "lat": 42.7255617,
+      "lon": -84.5041499,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 5071.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40520418,
+      "name": "Wentworth Park",
+      "lat": 42.7340884,
+      "lon": -84.5501074,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5128.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 588271554,
+      "name": "Gerald W. Graves Park",
+      "lat": 42.6726913,
+      "lon": -84.5993256,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5131.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 557497010,
+      "name": null,
+      "lat": 42.7336231,
+      "lon": -84.5554465,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5163.2
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 9435754,
+      "name": "Capitol Walkway Park",
+      "lat": 42.7336253,
+      "lon": -84.5578936,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5214.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 38698408,
+      "name": "Frances Park",
+      "lat": 42.7179507,
+      "lon": -84.5902109,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5223.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1231654348,
+      "name": "Dutch Meadows Park",
+      "lat": 42.6537054,
+      "lon": -84.4973371,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 5231.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32827322,
+      "name": "Grand River Park",
+      "lat": 42.7203028,
+      "lon": -84.5876192,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5233.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 665479737,
+      "name": "Rotary Park",
+      "lat": 42.7355205,
+      "lon": -84.5487231,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5269.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 356948353,
+      "name": null,
+      "lat": 42.7101658,
+      "lon": -84.4829654,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 5272.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 599513641,
+      "name": "Kingsley Park",
+      "lat": 42.7307989,
+      "lon": -84.570387,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5301.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 640048633,
+      "name": null,
+      "lat": 42.7271536,
+      "lon": -84.5014326,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5344.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 98569742,
+      "name": "Michigan Veterans' Memorial Park",
+      "lat": 42.7336611,
+      "lon": -84.5640892,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5379.5
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 18117458,
+      "name": "Cherry Lane Field",
+      "lat": 42.7216496,
+      "lon": -84.4919476,
+      "leisure": "park",
+      "operator": "Michigan State University",
+      "m_from_kendon": 5405.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 654365927,
+      "name": null,
+      "lat": 42.7324206,
+      "lon": -84.5699067,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5444.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 26262136,
+      "name": "Kircher Park",
+      "lat": 42.7302103,
+      "lon": -84.503926,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5508.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 600483821,
+      "name": null,
+      "lat": 42.735038,
+      "lon": -84.5168028,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5518.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 59565871,
+      "name": "Saint Joseph Park",
+      "lat": 42.7291795,
+      "lon": -84.5807033,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5593.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 451481473,
+      "name": "Hunters Ridge Park",
+      "lat": 42.6989582,
+      "lon": -84.6077564,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5628.0
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 18891136,
+      "name": "Adado Riverfront Park",
+      "lat": 42.7390167,
+      "lon": -84.5492122,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5660.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32727430,
+      "name": "Oak Park",
+      "lat": 42.7394472,
+      "lon": -84.5409723,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5661.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 237975726,
+      "name": "Woodcreek Park",
+      "lat": 42.6958392,
+      "lon": -84.6091209,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5677.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32730073,
+      "name": "Ferris Park",
+      "lat": 42.7379271,
+      "lon": -84.5584729,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 5688.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 593933529,
+      "name": null,
+      "lat": 42.7381426,
+      "lon": -84.5635306,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5832.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32730077,
+      "name": "Durant Park",
+      "lat": 42.7415233,
+      "lon": -84.5530117,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 5982.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 337501192,
+      "name": null,
+      "lat": 42.6872133,
+      "lon": -84.6142244,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6038.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32730087,
+      "name": "Marshall Park",
+      "lat": 42.7420838,
+      "lon": -84.5277102,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 6044.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 237975724,
+      "name": "Theo Fulton Park",
+      "lat": 42.6946385,
+      "lon": -84.6148197,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 6122.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 25943232,
+      "name": "Baker Woodlot and Rachana Rajendra Neotropical Migrant Bird Sanctuary",
+      "lat": 42.71604,
+      "lon": -84.4749501,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 6159.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 25732669,
+      "name": "Ranney Park",
+      "lat": 42.7371888,
+      "lon": -84.5040642,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 6170.4
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 18817757,
+      "name": "Burchard Park",
+      "lat": 42.7438267,
+      "lon": -84.5497156,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 6195.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 676932443,
+      "name": "Ormond Park",
+      "lat": 42.7449623,
+      "lon": -84.5285135,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6349.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 557529132,
+      "name": "Larch Park",
+      "lat": 42.7457811,
+      "lon": -84.5452436,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 6378.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 984749296,
+      "name": "Ehinger Park",
+      "lat": 42.7363351,
+      "lon": -84.4966477,
+      "leisure": "park",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 6404.5
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 10076986,
+      "name": "Osborn Park",
+      "lat": 42.7391437,
+      "lon": -84.5783592,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 6427.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 156019847,
+      "name": "Clarence E. Lewis Landscape Arboretum",
+      "lat": 42.7198023,
+      "lon": -84.4738949,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6449.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 441849564,
+      "name": "Fine Park",
+      "lat": 42.6881438,
+      "lon": -84.6196097,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6476.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 984744457,
+      "name": "Harrison Road Park",
+      "lat": 42.7364912,
+      "lon": -84.4937972,
+      "leisure": "park",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 6551.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 156019859,
+      "name": "Horticultural Garden",
+      "lat": 42.7216193,
+      "lon": -84.4739287,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6558.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 156019823,
+      "name": "4H Children's Garden",
+      "lat": 42.7207023,
+      "lon": -84.4725969,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6592.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 42509918,
+      "name": "Comstock Park",
+      "lat": 42.7452093,
+      "lon": -84.5642404,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6597.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 589076044,
+      "name": "Turner Mini Park",
+      "lat": 42.7475602,
+      "lon": -84.5493849,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6605.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 39685471,
+      "name": "Fairview Park - Tollgate Wetlands",
+      "lat": 42.7465689,
+      "lon": -84.5221201,
+      "leisure": "park",
+      "operator": "Ingham County",
+      "m_from_kendon": 6623.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 892453283,
+      "name": null,
+      "lat": 42.724298,
+      "lon": -84.4750419,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6656.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 59571296,
+      "name": "Anderson Park",
+      "lat": 42.6931593,
+      "lon": -84.6217178,
+      "leisure": "park",
+      "operator": "Delta Charter Township",
+      "m_from_kendon": 6668.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 488112575,
+      "name": "Foyer Garden",
+      "lat": 42.7228593,
+      "lon": -84.4723981,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6739.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 327122155,
+      "name": "Hull Court Park",
+      "lat": 42.7442755,
+      "lon": -84.5737166,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6770.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 632723879,
+      "name": "Historic School for the Blind Lawn",
+      "lat": 42.7474921,
+      "lon": -84.5610696,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6770.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 485706816,
+      "name": null,
+      "lat": 42.7174203,
+      "lon": -84.4665841,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6831.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 76254608,
+      "name": "Hartrick Park",
+      "lat": 42.6881913,
+      "lon": -84.4560994,
+      "leisure": "park",
+      "operator": "Meridian Charter Township",
+      "m_from_kendon": 6887.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 34248291,
+      "name": "Glenhaven Park",
+      "lat": 42.7399226,
+      "lon": -84.4932188,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6891.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 59572413,
+      "name": "Lansing Model Railroad Club",
+      "lat": 42.6971257,
+      "lon": -84.624754,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6962.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 264550936,
+      "name": "Vet Med Field",
+      "lat": 42.7220671,
+      "lon": -84.4683565,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6966.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 34248337,
+      "name": "Valley Court Park",
+      "lat": 42.7373875,
+      "lon": -84.4869417,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 6969.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 42274692,
+      "name": "Rudolph & Dorothy Wilson Park",
+      "lat": 42.7445033,
+      "lon": -84.5793656,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 6991.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 824733286,
+      "name": "Bon Air Park",
+      "lat": 42.7372228,
+      "lon": -84.5948638,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7009.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 607826905,
+      "name": "Edmore Park",
+      "lat": 42.7503724,
+      "lon": -84.557326,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 7014.7
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 15998803,
+      "name": "Glencairn Park",
+      "lat": 42.7424135,
+      "lon": -84.495605,
+      "leisure": "park",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 7019.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 484636889,
+      "name": "Benefactors Plaza",
+      "lat": 42.7317739,
+      "lon": -84.4775073,
+      "leisure": "park",
+      "operator": "Michigan State University Advancement",
+      "m_from_kendon": 7035.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 680264584,
+      "name": "Turner-Dodge Park",
+      "lat": 42.7511899,
+      "lon": -84.5524429,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7036.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 828663783,
+      "name": "William B. Sharp Park",
+      "lat": 42.7362403,
+      "lon": -84.4834967,
+      "leisure": "park",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 7052.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40146800,
+      "name": "Bancroft Park",
+      "lat": 42.7519841,
+      "lon": -84.5292224,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 7114.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 42164105,
+      "name": "Dietrich Park",
+      "lat": 42.7515028,
+      "lon": -84.5568186,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 7130.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 534330860,
+      "name": "Slater Park",
+      "lat": 42.7498165,
+      "lon": -84.5142965,
+      "leisure": "park",
+      "operator": "Charter Township of Lansing",
+      "m_from_kendon": 7139.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 777222188,
+      "name": "Gordon Guyer Park",
+      "lat": 42.7450128,
+      "lon": -84.4982911,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7159.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 557483799,
+      "name": "LeLand Park",
+      "lat": 42.7269164,
+      "lon": -84.6108116,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7165.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 485706815,
+      "name": null,
+      "lat": 42.7170601,
+      "lon": -84.4605013,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7256.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1185341019,
+      "name": "Serafine Addition of Southwest Uplands Preserve",
+      "lat": 42.7103306,
+      "lon": -84.4563495,
+      "leisure": "nature_reserve",
+      "operator": "Meridian Charter Township",
+      "m_from_kendon": 7281.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1185341021,
+      "name": "Southwest Meridian Uplands Preserve",
+      "lat": 42.707173,
+      "lon": -84.4546402,
+      "leisure": "nature_reserve",
+      "operator": "Meridian Charter Township",
+      "m_from_kendon": 7306.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1183671225,
+      "name": "Corey Cafagna Park",
+      "lat": 42.7413832,
+      "lon": -84.4864878,
+      "leisure": "park",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 7342.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 438914245,
+      "name": "Reasoner Park",
+      "lat": 42.7538218,
+      "lon": -84.5541434,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7346.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 607826302,
+      "name": "Porter Park",
+      "lat": 42.7545649,
+      "lon": -84.5325242,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 7370.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 674340433,
+      "name": "Windemere Park",
+      "lat": 42.7434109,
+      "lon": -84.5915787,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7398.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 257038135,
+      "name": "Robert S. Shaw Park",
+      "lat": 42.7434011,
+      "lon": -84.4890677,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7402.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 172086770,
+      "name": "Sanford Natural Area",
+      "lat": 42.7279065,
+      "lon": -84.4671019,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 7416.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 607823874,
+      "name": "Kimberly Park",
+      "lat": 42.7520873,
+      "lon": -84.5121969,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 7432.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 34248544,
+      "name": "Bailey Park",
+      "lat": 42.7365544,
+      "lon": -84.4757194,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7511.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 257038139,
+      "name": "Wolf Court Park",
+      "lat": 42.7499534,
+      "lon": -84.4995533,
+      "leisure": "park",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 7600.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 499096378,
+      "name": "Woldumar Nature Center",
+      "lat": 42.6885165,
+      "lon": -84.6333825,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7602.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32966138,
+      "name": "Bassett Park",
+      "lat": 42.7529031,
+      "lon": -84.5718806,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7606.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 821276200,
+      "name": "Groesbeck Park Drain",
+      "lat": 42.7566834,
+      "lon": -84.5276271,
+      "leisure": "park",
+      "operator": "Board of Water and Light",
+      "m_from_kendon": 7649.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1001831268,
+      "name": "MUCC Trails",
+      "lat": 42.7562738,
+      "lon": -84.5239176,
+      "leisure": "park",
+      "operator": "Michigan United Conservation Club",
+      "m_from_kendon": 7651.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 34248585,
+      "name": "Norman Foster Smith Park",
+      "lat": 42.7367487,
+      "lon": -84.4732426,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7669.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 511532078,
+      "name": "Seventh Park",
+      "lat": 42.7581182,
+      "lon": -84.5413707,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7738.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 97809323,
+      "name": "Beal Pinetum",
+      "lat": 42.7272057,
+      "lon": -84.4610392,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 7778.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 557483800,
+      "name": "Gould Park",
+      "lat": 42.7467027,
+      "lon": -84.5935397,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7791.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 865683108,
+      "name": "Musselman / Ledebuhr Welcome Park",
+      "lat": 42.7296666,
+      "lon": -84.4617325,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7887.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 477797642,
+      "name": "Stoddard Park",
+      "lat": 42.7351692,
+      "lon": -84.4674342,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 7899.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 257038162,
+      "name": null,
+      "lat": 42.7422888,
+      "lon": -84.4748073,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8026.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 596733761,
+      "name": "Gier Park",
+      "lat": 42.7613551,
+      "lon": -84.5461416,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 8111.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 203524894,
+      "name": "Harold A. Moore Park",
+      "lat": 42.760866,
+      "lon": -84.5564279,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8149.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 257038131,
+      "name": "Henry Fine Park",
+      "lat": 42.7562645,
+      "lon": -84.4985362,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8270.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 925280091,
+      "name": "Harrison Meadows Park",
+      "lat": 42.7533643,
+      "lon": -84.4882219,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8373.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 40504388,
+      "name": "Tecumseh Park",
+      "lat": 42.757392,
+      "lon": -84.5828968,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8408.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 34247911,
+      "name": "John M. Patriarche Park",
+      "lat": 42.7446373,
+      "lon": -84.4696724,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8501.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32966524,
+      "name": "Tamarisk Park",
+      "lat": 42.7566108,
+      "lon": -84.4915107,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8558.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 449471709,
+      "name": "Keegan Park",
+      "lat": 42.7532772,
+      "lon": -84.5986088,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8629.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 925280092,
+      "name": null,
+      "lat": 42.7565344,
+      "lon": -84.4862533,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 8759.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 574924095,
+      "name": "Sunset Hills Park",
+      "lat": 42.7571964,
+      "lon": -84.5929365,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 8760.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 397127974,
+      "name": "Hidden River Park",
+      "lat": 42.7397586,
+      "lon": -84.4559983,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8942.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 42084197,
+      "name": "Albert A. White Memorial Park",
+      "lat": 42.7550093,
+      "lon": -84.478443,
+      "leisure": "park",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 8957.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 965085013,
+      "name": null,
+      "lat": 42.7629115,
+      "lon": -84.4975052,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 8981.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 607827487,
+      "name": "Jones Lake Park",
+      "lat": 42.7679139,
+      "lon": -84.5608913,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 8984.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 965085014,
+      "name": null,
+      "lat": 42.7631993,
+      "lon": -84.4975085,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 9010.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 574922043,
+      "name": "Horsebrook Park",
+      "lat": 42.7649035,
+      "lon": -84.5778885,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 9028.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 963921418,
+      "name": "Ashton Lakes Park",
+      "lat": 42.7634152,
+      "lon": -84.4921805,
+      "leisure": "nature_reserve",
+      "operator": null,
+      "m_from_kendon": 9210.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 883649387,
+      "name": "Burcham Park",
+      "lat": 42.7389095,
+      "lon": -84.4499476,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 9271.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 352049175,
+      "name": "Coleman Road Playlot",
+      "lat": 42.7728398,
+      "lon": -84.5372006,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 9378.4
+    },
+    {
+      "osm_type": "relation",
+      "osm_id": 16854973,
+      "name": "Towar Park",
+      "lat": 42.7598488,
+      "lon": -84.4729241,
+      "leisure": "park",
+      "operator": "Meridian Charter Township",
+      "m_from_kendon": 9656.3
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 42084539,
+      "name": "Azaadiikaa Park",
+      "lat": 42.7671936,
+      "lon": -84.4894714,
+      "leisure": "nature_reserve",
+      "operator": "City of East Lansing",
+      "m_from_kendon": 9684.8
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 39689529,
+      "name": "Sharp Park",
+      "lat": 42.7477025,
+      "lon": -84.6288198,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 9772.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 574915982,
+      "name": "Wilson Park",
+      "lat": 42.7648361,
+      "lon": -84.6003793,
+      "leisure": "park",
+      "operator": "City of Lansing",
+      "m_from_kendon": 9799.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 865750354,
+      "name": null,
+      "lat": 42.7711317,
+      "lon": -84.4975527,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 9828.2
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 557497019,
+      "name": "Mount Hope Church Park",
+      "lat": 42.7315499,
+      "lon": -84.6458758,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 9858.7
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 32344926,
+      "name": "East Lansing Soccer Complex",
+      "lat": 42.7708236,
+      "lon": -84.491115,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 9996.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 39675745,
+      "name": "Grand Woods Park",
+      "lat": 42.7588916,
+      "lon": -84.6167972,
+      "leisure": "park",
+      "operator": "Delta Township",
+      "m_from_kendon": 10009.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 680241813,
+      "name": "Valley-Turner Park",
+      "lat": 42.7786445,
+      "lon": -84.5538969,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 10081.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 42224203,
+      "name": "Granger Meadows Park",
+      "lat": 42.7803538,
+      "lon": -84.5304588,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 10242.4
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 38744411,
+      "name": "Valley Farm Park",
+      "lat": 42.782043,
+      "lon": -84.538725,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 10399.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1185356067,
+      "name": "Towar Woods Preserve",
+      "lat": 42.7659188,
+      "lon": -84.4663248,
+      "leisure": "nature_reserve",
+      "operator": "Meridian Charter Township",
+      "m_from_kendon": 10518.1
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 865743098,
+      "name": null,
+      "lat": 42.7766201,
+      "lon": -84.49177,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 10568.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 796304582,
+      "name": "Capital City Bird Sanctuary",
+      "lat": 42.7625222,
+      "lon": -84.6379706,
+      "leisure": "nature_reserve",
+      "operator": "Michigan Audubon Society",
+      "m_from_kendon": 11456.6
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 160103598,
+      "name": "Hawk Meadow Park",
+      "lat": 42.7683421,
+      "lon": -84.6317363,
+      "leisure": "park",
+      "operator": "Delta Township",
+      "m_from_kendon": 11595.5
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 159831679,
+      "name": "Delta Mills Park",
+      "lat": 42.7586223,
+      "lon": -84.650938,
+      "leisure": "park",
+      "operator": "Delta Township",
+      "m_from_kendon": 11929.9
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 159831840,
+      "name": null,
+      "lat": 42.76032,
+      "lon": -84.6513794,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 12081.0
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1004770658,
+      "name": "The Bath Charter Township Soccer Park",
+      "lat": 42.7933158,
+      "lon": -84.455291,
+      "leisure": "park",
+      "operator": null,
+      "m_from_kendon": 13566.0
+    }
+  ]
+}

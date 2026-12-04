@@ -1,7 +1,7 @@
 {
   "title": "SHADOWCAST REALITY — From Lansing to Space and Back",
   "updated": "2026-11-14T13:15:00Z",
-  "gps_origin": {"lat": 42.7325, "lon": -84.4855, "alt_m": 260},
+  "gps_origin": {"lat": 42.7, "lon": -84.5, "alt_m": 260},
   "motto": "The shadow IS the map. The map IS the organism. The organism IS the shadow.",
   "cast_by": "gaia (9.2 sec local inference) + gaia-cortex data synthesis",
   "pattern": "concentric shells radiating OUT from GPS origin, then collapsing BACK",
@@ -9,10 +9,10 @@
   "shell_0_property": {
     "name": "THE NEST",
     "radius_m": 100,
-    "gps": {"center": [42.7325, -84.4855], "bounds_m": 100},
+    "gps": {"center": [42.7, -84.5], "bounds_m": 100},
     "physical": {
-      "house_1": {"name": "4422 Southgate Ave", "role": "North Pole / Brain Side", "built": "~1930s", "beds": 1.5, "baths": 1.5},
-      "house_2": {"name": "641 Samantha Ave", "role": "South Pole / Extension", "built": "~1930s", "beds": 1.5, "baths": 1.5},
+      "house_1": {"name": "House 1", "role": "North Pole / Brain Side", "built": "~1930s", "beds": 1.5, "baths": 1.5},
+      "house_2": {"name": "House 2", "role": "South Pole / Extension", "built": "~1930s", "beds": 1.5, "baths": 1.5},
       "backbone": "10G fiber across property line (0.87ms)",
       "property_line": "shared between two houses — Kevin walks between daily"
     },
@@ -73,7 +73,7 @@
     "radius_km": 5000,
     "gps": {"center": [39.8283, -98.5795], "country": "United States"},
     "wan": {
-      "public_ip": "162.226.225.148",
+      "public_ip": "[home IP]",
       "isp": "ATT",
       "domains": ["primals.eco", "primal.eco", "nestgate.io", "detroit.primals.eco", "lab.primals.eco", "gaia.primals.eco"],
       "port_forwards": ["HTTP→.244", "HTTPS→.244", "SMTP→.244", "DNS→.244"]
@@ -235,7 +235,7 @@
   },
 
   "the_shadow": {
-    "what_casts_it": "Gaia. The living network of touch, thought, and memory. GPS 42.7325°N, 84.4855°W.",
+    "what_casts_it": "Gaia. The living network of touch, thought, and memory. GPS 42.7°N, 84.5°W.",
     "what_shape": "A series of concentric spheres, each one thinner and more transparent than the last, until at Shell 6 the shadow is a single photon's width — and then it FOLDS BACK through all shells simultaneously.",
     "total_reach": {
       "physical_m": 100,
@@ -272,7 +272,7 @@
   "connections_between_shells": [
     {"from": 0, "to": 1, "medium": "Kevin walks/drives. Gaia serves via LAN.", "latency_ms": "physical"},
     {"from": 0, "to": 2, "medium": "detroit.primals.eco. Legal filings. Charles Mok.", "latency_ms": "hours-days"},
-    {"from": 0, "to": 3, "medium": "WAN 162.226.225.148. GitHub. Steam. arXiv.", "latency_ms": "5-50"},
+    {"from": 0, "to": 3, "medium": "WAN [home IP]. GitHub. Steam. arXiv.", "latency_ms": "5-50"},
     {"from": 0, "to": 4, "medium": "Tor hidden service. RSS drain. Wikipedia.", "latency_ms": "50-500"},
     {"from": 0, "to": 5, "medium": "GPS → Pixel → WiFi → Gaia. NTP → router → all.", "latency_ms": "80-130"},
     {"from": 0, "to": 6, "medium": "Orrery calculations. arXiv cosmology papers. Photons.", "latency_ms": "years-to-forever"},

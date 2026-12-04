@@ -26,10 +26,13 @@ def _load(name, fname):
         exec(compile(f.read(), m.__file__, "exec"), m.__dict__)
     return m
 
+_veil_mod = _load("_veil", "_veil.pi")   # a visitor's address leaves the house only as its veil
+_veil = _veil_mod.veil; _veil_ip = _veil_mod.veil_ip
 organ_data = _load("organ_data", "organ_data.pi")
 _anderson = _load("_anderson", "_anderson.pi")
 _body = _load("_body", "_body.pi")
 _pulse_mod = _load("_pulse", "_pulse.pi")
+organ_data._veil_ip = _pulse_mod._veil_ip = _veil_ip   # one key, one veil, in every organ
 _routes_mod = _load("_routes", "_routes.pi")
 _sun_mod = _load("_sun", "_sun.pi")
 _temporal_mod = _load("_temporal", "_temporal.pi")
@@ -280,6 +283,24 @@ def _real_ip(handler):
             pass
     return peer
 
+# The visitor memory lives in RAM and every pulse walks all of it. Behind the front door each visitor is now
+# remembered under its own address (not the door's), and the internet has no end of visitors: past this many, the
+# quarter of the OUTSIDE visitors not seen for the longest is let go. The house is never forgotten.
+# /pulse, /anderson and pulse.json list every remembered visitor (about 150 bytes each), so this is also their size.
+_VISITORS_MAX = 1024
+_UA_MAX = 300                                # what is kept of a visitor's User-Agent
+
+# A page is the same page whatever follows the "?". The routes match the whole path, so a link shared with a
+# tracking tail (?fbclid=..., ?utm_source=...) used to be a dead end. do_GET and do_POST cut the tail off self.path
+# for every route except these, which read it themselves; what was asked, whole, is kept for the access log and
+# for the upstream proxy (_whole).
+_QUERY_ROUTES = ("/api/scan", "/api/epitope", "/api/globe")
+_URI_MAX = 2048                              # what the access log keeps of one request's path and query
+def _forget_visitors():
+    if len(visitor_memory) <= _VISITORS_MAX: return
+    out = sorted((v.get("last_seen", 0), k) for k, v in list(visitor_memory.items()) if _veil_mod.is_outside(k))
+    for _, k in out[:max(1, len(out) // 4)]: visitor_memory.pop(k, None)
+
 _LAN_PREFIXES = ("127.", "192.168.4.", "192.168.9.", "::1")
 
 EYES_DIR = os.path.join(os.environ.get("LOCALAPPDATA", ""), "Gaia", "bubbles", "eyes")
@@ -315,15 +336,328 @@ def waveform_collapse_check(ip):
         window.pop()
     return collapsed, {"observer": ip, "waves_per_minute": pm, "collapsed": collapsed}
 
+# ═══ HANDS — the routes that move something in the house ═══
+# The printer, the scanner, the camera, the builder, the phone's drop. They are open to the world, to people
+# and to agents alike: we start with trust. What is limited is throughput. Each hand has an hourly allowance
+# for all outside callers together and a smaller one for any single caller, and outside callers use a hand one
+# job at a time. The house itself is not counted. A caller over the allowance is told when to come back (429).
+_HANDS = {"print": (12, 3), "scan": (20, 6), "photo": (20, 6), "build": (4, 2), "drop": (60, 20)}   # per hour: (everyone outside, one caller)
+_HAND_JOB_SECS = 300                      # a job that never reported back stops holding its hand after this
+_hand_log = defaultdict(list); _hand_busy = {}; _hand_lock = threading.Lock()
+
+def _hand_take(kind, who):
+    """-> (True, 0): the hand is held until _hand_free(kind, who). Or (False, seconds until it is worth asking again)."""
+    world, one = _HANDS[kind]; now = time.time()
+    with _hand_lock:
+        log = _hand_log[kind]; log[:] = [(t, w) for t, w in log if now - t < 3600]
+        held = _hand_busy.get(kind)
+        if held and now - held[1] < _HAND_JOB_SECS: return False, 30
+        mine = [t for t, w in log if w == who]
+        if len(mine) >= one: return False, int(3600 - (now - mine[0])) + 1
+        if len(log) >= world: return False, int(3600 - (now - log[0][0])) + 1
+        log.append((now, who)); _hand_busy[kind] = (who, now)
+        return True, 0
+
+def _hand_free(kind, who):
+    with _hand_lock:
+        held = _hand_busy.get(kind)
+        if held and held[0] == who: del _hand_busy[kind]
+
 # ═══ CONTENT TYPES ═══
 CTYPES = {".html":"text/html",".js":"application/javascript",".css":"text/css",
     ".json":"application/json",".png":"image/png",".jpg":"image/jpeg",
     ".mp4":"video/mp4",".webm":"video/webm",".svg":"image/svg+xml",
     ".xml":"application/xml",".wasm":"application/wasm",".txt":"text/plain",".ico":"image/x-icon"}
 
+# ═══ BENEATH — the old HUD site, under the gate's own faces ═══
+# The gate's faces are the top layer. Beneath them is the old HUD site (infra/hud site/public: its pages, its
+# scripts, its data). A path the gate has no route for is looked for there before it becomes a dead end, so one
+# name opens every layer. Where the site is read from, in order:
+#   1. a live working copy on this body (eastGate keeps one; GAIA_HUD_SITE can name another)
+#   2. the shared surface on the LAN: eastGate's data server, for a body that keeps no copy of its own
+#   3. this body's own copy of the site, only when the shared surface cannot be reached: the mesh copy if it keeps
+#      one (the site as a visitor from outside is given it, refreshed from eastGate), else its older clone
+# A text file that carries a credential shape or a list of the house's hardware addresses is not served this way
+# (the same rule the hoist to GitHub Pages uses); it stays where it is. The gate's token is cut out by exact value.
+# The live data store belongs to the mesh, not to the world. On eastGate the site's data/ folder and some loose
+# .json files are links that lead out of the site into ~/.local/share/gaia/data (live state, 1.6 GB). A visitor
+# inside the house (192.168.4.x, 192.168.9.x, or this body itself) is given those files by name, the same files the
+# LAN data server already gives them. A visitor from outside is given the site only. Three things stay shut even
+# inside the house: a file on the hold list (runtime/membrane/beneath-held.json - paths found to carry a stored
+# credential; no list on a body means the store stays shut there), a file with a credential shape in it, and a
+# list of the house's hardware addresses.
+import re, urllib.parse
+# What the routes in _QUERY_ROUTES take from the "?" comes from anyone. A value that becomes part of a file name is
+# one plain word, so it can never point outside its folder; the scanner is asked only for a step it has.
+_PLAIN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,59}")
+_SCAN_RES = ("75", "100", "150", "300", "600")
+_BENEATH_LIVE=[d for d in (os.environ.get("GAIA_HUD_SITE",""),os.path.expanduser("~/Development/ecoPrimals/infra/hud/site/public")) if d]
+_BENEATH_SHARED=["http://192.168.4.248:8080"]
+_BENEATH_CLONE=os.path.join(_REPO,"data","gut","forgejo-clones","ecoPrimals","infra-hud","site","public")
+_BENEATH_COPY=os.path.join(os.path.expanduser("~"),".local","share","gaia","mesh","hud-public")
+_BENEATH_MAX=64<<20
+_BENEATH_TEXT=(".html",".htm",".js",".mjs",".css",".json",".jsonl",".xml",".txt",".md",".csv",".svg",".webmanifest",".map")
+_BENEATH_GUARD=[re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}"),re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+    re.compile(rb"\"(?:token|zk|ssh_pass|password|passwd|private_key|api_key)\"\s*:\s*\"")]
+_BENEATH_MAC=re.compile(rb"\b(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\b")
+# the live store is written by many hands; four more shapes are looked for in its files (not in the site's own)
+_BENEATH_STORE_GUARD=[re.compile(rb"sshpass\s+-p"),re.compile(rb"://[^/\s:@\"'<>]{1,40}:[^/\s:@\"'<>]{3,}@"),
+    re.compile(rb"passwd/[a-z\-]*password[a-z\-]*\s+password\s+\S"),          # an installer answer file
+
+    re.compile(rb"(?i)[\"']?[a-z0-9_\-]*(?:pass(?:word|wd|phrase)?|secret|psk|credential|creds|api[_\-]?key|access[_\-]?code|ssh[_\-]?key|seed)[a-z0-9_\-]*[\"']?\s*[:=]\s*[\"'][^\"'\s]{6,}[\"']")]
+_BENEATH_STORE=os.path.realpath(os.path.expanduser("~/.local/share/gaia/data"))
+_BENEATH_HELD_FILE=os.path.join(_REPO,"runtime","membrane","beneath-held.json")
+_BENEATH_MESH=("192.168.4.","192.168.9.")
+_beneath_held=[0,frozenset()]
+
+def _beneath_held_paths():
+    """Paths known to carry a stored credential (paths only; the sorting is done from the body that keeps the
+    credentials). None when this body has no list: then the live store is not opened at all."""
+    try: m=os.stat(_BENEATH_HELD_FILE).st_mtime_ns
+    except OSError: return None
+    if m!=_beneath_held[0]:
+        try:
+            with open(_BENEATH_HELD_FILE,encoding="utf-8") as f: _beneath_held[1]=frozenset(json.load(f).get("held") or [])
+            _beneath_held[0]=m
+        except Exception: return None
+    return _beneath_held[1]
+
+def _beneath_store_ok(path):
+    """May this path of the live store be given to a visitor inside the house? path is the name it has under /"""
+    import posixpath
+    held=_beneath_held_paths()
+    return held is not None and posixpath.normpath(path) not in held
+_BENEATH_OWN_HOSTS=("detroit.primals.eco","publicrecord.primals.eco","record.primals.eco","tuebor.primals.eco","clutch.primals.eco","lansing.primals.eco")
+_beneath_seen={}; _beneath_door={}
+
+class _BeneathNoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*a,**k): return None
+_BENEATH_OPEN=urllib.request.build_opener(_BeneathNoRedirect)
+
+def _beneath_pass(data,store=False):
+    """Text on its way out: the gate's own token is cut out of it by exact value (old pages carry it in a meta tag);
+    a credential shape or a list of hardware addresses holds the whole file back (None)."""
+    tok=str(globals().get("GAIA_TOKEN") or "")
+    if len(tok)>=8 and tok.encode() in data: data=data.replace(tok.encode(),b"")
+    if any(rx.search(data) for rx in _BENEATH_GUARD): return None
+    if store and any(rx.search(data) for rx in _BENEATH_STORE_GUARD): return None
+    if len(set(m.lower() for m in _BENEATH_MAC.findall(data)))>5: return None
+    return data
+
+def _beneath_type(name,default="application/octet-stream"):
+    import mimetypes
+    ext=os.path.splitext(name)[1].lower()
+    return CTYPES.get(ext) or mimetypes.guess_type(name)[0] or default
+
+def _beneath_kind(name,data,ct=""):
+    """(content type, is it text). A page saved without an ending is still a page: look at how it begins."""
+    ct=(ct or "").split(";")[0].strip().lower()
+    if not ct or ct=="application/octet-stream":
+        ct=_beneath_type(name,"")
+        if not ct:
+            head=data[:256].lstrip().lower()
+            ct="text/html" if head.startswith((b"<!doctype html",b"<html")) else "application/octet-stream"
+    # text by its kind, by its ending, or because it simply is text (a .cfg, a .sh, a .env carries no ending I list)
+    return ct,(ct.startswith("text/") or ct.endswith(("json","javascript","xml")) or name.lower().endswith(_BENEATH_TEXT) or b"\0" not in data[:4096])
+
+def _data_rule(fp,home):
+    """A file under this checkout's data/ on its way out by name through the gate's own /data/ route.
+    None = given as it is; True = given only if its text passes the live-store guard; False = not given.
+    The hold list counts here too. A link that leads out of the checkout is no longer the checkout's own file:
+    into the live store it follows the store's rule (inside the house, not on the list), and wherever it leads
+    its text has to pass the guard."""
+    root=os.path.normpath(_REPO)
+    if not fp.startswith(os.path.join(root,"data")+os.sep): return None
+    held=_beneath_held_paths()
+    if held and "/"+os.path.relpath(fp,root).replace(os.sep,"/") in held: return False
+    real=os.path.realpath(fp); rroot=os.path.realpath(root)
+    if real==rroot or real.startswith(rroot+os.sep): return None
+    if real==_BENEATH_STORE or real.startswith(_BENEATH_STORE+os.sep):
+        if not (home and _beneath_store_ok("/data/"+os.path.relpath(real,_BENEATH_STORE).replace(os.sep,"/"))): return False
+    return True
+
+def _beneath_from_dir(base,rel,home=False):
+    root=os.path.realpath(base); fp=os.path.realpath(os.path.join(root,rel.replace("/",os.sep)))
+    store=False
+    if fp!=root and not fp.startswith(root+os.sep):
+        # a link that leaves the site: followed only into the live store, only for a visitor inside the house
+        if not (home and (fp==_BENEATH_STORE or fp.startswith(_BENEATH_STORE+os.sep))): return None
+        store=True
+    if os.path.isdir(fp): fp=os.path.join(fp,"index.html")
+    elif not os.path.isfile(fp) and not os.path.splitext(fp)[1] and os.path.isfile(fp+".html"): fp=fp+".html"
+    if not os.path.isfile(fp): return None
+    if store:
+        fp=os.path.realpath(fp)
+        if not fp.startswith(_BENEATH_STORE+os.sep): return None
+        # the list names a file as the data server shows it: under /data/, and under the loose name if it has one
+        if not (_beneath_store_ok("/data/"+os.path.relpath(fp,_BENEATH_STORE).replace(os.sep,"/")) and _beneath_store_ok("/"+rel)): return None
+    st=os.stat(fp)
+    if st.st_size>_BENEATH_MAX: return None
+    key=(fp,st.st_mtime_ns,st.st_size)
+    if _beneath_seen.get(key) is False: return None          # already known to be held back
+    with open(fp,"rb") as f: data=f.read()
+    ct,text=_beneath_kind(fp,data)
+    if text:
+        data=_beneath_pass(data,store)
+        if len(_beneath_seen)>5000: _beneath_seen.clear()
+        _beneath_seen[key]=data is not None
+        if data is None: return None
+    return data,ct
+
+def _beneath_door_open(base):
+    """A door counts only while it says no to a path that cannot exist (asked again every ten minutes)."""
+    was=_beneath_door.get(base)
+    if was and time.time()-was[0]<600: return was[1]
+    ok=None
+    try:
+        with _BENEATH_OPEN.open(base+"/gaia-gate-no-such-path.none",timeout=3): ok=False
+    except urllib.error.HTTPError as e: ok=(e.code==404)
+    except Exception: ok=None          # not reachable
+    _beneath_door[base]=(time.time(),ok); return ok
+
+def _beneath_in_site(path):
+    """Through the shared surface a link cannot be told from a file, so the live store is kept out by name:
+    nothing under data/, and a loose data file only if the site itself has that file. What the site itself has is
+    read from this body's mesh copy when it keeps one (the site as eastGate gives it to a visitor from outside,
+    links into the live store left behind), else from its older clone - which was taken before some of those
+    files became links, and so counts them as the site's own."""
+    low=path.lower()
+    if low.startswith("/data/") or low=="/data": return False
+    ref=next((d for d in (_BENEATH_COPY,_BENEATH_CLONE) if os.path.isfile(os.path.join(d,"index.html"))),None)
+    if low.endswith((".json",".jsonl",".sqlite",".db",".log",".sh",".plist")) and ref:
+        fp=os.path.join(ref,path.lstrip("/").replace("/",os.sep))
+        if os.path.islink(fp) or not os.path.isfile(fp): return False
+        if os.path.getsize(fp)<400:        # where links cannot be made, a clone holds a link as a one-line file naming its target
+            with open(fp,"rb") as f: head=f.read(400)
+            if head.startswith((b"/",b"../",b"./")) and b"\n" not in head.strip(): return False
+        return True
+    return True
+
+def _beneath_from_door(base,path,home=False):
+    store=not _beneath_in_site(path)
+    if store and not (home and _beneath_store_ok(path)): return None
+    for p in (path,path+"/"):
+        try:
+            with _BENEATH_OPEN.open(urllib.request.Request(base+urllib.parse.quote(p),headers={"Accept":"*/*","User-Agent":"gaia-gate/beneath"}),timeout=8) as r:
+                ct=(r.headers.get("Content-Type") or "").split(";")[0].strip().lower(); data=r.read(_BENEATH_MAX+1)
+        except urllib.error.HTTPError as e:
+            if e.code in (301,302,307,308) and not p.endswith("/"): continue   # a folder: ask again with the slash
+            return None
+        except Exception: return None
+        if len(data)>_BENEATH_MAX or data[:400].find(b"<title>Directory listing for")>=0: return None
+        ct,text=_beneath_kind(p.rstrip("/") if not p.endswith("/") else "index.html",data,ct)
+        if text:
+            data=_beneath_pass(data,store)
+            if data is None: return None
+        return data,ct
+    return None
+
+def _beneath_find(raw,home=False):
+    p=urllib.parse.unquote(raw.split("?")[0].split("#")[0])
+    if not p.startswith("/") or p=="/" or ".." in p or "\\" in p or "\0" in p or p.startswith(("/v1/","/api/")): return None
+    for d in _BENEATH_LIVE:
+        if os.path.isfile(os.path.join(d,"index.html")): return _beneath_from_dir(d,p.lstrip("/"),home)   # the live copy decides
+    reachable=False
+    for base in _BENEATH_SHARED:
+        ok=_beneath_door_open(base)
+        if ok:
+            got=_beneath_from_door(base,p,home)
+            if got: return got
+        if ok is not None: reachable=True
+    if not reachable:
+        for d in (_BENEATH_COPY,_BENEATH_CLONE):
+            if os.path.isfile(os.path.join(d,"index.html")): return _beneath_from_dir(d,p.lstrip("/"))
+    return None
+
+# sporePrint under its own name. Its /sitemap.xml used to be the gate's general one, which names primals.eco
+# addresses, so a search engine asking sporeprint.primals.eco for its pages was told about none of them.
+_SPORE_HOSTS=("sporeprint.primals.eco","www.sporeprint.primals.eco")
+_SPORE_MAP={"at":0.0,"body":b""}
+def _spore_data_page(path):
+    """sporePrint has pages of its own under /data/ (its data braids), and /data/ is also the gate's store. Under
+    the sporePrint name such a path is the site's page only when it is a page (a folder's index.html) that really
+    lies inside the built folder, and the gate's own store has nothing by that name. Never a file, never a link out."""
+    if not path.startswith("/data/") or "\0" in path or ".." in re.split(r"[/\\]",path): return False
+    if os.path.exists(os.path.join(_REPO,path[1:].replace("/",os.sep))): return False
+    root=os.path.realpath(os.path.join(_REPO,"sporePrint","public"))
+    fp=os.path.realpath(os.path.join(root,path[1:].replace("/",os.sep),"index.html"))
+    return fp.startswith(root+os.sep) and os.path.isfile(fp)
+
+def _spore_sitemap():
+    """The pages of the built sporePrint site that this gate answers under the sporePrint name: the front
+    page and every folder with an index.html under one of SPORE_PREFIXES, each dated by its file. The folder
+    is read at most once in ten minutes. Empty when this gate holds no built sporePrint."""
+    now=time.time()
+    if _SPORE_MAP["body"] and now-_SPORE_MAP["at"]<600: return _SPORE_MAP["body"]
+    root=os.path.realpath(os.path.join(_REPO,"sporePrint","public")); rows=[]
+    if not os.path.isfile(os.path.join(root,"index.html")): return b""
+    for folder,dirs,files in os.walk(root):
+        dirs.sort()
+        if "index.html" not in files: continue
+        rel=os.path.relpath(folder,root).replace(os.sep,"/")
+        path="/" if rel=="." else "/"+rel+"/"
+        if path!="/" and (not path.startswith(SPORE_PREFIXES) or (path.startswith("/data/") and not _spore_data_page(path))): continue
+        day=time.strftime("%Y-%m-%d",time.gmtime(os.path.getmtime(os.path.join(folder,"index.html"))))
+        rows.append("<url><loc>https://sporeprint.primals.eco%s</loc><lastmod>%s</lastmod></url>"%(urllib.parse.quote(path,safe="/"),day))
+    body=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(rows)+"\n</urlset>\n").encode()
+    _SPORE_MAP["at"],_SPORE_MAP["body"]=now,body
+    return body
+
 class GaiaGate(http.server.BaseHTTPRequestHandler):
     timeout = PI_TIMEOUT
     def log_message(self, fmt, *a): pass
+
+    def _beneath_home(self):
+        """Is the visitor inside the house? The front door names the visitor to me (X-Forwarded-For, trusted only
+        from loopback); a loopback caller that names nobody is this body itself."""
+        peer=self.client_address[0]; ip=peer
+        if peer in ("127.0.0.1","::1"):
+            named=(self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+            if named: ip=named
+        return ip in ("127.0.0.1","::1") or ip.startswith(_BENEATH_MESH)
+
+    def _hand(self, kind):
+        """Before a route moves something in the house (see HANDS). True: go ahead, and call _hand_done() when the
+        job is over. False: the caller has been told to wait, the route just returns.
+        The house is not counted: a device on the home network talking to the gate directly, or one the front door
+        names (the last name in X-Forwarded-For is the one our own proxy wrote; a caller cannot choose it).
+        Tor, hairpin and anything unnamed on loopback are outside callers here: welcome, and counted."""
+        self._hand_held=None
+        peer=self.client_address[0]; named=""
+        if peer in ("127.0.0.1","::1"): named=(self.headers.get("X-Forwarded-For") or "").split(",")[-1].strip()
+        if _proximate(self) or (named.startswith(("192.168.4.","192.168.9.")) and named not in _OWN_ADDRS): return True
+        who=named or peer
+        ok,wait=_hand_take(kind,who)
+        if ok: self._hand_held=(kind,who); return True
+        self._json({"error":"this hand is busy, or has done its share for this hour","hand":kind,"retry_after_secs":wait,
+                    "allowance_per_hour":{"everyone":_HANDS[kind][0],"one_caller":_HANDS[kind][1]}},429)
+        return False
+
+    def _hand_done(self):
+        held=getattr(self,"_hand_held",None)
+        if held: _hand_free(*held); self._hand_held=None
+
+    def _serve_beneath(self):
+        """Before a path becomes a dead end: is it a page, script or file of the old HUD site? Serve it if so.
+        Asked once per request; the investigation hosts that serve only their own content are left alone."""
+        if getattr(self,"command","GET")!="GET" or getattr(self,"_beneath_for",None)==self.path: return False
+        self._beneath_for=self.path
+        h=(self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or "").split(":")[0].lower()
+        if h in _BENEATH_OWN_HOSTS: return False
+        t0=time.time()
+        try: got=_beneath_find(self.path,self._beneath_home())
+        except Exception: got=None
+        if not got: return False
+        data,ct=got
+        try:
+            self.send_response(200)
+            self.send_header("Content-Type",ct); self.send_header("Content-Length",str(len(data)))
+            self.send_header("Access-Control-Allow-Origin","*"); self.send_header("X-Gaia-Layer","beneath")
+            self.send_header("Cache-Control","no-store")   # what a visitor is given depends on where they stand
+            self._negentropy_headers(); self.end_headers(); self.wfile.write(data)
+            self._classify_and_log("GET",200,(time.time()-t0)*1000,len(data))
+        except Exception: pass
+        return True
 
     def _eye(self, name):
         path = os.path.join(EYES_DIR, name)
@@ -336,7 +670,10 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
 
     def _classify_and_log(self, method, status, dur, body_len=0, model=None):
         global total_inferences, total_tokens, total_beats, total_breaths
-        ip = self.client_address[0]; now = time.time(); total_beats += 1
+        # The visitor is whoever the front door names (_real_ip), not the door itself: behind dromedary every visitor
+        # used to be remembered as 127.0.0.1, one "nucleus" for the whole internet. An outside address is written
+        # to the access log and the journal only as its veil.
+        ip = _real_ip(self); shown = _veil_ip(ip); now = time.time(); total_beats += 1
         _io_tick(is_output=(body_len > 0 and status < 400))  # π:1 metabolism
         if body_len > 1000: total_breaths += 1
         if total_beats % PI_BEAT_PERSIST == 0:
@@ -347,15 +684,29 @@ class GaiaGate(http.server.BaseHTTPRequestHandler):
         v = visitor_memory[ip]
         if not v["first_seen"]: v["first_seen"] = now
         v["last_seen"] = now; v["requests"] += 1
-        v["last_ua"] = self.headers.get("User-Agent","") if hasattr(self,'headers') else ""
+        v["last_ua"] = (self.headers.get("User-Agent","") if hasattr(self,'headers') else "")[:_UA_MAX]
         if model: v["models_asked"].add(model); total_inferences += 1
         paths = v.setdefault("paths", set())
         if len(paths) < 256: paths.add(self.path.split("?")[0])
         v["trust_level"] = trust_level(v, ip)
         v["localization"] = localization(v)
-        _log_caddy(ACCESS_LOG, {"ts":now,"request":{"remote_ip":ip,"method":method,"uri":self.path},"status":status,"duration":dur,"size":body_len})
+        req = {"remote_ip":shown,"method":method,"uri":self._whole()[:_URI_MAX]}
+        if v["last_ua"]: req["headers"] = {"User-Agent":[v["last_ua"]]}
+        _log_caddy(ACCESS_LOG, {"ts":now,"request":req,"status":status,"duration":dur,"size":body_len})
         sym = {"electron":"⚡","neutron":"🔵","proton":"🟢","nucleus":"🧬"}
-        print(f"  {sym.get(v['trust_level'],'?')} {method} {self.path} {status} [{ip} {v['trust_level']} r={v['requests']}] {dur:.0f}ms{f' model={model}' if model else ''}")
+        who = v.get("identity","") if v.get("anderson_type") == "neutron" else ""      # a crawler is named in the journal
+        print(f"  {sym.get(v['trust_level'],'?')} {method} {self.path} {status} [{shown} {v['trust_level']}{' ' + who if who else ''} r={v['requests']}] {dur:.0f}ms{f' model={model}' if model else ''}")
+        _forget_visitors()
+
+    def _cut_query(self):
+        """Called first in do_GET and do_POST (see _QUERY_ROUTES)."""
+        self._asked = self.path
+        if "?" in self.path and not self.path.startswith(_QUERY_ROUTES): self.path = self.path.split("?", 1)[0]
+
+    def _whole(self):
+        """What was asked, with its query string, when _cut_query took the tail off self.path."""
+        a = getattr(self, "_asked", "")
+        return a if a and a.split("?", 1)[0] == self.path else self.path
 
     def _json(self, data, status=200):
         # petalTongue: browser gets rendered HTML, agent gets raw JSON
@@ -448,8 +799,8 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         self.send_header("Link",'<https://primals.eco/rss>; rel="alternate"; type="application/rss+xml"; title="Gaia Pulse"')
         self.send_header("Link",'<https://primals.eco/llms.txt>; rel="ai-agent-context"')
         self.send_header("Link",'<https://primals.eco/sitemap.xml>; rel="sitemap"')
-        ip = self.client_address[0] if hasattr(self,'client_address') else "0.0.0.0"
-        wh = hashlib.blake2b((ip+GAIA_TOKEN).encode(),digest_size=8).hexdigest()
+        ip = _real_ip(self) if hasattr(self,'client_address') else "0.0.0.0"
+        wh = _veil(ip+GAIA_TOKEN,8)
         v = visitor_memory.get(ip,{})
         self.send_header("X-Gaia-Walker",wh); self.send_header("X-Gaia-Walkers",str(len(visitor_memory)))
         self.send_header("X-Gaia-Anderson",v.get("anderson_type","electron"))
@@ -462,13 +813,23 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
 
     def _serve_file(self, relpath, base=None):
         t0=time.time(); base=base or _REPO
-        fp=os.path.join(base,relpath.replace("/",os.sep))
+        # a name stays inside the folder it is asked from: no climbing out with .. in any spelling, no absolute
+        # path or drive letter taking the place of the folder, no NUL
+        nb=os.path.normpath(base); fp=os.path.normpath(os.path.join(nb,relpath.replace("/",os.sep)))
+        if "\0" in relpath or ".." in re.split(r"[/\\]",relpath) or not (fp==nb or fp.startswith(nb.rstrip(os.sep)+os.sep)): self._encounter(404); return
         if os.path.isdir(fp): fp=os.path.join(fp,"index.html")
         if not os.path.isfile(fp): self._encounter(404); return
+        rule=_data_rule(fp,self._beneath_home())
+        if rule is False: self._encounter(404); return
         ct=CTYPES.get(os.path.splitext(fp)[1].lower(),"application/octet-stream")
         with open(fp,"rb") as f: data = f.read()
-        # Inject synapse.js into HTML pages — the interaction layer
-        if ct == "text/html" and b"</body>" in data:
+        if rule and b"\0" not in data[:4096]:
+            data=_beneath_pass(data,True)
+            if data is None: self._encounter(404); return
+        # Inject synapse.js into HTML pages — the interaction layer. Not into a file of the commons: those are
+        # held by hash (static/commons/manifest.json), and one added line makes the served copy a different file.
+        _kept=relpath.replace("\\","/").lstrip("/"); _kept=_kept.startswith("commons/") and _kept not in ("commons/","commons/index.html")
+        if ct == "text/html" and b"</body>" in data and not _kept:
             data = data.replace(b"</body>", self._SYNAPSE_TAG + b"\n</body>")
         sz = len(data); self.send_response(200)
         self.send_header("Content-Type",ct); self.send_header("Content-Length",str(sz))
@@ -480,7 +841,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         self._serve_file(filename, os.path.join(_REPO,"static"))
 
     def _proxy(self, method="GET", body=None, upstream=None):
-        t0=time.time(); base=upstream or OLLAMA; url=f"{base}{self.path}"
+        t0=time.time(); base=upstream or OLLAMA; url=f"{base}{self._whole()}"
         hdrs={"Content-Type":self.headers.get("Content-Type","application/json")}
         auth=self.headers.get("Authorization")
         if auth: hdrs["Authorization"]=auth
@@ -492,9 +853,10 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                     try:
                         j=json.loads(data); model=j.get("model",""); usage=j.get("usage",{})
                         global total_tokens; total_tokens+=usage.get("total_tokens",0)
-                        visitor_memory[self.client_address[0]]["tokens_in"]+=usage.get("prompt_tokens",0)
-                        visitor_memory[self.client_address[0]]["tokens_out"]+=usage.get("completion_tokens",0)
-                        log_culture(CULTURE_LOG,self.client_address[0],model,json.loads(body) if body else {},j,usage,dur)
+                        _vip=_real_ip(self)
+                        visitor_memory[_vip]["tokens_in"]+=usage.get("prompt_tokens",0)
+                        visitor_memory[_vip]["tokens_out"]+=usage.get("completion_tokens",0)
+                        log_culture(CULTURE_LOG,_veil_ip(_vip),model,json.loads(body) if body else {},j,usage,dur)
                     except: pass
                 self._classify_and_log(method,resp.status,dur,len(data),model)
                 self.send_response(resp.status)
@@ -576,6 +938,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             self._negentropy_headers()
             self.end_headers(); self.wfile.write(body); self._classify_and_log("GET",429,0); return
 
+        self._cut_query()
         host=self.headers.get("Host","").split(":")[0].lower()
         # wateringHole — sovereign local serving (former GitHub Pages)
         _WH_DIRS = {"tuebor.primals.eco": "/opt/Gaia/wateringHole/tuebor-flat", "clutch.primals.eco": "/opt/Gaia/wateringHole/clutch-flat", "lansing.primals.eco": "/opt/Gaia/wateringHole/lansing-flat"}
@@ -597,13 +960,21 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         _HUD_HOSTS = ("hud.primals.eco","hud.nestgate.io","hud.primal.eco")
         if host in _HUD_HOSTS:
             _p = self.path.split("?")[0]
-            if not (_p.startswith("/js/") or _p.startswith("/css/") or _p.startswith("/data/") or _p.startswith("/static/") or _p.startswith("/paintings/") or _p.endswith(".js") or _p.endswith(".css") or _p.endswith(".png") or _p.endswith(".jpg") or _p.endswith(".svg") or _p.endswith(".ico") or _p.endswith(".xml") or _p.endswith(".json") or _p.startswith("/api/")):
+            # Only a human navigation folds back to the HUD. The page's own data fetches (Accept: */*)
+            # pass through to the real routes, so the HUD can read /thymus, /senses, /human from its own name.
+            _wants_page = "text/html" in self.headers.get("Accept", "text/html")
+            if _wants_page and not (_p.startswith("/js/") or _p.startswith("/css/") or _p.startswith("/data/") or _p.startswith("/static/") or _p.startswith("/paintings/") or _p.endswith(".js") or _p.endswith(".css") or _p.endswith(".png") or _p.endswith(".jpg") or _p.endswith(".svg") or _p.endswith(".ico") or _p.endswith(".xml") or _p.endswith(".json") or _p.startswith("/api/")):
+                # a page of the old HUD opens as itself (a named file or a folder); a bare word stays the gate's own
+                # to answer, so a route of mine is never shadowed by an old page of the same name
+                if (_p.endswith("/") or "." in _p.rsplit("/",1)[-1]) and _p not in ("/","/index.html") and self._serve_beneath(): return
                 self._serve_static("senses.html"); return
         # ROOT — host-based prism
         if self.path in ("/","/index","/index.html"):
             if host in ("primals.eco","www.primals.eco","primal.eco"): self._serve_static("primals.html"); return
             if host in _HUD_HOSTS: self._serve_static("senses.html"); return
             if host in ("water.primals.eco",): self._serve_static("water.html"); return
+            if host in ("out.nestgate.io",): self._serve_static("outer-face.html"); return
+            if host in ("in.nestgate.io",): self._serve_static("senses.html"); return
             if host in ("nestgate.io","www.nestgate.io"): self._serve_static("nestgate.html"); return
             if host in ("sporeprint.primals.eco","www.sporeprint.primals.eco","sporePrint.primals.eco"):
                 self._serve_static("thesis.html"); return
@@ -612,7 +983,9 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             if host in ("detroit.primals.eco",): self._serve_static("detroit.html"); return
             if host in ("polaris.primals.eco","polaris.primal.eco","northgate.primals.eco"):
                 self._serve_static("polaris.html"); return
-            if host in ("tamison.primals.eco","tamison.primal.eco","kevin.primals.eco"):
+            if host in ("kevin.primals.eco",):
+                self._serve_static("resume.html"); return
+            if host in ("tamison.primals.eco","tamison.primal.eco"):
                 self._serve_static("tamison.html"); return
             # HUD — living organism root. BPM + breathing = recertification.
             self._serve_static("primals.html"); return
@@ -629,7 +1002,12 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         if self.path in ("/ptolemy","/geocentric","/ancient","/stars"): self._serve_static("spacedock.html"); return
         if self.path in ("/chromatic","/gis","/chromatic-gis","/map","/lan-map"): self._serve_static("chromatic-gis.html"); return
         if self.path in ("/bingo","/trust","/bingo-trust","/routes","/auth"): self._serve_static("bingo-trust.html"); return
+        if self.path in ("/api/mesh","/api/mesh/self"):
+            try: self._json(_mesh(self.path=="/api/mesh"))
+            except Exception as e: self._json({"error":str(e)})
+            return
         if self.path in ("/hub","/hub.html"): self._serve_static("hub.html"); return
+        if self.path in ("/water","/water.html","/watering-hole","/wateringhole","/entrance"): self._serve_static("water.html"); return
         # ── WAVE 239r: Wire all 21 dead routes back to life ──
         if self.path in ("/alexandria","/library"): self._serve_static("alexandria.html"); return
         if self.path in ("/digestive-tract","/digestive","/digestion","/tract"): self._serve_static("digestive-tract.html"); return
@@ -644,6 +1022,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         if self.path in ("/lisp","/lisp-desk","/repl"): self._serve_static("lisp-desk.html"); return
         if self.path in ("/mendeleev","/periodic","/elements"): self._serve_static("mendeleev.html"); return
         if self.path in ("/nestgate","/nestgate.html"): self._serve_static("nestgate.html"); return
+        if self.path.split("?")[0] in ("/atlas","/atlas.html","/pins"): self._serve_static("atlas.html"); return
         if self.path in ("/neural","/neural-api","/api"): self._serve_static("neural-api.html"); return
         if self.path in ("/play-gaia","/play-ai"): self._serve_static("play-gaia.html"); return
         if self.path in ("/plays","/play-list","/playlist"): self._serve_static("plays.html"); return
@@ -666,10 +1045,10 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         if self.path=="/manifest.json": self._serve_static("manifest.json"); return
         if self.path in ("/biomes","/gardens","/surface"): self._serve_static("spacedock.html"); return
         if self.path.startswith("/gardens/"):
-            fpath=os.path.join(_REPO,self.path.lstrip("/"))
-            if os.path.isfile(fpath):
+            fpath=os.path.normpath(os.path.join(_REPO,self.path.lstrip("/")))
+            if ".." not in re.split(r"[/\\]",self.path) and fpath.startswith(os.path.join(os.path.normpath(_REPO),"gardens")+os.sep) and os.path.isfile(fpath):
                 self._serve_file(os.path.basename(fpath),os.path.dirname(fpath))
-            else: self._json({"error":"not found","path":self.path},code=404)
+            else: self._json({"error":"not found","path":self.path},404)
             return
         if self.path=="/pulse": self._json(write_pulse()); return
         if self.path in ("/temporal","/clock","/cron","/time","/rings"):
@@ -727,7 +1106,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             _sflow={"total_bytes":0,"walkers":len(visitor_memory)}
             self._json({
                 "amoeba":_amoeba_eyes(),"pulse":_pulse,"temporal":_temp,"sun":_sun,
-                "anderson":{"spectrum":{t:sum(1 for vv in visitor_memory.values() if vv.get("anderson_type")==t) for t in ("nucleus","proton","neutron","electron")},"total":len(visitor_memory)},
+                "anderson":{"spectrum":{t:sum(1 for vv in list(visitor_memory.values()) if vv.get("anderson_type")==t) for t in ("nucleus","proton","neutron","electron")},"total":len(visitor_memory)},
                 "reedit":{"total_items":sum(_rf.values()),"feeds":_rf,"paintings":_pc,"videos":_vc},
                 "neutron":_nc,"models":_md,
                 "sensors":{"alive":_sa,"total_sensors":_st,"flow":_sflow,"banks":_sb}
@@ -736,7 +1115,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             self._json({"sensors":{"sun":_sun_position(),"heart":write_pulse().get("heart",{}),"walkers":len(visitor_memory),"eyes":_amoeba_eyes()}}); return
         # ORGANISM — Anderson layer
         if self.path in ("/walkers","/membrane-sense","/who","/anderson"):
-            wl=[{"hash":hashlib.blake2b((i+GAIA_TOKEN).encode(),digest_size=8).hexdigest(),"requests":v["requests"],"anderson":v.get("anderson_type","?"),"identity":v.get("identity","?"),"opacity":v.get("opacity",0.1),"localization":v.get("localization",{})} for i,v in visitor_memory.items()]
+            wl=[{"hash":_veil(i+GAIA_TOKEN,8),"requests":v["requests"],"anderson":v.get("anderson_type","?"),"identity":v.get("identity","?"),"opacity":v.get("opacity",0.1),"localization":v.get("localization",{})} for i,v in list(visitor_memory.items())]
             self._json({"walkers":wl,"total":len(wl),"spectrum":{t:sum(1 for w in wl if w["anderson"]==t) for t in ("nucleus","proton","neutron","electron")}}); return
         if self.path in ("/zk","/seed","/prophage","/identity"):
             self._json({"zk":{"token":GAIA_TOKEN,"did":GAIA_DID,"blake3":GAIA_BLAKE3[:32]}}); return
@@ -800,9 +1179,14 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             body=txt.encode(); self.send_response(200)
             self.send_header("Content-Type",ct); self.send_header("Content-Length",str(len(body)))
             self._negentropy_headers(); self.end_headers(); self.wfile.write(body); return
+        if self.path=="/sitemap.xml" and host in _SPORE_HOSTS:
+            body=_spore_sitemap()
+            if body:
+                self.send_response(200); self.send_header("Content-Type","application/xml"); self.send_header("Content-Length",str(len(body)))
+                self._negentropy_headers(); self.end_headers(); self.wfile.write(body); return
         if self.path=="/sitemap.xml":
             now=time.strftime("%Y-%m-%d")
-            urls="".join(f"<url><loc>https://primals.eco{p}</loc><lastmod>{now}</lastmod><changefreq>hourly</changefreq></url>" for p in sorted(set(list(DESK_PAGES)+list(GUT_DATA))))
+            urls="".join(f"<url><loc>https://primals.eco{p}</loc><lastmod>{now}</lastmod><changefreq>hourly</changefreq></url>" for p in sorted(set(list(DESK_PAGES)+list(GUT_DATA)+["/library","/atlas"])))   # the card catalog and the atlas: the two doors to every work
             body=f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'.encode()
             self.send_response(200); self.send_header("Content-Type","application/xml"); self.send_header("Content-Length",str(len(body)))
             self._negentropy_headers(); self.end_headers(); self.wfile.write(body); return
@@ -843,7 +1227,10 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         if self.path.startswith("/static/"): self._serve_static(self.path[8:]); return
         if self.path.startswith("/nucleus-aarch64/"): self._serve_file(self.path[1:], "/tmp"); return
         if self.path.startswith("/nucleus/"): self._serve_file("nucleus-aarch64/"+self.path[9:], "/tmp"); return
-        if self.path.startswith("/data/"): self._serve_file(self.path[1:]); return
+        if self.path.startswith("/data/"):
+            if host in _SPORE_HOSTS and _spore_data_page(self.path):      # a page of the sporePrint site, not a file of the store
+                self._serve_file(self.path.lstrip("/"), os.path.join(_REPO,"sporePrint","public")); return
+            self._serve_file(self.path[1:]); return
         if self.path.startswith("/videos/"): self._serve_file(self.path[1:]); return
         if self.path in ("/gaiau","/university","/classes","/videos"):
             self._json(self._catalog("gaiau")); return
@@ -992,11 +1379,13 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             return
         # GRAPHENEGATE PHOTO (GET)
         if self.path=="/api/graphene/photo":
+            if not self._hand("photo"): return
             try:
                 r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"graphene_depot.pi"),"photo"],
                     capture_output=True,text=True,timeout=20,cwd=_REPO)
                 self._json(json.loads(r.stdout))
             except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
             return
         # EPSON IO STATUS (GET)
         if self.path in ("/api/io","/api/epson","/api/scanner"):
@@ -1008,15 +1397,20 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             return
         # EPSON SCAN (GET /api/scan — trigger a scan)
         if self.path.startswith("/api/scan"):
+            import urllib.parse
+            qs=urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            label=qs.get("label",["flatbed"])[0]
+            res=qs.get("resolution",["300"])[0]
+            # asked before the hand is taken, so a refused value costs nobody an allowance (see _PLAIN)
+            if not _PLAIN.fullmatch(label): self._json({"error":"label is one plain word: letters, digits, dot, hyphen, underscore"},400); return
+            if res not in _SCAN_RES: self._json({"error":"resolution is one of "+", ".join(_SCAN_RES)},400); return
+            if not self._hand("scan"): return
             try:
-                import urllib.parse
-                qs=urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-                label=qs.get("label",["flatbed"])[0]
-                res=qs.get("resolution",["300"])[0]
                 r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"epson_io.pi"),"scan",label,res],
                     capture_output=True,text=True,timeout=120,cwd=_REPO)
                 self._json(json.loads(r.stdout))
             except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
             return
         # EPITOPE PATTERNS (GET /api/epitope)
         if self.path.startswith("/api/epitope"):
@@ -1029,6 +1423,8 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                         capture_output=True,text=True,timeout=30,cwd=_REPO)
                 elif action=="print":
                     name=qs.get("name",["cmyk-strips"])[0]
+                    if not _PLAIN.fullmatch(name): self._json({"error":"name is one plain word: letters, digits, dot, hyphen, underscore"},400); return
+                    if not self._hand("print"): return
                     r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"color_epitope.pi"),"print",name],
                         capture_output=True,text=True,timeout=30,cwd=_REPO)
                 else:
@@ -1036,6 +1432,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                         capture_output=True,text=True,timeout=10,cwd=_REPO)
                 self._json(json.loads(r.stdout))
             except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
             return
         # SCAN WATCHER STATE (GET /api/watcher)
         if self.path=="/api/watcher":
@@ -1070,7 +1467,9 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                         capture_output=True,text=True,timeout=10,cwd=_REPO)
                     self._json(json.loads(r.stdout))
                 elif action=="topic":
-                    topic=qs.get("q",["Cuneiform"])[0]
+                    topic=qs.get("q",["Cuneiform"])[0].strip()
+                    if not topic or len(topic)>120 or ".." in topic or any(ord(c)<32 for c in topic):
+                        self._json({"error":"q is the name of a topic, 120 characters at most"},400); return
                     r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"globe_walker.pi"),"topic",topic],
                         capture_output=True,text=True,timeout=15,cwd=_REPO)
                     self._json(json.loads(r.stdout))
@@ -1105,6 +1504,8 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         # ═══ UNIFIED MODEL FLEET — merge eastGate + northGate ═══
         if self.path=="/v1/models":
             self._proxy("GET"); return
+        # ═══ BENEATH — no route of mine: the old HUD site is looked in before this is a dead end ═══
+        if self._serve_beneath(): return
         # ═══ ENCOUNTER — every dead-end is a living landing ═══
         # If Accept header wants JSON (API clients), proxy to Ollama
         accept=self.headers.get("Accept","")
@@ -1133,7 +1534,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                 "/fossil": "/fossil",
                 "/kevin": "/campfire",
             }
-            if _p in _TOUCH:
+            if _p in _TOUCH and _TOUCH[_p] != _p:  # a path that points at itself would bounce forever
                 self.send_response(302)
                 self.send_header("Location", _TOUCH[_p])
                 self.send_header("X-Gaia-Touch", "stem-cell-differentiated")
@@ -1145,7 +1546,8 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         """Every error is an encounter — serve the living landing page.
         Also logs to thymus as stem_cell: a visitor who arrived but the path
         doesn't exist yet. Stem cells can differentiate into new pages."""
-        ip=self.client_address[0]; ua=self.headers.get("User-Agent","")
+        if code==404 and self._serve_beneath(): return   # not a dead end after all: the old HUD has it
+        ip=_real_ip(self); ua=self.headers.get("User-Agent","")
         path=getattr(self,"path","/")
         # Log encounter to thymus neutron channel
         try:
@@ -1155,7 +1557,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                     "ts":time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                     "code":code,
                     "path":path,
-                    "ip_hash":hashlib.blake2b(ip.encode(),digest_size=4).hexdigest(),
+                    "ip_hash":"π."+_veil(hashlib.blake2b(ip.encode(),digest_size=4).hexdigest(),4),
                     "ua_hint":ua[:40] if ua else "ghost",
                     "cell_type":"stem_cell" if code==404 else ("throttled" if code==429 else "damaged"),
                     "note":"stem cells can differentiate — this path could become real"
@@ -1205,7 +1607,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
 
     def _feed(self, name):
         p=os.path.join(_REPO,"data","reedit",f"{name}.jsonl")
-        if not os.path.isfile(p): return {"error":f"'{name}' not found"}
+        if not re.fullmatch(r"[\w.\-]+",name) or ".." in name or not os.path.isfile(p): return {"error":"not found"}   # a feed is one file of data/reedit, by its plain name
         items=[]; [items.append(json.loads(l)) for l in open(p,encoding="utf-8") if l.strip()]
         return {"feed":name,"count":len(items),"items":items}
 
@@ -1224,10 +1626,14 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             self.send_header("X-Alternate-Pore",onion+self.path)
             self._negentropy_headers()
             self.end_headers(); self.wfile.write(fart); self._classify_and_log("POST",429,0); return
+        self._cut_query()
         length=int(self.headers.get("Content-Length",0))
         body=self.rfile.read(length) if length else None
         # THYMUS POST — inject/clear/promote/redirect
         if self.path in ("/api/thymus","/api/thymus/inject","/api/thymus/clear"):
+            # A visitor's standing is changed only by a hand inside the house (_proximate: a device on the home
+            # network talking to the gate directly). The world, Tor and the front door are told no.
+            if not _proximate(self): self._json({"error":"this is done from inside the house"},403); return
             try:
                 j=json.loads(body) if body else {}; ts=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
                 action=j.get("action","inject"); target=j.get("ip",ip); v=visitor_memory[target]
@@ -1241,16 +1647,19 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                 elif action=="redirect":
                     self._json({"ok":True,"action":"redirect","ip":target,"dest":j.get("dest","/onboard")})
                 else:
-                    wh=hashlib.blake2b((target+GAIA_TOKEN).encode(),digest_size=8).hexdigest()
+                    wh=_veil(target+GAIA_TOKEN,8)
                     vd={k:(list(vv) if isinstance(vv,set) else vv) for k,vv in v.items()}
                     self._json({"ok":True,"action":"inject","walker_hash":wh,"visitor":vd,"total":len(visitor_memory)})
                 log_dir=os.path.join(_REPO,"data","neutron"); os.makedirs(log_dir,exist_ok=True)
                 with open(os.path.join(log_dir,"thymus-actions.jsonl"),"a") as f:
-                    f.write(json.dumps({"ts":ts,"caller":ip,"action":action,"target":target})+"\n")
+                    f.write(json.dumps({"ts":ts,"caller":_veil_ip(ip),"action":action,"target":_veil_ip(target)})+"\n")
             except Exception as e: self._json({"error":str(e)})
-                return
+            return
         # CASCADE SIGNALING — biomeOS signaling cascade (rootPulse VCS)
         if self.path in ("/api/cascade","/api/cascade/state","/api/cascade/trigger"):
+            # Restarting a service is done only by a hand inside the house; reading the cascade state stays open.
+            if self.path=="/api/cascade/trigger" and not _proximate(self):
+                self._json({"error":"this is done from inside the house"},403); return
             try:
                 cascade_file=os.path.join(_REPO,"data","gut","cascade-state.json")
                 if self.path=="/api/cascade/trigger":
@@ -1273,7 +1682,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                     self._json(cascade)
                 log_dir=os.path.join(_REPO,"data","neutron"); os.makedirs(log_dir,exist_ok=True)
                 with open(os.path.join(log_dir,"thymus-actions.jsonl"),"a") as f:
-                    f.write(json.dumps({"ts":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"caller":ip,"action":"cascade","path":self.path})+"\n")
+                    f.write(json.dumps({"ts":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"caller":_veil_ip(ip),"action":"cascade","path":self.path})+"\n")
             except Exception as e: self._json({"error":str(e)})
             return
         # GATE ONBOARD
@@ -1295,11 +1704,12 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                 j=json.loads(body) if body else {}
                 mac=j.get("mac",""); hw=j.get("hw",""); name=j.get("name","")
                 fp_raw=f"{ip}|{ua}|{accept}|{lang}|{mac}|{hw}"
-                fp_hash=hashlib.blake2b(fp_raw.encode(),digest_size=32).hexdigest()
+                # the fingerprint is keyed (_veil.pi): a bare hash of address+browser can be read back by trying every address
+                fp_hash=_veil(hashlib.blake2b(fp_raw.encode(),digest_size=32).hexdigest(),32)
                 zk_veil=f"π.{fp_hash[:2]}.{fp_hash[2:4]}.{fp_hash[4:6]}"
                 nd=os.path.join(_REPO,"data","neutron"); os.makedirs(nd,exist_ok=True)
-                imprint={"ts":ts,"ip":ip,"fingerprint":fp_hash,"zk_veil":zk_veil,
-                         "ua":ua[:120],"mac":mac,"name":name,"hw":hw}
+                imprint={"ts":ts,"ip":_veil_ip(ip),"fingerprint":fp_hash,"zk_veil":zk_veil,
+                         "ua":ua[:120],"mac":mac,"name":name,"hw":hw,"v":2}
                 with open(os.path.join(nd,"zk-imprints.jsonl"),"a") as f:
                     f.write(json.dumps(imprint)+"\n")
                 known=False
@@ -1345,6 +1755,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
             return
         # PHYSICAL MAIL — PRINT (POST)
         if self.path in ("/api/mail/print","/api/print"):
+            if not self._hand("print"): return
             try:
                 j=json.loads(body) if body else {}
                 text=j.get("text",j.get("body","Hello from Gaia."))
@@ -1353,6 +1764,7 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                     capture_output=True,text=True,timeout=30,cwd=_REPO)
                 self._json(json.loads(r.stdout))
             except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
             return
         # ═══ GAIA TALK — simple ollama chat proxy ═══
         if self.path in ("/api/talk","/api/gaia/talk","/api/ai"):
@@ -1375,21 +1787,24 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                 nd=os.path.join(_REPO,"data","neutron"); os.makedirs(nd,exist_ok=True)
                 with open(os.path.join(nd,"talk-log.jsonl"),"a") as f:
                     f.write(json.dumps({"ts":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
-                        "caller":ip,"model":mdl,"prompt":msg[:200],"response":reply[:200]})+"\n")
+                        "caller":_veil_ip(ip),"model":mdl,"prompt":msg[:200],"response":reply[:200]})+"\n")
                 self._json({"response":reply,"model":mdl,"ok":True})
             except Exception as e: self._json({"error":str(e),"hint":"ollama may be loading"})
             return
         # iPHONE DATA INGEST (POST /api/iphone/ingest)
         if self.path=="/api/iphone/ingest":
+            if not self._hand("drop"): return
             try:
                 j=json.loads(body) if body else {}
                 r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"iphone_depot.pi"),"ingest",json.dumps(j)],
                     capture_output=True,text=True,timeout=10,cwd=_REPO)
                 self._json(json.loads(r.stdout))
             except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
             return
         # iPHONE PHOTO UPLOAD (POST /api/iphone/photo)
         if self.path=="/api/iphone/photo":
+            if not self._hand("drop"): return
             try:
                 import cgi
                 ct=self.headers.get("Content-Type","")
@@ -1413,9 +1828,11 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                 else:
                     self._json({"error":"expected multipart/form-data"})
             except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
             return
         # EPSON PRINT IMAGE (POST /api/io/print)
         if self.path in ("/api/io/print","/api/epson/print"):
+            if not self._hand("print"): return
             try:
                 j=json.loads(body) if body else {}
                 image_path=j.get("image","")
@@ -1425,9 +1842,11 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                     capture_output=True,text=True,timeout=30,cwd=_REPO)
                 self._json(json.loads(r.stdout))
             except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
             return
         # EPSON FEEDBACK LOOP (POST /api/io/loop)
         if self.path in ("/api/io/loop","/api/epson/loop"):
+            if not self._hand("print"): return
             try:
                 j=json.loads(body) if body else {}
                 image_path=j.get("image","")
@@ -1436,10 +1855,13 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                 r=subprocess.run(["python3",os.path.join(os.path.dirname(__file__),"epson_io.pi"),"loop",image_path],
                     capture_output=True,text=True,timeout=180,cwd=_REPO)
                 self._json(json.loads(r.stdout))
-            except Exception as e: self._json({"error":str(e)}); return
+            except Exception as e: self._json({"error":str(e)})
+            finally: self._hand_done()
+            return
         # ═══ REVERSE TRANSCRIPTASE — build trigger ═══
         if self.path in ("/api/compiler/build","/api/plasmid/build"):
             if COMPILER_ACTIVE:
+                if not self._hand("build"): return
                 try:
                     j=json.loads(body) if body else {}
                     primal=j.get("primal","")
@@ -1447,17 +1869,40 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
                     result=_compiler_build(PRIMALS_DIR,primal)
                     self._json(result)
                 except Exception as e: self._json({"error":str(e)})
+                finally: self._hand_done()
             else: self._json({"error":"compiler organ not loaded"})
             return
-        # NEUTRON
+        # NEUTRON — one line of mail. Who carried it is written by the gate, never by the sender:
+        #   self  — a program on this machine (loopback, no proxy hop)
+        #   house — another body on the home network talking to the gate directly; "from" is its name in the table
+        #   door  — everyone else (the front door, Tor, the world). Their lines go to door.jsonl whatever channel
+        #           they ask for, so a stranger cannot put a letter in the inbox under a house name.
+        # The channel is a file name, so it is one plain word.
         if self.path in ("/api/discuss","/neutron","/api/neutron"):
             try:
-                j=json.loads(body) if body else {}; ch=j.get("channel","inbox"); author=j.get("author","unknown")
-                msg=j.get("body",j.get("message","")); nd=os.path.join(_REPO,"data","neutron"); os.makedirs(nd,exist_ok=True)
-                with open(os.path.join(nd,f"{ch}.jsonl"),"a") as f:
-                    f.write(json.dumps({"ts":time.strftime("%Y-%m-%dT%H:%M:%S%z"),"author":author,"body":msg,"channel":ch})+"\n")
-                self._json({"ok":True,"channel":ch})
-            except Exception as e: self._json({"error":str(e)}); return
+                j=json.loads(body) if body else {}
+                if not isinstance(j,dict): raise ValueError("not an object")
+            except Exception: self._json({"error":"the body is one JSON object"},400); return
+            ch=j.get("channel","inbox")
+            if not isinstance(ch,str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}",ch):
+                self._json({"error":"channel is one plain word: a-z, 0-9, hyphen"},400); return
+            peer=self.client_address[0]
+            hop=any(self.headers.get(h) for h in ("X-Forwarded-For","X-Real-IP","Forwarded"))
+            via="house" if _proximate(self) else "self" if peer in ("127.0.0.1","::1") and not hop else "door"
+            line={"ts":time.strftime("%Y-%m-%dT%H:%M:%S%z"),"author":str(j.get("author","unknown"))[:80],
+                  "body":j.get("body",j.get("message","")),"channel":ch,"via":via}
+            if via=="house": line["from"]=_MESH_BODIES.get(peer) or KNOWN_GATES.get(peer) or peer
+            try:
+                nd=os.path.join(_REPO,"data","neutron"); os.makedirs(nd,exist_ok=True)
+                if via=="door":
+                    line["asked"]=ch; line["channel"]=ch="door"; dp=os.path.join(nd,"door.jsonl")
+                    # the door's pile is bounded: a short line each, and the file stops growing at 2 MB
+                    if len(json.dumps(line["body"]))>4000: self._json({"error":"4000 characters at the door"},413); return
+                    if os.path.exists(dp) and os.path.getsize(dp)>2*1024*1024: self._json({"error":"the door's box is full"},507); return
+                with open(os.path.join(nd,f"{ch}.jsonl"),"a") as f: f.write(json.dumps(line)+"\n")
+                self._json({"ok":True,"channel":ch,"via":via})
+            except Exception as e: self._json({"error":str(e)},500)
+            return
         # INFERENCE — route to correct GPU based on model location
         if body and self.path.endswith("/chat/completions"):
             if CORTEX_ACTIVE:
@@ -1477,10 +1922,132 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
 
 # ═══ BACKGROUND ═══
 import subprocess
+# MESH MIRROR - each body says what it is, and what it sees of the other. LAN only, read only.
+_MESH_BODIES={"192.168.4.147":"northGate","192.168.4.248":"eastGate"}
+_MESH_T0=time.time()
+_mesh_cache={"t":0.0,"peers":[]}
+def _pid_alive(pid):
+    if os.name=="nt":
+        import ctypes
+        k=ctypes.windll.kernel32
+        h=k.OpenProcess(0x1000,False,int(pid))   # query only; os.kill(pid,0) would END the process on Windows
+        if not h: return False
+        code=ctypes.c_ulong(); k.GetExitCodeProcess(h,ctypes.byref(code)); k.CloseHandle(h)
+        return code.value==259
+    try: os.kill(int(pid),0); return True
+    except PermissionError: return True
+    except Exception: return False
+def _mesh_self():
+    import socket
+    ip=""
+    for a in _MESH_BODIES:   # which mesh address is mine: only an address this body holds can be bound
+        try:
+            s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.bind((a,0)); s.close(); ip=a; break
+        except OSError: pass
+    if not ip:   # not a known body: fall back to the address that faces the wire (no packet is sent)
+        try:
+            s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.connect(("192.168.4.1",9)); ip=s.getsockname()[0]; s.close()
+        except Exception: pass
+    def g(*a):
+        try: return subprocess.run(["git",*a],cwd=_REPO,capture_output=True,text=True,timeout=10).stdout.strip()
+        except Exception: return ""
+    try: holes=json.load(open(os.path.join(_REPO,"data","gut","watering-holes.json"),encoding="utf-8"))
+    except Exception: holes={}
+    up=[]; down=[]; mem=os.path.join(_REPO,"runtime","membrane")
+    if os.path.isdir(mem):
+        for f in sorted(os.listdir(mem)):
+            if f.endswith("-gaia-pi.pid"):
+                try: ok=_pid_alive(open(os.path.join(mem,f)).read().strip())
+                except Exception: ok=False
+                (up if ok else down).append(f[:-len("-gaia-pi.pid")])
+    return {"name":_MESH_BODIES.get(ip) or socket.gethostname(),"host":socket.gethostname(),"ip":ip,
+            "tip":g("rev-parse","--short=9","HEAD"),"tip_when":g("log","-1","--format=%cd","--date=format:%m-%d %H:%M"),
+            "holes":holes.get("state"),"holes_when":holes.get("ts"),
+            "gate_up_secs":int(time.time()-_MESH_T0),
+            "pi_body":{"up":up,"down":down} if (up or down) else None,
+            "ts":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())}
+def _mesh_said(b):
+    """What a body says of itself to whoever asks: its name and how it stands. Where it sits on the house
+    network is used inside the gate to find the other bodies and is not part of the answer."""
+    return {k:v for k,v in b.items() if k not in ("ip","host")}
+def _mesh(with_peers=True):
+    me=_mesh_self()
+    if not with_peers: return _mesh_said(me)
+    if time.time()-_mesh_cache["t"]>30:
+        peers=[]
+        for ip,name in _MESH_BODIES.items():
+            if ip==me["ip"]: continue
+            try:
+                with urllib.request.urlopen("http://%s:8443/api/mesh/self"%ip,timeout=3) as r: p=_mesh_said(json.loads(r.read())); p["answers"]=True
+            except Exception: p={"name":name,"answers":False}
+            peers.append(p)
+        _mesh_cache.update(t=time.time(),peers=peers)
+    return {"self":_mesh_said(me),"peers":_mesh_cache["peers"],"level":all(p.get("tip")==me["tip"] for p in _mesh_cache["peers"] if p.get("answers")) if any(p.get("answers") for p in _mesh_cache["peers"]) else None}
+
+def _resync_holes():
+    """Two watering holes, one drop. GitHub is the outer hole, the forge is the local one.
+    When GitHub is strictly ahead of the forge, carry the drop across as a fast-forward of the forge's main.
+    It never merges, never touches the working tree, and never pushes outward: forge -> GitHub stays a
+    deliberate push through the guard. If the two have diverged it only says so; a hand joins them."""
+    env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GCM_INTERACTIVE":"never","GIT_SSH_COMMAND":"ssh -o BatchMode=yes -o ConnectTimeout=8"}
+    def g(*a):
+        return subprocess.run(["git",*a],cwd=_REPO,capture_output=True,text=True,timeout=90,env=env)
+    push={}
+    for line in g("remote","-v").stdout.splitlines():
+        p=line.split()
+        if len(p)>=3 and p[2]=="(push)": push[p[0]]=p[1]
+    fetch={n:g("remote","get-url",n).stdout.strip() for n in push}
+    gh=next((n for n,u in fetch.items() if "github.com" in u and u.rstrip("/").endswith(("ecoPrimals/Gaia.git","ecoPrimals/Gaia"))),None)
+    forge=next((n for n in ("origin","eastgate","forgejo") if n in fetch and "/gaia/Gaia" in fetch[n] and "github.com" not in fetch[n]),None)
+    if not gh or not forge: return
+    if g("fetch","-q",gh,"main").returncode or g("fetch","-q",forge,"main").returncode: return
+    a=g("rev-parse",gh+"/main").stdout.strip(); b=g("rev-parse",forge+"/main").stdout.strip()
+    if not a or not b: return
+    anc=lambda x,y: g("merge-base","--is-ancestor",x,y).returncode==0
+    if a==b: state="level"
+    elif anc(b,a):
+        r=g("push",forge,a+":refs/heads/main")
+        state="carried github -> forge" if r.returncode==0 else "github ahead; the forge would not take the push (no push login on this gate for it)"
+    elif anc(a,b): state="forge ahead; the outward push is left to a hand"
+    else: state="diverged; a hand joins them"
+    rec={"github":a[:9],"forge":b[:9],"state":state}
+    path=os.path.join(_REPO,"data","gut","watering-holes.json")
+    try: old=json.load(open(path,encoding="utf-8"))
+    except Exception: old={}
+    if {k:old.get(k) for k in rec}!=rec:   # written only when something changed
+        rec["ts"]=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
+        with open(path,"w",encoding="utf-8") as f: json.dump(rec,f,indent=1)
+
+def _hoist_pages():
+    """Keep the hoisted faces on GitHub Pages fresh. The script decides whose turn it is: a body stands
+    down while a higher-ranked body's snapshot is fresh and takes over when it goes stale. It reads from every
+    body that answers, drops anything shaped like a credential, and goes out through gh's existing login."""
+    subprocess.run([sys.executable,os.path.join(_REPO,"scripts","pages-hoist.py"),"refresh"],cwd=_REPO,capture_output=True,timeout=280)
+
+def _walk_faces():
+    """Walk the front page of each name, at home and where it is hoisted, one link deep, and leave what was met
+    where /thymus and /klein read it (runtime/membrane/dead-links.json). Reads only; nothing is repaired here."""
+    subprocess.run([sys.executable,os.path.join(_REPO,"scripts","gaia-walker.py"),"--faces","--dom","--quiet"],cwd=_REPO,capture_output=True,timeout=280)
+
+def _tell_vine():
+    """Say the latest walk again on swarmVine, whose entries age out after ten minutes (trace only: paths, counts)."""
+    subprocess.run([sys.executable,os.path.join(_REPO,"scripts","gaia-walker.py"),"--tell","--quiet"],cwd=_REPO,capture_output=True,timeout=60)
+
 def agglutinate():
-    last_sha=""
+    last_sha=""; tick=0
     while True:
-        time.sleep(300)
+        time.sleep(300); tick+=1
+        try: _resync_holes()
+        except Exception: pass
+        if tick%3==0:   # every third turn of the same loop: 15 minutes
+            try: _hoist_pages()
+            except Exception: pass
+        if tick%12==1:  # once an hour on the same loop, first five minutes after the gate starts
+            try: _walk_faces()
+            except Exception: pass
+        else:           # every other turn: the vine hears the latest walk again
+            try: _tell_vine()
+            except Exception: pass
         try:
             with urllib.request.urlopen("http://localhost:3000/api/v1/repos/gaia/Gaia/commits?limit=1",timeout=10) as r:
                 c=json.loads(r.read())
@@ -1533,7 +2100,7 @@ def ear_loop():
                     r = urllib.request.urlopen(url, timeout=5)
                     size = len(r.read())
                     heard["ear"].append({"name":name,"ok":True,"ms":int((time.time()-t0)*1000),"bytes":size})
-        except Exception as e:
+            except Exception as e:
                 heard["ear"].append({"name":name,"ok":False,"ms":int((time.time()-t0)*1000),"error":str(e)[:100]})
         alive = sum(1 for e in heard["ear"] if e["ok"])
         total = len(heard["ear"])
@@ -1564,7 +2131,7 @@ if __name__=="__main__":
     threading.Thread(target=agglutinate,daemon=True).start()
     # WebPI on :8080
     WEB_PORT=8080
-def _start_webpi():
+    def _start_webpi():
         try:
             webpi=_load("webpi","webpi.pi")
             webpi._thymus_memory=visitor_memory; webpi._thymus_log=lambda e: _log_caddy(ACCESS_LOG,e)

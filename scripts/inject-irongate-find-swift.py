@@ -61,7 +61,7 @@ print('\n' + '='*60)
 print('  WHERE IS SWIFTGATE?')
 print('='*60)
 
-# swiftGate was "WiFi-only at 641 Samantha, NZXT H1 V2, RTX 3070"
+# swiftGate was "WiFi-only at House 2, NZXT H1 V2, RTX 3070"
 # Kevin says Pixel is USB-C tethered to it
 # But it's not showing in DHCP leases
 # Check if router has a br-guest for LAN 2
@@ -72,7 +72,7 @@ east = ssh('192.168.4.244', 'eastgate', 'eastgate')
 print('\nRouter guest/LAN2 config:')
 # SSH to router from eastGate
 router_cmd = (
-    'sshpass -p "ExoticPanda714!!" ssh -o StrictHostKeyChecking=no root@192.168.4.1 '
+    'sshpass -p "***" ssh -o StrictHostKeyChecking=no root@192.168.4.1 '
     '"ip addr show br-guest 2>/dev/null; '
     'cat /etc/config/dhcp 2>/dev/null | grep -A5 guest; '
     'cat /tmp/dhcp.leases* 2>/dev/null; '

@@ -1,5 +1,5 @@
 ﻿# WAVE 244: SWIFT GATE EXPEDITION + DISSOLVED VEIL
-## swiftGate @ House 2 (641 Samantha Ave) — The Mobile Gate
+## swiftGate @ House 2 (South Pole) — The Mobile Gate
 
 **Date:** 2026-11-15 ~3:00-3:10 AM EST
 **Explorer:** swiftGate (.100) — Ryzen 5800X + RTX 3070 FE, NZXT H1 V2
@@ -19,7 +19,7 @@ Visible SSIDs from neighbors: KinderLab, HOME-E1EC, Hidden Network
 
 ## Full LAN Sweep — 17 Devices
 
-### House 1 — 4422 Southgate Ave (Brain + WAN ingress via AT&T Fiber)
+### House 1 — House 1 (Brain Side) (Brain + WAN ingress via AT&T Fiber)
 | IP | Device | MAC | Status |
 |----|--------|-----|--------|
 | .1 | Router (GL-MT6000 Flint 1) | 94:83:c4 | ✅ |
@@ -31,7 +31,7 @@ Visible SSIDs from neighbors: KinderLab, HOME-E1EC, Hidden Network
 | .148 | southGate-phone (iPhone XS) | 1c:86:0b | ✅ |
 | .200 | Epson ET-2400 printer | d4:80:8b | ✅ |
 
-### House 2 — 641 Samantha Ave (South Pole)
+### House 2 — House 2 (South Pole) (South Pole)
 | IP | Device | MAC | Status |
 |----|--------|-----|--------|
 | .100 | swiftGate ★HERE★ | 68:54:5a | ✅ WiFi |
@@ -66,9 +66,9 @@ Visible SSIDs from neighbors: KinderLab, HOME-E1EC, Hidden Network
 - Close the loop: swiftGate → Steam Remote Play → frameGate → Kevin's eyes
 
 ### swiftGate Mobility Plan
-- Tomorrow: physically MOVE swiftGate to House 1 (4422 Southgate)
+- Tomorrow: physically MOVE swiftGate to House 1 (Brain Side)
 - Mesh it on House 1 LAN for a while (feel the Frame, touch northGate direct)
-- Then move it BACK to House 2 (641 Samantha)
+- Then move it BACK to House 2 (South Pole)
 - NZXT H1 V2 is DESIGNED to move — compact Mini-ITX, handle on top
 
 ### GAIA WiFi Replication

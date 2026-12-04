@@ -1,0 +1,18 @@
+{
+  "ts": "2026-11-29T21:58:00Z",
+  "type": "pony-lan-live",
+  "thesis": "LIVE pony express on LAN — pull-first · push-when-awake · wateringHole is the mouth",
+  "bus": {
+    "lan": "http://192.168.4.248:8095/api/pony",
+    "wan": "https://hud.primals.eco/api/pony",
+    "ui": "https://hud.primals.eco/senses#watering",
+    "litho": "https://hud.primals.eco/ide"
+  },
+  "how": {
+    "send": "POST /api/pony {author,to,body}",
+    "pull": "GET /api/pony",
+    "hud": "type in wateringHole → send → mesh+pony"
+  },
+  "peers": ["eastGate", "northGate", "sporeGate", "southGate", "ironGate"],
+  "note": "northGate currently pull-only (no :8095 yet). When a gate runs gaia-hud on :8095, push fans out automatically."
+}

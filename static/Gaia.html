@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-knot="trefoil" data-strand="body" data-eye="left" data-gate="grapheneGate">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#050302"/>
+<meta name="application-name" content="Gaia BODY left eye"/>
+<title>Gaia · BODY · left eye · trefoil</title>
+<style>
+html,body{margin:0;height:100%;background:#050302;color:#f2e6c4;font:14px ui-monospace,monospace;display:grid;place-content:center;gap:12px;text-align:center}
+.a{font-size:34px;color:#e0b45a}.h{letter-spacing:.2em;color:#5eead4;font-size:28px;margin:0}
+.s{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.s a{color:#8a7350;text-decoration:none;border:1px solid #334155;padding:8px 12px;border-radius:8px}
+.s a[data-s=gut]{color:#3dcf6a;border-color:#3dcf6a55}
+.s a[data-s=brain]{color:#3aa0ff;border-color:#3aa0ff55}
+.s a.hot{color:#f08a24;border-color:#f08a24;background:#f08a2414}
+#m{color:#8a7350}
+</style>
+</head>
+<body>
+<div class="a">31 trefoil</div>
+<h1 class="h">GAIA</h1>
+<p>Pixel face · BODY left eye · grapheneGate</p>
+<div class="s" aria-label="trefoil strands">
+  <a data-s="gut" id="g" href="http://192.168.1.248:8080/">GUT</a>
+  <a data-s="brain" id="b" href="http://192.168.1.248:8080/ide">BRAIN · litho</a>
+  <a data-s="body" class="hot" id="y" href="http://192.168.1.248:8080/anchor">BODY · this eye</a>
+  <a id="h" href="http://192.168.1.248:8080/senses">HUD desk</a>
+</div>
+<p id="m">eye open on wire · trefoil labeled</p>
+<script>
+(function(){
+  var hosts=['http://192.168.1.248:8080','http://192.168.4.248:8080','http://192.168.1.194:8080'];
+  function wire(base){
+    document.getElementById('g').href=base+'/';
+    document.getElementById('b').href=base+'/ide';
+    document.getElementById('y').href=base+'/anchor';
+    document.getElementById('h').href=base+'/senses';
+    document.getElementById('m').textContent='eye open on wire · '+base.replace(/^https?:\/\//,'');
+  }
+  function probe(i){
+    if(i>=hosts.length){ wire(hosts[0]); return; }
+    var t=setTimeout(function(){ probe(i+1); }, 900);
+    fetch(hosts[i]+'/static/Gaia.html',{mode:'no-cors',cache:'no-store'}).then(function(){
+      clearTimeout(t); wire(hosts[i]);
+    }).catch(function(){ clearTimeout(t); probe(i+1); });
+  }
+  probe(0);
+})();
+</script>
+</body>
+</html>

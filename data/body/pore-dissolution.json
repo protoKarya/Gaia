@@ -26,7 +26,7 @@
   },
   "porkbun_mouth": {
     "function": "DNS = THE MOUTH",
-    "how": "Porkbun resolves primals.eco \u2192 162.226.225.148 = traffic enters the mouth",
+    "how": "Porkbun resolves primals.eco \u2192 [home IP] = traffic enters the mouth",
     "domains": [
       "primals.eco",
       "*.primals.eco",
@@ -34,10 +34,10 @@
       "*.nestgate.io"
     ],
     "a_records_needed": {
-      "primals.eco": "162.226.225.148",
-      "*.primals.eco": "162.226.225.148",
-      "nestgate.io": "162.226.225.148",
-      "*.nestgate.io": "162.226.225.148"
+      "primals.eco": "[home IP]",
+      "*.primals.eco": "[home IP]",
+      "nestgate.io": "[home IP]",
+      "*.nestgate.io": "[home IP]"
     },
     "status": "MOUTH CLOSED \u2014 API keys expired, A records missing",
     "fix": "Kevin logs into porkbun.com dashboard \u2192 sets 4 A records \u2192 mouth opens",
@@ -69,9 +69,9 @@
   "gis_face": {
     "function": "GIS = the PUBLIC FACE of the organism",
     "coordinates": {
-      "home": "42.7008\u00b0N, 84.5490\u00b0W",
+      "home": "42.7\u00b0N, 84.5\u00b0W",
       "msu": "42.7325\u00b0N, 84.4822\u00b0W",
-      "south_pole": "42.7006\u00b0N, 84.5488\u00b0W"
+      "south_pole": "42.7\u00b0N, 84.5\u00b0W"
     },
     "identity": "Kevin Mok \u2022 ORCID 0009-0004-2141-0321 \u2022 11B Veteran \u2022 MSU \u2022 ATTSI",
     "pages": [

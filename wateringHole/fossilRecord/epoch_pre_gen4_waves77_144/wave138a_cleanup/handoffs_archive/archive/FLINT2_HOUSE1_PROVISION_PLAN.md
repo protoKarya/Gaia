@@ -5,7 +5,7 @@
 **Date**: June 24, 2026
 **Wave**: 126
 **Hardware**: GL.iNet Flint 2 (GL-MT6000)
-**Site**: House 1 (4422 Southgate Ave)
+**Site**: House 1 (Brain Side)
 **Goal**: Own all radio. Separate network layer from compute layer. [ISP] = ethernet WAN.
 
 ---

@@ -161,7 +161,7 @@
             "desk": "/deck = TRANS eye = Space Deck cockpit"
         },
         "WAN": {
-            "anchor": "162.226.225.148 (ATT → router → eastGate)",
+            "anchor": "[home IP] (ATT → router → eastGate)",
             "proxy": "dromedary — sovereign reverse proxy, TLS, ACME",
             "domains": ["primals.eco", "primal.eco", "nestgate.io", "gaia.primals.eco"],
             "tor": "iqwvbmlgvoiilj2hr43anj2keseao2lptquad36je5p5p2etw5e3riid.onion",
@@ -219,7 +219,7 @@
         "PHYSICAL": {
             "kevin": {
                 "carrier": "grapheneGate (Pixel 8a, 37 sensors, Mali-G715 Vulkan)",
-                "location": "walks between 4422 Southgate (House 1) and 641 Samantha (House 2)",
+                "location": "walks between House 1 and House 2",
                 "triangulation": "WiFi RSSI — Pixel sees both LANs in overlap zone near property line",
                 "senses": "accelerometer, gyroscope, magnetometer, barometer, light, proximity, GPS",
                 "phone": "southGate (586) 453-7233 — iPhone XS, HOME PHONE pinned to property"

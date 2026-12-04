@@ -26,15 +26,15 @@ bone = {
             ".oO8Oo.": "cron heartbeat — cross-sections of the tube = rings of the globe"
         },
         "instruments": {
-            "telescope": "top of tube, 4422 Southgate Ave, looking OUT (WAN face, 24 routes)",
-            "microscope": "bottom of tube, 641 Samantha Ave, looking IN (LAN internals, gates)",
+            "telescope": "top of tube, House 1, looking OUT (WAN face, 24 routes)",
+            "microscope": "bottom of tube, House 2, looking IN (LAN internals, gates)",
             "easel": "tube surface = canvas = where the organism paints itself"
         }
     },
 
     "PHYSICAL_MAPPING": {
-        "north_pole": "4422 Southgate Ave — 'SOUTH-GATE' IS the gate in the name",
-        "south_pole": "641 Samantha Ave — South Pole campus, LAN 2",
+        "north_pole": "House 1 — 'SOUTH-GATE' IS the gate in the name",
+        "south_pole": "House 2 — South Pole campus, LAN 2",
         "spine": "10G fiber across property line, 0.87ms",
         "daily_walk": "Kevin walks the spine between houses = signal traveling the axial cord"
     },
@@ -63,7 +63,7 @@ bone = {
         "status": "24/24 routes ALL 200 OK",
         "tls": "23 SANs, Nov 17 → Feb 15 2027",
         "blackwall": "armed — Meta/FB/GPT/CCBot/Claude blocked",
-        "dns": "ALL records live on Porkbun → 162.226.225.148",
+        "dns": "ALL records live on Porkbun → [home IP]",
         "headers": "X-Organism: Gaia, X-Wave: 259"
     },
 

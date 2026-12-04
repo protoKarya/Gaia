@@ -1,0 +1,93 @@
+//! gaia-hud v0.8.0 — Sovereign Meta-Primal Living Code Engine (<100 lines per file).
+//! Synthesizes 100% of HTML, Zola (sporePrint), and Hugo/WateringHole live via petalTongue — 0 static HTML files!
+
+mod anderson_3d_svg;
+mod anderson_qs;
+mod atomic_signal;
+mod bingocube_veil;
+mod chiasm;
+mod ectoderm;
+mod g65_rpc;
+mod gate_thymus;
+mod gut_sphincter;
+mod geodesic_atlas;
+mod gis_gps_anchor;
+mod gpu_thermal;
+mod hubble_nadir;
+mod http_srv;
+mod json_min;
+mod librarian_roll;
+mod living_organs;
+mod living_shells;
+mod litho_desks;
+mod md_living;
+mod mcp_agent;
+mod mesh_crosstalk;
+mod neural_rpc;
+mod org_bone;
+mod petal_human_face;
+mod pi_senses;
+mod petal_svg;
+mod petaltongue_live;
+mod py_fossils;
+mod qr_chromatic_svg;
+mod qr_matrix;
+mod rain_flow;
+mod renvois_archive;
+mod routes_api;
+mod senses_world;
+mod skunky_ingest;
+mod sky_corona_svg;
+mod spectrum_guidestone;
+mod static_fs;
+mod vantage;
+mod vine_gossip;
+mod watering_hole;
+mod pony_lan;
+mod voice_petal;
+mod zola_hugo_live;
+
+use chiasm::ChiasmRoom;
+use std::collections::HashMap;
+use std::net::TcpListener;
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
+use std::thread;
+
+fn parse_args() -> (String, u16, PathBuf) {
+    let mut bind = String::from("0.0.0.0");
+    let mut port: u16 = 8795;
+    let mut repo = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--port" if i + 1 < args.len() => { port = args[i + 1].parse().unwrap_or(port); i += 1; }
+            "--bind" if i + 1 < args.len() => { bind = args[i + 1].clone(); i += 1; }
+            "--repo" if i + 1 < args.len() => { repo = PathBuf::from(&args[i + 1]); i += 1; }
+            _ => {}
+        }
+        i += 1;
+    }
+    (bind, port, repo)
+}
+
+fn main() {
+    let (bind, port, repo) = parse_args();
+    let addr = format!("{bind}:{port}");
+    let listener = TcpListener::bind(&addr).unwrap_or_else(|e| {
+        eprintln!("gaia-hud bind {addr} failed: {e}");
+        std::process::exit(1);
+    });
+    println!("gaia-hud v0.8.0 [33 <100L Rust Modules · 0 Static HTML · Live petalTongue + Zola + Hugo] on http://{addr}");
+    gpu_thermal::spawn_watch();
+    let repo = Arc::new(repo);
+    let rooms: Arc<Mutex<HashMap<String, ChiasmRoom>>> = Arc::new(Mutex::new(HashMap::new()));
+    for incoming in listener.incoming().flatten() {
+        let r_repo = Arc::clone(&repo);
+        let r_rooms = Arc::clone(&rooms);
+        thread::spawn(move || {
+            http_srv::handle_client(incoming, r_repo, r_rooms);
+        });
+    }
+}

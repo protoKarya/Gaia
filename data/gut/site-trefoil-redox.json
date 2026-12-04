@@ -1,0 +1,16 @@
+{
+  "ts": "2026-11-29T18:44:56Z",
+  "type": "site-trefoil-redox",
+  "thesis": "WHOLE WEBSITE redosed to TRIPTYCH \u2261 TREFOIL \u2261 GUT\u00b7BRAIN\u00b7BODY",
+  "chrome": "living_shells.rs + living_organs.rs + senses-redox.css v31",
+  "faces": {
+    "hud": "https://hud.primals.eco/ \u2014 Trefoil HUD",
+    "nestgate": "https://nestgate.io/ \u2014 OUTER GUT TRANS",
+    "desk": "https://hud.primals.eco/ide"
+  },
+  "strands": {
+    "GUT": "/water + ectoderm + gut tube",
+    "BRAIN": "/ide + mesh + cns",
+    "BODY": "/anchor + desks\u00b7eyes"
+  }
+}

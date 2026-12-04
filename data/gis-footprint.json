@@ -1,29 +1,113 @@
 {
-  "ts": "2026-11-14T18:46:30Z",
-  "title": "GAIA GIS FOOTPRINT \u2014 WiFi Signal + IoT + Physical Overlay",
+  "ts": "2026-11-30T01:44:52.382363Z",
+  "title": "GAIA GIS FOOTPRINT \u2014 BR lock NW Southgate\u2229Samantha + deep overlay",
   "coordinate_system": "WGS84",
   "property": {
     "house_1": {
-      "lat": 42.70875,
-      "lon": -84.5382,
-      "name": "4422 Southgate Ave (Brain Side)"
+      "name": "House 1 (Brain Side)",
+      "address": "4422 Southgate Ave, Lansing, MI 48910",
+      "lat": 42.688902,
+      "lon": -84.543016,
+      "source": "Nominatim OSM",
+      "img_pin": {
+        "x": 0.6055,
+        "y": 0.4775
+      },
+      "note": "corner roof near NW curb \u2014 Nominatim was too far north"
     },
     "house_2": {
-      "lat": 42.7085,
-      "lon": -84.5382,
-      "name": "641 Samantha Ave (South Pole)"
+      "name": "House 2 (South Pole)",
+      "address": "641 Samantha Street, Lansing, MI 48910",
+      "lat": 42.68892,
+      "lon": -84.543309,
+      "source": "Nominatim OSM structured",
+      "img_pin": {
+        "x": 0.26,
+        "y": 0.46
+      },
+      "note": "adjacent one lot west of 4422"
     },
     "center": {
-      "lat": 42.70863,
-      "lon": -84.5382,
-      "name": "Property Center"
+      "lat": 42.688911000000004,
+      "lon": -84.5431625,
+      "name": "Adjacent lots midpoint"
     },
     "spine": {
-      "type": "10G fiber optic",
-      "length_m": 25,
-      "latency_ms": 0.93
+      "type": "10G fiber",
+      "cable_m": 80,
+      "crow_ft": 50,
+      "crow_m": 15.24,
+      "coil_ratio": 5.25,
+      "path": "coiled between adjacent houses near garage \u2014 NOT 80m beeline",
+      "shape": "line (coiled)",
+      "distance_model": "non-linear path length"
     },
-    "boundary": "adjacent lots, ~50m N-S, shared property line"
+    "boundary": "Adjacent lots \u2014 Southgate Ave (H1) + Samantha Street (H2)",
+    "aerial_overlay": {
+      "file": "property-aerial.png",
+      "pixels": [
+        545,
+        555
+      ],
+      "bounds_SW_NE": [
+        [
+          42.68850818,
+          -84.54393908419368
+        ],
+        [
+          42.68950530540424,
+          -84.54261051
+        ]
+      ],
+      "calibration": "BR on lot-side NW curb; scale ~68m for two adjacent lots; H2 pinned adjacent not Nominatim",
+      "default_opacity": 0.6,
+      "default_meters": {
+        "w": 69.4,
+        "h": 70.7
+      },
+      "control_point": {
+        "lat": 42.68857,
+        "lon": -84.542681,
+        "place": "NW curb lot side"
+      }
+    },
+    "garage": {
+      "lat": null,
+      "lon": null,
+      "img_pin": {
+        "x": 0.4587,
+        "y": 0.3189
+      },
+      "note": "near 80m spine \u2014 placed from BR-locked overlay"
+    },
+    "radio": {
+      "shape": "donut / annulus",
+      "distance_model": "linear crow-flies (RSSI)",
+      "rings_m": [
+        15,
+        30,
+        50
+      ]
+    },
+    "containment": {
+      "tech_inside": [
+        "4422",
+        "641"
+      ],
+      "outside_only": "ATT fiber on Cavanaugh poles (south side, E-W)"
+    },
+    "cavanaugh_att": {
+      "lat_approx": 42.68778,
+      "relative": "SOUTH of houses, far side of Cavanaugh",
+      "jolly_north_lat_approx": 42.69035,
+      "osm_note": "OSM E. Cavanaugh is north of parcel \u2014 Kevin says Cavanaugh south"
+    },
+    "utilities": {
+      "status": "stub",
+      "water": true,
+      "sewer": true,
+      "next": "pull BWL + footPrint hydrants/manholes/poles"
+    }
   },
   "pixel_position": {
     "method": "WiFi RSSI triangulation",
@@ -485,18 +569,114 @@
     }
   },
   "network_topology": {
-    "total_reachable": 22,
-    "total_dhcp_leases": 19,
-    "total_wifi_visible": 15,
-    "own_ssids": 4,
-    "neighbor_ssids": 11,
-    "subnet": "192.168.4.0/24 (ONE flat network, br-guest disabled)"
+    "subnet": "192.168.4.0/22",
+    "inner_spine": "CRS310/CRS309 @ H1 \u2194 10G \u2194 Omada/JetStream @ H2 \u00b7 ~0.43\u20131ms",
+    "outer_att1_drip": {
+      "public": "162.226.225.148",
+      "metric": 200,
+      "status": "PASSTHROUGH_LIVE",
+      "house": 1
+    },
+    "outer_att2_river": {
+      "public": "107.192.20.103",
+      "metric": 50,
+      "status": "PRIMARY",
+      "house": 2
+    },
+    "dhcp": {
+      "lan1": "CRS310 .100-.169",
+      "lan2": "CRS309 .170-.239"
+    },
+    "mikrotik_collocated_house1": true,
+    "omada_house2_l2": true
   },
   "overlay_endpoints": {
     "footprint": "http://192.168.4.244:8080/data/gis-footprint.json",
     "shadow": "http://192.168.4.244:8080/data/shadow-cast.json",
     "pulse": "http://192.168.4.244:8080/data/unified-pulse.json",
     "eye": "http://192.168.4.244:8080/data/gaia-eye.jpg",
-    "blink": "http://192.168.4.244:8080/data/blink-pulse.json"
-  }
+    "blink": "http://192.168.4.244:8080/data/blink-pulse.json",
+    "web_gis": "http://127.0.0.1:8080/data/gis-layer.html",
+    "web_gis_eco": "http://hud.primals.eco/data/gis-layer.html",
+    "spatial": "http://127.0.0.1:8080/data/spatial-gis.json",
+    "digest": "http://127.0.0.1:8080/data/gut/lan-wan-gis-digest.json"
+  },
+  "dual_wan_mesh": {
+    "subnet": "192.168.4.0/22",
+    "inner_spine": "CRS310/CRS309 @ H1 \u2194 10G \u2194 Omada/JetStream @ H2 \u00b7 ~0.43\u20131ms",
+    "outer_att1_drip": {
+      "public": "162.226.225.148",
+      "metric": 200,
+      "status": "PASSTHROUGH_LIVE",
+      "house": 1
+    },
+    "outer_att2_river": {
+      "public": "107.192.20.103",
+      "metric": 50,
+      "status": "PRIMARY",
+      "house": 2
+    },
+    "dhcp": {
+      "lan1": "CRS310 .100-.169",
+      "lan2": "CRS309 .170-.239"
+    },
+    "mikrotik_collocated_house1": true,
+    "omada_house2_l2": true
+  },
+  "basemap_kit": [
+    "Esri World Imagery",
+    "Esri Clarity",
+    "OpenStreetMap",
+    "OSM HOT",
+    "Carto Dark",
+    "OpenTopoMap",
+    "USGS National Map Imagery"
+  ],
+  "web_gis": {
+    "local": "http://127.0.0.1:8080/data/gis-layer.html",
+    "hud_eco": "http://hud.primals.eco/data/gis-layer.html",
+    "shortcut": "http://127.0.0.1:8080/gis.html",
+    "pattern": "window.GAIA_GIS \u2014 reusable mesh/HUD footprint object"
+  },
+  "gates": {
+    "house1": [
+      "eastGate",
+      "northGate",
+      "sporeGate",
+      "ironGate",
+      "graftGate",
+      "southGate",
+      "CRS310",
+      "CRS309"
+    ],
+    "house2": [
+      "blueGate",
+      "swiftGate",
+      "frameGate",
+      "Omada",
+      "deckGate"
+    ],
+    "wan_outside": [
+      "ATT1 Southgate side",
+      "ATT2 Samantha side"
+    ]
+  },
+  "georef": {
+    "method": "BR_corner_lock_v2",
+    "pivot": "image lower-right",
+    "lock": "NW curb Southgate \u2229 Samantha \u2014 WEST of Southgate / NORTH of Samantha",
+    "lots": "4422 corner + 641 one unit west (adjacent)",
+    "user_center_in": "2026-11-29 scale81 ns-53 baked into new BR+68m frame"
+  },
+  "footPrint": {
+    "repo": "protists/footPrint",
+    "forgejo": "ecoprimals/footprint",
+    "infra_sources": [
+      "osm-manholes",
+      "osm-hydrants",
+      "osm-poles",
+      "osm-streetlights"
+    ]
+  },
+  "basemap": "CoMaps/OSM"
 }

@@ -1,0 +1,30 @@
+{
+  "ts": "2026-11-29T21:55:00Z",
+  "type": "watering-holes",
+  "thesis": "Alone is always harder than learning from others — shallow mirror drinks recent work; GitHub is the deep pool oasis",
+  "equation": "HUD wateringHole = SHALLOW MIRROR · ecoPrimals/wateringHole + GitHub = DEEP POOL OASIS",
+  "holes": {
+    "hud_shallow": {
+      "url": "https://hud.primals.eco/senses#watering",
+      "api": "https://hud.primals.eco/api/wateringhole",
+      "litho": "https://hud.primals.eco/ide",
+      "role": "SHALLOW MIRROR — recent + active work · live poll · messaging surface for all gates/teams",
+      "depth": "shallow"
+    },
+    "repo_deep": {
+      "url": "https://github.com/ecoPrimals/wateringHole",
+      "org": "ecoPrimals",
+      "role": "DEEP POOL OASIS — specs, handoffs, AARs, architecture · the lasting water",
+      "depth": "deep"
+    },
+    "hugo_local": {
+      "url": "https://hud.primals.eco/wateringhole",
+      "role": "local Hugo face of the deep well (served from organ wateringHole/)"
+    }
+  },
+  "messaging": {
+    "where": "https://hud.primals.eco/senses#watering",
+    "how": "pony express + mesh crosstalk + neutron notes pour into the shallow hole; deep archive lands in ecoPrimals/wateringHole"
+  },
+  "why": "gates work overlapping problems — drink the shallow mirror first, dive the deep pool when you need the oasis"
+}

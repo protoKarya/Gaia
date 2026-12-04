@@ -177,6 +177,53 @@ pre { background: var(--bg-raised); border: 1px solid var(--border); border-radi
 .mb-2 { margin-bottom: 16px; }
 
 </style>
+<style data-own="f8e8e4a43">
+/* THIS PAGE'S OWN RULES - dropped on Nov 16 (f8e8e4a43) when the shared sheet above replaced every
+   page's style block; restored from the commit before it and scoped under main.gaia-shell so the
+   shared nav, shell and footer are untouched. */
+body{background:#0a0a0a}
+main.gaia-shell *{margin:0;padding:0;box-sizing:border-box}
+main.gaia-shell{background:#0a0a0a;color:#e0e0e0;font-family:'Courier New',monospace;height:100vh;display:flex;flex-direction:column}
+main.gaia-shell header{background:#080810;border-bottom:1px solid #222;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0;z-index:1000}
+main.gaia-shell header h1{color:#d4af37;font-size:14px;letter-spacing:2px}
+main.gaia-shell header .tag{font-size:10px;padding:2px 6px;border-radius:3px;border:1px solid}
+main.gaia-shell header .tag.live{color:#0f8;border-color:#0f8}
+main.gaia-shell header .coords{margin-left:auto;color:#666;font-size:11px}
+main.gaia-shell #map{flex:1;background:#0a0a0a}
+main.gaia-shell .leaflet-container{background:#0a0a0a !important}
+main.gaia-shell .layer-control{position:fixed;top:60px;right:12px;background:rgba(10,10,20,0.95);border:1px solid #333;border-radius:6px;padding:12px;z-index:1001;min-width:180px}
+main.gaia-shell .layer-control h3{color:#d4af37;font-size:10px;letter-spacing:2px;margin-bottom:8px}
+main.gaia-shell .layer-toggle{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;font-size:11px}
+main.gaia-shell .layer-toggle input{accent-color:#d4af37}
+main.gaia-shell .layer-toggle .swatch{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+main.gaia-shell .info-panel{position:fixed;bottom:12px;left:12px;background:rgba(10,10,20,0.95);border:1px solid #333;border-radius:6px;padding:12px;z-index:1001;max-width:300px;font-size:11px;display:none}
+main.gaia-shell .info-panel h3{color:#d4af37;margin-bottom:6px;font-size:12px}
+main.gaia-shell .info-panel .row{display:flex;justify-content:space-between;padding:2px 0}
+main.gaia-shell .info-panel .k{color:#888}
+main.gaia-shell .info-panel .v{color:#0f8}
+main.gaia-shell .shell-rings{position:fixed;bottom:12px;right:12px;background:rgba(10,10,20,0.95);border:1px solid #333;border-radius:6px;padding:12px;z-index:1001;font-size:10px}
+main.gaia-shell .shell-rings h3{color:#8844FF;font-size:10px;margin-bottom:6px;letter-spacing:2px}
+main.gaia-shell .shell-row{padding:2px 0;color:#666;cursor:pointer;transition:color 0.2s}
+main.gaia-shell .shell-row:hover{color:#d4af37}
+main.gaia-shell .shell-row .num{color:#8844FF;display:inline-block;width:14px}
+main.gaia-shell footer{background:#080810;border-top:1px solid #222;padding:6px 16px;font-size:10px;color:#555;flex-shrink:0;display:flex;gap:16px;z-index:1000}
+main.gaia-shell footer a{color:#666}
+main.gaia-shell footer a:hover{color:#d4af37}
+main.gaia-shell .bingo-popup{text-align:center;font-family:'Courier New',monospace}
+main.gaia-shell .bingo-popup canvas{display:block;margin:4px auto;image-rendering:pixelated;border-radius:2px}
+main.gaia-shell .bingo-popup .zk{font-size:9px;color:#888;letter-spacing:1px}
+main.gaia-shell .bingo-popup .type-tag{font-size:8px;padding:1px 4px;border-radius:2px;display:inline-block;margin-top:2px}
+main.gaia-shell .bingo-popup .fog-bar{height:3px;background:#222;border-radius:2px;margin-top:4px}
+main.gaia-shell .bingo-popup .fog-fill{height:100%;border-radius:2px;transition:width 0.3s}
+main.gaia-shell .fog-overlay{position:fixed;top:50px;right:10px;background:rgba(0,0,0,0.85);border:1px solid #333;border-radius:4px;padding:8px;z-index:900;font-size:10px;width:140px}
+main.gaia-shell .fog-overlay h4{color:#d4af37;margin:0 0 4px;font-size:10px;letter-spacing:1px}
+main.gaia-shell .fog-overlay .reveal-pct{color:#0f8;font-size:16px;font-weight:bold}
+main.gaia-shell .fog-overlay .reveal-label{color:#666;font-size:8px}
+@media (prefers-reduced-motion: reduce){main.gaia-shell *,main.gaia-shell *::before,main.gaia-shell *::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/js/bingocube.js"></script>
 </head>
 <body>
 <nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
@@ -184,7 +231,7 @@ pre { background: var(--bg-raised); border: 1px solid var(--border); border-radi
 <header>
   <h1>&#x1F30D; GAIA footPrint</h1>
   <span class="tag live">GIS LIVE</span>
-  <span class="coords" id="hoverCoords">42.7325°N, 84.4855°W</span>
+  <span class="coords" id="hoverCoords">42.7°N, 84.5°W</span>
 </header>
 
 <div id="map"></div>
@@ -203,11 +250,8 @@ pre { background: var(--bg-raised); border: 1px solid var(--border); border-radi
 
 <div class="layer-control" id="layerCtrl">
   <h3>LAYERS</h3>
-  <label class="layer-toggle"><input type="checkbox" checked data-layer="parcels"><span class="swatch" style="background:#FFD700"></span> Parcels</label>
   <label class="layer-toggle"><input type="checkbox" checked data-layer="gates"><span class="swatch" style="background:#FF4444"></span> Gates</label>
-  <label class="layer-toggle"><input type="checkbox" checked data-layer="infra"><span class="swatch" style="background:#00FF88"></span> Infrastructure</label>
   <label class="layer-toggle"><input type="checkbox" data-layer="shadows"><span class="swatch" style="background:#8844FF"></span> Shadowcast</label>
-  <label class="layer-toggle"><input type="checkbox" data-layer="family"><span class="swatch" style="background:#FF88CC"></span> Family</label>
   <label class="layer-toggle"><input type="checkbox" data-layer="investigation"><span class="swatch" style="background:#FF1744"></span> Investigation (625)</label>
   <label class="layer-toggle"><input type="checkbox" data-layer="falseFaces"><span class="swatch" style="background:#FF0000"></span> False Faces (19)</label>
   <label class="layer-toggle"><input type="checkbox" checked data-layer="satellite"><span class="swatch" style="background:#888"></span> Satellite</label>
@@ -220,7 +264,7 @@ pre { background: var(--bg-raised); border: 1px solid var(--border); border-radi
 
 <div class="shell-rings">
   <h3>SHADOWCAST</h3>
-  <div class="shell-row" onclick="flyToShell(0)"><span class="num">0</span> Nest — 100m</div>
+  <div class="shell-row" onclick="flyToShell(0)"><span class="num">0</span> Nest — the town</div>
   <div class="shell-row" onclick="flyToShell(1)"><span class="num">1</span> City — 15km</div>
   <div class="shell-row" onclick="flyToShell(2)"><span class="num">2</span> State — 500km</div>
   <div class="shell-row" onclick="flyToShell(3)"><span class="num">3</span> Nation — 5000km</div>
@@ -240,20 +284,23 @@ pre { background: var(--bg-raised); border: 1px solid var(--border); border-radi
 </footer>
 
 <script>
-const ORIGIN = [42.7325, -84.4855];
+// TOWN LEVEL. Gaia's home is shown as the Lansing area and no finer: one point, good to about ten kilometres.
+// No parcels, no positions of single machines, no people. Do not put finer positions back on this page.
+const ORIGIN = [42.7, -84.5];
+const TOWN_ZOOM = 11;
 const SHELLS = [
-  {name:'THE NEST',     radius:100,     zoom:18},
+  {name:'THE NEST',     radius:15000,   zoom:11},
   {name:'THE CITY',     radius:15000,   zoom:12},
   {name:'THE STATE',    radius:500000,  zoom:7},
   {name:'THE NATION',   radius:5000000, zoom:4},
   {name:'THE WORLD',    radius:20000000,zoom:2},
   {name:'THE ORBITS',   radius:36000000,zoom:1},
   {name:'THE COSMOS',   radius:0,       zoom:1},
-  {name:'THE FOLD',     radius:100,     zoom:18}
+  {name:'THE FOLD',     radius:15000,   zoom:11}
 ];
 
 const map = L.map('map',{
-  center: ORIGIN, zoom: 17,
+  center: ORIGIN, zoom: TOWN_ZOOM,
   zoomControl: false,
   attributionControl: false
 });
@@ -270,18 +317,6 @@ const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/servi
 
 const layers = {};
 
-// PARCELS
-const parcelStyle = {color:'#FFD700',weight:2,fillColor:'#FFD700',fillOpacity:0.08};
-// PARCELS — only visible at high zoom (fog of war protects home location)
-layers.parcels = L.layerGroup([
-  L.polygon([
-    [42.7328,-84.4860],[42.7328,-84.4854],[42.7322,-84.4854],[42.7322,-84.4860]
-  ], {...parcelStyle}).bindPopup('<b>Node Alpha</b><br>LAN 1 / Brain Side'),
-  L.polygon([
-    [42.7328,-84.4854],[42.7328,-84.4848],[42.7322,-84.4848],[42.7322,-84.4854]
-  ], {...parcelStyle,fillColor:'#FF9100',color:'#FF9100'}).bindPopup('<b>Node Beta</b><br>LAN 2 / Extension')
-]);
-
 // GATES
 function gateIcon(color,label) {
   return L.divIcon({
@@ -290,50 +325,32 @@ function gateIcon(color,label) {
   });
 }
 
-// GATES — fog of war: IPs hidden, only role+bingo shown publicly
+// GATES — which machines there are and what each does; where they stand is the town, nothing finer
 const gateData = [
-  {name:'eastGate',  zk:'cef3f844', role:'BRAIN',          lat:42.7326, lon:-84.4858, color:'#0f8'},
-  {name:'northGate', zk:'8197ed06', role:'HEART',           lat:42.7327, lon:-84.4857, color:'#ff4444'},
-  {name:'sporeGate', zk:'5bfa4f77', role:'FORGE',           lat:42.7325, lon:-84.4859, color:'#ff9100'},
-  {name:'ironGate',  zk:'0a6bb165', role:'FORGE 2',         lat:42.7324, lon:-84.4856, color:'#e040fb'},
-  {name:'graftGate', zk:'9064652c', role:'GRAFT',           lat:42.7327, lon:-84.4859, color:'#448aff'},
-  {name:'deckGate',  zk:'deck0000', role:'DISPLAY',         lat:42.7325, lon:-84.4857, color:'#666'},
-  {name:'blueGate',  zk:'4ad345b8', role:'IDE',             lat:42.7326, lon:-84.4851, color:'#448aff'},
-  {name:'swiftGate', zk:'swift000', role:'ASLEEP',          lat:42.7325, lon:-84.4850, color:'#333'},
-  {name:'frameGate', zk:'bfcdaced', role:'FACE',            lat:42.7324, lon:-84.4852, color:'#00bcd4'},
+  {name:'eastGate',  zk:'cef3f844', role:'BRAIN'},
+  {name:'northGate', zk:'8197ed06', role:'HEART'},
+  {name:'sporeGate', zk:'5bfa4f77', role:'FORGE'},
+  {name:'ironGate',  zk:'0a6bb165', role:'FORGE 2'},
+  {name:'graftGate', zk:'9064652c', role:'GRAFT'},
+  {name:'deckGate',  zk:'deck0000', role:'DISPLAY'},
+  {name:'blueGate',  zk:'4ad345b8', role:'IDE'},
+  {name:'swiftGate', zk:'swift000', role:'ASLEEP'},
+  {name:'frameGate', zk:'bfcdaced', role:'FACE'},
 ];
-layers.gates = L.layerGroup(gateData.map(g =>
-  L.marker([g.lat,g.lon],{icon:gateIcon(g.color,g.name)})
-    .bindPopup('<b>'+g.name+'</b><br>zk:'+g.zk+'<br>'+g.role)
-    .bindTooltip(g.name,{permanent:false,direction:'top',offset:[0,-8],className:''})
-));
-
-// INFRASTRUCTURE — topology visible, no personal attribution
-layers.infra = L.layerGroup([
-  L.polyline([[42.7325,-84.4857],[42.7325,-84.4851]],{color:'#00FF88',weight:3,dashArray:'6,4'})
-    .bindPopup('<b>10G Fiber Backbone</b><br>Latency: 0.87ms<br>Node Alpha ↔ Node Beta'),
-  L.polyline([[42.7323,-84.4858],[42.7322,-84.4855],[42.7323,-84.4852],[42.7324,-84.4850]],{color:'#FFD700',weight:1,dashArray:'3,6',opacity:0.5})
-    .bindPopup('Transit Path')
+layers.gates = L.layerGroup([
+  L.marker(ORIGIN,{icon:gateIcon('#0f8','Gaia')})
+    .bindPopup('<b>Gaia — the Lansing area</b><br>' + gateData.length + ' gates<br>' + gateData.map(g => g.name+' · '+g.role).join('<br>'))
+    .bindTooltip('Gaia · Lansing area',{permanent:false,direction:'top',offset:[0,-8],className:''})
 ]);
 
 // SHADOWCAST RINGS
 const shellColors = ['#d4af37','#ff9100','#448aff','#e040fb','#00bcd4','#76ff03','#ff1744','#d4af37'];
 layers.shadows = L.layerGroup();
-[100, 500, 2000, 5000].forEach((r,i) => {
+[15000, 500000, 5000000].forEach((r,i) => {
   L.circle(ORIGIN,{radius:r,color:shellColors[i],weight:1,fillOpacity:0.02,dashArray:'4,8'})
-    .bindPopup('Shell '+i+': '+SHELLS[i].name+' ('+r+'m)')
+    .bindPopup('Shell '+(i+1)+': '+SHELLS[i+1].name+' ('+(r/1000)+' km)')
     .addTo(layers.shadows);
 });
-
-// FAMILY — ZK protected. No names in DOM. Bingo identity only.
-layers.family = L.layerGroup([
-  L.marker([42.7326,-84.4857],{icon:L.divIcon({html:'<div style="color:#FF88CC;font-size:14px">♥</div>',iconSize:[14,14],className:''})})
-    .bindPopup('<b>♥ Resident Alpha</b><br>zk:kev1n_m0k'),
-  L.marker([42.7325,-84.4857],{icon:L.divIcon({html:'<div style="color:#FF88CC;font-size:14px">♥</div>',iconSize:[14,14],className:''})})
-    .bindPopup('<b>♥ Resident Beta</b><br>zk:h34th3r_h'),
-  L.marker([42.7325,-84.4851],{icon:L.divIcon({html:'<div style="color:#FF88CC;font-size:14px">♥</div>',iconSize:[14,14],className:''})})
-    .bindPopup('<b>♥ Resident Gamma</b><br>zk:d4s34n_m'),
-]);
 
 // INVESTIGATION PINS
 const investigationPins = [
@@ -531,7 +548,7 @@ const INVESTIGATION_BINGO_PINS = [
   {id:'false_face_blankenship', lat:37.7782, lon:-81.1882, type:'false_face', label:'FALSE FACE: Don Blankenship'},
   {id:'false_face_roland_martin', lat:42.35, lon:-83.06, type:'false_face', label:'FALSE FACE: Roland Martin — The Organ Grinder'},
   {id:'false_face_coristine', lat:38.9072, lon:-77.0365, type:'false_face', label:'FALSE FACE: Edward Coristine'},
-  {id:'true_face_kevin', lat:42.7325, lon:-84.4857, type:'true_face', label:'TRUE FACE: Kevin Mok — Father. Builder.'},
+  {id:'true_face_kevin', lat:42.7, lon:-84.5, type:'true_face', label:'TRUE FACE: Kevin Mok — Father. Builder.'},
   {id:'true_face_cross', lat:29.2097, lon:-99.7862, type:'true_face', label:'TRUE FACE: Brett Cross — Uvalde parent.'},
   {id:'true_face_burnam', lat:32.7555, lon:-97.3308, type:'true_face', label:'TRUE FACE: Lon Burnam — Spoke truth to power.'},
   {id:'addr-dykema-lansing', lat:42.7335, lon:-84.5553, type:'institution', label:'Dykema Gossett — 201 Townsend St, Lansing'},
@@ -584,25 +601,9 @@ function rebuildBingoLayer() {
   document.getElementById('fogEntities').textContent = visible;
 }
 
-// PRIVACY FOG — show/hide sensitive layers based on zoom
+// The home is one town-level marker; there is nothing finer on this page to hide or show.
 function updatePrivacyLayers() {
-  let z = map.getZoom();
-  
-  // Parcels: only at zoom >= 16 (you have to be very close)
-  if (z >= 16) { if (!map.hasLayer(layers.parcels)) map.addLayer(layers.parcels); }
-  else { map.removeLayer(layers.parcels); }
-  
-  // Gates: only at zoom >= 14
-  if (z >= 14) { if (!map.hasLayer(layers.gates)) map.addLayer(layers.gates); }
-  else { map.removeLayer(layers.gates); }
-  
-  // Family: only at zoom >= 17 (deepest fog)
-  if (z >= 17) { if (!map.hasLayer(layers.family)) map.addLayer(layers.family); }
-  else { map.removeLayer(layers.family); }
-  
-  // Infra: only at zoom >= 15
-  if (z >= 15) { if (!map.hasLayer(layers.infra)) map.addLayer(layers.infra); }
-  else { map.removeLayer(layers.infra); }
+  if (!map.hasLayer(layers.gates)) map.addLayer(layers.gates);
 }
 
 map.on('zoomend', function() {

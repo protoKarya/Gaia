@@ -1,0 +1,20 @@
+{
+  "ts": "2026-11-29T18:27:11Z",
+  "type": "desk-image-set",
+  "thesis": "EVERY image is important \u2014 paintings INFORM desk design; touch redoses chrome + work",
+  "orbital_ring": "R6-365d",
+  "total_eaten": 377,
+  "bands": {
+    "red": 39,
+    "ox": 37,
+    "green": 219,
+    "blue": 52,
+    "violet": 30
+  },
+  "pi_selectivity": 0.31831,
+  "picked": "ALL",
+  "count": 377,
+  "design": "paintings inform IDE design \u2014 gallery hall + 5-band prism + work redox",
+  "desk": "https://hud.primals.eco/ide",
+  "gallery": "https://nestgate.io/paintings"
+}

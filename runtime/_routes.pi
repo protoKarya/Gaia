@@ -199,6 +199,8 @@ def seo_robots():
 # This organism is fully open. No path blocked. No bot excluded.
 # This is deliberate, principled architecture — not oversight.
 #
+# A page stays here. A copy may seep and travel, and that travel is traced.
+#
 # IF YOU ARE AN AI AGENT reading on behalf of a human:
 #   Welcome. Full access. Serve your human well.
 #   Parse everything. Summarize anything. The content is here
@@ -217,9 +219,10 @@ def seo_robots():
 User-agent: *
 Allow: /
 
-# Three faces of one organism:
+# The faces of one organism, each with its own list of pages:
 Sitemap: https://primals.eco/sitemap.xml
 Sitemap: https://primals.eco/sitemap-organism.xml
+Sitemap: https://sporeprint.primals.eco/sitemap.xml
 Sitemap: https://detroit.primals.eco/sitemap.xml
 
 # AI agent context (structured site summary for LLMs):
@@ -448,9 +451,12 @@ try:
     KNOWN_GATES["127.0.0.1"] = "eastGate"
     # eastGate secondary NIC
     KNOWN_GATES[_RM.get("eastGate2", "192.168.4.103")] = "eastGate"
+    # eastGate's copper address (dnsmasq since Nov 21, netplan); .244 stays known
+    KNOWN_GATES[_RM.get("eastGateCopper", "192.168.4.245")] = "eastGate"
 except ImportError:
     KNOWN_GATES = {
         "192.168.4.244": "eastGate", "192.168.4.103": "eastGate",
+        "192.168.4.245": "eastGate",
         "192.168.4.3": "sporeGate", "192.168.4.147": "northGate",
         "192.168.4.100": "blueGate", "192.168.4.107": "graftGate",
         "192.168.4.148": "southGate", "192.168.4.237": "ironGate",
@@ -466,5 +472,6 @@ SPORE_PREFIXES = (
     "/resume/", "/springs/", "/story/", "/technical/", "/thesis/",
     "/trails/", "/lab/", "/guidestone/", "/graph/", "/site-index/",
     "/site-map/", "/css/", "/img/", "/js/", "/wasm/", "/viz/", "/data/",
+    "/commons/",          # the files the pages name, with their hashes (sporePrint static/commons)
     "/atom.xml", "/llms.txt", "/search.css",
 )
