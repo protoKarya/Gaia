@@ -3,6 +3,8 @@
 use crate::json_min::esc;
 use crate::rain_flow::{snapshot, RainDrop};
 
+pub fn centroid_pub(cc: &str) -> Option<(f64, f64)> { centroid(cc) }
+
 fn centroid(cc: &str) -> Option<(f64, f64)> {
     Some(match cc {
         "US" => (39.8, -98.6), "CA" => (56.1, -106.3), "MX" => (23.6, -102.5),

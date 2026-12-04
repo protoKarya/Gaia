@@ -13,12 +13,129 @@
     return w2.GaiaAmalgam.register(id, api2);
   }
 
+  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
+  var NONE = Object.freeze({ some: false });
+
+  // src/types/common.ts
+  var STACK_LAW = "github>hud-skin>nest-body~primals";
+
   // src/petals/footprint-live.ts
-  function mount(host) {
-    if (host) host.dataset.petal = "footprint-live";
+  var LAW = "FootPrint LIVE \xB7 MY POINT = REALITY \xB7 GAIA@HOME \xB7 \u03C0.house \xB7 nestgate.io BODY \xB7 NUCLEUS dogfood \u2192 HUD goggles";
+  function body() {
+    return window.GaiaBodyOrigin || {};
   }
-  var api = { mount, legacyGlobal: "GaiaFootLive", v: 2 };
+  function fpBase() {
+    return body().fpUrl?.() || "http://192.168.4.248:3002/";
+  }
+  function wantMsu() {
+    const h = (location.hash || "").replace(/^#/, "").toLowerCase();
+    return ["university", "forehead", "gaiau", "gaia", "msu"].includes(h);
+  }
+  function fpEmbed() {
+    const msu = wantMsu();
+    const q = {
+      eye: "center",
+      pane: "1",
+      suppressGuide: "1",
+      trueLocal: "1",
+      embed: "1",
+      goggles: "1"
+    };
+    if (msu) {
+      q.lat = "42.7010";
+      q.lon = "-84.4822";
+      q.zoom = "15";
+      q.anchor = "msu";
+      q.forehead = "1";
+    }
+    return body().fpEmbed?.(q) || `${fpBase()}?${Object.entries(q).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&")}`;
+  }
+  function nestHref() {
+    const n = body().nestgateUrl?.() || "https://nestgate.io/";
+    return /nestgate\.io/i.test(n) ? n : "https://nestgate.io/";
+  }
+  async function probe(url) {
+    try {
+      const r = await fetch(url, { method: "GET", cache: "no-store", mode: "cors" });
+      return { ok: r.ok, status: r.status };
+    } catch {
+      return { ok: false, status: 0 };
+    }
+  }
+  async function nucleusPulse() {
+    try {
+      const r = await fetch("/api/senses", { cache: "no-store" });
+      if (!r.ok) return { alive: 0, gate: "\u2014" };
+      const j = await r.json();
+      return { alive: Number(j.primals_alive) || 0, gate: String(j.gate || "GAIA@HOME") };
+    } catch {
+      return { alive: 0, gate: "\u2014" };
+    }
+  }
+  function mount(host) {
+    if (!host) return;
+    host.dataset.petal = "footprint-live";
+    host.dataset.law = "pi-ip-only";
+    const org = body().organismIp?.() || "o.69.0.96.O";
+    host.innerHTML = `
+    <div class="sn-box fp-live" style="border-color:#2dd4bf55">
+      <h3><span>FOOTPRINT \xB7 LIVE</span><span class="sn-pill">\u03C0.house \xB7 GAIA@HOME</span>${wantMsu() ? '<span class="sn-pill">MSU ANCHOR</span>' : ""}</h3>
+      <p class="sn-kv">${LAW} \xB7 ${STACK_LAW}${wantMsu() ? " \xB7 FOREHEAD pin 42.7010\xB0N 84.4822\xB0W \xB7 over MSU" : ""}</p>
+      <div class="fp-live-chrome" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
+        <a class="grx-vbtn" href="${nestHref()}" rel="noopener">BODY \xB7 nestgate.io</a>
+        <a class="grx-vbtn" href="/senses#earth">EARTH goggles</a>
+        <a class="grx-vbtn" href="/senses#university">FOREHEAD \xB7 university</a>
+        <a class="grx-vbtn" href="/senses#willis">Willis chorus</a>
+        <a class="grx-vbtn" href="/api/willis">/api/willis</a>
+        <a class="grx-vbtn" href="/api/gis/mesh">mesh weave</a>
+        <a class="grx-vbtn" href="/senses?unify=fp#earth">FootPrint unify</a>
+        <a class="grx-vbtn hot" href="${fpEmbed()}" rel="noopener">FootPrint \xB7 ${wantMsu() ? "over MSU" : "\u03C0.house"}</a>
+        <span class="sn-pill" id="fp-live-pulse">NUCLEUS \u2026</span>
+        <span class="sn-pill" id="fp-live-health">pore \u2026</span>
+      </div>
+      <iframe class="fp-live-frame" title="FootPrint \xB7 GAIA@HOME" src="${fpEmbed()}"
+        style="width:100%;min-height:52vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe>
+      <p class="sn-kv" style="margin-top:6px">organism ${org} \xB7 water \u03C0 IP \xB7 no raw octets in chrome</p>
+    </div>`;
+    void (async () => {
+      const pulse = await nucleusPulse();
+      const el = host.querySelector("#fp-live-pulse");
+      if (el) el.textContent = `NUCLEUS ${pulse.alive} \xB7 ${pulse.gate}`;
+      const health = await probe(fpBase());
+      const h = host.querySelector("#fp-live-health");
+      if (h) h.textContent = health.ok ? `pore \xB7 \u03C0.house \xB7 ${health.status}` : "pore \xB7 offline \xB7 use nestgate.io";
+    })();
+  }
+  function boot() {
+    const host = document.getElementById("sn-footprint-live") || document.getElementById("fp-live-host") || document.querySelector("[data-mount='footprint-live']");
+    if (host instanceof HTMLElement) mount(host);
+    const ouro = document.getElementById("hud-ouroboros");
+    if (ouro && (location.hash === "#earth" || location.hash === "#goggles" || location.hash === "#fp")) {
+      let box = document.getElementById("sn-footprint-live");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "sn-footprint-live";
+        box.style.cssText = "position:relative;z-index:30;margin:1rem;max-width:960px";
+        ouro.appendChild(box);
+      }
+      mount(box);
+    }
+  }
+  var api = {
+    v: 3,
+    rna: true,
+    mount,
+    boot,
+    fpBase,
+    fpEmbed,
+    nestHref,
+    legacyGlobal: "GaiaFootLive",
+    stack: STACK_LAW,
+    law: LAW
+  };
   register("footprint-live", api);
   var w = window;
   if (!w["GaiaFootLive"]) w["GaiaFootLive"] = api;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => boot());
+  else boot();
 })();

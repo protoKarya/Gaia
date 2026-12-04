@@ -3,28 +3,35 @@
 use crate::json_min::esc;
 
 /// Thru-nav for corpus / book / museum shells (lossy oral→written).
-pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy'><div class='gaia-nav-inner'><a class='gaia-nav-brand' href='https://hud.primals.eco/senses'>gaia · oral</a><a href='https://kevin.primals.eco/'>kevin · ME</a><a href='https://water.primals.eco/'>water · leak</a><a href='https://detroit.primals.eco/'>detroit · record</a><a href='https://nestgate.io/' rel='noopener'>nestgate · oral</a><a href='/senses#maze'>maze · NP</a><a href='/me'>me · i</a><a href='/senses#hypothesis'>H₁ · i</a><a href='https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE'>coGen · i</a><a href='https://sporeprint.primals.eco/'>spore · written</a><a href='/wiki'>wiki · written</a><a href='/anderson'>anderson · written</a><a href='https://clutch.primals.eco/'>clutch · written</a><a href='https://hud.primals.eco/alexandria'>000 · library</a></div></nav>";
+pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy'><div class='gaia-nav-inner'><a class='gaia-nav-brand' href='https://hud.primals.eco/senses'>gaia · oral</a><a href='https://kevin.primals.eco/'>kevin · ME</a><a href='https://water.primals.eco/'>water · leak</a><a href='https://gaia.primals.eco/'>gaia · FOREHEAD</a><a href='https://hud.primals.eco/senses#university'>university</a><a href='https://detroit.primals.eco/'>detroit · wide body</a><a href='https://tuebor.primals.eco/'>tuebor · tail</a><a href='https://hud.primals.eco/senses#detroit'>surface walk</a><a href='https://github.com/defendDetroit/publicRecord'>publicRecord</a><a href='https://protokarya.github.io/sporePrint/'>sporePrint · birth</a><a href='https://nestgate.io/' rel='noopener'>nestgate · oral</a><a href='/senses#mesh'>mesh · catch</a><a href='https://protokarya.github.io/sporePrint/cogen/'>coGen · i</a><a href='https://hud.primals.eco/alexandria'>000 · library</a></div></nav>";
 
 // TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY — shared across every core shell
+// OUTER public Trefoil (persistent) → click INNER nestgate.io → pull ↑ HUD sovereign browser
 const NAV: &str = "<nav class='sn-links' aria-label='trefoil strands'>\
-<a href='/water' data-strand='gut'>GUT</a><a href='/ide' data-strand='brain'>BRAIN</a><a href='/anchor' data-strand='body'>BODY</a>\
-<a href='/ide'>⧉ DESK</a><a href='/paintings'>365</a><a href='https://kevin.primals.eco/'>kevin</a><a href='https://water.primals.eco/'>water</a></nav>";
-const LEFT: &str = "<div class='sn-angle' data-desk='p' title='P · desk'>P</div>\
-<aside class='sn-left' aria-label='trefoil left'>\
-<a href='/water' data-strand='gut' title='GUT'>GUT</a>\
-<a href='/ide' data-strand='brain' title='BRAIN'>BRAIN</a>\
-<a href='/anchor' data-strand='body' title='BODY'>BODY</a>\
-<a href='/ide' class='hot' title='LITHO DESK'>PANE</a></aside>\
-<div class='sn-sw' data-desk='not' title='−i'>−i</div>";
-const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' title='NP'>NP</div>\
-<div class='sn-ne' data-desk='np-hang' title='+90'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
+<a href='https://nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/'>GUT</a>\
+<a href='https://nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit'>BRAIN</a>\
+<a href='https://nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas'>BODY</a>\
+<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' title='PULL ↑ HUD sovereign'>⧉ DESK</a>\
+<a href='/paintings'>365</a><a href='https://kevin.primals.eco/'>kevin</a><a href='https://water.primals.eco/'>water</a><a href='/senses#detroit' title='readable surface walk'>detroit</a><a href='https://tuebor.primals.eco/'>tuebor</a></nav>";
+const LEFT: &str = "<div class='sn-angle' data-desk='p' data-hud-edge='1' title='P · DESK = HUD EDGE'>P</div>\
+<aside class='sn-left' aria-label='trefoil left · OUTER public'>\
+<a href='https://nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/' title='OUTER→INNER nestgate.io'>GUT</a>\
+<a href='https://nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit' title='OUTER→INNER nest · brain'>BRAIN</a>\
+<a href='https://nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas' title='OUTER→INNER nest · body'>BODY</a>\
+<a href='/senses?sovereign=1&up=1#desks' class='hot' data-tf-dive='up' title='PULL ↑ HUD · SOVEREIGN browser'>DESK</a></aside>\
+<div class='sn-sw' data-desk='not' data-hud-edge='1' title='−i · DESK EDGE'>−i</div>";
+const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-edge='1' title='NP · DESK = HUD EDGE'>NP</div>\
+<div class='sn-ne' data-desk='np-hang' data-hud-edge='1' title='+90 · DESK EDGE'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
 <aside class='sn-right' aria-label='sky right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button>\
-<a href='/rss' title='rss'>rss</a><a href='https://water.primals.eco/'>water</a></aside>\
-<footer class='sn-bottom' data-stereo='A' aria-label='GUT tube'>\
-<a href='/senses#mesh'>mesh</a><a href='/rss'>rss</a><a href='/senses#membrane'>membrane</a><a href='/ide'>⧉ desk</a></footer>";
+<a href='/rss' title='rss'>rss</a><a href='https://nestgate.io/?from=hud-trefoil' data-tf-dive='nest' title='INNER nestgate'>nest</a>\
+<a href='https://water.primals.eco/'>water</a></aside>\
+<footer class='sn-bottom' data-stereo='A' aria-label='GUT tube · OUTER→INNER→↑HUD'>\
+<a href='https://nestgate.io/?from=hud-trefoil' data-tf-dive='nest'>nest</a>\
+<a href='/senses#mesh'>mesh</a><a href='/rss'>rss</a><a href='/senses#membrane'>membrane</a>\
+<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' title='PULL ↑ HUD sovereign'>⧉ desk ↑</a></footer>";
 
 pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=34'></script>")).collect();
+    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=49'></script>")).collect();
     let chrome = if thru { THRU } else { "" };
     let body_class = if thru { "gaia-shell" } else { "sn-pane sn-trefoil" };
     let trefoil = if thru {
@@ -37,7 +44,7 @@ pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &s
     format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
-<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=34'></head>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=47'></head>\
 <body class='{body_class}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard'>{chrome}{trefoil}\
 {main_html}{sc}</body></html>",
         esc(title)
@@ -46,26 +53,54 @@ pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &s
 
 pub fn render_core_shell(slug: &str) -> Option<String> {
     match slug {
-        "senses" | "hud" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(false, "gaia · HUD · LITHO DESK INSIDE · Trefoil",
+        "senses" | "hud" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(false, "gaia · OUTER Trefoil · HUD sovereign browser",
+            "<meta name='description' content='OUTER public Trefoil — click INNER nestgate.io — pull UP to HUD sovereign browser. GAIA@HOME o.69.0.96.O'>",
+            "₃₁ OUTER · TREFOIL · PUBLIC",
+            "OUTER → nest → ↑ HUD sovereign",
+            "<main id='hud-one' class='sn-wrap' data-sovereign='1'><div class='sn-triptych' aria-label='OUTER trefoil · dive INNER nest'>\
+<a class='sn-tri gut' href='https://nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/' data-spot='skunky' data-layer='3'><b>GUT</b><span>OUTER→INNER nestgate</span></a>\
+<a class='sn-tri brain' href='https://nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit' data-spot='desk' data-layer='2'><b>BRAIN</b><span>nest desk · then ↑ HUD</span></a>\
+<a class='sn-tri body' href='https://nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas' data-spot='earth' data-layer='1'><b>BODY</b><span>nest body · then ↑ HUD</span></a>\
+</div><div id='hud-tabs' class='sn-tabs' data-hud-cam='1=1' title='OUTER persistent · pore navigates · HUD = sovereign window'>\
+<button class='sn-tab' data-spot='earth' data-tab='layers' data-layer='1' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas'>L1 earth</button>\
+<button class='sn-tab' data-spot='membrane' data-tab='membrane' data-layer='1'>membrane</button>\
+<button class='sn-tab' data-spot='hire' data-tab='resume' data-layer='1'>hire</button>\
+<button class='sn-tab active' data-spot='desk' data-tab='desks' data-layer='2' data-strand='brain' data-tf-dive='up'>L2 desk ↑</button>\
+<button class='sn-tab' data-spot='mirror' data-tab='mirror' data-layer='2' title='as above so below'>mirror</button>\
+<button class='sn-tab' data-spot='mesh' data-tab='mesh' data-layer='2'>mesh</button>\
+<button class='sn-tab' data-spot='litho' data-tab='litho' data-layer='2' data-href='/ide'>litho</button>\
+<button class='sn-tab' data-spot='skunky' data-tab='skunky' data-layer='3' data-strand='gut' data-tf-dive='nest' data-nest-path='/'>L3 nest</button>\
+<button class='sn-tab' data-spot='skin' data-tab='ectoderm' data-layer='3'>skin</button>\
+<button class='sn-tab' data-spot='water' data-tab='water' data-layer='3' data-href='/water'>water</button>\
+<button class='sn-tab' data-spot='detroit' data-tab='detroit' data-layer='2' title='wide body · publicRecord · readable surface'>detroit</button>\
+<button class='sn-tab' data-spot='tuebor' data-tab='tuebor' data-layer='2' data-href='https://tuebor.primals.eco/' title='tail · I will defend'>tuebor</button>\
+<button class='sn-tab' data-spot='primals' data-tab='primals' data-layer='2' title='15 Rust Primals · NUCLEUS dogfood'>primals</button>\
+<button class='sn-tab' data-spot='university' data-tab='university' data-layer='1' title='FOREHEAD · Gaia University · over MSU'>university</button>\
+<button class='sn-tab' data-spot='art' data-tab='art' data-layer='3' data-href='/paintings'>365</button></div>\
+<section id='hud-ouroboros' class='sn-earth-under' aria-label='Earth under · OUTER shell'></section>\
+<section id='hud-stage' class='sn-hud-over-earth' data-cam='layers-1-2-3' data-sovereign='1' aria-label='HUD SOVEREIGN browser window'></section></main>",
+            &["/static/js/redox/emitted/null-point.js", "/static/js/redox/emitted/hud-desk-edge.js", "/static/js/redox/emitted/hud-body-origin.js", "/static/js/redox/emitted/hud-trefoil-outer.js", "/static/js/redox/emitted/hud-unified-front.js", "/static/js/redox/emitted/hud-dual-ide-inject.js", "/static/js/redox/emitted/pi-ide-compose.js", "/static/js/redox/emitted/hud-shared-sphere.js", "/static/js/redox/emitted/hud-aperture-cross.js", "/static/js/redox/emitted/hud-rgb-planes.js", "/static/js/redox/emitted/hud-into-us.js", "/static/js/redox/emitted/hud-cogen-reform.js", "/static/js/redox/emitted/cogen-facets.js", "/static/js/redox/emitted/hud-layer-cam.js", "/static/js/redox/emitted/as-above-so-below.js", "/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/gaia-eyes.js", "/static/js/redox/emitted/ouroboros-orthogonal-hud.js", "/static/js/redox/emitted/globe-lithosphere.js", "/static/js/redox/emitted/organism-pi-body.js", "/static/js/redox/emitted/hud-outer-intra.js", "/static/js/redox/emitted/hud-nestgate-body.js", "/static/js/redox/emitted/footprint-live.js", "/static/js/redox/emitted/willis-chorus.js", "/static/js/redox/emitted/earth-goggles.js", "/static/js/redox/emitted/surface-walk.js", "/static/js/redox/emitted/detroit-desk.js", "/static/js/redox/emitted/primals-dogfood.js", "/static/js/redox/emitted/gaia-university.js", "/static/js/redox/emitted/nestgate-corona.js", "/static/js/redox/emitted/senses-boot.js"],
+        )),
+        "university" | "forehead" | "gaiau" | "gaiau-campus" => Some(doc_wrap(true, "gaia · FOREHEAD · Gaia University over MSU",
+            "<meta name='description' content='gaia.primals.eco FOREHEAD — Gaia University floats over MSU · FootPrint anchor · sporePrint birth · art science ethics'><link rel='canonical' href='https://gaia.primals.eco/'>",
+            "FOREHEAD · Gaia University",
+            "over MSU · sporePrint birth",
+            "<main class='sn-wrap' data-pane='university'><p class='sn-kv'>FOREHEAD seat ABOVE HUD · university · art Gaia made · science ethics return</p><div id='sn-gaia-university'></div></main>",
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/hypothesis-lab.js", "/static/js/redox/emitted/gaia-university.js", "/static/js/redox/emitted/gaia-vitruvius.js", "/static/js/redox/emitted/peace-ratio.js", "/static/js/redox/emitted/tube-feet.js"],
+        )),
+        "detroit" | "record" | "publicrecord" | "tuebor" | "walk" => Some(doc_wrap(true, "gaia · SURFACE WALK · detroit · tuebor · publicRecord",
+            "<meta name='description' content='Gaia wide body + tail — detroit publicRecord readable surface walk · tuebor I will defend · nestgate BODY'><link rel='canonical' href='https://hud.primals.eco/senses#detroit'>",
+            "SURFACE WALK · WIDE BODY + TAIL",
+            "detroit · tuebor · publicRecord",
+            "<main class='sn-wrap' data-pane='detroit'><p class='sn-kv'>WIDE BODY = detroit + publicRecord · TAIL = tuebor + paths · readable surface · nestgate BODY</p><div id='sn-surface-walk'></div><div id='sn-detroit-triad'></div><div id='sn-detroit-lib'></div><div id='sn-detroit-faces'></div></main>",
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/surface-walk.js", "/static/js/redox/emitted/detroit-desk.js", "/static/js/redox/emitted/tube-feet.js"],
+        )),
+        "browse" | "mirror" => Some(doc_wrap(false, "gaia · AS ABOVE · SO BELOW · sovereign browse",
             "",
-            "₃₁ HUD · LITHO DESK INSIDE",
-            "🦀 LITHO ≡ IDE ≡ INSIDE HUD",
-            "<main id='hud-one' class='sn-wrap'><div class='sn-triptych' aria-label='three strands'>\
-<a class='sn-tri gut' href='/water'><b>GUT</b><span>digest · INTO ALL</span></a>\
-<a class='sn-tri brain' href='/senses#desks'><b>BRAIN</b><span>LITHO DESK</span></a>\
-<a class='sn-tri body' href='/anchor'><b>BODY</b><span>human · agent</span></a>\
-</div><div id='hud-tabs' class='sn-tabs'>\
-<button class='sn-tab active' data-tab='desks' data-strand='brain'>desk</button>\
-<button class='sn-tab' data-tab='skunky' data-strand='gut'>skunky</button>\
-<button class='sn-tab' data-tab='ectoderm' data-strand='gut'>skin</button>\
-<button class='sn-tab' data-tab='mesh' data-strand='brain'>mesh</button>\
-<button class='sn-tab' data-tab='layers' data-strand='body'>earth</button>\
-<button class='sn-tab' data-tab='membrane'>membrane</button>\
-<button class='sn-tab' data-tab='resume'>hire</button>\
-<a class='sn-tab' href='/ide' style='text-decoration:none'>⧉ litho</a>\
-<a class='sn-tab' href='/paintings' style='text-decoration:none'>365</a></div>\
-<section id='hud-ouroboros' style='display:none'></section><section id='hud-stage'></section></main>",
-            &["/static/js/redox/amalgam-bus.js", "/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/ouroboros-orthogonal-hud.js", "/static/js/globe-lithosphere.js", "/static/js/organism-pi-body.js", "/static/js/redox/emitted/_all.js", "/static/js/redox/senses-boot.js"],
+            "🪞 AS ABOVE · SO BELOW",
+            "WAN hud.primals.eco ↓ LAN + FootPrint",
+            "<main class='sn-wrap'><div id='sn-as-above'></div><div id='sn-sovereign-browse'></div></main>",
+            &["/static/js/redox/emitted/as-above-so-below.js", "/static/js/redox/emitted/sovereign-browse.js", "/static/js/redox/emitted/tube-feet.js"],
         )),
         "nestgate" => Some(doc_wrap(false, "nestgate.io — OUTER · GUT sees OUT · Trefoil TRANS face",
             "<link rel='canonical' href='https://nestgate.io/'><meta name='description' content='nestgate.io OUTER TRANS — Gaia GUT strand sees OUT. Trefoil Klein tube.'>",
@@ -75,27 +110,27 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <a class='sn-tri brain' href='https://hud.primals.eco/ide'><b>BRAIN</b><span>desk pane · agent</span></a>\
 <a class='sn-tri body' href='https://hud.primals.eco/anchor'><b>BODY</b><span>human seats · Pixel</span></a></div>\
 <section id='ng-pi-globe'></section><section id='ng-corona-stage'></section></main>",
-            &["/static/js/redox/amalgam-bus.js", "/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/emitted/pi-senses.js", "/static/js/redox/emitted/nestgate-corona.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/pi-senses.js", "/static/js/redox/emitted/nestgate-corona.js"],
         )),
         "signal" => Some(doc_wrap(false, "gaia · Signal · BRAIN strand atomic tensor", "", "🧪 SIGNAL · BRAIN STRAND", "⚛️ C·Fe·N·P·S",
             "<main class='sn-wrap'><section id='sig-atomic-stage'></section></main>",
-            &["/static/js/redox/amalgam-bus.js", "/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/emitted/vine-gossip.js", "/static/js/redox/emitted/signal-atomic.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/vine-gossip.js", "/static/js/redox/emitted/signal-atomic.js"],
         )),
         "atlas" => Some(doc_wrap(false, "gaia · Atlas · BODY on Earth", "", "🌍 ATLAS · BODY STRAND", "📐 Girard Δ",
             "<main class='sn-wrap'><section id='ng-pi-globe'></section><section id='geo-atlas-stage'></section></main>",
-            &["/static/js/redox/amalgam-bus.js", "/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/emitted/pi-senses.js", "/static/js/redox/emitted/atlas-geodesic.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/pi-senses.js", "/static/js/redox/emitted/atlas-geodesic.js"],
         )),
         "tube" => Some(doc_wrap(false, "gaia · Tube · GUT archive", "", "📺 TUBE · GUT STRAND", "🔗 Renvois",
             "<main class='sn-wrap'><section id='tube-renvois-stage'></section></main>",
-            &["/static/js/redox/amalgam-bus.js", "/static/js/nestgate-hud-bridge.js", "/static/js/stereo-chiasm.js", "/static/js/redox/emitted/tube-renvois.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/tube-renvois.js"],
         )),
         "paintings" | "gallery" => Some(doc_wrap(false, "Gaia Ectoderm — GUT skin · 365 eaten", "", "🎨 ECTODERM · GUT SKIN", "🖼️ 377 · every image matters",
             "<main class='sn-wrap'><section id='ectoderm-full-gallery'></section></main>",
-            &["/static/js/redox/amalgam-bus.js", "/static/js/stereo-chiasm.js", "/static/js/redox/emitted/guidestone-spectrum.js", "/static/js/redox/emitted/ectoderm-lightbox.js", "/static/js/redox/emitted/ectoderm-skin.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/guidestone-spectrum.js", "/static/js/redox/emitted/ectoderm-lightbox.js", "/static/js/redox/emitted/ectoderm-skin.js"],
         )),
         "anchor" | "pair" | "left-eye" | "iphone" | "pixel" => Some(doc_wrap(false, "📱 Anchor · BODY strand · Outer→In", "", "📱 BODY · LEFT EYE", "🌈 Outer→In",
             "<main class='grx-shell' style='max-width:560px'><section class='grx-card'><h3>1 · Outer-Web-IN Proximity Walk &amp; bingoCube Reveal</h3><div id='anc-device' style='font-size:11px;color:#7dd3fc;margin-bottom:4px'></div><div id='anc-stage' style='font-size:12px;color:#86efac'></div><div id='anc-cube-grid' style='display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:210px;margin:10px auto'></div><div id='anc-meta' style='font-size:11px;color:#94a3b8;text-align:center'></div></section><section class='grx-card'><h3>2 · Touch / Gyroscope Spotlight &amp; Stereo Gaze Pad</h3><div style='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px'><button class='grx-vbtn active' id='anc-gyro-btn'>🧭 Motion / iPhone Gyro</button><button class='grx-vbtn' data-veil='off'>Veil OFF</button><button class='grx-vbtn' data-veil='fog'>🌫️ Fog</button><button class='grx-vbtn' data-veil='spotlight'>🔦 Spotlight</button></div><div id='anc-pad' style='height:170px;border-radius:12px;border:1px solid #38bdf8;display:flex;align-items:center;justify-content:center;touch-action:none;color:#bae6fd;font-size:12px;text-align:center;padding:12px'>Drag finger or tilt Pixel / iPhone to steer Desktop HUD Stereo &amp; Spotlight</div><div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center'><button class='grx-vbtn' data-vg='in'>🔬 i⁰ IN</button><button class='grx-vbtn active' data-vg='local'>🏠 i¹ LOCAL</button><button class='grx-vbtn' data-vg='out'>🔭 i² OUT</button><button class='grx-vbtn' data-vg='eye'>🎨 i³ 365</button></div></section></main>",
-            &["/static/js/redox/amalgam-bus.js", "/static/js/redox/emitted/chiasm-core.js", "/static/js/redox/emitted/io-bus.js", "/static/js/redox/emitted/mic-petaltongue.js", "/static/js/redox/emitted/mobile-anchor.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/chiasm-core.js", "/static/js/redox/emitted/io-bus.js", "/static/js/redox/emitted/mic-petaltongue.js", "/static/js/redox/emitted/mobile-anchor.js"],
         )),
         "encounter" | "encounters" | "404" => Some(render_catch_release_shell()),
         _ => None,

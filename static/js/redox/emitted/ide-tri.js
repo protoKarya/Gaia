@@ -29,6 +29,12 @@
   }
 
   // src/petals/ide-tri.ts
+  var MAGNET_LAW = "compass magnet \xB7 NOT a dipole \xB7 bidirectional TRI-POLE \xB7 TERA is the THIRD";
+  var WHO = {
+    i0: { who: "SHE", role: "TERA", label: "SHE \xB7 TERA \xB7 Earth" },
+    i1: { who: "ME", role: "observer", label: "ME" },
+    i2: { who: "OTHERS", role: "peers", label: "OTHERS" }
+  };
   function mobile() {
     return /Android|Pixel|iPhone|iPad|Mobile/i.test(navigator.userAgent || "");
   }
@@ -37,9 +43,9 @@
     return h === "localhost" || /^127\.|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\./.test(h);
   }
   function you() {
-    if (mobile()) return { id: "i2", name: "BODY eye", strand: "BODY", rank: 2 };
-    if (lan()) return { id: "i0", name: "BODY metal", strand: "BODY", rank: 0 };
-    return { id: "i1", name: "BRAIN pane", strand: "BRAIN", rank: 1 };
+    if (mobile()) return { id: "i2", name: "OTHERS \xB7 BODY eye", who: "OTHERS", role: "peers", strand: "BODY", rank: 2 };
+    if (lan()) return { id: "i0", name: "SHE \xB7 TERA \xB7 metal", who: "SHE", role: "TERA", strand: "BODY", rank: 0 };
+    return { id: "i1", name: "ME \xB7 BRAIN pane", who: "ME", role: "observer", strand: "BRAIN", rank: 1 };
   }
   async function probeI0() {
     try {
@@ -74,6 +80,6 @@
     }
     void host;
   }
-  var api = { you, focus, probeI0, mount, legacyGlobal: "GaiaIdeTri", v: 2 };
+  var api = { you, focus, probeI0, mount, WHO, MAGNET_LAW, legacyGlobal: "GaiaIdeTri", v: 3, rna: true };
   register("ide-tri", api);
 })();

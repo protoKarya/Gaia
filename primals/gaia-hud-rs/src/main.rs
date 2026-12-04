@@ -52,7 +52,7 @@ mod vantage;
 mod vine_gossip;
 mod watering_hole;
 mod seo_protocol; mod shadow_cast; mod mouth_pair; mod llms_door;
-mod webb_walk; mod voice_petal; mod zola_hugo_live; mod corpus_paint; mod tube_feet; mod stack_bench; mod lab_shells; mod kevin_hpc; mod kevin_bay; mod kevin_bill;
+mod webb_walk; mod voice_petal; mod zola_hugo_live; mod corpus_paint; mod tube_feet; mod stack_bench; mod lab_shells; mod kevin_hpc; mod kevin_bay; mod kevin_bill; mod detroit_bill; mod gaia_university; mod willis_circle;
 
 use chiasm::ChiasmRoom;
 use std::collections::HashMap;

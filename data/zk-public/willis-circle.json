@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "organ": "willis-circle",
+  "law": "Circle of Willis = 5 WAN plasmids · tag faces for back-triangulation of cloud fleet chorus · meta storm · human + agentic visitors · never homestead LAN",
+  "magnet": {
+    "i0": "SHE · TERA",
+    "i1": "ME",
+    "i2": "OTHERS",
+    "poles": 3,
+    "not": "dipole"
+  },
+  "faces": [
+    {
+      "id": "syd",
+      "name": "golgiSydney",
+      "label": "SYD",
+      "role": "origin · POLARIS mouth",
+      "city": "Sydney",
+      "cc": "AU",
+      "lat": -33.87,
+      "lon": 151.21,
+      "pi": "π.house · plasmid",
+      "href": "https://hud.primals.eco/",
+      "public_last": "68"
+    },
+    {
+      "id": "fsn",
+      "name": "golgiHetzner",
+      "label": "FSN",
+      "role": "EU ear",
+      "city": "Falkenstein",
+      "cc": "DE",
+      "lat": 50.476,
+      "lon": 12.37,
+      "pi": "π.plasmid",
+      "href": "https://hud.primals.eco/",
+      "public_last": "35"
+    },
+    {
+      "id": "atl",
+      "name": "golgiVultrAtl",
+      "label": "ATL",
+      "role": "Americas south-east",
+      "city": "Atlanta",
+      "cc": "US",
+      "lat": 33.749,
+      "lon": -84.388,
+      "pi": "π.plasmid",
+      "href": "https://hud.primals.eco/",
+      "public_last": "137"
+    },
+    {
+      "id": "va",
+      "name": "golgiBody",
+      "label": "VA",
+      "role": "Americas east · Ashburn",
+      "city": "Ashburn",
+      "cc": "US",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "pi": "π.plasmid",
+      "href": "https://hud.primals.eco/",
+      "public_last": "29"
+    },
+    {
+      "id": "nrt",
+      "name": "golgiVultr",
+      "label": "NRT",
+      "role": "Asia-Pacific",
+      "city": "Tokyo",
+      "cc": "JP",
+      "lat": 35.676,
+      "lon": 139.65,
+      "pi": "π.plasmid",
+      "href": "https://hud.primals.eco/",
+      "public_last": "29"
+    }
+  ],
+  "msu_anchor": {
+    "lat": 42.701,
+    "lon": -84.4822,
+    "label": "Gaia University · FOREHEAD over MSU",
+    "role": "origin · known public campus · FootPrint pin"
+  },
+  "chorus": {
+    "human": "campfire · shadow_cast country pins",
+    "agentic": "skunky_ingest · chorus_bots · epitope mask",
+    "meta_storm": "rain_flow fleet rps · willis wave tempo",
+    "back_tri": "visitor country ↔ nearest 1–3 Willis faces · FootPrint pins ground truth"
+  }
+}

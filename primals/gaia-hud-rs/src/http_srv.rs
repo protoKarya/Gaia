@@ -92,7 +92,21 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
         "/api/heart" | "/heartbeat" => { let b = crate::seo_protocol::heart(); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
         "/api/seo" => { let b = crate::seo_protocol::seo_json(&host); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
         "/api/shadow" | "/api/welcome" => { let b = crate::shadow_cast::json(&loc); return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host); }
+        "/api/willis" | "/api/willis-circle" | "/willis.json" => {
+            let b = crate::willis_circle::json(&repo, &loc);
+            return send(stream, 200, "application/json; charset=utf-8", b.as_bytes(), &path, &host);
+        }
+        // LAN mouth: /footprint → FootPrint planner (not JSON). /api/footprint stays JSON unless browser Accept: text/html
+        "/footprint" | "/footPrint" | "/FootPrint" => {
+            let _ = stream.write_all(b"HTTP/1.1 302 Found\r\nLocation: /as/footprint.primal.eco/\r\nCache-Control: no-store\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+            return;
+        }
         _ => {}
+    }
+    let accept = hdr_val(hdr_block, "accept:").to_ascii_lowercase();
+    if path == "/api/footprint" && accept.contains("text/html") && !accept.contains("application/json") {
+        let _ = stream.write_all(b"HTTP/1.1 302 Found\r\nLocation: /as/footprint.primal.eco/\r\nCache-Control: no-store\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        return;
     }
     if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms, authed) {
         return send(stream, 200, ct, payload.as_bytes(), &path, &host);

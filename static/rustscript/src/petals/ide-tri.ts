@@ -1,5 +1,8 @@
 /**
- * ide-tri — LITHO DESK foci i⁰ metal · i¹ pane · i² eye (rustScript).
+ * ide-tri — LITHO DESK foci · compass TRI-POLE (rustScript).
+ * LAW: red|blue bars = magnets · NOT dipole · bidirectional TRI-POLE.
+ * When 2 magnets meet on the planet, TERA is the THIRD.
+ * i0 = SHE = TERA · i1 = ME · i2 = OTHERS
  * Protein twin: static/js/redox/ide-tri.js
  */
 import { fromNullable, isSome } from '@protokarya/rustscript';
@@ -7,13 +10,24 @@ import { register } from '../amalgam-bus';
 
 export type IdeId = 'i0' | 'i1' | 'i2';
 export type EyeRole = 'left' | 'right' | 'third';
+export type MagnetWho = 'SHE' | 'ME' | 'OTHERS';
 
 export interface IdeYou {
   id: IdeId;
   name: string;
+  who: MagnetWho;
+  role: 'TERA' | 'observer' | 'peers';
   strand: 'BODY' | 'BRAIN';
   rank: number;
 }
+
+export const MAGNET_LAW =
+  'compass magnet · NOT a dipole · bidirectional TRI-POLE · TERA is the THIRD';
+export const WHO: Record<IdeId, { who: MagnetWho; role: IdeYou['role']; label: string }> = {
+  i0: { who: 'SHE', role: 'TERA', label: 'SHE · TERA · Earth' },
+  i1: { who: 'ME', role: 'observer', label: 'ME' },
+  i2: { who: 'OTHERS', role: 'peers', label: 'OTHERS' },
+};
 
 function mobile(): boolean {
   return /Android|Pixel|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
@@ -24,9 +38,9 @@ function lan(): boolean {
 }
 
 export function you(): IdeYou {
-  if (mobile()) return { id: 'i2', name: 'BODY eye', strand: 'BODY', rank: 2 };
-  if (lan()) return { id: 'i0', name: 'BODY metal', strand: 'BODY', rank: 0 };
-  return { id: 'i1', name: 'BRAIN pane', strand: 'BRAIN', rank: 1 };
+  if (mobile()) return { id: 'i2', name: 'OTHERS · BODY eye', who: 'OTHERS', role: 'peers', strand: 'BODY', rank: 2 };
+  if (lan()) return { id: 'i0', name: 'SHE · TERA · metal', who: 'SHE', role: 'TERA', strand: 'BODY', rank: 0 };
+  return { id: 'i1', name: 'ME · BRAIN pane', who: 'ME', role: 'observer', strand: 'BRAIN', rank: 1 };
 }
 
 export async function probeI0(): Promise<boolean> {
@@ -66,6 +80,6 @@ export function mount(host: HTMLElement | null): void {
   void host;
 }
 
-const api = { you, focus, probeI0, mount, legacyGlobal: 'GaiaIdeTri', v: 2 };
+const api = { you, focus, probeI0, mount, WHO, MAGNET_LAW, legacyGlobal: 'GaiaIdeTri', v: 3, rna: true };
 register('ide-tri', api);
 export { api };

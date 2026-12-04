@@ -1,0 +1,26 @@
+{
+  "law": "1=1 spots · ALL entities live once · HUD camera zooms/rotates to YOU · layers 1-2-3 only · no interlayer desks",
+  "layers": {
+    "1": { "id": 1, "strand": "body", "name": "BODY", "role": "earth · membrane · hire · human seat", "z": 1 },
+    "2": { "id": 2, "strand": "brain", "name": "BRAIN", "role": "desk · mesh · tools · agent pane", "z": 2 },
+    "3": { "id": 3, "strand": "gut", "name": "GUT", "role": "water · skin · rain · tissue intake", "z": 3 }
+  },
+  "spots": [
+    { "id": "earth", "layer": 1, "label": "earth", "tab": "layers", "az": 0, "el": -18, "zoom": 0.92, "mounts": ["sn-athome", "sn-live-feeds", "sn-perm-mount", "sn-pi-win", "sn-pi-globe"] },
+    { "id": "membrane", "layer": 1, "label": "membrane", "tab": "membrane", "az": 40, "el": -8, "zoom": 1.05, "mounts": ["sn-athome", "sn-live-feeds", "sn-perm-mount", "sn-membrane-earth", "sn-hex"] },
+    { "id": "hire", "layer": 1, "label": "hire", "tab": "resume", "az": -50, "el": 6, "zoom": 1.15, "mounts": ["sn-hire"] },
+    { "id": "university", "layer": 1, "label": "university", "tab": "university", "az": -12, "el": 22, "zoom": 1.18, "mounts": ["sn-gaia-university"], "note": "FOREHEAD · gaia.primals.eco · GaiaU over MSU · sporePrint birth · FootPrint anchor 42.7010,-84.4822" },
+    { "id": "desk", "layer": 2, "label": "desk", "tab": "desks", "az": 0, "el": 0, "zoom": 1.0, "mounts": ["biome-heart", "outer-heart", "ν-pass", "rr-cube", "sn-campfire", "sn-ide-tri", "sn-litho-desk", "sn-desks-mount"], "note": "DESK = HUD EDGE = P · NP · −i · +90 · layer null" },
+    { "id": "mirror", "layer": 2, "label": "mirror", "tab": "mirror", "az": 45, "el": 8, "zoom": 1.08, "mounts": ["sn-as-above"], "note": "as above so below · INTRA face = 45° · hud.primals.eco ↓ local+FootPrint" },
+    { "id": "mesh", "layer": 2, "label": "mesh", "tab": "mesh", "az": 55, "el": 4, "zoom": 1.08, "mounts": ["sn-mesh-mount"] },
+    { "id": "detroit", "layer": 2, "label": "detroit", "tab": "detroit", "az": 95, "el": -6, "zoom": 1.05, "mounts": ["sn-surface-walk", "sn-detroit-triad"], "note": "wide BODY · publicRecord · readable surface walk" },
+    { "id": "primals", "layer": 2, "label": "primals", "tab": "primals", "az": -70, "el": 4, "zoom": 1.1, "mounts": ["sn-primals-dogfood"], "note": "15 Rust Primals · NUCLEUS dogfood" },
+    { "id": "litho", "layer": 2, "label": "litho", "href": "/ide", "az": -35, "el": 10, "zoom": 1.12, "mounts": [] },
+    { "id": "skunky", "layer": 3, "label": "skunky", "tab": "skunky", "az": 20, "el": 12, "zoom": 1.1, "mounts": ["sn-campfire", "sn-vine", "sn-hex", "sn-atlas"] },
+    { "id": "skin", "layer": 3, "label": "skin", "tab": "ectoderm", "az": -25, "el": 16, "zoom": 1.14, "mounts": ["sn-spectrum-mount", "sn-ectoderm-mount"] },
+    { "id": "rain", "layer": 3, "label": "rain", "tab": "rain", "az": 70, "el": 8, "zoom": 1.06, "mounts": ["sn-rain-mount"] },
+    { "id": "water", "layer": 3, "label": "water", "href": "/water", "az": 180, "el": 5, "zoom": 1.2, "mounts": [] },
+    { "id": "tissue", "layer": 3, "label": "tissue", "href": "/api/tissue", "az": 150, "el": -4, "zoom": 1.18, "mounts": [] },
+    { "id": "art", "layer": 3, "label": "365", "href": "/paintings", "az": -80, "el": 14, "zoom": 1.1, "mounts": [] }
+  ]
+}
