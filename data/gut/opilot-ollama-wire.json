@@ -1,0 +1,15 @@
+﻿{
+    "law":  "Opilot = Copilot Chat → native Ollama /api · NOT :7780 OpenAI drawbridge",
+    "organ":  "opilot-ollama-wire",
+    "prove":  {
+                  "fleet_native_tags":  59,
+                  "7780_api_tags":  "404 expected",
+                  "heart":  4
+              },
+    "opilot_host":  "http://127.0.0.1:11435",
+    "ts":  "2026-12-05T12:14:40-05:00",
+    "alt_heart":  "http://192.168.4.114:11434",
+    "ok":  true,
+    "need":  "GitHub Copilot Chat extension",
+    "continue_stays":  "http://127.0.0.1:7780/v1"
+}

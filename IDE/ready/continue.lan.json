@@ -1,0 +1,33 @@
+{
+  "models": [
+    {
+      "title": "Gaia Tower ATOMIC (LAN polaris)",
+      "provider": "openai",
+      "model": "gaia-tissue-code:2026-12-05",
+      "apiBase": "http://192.168.4.147:7780/v1",
+      "apiKey": "ollama"
+    },
+    {
+      "title": "Gaia Fleet union (LAN)",
+      "provider": "openai",
+      "model": "gaia-tissue-code:2026-12-05",
+      "apiBase": "http://192.168.4.147:11435/v1",
+      "apiKey": "ollama"
+    },
+    {
+      "title": "biomeGate HEART",
+      "provider": "openai",
+      "model": "gaia-tissue-code:2026-12-05",
+      "apiBase": "http://192.168.4.114:11434/v1",
+      "apiKey": "ollama"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "ATOMIC LAN complete",
+    "provider": "openai",
+    "model": "gaia-tissue-code:2026-12-05",
+    "apiBase": "http://192.168.4.147:7780/v1",
+    "apiKey": "ollama"
+  },
+  "allowAnonymousTelemetry": false
+}

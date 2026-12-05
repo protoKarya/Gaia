@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "stamp": "PARENT",
+  "ts": "2026-12-05T12:21:30-05:00",
+  "topic": "IDE/ ready+bin any-gate inject · publish GitHub",
+  "pack": "IDE/",
+  "prove": {
+    "inject": true,
+    "gaia_ide": "http://127.0.0.1:3142/ → 200",
+    "continue": "~/.continue/config.json → :7780/v1",
+    "opilot": "Code/User/settings.json → :11435 native",
+    "bin": "%LOCALAPPDATA%\\Gaia\\bin\\gaia-ide.exe"
+  },
+  "ingest": [
+    "primals/biomeOS/crates/gaia-ide",
+    "runtime/continue-gaia-*.json",
+    "data/gut/coding-agent-mesh.json",
+    "wateringHole/handoffs/MISE_LOCAL_ONLY_IDE_OSINT_AMALGAM_2026-12-05.md"
+  ],
+  "any_gate": "IDE/bin/inject.ps1 -PolarisIp 192.168.4.147 -StartIde",
+  "law": "LOCAL cook · Cursor=BIG BROTHER · Opilot native fleet · Continue ATOMIC"
+}

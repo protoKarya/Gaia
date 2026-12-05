@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "stamp": "PARENT",
+  "ts": "2026-12-05T12:13:30-05:00",
+  "topic": "coding-agent LAN fleet + mesh + HUD face",
+  "status": "LIVE",
+  "yes": {
+    "lan_fleet": "any gate → http://192.168.4.147:7780/v1 (ATOMIC) or :11435/v1 (union) key ollama",
+    "mesh": "crosstalk announced · fleet-gates.join carries coding_agent_atomic + coding_agent_hud",
+    "hud_lan": "http://192.168.4.147:8795/api/coding-agent + /senses#coding-agent petal"
+  },
+  "wan": {
+    "face": "https://hud.primals.eco/senses#coding-agent",
+    "mode": "advertise-only until Trefoil skin carries the petal + ai.primals.eco drawbridge JSON",
+    "cook_stays": "192.168.4.147:7780/v1"
+  },
+  "binds": "0.0.0.0:{7780,8795,11435}",
+  "seed": "runtime/continue-gaia-lan-fleet.config.json",
+  "script": "scripts/gaian/coding_agent_mesh_inject.ps1",
+  "law": "Cursor=BIG BROTHER · LOCAL cook on left foot · no part swaps · FootPrint HOLD"
+}

@@ -88,6 +88,7 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         "/api/tissue" | "/tissue.json" | "/api/ollama" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/tissue-live.json")).unwrap_or_else(|_| std::fs::read_to_string(repo.join("data/body/ollama-fleet.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"tissue\"}".into())))),
         "/api/local-ai" | "/api/local_ai" | "/api/ai/local" | "/local-ai.json" => Some((JSON, crate::local_ai::json(repo))),
         "/api/hud-ai" | "/api/ai/backend" | "/hud-ai.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/hud-ai-backend.json")).unwrap_or_else(|_| crate::local_ai::json(repo)))),
+        "/api/coding-agent" | "/api/agent/coding" | "/coding-agent.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/coding-agent-mesh.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"coding-agent\"}".into()))),
         "/api/local-forge" | "/api/forge/local" | "/local-forge.json" => Some((JSON, crate::local_forge::json(repo))),
         "/api/fleet" | "/api/ollama-fleet" | "/fleet.json" => Some((JSON, crate::ollama_fleet::json(repo))),
         "/api/webpi" | "/webpi.json" => Some((JSON, crate::pi_webpi::json(repo))),

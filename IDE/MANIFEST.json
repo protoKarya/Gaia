@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "pack": "IDE",
+  "version": "2026-12-05",
+  "law": "LOCAL cook · Cursor=BIG BROTHER · left foot :7780 · fleet :11435 · heart .114:11434 · gaia-ide :3142",
+  "ready": {
+    "mouths": "ready/mouths.json",
+    "continue_atomic": "ready/continue.atomic.json",
+    "continue_lan": "ready/continue.lan.json",
+    "opilot": "ready/opilot.settings.json",
+    "coding_agent": "ready/coding-agent.json",
+    "env": "ready/env.gate.example"
+  },
+  "bin": {
+    "gaia_ide_win": "bin/gaia-ide.exe",
+    "inject_win": "bin/inject.ps1",
+    "inject_unix": "bin/inject.sh",
+    "start_win": "bin/start-ide.ps1",
+    "start_unix": "bin/start-ide.sh"
+  },
+  "source_crate": "primals/biomeOS/crates/gaia-ide",
+  "shells": ["gaia-ide:3142", "VS Code + Continue", "VS Code + Opilot (native /api)", "aider"],
+  "mcp": ["squirrel", "gaia-hands"],
+  "inject_any_gate": "IDE/bin/inject.ps1 -PolarisIp 192.168.4.147   OR   ./IDE/bin/inject.sh --polaris 192.168.4.147"
+}

@@ -1,0 +1,15 @@
+{
+  "atomic_loop": "http://127.0.0.1:7780/v1",
+  "atomic_lan": "http://192.168.4.147:7780/v1",
+  "fleet_loop": "http://127.0.0.1:11435/v1",
+  "fleet_lan": "http://192.168.4.147:11435/v1",
+  "fleet_native": "http://127.0.0.1:11435",
+  "fleet_native_lan": "http://192.168.4.147:11435",
+  "heart": "http://192.168.4.114:11434/v1",
+  "heart_native": "http://192.168.4.114:11434",
+  "gaia_ide": "http://127.0.0.1:3142",
+  "hud_coding": "http://192.168.4.147:8795/api/coding-agent",
+  "model": "gaia-tissue-code:2026-12-05",
+  "api_key": "ollama",
+  "note": "Continue/aider → OpenAI /v1 mouths · Opilot → native Ollama host (no /v1) · gaia-ide GAIA_IDE_OLLAMA=native base"
+}

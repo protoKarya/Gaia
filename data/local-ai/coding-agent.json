@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "organ": "coding-agent",
+  "law": "Inject across LAN fleet + mesh · HUD advertises · cook on left foot",
+  "continue": {
+    "apiBase": "http://127.0.0.1:7780/v1",
+    "apiBaseLan": "http://192.168.4.147:7780/v1",
+    "apiKey": "ollama",
+    "model": "gaia-tissue-code:2026-12-05"
+  },
+  "gates_how_to": {
+    "on_polaris": "http://127.0.0.1:7780/v1",
+    "from_any_lan_gate": "http://192.168.4.147:7780/v1",
+    "fleet_union": "http://192.168.4.147:11435/v1",
+    "heart_direct": "http://192.168.4.114:11434/v1"
+  },
+  "hud": {
+    "api": "/api/coding-agent",
+    "senses": "/senses#coding-agent",
+    "wan": "https://hud.primals.eco/senses#coding-agent"
+  }
+}
