@@ -28,14 +28,20 @@
 - [x] Sound/singing seed (chord borrowed · songBird / ears / voice_petal)  
 - [x] Footprint seats i0/i1/i2 named  
 
-### Open (plan backlog)
-- [ ] Reload MCP so `user-squirrel` runs Gaia lens (not old FORGE path)  
-- [ ] Metal `gaia-ide` `:3142` release boot (cargo kicked)  
+### Progress: **2/3** (2026-12-05 climb from halfway)
+- [x] Metal `gaia-ide` `:3142` UP (v4.57.0)  
+- [x] Parity scorecard v0: `data/gut/parity/scorecard-2026-12-05.json` (house+online)  
+- [x] Audible Fsus4 spike: `static/gaia-chord.html`  
+- [x] Pushed Gaia / whitePaper gen6 / squirrel lens / sporePrint stub  
+- [ ] Reload MCP so `user-squirrel` runs Gaia lens path  
 - [ ] Comfy `:8188` when pixels need workflows  
 - [ ] Furry/anthro checkpoint optional for R34 quality  
-- [ ] songBird desk wake · cochlea not deaf · audible reload triad  
-- [ ] Parity scorecard: weekly tissue vs Ultra on fixed desk tasks  
-- [ ] sporePrint page draft only after scorecard ≥ threshold  
+- [ ] songBird desk wake · cochlea not deaf · wire chord into reload triad  
+- [ ] Ultra manual ratings on same parity suite  
+- [ ] sporePrint undraft after richer scorecard  
+- [ ] Free disk (~8.8GB) so Cursor DB backups stop failing  
+
+### Open (plan backlog) — see Progress block above for live checks
 
 ---
 

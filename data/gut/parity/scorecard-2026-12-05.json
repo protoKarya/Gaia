@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "organ": "parity-scorecard",
+  "ts": "2026-12-05T07:18:45.822668",
+  "progress": "2/3",
+  "law": "house vs online vs Ultra(manual) \u00b7 Ultra not auto-called from this stamp",
+  "suite": [
+    {
+      "task": "ping",
+      "lane": "house",
+      "ok": true,
+      "ms": 170,
+      "model": "gaia-tissue-code:2026-11-13",
+      "text": "\nPARITY_HOUSE"
+    },
+    {
+      "task": "ping",
+      "lane": "online",
+      "ok": true,
+      "ms": 1665,
+      "model": "openai/gpt-6-luna",
+      "text": "PARITY_ONLINE"
+    }
+  ],
+  "seats": {
+    "ide3142": true,
+    "hud": true,
+    "forge": true,
+    "comfy": false
+  },
+  "next": "operator rates Ultra on same prompts in Cursor turbo seat"
+}

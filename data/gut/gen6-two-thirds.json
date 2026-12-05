@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "organ": "gen6-progress",
+  "progress": "2/3",
+  "from": "1/2 pause",
+  "ts": "2026-12-05T07:19:00-05:00",
+  "pushed": {
+    "Gaia": "0401dbd3d → origin + eastgate northgate/redox-living-mesh-2026-11-29",
+    "whitePaper": "09401ea main gen6 theory",
+    "squirrel": "2489600 membrane-lens + squirrel.toml",
+    "sporePrint": "02bbe13 draft stub"
+  },
+  "closed_toward_two_thirds": [
+    "gaia-ide :3142 UP (v4.57.0)",
+    "hybrid Cursor rewired house=tissue turbo=Ultra",
+    "parity scorecard house 170ms + online OK",
+    "static/gaia-chord.html Fsus4 WebAudio",
+    "scripts/gaian/* durable (runtime/_ ignored)"
+  ],
+  "still_open_for_full": [
+    "Comfy :8188",
+    "MCP process restart onto Gaia lens",
+    "gaia-ide vendor fetch (Monaco warn)",
+    "disk free ~8.8GB — bak copies of state.vscdb risky",
+    "Ultra manual parity ratings",
+    "songBird wake / live cochlea"
+  ],
+  "law": "wateringHole plans · whitePaper theory · sporePrint waits"
+}
