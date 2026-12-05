@@ -1,0 +1,14 @@
+{
+  "type": "klein-fold-localities",
+  "fold": "GAIA@HOME",
+  "dns": "hud.home.primals.eco",
+  "pattern": "{locality}.hud.home.primals.eco",
+  "localities": [
+    {"id": "detroit", "face": "https://detroit.primals.eco/", "fold": "https://detroit.hud.home.primals.eco/", "tubes": ["tuebor", "clutch", "gorilla"]},
+    {"id": "kevin", "face": "https://kevin.primals.eco/", "fold": "https://kevin.hud.home.primals.eco/", "tubes": ["hire", "sporeprint"]},
+    {"id": "water", "face": "https://water.primals.eco/", "fold": "https://water.hud.home.primals.eco/", "tubes": ["old-faithful"]},
+    {"id": "tuebor", "face": "https://tuebor.primals.eco/", "fold": "https://tuebor.hud.home.primals.eco/", "tubes": [], "parent": "detroit"},
+    {"id": "clutch", "face": "https://clutch.primals.eco/", "fold": "https://clutch.hud.home.primals.eco/", "tubes": [], "parent": "detroit"},
+    {"id": "gorilla", "face": "https://gorilla.primals.eco/", "fold": "https://gorilla.hud.home.primals.eco/", "tubes": [], "parent": "detroit"}
+  ]
+}

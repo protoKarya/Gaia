@@ -1,26 +1,27 @@
 {
   "type": "seo",
-  "ts": "2026-12-02T21:30:00Z",
+  "ts": "2026-12-05T19:57:00Z",
   "landing": "https://kevin.primals.eco/",
   "outer_triad": {
     "kevin": "https://kevin.primals.eco/",
-    "hud": "https://hud.primals.eco/senses",
-    "water": "https://water.primals.eco/"
+    "hud": "https://hud.home.primals.eco/senses",
+    "water": "https://water.primals.eco/",
+    "hud_legacy": "https://hud.primals.eco/senses"
   },
   "detroit_public_triad": {
     "detroit": "https://detroit.primals.eco/",
     "publicRecord": "https://github.com/defendDetroit/publicRecord",
     "defendDetroit": "https://github.com/defendDetroit"
   },
-  "law": "kevin = ME SEO door · hud + water = outer triad hop-1 · detroit = public-record SEO door · publicRecord + defendDetroit hop-1 · supporting ≤3 hops",
+  "law": "kevin=ME SEO · Klein fold GAIA@HOME = HUD browser for ALL localities · detroit in fold · FootPrint spawns tubes · water FREE subagent",
   "domains": {
     "kevin.primals.eco": {
       "status": "LIVE",
       "role": "ME landing · SEO door"
     },
     "hud.primals.eco": {
-      "status": "LIVE",
-      "role": "Earth instrument"
+      "status": "LEGACY→FOLD",
+      "role": "dissolves into hud.home.primals.eco Klein browser"
     },
     "water.primals.eco": {
       "status": "LIVE",
@@ -45,7 +46,19 @@
     },
     "nestgate.io": {
       "status": "LIVE",
-      "role": "visit-only TRANS · not amalgam"
+      "role": "BODY THROUGH · near primals · MCP feel ≠ apex down"
+    },
+    "hud.home.primals.eco": {
+      "status": "LAW",
+      "role": "Klein-fold HUD browser · GAIA@HOME"
+    },
+    "home.primals.eco": {
+      "status": "LAW",
+      "role": "GAIA@HOME fold apex (DNS-safe)"
+    },
+    "detroit.hud.home.primals.eco": {
+      "status": "LAW",
+      "role": "detroit locality inside fold"
     }
   },
   "robots": "User-agent: *\nAllow: /\nSitemap: https://kevin.primals.eco/sitemap.xml\nSitemap: https://detroit.primals.eco/sitemap.xml\n",
@@ -53,5 +66,14 @@
   "llms": "/llms.txt",
   "pulse": "https://hud.primals.eco/pulse",
   "catalog": "/static/outer-triad-landing.json",
-  "detroit_catalog": "/static/detroit-public-triad.json"
+  "detroit_catalog": "/static/detroit-public-triad.json",
+  "klein_fold": {
+    "symbolic": "GAIA@HOME",
+    "dns_fold": "https://hud.home.primals.eco/senses",
+    "pattern": "https://{locality}.hud.home.primals.eco/",
+    "law": "hud.primals.eco dissolves into Klein-fold browser for ALL primals.eco localities",
+    "catalog": "/static/klein-fold-localities.json",
+    "detroit_in_fold": true,
+    "footprint": "touch detroit · spawn tubes for other localities as needed"
+  }
 }

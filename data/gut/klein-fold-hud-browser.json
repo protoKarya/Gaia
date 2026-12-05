@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "organ": "klein-fold-hud-browser",
+  "ts": "2026-12-05T14:57:00-05:00",
+  "law": "Dissolve singular hud.primals.eco as THE only HUD · remake as Klein-fold browser for ALL primals.eco localities · GAIA@HOME is the fold · FootPrint touches detroit and spawns tubes for other localities as needed",
+  "symbolic": {
+    "fold": "GAIA@HOME",
+    "intraphase": "o.69.0.96.O",
+    "topology": "Klein bottle · inside=outside · one browser many localities"
+  },
+  "dns_safe": {
+    "note": "@ is not valid in DNS labels · symbolic GAIA@HOME · DNS uses home.",
+    "fold_apex": "https://home.primals.eco/",
+    "hud_fold": "https://hud.home.primals.eco/senses",
+    "pattern": "https://{locality}.hud.home.primals.eco/",
+    "legacy_alias": {
+      "hud.primals.eco": "folds INTO hud.home.primals.eco (skin browser)",
+      "detroit.primals.eco": "locality face · also detroit.hud.home.primals.eco"
+    }
+  },
+  "localities": [
+    {
+      "id": "detroit",
+      "face": "https://detroit.primals.eco/",
+      "fold": "https://detroit.hud.home.primals.eco/",
+      "role": "public-record SEO door · Cash for Kids 2",
+      "tube": ["tuebor", "clutch", "gorilla"],
+      "footprint": "MAY touch · spawn tuebor tubes for sibling localities"
+    },
+    {
+      "id": "kevin",
+      "face": "https://kevin.primals.eco/",
+      "fold": "https://kevin.hud.home.primals.eco/",
+      "role": "ME SEO door"
+    },
+    {
+      "id": "water",
+      "face": "https://water.primals.eco/",
+      "fold": "https://water.hud.home.primals.eco/",
+      "role": "Old Faithful GUT"
+    },
+    {
+      "id": "tuebor",
+      "face": "https://tuebor.primals.eco/",
+      "fold": "https://tuebor.hud.home.primals.eco/",
+      "role": "defend · hop-1 from detroit",
+      "spawned_from": "detroit"
+    }
+  ],
+  "nestgate": {
+    "status_probe": "https://nestgate.io → 200 (BODY) · MCP SSE live",
+    "role": "BODY THROUGH · near primals · never iframe SKIN",
+    "note": "If nestgate feels down, check MCP client / membrane URL — apex HTML was 200"
+  },
+  "footprint": {
+    "hold": "mesh JSON HOLD until dogfood green",
+    "may": "touch detroit · spawn tube feet for other localities as needed",
+    "law": "FootPrint is locality tube-spawner inside the Klein fold — not a second HUD"
+  },
+  "browser": {
+    "lan": "http://127.0.0.1:8795/senses#klein-fold",
+    "api": "http://127.0.0.1:8795/api/klein-fold",
+    "wan_legacy": "https://hud.primals.eco/senses#klein-fold",
+    "wan_fold": "https://hud.home.primals.eco/senses#klein-fold"
+  }
+}
