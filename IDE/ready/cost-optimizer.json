@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "organ": "gaia-cost-optimizer",
+  "law": "FREE = Gaia Tower ATOMIC :7780 · TURBO = Cursor Ultra BIG BROTHER · AUTO prefers FREE",
+  "lanes": {
+    "free": {
+      "name": "Gaia FREE",
+      "mouth": "http://127.0.0.1:7780",
+      "v1": "http://127.0.0.1:7780/v1",
+      "model": "gaia-tissue-code:2026-12-05",
+      "cursor": {
+        "enableLocalModels": true,
+        "ollamaUrl": "http://127.0.0.1:7780",
+        "useOpenAIKey": false,
+        "note": "FREE via Cursor local models → songBird (no Override fight)"
+      },
+      "vscode": {
+        "continue": "http://127.0.0.1:7780/v1",
+        "opilot": "http://127.0.0.1:7780",
+        "mcp": "squirrel+gaia → :7780"
+      },
+      "cost": 0
+    },
+    "turbo": {
+      "name": "Cursor Ultra BIG BROTHER",
+      "mouth": "cursor-cloud",
+      "models": ["claude-4.5-opus-high-thinking", "grok-4.7", "gpt-5.1-codex-max-high"],
+      "cursor": {
+        "useOpenAIKey": false,
+        "enableLocalModels": true,
+        "note": "Ultra seats stay cloud · house still available as FREE local"
+      },
+      "cost": "plan"
+    },
+    "auto": {
+      "name": "AUTO · FREE first",
+      "rule": "default FREE local · escalate TURBO only for hard seats (plan/background/deep-search)",
+      "house_seats": ["composer", "cmd-k", "quick-agent", "composer-ensemble"],
+      "turbo_seats": ["background-composer", "plan-execution", "deep-search"]
+    }
+  },
+  "amalgam": "Cursor ↔ VS Code share MCP + mouths · selector writes both settings"
+}

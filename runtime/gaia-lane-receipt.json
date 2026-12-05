@@ -1,0 +1,11 @@
+{
+    "ok":  true,
+    "ts":  "2026-12-05T12:59:13-05:00",
+    "lane":  "free",
+    "cost":  0,
+    "free_mouth":  "http://127.0.0.1:7780/v1",
+    "cursor_local":  "http://127.0.0.1:7780",
+    "model":  "gaia-tissue-code:2026-12-05",
+    "amalgam":  "Cursor ↔ VS Code MCP+mouths",
+    "how_in_cursor":  "Model picker → Local / Ollama → gaia-tissue-code:2026-12-05 (FREE). Ultra models = TURBO."
+}
