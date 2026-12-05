@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "organ": "hud-shadow-layer",
+  "ts": "2026-12-05T15:12:00-05:00",
+  "law": "HUD is the SHADOW layer between the LAN↔WAN mirror · it is the EDGES of the screen · through it we cross-navigate the shared mesh · on ALL *.primals.eco · DISPLAY = middle pane inside the edges · HUD = browser AND IDE AND desk",
+  "organism": "o.69.0.96.O",
+  "home": "GAIA@HOME",
+  "mesh": "shared",
+  "layers": {
+    "mirror_lan": "Gaia mouth · hud.gaia · organism local",
+    "shadow_hud": "screen EDGES · chrome · cross-nav · persistent on ALL *.primals.eco",
+    "mirror_wan": "public faces · primals.eco / nestgate.io / Cloudflare",
+    "display": "MIDDLE section inside the edges · page/content/stage"
+  },
+  "roles": ["browser", "IDE", "desk"],
+  "geometry": {
+    "top": "brand · strands · pulse",
+    "left": "GUT · BRAIN · BODY · DESK",
+    "right": "sun · moon · rss · nest · water",
+    "bottom": "nest · mesh · membrane · desk ↑ · HUD IDE bar",
+    "middle": "display · content · stage · fold cards"
+  },
+  "not": {
+    "hud.primals.eco": "DISSOLVE page · not the workspace home",
+    "middle": "not a separate site — it is the pane INSIDE the shadow edges"
+  }
+}

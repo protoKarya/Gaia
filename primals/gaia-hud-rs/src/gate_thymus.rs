@@ -91,6 +91,7 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         "/api/coding-agent" | "/api/agent/coding" | "/coding-agent.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/coding-agent-mesh.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"coding-agent\"}".into()))),
         "/api/klein-fold" | "/api/hud/klein" | "/klein-fold.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/klein-fold-hud-browser.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"klein-fold\"}".into()))),
         "/api/chrome-wire" | "/chrome-wire.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/chrome-wire-map.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"chrome-wire\"}".into()))),
+        "/api/hud-shadow" | "/hud-shadow.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/hud-shadow-layer.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"hud-shadow\"}".into()))),
         "/api/local-forge" | "/api/forge/local" | "/local-forge.json" => Some((JSON, crate::local_forge::json(repo))),
         "/api/fleet" | "/api/ollama-fleet" | "/fleet.json" => Some((JSON, crate::ollama_fleet::json(repo))),
         "/api/webpi" | "/webpi.json" => Some((JSON, crate::pi_webpi::json(repo))),

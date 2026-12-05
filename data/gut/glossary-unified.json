@@ -298,7 +298,17 @@
       "old": 0
     },
     "HUD_persistent_IDE": {
-      "def": "The HUD is persistent chrome on ALL *.primals.eco pages. It is the IDE for the human browser — not a separate singular site.",
+      "def": "The HUD is persistent chrome on ALL *.primals.eco pages. It is browser AND IDE AND desk — not a separate singular site.",
+      "tense": "IS",
+      "old": 0
+    },
+    "HUD_SHADOW_layer": {
+      "def": "HUD sits as the SHADOW layer between the LAN↔WAN mirror. It is the EDGES of the screen. Through the edges we cross-navigate the shared mesh. The DISPLAY is the middle pane inside those edges.",
+      "tense": "IS",
+      "old": 0
+    },
+    "HUD_display_middle": {
+      "def": "Page content / stage lives in the MIDDLE of the HUD shadow edges. Edges = navigation chrome. Middle = what you see and edit.",
       "tense": "IS",
       "old": 0
     }

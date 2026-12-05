@@ -20,21 +20,21 @@ const NAV: &str = "<nav class='sn-links' aria-label='trefoil strands'>\
 <a href='/as/tuebor.primals.eco/' data-strand='tuebor'>tuebor</a>\
 <a href='/as/primals.eco/' data-strand='land'>land</a></nav>";
 const LEFT: &str = "<div class='sn-angle' data-desk='p' data-hud-edge='1' title='P · DESK = HUD EDGE'>P</div>\
-<aside class='sn-left' aria-label='trefoil left · OUTER public'>\
+<aside class='sn-left' data-hud-layer='shadow' data-hud-edge='edge-left' aria-label='SHADOW left · cross-nav'>\
 <a href='/as/nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/' title='OUTER→INNER nestgate.io'>GUT</a>\
 <a href='/as/nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit' title='OUTER→INNER nest · brain'>BRAIN</a>\
 <a href='/as/nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas' title='OUTER→INNER nest · body'>BODY</a>\
-<a href='/senses?sovereign=1&up=1#desks' class='hot' data-tf-dive='up' data-strand='desk' title='PULL ↑ HUD IDE'>DESK</a></aside>\
-<div class='sn-sw' data-desk='not' data-hud-edge='1' title='−i · DESK EDGE'>−i</div>";
-const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-edge='1' title='NP · DESK = HUD EDGE'>NP</div>\
-<div class='sn-ne' data-desk='np-hang' data-hud-edge='1' title='+90 · DESK EDGE'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
-<aside class='sn-right' aria-label='sky right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button>\
+<a href='/senses?sovereign=1&up=1#desks' class='hot' data-tf-dive='up' data-strand='desk' title='PULL ↑ desk · IDE'>DESK</a></aside>\
+<div class='sn-sw' data-desk='not' data-hud-layer='shadow' data-hud-edge='edge-left' title='−i · SHADOW EDGE'>−i</div>";
+const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-layer='shadow' data-hud-edge='edge-right' title='NP · SHADOW EDGE'>NP</div>\
+<div class='sn-ne' data-desk='np-hang' data-hud-layer='shadow' data-hud-edge='edge-right' title='+90 · SHADOW EDGE'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
+<aside class='sn-right' data-hud-layer='shadow' data-hud-edge='edge-right' aria-label='SHADOW right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button>\
 <a href='/rss' data-strand='rss' title='rss'>rss</a><a href='/as/nestgate.io/?from=hud-trefoil' data-strand='nest' data-tf-dive='nest' title='INNER nestgate'>nest</a>\
 <a href='/as/water.primals.eco/' data-strand='water'>water</a></aside>\
-<footer class='sn-bottom' data-stereo='A' aria-label='GUT tube · OUTER→INNER→↑HUD'>\
+<footer class='sn-bottom' data-stereo='A' data-hud-layer='shadow' data-hud-edge='edge-bottom' aria-label='SHADOW bottom · cross-nav'>\
 <a href='/as/nestgate.io/?from=hud-trefoil' data-strand='nest' data-tf-dive='nest'>nest</a>\
 <a href='/senses#mesh' data-strand='mesh'>mesh</a><a href='/rss' data-strand='rss'>rss</a><a href='/senses#membrane' data-strand='membrane'>membrane</a>\
-<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' data-strand='desk' title='PULL ↑ HUD IDE'>⧉ desk ↑</a></footer>";
+<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' data-strand='desk' title='PULL ↑ desk'>⧉ desk ↑</a></footer>";
 
 pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
     let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=50'></script>")).collect();
@@ -46,16 +46,18 @@ pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &s
     let trefoil = if thru {
         String::new()
     } else {
-        format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D' title='HUD = human browser IDE · persistent on ALL primals.eco'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span class='sn-pill sn-knot'>₃₁</span><span id='sn-heart'>♥ …</span><span id='sn-utc'>WINDOW PANE</span></div></header>")
+        format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D' data-hud-layer='shadow' data-hud-edge='edge-top' title='HUD SHADOW edges · browser+IDE+desk · ALL *.primals.eco · middle=display'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span class='sn-pill sn-knot'>₃₁</span><span id='sn-heart'>♥ …</span><span id='sn-utc'>WINDOW PANE</span></div></header>")
     };
     let head_brand = if thru { brand } else { "" };
     let _ = head_brand;
+    // Wrap page body so middle is explicitly the DISPLAY inside shadow edges
+    let display = format!("<div id='hud-display' data-hud-pane='display' data-hud-layer='middle' aria-label='HUD display · middle pane'>{main_html}</div>");
     format!(
-        "<!DOCTYPE html><html lang='en' data-hud-ide='1' data-organism='o.69.0.96.O' data-gaia-home='GAIA@HOME' data-mesh='shared'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+        "<!DOCTYPE html><html lang='en' data-hud-ide='1' data-hud-layer='shadow' data-hud-role='browser-ide-desk' data-organism='o.69.0.96.O' data-gaia-home='GAIA@HOME' data-mesh='shared'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
 <title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=47'></head>\
-<body class='{body_class}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard' data-hud-ide='browser' data-organism='o.69.0.96.O' data-mesh='shared'>{chrome}{trefoil}\
-{main_html}{sc}</body></html>",
+<body class='{body_class}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard' data-hud-ide='browser-ide-desk' data-hud-layer='shadow' data-organism='o.69.0.96.O' data-mesh='shared'>{chrome}{trefoil}\
+{display}{sc}</body></html>",
         esc(title)
     )
 }

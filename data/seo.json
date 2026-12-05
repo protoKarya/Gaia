@@ -72,10 +72,12 @@
     }
   },
   "hud_ide": {
-    "role": "persistent chrome on ALL *.primals.eco pages",
-    "law": "HUD IS the IDE for the human browser — not a separate site home",
+    "role": "SHADOW layer · screen EDGES on ALL *.primals.eco · middle = display",
+    "law": "HUD = shadow between LAN↔WAN mirror · edges enable cross-nav · browser AND IDE AND desk · display is the middle pane",
     "script": "/static/js/redox/emitted/hud-persistent-ide.js",
-    "dissolve": "https://hud.primals.eco/"
+    "catalog": "/api/hud-shadow",
+    "dissolve": "https://hud.primals.eco/",
+    "geometry": { "edges": "shadow chrome", "middle": "display" }
   },
   "robots": "User-agent: *\nAllow: /\nSitemap: https://primals.eco/sitemap.xml\nSitemap: https://kevin.primals.eco/sitemap.xml\nSitemap: https://detroit.primals.eco/sitemap.xml\n",
   "sitemap": "/sitemap.xml",
