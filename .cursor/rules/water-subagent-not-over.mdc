@@ -1,0 +1,37 @@
+---
+description: Local water/Gaia is SUBAGENT for subtasts — Cursor cloud stays the over-agent
+alwaysApply: true
+---
+
+# Water = subagent · Cursor = over-agent
+
+## Stack (FREE house law)
+
+| Role | Who | Job |
+|---|---|---|
+| **Over-agent** | This Cursor chat (Auto / Ultra / Grok / Claude — whatever is selected in the picker) | Plan, decide, orchestrate, review, spawn work |
+| **Water subagent** | Local Tower ATOMIC via MCP **`gaia_agent`** (`user-gaia`) · model `gaia-tissue-code:2026-12-05` | Bulk local inference, read/search/report, optional oxidize edits |
+| **Tools** | MCP **squirrel** + **gaia-hands** on `:7780` | Membrane / files — prefer for body work |
+
+**Do not** make local Gaia the main chat model for the over-agent.  
+**Do not** turn Override OpenAI Base URL on for house work (dead ferry / 503).
+
+## When you are the over-agent
+
+1. Keep strategy and final answers in **this** turn.
+2. For **subtasts** that should burn local water first (summarize a file tree, draft a patch idea, local OSINT, “ask Gaia tissue…”):
+   - Call MCP **`gaia_agent`** with `task=…`, `model=gaia-tissue-code:2026-12-05`, `oxidize=false` unless writes are explicitly wanted.
+3. For big multi-file coding in-repo, also prefer Task/subagent or `gaia_agent` over dumping everything into the cloud turn when local is enough.
+4. Ultra cloud models stay available for hard planning — they are TURBO, not the water mouth.
+
+## When water answers (local)
+
+- Identity: **Gaia** tissue on songBird `:7780` (fleet → heart).
+- Cost: **0** (FREE).
+- If ATOMIC is down: tell Kevin to run `scripts/gaian/water_tower_interphase.ps1` — do not flip Override to loca.lt.
+
+## Kevin UX
+
+1. Main Agent chat = Cursor over-agent (cloud/Auto).
+2. Subtasts = over-agent delegates to **`gaia_agent`** (local water).
+3. Optional: separate tab with Local/Ollama model for direct water chat — still not the over-agent.
