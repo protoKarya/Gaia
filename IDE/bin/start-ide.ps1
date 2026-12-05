@@ -1,5 +1,6 @@
 ﻿param(
-  [string]$FleetNative = $(if ($env:GAIA_IDE_OLLAMA) { $env:GAIA_IDE_OLLAMA } else { 'http://127.0.0.1:11435' }),
+  # Tower ATOMIC dissolves transport — prefer songBird :7780 (not raw fleet/UDS/TCP)
+  [string]$FleetNative = $(if ($env:GAIA_IDE_OLLAMA) { $env:GAIA_IDE_OLLAMA } else { 'http://127.0.0.1:7780' }),
   [string]$Bind = $(if ($env:GAIA_IDE_BIND) { $env:GAIA_IDE_BIND } else { '127.0.0.1' }),
   [int]$Port = $(if ($env:GAIA_IDE_PORT) { [int]$env:GAIA_IDE_PORT } else { 3142 }),
   [string]$Roots = $(if ($env:GAIA_IDE_ROOTS) { $env:GAIA_IDE_ROOTS } else { Join-Path $env:USERPROFILE 'Desktop\Gaia' }),
@@ -26,16 +27,11 @@ $env:GAIA_IDE_VENDOR = $Vendor
 $env:GAIA_IDE_NO_BROWSER = '1'
 $env:GAIA_IDE_SHELL = $(if ($env:GAIA_IDE_SHELL) { $env:GAIA_IDE_SHELL } else { 'powershell.exe' })
 $env:GAIA_ROOT = $(if ($env:GAIA_ROOT) { $env:GAIA_ROOT } else { $Roots })
-# Windows squirrel JSON-RPC over TCP (unix still uses .sock)
-$ipc = Join-Path $Roots 'runtime\squirrel-ipc-port'
-if ((Test-Path $ipc) -and -not $env:GAIA_IDE_SQUIRREL) {
-  $raw = (Get-Content $ipc -Raw).Trim()
-  if ($raw -match '^tcp:') { $env:GAIA_IDE_SQUIRREL = $raw }
-  elseif ($raw -match '^\d+$') { $env:GAIA_IDE_SQUIRREL = "tcp:127.0.0.1:$raw" }
-  elseif ($raw) { $env:GAIA_IDE_SQUIRREL = "tcp:$($raw -replace '^tcp:','')" }
-}
-if (-not $env:GAIA_IDE_SQUIRREL) { $env:GAIA_IDE_SQUIRREL = 'tcp:127.0.0.1:11438' }
-if (-not $env:GAIA_IDE_BRAIN) { $env:GAIA_IDE_BRAIN = 'squirrel' }
+# Law: cook through Tower ATOMIC. songBird dissolves UDS/TCP; IDE uses engine via :7780.
+# Squirrel tools stay MCP stdio (outer shells) — do not dial raw squirrel TCP/UDS from IDE.
+$env:GAIA_TOWER_ATOMIC = '1'
+if (-not $env:GAIA_IDE_BRAIN) { $env:GAIA_IDE_BRAIN = 'engine' }
+Remove-Item Env:GAIA_IDE_SQUIRREL -EA SilentlyContinue
 
 Start-Process -FilePath $exe -WorkingDirectory $Roots -WindowStyle Hidden
 Start-Sleep 1

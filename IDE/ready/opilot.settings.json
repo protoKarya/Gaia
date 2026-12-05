@@ -1,5 +1,5 @@
 {
-  "opilot.host": "http://127.0.0.1:11435",
+  "opilot.host": "http://127.0.0.1:7780",
   "opilot.completionModel": "gaia-tissue-code:2026-12-05",
   "opilot.enableInlineCompletions": true
 }

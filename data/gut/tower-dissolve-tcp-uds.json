@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "ts": "2026-12-05T12:49:00-05:00",
+  "law": "songBird Tower ATOMIC :7780 dissolves TCP vs UDS — clients never pick transport",
+  "atomic": {
+    "v1": "http://127.0.0.1:7780/v1",
+    "api": "http://127.0.0.1:7780/api",
+    "prove": { "v1_models": 59, "api_tags": 59 }
+  },
+  "behind": {
+    "fleet": "127.0.0.1:11435",
+    "songbird_ipc_win": "TCP :9901 (default non-unix)",
+    "songbird_ipc_unix": "UDS biomeos/songbird*.sock",
+    "squirrel_tcp": "optional internal only — not a client mouth"
+  },
+  "clients": {
+    "gaia-ide": "GAIA_IDE_OLLAMA=http://127.0.0.1:7780 · BRAIN=engine · GAIA_TOWER_ATOMIC=1",
+    "continue": "/v1",
+    "opilot": "host=http://127.0.0.1:7780",
+    "mcp_squirrel_gaia": "LOCAL_AI_ENDPOINT=http://127.0.0.1:7780"
+  }
+}

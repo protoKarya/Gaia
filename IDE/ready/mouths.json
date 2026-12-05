@@ -1,15 +1,25 @@
 {
-  "atomic_loop": "http://127.0.0.1:7780/v1",
-  "atomic_lan": "http://192.168.4.147:7780/v1",
-  "fleet_loop": "http://127.0.0.1:11435/v1",
-  "fleet_lan": "http://192.168.4.147:11435/v1",
-  "fleet_native": "http://127.0.0.1:11435",
-  "fleet_native_lan": "http://192.168.4.147:11435",
-  "heart": "http://192.168.4.114:11434/v1",
-  "heart_native": "http://192.168.4.114:11434",
-  "gaia_ide": "http://127.0.0.1:3142",
-  "hud_coding": "http://192.168.4.147:8795/api/coding-agent",
+  "law": "ONE mouth = Tower ATOMIC songBird :7780 · dissolves UDS vs TCP · fleet/heart stay behind the drawbridge",
+  "atomic": "http://127.0.0.1:7780",
+  "atomic_v1": "http://127.0.0.1:7780/v1",
+  "atomic_api": "http://127.0.0.1:7780/api",
+  "atomic_lan": "http://192.168.4.147:7780",
+  "atomic_lan_v1": "http://192.168.4.147:7780/v1",
+  "atomic_lan_api": "http://192.168.4.147:7780/api",
+  "behind_tower": {
+    "fleet_v1": "http://127.0.0.1:11435/v1",
+    "fleet_api": "http://127.0.0.1:11435/api",
+    "heart": "http://192.168.4.114:11434",
+    "songbird_ipc_win": "127.0.0.1:9901",
+    "note": "clients do NOT dial these — songBird drawbridge does"
+  },
+  "clients": {
+    "continue_aider_mcp": "atomic_v1 + key ollama",
+    "opilot_gaia_ide": "atomic_api (native Ollama shape via tower)",
+    "squirrel_mcp": "stdio · LOCAL_AI_ENDPOINT=atomic (no raw UDS/TCP pick)"
+  },
   "model": "gaia-tissue-code:2026-12-05",
   "api_key": "ollama",
-  "note": "Continue/aider → OpenAI /v1 mouths · Opilot → native Ollama host (no /v1) · gaia-ide GAIA_IDE_OLLAMA=native base"
+  "gaia_ide": "http://127.0.0.1:3142",
+  "hud_coding": "http://192.168.4.147:8795/api/coding-agent"
 }

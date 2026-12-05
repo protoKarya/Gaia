@@ -37,16 +37,19 @@ function Test-LocalPolaris {
 }
 
 $onPolaris = (Test-LocalPolaris $PolarisIp) -and -not $ForceLan
-$atomic = if ($onPolaris) { 'http://127.0.0.1:7780/v1' } else { "http://${PolarisIp}:7780/v1" }
-$fleetV1 = if ($onPolaris) { 'http://127.0.0.1:11435/v1' } else { "http://${PolarisIp}:11435/v1" }
-$fleetNative = if ($onPolaris) { 'http://127.0.0.1:11435' } else { "http://${PolarisIp}:11435" }
+# ONE mouth — Tower ATOMIC (songBird). Dissolves UDS/TCP/fleet behind :7780.
+$atomicBase = if ($onPolaris) { 'http://127.0.0.1:7780' } else { "http://${PolarisIp}:7780" }
+$atomic = "$atomicBase/v1"
+$atomicApi = $atomicBase
+$fleetV1 = $atomic
+$fleetNative = $atomicApi
 $heartV1 = "http://${HeartIp}:11434/v1"
 $heartNative = "http://${HeartIp}:11434"
 
 Write-Host "IDE inject · polaris=$PolarisIp onPolaris=$onPolaris"
-Write-Host "  ATOMIC=$atomic"
-Write-Host "  FLEET_NATIVE=$fleetNative"
-Write-Host "  HEART=$heartNative"
+Write-Host "  ATOMIC_V1=$atomic  (songBird drawbridge)"
+Write-Host "  ATOMIC_API=$atomicApi  (native shape via tower — not raw fleet)"
+Write-Host "  behind: fleet/heart/UDS/TCP dissolved by songBird"
 
 # 1) install binary
 $destBin = Join-Path $env:LOCALAPPDATA 'Gaia\bin'

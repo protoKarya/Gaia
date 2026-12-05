@@ -1,4 +1,6 @@
-﻿# One squirrel hub · TCP JSON-RPC · mouths → Tower ATOMIC
+﻿# Optional INTERNAL squirrel hub (TCP on Windows). Clients do NOT dial this —
+# they use songBird Tower ATOMIC :7780 (dissolves UDS vs TCP). Keep for MCP
+# `squirrel.exe mcp` / primal peers behind the drawbridge only.
 param(
   [int]$Port = 11438,
   [string]$Repo = $(Join-Path $env:USERPROFILE 'Desktop\Gaia')

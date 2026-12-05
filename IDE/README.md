@@ -28,13 +28,17 @@ chmod +x IDE/bin/*.sh
 # or drop a musl `gaia-ide` next to inject.sh
 ```
 
-## Mouths
+## Mouths · Tower dissolves transport
+
+**ONE mouth:** songBird **Tower ATOMIC** `http://127.0.0.1:7780`  
+songBird picks **UDS** (unix IPC) or **TCP :9901** (Windows) underneath. Clients never choose.
 
 | client | mouth |
 |---|---|
-| **Continue / aider / MCP** | OpenAI `…:7780/v1` (ATOMIC) or `:11435/v1` |
-| **Opilot** | native Ollama `…:11435` (**not** `:7780`) |
-| **gaia-ide** | `GAIA_IDE_OLLAMA=http://…:11435` · UI `:3142` |
+| **Continue / aider / MCP** | `http://127.0.0.1:7780/v1` |
+| **Opilot / gaia-ide** | `http://127.0.0.1:7780` (`/api` via drawbridge) |
+| **gaia-ide UI** | `:3142` · `GAIA_TOWER_ATOMIC=1` · `BRAIN=engine` |
+| **raw fleet / squirrel TCP** | **behind tower only** — not a client dial |
 
 ## Shells · primals ∪ outer
 
