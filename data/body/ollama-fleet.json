@@ -1,7 +1,7 @@
 {
-  "title": "GAIA OLLAMA FLEET — All Gates, One Brain",
+  "title": "GAIA OLLAMA FLEET \u2014 All Gates, One Brain",
   "wave": "239g",
-  "ts": "2026-11-16T06:15:00-0500",
+  "ts": "2026-12-05T07:21:59",
   "fleet_proxy": {
     "port": 11435,
     "url": "http://127.0.0.1:11435",
@@ -12,12 +12,12 @@
   },
   "gates": {
     "eastGate": {
-      "url": "http://127.0.0.1:11436",
-      "ip": "192.168.4.244",
+      "url": "http://192.168.4.248:11436",
+      "ip": "192.168.4.248",
       "gpu": "RTX 4070 (12GB VRAM)",
       "priority": 1,
-      "models": 38,
-      "role": "BRAIN — local, lowest latency",
+      "models": 41,
+      "role": "BRAIN \u2014 eastgate metal .248 :11436",
       "house": 1
     },
     "northGate": {
@@ -25,7 +25,7 @@
       "gpu": "RTX 5090 (32GB VRAM)",
       "priority": 2,
       "models": 14,
-      "role": "HEART — biggest GPU, Kevin's Polaris",
+      "role": "HEART \u2014 biggest GPU, Kevin's Polaris",
       "house": 1
     },
     "ironGate": {
@@ -33,7 +33,7 @@
       "gpu": "RTX 5070 (12GB GDDR7)",
       "priority": 3,
       "models": 18,
-      "role": "FORGE 2 — fast inference, wide model set",
+      "role": "FORGE 2 \u2014 fast inference, wide model set",
       "house": 1
     },
     "southGate": {
@@ -41,39 +41,91 @@
       "gpu": "RTX 4060 (8GB VRAM)",
       "priority": 4,
       "models": 12,
-      "role": "SOUTH POLE — 4 custom Gaia models, House 2",
+      "role": "SOUTH POLE \u2014 4 custom Gaia models, House 2",
       "house": 2,
-      "custom_models": ["gaia:latest", "gaia-code:latest", "gaia-heart:latest", "gaia-fast:latest"]
+      "custom_models": [
+        "gaia:latest",
+        "gaia-code:latest",
+        "gaia-heart:latest",
+        "gaia-fast:latest"
+      ]
     },
     "graftGate": {
       "url": "http://192.168.4.107:11434",
       "gpu": "M4 (16GB unified)",
       "priority": 5,
       "models": 0,
-      "role": "Mac Mini — currently DOWN",
+      "role": "Mac Mini \u2014 currently DOWN",
+      "house": 1
+    },
+    "polarisLocal": {
+      "url": "http://127.0.0.1:11434",
+      "ip": "127.0.0.1",
+      "gpu": "local / north",
+      "priority": 0,
+      "models": 14,
+      "role": "HOUSE \u2014 polaris desk",
       "house": 1
     }
   },
   "totals": {
-    "alive_gates": 4,
-    "unique_models": 42,
-    "total_instances": 82,
-    "total_gpu_vram_gb": 64,
-    "gpus": ["RTX 5090 (32GB)", "RTX 5070 (12GB)", "RTX 4070 (12GB)", "RTX 4060 (8GB)"]
+    "alive_gates": 2,
+    "note": "iron/south/graft down this stamp",
+    "proxy_unique_models": 55
   },
   "model_distribution": {
-    "everywhere": ["tinyllama:latest", "gemma2:2b", "phi3:latest", "llama3.2:1b", "llama3.2:3b", "qwen2.5:7b"],
-    "east_only": ["moondream:latest", "nomic-embed-text:latest", "exoPrimal:latest", "metaPrimal:latest", "mythoPrimal:latest", "gaia-immune:latest", "gaia-navigator:latest", "gaia-gen1:latest"],
-    "north_only": ["qwen3:8b", "gaia-tissue-hands:latest"],
-    "south_only": ["gaia-heart:latest", "tinyllama:1.1b"],
-    "tissue_replicated": ["gaia-tissue-code", "gaia-tissue-cortex", "gaia-tissue-dream", "gaia-tissue-fast", "gaia-tissue-forge", "gaia-tissue-general", "gaia-tissue-gut", "gaia-tissue-heart", "gaia-tissue-math", "gaia-tissue-oracle", "gaia-tissue-reason", "gaia-tissue-triage"]
+    "everywhere": [
+      "tinyllama:latest",
+      "gemma2:2b",
+      "phi3:latest",
+      "llama3.2:1b",
+      "llama3.2:3b",
+      "qwen2.5:7b"
+    ],
+    "east_only": [
+      "moondream:latest",
+      "nomic-embed-text:latest",
+      "exoPrimal:latest",
+      "metaPrimal:latest",
+      "mythoPrimal:latest",
+      "gaia-immune:latest",
+      "gaia-navigator:latest",
+      "gaia-gen1:latest"
+    ],
+    "north_only": [
+      "qwen3:8b",
+      "gaia-tissue-hands:latest"
+    ],
+    "south_only": [
+      "gaia-heart:latest",
+      "tinyllama:1.1b"
+    ],
+    "tissue_replicated": [
+      "gaia-tissue-code",
+      "gaia-tissue-cortex",
+      "gaia-tissue-dream",
+      "gaia-tissue-fast",
+      "gaia-tissue-forge",
+      "gaia-tissue-general",
+      "gaia-tissue-gut",
+      "gaia-tissue-heart",
+      "gaia-tissue-math",
+      "gaia-tissue-oracle",
+      "gaia-tissue-reason",
+      "gaia-tissue-triage"
+    ]
   },
   "cursor_integration": {
     "settings_updated": "~/.config/Cursor/User/settings.json",
     "openaiBaseUrl": "http://127.0.0.1:11435/v1",
-    "how": "Cursor → Settings (gear) → Models → OpenAI API Key: 'gaia-fleet' → Base URL: http://127.0.0.1:11435/v1",
-    "squirrel_mcp": "already connected — user-squirrel namespace",
+    "how": "Cursor \u2192 Settings (gear) \u2192 Models \u2192 OpenAI API Key: 'gaia-fleet' \u2192 Base URL: http://127.0.0.1:11435/v1",
+    "squirrel_mcp": "already connected \u2014 user-squirrel namespace",
     "chipmunk_bench": "updated with FLEET_MODELS + FLEET_GATES"
   },
-  "beauty": "42 unique voices. 82 echoes. 4 GPUs. 1 organism. The IDE IS the brain IS the fleet."
+  "beauty": "42 unique voices. 82 echoes. 4 GPUs. 1 organism. The IDE IS the brain IS the fleet.",
+  "enmesh": {
+    "proxy": "up",
+    "tunnel_11436": "up",
+    "east_lan": ".248:11436"
+  }
 }

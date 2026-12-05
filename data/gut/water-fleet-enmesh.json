@@ -1,0 +1,95 @@
+{
+  "ok": true,
+  "organ": "water-fleet-enmesh",
+  "ts": "2026-12-05T07:21:59.378556",
+  "law": "One port to rule them \u00b7 :11435 water fleet \u00b7 house still :11434",
+  "proxy": {
+    "port": 11435,
+    "alive": true,
+    "models": 55
+  },
+  "eastgate": {
+    "host": "192.168.4.248",
+    "ollama": 11436,
+    "tunnel_loopback": true,
+    "models": 41
+  },
+  "hud_fleet": {
+    "ok": true,
+    "organ": "ollama-fleet",
+    "legacy": "ollama-fleet-proxy.py",
+    "redox": "gaia-hud-rs/ollama_fleet.rs",
+    "eaten": true,
+    "law": "One port to rule them \u00b7 Cursor\u2192fleet \u00b7 LOCAL mouths",
+    "fleet_proxy": {
+      "port": 11435,
+      "alive": true,
+      "openai": "http://127.0.0.1:11435/v1",
+      "role": "optional PY shim \u00b7 organ map is Rust"
+    },
+    "cursor": {
+      "base_url": "http://127.0.0.1:11434/v1",
+      "alt_fleet": "http://127.0.0.1:11435/v1",
+      "api_key": "ollama"
+    },
+    "alive_gates": 3,
+    "model_instances": 69,
+    "gates": [
+      {
+        "id": "eastGate",
+        "alive": true,
+        "url": "http://127.0.0.1:11436",
+        "gpu": "RTX 4070",
+        "priority": 1,
+        "models": 41
+      },
+      {
+        "id": "northGate",
+        "alive": true,
+        "url": "http://192.168.4.147:11434",
+        "gpu": "RTX 5090",
+        "priority": 2,
+        "models": 14
+      },
+      {
+        "id": "ironGate",
+        "alive": false,
+        "url": "http://192.168.4.237:11434",
+        "gpu": "RTX 5070",
+        "priority": 3,
+        "models": 0
+      },
+      {
+        "id": "southGate",
+        "alive": false,
+        "url": "http://192.168.4.148:11434",
+        "gpu": "RTX 4060",
+        "priority": 4,
+        "models": 0
+      },
+      {
+        "id": "graftGate",
+        "alive": false,
+        "url": "http://192.168.4.107:11434",
+        "gpu": "M4",
+        "priority": 5,
+        "models": 0
+      },
+      {
+        "id": "polarisLocal",
+        "alive": true,
+        "url": "http://127.0.0.1:11434",
+        "gpu": "local-ollama",
+        "priority": 0,
+        "models": 14
+      }
+    ],
+    "catalog_seed": true,
+    "dogfood": true
+  },
+  "lanes": {
+    "house": "http://127.0.0.1:11434/v1",
+    "water_fleet": "http://127.0.0.1:11435/v1",
+    "east_direct": "http://192.168.4.248:11436"
+  }
+}

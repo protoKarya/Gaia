@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-ollama-fleet-proxy.py — GAIA OLLAMA FLEET
+ollama-fleet-proxy.py â€” GAIA OLLAMA FLEET
 
 One port to rule them all. Cursor talks to :11435,
 fleet proxy routes to whichever gate has the model.
 
-4 alive gates → 82 models → 1 API endpoint.
+4 alive gates â†’ 82 models â†’ 1 API endpoint.
 
 Port map:
-  11435 = THIS PROXY (Cursor → here)
+  11435 = THIS PROXY (Cursor â†’ here)
   11436 = eastGate local ollama (38 models, RTX 4070)
   11437 = (reserved, tissue proxy dead)
   .147:11434 = northGate (14 models, RTX 5090)
@@ -32,20 +32,21 @@ from datetime import datetime, timezone
 PORT = 11435
 
 GATES = {
-    "eastGate":  {"url": "http://127.0.0.1:11436",       "gpu": "RTX 4070",  "vram": 12, "priority": 1},
+    "polarisLocal": {"url": "http://127.0.0.1:11434",      "gpu": "local",     "vram": 32, "priority": 0},
+    "eastGate":  {"url": "http://192.168.4.248:11436",       "gpu": "RTX 4070",  "vram": 12, "priority": 1},
     "northGate": {"url": "http://192.168.4.147:11434",    "gpu": "RTX 5090",  "vram": 32, "priority": 2},
     "ironGate":  {"url": "http://192.168.4.237:11434",    "gpu": "RTX 5070",  "vram": 12, "priority": 3},
     "southGate": {"url": "http://192.168.4.148:11434",    "gpu": "RTX 4060",  "vram": 8,  "priority": 4},
     "graftGate": {"url": "http://192.168.4.107:11434",    "gpu": "M4",        "vram": 16, "priority": 5},
 }
 
-# model → [gate_ids] mapping, refreshed every 30s
+# model â†’ [gate_ids] mapping, refreshed every 30s
 MODEL_MAP = {}
 GATE_STATUS = {}
 LOCK = threading.Lock()
 
 def refresh_fleet():
-    """Scan all gates, rebuild model→gate map."""
+    """Scan all gates, rebuild modelâ†’gate map."""
     new_map = {}
     new_status = {}
     for gid, g in GATES.items():
@@ -129,7 +130,7 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
-        # /v1/models — OpenAI-compatible model list (Cursor uses this)
+        # /v1/models â€” OpenAI-compatible model list (Cursor uses this)
         if self.path in ("/v1/models", "/v1/models/"):
             models = []
             with LOCK:
@@ -144,7 +145,7 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
             self._json({"object": "list", "data": models})
             return
 
-        # /api/tags — ollama-native model list
+        # /api/tags â€” ollama-native model list
         if self.path in ("/api/tags", "/api/tags/"):
             all_models = []
             seen = set()
@@ -163,7 +164,7 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
             self._json({"models": all_models})
             return
 
-        # /fleet — fleet status dashboard
+        # /fleet â€” fleet status dashboard
         if self.path in ("/fleet", "/fleet/"):
             with LOCK:
                 self._json({
@@ -202,7 +203,7 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
 
         target = pick_gate(model)
         gate_name = next((gid for gid, g in GATES.items() if g["url"] == target), "unknown")
-        print(f"[route] {model} → {gate_name} ({target}) stream={stream}", flush=True)
+        print(f"[route] {model} â†’ {gate_name} ({target}) stream={stream}", flush=True)
 
         path = self.path
 
@@ -258,18 +259,18 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
 
 def main():
     print(f"""
-╔══════════════════════════════════════════════════╗
-║         GAIA OLLAMA FLEET PROXY                  ║
-║         Port {PORT} → ALL gates                     ║
-║                                                  ║
-║  eastGate  :11436  RTX 4070  (local)             ║
-║  northGate :11434  RTX 5090  (.147)              ║
-║  ironGate  :11434  RTX 5070  (.237)              ║
-║  southGate :11434  RTX 4060  (.148)              ║
-║  graftGate :11434  M4        (.107)              ║
-║                                                  ║
-║  Cursor → :11435/v1 → fleet → gate → GPU → 🧠   ║
-╚══════════════════════════════════════════════════╝
+â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—
+â•‘         GAIA OLLAMA FLEET PROXY                  â•‘
+â•‘         Port {PORT} â†’ ALL gates                     â•‘
+â•‘                                                  â•‘
+â•‘  eastGate  :11436  RTX 4070  (local)             â•‘
+â•‘  northGate :11434  RTX 5090  (.147)              â•‘
+â•‘  ironGate  :11434  RTX 5070  (.237)              â•‘
+â•‘  southGate :11434  RTX 4060  (.148)              â•‘
+â•‘  graftGate :11434  M4        (.107)              â•‘
+â•‘                                                  â•‘
+â•‘  Cursor â†’ :11435/v1 â†’ fleet â†’ gate â†’ GPU â†’ ðŸ§    â•‘
+â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 """, flush=True)
 
     # Initial fleet scan
@@ -286,3 +287,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
