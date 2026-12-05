@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "law": "HOUSE = FREE only · paid subscriptions → DEPRECATED (optional turbo only, never default)",
+  "free_house": {
+    "water": "songBird Tower ATOMIC :7780 · cost 0",
+    "editors": ["VS Code + Continue/Opilot/Cline/Kilo", "gaia-ide :3142"],
+    "git": ["GitLens free surface (GitKraken)", "GitLab Workflow", "Git Graph", "History"],
+    "mcp": ["squirrel membrane-lens", "gaia-hands", "squirrel-hub", "membrane nestgate.io pages"],
+    "cli": ["aider-gaia", "ollama/fleet"]
+  },
+  "deprecated_paid": [
+    { "id": "GitHub.copilot", "why": "paid Copilot sub" },
+    { "id": "GitHub.copilot-chat marketplace", "why": "paid; builtin chat OK only as Opilot host for LOCAL" },
+    { "id": "andrewbutson.github-copilot-llm-gateway", "why": "Copilot gateway / paid lane" },
+    { "id": "anunknownartist.xgrok", "why": "tunnel vendor / paid-adjacent" },
+    { "id": "Cursor Ultra as house", "why": "paid plan — BIG BROTHER optional only" },
+    { "id": "OpenRouter squirrel online", "why": "paid tokens — dogfood LOCAL first" },
+    { "id": "cloudflare mcp default-on", "why": "vendor cloud — disable unless needed" },
+    { "id": "loca.lt ferry identity", "why": "not a foot · ephemeral" }
+  ],
+  "online_free_ok": [
+    "https://ecoprimals.github.io/nestgate.io (membrane pages)",
+    "GitLab.com free tier + gitlab-workflow",
+    "GitHub free git (no Copilot)",
+    "npm/crates.io/pypi for OSS tools"
+  ]
+}

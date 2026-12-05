@@ -31,8 +31,13 @@ if ($ListOnly) {
   return
 }
 
-$installed = @(); $failed = @(); $skipped = @()
+$paidBlock = @(
+  'GitHub.copilot', 'GitHub.copilot-chat',
+  'andrewbutson.github-copilot-llm-gateway', 'anunknownartist.xgrok'
+)
+$installed = @(); $failed = @(); $skipped = @(); $blocked = @()
 foreach ($id in $want) {
+  if ($paidBlock -contains $id) { $blocked += $id; Write-Host "BLOCK paid/deprecated $id"; continue }
   if ($have -contains $id) { $skipped += $id; continue }
   Write-Host "INSTALL $id ..."
   & $code --install-extension $id --force 2>&1 | Out-Host

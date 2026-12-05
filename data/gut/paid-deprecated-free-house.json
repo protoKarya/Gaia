@@ -1,0 +1,16 @@
+﻿{
+    "ok":  true,
+    "law":  "FREE house · paid deprecated",
+    "uninstalled":  [
+                        "andrewbutson.github-copilot-llm-gateway",
+                        "anunknownartist.xgrok",
+                        "GitHub.copilot"
+                    ],
+    "mcp_disabled":  [
+                         "cloudflare"
+                     ],
+    "turbo":  "Cursor Ultra optional only — not default",
+    "ts":  "2026-12-05T13:03:28-05:00",
+    "openrouter":  "deprecated for dogfood",
+    "house":  "ATOMIC :7780 · Continue · Opilot · Cline · Kilo · GitLens free · GitLab · aider"
+}

@@ -11,6 +11,10 @@ $dest = Join-Path $destDir 'mcp.json'
 
 # seed from Cursor; ensure LOCAL mouths + add squirrel-hub (binary mcp) if missing
 $j = Get-Content $src -Raw -Encoding UTF8 | ConvertFrom-Json
+# FREE law: keep cloudflare disabled if present
+if ($j.mcpServers.cloudflare) {
+  $j.mcpServers.cloudflare | Add-Member -NotePropertyName disabled -NotePropertyValue $true -Force
+}
 $sqExe = Join-Path $env:LOCALAPPDATA 'Gaia\bin\squirrel.exe'
 if ((Test-Path $sqExe) -and -not $j.mcpServers.'squirrel-hub') {
   $j.mcpServers | Add-Member -NotePropertyName 'squirrel-hub' -NotePropertyValue ([pscustomobject]@{

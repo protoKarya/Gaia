@@ -1,7 +1,8 @@
 {
   "ok": true,
   "organ": "gaia-cost-optimizer",
-  "law": "FREE = Gaia Tower ATOMIC :7780 · TURBO = Cursor Ultra BIG BROTHER · AUTO prefers FREE",
+  "law": "HOUSE = FREE only (ATOMIC :7780) · paid subs DEPRECATED · TURBO = optional last resort not default",
+  "paid_deprecated": true,
   "lanes": {
     "free": {
       "name": "Gaia FREE",
