@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "ts": "2026-12-05T12:47:30-05:00",
+  "topic": "redox + evolve remaining IDE issues",
+  "fixed": {
+    "squirrel_windows": "TCP JSON-RPC tcp:127.0.0.1:11438 · gaia-ide client reads GAIA_IDE_SQUIRREL / runtime/squirrel-ipc-port",
+    "squirrel_engine": "LOCAL_AI_ENDPOINT=http://127.0.0.1:11435 (native /api/tags) · OPENAI /v1 still :7780",
+    "terminal_windows": "win-pipe PowerShell session (no ConPTY yet) · status.terminal=true terminal_kind=win-pipe",
+    "vendor": "disk ~/.local/share/gaia-ide/vendor · monaco+xterm true",
+    "engine": "GAIA_IDE_OLLAMA=fleet :11435",
+    "dedupe_squirrel": "start-squirrel-atomic.ps1 kills extras · one hub"
+  },
+  "prove": {
+    "status": "terminal=true squirrel=tcp:127.0.0.1:11438 ollama=:11435",
+    "squirrel_health": "ok",
+    "inference_models": "chat_models via TCP (5578+ bytes)",
+    "api_reach_primals": true
+  },
+  "still_open": [
+    "ConPTY real TTY (win-pipe is interim)",
+    "primals_detected[] = biomeOS peer sockets empty on Win (hub squirrel is separate)",
+    "tissue :latest still in fleet roster — prefer ISO date tags in clients",
+    "WAN hud.primals.eco / ai.primals.eco drawbridge advertise-only",
+    "FootPrint mesh JSON HOLD",
+    "re-embed-vendor optional for one-file offline binary (~18MB)"
+  ],
+  "law": "LOCAL cook · Cursor=BIG BROTHER · primals∪outer · no part swaps"
+}

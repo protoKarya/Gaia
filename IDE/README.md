@@ -62,7 +62,20 @@ gaia-hands mcp                  Cursor Ultra = BIG BROTHER
 ## Prove
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:3142/ -EA SilentlyContinue
+.\IDE\bin\start-squirrel-atomic.ps1   # tcp:127.0.0.1:11438 → ATOMIC/fleet
+.\IDE\bin\start-ide.ps1
+Invoke-RestMethod http://127.0.0.1:3142/api/status
+# expect: terminal=true terminal_kind=win-pipe squirrel=tcp:127.0.0.1:11438 ollama=…:11435
 Invoke-RestMethod http://127.0.0.1:11435/api/tags | Select -Expand models | Select -First 3 name
 Invoke-RestMethod http://127.0.0.1:7780/v1/models -Headers @{Authorization='Bearer ollama'}
 ```
+
+## Remaining (honest)
+
+| issue | state |
+|---|---|
+| Windows terminal | **win-pipe** live · ConPTY later |
+| squirrel on Win | **TCP :11438** live · unix `.sock` on Linux |
+| peer `primals_detected` | empty until biomeOS sockets on Win |
+| WAN faces | advertise-only |
+| FootPrint JSON | HOLD |

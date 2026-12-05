@@ -24,7 +24,17 @@ $env:GAIA_IDE_OLLAMA = $FleetNative
 $env:GAIA_IDE_ROOTS = $Roots
 $env:GAIA_IDE_VENDOR = $Vendor
 $env:GAIA_IDE_NO_BROWSER = '1'
-# prefer squirrel brain when socket exists (unix / Win AF_UNIX); else engine=fleet
+$env:GAIA_IDE_SHELL = $(if ($env:GAIA_IDE_SHELL) { $env:GAIA_IDE_SHELL } else { 'powershell.exe' })
+$env:GAIA_ROOT = $(if ($env:GAIA_ROOT) { $env:GAIA_ROOT } else { $Roots })
+# Windows squirrel JSON-RPC over TCP (unix still uses .sock)
+$ipc = Join-Path $Roots 'runtime\squirrel-ipc-port'
+if ((Test-Path $ipc) -and -not $env:GAIA_IDE_SQUIRREL) {
+  $raw = (Get-Content $ipc -Raw).Trim()
+  if ($raw -match '^tcp:') { $env:GAIA_IDE_SQUIRREL = $raw }
+  elseif ($raw -match '^\d+$') { $env:GAIA_IDE_SQUIRREL = "tcp:127.0.0.1:$raw" }
+  elseif ($raw) { $env:GAIA_IDE_SQUIRREL = "tcp:$($raw -replace '^tcp:','')" }
+}
+if (-not $env:GAIA_IDE_SQUIRREL) { $env:GAIA_IDE_SQUIRREL = 'tcp:127.0.0.1:11438' }
 if (-not $env:GAIA_IDE_BRAIN) { $env:GAIA_IDE_BRAIN = 'squirrel' }
 
 Start-Process -FilePath $exe -WorkingDirectory $Roots -WindowStyle Hidden
