@@ -7,32 +7,39 @@ pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy'><div class='gaia
 
 // TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY — shared across every core shell
 // OUTER public Trefoil (persistent) → click INNER nestgate.io → pull ↑ HUD sovereign browser
+// /as/{face}/ keeps nestgate↔HUD on the same gaia-hud tube (LAN dogfood + WAN mirror)
 const NAV: &str = "<nav class='sn-links' aria-label='trefoil strands'>\
-<a href='https://nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/'>GUT</a>\
-<a href='https://nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit'>BRAIN</a>\
-<a href='https://nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas'>BODY</a>\
-<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' title='PULL ↑ HUD sovereign'>⧉ DESK</a>\
-<a href='/paintings'>365</a><a href='https://kevin.primals.eco/'>kevin</a><a href='https://water.primals.eco/'>water</a><a href='/senses#detroit' title='readable surface walk'>detroit</a><a href='https://tuebor.primals.eco/'>tuebor</a></nav>";
+<a href='/as/nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/'>GUT</a>\
+<a href='/as/nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit'>BRAIN</a>\
+<a href='/as/nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas'>BODY</a>\
+<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' data-strand='desk' title='PULL ↑ HUD IDE'>⧉ DESK</a>\
+<a href='/paintings' data-strand='paintings'>365</a>\
+<a href='/as/kevin.primals.eco/' data-strand='kevin'>kevin</a>\
+<a href='/as/water.primals.eco/' data-strand='water'>water</a>\
+<a href='/as/detroit.primals.eco/' data-strand='detroit' title='wide body public record'>detroit</a>\
+<a href='/as/tuebor.primals.eco/' data-strand='tuebor'>tuebor</a>\
+<a href='/as/primals.eco/' data-strand='land'>land</a></nav>";
 const LEFT: &str = "<div class='sn-angle' data-desk='p' data-hud-edge='1' title='P · DESK = HUD EDGE'>P</div>\
 <aside class='sn-left' aria-label='trefoil left · OUTER public'>\
-<a href='https://nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/' title='OUTER→INNER nestgate.io'>GUT</a>\
-<a href='https://nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit' title='OUTER→INNER nest · brain'>BRAIN</a>\
-<a href='https://nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas' title='OUTER→INNER nest · body'>BODY</a>\
-<a href='/senses?sovereign=1&up=1#desks' class='hot' data-tf-dive='up' title='PULL ↑ HUD · SOVEREIGN browser'>DESK</a></aside>\
+<a href='/as/nestgate.io/?from=hud-trefoil' data-strand='gut' data-tf-dive='nest' data-nest-path='/' title='OUTER→INNER nestgate.io'>GUT</a>\
+<a href='/as/nestgate.io/reedit?from=hud-trefoil' data-strand='brain' data-tf-dive='nest' data-nest-path='/reedit' title='OUTER→INNER nest · brain'>BRAIN</a>\
+<a href='/as/nestgate.io/atlas?from=hud-trefoil' data-strand='body' data-tf-dive='nest' data-nest-path='/atlas' title='OUTER→INNER nest · body'>BODY</a>\
+<a href='/senses?sovereign=1&up=1#desks' class='hot' data-tf-dive='up' data-strand='desk' title='PULL ↑ HUD IDE'>DESK</a></aside>\
 <div class='sn-sw' data-desk='not' data-hud-edge='1' title='−i · DESK EDGE'>−i</div>";
 const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-edge='1' title='NP · DESK = HUD EDGE'>NP</div>\
 <div class='sn-ne' data-desk='np-hang' data-hud-edge='1' title='+90 · DESK EDGE'>+90</div><div class='sn-horizon' aria-hidden='true'></div>\
 <aside class='sn-right' aria-label='sky right'><button data-sky='sun'>sun</button><button data-sky='moon'>moon</button>\
-<a href='/rss' title='rss'>rss</a><a href='https://nestgate.io/?from=hud-trefoil' data-tf-dive='nest' title='INNER nestgate'>nest</a>\
-<a href='https://water.primals.eco/'>water</a></aside>\
+<a href='/rss' data-strand='rss' title='rss'>rss</a><a href='/as/nestgate.io/?from=hud-trefoil' data-strand='nest' data-tf-dive='nest' title='INNER nestgate'>nest</a>\
+<a href='/as/water.primals.eco/' data-strand='water'>water</a></aside>\
 <footer class='sn-bottom' data-stereo='A' aria-label='GUT tube · OUTER→INNER→↑HUD'>\
-<a href='https://nestgate.io/?from=hud-trefoil' data-tf-dive='nest'>nest</a>\
-<a href='/senses#mesh'>mesh</a><a href='/rss'>rss</a><a href='/senses#membrane'>membrane</a>\
-<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' title='PULL ↑ HUD sovereign'>⧉ desk ↑</a></footer>";
+<a href='/as/nestgate.io/?from=hud-trefoil' data-strand='nest' data-tf-dive='nest'>nest</a>\
+<a href='/senses#mesh' data-strand='mesh'>mesh</a><a href='/rss' data-strand='rss'>rss</a><a href='/senses#membrane' data-strand='membrane'>membrane</a>\
+<a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' data-strand='desk' title='PULL ↑ HUD IDE'>⧉ desk ↑</a></footer>";
 
 pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
     let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=50'></script>")).collect();
     // HUD = persistent human-browser IDE on ALL primals faces
+    sc.push_str("<script src='/static/js/redox/emitted/chrome-wire.js?v=50'></script>");
     sc.push_str("<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script>");
     let chrome = if thru { THRU } else { "" };
     let body_class = if thru { "gaia-shell" } else { "sn-pane sn-trefoil" };

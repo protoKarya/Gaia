@@ -76,7 +76,22 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         // Brand home = Klein / Vitruvian corona (static/nestgate.html). Not the empty Trefoil stub.
         if clean.is_empty() || matches!(clean, "index" | "klein" | "corona" | "face" | "tube") {
             let p = repo.join("static/nestgate.html");
-            if let Ok(html) = std::fs::read_to_string(&p) { return Some(html); }
+            if let Ok(html) = std::fs::read_to_string(&p) {
+                // inject chrome-wire so ↑ HUD IDE / LAN /as/ rewrite works on BODY
+                let html = if html.contains("chrome-wire.js") {
+                    html
+                } else {
+                    html.replacen("</body>", "<script src='/static/js/redox/emitted/chrome-wire.js?v=50'></script></body>", 1)
+                };
+                return Some(html);
+            }
+        }
+        // BRAIN / BODY strands — live organs, not empty Trefoil TRANS stub
+        if matches!(clean, "reedit" | "brain") {
+            return Some(crate::reedit::page(host, path));
+        }
+        if matches!(clean, "atlas" | "body" | "geodesic") {
+            return render_core_shell("atlas");
         }
         // ↑ DESK / HUD pull-up must paint senses SKIN, not another empty nest shell.
         if matches!(clean, "senses" | "hud" | "ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face") {

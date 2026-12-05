@@ -28,13 +28,14 @@
     el.setAttribute("aria-label", "HUD persistent IDE");
     el.innerHTML =
       "<b>HUD IDE</b>" +
-      '<a class="hot" href="https://primals.eco/">primals · land</a>' +
-      '<a href="https://water.primals.eco/">water · below</a>' +
-      '<a href="https://kevin.primals.eco/">kevin</a>' +
-      '<a href="https://detroit.primals.eco/">detroit</a>' +
-      '<a href="https://hud.home.primals.eco/senses#klein-fold">Klein fold</a>' +
-      '<a href="/senses?sovereign=1&up=1#desks">desk ↑</a>' +
-      '<span class="law">persistent on ALL primals.eco · hud.primals.eco = DISSOLVE</span>';
+      '<a class="hot" data-strand="land" href="https://primals.eco/">primals · land</a>' +
+      '<a data-strand="water" href="https://water.primals.eco/">water · below</a>' +
+      '<a data-strand="kevin" href="https://kevin.primals.eco/">kevin</a>' +
+      '<a data-strand="detroit" href="https://detroit.primals.eco/">detroit</a>' +
+      '<a data-strand="nest" href="https://nestgate.io/?from=hud-ide">nestgate</a>' +
+      '<a data-strand="fold" href="/senses#klein-fold">Klein fold</a>' +
+      '<a data-strand="desk" data-tf-dive="up" href="/senses?sovereign=1&up=1#desks">desk ↑</a>' +
+      '<span class="law">persistent · nestgate↔HUD wired · hud=DISSOLVE</span>';
     document.body.appendChild(el);
   }
 
