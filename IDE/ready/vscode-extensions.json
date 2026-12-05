@@ -1,0 +1,41 @@
+{
+  "law": "VS Code = PATH2 outer shell · Continue+Opilot+squirrel MCP · Cursor=BIG BROTHER",
+  "mouth": "http://127.0.0.1:7780",
+  "required": [
+    "continue.continue",
+    "selfagency.opilot",
+    "GitHub.copilot-chat",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    "rust-lang.rust-analyzer",
+    "tamasfe.even-better-toml",
+    "serayuzgur.crates",
+    "ms-vscode.powershell",
+    "redhat.vscode-yaml",
+    "yzhang.markdown-all-in-one",
+    "humao.rest-client",
+    "usernamehw.errorlens",
+    "EditorConfig.EditorConfig",
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+    "donjayamanne.githistory"
+  ],
+  "optional": [
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.remote-ssh",
+    "ms-vscode.hexeditor",
+    "vadimcn.vscode-lldb",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "streetsidesoftware.code-spell-checker",
+    "alefragnani.project-manager"
+  ],
+  "skip_or_review": [
+    "anunknownartist.xgrok",
+    "andrewbutson.github-copilot-llm-gateway",
+    "GitHub.copilot"
+  ],
+  "note_copilot": "copilot-chat is built-in (v0.73+) — marketplace GitHub.copilot install tries to downgrade chat and fails; Opilot uses built-in Copilot Chat + local Ollama via opilot.host=:7780"
+}
+

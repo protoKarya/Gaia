@@ -1,0 +1,33 @@
+﻿{
+    "topic":  "VS Code takeover · full extension set",
+    "installed_new":  [
+                          "ms-vscode.powershell",
+                          "redhat.vscode-yaml",
+                          "yzhang.markdown-all-in-one",
+                          "humao.rest-client",
+                          "usernamehw.errorlens",
+                          "EditorConfig.EditorConfig",
+                          "ms-azuretools.vscode-docker",
+                          "ms-vscode-remote.remote-ssh",
+                          "ms-vscode.hexeditor",
+                          "vadimcn.vscode-lldb",
+                          "esbenp.prettier-vscode",
+                          "dbaeumer.vscode-eslint"
+                      ],
+    "ts":  "2026-12-05T12:58:06-05:00",
+    "mouths":  {
+                   "continue":  "http://127.0.0.1:7780/v1",
+                   "mcp":  "squirrel+gaia",
+                   "opilot":  "http://127.0.0.1:7780"
+               },
+    "builtin_ok":  "GitHub.copilot-chat v0.73 built-in (marketplace install skipped)",
+    "ok":  true,
+    "reload":  "Developer: Reload Window",
+    "already":  [
+                    "continue.continue",
+                    "selfagency.opilot",
+                    "rust-lang.rust-analyzer",
+                    "ms-python.*",
+                    "gitlens"
+                ]
+}

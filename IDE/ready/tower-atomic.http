@@ -1,0 +1,12 @@
+﻿### Tower ATOMIC models
+GET http://127.0.0.1:7780/v1/models
+Authorization: Bearer ollama
+
+### Tower ATOMIC native tags
+GET http://127.0.0.1:7780/api/tags
+
+### coding-agent HUD
+GET http://127.0.0.1:8795/api/coding-agent
+
+### gaia-ide status
+GET http://127.0.0.1:3142/api/status
