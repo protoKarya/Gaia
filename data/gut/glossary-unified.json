@@ -253,7 +253,17 @@
       "old": 0
     },
     "GAIA_AT_HOME": {
-      "def": "Symbolic Klein fold for the organism at home (intraphase). DNS-safe: home.primals.eco / hud.home.primals.eco. Not an email address.",
+      "def": "Gaia IP o.69.0.96.O. Gaia IS localhost for ALL pages. Local/WAN difference dissolves into SHARED mesh. DNS-safe fold: home.primals.eco / hud.home.primals.eco. Never advertise 127.0.0.1.",
+      "tense": "IS",
+      "old": 0
+    },
+    "Gaia_IP": {
+      "def": "o.69.0.96.O — organism address of GAIA@HOME. Shared mesh identity. Mouths use hud.gaia / gaia, not 127.",
+      "tense": "IS",
+      "old": 0
+    },
+    "shared_mesh": {
+      "def": "Local and WAN are one mesh through Gaia. Chrome wires the same tube paths on every face. No separate 127. world.",
       "tense": "IS",
       "old": 0
     },

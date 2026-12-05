@@ -2,17 +2,21 @@
   "ok": true,
   "organ": "klein-fold-hud-browser",
   "ts": "2026-12-05T14:57:00-05:00",
-  "law": "hud.primals.eco = DISSOLVE page · primals.eco = landing just ABOVE water.primals.eco · HUD chrome = persistent human-browser IDE on ALL primals.eco · Klein fold GAIA@HOME for localities · FootPrint may touch detroit and spawn tubes",
+  "law": "Gaia IP o.69.0.96.O = GAIA@HOME = localhost for ALL pages · local/WAN dissolved into SHARED mesh · NO 127. · hud.primals.eco=DISSOLVE · primals.eco land ABOVE water · HUD IDE persistent",
+  "organism": "o.69.0.96.O",
+  "home": "GAIA@HOME",
+  "mesh": "shared",
   "stack": {
     "land": "https://primals.eco/",
     "water_below": "https://water.primals.eco/",
     "dissolve": "https://hud.primals.eco/",
-    "hud_ide": "persistent on ALL *.primals.eco"
+    "hud_ide": "persistent on ALL *.primals.eco",
+    "gaia_mouth": "http://hud.gaia:8795/"
   },
   "symbolic": {
     "fold": "GAIA@HOME",
     "intraphase": "o.69.0.96.O",
-    "topology": "Klein bottle · inside=outside · one browser many localities"
+    "topology": "Klein bottle · inside=outside · shared mesh · one browser many localities"
   },
   "dns_safe": {
     "note": "@ is not valid in DNS labels · symbolic GAIA@HOME · DNS uses home.",
@@ -64,9 +68,11 @@
     "law": "FootPrint is locality tube-spawner inside the Klein fold — not a second HUD"
   },
   "browser": {
-    "lan": "http://127.0.0.1:8795/senses#klein-fold",
-    "api": "http://127.0.0.1:8795/api/klein-fold",
-    "wan_legacy": "https://hud.primals.eco/senses#klein-fold",
-    "wan_fold": "https://hud.home.primals.eco/senses#klein-fold"
+    "gaia": "http://hud.gaia:8795/senses#klein-fold",
+    "api": "http://hud.gaia:8795/api/klein-fold",
+    "shared_mesh": true,
+    "no_127": true,
+    "dissolve_face": "https://hud.primals.eco/",
+    "fold": "https://hud.home.primals.eco/senses#klein-fold"
   }
 }

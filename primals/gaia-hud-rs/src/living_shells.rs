@@ -51,10 +51,10 @@ pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &s
     let head_brand = if thru { brand } else { "" };
     let _ = head_brand;
     format!(
-        "<!DOCTYPE html><html lang='en' data-hud-ide='1'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+        "<!DOCTYPE html><html lang='en' data-hud-ide='1' data-organism='o.69.0.96.O' data-gaia-home='GAIA@HOME' data-mesh='shared'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
 <title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=47'></head>\
-<body class='{body_class}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard' data-hud-ide='browser'>{chrome}{trefoil}\
+<body class='{body_class}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard' data-hud-ide='browser' data-organism='o.69.0.96.O' data-mesh='shared'>{chrome}{trefoil}\
 {main_html}{sc}</body></html>",
         esc(title)
     )

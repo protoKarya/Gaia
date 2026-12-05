@@ -22,9 +22,9 @@
       '<a class="pill" href="/api/fleet" target="_blank" rel="noopener">/api/fleet ↗</a>' +
       '<a class="pill" href="/api/hud-ai" target="_blank" rel="noopener">/api/hud-ai ↗</a>' +
       "</div>" +
-      "<div>LAN OpenAI: <code>" + (mouths.atomic_lan || "http://192.168.4.147:7780/v1") + "</code></div>" +
-      "<div>Fleet: <code>" + (mouths.fleet_lan || "http://192.168.4.147:11435/v1") + "</code> · key <code>ollama</code></div>" +
-      '<div style="color:#8a857e;margin-top:4px">WAN hud.primals.eco advertises this card · /v1 cook stays LAN left-foot until ai.primals.eco is real JSON · Cursor=BIG BROTHER</div>';
+      "<div>Gaia ATOMIC: <code>" + (mouths.atomic_gaia || mouths.atomic_lan || "http://hud.gaia:7780/v1") + "</code></div>" +
+      "<div>Fleet: <code>" + (mouths.fleet_gaia || mouths.fleet_lan || "http://hud.gaia:11435/v1") + "</code> · key <code>ollama</code></div>" +
+      '<div style="color:#8a857e;margin-top:4px">organism <code>o.69.0.96.O</code> · GAIA@HOME · shared mesh · no 127. · Cursor=BIG BROTHER</div>';
   }
 
   async function probe() {
@@ -33,8 +33,10 @@
     } catch (_) {
       st.card = null;
     }
+    const mouths = (st.card && st.card.mouths) || {};
+    const atomic = mouths.atomic_gaia || mouths.atomic_lan || "http://hud.gaia:7780/v1";
     try {
-      const r = await fetch("http://127.0.0.1:7780/v1/models", {
+      const r = await fetch(atomic.replace(/\/v1\/?$/, "/v1/models"), {
         headers: { Authorization: "Bearer ollama" },
         signal: AbortSignal.timeout?.(2000),
       });

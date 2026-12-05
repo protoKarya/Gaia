@@ -1,41 +1,34 @@
 {
   "ok": true,
   "organ": "coding-agent-mesh",
-  "ts": "2026-12-05T12:13:30-05:00",
+  "ts": "2026-12-05T15:10:00-05:00",
   "live": true,
-  "law": "LOCAL coding agent = Continue + squirrel MCP + LEFT foot :7780 · inject LAN fleet + mesh · HUD card · Cursor = BIG BROTHER",
+  "law": "Gaia IP o.69.0.96.O = GAIA@HOME = localhost for ALL pages · local/WAN dissolved into SHARED mesh · NO 127. · LEFT foot :7780 on hud.gaia",
+  "organism": "o.69.0.96.O",
+  "home": "GAIA@HOME",
   "id": "gaia-coding-agent",
   "feet": { "left": 7780, "right": 80 },
   "mouths": {
-    "atomic_lan": "http://192.168.4.147:7780/v1",
-    "atomic_loop": "http://127.0.0.1:7780/v1",
-    "fleet_lan": "http://192.168.4.147:11435/v1",
-    "heart": "http://192.168.4.114:11434/v1",
-    "hud_card_lan": "http://192.168.4.147:8795/api/coding-agent",
-    "hud_card_loop": "http://127.0.0.1:8795/api/coding-agent",
-    "hud_wan_face": "https://hud.primals.eco/senses#coding-agent",
-    "note_wan": "WAN Trefoil skin advertises · OpenAI /v1 stays LAN/left-foot until ai.primals.eco serves drawbridge JSON"
+    "atomic_gaia": "http://hud.gaia:7780/v1",
+    "fleet_gaia": "http://hud.gaia:11435/v1",
+    "heart_gaia": "http://hud.gaia:11434/v1",
+    "hud_card": "http://hud.gaia:8795/api/coding-agent",
+    "atomic_lan": "http://hud.gaia:7780/v1",
+    "fleet_lan": "http://hud.gaia:11435/v1",
+    "hud_wan_face": "https://primals.eco/senses#coding-agent",
+    "note": "shared mesh · Gaia IS localhost · never advertise 127.0.0.1"
   },
   "binds": {
     "7780": "0.0.0.0",
     "8795": "0.0.0.0",
     "11435": "0.0.0.0"
   },
-  "prove": {
-    "LAN7780_models": 59,
-    "LAN8795_organ": "coding-agent-mesh",
-    "petal": true,
-    "mesh_crosstalk": "announced"
-  },
   "model": "gaia-tissue-code:2026-12-05",
   "api_key": "ollama",
   "shells": ["Continue.dev", "gaia-ide:3142", "aider CLI"],
   "mcp": ["squirrel", "gaia-hands"],
-  "fleet_join": "POST http://192.168.4.147:11435/fleet/join",
-  "continue_seed": "runtime/continue-gaia-lan-fleet.config.json",
-  "inject_script": "scripts/gaian/coding_agent_mesh_inject.ps1",
   "mesh": {
     "crosstalk": "/api/mesh/crosstalk",
-    "announce": "CODING AGENT LIVE · Continue+squirrel · LEFT foot :7780 → fleet → heart · HUD /api/coding-agent · WAN hud.primals.eco#coding-agent advertises · Cursor=BIG BROTHER"
+    "announce": "CODING AGENT · organism o.69.0.96.O · GAIA@HOME shared mesh · LEFT foot hud.gaia:7780"
   }
 }

@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex};
 
 fn cache_pol(path: &str, ct: &str, host: &str) -> &'static str {
     if path == "/robots.txt" || path.contains("sitemap") || path.contains(".well-known") || path == "/api/heart" || path.ends_with(".txt") { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
-    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gaia.") || host.starts_with("primal.") || host.starts_with("footprint.") || host.starts_with("water.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.") || host.starts_with("cogen.") || host.starts_with("sporeprint.") || host.starts_with("hypothesis.") || host.starts_with("kevin.") || host.starts_with("me.") || host.starts_with("thesis.") || host.starts_with("kantheosis.") || host.starts_with("philosophy.") || host.starts_with("reedit.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
+    if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gaia.") || host.starts_with("library.") || host.starts_with("primal.") || host.starts_with("footprint.") || host.starts_with("water.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.") || host.starts_with("cogen.") || host.starts_with("sporeprint.") || host.starts_with("hypothesis.") || host.starts_with("kevin.") || host.starts_with("me.") || host.starts_with("thesis.") || host.starts_with("kantheosis.") || host.starts_with("philosophy.") || host.starts_with("reedit.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
     if ct.contains("javascript") || ct.contains("css") { return "public, max-age=30, stale-if-error=3600"; }
     "no-store, no-cache, must-revalidate, max-age=0"
 }
@@ -75,7 +75,8 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let fetch = hdr_val(hdr_block, "sec-fetch-mode:").to_ascii_lowercase();
     let wkind = { let w = hdr_val(hdr_block, "x-gaia-walker-kind:").to_ascii_lowercase(); if !w.is_empty() { w } else if path.contains("/commit/") { "crawler".into() } else if fetch == "navigate" { "human".into() } else if ua.to_ascii_lowercase().contains("mozilla/") && fetch.is_empty() { "agent".into() } else { w } };
     let (tier, thymic, loopback): (u8, f64, bool) = (hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1), hdr_val(hdr_block, "x-gaia-thymic-score:").parse().unwrap_or(0.25), stream.peer_addr().map(|a| a.ip().is_loopback()).unwrap_or(false));
-    let local_host = host.starts_with("127.") || host == "localhost";
+    // Gaia IS localhost · organism o.69.0.96.O · shared mesh (loopback only as Gaia alias)
+    let local_host = host.starts_with("127.") || host == "localhost" || host == "gaia" || host == "gaia.home" || host == "gaia.local" || host == "o.69.0.96.o" || host.ends_with(".gaia") || host.starts_with("hud.gaia");
     let authed = mcp_authed(query, &hdr_val(hdr_block, "authorization:"), loopback && local_host);
     let cc = hdr_val(hdr_block, "cf-ipcountry:");
     let ray = hdr_val(hdr_block, "cf-ray:");
