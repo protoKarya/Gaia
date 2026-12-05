@@ -1,0 +1,5 @@
+﻿# Cline / Roo · point at Tower ATOMIC (in extension settings UI)
+API Provider: OpenAI Compatible
+Base URL: http://127.0.0.1:7780/v1
+API Key: ollama
+Model: gaia-tissue-code:2026-12-05

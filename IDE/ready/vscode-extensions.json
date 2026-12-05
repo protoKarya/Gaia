@@ -4,7 +4,12 @@
   "required": [
     "continue.continue",
     "selfagency.opilot",
-    "GitHub.copilot-chat",
+    "saoudrizwan.claude-dev",
+    "kilocode.kilo-code",
+    "gitlab.gitlab-workflow",
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+    "donjayamanne.githistory",
     "ms-python.python",
     "ms-python.vscode-pylance",
     "ms-python.debugpy",
@@ -16,10 +21,7 @@
     "yzhang.markdown-all-in-one",
     "humao.rest-client",
     "usernamehw.errorlens",
-    "EditorConfig.EditorConfig",
-    "eamodio.gitlens",
-    "mhutchie.git-graph",
-    "donjayamanne.githistory"
+    "EditorConfig.EditorConfig"
   ],
   "optional": [
     "ms-azuretools.vscode-docker",
@@ -29,7 +31,10 @@
     "esbenp.prettier-vscode",
     "dbaeumer.vscode-eslint",
     "streetsidesoftware.code-spell-checker",
-    "alefragnani.project-manager"
+    "alefragnani.project-manager",
+    "gruntfuggly.todo-tree",
+    "bierner.markdown-mermaid",
+    "aaron-bond.better-comments"
   ],
   "skip_or_review": [
     "anunknownartist.xgrok",

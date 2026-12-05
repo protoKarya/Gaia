@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "ts": "2026-12-05T13:02:00-05:00",
+  "law": "VS Code = Cursor-class replacement · Cursor = FREE local water + Ultra turbo · line dissolved",
+  "live": {
+    "atomic": "http://127.0.0.1:7780 · 59 models",
+    "vscode_extensions": 44,
+    "agents": ["Continue", "Opilot", "Cline (claude-dev)", "Kilo Code"],
+    "git": ["GitLens=GitKraken surface", "GitLab Workflow", "Git Graph", "History"],
+    "cli": "aider-gaia.cmd → :7780/v1",
+    "cursor_water": "enableLocalModels · ollamaUrl=:7780 · lane=free · useOpenAIKey=false"
+  },
+  "note": {
+    "gitkraken_ext": "marketplace id gone — GitLens is the GK VS Code surface; GitKraken Desktop optional",
+    "roo": "roo-cline id not found — Kilo Code installed as OSINT successor/fork lane"
+  },
+  "next_human": [
+    "Reload VS Code + Cursor",
+    "Cline/Kilo: OpenAI Compatible → http://127.0.0.1:7780/v1 key ollama model gaia-tissue-code:2026-12-05",
+    "Cursor model picker → Local/Ollama → Gaia FREE"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "law": "VS Code = fully loaded Cursor replacement (PATH2) · Cursor = BIG BROTHER + local water next",
+  "osint_install": {
+    "agents": ["continue.continue", "selfagency.opilot", "saoudrizwan.claude-dev", "rooveterinaryinc.roo-cline"],
+    "git": ["eamodio.gitlens", "gitlab.gitlab-workflow", "mhutchie.git-graph", "donjayamanne.githistory"],
+    "gitkraken_note": "GitLens is GitKraken’s VS Code surface — already required; optional GitKraken Desktop app is separate",
+    "langs": ["rust-lang.rust-analyzer", "ms-python.python", "tamasfe.even-better-toml"],
+    "ops": ["ms-vscode-remote.remote-ssh", "humao.rest-client", "ms-azuretools.vscode-docker"]
+  },
+  "cli_osint": {
+    "aider": "pip install aider-chat · OPENAI_API_BASE=http://127.0.0.1:7780/v1 OPENAI_API_KEY=ollama",
+    "tabby": "optional later — fleet already completes"
+  },
+  "dissolve": {
+    "mcp": "~/.cursor/mcp.json ↔ %APPDATA%/Code/User/mcp.json",
+    "lane": "gaia.lane + towerAtomic in both settings",
+    "continue": "~/.continue shared by VS Code Continue",
+    "water": "both shells → songBird :7780"
+  }
+}
