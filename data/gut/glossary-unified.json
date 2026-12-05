@@ -276,10 +276,25 @@
       "def": "nestgate.io = BODY THROUGH near primals. HUD skin is Klein fold above. Never iframe SKIN. If MCP feels down, apex HTML may still be live.",
       "tense": "IS",
       "old": 0
+    },
+    "hud_DISSOLVE": {
+      "def": "hud.primals.eco is the DISSOLVE page — not the workspace home. It points into primals.eco landing and the persistent HUD IDE chrome.",
+      "tense": "IS",
+      "old": 0
+    },
+    "primals_LANDING": {
+      "def": "primals.eco is the landing page, sitting just ABOVE water.primals.eco in the stack.",
+      "tense": "IS",
+      "old": 0
+    },
+    "HUD_persistent_IDE": {
+      "def": "The HUD is persistent chrome on ALL *.primals.eco pages. It is the IDE for the human browser — not a separate singular site.",
+      "tense": "IS",
+      "old": 0
     }
   },
   "stats": {
-    "total_terms": 48,
+    "total_terms": 51,
     "from_old_glossary": 16,
     "from_new_sovereign": 32,
     "gut_files_scanned": 166,

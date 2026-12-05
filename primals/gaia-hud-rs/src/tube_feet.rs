@@ -3,11 +3,12 @@ use crate::json_min::esc;
 use std::path::Path;
 /// href, title, src, parent
 const FEET: &[(&str, &str, &str, &str)] = &[
-    ("https://kevin.primals.eco/", "artisan ME", "whitePaper/attsi/non-anon/who_what_where_why.md", "/"),
-    ("https://hud.home.primals.eco/senses", "Klein fold HUD browser", "data/gut/klein-fold-hud-browser.json", "https://kevin.primals.eco/"),
-    ("https://hud.primals.eco/senses", "HUD GIS legacy→fold", "", "https://hud.home.primals.eco/senses"),
+    ("https://primals.eco/", "LANDING ABOVE water", "data/seo.json", "/"),
+    ("https://water.primals.eco/", "water BELOW land", "", "https://primals.eco/"),
+    ("https://kevin.primals.eco/", "artisan ME", "whitePaper/attsi/non-anon/who_what_where_why.md", "https://primals.eco/"),
+    ("https://hud.home.primals.eco/senses", "Klein fold HUD IDE", "data/gut/klein-fold-hud-browser.json", "https://primals.eco/"),
+    ("https://hud.primals.eco/", "HUD DISSOLVE page", "", "https://primals.eco/"),
     ("https://home.primals.eco/", "GAIA@HOME fold apex", "", "https://hud.home.primals.eco/senses"),
-    ("https://water.primals.eco/", "water", "", "https://kevin.primals.eco/"),
     ("http://hud.gaia:8795/water", "LAN Old Faithful", "wateringHole/handoffs/OLD_FAITHFUL_WATER_2026-11-30.md", "https://water.primals.eco/"),
     ("http://hud.gaia:8795/api/tissue", "LAN Gaia tissue AI", "data/gaia-tissue/manifest.json", "http://hud.gaia:8795/water"),
     ("http://hud.gaia:8795/api/tideglass", "tideGlass LAN", "gardens/proto/tideGlass/README.md", "https://protokarya.github.io/sporePrint/"),
@@ -46,7 +47,8 @@ const CATCH: &[(&str, &str, &str)] = &[
     ("https://kantheosis.primals.eco/", "https://protokarya.github.io/sporePrint/methodology/k-nome-programming/", "https://hud.primals.eco/senses"),
     ("https://knome.primals.eco/", "https://protokarya.github.io/sporePrint/methodology/knome-evolution/", "https://hud.primals.eco/senses"),
     ("https://detroit.primals.eco/", "https://detroit.primals.eco/", "https://hud.home.primals.eco/senses#detroit"),
-    ("https://hud.primals.eco/senses", "https://hud.home.primals.eco/senses", "https://hud.home.primals.eco/senses#klein-fold"),
+    ("https://hud.primals.eco/senses", "https://hud.primals.eco/", "https://primals.eco/"),
+    ("https://hud.primals.eco/", "https://hud.primals.eco/", "https://primals.eco/"),
 ];
 fn canon(h: &str) -> String { h.trim_end_matches('/').to_string() }
 fn bite(repo: &Path, src: &str) -> (u32, String) {

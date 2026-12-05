@@ -3,7 +3,7 @@
 use crate::json_min::esc;
 
 /// Thru-nav for corpus / book / museum shells (lossy oral→written).
-pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy'><div class='gaia-nav-inner'><a class='gaia-nav-brand' href='https://hud.primals.eco/senses'>gaia · oral</a><a href='https://kevin.primals.eco/'>kevin · ME</a><a href='https://water.primals.eco/'>water · leak</a><a href='https://gaia.primals.eco/'>gaia · FOREHEAD</a><a href='https://hud.primals.eco/senses#university'>university</a><a href='https://detroit.primals.eco/'>detroit · wide body</a><a href='https://tuebor.primals.eco/'>tuebor · tail</a><a href='https://hud.primals.eco/senses#detroit'>surface walk</a><a href='https://github.com/defendDetroit/publicRecord'>publicRecord</a><a href='https://protokarya.github.io/sporePrint/'>sporePrint · birth</a><a href='https://nestgate.io/' rel='noopener'>nestgate · oral</a><a href='/senses#mesh'>mesh · catch</a><a href='https://protokarya.github.io/sporePrint/cogen/'>coGen · i</a><a href='https://library.primals.eco/'>000 · library</a></div></nav>";
+pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy'><div class='gaia-nav-inner'><a class='gaia-nav-brand' href='https://primals.eco/'>gaia · primals land</a><a href='https://kevin.primals.eco/'>kevin · ME</a><a href='https://water.primals.eco/'>water · below</a><a href='https://gaia.primals.eco/'>gaia · FOREHEAD</a><a href='https://hud.home.primals.eco/senses#university'>university</a><a href='https://detroit.primals.eco/'>detroit · wide body</a><a href='https://tuebor.primals.eco/'>tuebor · tail</a><a href='https://hud.home.primals.eco/senses#detroit'>surface walk</a><a href='https://github.com/defendDetroit/publicRecord'>publicRecord</a><a href='https://protokarya.github.io/sporePrint/'>sporePrint · birth</a><a href='https://nestgate.io/' rel='noopener'>nestgate · oral</a><a href='/senses#mesh'>mesh · catch</a><a href='https://hud.primals.eco/' title='DISSOLVE page'>hud · dissolve</a><a href='https://library.primals.eco/'>000 · library</a></div></nav>";
 
 // TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY — shared across every core shell
 // OUTER public Trefoil (persistent) → click INNER nestgate.io → pull ↑ HUD sovereign browser
@@ -31,21 +31,23 @@ const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-edge='1' ti
 <a href='/senses?sovereign=1&up=1#desks' data-tf-dive='up' title='PULL ↑ HUD sovereign'>⧉ desk ↑</a></footer>";
 
 pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=50'></script>")).collect();
+    let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=50'></script>")).collect();
+    // HUD = persistent human-browser IDE on ALL primals faces
+    sc.push_str("<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script>");
     let chrome = if thru { THRU } else { "" };
     let body_class = if thru { "gaia-shell" } else { "sn-pane sn-trefoil" };
     let trefoil = if thru {
         String::new()
     } else {
-        format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D' title='TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span class='sn-pill sn-knot'>₃₁</span><span id='sn-heart'>♥ …</span><span id='sn-utc'>WINDOW PANE</span></div></header>")
+        format!("{LEFT}{OBTUSE}<header class='sn-top' data-stereo='D' title='HUD = human browser IDE · persistent on ALL primals.eco'><div class='sn-brand'><strong>{brand}</strong>{NAV}</div><div class='sn-pulse'><span id='sn-primals' class='sn-pill'>{pill}</span><span class='sn-pill sn-knot'>₃₁</span><span id='sn-heart'>♥ …</span><span id='sn-utc'>WINDOW PANE</span></div></header>")
     };
     let head_brand = if thru { brand } else { "" };
     let _ = head_brand;
     format!(
-        "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+        "<!DOCTYPE html><html lang='en' data-hud-ide='1'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
 <title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=47'></head>\
-<body class='{body_class}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard'>{chrome}{trefoil}\
+<body class='{body_class}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard' data-hud-ide='browser'>{chrome}{trefoil}\
 {main_html}{sc}</body></html>",
         esc(title)
     )
@@ -53,7 +55,46 @@ pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &s
 
 pub fn render_core_shell(slug: &str) -> Option<String> {
     match slug {
-        "senses" | "hud" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(false, "gaia · OUTER Trefoil · HUD sovereign browser",
+        "dissolve" | "hud-dissolve" => Some(doc_wrap(false, "hud.primals.eco · DISSOLVE",
+            "<meta name='description' content='hud.primals.eco is the DISSOLVE page. Landing = primals.eco just ABOVE water.primals.eco. HUD chrome is the persistent human-browser IDE on ALL primals.eco pages.'><link rel='canonical' href='https://hud.primals.eco/'><meta http-equiv='refresh' content='12;url=https://primals.eco/'>",
+            "✧ DISSOLVE · hud.primals.eco",
+            "singular HUD face → primals land · HUD IDE persists",
+            "<main class='sn-wrap' data-pane='dissolve' style='max-width:720px;margin:4vh auto;padding:20px;text-align:center'>\
+<div style='font-size:11px;letter-spacing:.14em;color:#c084fc'>DISSOLVE PAGE · NOT THE WORKSPACE</div>\
+<h1 style='color:#f5e8ff;font-size:26px;margin:8px 0'>hud.primals.eco dissolves</h1>\
+<p style='color:#94a3b8;font-size:13px;line-height:1.5'>Singular HUD face is gone as the home. <b style='color:#86efac'>primals.eco</b> is the landing — just <b>ABOVE</b> <a href='https://water.primals.eco/' style='color:#67e8f9'>water.primals.eco</a>. The HUD is now <b style='color:#93c5fd'>persistent chrome</b> on ALL primals.eco pages — the IDE for the human browser.</p>\
+<div style='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0'>\
+<a class='grx-vbtn active' href='https://primals.eco/'>primals · land ↑</a>\
+<a class='grx-vbtn' href='https://water.primals.eco/'>water · below</a>\
+<a class='grx-vbtn' href='https://hud.home.primals.eco/senses#klein-fold'>Klein fold GAIA@HOME</a>\
+<a class='grx-vbtn' href='https://detroit.primals.eco/'>detroit in fold</a>\
+</div>\
+<p style='color:#8a857e;font-size:11px'>pattern · {locality}.hud.home.primals.eco · FootPrint may spawn tubes · auto → primals.eco in 12s</p>\
+<div id='klein-fold-hud' data-klein-fold='1'></div></main>",
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/klein-fold-hud.js"],
+        )),
+        "primals" | "land" | "apex" => Some(doc_wrap(false, "primals.eco · landing · ABOVE water",
+            "<meta name='description' content='primals.eco landing — just ABOVE water.primals.eco. HUD is persistent human-browser IDE on every primals page. hud.primals.eco is the DISSOLVE page.'><link rel='canonical' href='https://primals.eco/'>",
+            "⌂ PRIMALS.ECO · LANDING",
+            "ABOVE water · HUD IDE persistent",
+            "<main class='sn-wrap' data-pane='primals' style='max-width:780px;margin:3vh auto;padding:18px'>\
+<div class='sn-triptych' aria-label='landing stack'>\
+<a class='sn-tri gut' href='https://primals.eco/'><b>LAND</b><span>primals.eco · ABOVE water</span></a>\
+<a class='sn-tri brain' href='https://water.primals.eco/'><b>WATER</b><span>Old Faithful · just BELOW</span></a>\
+<a class='sn-tri body' href='https://kevin.primals.eco/'><b>ME</b><span>kevin · SEO door</span></a></div>\
+<p class='sn-kv'>HUD chrome stays on every primals face — human browser IDE. Singular <a href='https://hud.primals.eco/'>hud.primals.eco</a> = DISSOLVE. Klein fold = <code>hud.home.primals.eco</code> / <code>{locality}.hud.home.primals.eco</code>.</p>\
+<div style='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0'>\
+<a class='grx-vbtn active' href='https://detroit.primals.eco/'>detroit</a>\
+<a class='grx-vbtn' href='https://tuebor.primals.eco/'>tuebor</a>\
+<a class='grx-vbtn' href='https://hud.home.primals.eco/senses'>fold HUD</a>\
+<a class='grx-vbtn' href='https://nestgate.io/'>nestgate BODY</a>\
+<a class='grx-vbtn' href='https://protokarya.github.io/sporePrint/'>sporePrint</a>\
+</div>\
+<div id='klein-fold-hud' data-klein-fold='1'></div>\
+<div id='coding-agent-hud' data-coding-agent='1'></div></main>",
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/klein-fold-hud.js", "/static/js/redox/emitted/coding-agent-hud.js", "/static/js/redox/emitted/tube-feet.js"],
+        )),
+        "senses" | "hud" | "gonzales" | "chipmunk" | "outer-face" | "neural" => Some(doc_wrap(false, "gaia · OUTER Trefoil · HUD persistent IDE · Klein fold",
             "<meta name='description' content='OUTER public Trefoil — click INNER nestgate.io — pull UP to HUD sovereign browser. GAIA@HOME o.69.0.96.O'>",
             "₃₁ OUTER · TREFOIL · PUBLIC",
             "OUTER → nest → ↑ HUD sovereign",

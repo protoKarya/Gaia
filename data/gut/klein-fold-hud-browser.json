@@ -2,7 +2,13 @@
   "ok": true,
   "organ": "klein-fold-hud-browser",
   "ts": "2026-12-05T14:57:00-05:00",
-  "law": "Dissolve singular hud.primals.eco as THE only HUD · remake as Klein-fold browser for ALL primals.eco localities · GAIA@HOME is the fold · FootPrint touches detroit and spawns tubes for other localities as needed",
+  "law": "hud.primals.eco = DISSOLVE page · primals.eco = landing just ABOVE water.primals.eco · HUD chrome = persistent human-browser IDE on ALL primals.eco · Klein fold GAIA@HOME for localities · FootPrint may touch detroit and spawn tubes",
+  "stack": {
+    "land": "https://primals.eco/",
+    "water_below": "https://water.primals.eco/",
+    "dissolve": "https://hud.primals.eco/",
+    "hud_ide": "persistent on ALL *.primals.eco"
+  },
   "symbolic": {
     "fold": "GAIA@HOME",
     "intraphase": "o.69.0.96.O",
@@ -14,7 +20,7 @@
     "hud_fold": "https://hud.home.primals.eco/senses",
     "pattern": "https://{locality}.hud.home.primals.eco/",
     "legacy_alias": {
-      "hud.primals.eco": "folds INTO hud.home.primals.eco (skin browser)",
+      "hud.primals.eco": "DISSOLVE page · not workspace",
       "detroit.primals.eco": "locality face · also detroit.hud.home.primals.eco"
     }
   },

@@ -6,11 +6,15 @@ use crate::zola_hugo_live::try_render_zola_or_hugo;
 use std::path::Path;
 
 fn map_alias(host: &str, raw_slug: &str) -> String {
+    // singular hud.primals.eco = DISSOLVE page (not the workspace). Klein fold = hud.home.*
+    if host == "hud.primals.eco" { return "dissolve".into(); }
     if raw_slug.is_empty() || raw_slug == "index" {
-        if host.starts_with("hud.") || host.starts_with("in.") || host.starts_with("gis.") { return "senses".into(); }
+        if host.starts_with("hud.home.") || host.contains(".hud.home.") { return "senses".into(); }
+        if host.starts_with("hud.") || host.starts_with("in.") || host.starts_with("gis.") || host.starts_with("metaverse.") { return "senses".into(); }
+        if host == "primals.eco" { return "primals".into(); }
         if host.ends_with("nestgate.io") && !host.starts_with("hud.") { return "nestgate".into(); }
         return match host.split('.').next().unwrap_or("senses") {
-            "www" => "primals".into(), "questions" => "hypothesis".into(), "kevin" => "me".into(),
+            "www" => "primals".into(), "questions" => "hypothesis".into(), "kevin" => "me".into(), "metaverse" | "verse" | "meta" => "senses".into(),
             "gallery" | "art" => "paintings".into(), "library" | "lexicon" => "alexandria".into(),
             "book" | "catalog" => "catalog".into(),
             "spore" | "print" | "footprint" => "sporeprint".into(),
@@ -22,7 +26,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         match raw_slug { "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" | "hire" | "me" | "cv" | "resume" | "watering" | "maze" | "membrane" | "paintings" | "anchor" | "signal" | "atlas" | "pi" | "body" | "gate" | "tube" | "nestgate" | "nest" => return "nestgate".into(), _ => {} }
     }
     match raw_slug {
-        "senses" | "hud" | "gis" | "globe" | "sphere" | "earth" | "senses-globe" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "outer" | "klein-face" | "orrery" | "neural" | "maze" | "talos" | "minotaur" | "labyrinth" | "bingo-maze" | "chromatic" | "lan-map" | "wifi" | "wifi-radar" | "radar" | "nestgate" | "nest" | "pi" | "gate" | "pi-body" | "pibody" => "senses".into(),
+        "senses" | "hud" | "gis" | "globe" | "sphere" | "earth" | "senses-globe" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "outer" | "klein-face" | "orrery" | "neural" | "maze" | "talos" | "minotaur" | "labyrinth" | "bingo-maze" | "chromatic" | "lan-map" | "wifi" | "wifi-radar" | "radar" | "nestgate" | "nest" | "pi" | "gate" | "pi-body" | "pibody" | "metaverse" | "verse" | "meta" => "senses".into(),
         "watering-hole" | "entrance" => "water".into(),
         "library" | "lexicon" | "book" => "alexandria".into(),
         "catalog" | "dewey-index" => "catalog".into(),
@@ -33,7 +37,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         "ghost" | "overlay" => "ghost-overlay".into(),
         "games" | "gut-game" => "gut-games".into(),
         "hypotheses" | "research" | "research-engine" => "hypothesis".into(),
-        "kenshi" | "kenshi-mirror" => "kenshi-reborn".into(),
+        "kenshi-mirror" => "senses".into(),
         "lisp" | "repl" => "lisp-desk".into(),
         "periodic" | "elements" => "mendeleev".into(),
         "observatory" | "dock" => "spacedock".into(),
@@ -51,9 +55,43 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
 }
 
 pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<String> {
+    if host == "hud.primals.eco" {
+        return crate::living_shells::render_core_shell("dissolve");
+    }
     if let Some(face) = crate::host_faces::render(host, path) { return Some(face); }
+    if host.starts_with("reedit.") { return Some(crate::reedit::page(host, path)); }
+    if matches!(path.trim_matches('/'), "nest" | "composite" | "unify") { return Some(crate::nest_unify::page(host, path)); }
+    if host.starts_with("relay.") || host.starts_with("beacon.") { return Some(crate::desk_book::page(host, path)); }
+    if matches!(path.trim_matches('/'), "book" | "address-book" | "amoeba" | "desk-book" | "relay" | "beacon") { return Some(crate::desk_book::page(host, path)); }
+    if host.starts_with("footprint.") {
+        let p = repo.join("gardens/proto/footPrint/dist/client/index.html");
+        if let Ok(html) = std::fs::read_to_string(&p) { return Some(html); }
+    }
     if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") && !host.starts_with("gaia.") {
+        let clean = path.trim_matches('/').trim_end_matches(".html");
+        // Missing organ static pages must NOT fall back to nest shell — that duped BODY inside layers.
+        if path.starts_with("/static/") && clean != "static/nestgate" {
+            return None;
+        }
+        // Brand home = Klein / Vitruvian corona (static/nestgate.html). Not the empty Trefoil stub.
+        if clean.is_empty() || matches!(clean, "index" | "klein" | "corona" | "face" | "tube") {
+            let p = repo.join("static/nestgate.html");
+            if let Ok(html) = std::fs::read_to_string(&p) { return Some(html); }
+        }
+        // ↑ DESK / HUD pull-up must paint senses SKIN, not another empty nest shell.
+        if matches!(clean, "senses" | "hud" | "ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face") {
+            return render_core_shell("senses");
+        }
         return render_core_shell("nestgate");
+    }
+    // WIDE BODY + TAIL surface walk wins over zola long-form mirror on HUD
+    {
+        let clean0 = path.trim_matches('/').trim_end_matches(".html");
+        if matches!(clean0, "detroit" | "record" | "publicrecord" | "tuebor" | "walk" | "surface") {
+            if let Some(shell) = render_core_shell(clean0) {
+                return Some(shell);
+            }
+        }
     }
     if let Some(zh) = try_render_zola_or_hugo(repo, host, path) {
         return Some(zh);
@@ -82,7 +120,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>{}</title>{seo}{json_ld}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=73'><style>{styles}</style></head>\
-<body>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/emitted/epitope-sort.js?v=73'></script><script src='/static/js/redox/emitted/tube-feet.js?v=73'></script></body></html>",
+<body data-hud-ide='browser'>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/epitope-sort.js?v=73'></script><script src='/static/js/redox/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script><script src='/static/js/redox/tube-feet.js?v=73'></script><script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script></body></html>",
         esc(&title)
     ))
 }
