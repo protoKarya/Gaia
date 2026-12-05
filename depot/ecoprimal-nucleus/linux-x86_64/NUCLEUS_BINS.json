@@ -1,0 +1,86 @@
+{
+  "law": "FULL NUCLEUS atomics \u00b7 cascade GitHub\u2192Willis\u2192local \u00b7 gates follow polaris",
+  "generated": "2026-12-05T23:49:50.205853+00:00",
+  "host": "POLARIS",
+  "family": "gaia-pi",
+  "node": "polaris",
+  "target": "linux-x86_64",
+  "depot": "C:\\Users\\mokke\\Desktop\\Gaia\\depot\\ecoprimal-nucleus\\linux-x86_64",
+  "count_ok": 12,
+  "count_miss": 0,
+  "missing": [],
+  "bins": [
+    {
+      "name": "barracuda",
+      "dest": "barracuda",
+      "bytes": 5481936,
+      "mb": 5.23
+    },
+    {
+      "name": "beardog",
+      "dest": "beardog",
+      "bytes": 8884352,
+      "mb": 8.47
+    },
+    {
+      "name": "bingocube",
+      "dest": "bingocube",
+      "bytes": 10782496,
+      "mb": 10.28
+    },
+    {
+      "name": "coralreef",
+      "dest": "coralreef",
+      "bytes": 7996800,
+      "mb": 7.63
+    },
+    {
+      "name": "loamspine",
+      "dest": "loamspine",
+      "bytes": 5121296,
+      "mb": 4.88
+    },
+    {
+      "name": "rhizocrypt",
+      "dest": "rhizocrypt",
+      "bytes": 8090320,
+      "mb": 7.72
+    },
+    {
+      "name": "skunkbat",
+      "dest": "skunkbat",
+      "bytes": 3453256,
+      "mb": 3.29
+    },
+    {
+      "name": "songbird",
+      "dest": "songbird",
+      "bytes": 25591440,
+      "mb": 24.41
+    },
+    {
+      "name": "sourdough",
+      "dest": "sourdough",
+      "bytes": 3341960,
+      "mb": 3.19
+    },
+    {
+      "name": "squirrel",
+      "dest": "squirrel",
+      "bytes": 4670664,
+      "mb": 4.45
+    },
+    {
+      "name": "swarmvine",
+      "dest": "swarmvine",
+      "bytes": 2648592,
+      "mb": 2.53
+    },
+    {
+      "name": "sweetgrass",
+      "dest": "sweetgrass",
+      "bytes": 12670624,
+      "mb": 12.08
+    }
+  ]
+}

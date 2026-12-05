@@ -1,14 +1,26 @@
-{
+﻿{
   "ok": true,
   "visibility": "public",
   "lan": "private",
+  "law": "FULL NUCLEUS may land on every Willis face — disk ~115MB is nothing; blocker was windows PE depot, not capacity",
   "compose": {
     "vps": {
       "stack": "projectNUCLEUS",
       "repos": ["cellMembrane", "biomeOS"],
-      "role": "periplasm + outer membrane · golgi relays",
-      "live": ["golgiBody"],
-      "awaiting": ["golgiHetzner", "golgiVultr"]
+      "role": "periplasm + outer membrane · golgi relays · FULL NUCLEUS ELF when staged",
+      "live": ["golgiSydney", "golgiHetzner", "golgiVultrAtl", "golgiBody"],
+      "later": ["golgiVultr"],
+      "bins_path": "/home/gaia/tower/bin",
+      "socks_path": "/home/gaia/tower/run",
+      "alt_membrane": "/opt/membrane + /run/membrane (membrane-nucleus@.service)",
+      "why_not_all_yet": [
+        "depot/ecoprimal-nucleus only had windows-x86_64 PE (~111MB) — will not exec on Linux VPS",
+        "plasmidBin bare names were PE copies, not ELF; linux-musl dir had BLAKE3SUMS only",
+        "old law scoped VPS to golgi/periplasm relays, forge nucleus stayed on LAN/Polaris",
+        "Willis tower historically only beardog+songbird ELF (~33MB)",
+        "probe_all_primals looks at LAN /run/user/1000/biomeos/*.sock so VPS tower socks undercount"
+      ],
+      "deploy": "harvest-nucleus-linux-wsl.sh → depot/ecoprimal-nucleus/linux-x86_64 → scp tower/bin + enable units"
     },
     "lan": {
       "stack": "projectFOUNDATION",
