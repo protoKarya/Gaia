@@ -67,7 +67,11 @@ if ($AlsoRefreshPlasmid) {
   Copy-Item -Force (Join-Path $LinuxDepot "*") $linuxPlasmid
   if (Test-Path $WinDepot) {
     Get-ChildItem $WinDepot -File | Where-Object { $_.Extension -in ".exe", "" -or $_.Name -match "NUCLEUS|README" } | ForEach-Object {
-      Copy-Item -Force $_.FullName (Join-Path $plasmid $_.Name) -ErrorAction SilentlyContinue
+      try {
+        Copy-Item -Force $_.FullName (Join-Path $plasmid $_.Name) -ErrorAction Stop
+      } catch {
+        Write-Host ("LOCK  {0} — re-run when primal stopped" -f $_.Exception.Message) -ForegroundColor Yellow
+      }
     }
   }
   Write-Host "plasmid refreshed → $plasmid (+ linux gnu subdir)" -ForegroundColor Cyan
