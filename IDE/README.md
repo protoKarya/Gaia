@@ -36,12 +36,28 @@ chmod +x IDE/bin/*.sh
 | **Opilot** | native Ollama `…:11435` (**not** `:7780`) |
 | **gaia-ide** | `GAIA_IDE_OLLAMA=http://…:11435` · UI `:3142` |
 
-## Shells
+## Shells · primals ∪ outer
 
-1. **gaia-ide** — our desk (`bin/gaia-ide.exe` → `%LOCALAPPDATA%\Gaia\bin`)
-2. **VS Code + Continue** — PATH2 amalgam
-3. **VS Code + Opilot** — Copilot Chat → fleet native
-4. **Cursor** — BIG BROTHER only (do not fight Override)
+```
+PRIMALS                         OUTER (developed now)
+────────                        ─────────────────────
+gaia-ide :3142                  VS Code + Continue → :7780/v1
+squirrel.exe mcp / membrane     VS Code + Opilot  → :11435 native
+gaia-hands mcp                  Cursor Ultra = BIG BROTHER
+        \________ same mouths + same MCP ________/
+                 ATOMIC :7780 · fleet :11435
+```
+
+1. **gaia-ide** — OUR desk (Monaco/xterm vendored · engine=fleet · roots=`Desktop\Gaia`)
+2. **VS Code + Continue** — outer OpenAI shell → left foot
+3. **VS Code + Opilot** — outer Copilot Chat → fleet native
+4. **squirrel MCP** — primal tools into VS Code *and* Cursor (`IDE/bin/wire-vscode-amalgam.ps1`)
+5. **Cursor** — BIG BROTHER only (do not fight Override)
+
+```powershell
+.\IDE\bin\wire-vscode-amalgam.ps1   # MCP squirrel+gaia+squirrel-hub → Code\User\mcp.json
+.\IDE\bin\start-ide.ps1             # GAIA_IDE_OLLAMA=fleet · vendor · Gaia roots
+```
 
 ## Prove
 

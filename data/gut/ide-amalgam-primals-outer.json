@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "ts": "2026-12-05T12:24:00-05:00",
+  "law": "OUR gaia-ide meshed INTO VS Code outer + Ollama · squirrel MCP is the primal bridge",
+  "prove": {
+    "gaia_ide": "http://127.0.0.1:3142 · ollama=http://127.0.0.1:11435 · roots=Desktop\\Gaia",
+    "vendor": "monaco+xterm inside binary + disk ~/.local/share/gaia-ide/vendor",
+    "vscode_mcp": "%APPDATA%\\Code\\User\\mcp.json · squirrel + gaia + squirrel-hub → :7780",
+    "continue": "~/.continue → :7780/v1",
+    "opilot": "opilot.host → :11435",
+    "squirrel_server": "AF_UNIX Temp\\squirrel-default-POLARIS.sock + ipc-port tcp"
+  },
+  "windows_note": "gaia-ide squirrel.sock client is unix-cfg; on Win use engine=fleet + MCP squirrel for tools. Terminal PTY unix-only — xterm scripts load; shell WS needs Win PTY later.",
+  "reload": "Hard-reload http://127.0.0.1:3142/ after vendor · Reload VS Code window for MCP"
+}

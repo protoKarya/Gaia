@@ -124,10 +124,26 @@ New-Item -ItemType Directory -Force -Path $stampDir | Out-Null
   gaiaIde = 'http://127.0.0.1:3142'
 } | ConvertTo-Json | Set-Content (Join-Path $stampDir 'inject-receipt.json') -Encoding UTF8
 
-# 5) optional start
+# 5) vendor (Monaco + xterm) if missing
+$vendor = Join-Path $env:USERPROFILE '.local\share\gaia-ide\vendor'
+if (-not (Test-Path (Join-Path $vendor 'xterm\xterm.js'))) {
+  Write-Host 'vendor missing — fetch monaco/xterm once (npm)'
+  $fetch = Join-Path $Here 'fetch-vendor.ps1'
+  if (Test-Path $fetch) { & $fetch } else {
+    Write-Host "run IDE/bin/fetch-vendor.ps1 or crates/gaia-ide/scripts/fetch-vendor.sh"
+  }
+}
+
+# 6) amalgam outer VS Code MCP ← primals squirrel
+$wire = Join-Path $Here 'wire-vscode-amalgam.ps1'
+if (Test-Path $wire) {
+  try { & $wire } catch { Write-Host "wire-vscode skip: $($_.Exception.Message)" }
+}
+
+# 7) optional start
 if ($StartIde) {
   & (Join-Path $Here 'start-ide.ps1') -FleetNative $fleetNative
 }
 
-Write-Host 'DONE · gate IDE ready · shells: gaia-ide :3142 · Continue · Opilot'
+Write-Host 'DONE · gate IDE ready · primals∪outer: gaia-ide :3142 · Continue · Opilot · squirrel MCP'
 Write-Host 'Cursor stays BIG BROTHER (do not fight Override).'

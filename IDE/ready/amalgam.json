@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "law": "MIX primals WITH outer IDE shells — one organism, many faces",
+  "primals": {
+    "gaia-ide": "http://127.0.0.1:3142 · GAIA_IDE_OLLAMA=fleet native · GAIA_IDE_BRAIN=squirrel when sock live",
+    "squirrel_hub": "%LOCALAPPDATA%\\Gaia\\bin\\squirrel.exe mcp · AI over ATOMIC/fleet",
+    "squirrel_membrane": "primals/squirrel/membrane-lens.py · MCP tools",
+    "gaia_hands": "gaia-hands.exe mcp · file tools"
+  },
+  "outer": {
+    "vscode_continue": "OpenAI /v1 → left foot :7780",
+    "vscode_opilot": "native Ollama → fleet :11435",
+    "cursor": "BIG BROTHER only · same MCP squirrel+gaia → :7780"
+  },
+  "mesh": {
+    "mouth_openai": "http://127.0.0.1:7780/v1",
+    "mouth_native": "http://127.0.0.1:11435",
+    "model": "gaia-tissue-code:2026-12-05",
+    "note": "Windows: gaia-ide engine path uses Ollama; squirrel MCP is the Windows primal bridge into VS Code/Cursor. Unix: gaia-ide talks squirrel.sock directly."
+  }
+}
