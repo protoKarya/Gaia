@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "organ": "cursor-chat-crush-ingest",
+  "ts": "2026-12-05T09:32:00-05:00",
+  "law": "Crush long Cursor chat into stamps · sibling agent works · parent stays overwatch",
+  "handoff": "wateringHole/handoffs/NEXT_AGENT_INGEST_CURSOR_CHAT_CRUSH_2026-12-05.md",
+  "backend": "biomeGate",
+  "heart": "http://192.168.4.114:11434",
+  "fleet": "http://127.0.0.1:11435/v1",
+  "hud": "http://127.0.0.1:8795",
+  "preferred": "gaia-tissue-code:2026-12-05",
+  "nanowire_tip_file": "runtime/gaia-openai-base.txt",
+  "intraphase": "o.69.0.96.O",
+  "prove": ["FULL_LIVE_OK", "BACKEND_HEART_OK", "hud_ai.backend=biomeGate"],
+  "scripts": [
+    "scripts/gaian/water_fleet_enmesh.ps1",
+    "scripts/gaian/water_nanowire.ps1",
+    "scripts/gaian/backend_heart_wire.ps1"
+  ],
+  "avoid": ["IDE browser MCP thrash", "eastgate CF edits", "tissue :latest", "part swaps before dogfood"]
+}

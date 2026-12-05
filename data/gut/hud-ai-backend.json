@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "organ": "hud-ai-backend",
+  "ts": "2026-12-05T09:02:00-05:00",
+  "backend": "biomeGate",
+  "law": "biomeGate is the AI backend for HUD",
+  "heart": "http://192.168.4.114:11434",
+  "fleet": "http://127.0.0.1:11435/v1",
+  "preferred": "gaia-tissue-code:2026-12-05",
+  "also": "gaia-tissue-heart:2026-12-05",
+  "api_key": "ollama",
+  "intraphase": "o.69.0.96.O",
+  "home": "GAIA@HOME",
+  "pi": "pi.gaia → 192.168.4.147",
+  "hud_apis": ["/api/local-ai", "/api/fleet", "/api/tissue"],
+  "petal": "biomegate-heart"
+}

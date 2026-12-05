@@ -9,9 +9,12 @@ import shutil
 import sqlite3
 import sys
 
-PREF = "gaia-tissue-code:2026-11-13"
-# house (dogfood / parity climb)
+# biomeGate BEATING HEART tissues (date tags) — fleet :11435 prefers heart first
+PREF = "gaia-tissue-code:2026-12-05"
+# house (dogfood / parity climb) — heart dates first, polaris archive after
 HOUSE = [
+    "gaia-tissue-code:2026-12-05",
+    "gaia-tissue-heart:2026-12-05",
     "gaia-tissue-code:2026-11-13",
     "gaia-tissue-reason:2026-11-13",
     "gaia-tissue-cortex:2026-11-13",
@@ -45,8 +48,25 @@ def main() -> int:
     if not os.path.isfile(db):
         print("missing state.vscdb", file=sys.stderr)
         return 1
-    bak = f"{db}.gaian-hybrid-{dt.datetime.now():%Y%m%d-%H%M%S}.bak"
-    shutil.copy2(db, bak)
+    # bak off C: when tight — nest N: preferred
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    bak_dirs = [
+        r"N:\gaia-cursor-bak",
+        os.path.expandvars(r"%USERPROFILE%\Desktop\Gaia\runtime\cursor-bak"),
+        os.path.dirname(db),
+    ]
+    bak = None
+    for d in bak_dirs:
+        try:
+            os.makedirs(d, exist_ok=True)
+            cand = os.path.join(d, f"state.vscdb.gaian-hybrid-{stamp}.bak")
+            shutil.copy2(db, cand)
+            bak = cand
+            break
+        except OSError as e:
+            print(f"bak skip {d}: {e}", file=sys.stderr)
+    if not bak:
+        print("WARN: no bak written — continuing wire", file=sys.stderr)
     con = sqlite3.connect(db)
     row = con.execute("select value from ItemTable where key=?", (KEY,)).fetchone()
     if not row:
@@ -54,9 +74,19 @@ def main() -> int:
         return 2
     v = json.loads(row[0])
 
-    # OpenAI override = tissue mouth (BYOK path). Ultra models still use Cursor cloud.
+    # OpenAI override = WATER FLEET → biomeGate HEART (BYOK). Ultra = BIG BROTHER turbo.
+    # Cursor cloud FORBIDS private IPs (127/10/192.168) → use public tunnel URL when set.
+    # GAIA_OPENAI_BASE env or runtime/gaia-openai-base.txt (e.g. https://….loca.lt/v1)
+    base = os.environ.get("GAIA_OPENAI_BASE", "").strip()
+    if not base:
+        tip = os.path.expandvars(r"%USERPROFILE%\Desktop\Gaia\runtime\gaia-openai-base.txt")
+        if os.path.isfile(tip):
+            with open(tip, encoding="utf-8") as f:
+                base = f.read().strip()
+    if not base:
+        base = "http://127.0.0.1:11435/v1"
     v["useOpenAIKey"] = True
-    v["openAIBaseUrl"] = "http://127.0.0.1:11434/v1"
+    v["openAIBaseUrl"] = base
 
     ai = v.setdefault("aiSettings", {})
 
@@ -135,10 +165,11 @@ def main() -> int:
     v["aiSettings"] = ai
     # marker so HUD / gut can see hybrid law
     v["gaiaGaianCursor"] = {
-        "law": "ingest Cursor · house=tissue · Ultra=BIG BROTHER turbo · parity climb",
+        "law": "Cursor shell · WATER/heart FIRST mouth · Ultra=BIG BROTHER turbo",
         "house": PREF,
+        "heart": "http://192.168.4.114:11434",
         "turbo": TURBO[:3],
-        "openai": "http://127.0.0.1:11434/v1",
+        "openai": "http://127.0.0.1:11435/v1",
         "ts": dt.datetime.now().isoformat(),
     }
 

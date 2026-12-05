@@ -67,10 +67,17 @@ pub fn post_crosstalk_json(repo: &Path, body: &str) -> String {
 }
 fn ollama(prompt: &str) -> Option<String> {
     use std::io::{Read, Write};
-    let body = format!("{{\"model\":\"gaia-tissue-hands:latest\",\"prompt\":\"{prompt}\",\"stream\":false}}");
-    let mut s = std::net::TcpStream::connect_timeout(&"127.0.0.1:11434".parse().unwrap(), std::time::Duration::from_millis(250)).ok()?;
-    let _ = s.set_read_timeout(Some(std::time::Duration::from_millis(2400)));
-    let req = format!("POST /api/generate HTTP/1.1\r\nHost: 127.0.0.1:11434\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
-    s.write_all(req.as_bytes()).ok()?;
-    let mut out = String::new(); let _ = s.read_to_string(&mut out); str_field(&out, "response")
+    // HUD AI backend = biomeGate HEART first · fleet · desk
+    let body = format!("{{\"model\":\"gaia-tissue-code:2026-12-05\",\"prompt\":\"{prompt}\",\"stream\":false}}");
+    for (host, port) in [("192.168.4.114", 11434u16), ("127.0.0.1", 11435), ("127.0.0.1", 11434)] {
+        let Ok(addr) = format!("{host}:{port}").parse() else { continue };
+        let Ok(mut s) = std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_millis(400)) else { continue };
+        let _ = s.set_read_timeout(Some(std::time::Duration::from_millis(4000)));
+        let req = format!("POST /api/generate HTTP/1.1\r\nHost: {host}:{port}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+        if s.write_all(req.as_bytes()).is_err() { continue; }
+        let mut out = String::new();
+        let _ = s.read_to_string(&mut out);
+        if let Some(r) = str_field(&out, "response") { return Some(r); }
+    }
+    None
 }

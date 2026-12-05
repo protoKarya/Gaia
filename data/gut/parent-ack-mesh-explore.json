@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "organ": "parent-ack-mesh-explore",
+  "ts": "2026-12-05T09:47:00-05:00",
+  "mesh_explore": "OK",
+  "faces_200": ["nestgate.io", "hud.primals.eco", "footprint.primals.eco"],
+  "wan_hud_ai": "catch_release_html",
+  "lan_hud_ai": "biomeGate",
+  "decision": "HOLD_footprint_mesh_json",
+  "next": "Composer_Reload_Override_dogfood",
+  "after_green": "map_FootPrint_eastGate_mesh_layer_JSON_readonly"
+}

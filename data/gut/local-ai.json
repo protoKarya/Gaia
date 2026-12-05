@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "organ": "local-ai",
+  "law": "HUD AI backend = biomeGate HEART · fleet :11435 · desk fallback",
+  "gate": "biomeGate",
+  "home": "GAIA@HOME",
+  "glyph": "o.69.0.96.O",
+  "hud_ai": {
+    "backend": "biomeGate",
+    "heart": "http://192.168.4.114:11434",
+    "fleet": "http://127.0.0.1:11435/v1",
+    "preferred": "gaia-tissue-code:2026-12-05",
+    "api_key": "ollama"
+  },
+  "cursor_cutover": {
+    "ready": true,
+    "when": "NOW for TEXT",
+    "Base URL": "http://127.0.0.1:11435/v1",
+    "API Key": "ollama",
+    "Model": "gaia-tissue-code:2026-12-05",
+    "pixels": "not Cursor — Comfy :8188 or Forge :7860"
+  },
+  "backends": {
+    "biomeGate": {
+      "url": "http://192.168.4.114:11434",
+      "openai": "http://192.168.4.114:11434/v1",
+      "priority": 0,
+      "role": "HEART · HUD TEXT"
+    },
+    "fleet": {
+      "url": "http://127.0.0.1:11435",
+      "openai": "http://127.0.0.1:11435/v1",
+      "role": "water fleet → heart first"
+    },
+    "ollama": {
+      "url": "http://127.0.0.1:11434",
+      "openai": "http://127.0.0.1:11434/v1",
+      "role": "desk fallback"
+    },
+    "comfyui": { "url": "http://127.0.0.1:8188", "role": "pixels · video" },
+    "forge": { "url": "http://127.0.0.1:7860", "role": "Forge UI" }
+  },
+  "water": {
+    "apis": ["/api/local-ai", "/api/local-forge", "/api/tissue", "/api/fleet"]
+  }
+}

@@ -1,20 +1,11 @@
-﻿# Water fleet enmesh — local + eastgate (+ whatever else answers)
+﻿# Water fleet enmesh — LAN peers only by default (does NOT stomp eastgate CF / SSH workflows)
+# Optional: -SshEastForward if you explicitly want 127.0.0.1:11436 → eastgate (avoid while eastgate CF is reconnecting)
+param([switch]$SshEastForward)
 $ErrorActionPreference = "Continue"
 $Repo = Join-Path $env:USERPROFILE "Desktop\Gaia"
-Write-Host "=== WATER FLEET ENMESH ==="
+Write-Host "=== WATER FLEET ENMESH (LAN-first · eastgate CF safe) ==="
 
-# eastgate tunnel :11436
-$tunUp = $false
-try {
-  $r = Invoke-WebRequest "http://127.0.0.1:11436/api/tags" -TimeoutSec 2 -UseBasicParsing
-  $tunUp = $true
-} catch {}
-if (-not $tunUp) {
-  Start-Process ssh -ArgumentList @("-NT","-o","ExitOnForwardFailure=yes","-o","ServerAliveInterval=30","-L","127.0.0.1:11436:127.0.0.1:11436","eastgate") -WindowStyle Hidden
-  Start-Sleep 2
-}
-
-# fleet proxy :11435
+# fleet proxy :11435 — local process only
 $px = $false
 try { Invoke-WebRequest "http://127.0.0.1:11435/api/tags" -TimeoutSec 2 -UseBasicParsing | Out-Null; $px = $true } catch {}
 if (-not $px) {
@@ -23,8 +14,22 @@ if (-not $px) {
   Start-Sleep 3
 }
 
-$out = [ordered]@{ ts = (Get-Date).ToString("o"); mouths = @{} }
+# OPTIONAL only — do not open SSH -L while eastgate named tunnels are recovering
+if ($SshEastForward) {
+  $tunUp = $false
+  try { Invoke-WebRequest "http://127.0.0.1:11436/api/tags" -TimeoutSec 2 -UseBasicParsing | Out-Null; $tunUp = $true } catch {}
+  if (-not $tunUp) {
+    Write-Host "starting optional SSH -L 11436 (explicit)"
+    Start-Process ssh -ArgumentList @("-NT","-o","ExitOnForwardFailure=yes","-o","ServerAliveInterval=30","-L","127.0.0.1:11436:127.0.0.1:11436","eastgate") -WindowStyle Hidden
+    Start-Sleep 2
+  }
+} else {
+  Write-Host "skip SSH east forward — use LAN http://192.168.4.248:11436 (nanowire/fleet)"
+}
+
+$out = [ordered]@{ ts = (Get-Date).ToString("o"); mouths = @{}; law = "LAN-first · no eastgate CF disruption" }
 foreach ($pair in @(
+  @{n="heart"; u="http://192.168.4.114:11434/api/tags"},
   @{n="house"; u="http://127.0.0.1:11434/api/tags"},
   @{n="fleet"; u="http://127.0.0.1:11435/api/tags"},
   @{n="east_lan"; u="http://192.168.4.248:11436/api/tags"},
@@ -41,5 +46,4 @@ foreach ($pair in @(
   }
 }
 $out | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $Repo "data\gut\water-fleet-boot.json") -Encoding UTF8
-Write-Host "fleet openai: http://127.0.0.1:11435/v1"
-
+Write-Host "fleet openai: http://127.0.0.1:11435/v1 · Cursor public: runtime/gaia-openai-base.txt (nanowire)"

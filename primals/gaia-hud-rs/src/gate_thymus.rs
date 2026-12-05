@@ -54,15 +54,45 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
     if path.starts_with("/api/talos") || path.starts_with("/api/maze") || path.starts_with("/api/minotaur") {
         return Some((JSON, crate::talos_maze::json(path)));
     }
+    if path == "/api/organ-data" || path == "/api/organs/data" || path == "/organ-data.json" {
+        return Some((JSON, crate::organ_data::json(repo, None)));
+    }
+    if let Some(rest) = path.strip_prefix("/api/organ-data/") {
+        let id = rest.trim_matches('/').split('/').next().unwrap_or("");
+        if !id.is_empty() && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+            return Some((JSON, crate::organ_data::json(repo, Some(id))));
+        }
+    }
     match path {
         "/healthz" | "/ready" | "/status" => Some((JSON, "{\"ok\":true,\"gate\":\"gaia-hud\",\"stack\":\"biomeOS\"}".into())),
         "/pulse" | "/api/pulse" | "/clock" | "/cron" | "/rings" | "/temporal" => Some((JSON, pulse())),
         "/api/gpu" | "/api/thermal" | "/gpu.json" => Some((JSON, crate::gpu_thermal::envelope())),
         "/api/fossils/py" | "/api/py-fossils" => Some((JSON, crate::py_fossils::list(repo))),
+        "/api/redox" | "/api/redox-hunt" | "/api/hunt" | "/redox.json" => Some((JSON, crate::redox_hunt::json(repo))),
+        "/api/pi-ports" | "/api/pi/ports" | "/api/ports/pi" | "/pi-ports.json" => Some((JSON, crate::pi_ports::json())),
+        "/api/pi-pulse" | "/api/pulse/pi" | "/pi-pulse.json" => Some((JSON, crate::pi_pulse::json(repo))),
+        "/api/pi-body" | "/api/body/pi" | "/pi-body.json" => Some((JSON, crate::pi_body::json(repo))),
+        "/api/pi-routes" | "/api/routes/pi" | "/pi-routes.json" => Some((JSON, crate::pi_routes::json())),
+        "/api/sun" | "/api/pi-sun" | "/sun.json" => Some((JSON, crate::pi_sun::json())),
+        "/api/temporal" | "/api/pi-temporal" | "/temporal.json" | "/rings.json" => Some((JSON, crate::pi_temporal::json())),
+        "/api/veil" | "/api/pi-veil" | "/veil.json" => Some((JSON, crate::pi_veil::json(repo))),
+        "/api/pi-anderson" | "/api/anderson/trust" | "/anderson-trust.json" => Some((JSON, crate::pi_anderson::json())),
+        "/api/gate-get" | "/api/gate/get" | "/gate-get.json" => Some((JSON, crate::gate_get::json())),
+        "/api/neutrino-smtp" | "/api/smtp" | "/neutrino-smtp.json" => Some((JSON, crate::neutrino_smtp::json(repo))),
+        "/api/compiler" | "/api/pi-compiler" | "/compiler.json" => Some((JSON, crate::pi_compiler::json(repo))),
+        "/api/cortex" | "/api/pi-cortex" | "/cortex.json" => Some((JSON, crate::pi_cortex::json())),
+        "/api/fossils/pi" | "/api/pi-fossils" => Some((JSON, std::fs::read_to_string(repo.join("data/organs/pi-fossils-eaten.json")).unwrap_or_else(|_| "{\"ok\":true,\"eaten\":true,\"n\":0}".into()))),
         "/api/webb" | "/api/walk" => Some((JSON, crate::webb_walk::json(repo, path.trim_start_matches('/')))),
         "/api/wateringhole" | "/api/watering-hole" => Some((JSON, crate::watering_hole::build_watering_hole_json(repo))),
         "/api/water" | "/water.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/water-lan-inject.json")).unwrap_or_else(|_| std::fs::read_to_string(repo.join("static/cf-water-down.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"water\"}".into())))),
         "/api/tissue" | "/tissue.json" | "/api/ollama" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/tissue-live.json")).unwrap_or_else(|_| std::fs::read_to_string(repo.join("data/body/ollama-fleet.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"tissue\"}".into())))),
+        "/api/local-ai" | "/api/local_ai" | "/api/ai/local" | "/local-ai.json" => Some((JSON, crate::local_ai::json(repo))),
+        "/api/hud-ai" | "/api/ai/backend" | "/hud-ai.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/hud-ai-backend.json")).unwrap_or_else(|_| crate::local_ai::json(repo)))),
+        "/api/local-forge" | "/api/forge/local" | "/local-forge.json" => Some((JSON, crate::local_forge::json(repo))),
+        "/api/fleet" | "/api/ollama-fleet" | "/fleet.json" => Some((JSON, crate::ollama_fleet::json(repo))),
+        "/api/webpi" | "/webpi.json" => Some((JSON, crate::pi_webpi::json(repo))),
+        "/api/neural-hud" | "/neural-hud.json" => Some((JSON, crate::pi_neural_hud::json(repo))),
+        "/api/aspect" | "/api/hud-aspect" | "/aspect.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/hud-aspect-90.json")).unwrap_or_else(|_| "{\"ok\":true,\"desktop\":\"16:9\",\"mobile\":\"9:16\",\"shift_deg\":90}".into()))),
         "/api/snapshot" | "/snapshot.json" => Some((JSON, crate::rain_flow::membrane_json())),
         "/api/graph.json" | "/graph.json" | "/api/graph" | "/api/clutch" => Some((JSON, crate::clutch_graph::json(repo))),
         "/api/gis/reality" | "/api/noaa" | "/api/nesdis" => Some((JSON, crate::noaa_reality::json())),

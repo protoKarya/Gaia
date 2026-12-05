@@ -6,8 +6,9 @@
 
 | lane | models | path |
 |---|---|---|
-| **HOUSE** (dogfood) | `gaia-tissue-*:YYYY-MM-DD` | OpenAI override â†’ `http://127.0.0.1:11434/v1` |
-| **TURBO** (Ultra) | Claude Opus / Sonnet Â· Grok Â· GPT Codex | Cursor cloud (your Ultra plan) |
+| **HOUSE** (dogfood) | `gaia-tissue-*:YYYY-MM-DD` | OpenAI override → `http://127.0.0.1:11434/v1` |
+| **WATER FLEET** | union of alive gates (55+) | `http://127.0.0.1:11435/v1` · eastgate `.248:11436` · `scripts/gaian/water_fleet_enmesh.ps1` |
+| **TURBO** (Ultra) | Claude Opus / Sonnet · Grok · GPT Codex | Cursor cloud (your Ultra plan) |
 
 `openAIBaseUrl` only redirects the **BYOK / custom OpenAI** mouth. Ultra-native models stay on Cursorâ€™s API â€” that is intentional: **big brother**, not deletion.
 

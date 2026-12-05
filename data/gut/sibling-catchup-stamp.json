@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "organ": "sibling-catchup-stamp",
+  "ts": "2026-12-05T09:41:00-05:00",
+  "backend": "biomeGate",
+  "heart": "http://192.168.4.114:11434",
+  "fleet": "http://127.0.0.1:11435/v1",
+  "fleet_was": "wedged",
+  "fleet_now": "FULL_LIVE_OK",
+  "hud_ai": "biomeGate",
+  "dogfood": ["FULL_LIVE_OK", "BACKEND_HEART_OK", "DOGFOOD_NW_OK"],
+  "preferred": "gaia-tissue-code:2026-12-05",
+  "nanowire": "https://icy-dots-sell.loca.lt/v1",
+  "nanowire_tip_file": "runtime/gaia-openai-base.txt",
+  "eastgate_cf": "untouched",
+  "handoff": "wateringHole/handoffs/SIBLING_CATCHUP_STAMP_2026-12-05.md"
+}

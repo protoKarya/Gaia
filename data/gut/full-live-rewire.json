@@ -1,0 +1,14 @@
+﻿{
+    "backend":  "biomeGate",
+    "ts":  "2026-12-05T09:32:28.9993356-05:00",
+    "hud":  {
+                "backend":  "biomeGate",
+                "heart":  "http://192.168.4.114:11434",
+                "fleet":  "http://127.0.0.1:11435/v1",
+                "preferred":  "gaia-tissue-code:2026-12-05",
+                "alive":  true
+            },
+    "nanowire":  "https://itchy-pets-judge.loca.lt/v1",
+    "ok":  true,
+    "fleet":  "FULL_LIVE_OK"
+}

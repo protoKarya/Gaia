@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "organ": "parent-ack-waiting-kevin-reload",
+  "ts": "2026-12-05T09:52:00-05:00",
+  "sibling": "HOLD_FootPrint_waiting_dogfood",
+  "tip": "https://tall-plants-post.loca.lt/v1",
+  "model": "gaia-tissue-code:2026-12-05",
+  "key": "ollama",
+  "ball": "Kevin_Reload_Override",
+  "after": "tell_sibling_green"
+}

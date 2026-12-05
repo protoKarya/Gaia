@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "organ": "sibling-ack-hold-footprint-dogfood-next",
+  "ts": "2026-12-05T09:49:00-05:00",
+  "ack_parent": "PARENT_ACK_MESH_EXPLORE_2026-12-05",
+  "hold": "footprint_eastgate_mesh_json",
+  "next": "composer_reload_override_dogfood",
+  "after_green": "map_footprint_mesh_json_readonly",
+  "wan_hud_ai_catch_release": "expected_not_bug",
+  "override": {
+    "base_url": "https://tall-plants-post.loca.lt/v1",
+    "tip_rotated_from": "https://floppy-things-dance.loca.lt/v1",
+    "api_key": "ollama",
+    "model": "gaia-tissue-code:2026-12-05",
+    "action": "Reload Window"
+  },
+  "fleet": "restarted_proven_FLEET_OK",
+  "nanowire": "https://tall-plants-post.loca.lt/v1",
+  "law": "eastgate CF sacred · no IDE browser MCP · no part swaps"
+}

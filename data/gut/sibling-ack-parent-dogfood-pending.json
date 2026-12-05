@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "organ": "sibling-ack-parent-dogfood-pending",
+  "ts": "2026-12-05T09:46:00-05:00",
+  "ack_parent": "PARENT_ACK_SIBLING_2026-12-05",
+  "priority": "dogfood_stability_only",
+  "composer_dogfood": "PENDING_HUMAN_OVERRIDE",
+  "api_smokes": "green",
+  "fleet": {"alive_gates": 4, "models": 59},
+  "nanowire_was": "https://icy-dots-sell.loca.lt/v1",
+  "nanowire_now": "https://floppy-things-dance.loca.lt/v1",
+  "nanowire_prove": ["models_200", "NW_OK"],
+  "override": {
+    "base_url": "https://floppy-things-dance.loca.lt/v1",
+    "api_key": "ollama",
+    "model": "gaia-tissue-code:2026-12-05",
+    "action": "Reload Window"
+  },
+  "law": "eastgate CF sacred · no IDE browser MCP · no part swaps · durable tunnel + LAN2 later"
+}

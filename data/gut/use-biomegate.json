@@ -1,0 +1,13 @@
+﻿{
+  "ok": true,
+  "organ": "use-biomegate",
+  "ts": "2026-12-05T09:05:00-05:00",
+  "hud_ai_backend": "biomeGate",
+  "heart": "http://192.168.4.114:11434",
+  "fleet": "http://127.0.0.1:11435/v1",
+  "hud": "http://127.0.0.1:8795",
+  "preferred": "gaia-tissue-code:2026-12-05",
+  "prove": "HEART_OK",
+  "apis": ["/api/local-ai", "/api/hud-ai", "/api/fleet"],
+  "petal": "biomegate-heart"
+}
