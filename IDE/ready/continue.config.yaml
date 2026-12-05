@@ -1,0 +1,37 @@
+﻿name: Gaia LOCAL Tower ATOMIC
+version: 1.0.0
+schema: v1
+models:
+  - name: Gaia Tower ATOMIC
+    provider: openai
+    model: gaia-tissue-code:2026-12-05
+    apiBase: http://127.0.0.1:7780/v1
+    apiKey: ollama
+tabAutocompleteModel:
+  name: Gaia ATOMIC complete
+  provider: openai
+  model: gaia-tissue-code:2026-12-05
+  apiBase: http://127.0.0.1:7780/v1
+  apiKey: ollama
+mcpServers:
+  - name: squirrel
+    command: C:\Users\mokke\AppData\Local\Programs\Python\Python312\python.exe
+    args:
+      - "C:/Users/mokke/Desktop/Gaia/primals/squirrel/membrane-lens.py"
+    env:
+      GAIA_ROOT: "C:/Users/mokke/Desktop/Gaia"
+      LOCAL_AI_ENDPOINT: "http://127.0.0.1:7780"
+      OPENAI_BASE_URL: "http://127.0.0.1:7780/v1"
+      OPENAI_API_KEY: ollama
+      GAIA_MODEL: gaia-tissue-code:2026-12-05
+      SQUIRREL_DOGFOOD: "1"
+  - name: gaia
+    command: C:/Users/mokke/Desktop/Gaia/primals/squirrel/target/release/gaia-hands.exe
+    args:
+      - mcp
+    env:
+      GAIA_ROOT: "C:/Users/mokke/Desktop/Gaia"
+      LOCAL_AI_ENDPOINT: "http://127.0.0.1:7780"
+      OPENAI_BASE_URL: "http://127.0.0.1:7780/v1"
+      OPENAI_API_KEY: ollama
+      GAIA_MODEL: gaia-tissue-code:2026-12-05

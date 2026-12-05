@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "ts": "2026-12-05T12:53:30-05:00",
+  "law": "Continue + VS Code ← squirrel MCP · mouths Tower ATOMIC :7780",
+  "continue": {
+    "config_yaml": "~/.continue/config.yaml",
+    "config_json_experimental": "~/.continue/config.json · modelContextProtocolServers",
+    "mcpServers_dir": ["squirrel.yaml", "gaia.yaml", "squirrel-hub.yaml"]
+  },
+  "vscode_mcp": "%APPDATA%\\Code\\User\\mcp.json",
+  "prove_initialize": {
+    "serverInfo": "squirrel 1.0.0",
+    "protocolVersion": "2024-11-05",
+    "tools": true
+  },
+  "script": "IDE/bin/inject-continue-squirrel-mcp.ps1",
+  "reload": "Reload VS Code / Continue window · agent mode → tools → squirrel"
+}
