@@ -1,0 +1,35 @@
+﻿{
+    "ok":  true,
+    "organ":  "squirrel-dogfood-mouths",
+    "ts":  "2026-12-05T07:13:30.4848527-05:00",
+    "law":  "intra=tissue · online=OpenRouter Squirrel MCP · Ultra=BIG BROTHER",
+    "mouths":  {
+                   "openrouter":  {
+                                      "drop_file":  "C:\\Users\\mokke\\Desktop\\Gaia\\runtime\\secrets\\openrouter-squirrel.key",
+                                      "url":  "https://openrouter.ai/api/v1",
+                                      "key_name":  "Squirrel MCP (openrouter.ai · key_LCTDx38azeEFhJSF)",
+                                      "key_present":  true
+                                  },
+                   "intra":  {
+                                 "url":  "http://127.0.0.1:11434/v1",
+                                 "model":  "gaia-tissue-code:2026-11-13",
+                                 "alive":  true
+                             },
+                   "membrane":  null
+               },
+    "smokes":  [
+                   {
+                       "ok":  true,
+                       "model":  "gaia-tissue-code:2026-11-13",
+                       "mouth":  "intra-tissue",
+                       "text":  "\nSQUIRREL_INTRA_OK"
+                   },
+                   {
+                       "ok":  true,
+                       "model":  "z-ai/glm-5.4",
+                       "mouth":  "openrouter",
+                       "text":  "SQUIRREL_ONLINE_OK"
+                   }
+               ],
+    "ready":  true
+}

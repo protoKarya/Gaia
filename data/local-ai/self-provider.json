@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "organ": "self-provider",
+  "law": "We are the LOCAL AI provider for SELF · cloud APIs = optional guests · desk = nucleus",
+  "identity": {
+    "who": "Gaia@home / polaris desk",
+    "role": "first-party inference for Kevin · Cursor · HUD · Forge · water",
+    "not": "OpenAI / Anthropic / vendor veil"
+  },
+  "mouths": {
+    "text": {
+      "name": "Ollama OpenAI-compat",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "native": "http://127.0.0.1:11434",
+      "lan": "http://192.168.4.147:11434",
+      "api_key": "ollama",
+      "preferred": "gaia-tissue-code:2026-11-13",
+      "tag_law": "YYYY-MM-DD · never :latest",
+      "mix": [
+        "gaia-tissue-code:2026-11-13",
+        "gaia-tissue-cortex:2026-11-13",
+        "gaia-tissue-reason:2026-11-13",
+        "gaia-tissue-forge:2026-11-13",
+        "gaia-tissue-hands:2026-11-16",
+        "gaia-tissue-gut:2026-11-13",
+        "gaia-tissue-dream:2026-11-13"
+      ],
+      "cursor": {
+        "settings": {
+          "cursor.general.enableLocalModels": true,
+          "cursor.local.ollamaUrl": "http://127.0.0.1:11434",
+          "cursor.local.defaultModel": "gaia-tissue-code:2026-11-13"
+        },
+        "models_ui": "Cursor → Models → OpenAI-compatible → Base URL http://127.0.0.1:11434/v1 · key ollama · pick tissue-*:YYYY-MM-DD"
+      }
+    },
+    "pixels_forge": {
+      "url": "http://127.0.0.1:7860",
+      "sdapi": "http://127.0.0.1:7860/sdapi/v1",
+      "role": "txt2img · Gaia Helper · thirst/anthro R34 LOCAL"
+    },
+    "pixels_comfy": {
+      "url": "http://127.0.0.1:8188",
+      "role": "workflows · video · when up"
+    },
+    "hud": {
+      "local_ai": "http://127.0.0.1:8795/api/local-ai",
+      "fleet": "http://127.0.0.1:8795/api/fleet",
+      "tissue": "http://127.0.0.1:8795/api/tissue"
+    }
+  },
+  "prove_local": [
+    "curl http://127.0.0.1:11434/api/tags",
+    "curl http://127.0.0.1:11434/v1/models",
+    "chat/completions with gaia-tissue-* while WAN blocked",
+    "Forge generate without provider account"
+  ],
+  "eastgate_tunnel_optional": {
+    "when": "service on another Linux box needs Eastgate Ollama",
+    "ssh": "ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:11435:127.0.0.1:11434 eastgate",
+    "note": "polaris already hosts :11434 — tunnel not required for SELF on this desk"
+  },
+  "dogfood": true
+}

@@ -1,0 +1,10 @@
+﻿{
+    "openAIBaseUrl":  "http://127.0.0.1:11434/v1",
+    "useOpenAIKey":  true,
+    "wave":  "cursor-openai-override-gaia",
+    "ok":  true,
+    "law":  "Cursor BYOK → Gaia SELF /v1 · not platform.openai.com",
+    "preferred":  "gaia-tissue-code:2026-11-13",
+    "ts":  "2026-12-05T06:49:05.5476220-05:00",
+    "organ":  "gut"
+}

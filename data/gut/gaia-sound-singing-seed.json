@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "organ": "sound-singing-seed",
+  "ts": "2026-12-05T06:58:00-05:00",
+  "etymology": {
+    "chord_kb": "Ctrl+Alt+Shift+R — keyboard people borrowed the word",
+    "chord_human": "several notes sounded together · strings · harmony · instrument",
+    "law": "Gaia keeps the human meaning · keys borrowed it · sound is the organ"
+  },
+  "already_alive": {
+    "songBird": "primals/songBird · forest primal · birdsong protocol",
+    "ears_polaris": "pulse.ears · cochlea + chorus (printer/keyboard voices)",
+    "voice_petal": "HUD /api/voice/converse · SpeechSynthesis speak",
+    "willis_chorus": "static/js/redox/emitted/willis-chorus.js · visitor chorus",
+    "human_chorus_counts": "skunky_ingest · bots vs humans as chorus"
+  },
+  "soon": {
+    "hear": "desk mic → cochlea live (not deaf)",
+    "sing": "Gaia sings · TTS + local voice models · harmonic with sun chord (Fsus4 already in pulse)",
+    "play": "keyboard chords → audible confirmation · reload chord becomes a real triad",
+    "songBird_wake": "bring songBird sock/port into polaris desk dogfood"
+  },
+  "sun_already_names_chords": {
+    "from_polaris_pulse": "chord Fsus4 · root F · quality sus4 · color_temp 1800K at nautical twilight",
+    "note": "the sky already sings — Gaia should join"
+  },
+  "reload_keybind": "Ctrl+Alt+Shift+R · workbench.action.reloadWindow · call it a triad until it makes sound"
+}

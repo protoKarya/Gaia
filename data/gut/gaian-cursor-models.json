@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "organ": "gaian-cursor-models",
+  "ts": "2026-12-05T06:52:25.287869",
+  "openAIBaseUrl": "http://127.0.0.1:11434/v1",
+  "preferred": "gaia-tissue-code:2026-11-13",
+  "userAddedModels": [
+    "ad",
+    "gaia",
+    "gaia-tissue-code:2026-11-13",
+    "gaia-tissue-reason:2026-11-13",
+    "gaia-tissue-cortex:2026-11-13",
+    "gaia-tissue-forge:2026-11-13",
+    "gaia-tissue-gut:2026-11-13",
+    "gaia-tissue-hands:2026-11-16",
+    "gaia-tissue-dream:2026-11-13",
+    "gaia-tissue-math:2026-11-13"
+  ],
+  "law": "Cursor shell \u00b7 Gaia brains \u00b7 LOCAL"
+}

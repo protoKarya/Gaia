@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "organ": "squirrel-openrouter-live",
+  "intra": "SQUIRREL_INTRA_OK",
+  "online": "SQUIRREL_ONLINE_OK",
+  "online_model": "z-ai/glm-5.4",
+  "key_name": "Squirrel MCP",
+  "tracking_id": "key_LCTDx38azeEFhJSF",
+  "drop": "runtime/secrets/openrouter-squirrel.key",
+  "law": "borrowed chord \u00b7 intra=tissue \u00b7 online=OpenRouter \u00b7 Ultra=BIG BROTHER"
+}

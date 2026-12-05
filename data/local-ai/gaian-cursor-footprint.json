@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "organ": "gaian-cursor-footprint",
+  "law": "Cursor shell · Gaia brains · LOCAL mouths · cloud = guest only",
+  "identity": {
+    "name": "GAIAN CURSOR",
+    "who": "VS Code / Cursor UI wrapped as Gaia desk agent",
+    "provider": "SELF · Ollama OpenAI-compat on desk",
+    "not": "platform.openai.com · Anthropic · vendor veil"
+  },
+  "seats": {
+    "i0_metal_ide": {
+      "role": "SHE · TERA · most local",
+      "url": "http://127.0.0.1:3142",
+      "alt": "http://127.0.0.1:3141",
+      "binary": "primals/biomeOS/crates/gaia-ide → gaia-ide.exe",
+      "note": "sovereign Monaco desk · prefer golden :3142"
+    },
+    "i1_cursor_shell": {
+      "role": "ME · Gaian Cursor (this IDE)",
+      "wire": "openAIBaseUrl → http://127.0.0.1:11434/v1",
+      "key": "ollama (any non-empty · already in secret store)",
+      "preferred": "gaia-tissue-code:2026-11-13",
+      "settings": "cursor.local.ollamaUrl + gaia.selfProvider*"
+    },
+    "i2_hud_desk": {
+      "role": "observer braid · senses / litho",
+      "url": "http://127.0.0.1:8795/senses",
+      "ide_mirror": "http://127.0.0.1:8795/ide",
+      "apis": [
+        "/api/local-ai",
+        "/api/tissue",
+        "/api/fleet",
+        "/api/desks",
+        "/api/wateringhole"
+      ]
+    }
+  },
+  "mouths": {
+    "text": "http://127.0.0.1:11434/v1",
+    "native": "http://127.0.0.1:11434",
+    "forge_pixels": "http://127.0.0.1:7860",
+    "comfy_pixels": "http://127.0.0.1:8188",
+    "hud": "http://127.0.0.1:8795"
+  },
+  "tag_law": "YYYY-MM-DD · never :latest",
+  "tissue_preferred": [
+    "gaia-tissue-code:2026-11-13",
+    "gaia-tissue-reason:2026-11-13",
+    "gaia-tissue-cortex:2026-11-13",
+    "gaia-tissue-forge:2026-11-13",
+    "gaia-tissue-gut:2026-11-13",
+    "gaia-tissue-hands:2026-11-16"
+  ],
+  "roll": "runtime/_gaian_cursor_roll.ps1",
+  "dogfood": true
+}

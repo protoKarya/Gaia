@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "organ": "gaian-cursor-hybrid",
+  "ts": "2026-12-05T06:57:54.321528",
+  "law": "Cursor ingested \u00b7 Gaia house \u00b7 Ultra BIG BROTHER turbo \u00b7 parity climb",
+  "openAIBaseUrl": "http://127.0.0.1:11434/v1",
+  "house": "gaia-tissue-code:2026-11-13",
+  "house_seats": [
+    "composer",
+    "cmd-k",
+    "quick-agent",
+    "composer-ensemble"
+  ],
+  "turbo_seats": {
+    "background-composer": "claude-4.5-opus-high-thinking",
+    "plan-execution": "claude-4.5-opus-high-thinking",
+    "deep-search": "claude-4.5-sonnet",
+    "spec": "gaia-tissue-code:2026-11-13"
+  },
+  "userAddedModels": [
+    "ad",
+    "gaia",
+    "gaia-tissue-code:2026-11-13",
+    "gaia-tissue-reason:2026-11-13",
+    "gaia-tissue-cortex:2026-11-13",
+    "gaia-tissue-forge:2026-11-13",
+    "gaia-tissue-gut:2026-11-13",
+    "gaia-tissue-hands:2026-11-16",
+    "gaia-tissue-dream:2026-11-13",
+    "gaia-tissue-math:2026-11-13"
+  ],
+  "bak": "C:\\Users\\mokke\\AppData\\Roaming\\Cursor\\User\\globalStorage\\state.vscdb.gaian-hybrid-20261205-065744.bak",
+  "note": "Ultra cloud models unaffected by openAIBaseUrl \u00b7 they are the turbo lane"
+}

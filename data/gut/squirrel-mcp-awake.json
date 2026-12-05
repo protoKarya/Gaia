@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "organ": "squirrel-mcp-awake",
+  "ts": "2026-12-05T06:58:03.908650",
+  "law": "intra=tissue \u00b7 online=OpenRouter Squirrel MCP \u00b7 Ultra=BIG BROTHER",
+  "openrouter_key": {
+    "name": "Squirrel MCP",
+    "tracking_id": "key_LCTDx38azeEFhJSF",
+    "created": "2025-04-03",
+    "last_used_was": "Never",
+    "status": "Active",
+    "drop": "runtime/secrets/openrouter-squirrel.key"
+  },
+  "mcp": {
+    "config": "%USERPROFILE%\\.cursor\\mcp.json",
+    "lens": "primals/squirrel/membrane-lens.py",
+    "gaia_model": "gaia-tissue-hands:2026-11-16"
+  },
+  "prove_intra": "SQUIRREL_INTRA_OK",
+  "membrane_probe": {
+    "visitors": 11,
+    "gates_alive": 8,
+    "topo_nodes": 15,
+    "tissues": 13
+  }
+}
