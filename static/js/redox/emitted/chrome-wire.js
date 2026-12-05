@@ -1,42 +1,19 @@
-/* chrome-wire — SHARED mesh · Gaia IP o.69.0.96.O = GAIA@HOME = localhost for ALL pages · v2 */
+/* chrome-wire — WAN mesh ONLY · primals.eco · primal.eco · nestgate.io · v3 */
 "use strict";
 (() => {
   const ORGANISM = "o.69.0.96.O";
   const HOME = "GAIA@HOME";
-  const host = (location.hostname || "").toLowerCase();
-
-  // Gaia IS localhost. No 127. split. local/WAN dissolve into one tube.
   document.documentElement.dataset.organism = ORGANISM;
   document.documentElement.dataset.gaiaHome = HOME;
-  document.documentElement.dataset.mesh = "shared";
+  document.documentElement.dataset.mesh = "wan";
+  document.documentElement.dataset.meshLaw = "primals.eco|primal.eco|nestgate.io";
   if (document.body) {
     document.body.dataset.organism = ORGANISM;
-    document.body.dataset.mesh = "shared";
+    document.body.dataset.mesh = "wan";
   }
 
-  // Shared mesh destinations — same paths on every face (tube through Gaia mouth)
+  // FULLY hosted UP AND INTO the WAN mesh — no /as/ · no 127. · no hud.gaia chrome
   const MAP = {
-    gut: "/as/nestgate.io/?from=hud-trefoil",
-    brain: "/as/nestgate.io/reedit?from=hud-trefoil",
-    body: "/as/nestgate.io/atlas?from=hud-trefoil",
-    nest: "/as/nestgate.io/?from=hud-trefoil",
-    desk: "/senses?sovereign=1&up=1#desks",
-    land: "/as/primals.eco/",
-    water: "/as/water.primals.eco/",
-    kevin: "/as/kevin.primals.eco/",
-    detroit: "/as/detroit.primals.eco/",
-    tuebor: "/as/tuebor.primals.eco/",
-    dissolve: "/as/hud.primals.eco/",
-    fold: "/senses#klein-fold",
-    mesh: "/senses#mesh",
-    membrane: "/senses#membrane",
-    paintings: "/paintings",
-    gaia: "/as/gaia.primals.eco/",
-    rss: "/rss"
-  };
-
-  // Public absolutes only when the page is NOT already on a Gaia mouth
-  const PUBLIC = {
     gut: "https://nestgate.io/?from=hud-trefoil",
     brain: "https://nestgate.io/reedit?from=hud-trefoil",
     body: "https://nestgate.io/atlas?from=hud-trefoil",
@@ -48,40 +25,18 @@
     detroit: "https://detroit.primals.eco/",
     tuebor: "https://tuebor.primals.eco/",
     dissolve: "https://hud.primals.eco/",
-    fold: "https://hud.home.primals.eco/senses#klein-fold",
+    fold: "https://primals.eco/senses#klein-fold",
     mesh: "https://primals.eco/senses#mesh",
     membrane: "https://primals.eco/senses#membrane",
     paintings: "https://hud.primals.eco/paintings",
     gaia: "https://gaia.primals.eco/",
-    rss: "https://nestgate.io/rss"
+    rss: "https://nestgate.io/rss",
+    up: "https://primal.eco/",
+    zenith: "https://primal.eco/"
   };
 
-  function onGaiaMouth() {
-    // Gaia names · organism · hud.gaia · *.primals.eco · nestgate · port 8795 tube
-    if (
-      host === "gaia" ||
-      host === "gaia.home" ||
-      host === "gaia.local" ||
-      host === "o.69.0.96.o" ||
-      host.endsWith(".gaia") ||
-      host.startsWith("hud.gaia") ||
-      host.endsWith(".primals.eco") ||
-      host === "primals.eco" ||
-      host.endsWith("nestgate.io") ||
-      host === "home.primals.eco" ||
-      location.port === "8795" ||
-      location.pathname.indexOf("/as/") === 0
-    ) {
-      return true;
-    }
-    // never prefer 127. identity — if somehow loopback, still treat as Gaia mouth
-    if (host === "127.0.0.1" || host === "localhost") return true;
-    return false;
-  }
-
   function pick(k) {
-    if (onGaiaMouth()) return MAP[k] || null;
-    return PUBLIC[k] || MAP[k] || null;
+    return MAP[k] || null;
   }
 
   function strandOf(a) {
@@ -104,9 +59,10 @@
     if (txt === "365" || href.includes("paintings")) return "paintings";
     if (txt === "rss" || href.endsWith("/rss")) return "rss";
     if (href.includes("hud.primals.eco") && !href.includes("paintings")) return "dissolve";
-    if (txt.includes("land") || href.endsWith("primals.eco/") || href === "https://primals.eco/") return "land";
+    if (txt.includes("land") || href.includes("primals.eco/") && !href.includes("water.") && !href.includes("kevin.") && !href.includes("detroit.")) return "land";
     if (href.includes("klein-fold") || txt.includes("fold")) return "fold";
     if (href.includes("gaia.primals")) return "gaia";
+    if (href.includes("primal.eco") || txt.includes("zenith") || txt === "up") return "up";
     return null;
   }
 
@@ -120,22 +76,28 @@
         a.closest(".sn-links, .sn-left, .sn-right, .sn-bottom, #hud-ide-chrome, .gaia-nav, .sn-triptych") ||
         a.hasAttribute("data-strand") ||
         a.hasAttribute("data-tf-dive") ||
-        /nestgate\.io|\/senses#|\/paintings$|127\.0\.0\.1|localhost/.test(cur)
+        /\/as\/|127\.0\.0\.1|localhost|hud\.gaia|:8795/.test(cur)
       ) {
         if (cur !== dest) {
           a.setAttribute("href", dest);
           a.dataset.chromeWire = key;
-          a.dataset.mesh = "shared";
+          a.dataset.mesh = "wan";
         }
       }
     });
-    // scrub any leftover 127./localhost hrefs in chrome
-    document.querySelectorAll("a[href*='127.0.0.1'], a[href*='localhost']").forEach((a) => {
+    // scrub local/tube leftovers into WAN mouths
+    document.querySelectorAll("a[href*='/as/'], a[href*='127.0.0.1'], a[href*='localhost'], a[href*='hud.gaia']").forEach((a) => {
       const u = a.getAttribute("href") || "";
-      a.setAttribute("href", u.replace(/https?:\/\/(127\.0\.0\.1|localhost)/gi, "http://hud.gaia"));
-      a.dataset.mesh = "shared";
+      if (u.includes("nestgate")) a.setAttribute("href", MAP.nest);
+      else if (u.includes("water")) a.setAttribute("href", MAP.water);
+      else if (u.includes("kevin")) a.setAttribute("href", MAP.kevin);
+      else if (u.includes("detroit")) a.setAttribute("href", MAP.detroit);
+      else if (u.includes("tuebor")) a.setAttribute("href", MAP.tuebor);
+      else if (u.includes("hud.primals") || u.includes("dissolve")) a.setAttribute("href", MAP.dissolve);
+      else a.setAttribute("href", MAP.land);
+      a.dataset.mesh = "wan";
     });
-    if (/nestgate\.io$/i.test(host) || location.pathname.includes("/as/nestgate.io")) {
+    if (/nestgate\.io$/i.test(location.hostname)) {
       let up = document.getElementById("chrome-wire-up");
       if (!up) {
         up = document.createElement("a");
@@ -143,8 +105,8 @@
         up.className = "grx-vbtn active";
         up.style.cssText =
           "position:fixed;right:12px;bottom:56px;z-index:99990;padding:6px 10px;border-radius:999px;background:#071018;border:1px solid #58a6ff;color:#93c5fd;font:11px ui-monospace,monospace;text-decoration:none";
-        up.textContent = "↑ HUD IDE · " + HOME;
-        up.href = pick("desk");
+        up.textContent = "↑ primals.eco";
+        up.href = MAP.land;
         up.dataset.organism = ORGANISM;
         document.body.appendChild(up);
       }
@@ -153,5 +115,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
   else wire();
-  window.GaiaChromeWire = { wire, map: MAP, organism: ORGANISM, home: HOME, shared: true };
+  window.GaiaChromeWire = { wire, map: MAP, organism: ORGANISM, home: HOME, mesh: "wan", mouths: ["primals.eco", "primal.eco", "nestgate.io"] };
 })();

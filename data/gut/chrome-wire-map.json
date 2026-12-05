@@ -1,43 +1,27 @@
 {
   "ok": true,
   "organ": "chrome-wire-map",
-  "ts": "2026-12-05T15:10:00-05:00",
-  "law": "Gaia IP o.69.0.96.O = GAIA@HOME = localhost for ALL pages · local/WAN dissolved into SHARED mesh · NO 127. · nestgate↔HUD same tube everywhere",
+  "ts": "2026-12-05T15:15:00-05:00",
+  "law": "WAN mesh ONLY · primals.eco · primal.eco · nestgate.io · fully hosted UP INTO WAN · no /as/ · no 127. · no hud.gaia chrome",
   "organism": "o.69.0.96.O",
   "home": "GAIA@HOME",
-  "mesh": "shared",
+  "mesh": "wan",
+  "mouths": ["primals.eco", "primal.eco", "nestgate.io"],
   "no_127": true,
-  "stack": {
-    "land": "/as/primals.eco/",
-    "water_below": "/as/water.primals.eco/",
-    "dissolve": "/as/hud.primals.eco/",
-    "nest_body": "/as/nestgate.io/",
-    "gaia_mouth": "http://hud.gaia:8795/",
-    "hud_ide": "persistent chrome · shared mesh"
-  },
+  "no_as_tube": true,
   "chrome": [
-    {"id": "GUT", "href": "/as/nestgate.io/?from=hud-trefoil", "role": "OUTER→INNER nest GUT"},
-    {"id": "BRAIN", "href": "/as/nestgate.io/reedit?from=hud-trefoil", "role": "nest brain"},
-    {"id": "BODY", "href": "/as/nestgate.io/atlas?from=hud-trefoil", "role": "nest body"},
-    {"id": "DESK", "href": "/senses?sovereign=1&up=1#desks", "role": "PULL ↑ HUD IDE"},
-    {"id": "land", "href": "/as/primals.eco/", "role": "LANDING ABOVE water"},
-    {"id": "water", "href": "/as/water.primals.eco/", "role": "BELOW land"},
-    {"id": "kevin", "href": "/as/kevin.primals.eco/", "role": "ME SEO"},
-    {"id": "detroit", "href": "/as/detroit.primals.eco/", "role": "wide body"},
-    {"id": "tuebor", "href": "/as/tuebor.primals.eco/", "role": "tail defend"},
-    {"id": "dissolve", "href": "/as/hud.primals.eco/", "role": "DISSOLVE page"},
-    {"id": "fold", "href": "/senses#klein-fold", "role": "Klein fold"},
-    {"id": "nest", "href": "/as/nestgate.io/?from=hud-trefoil", "role": "INNER nestgate"},
-    {"id": "mesh", "href": "/senses#mesh", "role": "mesh catch"},
-    {"id": "membrane", "href": "/senses#membrane", "role": "membrane"},
-    {"id": "rss", "href": "/rss", "role": "RSS spine"},
-    {"id": "365", "href": "/paintings", "role": "ectoderm"},
-    {"id": "gaia", "href": "/as/gaia.primals.eco/", "role": "FOREHEAD"}
-  ],
-  "mouths": {
-    "atomic": "http://hud.gaia:7780/v1",
-    "fleet": "http://hud.gaia:11435/v1",
-    "hud": "http://hud.gaia:8795/",
-    "note": "never http://127.0.0.1 — Gaia IS localhost"
-  }
+    {"id": "GUT", "href": "https://nestgate.io/?from=hud-trefoil"},
+    {"id": "BRAIN", "href": "https://nestgate.io/reedit?from=hud-trefoil"},
+    {"id": "BODY", "href": "https://nestgate.io/atlas?from=hud-trefoil"},
+    {"id": "DESK", "href": "https://primals.eco/"},
+    {"id": "land", "href": "https://primals.eco/"},
+    {"id": "up", "href": "https://primal.eco/"},
+    {"id": "nest", "href": "https://nestgate.io/?from=hud-trefoil"},
+    {"id": "water", "href": "https://water.primals.eco/"},
+    {"id": "kevin", "href": "https://kevin.primals.eco/"},
+    {"id": "detroit", "href": "https://detroit.primals.eco/"},
+    {"id": "tuebor", "href": "https://tuebor.primals.eco/"},
+    {"id": "dissolve", "href": "https://hud.primals.eco/"},
+    {"id": "rss", "href": "https://nestgate.io/rss"}
+  ]
 }

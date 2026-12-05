@@ -1,24 +1,18 @@
-/* hud-persistent-ide — SHADOW layer = screen EDGES · middle = display · browser+IDE+desk · v3 */
+/* hud-persistent-ide — SHADOW edges on WAN mesh · primals.eco · primal.eco · nestgate.io · v4 */
 "use strict";
 (() => {
   const ORGANISM = "o.69.0.96.O";
   const HOME = "GAIA@HOME";
-  const LAW = "HUD = SHADOW between LAN↔WAN mirror · EDGES of screen · cross-nav mesh · ALL *.primals.eco · middle = display · browser+IDE+desk";
+  const LAW = "HUD SHADOW edges on ALL *.primals.eco · WAN mesh ONLY · primals.eco · primal.eco · nestgate.io · middle=display · browser+IDE+desk";
   const host = (location.hostname || "").toLowerCase();
-  const onGaia =
-    host === "gaia" ||
-    host === "gaia.home" ||
-    host === "gaia.local" ||
-    host === "o.69.0.96.o" ||
-    host.endsWith(".gaia") ||
-    host.startsWith("hud.gaia") ||
+  const onWan =
     host === "primals.eco" ||
     host.endsWith(".primals.eco") ||
-    host.endsWith("nestgate.io") ||
-    location.port === "8795" ||
-    host === "127.0.0.1" ||
-    host === "localhost";
-  if (!onGaia) return;
+    host === "primal.eco" ||
+    host.endsWith(".primal.eco") ||
+    host === "nestgate.io" ||
+    host.endsWith(".nestgate.io");
+  if (!onWan) return;
   if (document.documentElement.dataset.hudIde === "1" && document.getElementById("hud-ide-chrome")) return;
 
   const root = document.documentElement;
@@ -28,16 +22,16 @@
   root.dataset.hudRole = "browser-ide-desk";
   root.dataset.organism = ORGANISM;
   root.dataset.gaiaHome = HOME;
-  root.dataset.mesh = "shared";
+  root.dataset.mesh = "wan";
   if (document.body) {
     document.body.dataset.hudIde = "browser-ide-desk";
     document.body.dataset.hudLayer = "shadow";
     document.body.dataset.organism = ORGANISM;
-    document.body.dataset.mesh = "shared";
+    document.body.dataset.mesh = "wan";
   }
 
-  // Middle = display. Mark main/stage as the pane inside the edges.
   const mid =
+    document.getElementById("hud-display") ||
     document.getElementById("hud-stage") ||
     document.querySelector("main.sn-wrap, main, .zh-body, .phi-major");
   if (mid) {
@@ -45,7 +39,6 @@
     mid.dataset.hudLayer = "middle";
   }
 
-  // Existing trefoil edges already ARE the shadow chrome — tag them.
   [
     [".sn-top, header.sn-top", "edge-top"],
     [".sn-left, aside.sn-left", "edge-left"],
@@ -76,23 +69,21 @@
     }
     const el = document.createElement("nav");
     el.id = "hud-ide-chrome";
-    el.setAttribute("aria-label", "HUD shadow edge · browser IDE desk");
+    el.setAttribute("aria-label", "HUD shadow edge · WAN mesh");
     el.dataset.hudLayer = "shadow";
     el.dataset.hudEdge = "edge-bottom";
-    el.dataset.organism = ORGANISM;
+    el.dataset.mesh = "wan";
     el.title = LAW;
     el.innerHTML =
       "<b>SHADOW</b>" +
-      "<span style=color:#c084fc>" +
-      ORGANISM +
-      "</span>" +
-      '<a class="hot" data-strand="land" href="/as/primals.eco/">land</a>' +
-      '<a data-strand="water" href="/as/water.primals.eco/">water</a>' +
-      '<a data-strand="kevin" href="/as/kevin.primals.eco/">kevin</a>' +
-      '<a data-strand="detroit" href="/as/detroit.primals.eco/">detroit</a>' +
-      '<a data-strand="nest" href="/as/nestgate.io/?from=hud-ide">nest</a>' +
-      '<a data-strand="fold" href="/senses#klein-fold">fold</a>' +
-      '<a data-strand="desk" data-tf-dive="up" href="/senses?sovereign=1&up=1#desks">desk ↑</a>' +
+      "<span style=color:#c084fc>WAN</span>" +
+      '<a class="hot" data-strand="land" href="https://primals.eco/">primals</a>' +
+      '<a data-strand="up" href="https://primal.eco/">primal ↑</a>' +
+      '<a data-strand="nest" href="https://nestgate.io/?from=hud-ide">nestgate</a>' +
+      '<a data-strand="water" href="https://water.primals.eco/">water</a>' +
+      '<a data-strand="kevin" href="https://kevin.primals.eco/">kevin</a>' +
+      '<a data-strand="detroit" href="https://detroit.primals.eco/">detroit</a>' +
+      '<a data-strand="desk" href="https://primals.eco/">desk ↑</a>' +
       '<span class="law">EDGES · middle=display · browser+IDE+desk · ' +
       HOME +
       "</span>";
@@ -101,5 +92,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bar);
   else bar();
-  window.GaiaHudShadow = { law: LAW, organism: ORGANISM, home: HOME, roles: ["browser", "IDE", "desk"] };
+  window.GaiaHudShadow = { law: LAW, organism: ORGANISM, home: HOME, mesh: "wan", mouths: ["primals.eco", "primal.eco", "nestgate.io"], roles: ["browser", "IDE", "desk"] };
 })();
