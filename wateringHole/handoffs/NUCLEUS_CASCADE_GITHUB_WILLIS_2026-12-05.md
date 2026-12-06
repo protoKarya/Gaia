@@ -1,7 +1,7 @@
 # NUCLEUS CASCADE — GitHub → Willis → local
 
-**When:** 2026-12-05
-**Tag:** `ecoprimal-nucleus-cascade-20261205-2349`
+**When:** 2026-12-06
+**Tag:** `ecoprimal-nucleus-cascade-20261206-0027`
 
 ## Law
 
@@ -10,8 +10,8 @@ eastgate / biomeOS / local pull the **same genetic** (vertical + lateral).
 
 ## Packs
 
-- `windows-x86_64`: ecoprimal-nucleus-windows-x86_64-20261205.zip · 21 bins · 47 MB
-- `linux-x86_64`: ecoprimal-nucleus-linux-x86_64-20261205.zip · 12 bins · 37 MB
+- `windows-x86_64`: ecoprimal-nucleus-windows-x86_64-20261206.zip · 21 bins · 47 MB
+- `linux-x86_64`: ecoprimal-nucleus-linux-x86_64-20261206.zip · 16 bins · 62 MB
 
 ## Commands
 

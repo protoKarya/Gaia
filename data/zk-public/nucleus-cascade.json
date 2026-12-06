@@ -2,8 +2,8 @@
   "ok": true,
   "organ": "nucleus-cascade",
   "law": "polaris stages \u00b7 GitHub persists \u00b7 Willis mirrors \u00b7 local/eastgate/biomeOS pull the same genetic",
-  "generated": "2026-12-05T23:49:53.587624+00:00",
-  "tag": "ecoprimal-nucleus-cascade-20261205-2349",
+  "generated": "2026-12-06T00:27:49.591507+00:00",
+  "tag": "ecoprimal-nucleus-cascade-20261206-0027",
   "repos": [
     "protoKarya/Gaia",
     "ecoPrimal/Gaia"
@@ -16,8 +16,8 @@
   ],
   "targets": {
     "windows-x86_64": {
-      "zip": "ecoprimal-nucleus-windows-x86_64-20261205.zip",
-      "bytes": 49999889,
+      "zip": "ecoprimal-nucleus-windows-x86_64-20261206.zip",
+      "bytes": 49999887,
       "count_ok": 21,
       "bins": [
         "barracuda",
@@ -44,22 +44,26 @@
       ]
     },
     "linux-x86_64": {
-      "zip": "ecoprimal-nucleus-linux-x86_64-20261205.zip",
-      "bytes": 39722939,
-      "count_ok": 12,
+      "zip": "ecoprimal-nucleus-linux-x86_64-20261206.zip",
+      "bytes": 65315964,
+      "count_ok": 16,
       "bins": [
         "barracuda",
         "beardog",
         "bingocube",
+        "biomeos",
         "coralreef",
         "loamspine",
+        "nestgate",
+        "petaltongue",
         "rhizocrypt",
         "skunkbat",
         "songbird",
         "sourdough",
         "squirrel",
         "swarmvine",
-        "sweetgrass"
+        "sweetgrass",
+        "toadstool"
       ]
     }
   },
