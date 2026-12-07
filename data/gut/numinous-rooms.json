@@ -1,0 +1,1809 @@
+{
+  "ok": true,
+  "organ": "play",
+  "law": "HUD buttons TO/THROUGH nestgate.io \u00b7 Numinous rooms \u00b7 Apache-2.0 island \u00b7 credit when live",
+  "source": "ingested/blisspixel/numinous",
+  "license": "Apache-2.0",
+  "credit": "https://github.com/blisspixel/numinous",
+  "n": 357,
+  "flagship": "times-tables",
+  "live": [
+    "times-tables",
+    "cellular-automata",
+    "chaos-game",
+    "golden-angle",
+    "galton-board",
+    "lissajous",
+    "chladni",
+    "ripple"
+  ],
+  "live_n": 8,
+  "live_note": "petalTongue browser stubs · mesh IN open · native Numinous for audio/MCP",
+  "rooms": [
+    {
+      "id": "times-tables",
+      "href": "https://nestgate.io/play?room=times-tables",
+      "through": "/play?room=times-tables"
+    },
+    {
+      "id": "cellular-automata",
+      "href": "https://nestgate.io/play?room=cellular-automata",
+      "through": "/play?room=cellular-automata"
+    },
+    {
+      "id": "chaos-game",
+      "href": "https://nestgate.io/play?room=chaos-game",
+      "through": "/play?room=chaos-game"
+    },
+    {
+      "id": "golden-angle",
+      "href": "https://nestgate.io/play?room=golden-angle",
+      "through": "/play?room=golden-angle"
+    },
+    {
+      "id": "galton-board",
+      "href": "https://nestgate.io/play?room=galton-board",
+      "through": "/play?room=galton-board"
+    },
+    {
+      "id": "lissajous",
+      "href": "https://nestgate.io/play?room=lissajous",
+      "through": "/play?room=lissajous"
+    },
+    {
+      "id": "chladni",
+      "href": "https://nestgate.io/play?room=chladni",
+      "through": "/play?room=chladni"
+    },
+    {
+      "id": "ripple",
+      "href": "https://nestgate.io/play?room=ripple",
+      "through": "/play?room=ripple"
+    },
+    {
+      "id": "coffee-cup",
+      "href": "https://nestgate.io/play?room=coffee-cup",
+      "through": "/play?room=coffee-cup"
+    },
+    {
+      "id": "ford-circles",
+      "href": "https://nestgate.io/play?room=ford-circles",
+      "through": "/play?room=ford-circles"
+    },
+    {
+      "id": "zeta-walk",
+      "href": "https://nestgate.io/play?room=zeta-walk",
+      "through": "/play?room=zeta-walk"
+    },
+    {
+      "id": "starbow",
+      "href": "https://nestgate.io/play?room=starbow",
+      "through": "/play?room=starbow"
+    },
+    {
+      "id": "slingshot",
+      "href": "https://nestgate.io/play?room=slingshot",
+      "through": "/play?room=slingshot"
+    },
+    {
+      "id": "first-rain",
+      "href": "https://nestgate.io/play?room=first-rain",
+      "through": "/play?room=first-rain"
+    },
+    {
+      "id": "the-magnet",
+      "href": "https://nestgate.io/play?room=the-magnet",
+      "through": "/play?room=the-magnet"
+    },
+    {
+      "id": "kepler-loom",
+      "href": "https://nestgate.io/play?room=kepler-loom",
+      "through": "/play?room=kepler-loom"
+    },
+    {
+      "id": "phantom-jam",
+      "href": "https://nestgate.io/play?room=phantom-jam",
+      "through": "/play?room=phantom-jam"
+    },
+    {
+      "id": "fastest-fall",
+      "href": "https://nestgate.io/play?room=fastest-fall",
+      "through": "/play?room=fastest-fall"
+    },
+    {
+      "id": "audioactive",
+      "href": "https://nestgate.io/play?room=audioactive",
+      "through": "/play?room=audioactive"
+    },
+    {
+      "id": "busy-beaver",
+      "href": "https://nestgate.io/play?room=busy-beaver",
+      "through": "/play?room=busy-beaver"
+    },
+    {
+      "id": "degree-720",
+      "href": "https://nestgate.io/play?room=degree-720",
+      "through": "/play?room=degree-720"
+    },
+    {
+      "id": "upside-ruler",
+      "href": "https://nestgate.io/play?room=upside-ruler",
+      "through": "/play?room=upside-ruler"
+    },
+    {
+      "id": "murmuration",
+      "href": "https://nestgate.io/play?room=murmuration",
+      "through": "/play?room=murmuration"
+    },
+    {
+      "id": "whispering-table",
+      "href": "https://nestgate.io/play?room=whispering-table",
+      "through": "/play?room=whispering-table"
+    },
+    {
+      "id": "wet-oracle",
+      "href": "https://nestgate.io/play?room=wet-oracle",
+      "through": "/play?room=wet-oracle"
+    },
+    {
+      "id": "conjecture-mill",
+      "href": "https://nestgate.io/play?room=conjecture-mill",
+      "through": "/play?room=conjecture-mill"
+    },
+    {
+      "id": "tilt-cone",
+      "href": "https://nestgate.io/play?room=tilt-cone",
+      "through": "/play?room=tilt-cone"
+    },
+    {
+      "id": "the-stretch",
+      "href": "https://nestgate.io/play?room=the-stretch",
+      "through": "/play?room=the-stretch"
+    },
+    {
+      "id": "laplace-clock",
+      "href": "https://nestgate.io/play?room=laplace-clock",
+      "through": "/play?room=laplace-clock"
+    },
+    {
+      "id": "message-heals",
+      "href": "https://nestgate.io/play?room=message-heals",
+      "through": "/play?room=message-heals"
+    },
+    {
+      "id": "unlit-room",
+      "href": "https://nestgate.io/play?room=unlit-room",
+      "through": "/play?room=unlit-room"
+    },
+    {
+      "id": "the-lens",
+      "href": "https://nestgate.io/play?room=the-lens",
+      "through": "/play?room=the-lens"
+    },
+    {
+      "id": "fourteen-beacons",
+      "href": "https://nestgate.io/play?room=fourteen-beacons",
+      "through": "/play?room=fourteen-beacons"
+    },
+    {
+      "id": "loneliness",
+      "href": "https://nestgate.io/play?room=loneliness",
+      "through": "/play?room=loneliness"
+    },
+    {
+      "id": "chord-game",
+      "href": "https://nestgate.io/play?room=chord-game",
+      "through": "/play?room=chord-game"
+    },
+    {
+      "id": "recaman",
+      "href": "https://nestgate.io/play?room=recaman",
+      "through": "/play?room=recaman"
+    },
+    {
+      "id": "truchet",
+      "href": "https://nestgate.io/play?room=truchet",
+      "through": "/play?room=truchet"
+    },
+    {
+      "id": "pursuit",
+      "href": "https://nestgate.io/play?room=pursuit",
+      "through": "/play?room=pursuit"
+    },
+    {
+      "id": "pascal-mod",
+      "href": "https://nestgate.io/play?room=pascal-mod",
+      "through": "/play?room=pascal-mod"
+    },
+    {
+      "id": "three-gap",
+      "href": "https://nestgate.io/play?room=three-gap",
+      "through": "/play?room=three-gap"
+    },
+    {
+      "id": "morley",
+      "href": "https://nestgate.io/play?room=morley",
+      "through": "/play?room=morley"
+    },
+    {
+      "id": "menagerie",
+      "href": "https://nestgate.io/play?room=menagerie",
+      "through": "/play?room=menagerie"
+    },
+    {
+      "id": "apollonian",
+      "href": "https://nestgate.io/play?room=apollonian",
+      "through": "/play?room=apollonian"
+    },
+    {
+      "id": "inversion",
+      "href": "https://nestgate.io/play?room=inversion",
+      "through": "/play?room=inversion"
+    },
+    {
+      "id": "dla-frost",
+      "href": "https://nestgate.io/play?room=dla-frost",
+      "through": "/play?room=dla-frost"
+    },
+    {
+      "id": "kaprekar",
+      "href": "https://nestgate.io/play?room=kaprekar",
+      "through": "/play?room=kaprekar"
+    },
+    {
+      "id": "steiner",
+      "href": "https://nestgate.io/play?room=steiner",
+      "through": "/play?room=steiner"
+    },
+    {
+      "id": "hopf",
+      "href": "https://nestgate.io/play?room=hopf",
+      "through": "/play?room=hopf"
+    },
+    {
+      "id": "wireworld",
+      "href": "https://nestgate.io/play?room=wireworld",
+      "through": "/play?room=wireworld"
+    },
+    {
+      "id": "buddhabrot",
+      "href": "https://nestgate.io/play?room=buddhabrot",
+      "through": "/play?room=buddhabrot"
+    },
+    {
+      "id": "harmonics",
+      "href": "https://nestgate.io/play?room=harmonics",
+      "through": "/play?room=harmonics"
+    },
+    {
+      "id": "function-painter",
+      "href": "https://nestgate.io/play?room=function-painter",
+      "through": "/play?room=function-painter"
+    },
+    {
+      "id": "newton",
+      "href": "https://nestgate.io/play?room=newton",
+      "through": "/play?room=newton"
+    },
+    {
+      "id": "koch",
+      "href": "https://nestgate.io/play?room=koch",
+      "through": "/play?room=koch"
+    },
+    {
+      "id": "hilbert",
+      "href": "https://nestgate.io/play?room=hilbert",
+      "through": "/play?room=hilbert"
+    },
+    {
+      "id": "gray-scott",
+      "href": "https://nestgate.io/play?room=gray-scott",
+      "through": "/play?room=gray-scott"
+    },
+    {
+      "id": "sieve",
+      "href": "https://nestgate.io/play?room=sieve",
+      "through": "/play?room=sieve"
+    },
+    {
+      "id": "curse-dimension",
+      "href": "https://nestgate.io/play?room=curse-dimension",
+      "through": "/play?room=curse-dimension"
+    },
+    {
+      "id": "concentration",
+      "href": "https://nestgate.io/play?room=concentration",
+      "through": "/play?room=concentration"
+    },
+    {
+      "id": "uncertainty",
+      "href": "https://nestgate.io/play?room=uncertainty",
+      "through": "/play?room=uncertainty"
+    },
+    {
+      "id": "gradient-valley",
+      "href": "https://nestgate.io/play?room=gradient-valley",
+      "through": "/play?room=gradient-valley"
+    },
+    {
+      "id": "attention",
+      "href": "https://nestgate.io/play?room=attention",
+      "through": "/play?room=attention"
+    },
+    {
+      "id": "braess",
+      "href": "https://nestgate.io/play?room=braess",
+      "through": "/play?room=braess"
+    },
+    {
+      "id": "the-only-move",
+      "href": "https://nestgate.io/play?room=the-only-move",
+      "through": "/play?room=the-only-move"
+    },
+    {
+      "id": "nontransitive",
+      "href": "https://nestgate.io/play?room=nontransitive",
+      "through": "/play?room=nontransitive"
+    },
+    {
+      "id": "parrondo",
+      "href": "https://nestgate.io/play?room=parrondo",
+      "through": "/play?room=parrondo"
+    },
+    {
+      "id": "hilbert-hotel",
+      "href": "https://nestgate.io/play?room=hilbert-hotel",
+      "through": "/play?room=hilbert-hotel"
+    },
+    {
+      "id": "soap-film",
+      "href": "https://nestgate.io/play?room=soap-film",
+      "through": "/play?room=soap-film"
+    },
+    {
+      "id": "landauer",
+      "href": "https://nestgate.io/play?room=landauer",
+      "through": "/play?room=landauer"
+    },
+    {
+      "id": "prime-gaps",
+      "href": "https://nestgate.io/play?room=prime-gaps",
+      "through": "/play?room=prime-gaps"
+    },
+    {
+      "id": "sphere-eversion",
+      "href": "https://nestgate.io/play?room=sphere-eversion",
+      "through": "/play?room=sphere-eversion"
+    },
+    {
+      "id": "causal-doors",
+      "href": "https://nestgate.io/play?room=causal-doors",
+      "through": "/play?room=causal-doors"
+    },
+    {
+      "id": "soft-proof",
+      "href": "https://nestgate.io/play?room=soft-proof",
+      "through": "/play?room=soft-proof"
+    },
+    {
+      "id": "learning-clock",
+      "href": "https://nestgate.io/play?room=learning-clock",
+      "through": "/play?room=learning-clock"
+    },
+    {
+      "id": "duality",
+      "href": "https://nestgate.io/play?room=duality",
+      "through": "/play?room=duality"
+    },
+    {
+      "id": "mirror-forms",
+      "href": "https://nestgate.io/play?room=mirror-forms",
+      "through": "/play?room=mirror-forms"
+    },
+    {
+      "id": "penrose",
+      "href": "https://nestgate.io/play?room=penrose",
+      "through": "/play?room=penrose"
+    },
+    {
+      "id": "continued-frac",
+      "href": "https://nestgate.io/play?room=continued-frac",
+      "through": "/play?room=continued-frac"
+    },
+    {
+      "id": "logistic-cobweb",
+      "href": "https://nestgate.io/play?room=logistic-cobweb",
+      "through": "/play?room=logistic-cobweb"
+    },
+    {
+      "id": "sierpinski-carpet",
+      "href": "https://nestgate.io/play?room=sierpinski-carpet",
+      "through": "/play?room=sierpinski-carpet"
+    },
+    {
+      "id": "pythagoras-tree",
+      "href": "https://nestgate.io/play?room=pythagoras-tree",
+      "through": "/play?room=pythagoras-tree"
+    },
+    {
+      "id": "ulam-spiral",
+      "href": "https://nestgate.io/play?room=ulam-spiral",
+      "through": "/play?room=ulam-spiral"
+    },
+    {
+      "id": "prime-spirals",
+      "href": "https://nestgate.io/play?room=prime-spirals",
+      "through": "/play?room=prime-spirals"
+    },
+    {
+      "id": "cult-of-pi",
+      "href": "https://nestgate.io/play?room=cult-of-pi",
+      "through": "/play?room=cult-of-pi"
+    },
+    {
+      "id": "collatz",
+      "href": "https://nestgate.io/play?room=collatz",
+      "through": "/play?room=collatz"
+    },
+    {
+      "id": "buffon-needle",
+      "href": "https://nestgate.io/play?room=buffon-needle",
+      "through": "/play?room=buffon-needle"
+    },
+    {
+      "id": "game-of-life",
+      "href": "https://nestgate.io/play?room=game-of-life",
+      "through": "/play?room=game-of-life"
+    },
+    {
+      "id": "sandpile",
+      "href": "https://nestgate.io/play?room=sandpile",
+      "through": "/play?room=sandpile"
+    },
+    {
+      "id": "mandelbrot",
+      "href": "https://nestgate.io/play?room=mandelbrot",
+      "through": "/play?room=mandelbrot"
+    },
+    {
+      "id": "julia",
+      "href": "https://nestgate.io/play?room=julia",
+      "through": "/play?room=julia"
+    },
+    {
+      "id": "barnsley-fern",
+      "href": "https://nestgate.io/play?room=barnsley-fern",
+      "through": "/play?room=barnsley-fern"
+    },
+    {
+      "id": "lsystem-garden",
+      "href": "https://nestgate.io/play?room=lsystem-garden",
+      "through": "/play?room=lsystem-garden"
+    },
+    {
+      "id": "harmonograph",
+      "href": "https://nestgate.io/play?room=harmonograph",
+      "through": "/play?room=harmonograph"
+    },
+    {
+      "id": "logistic-map",
+      "href": "https://nestgate.io/play?room=logistic-map",
+      "through": "/play?room=logistic-map"
+    },
+    {
+      "id": "langtons-ant",
+      "href": "https://nestgate.io/play?room=langtons-ant",
+      "through": "/play?room=langtons-ant"
+    },
+    {
+      "id": "lorenz",
+      "href": "https://nestgate.io/play?room=lorenz",
+      "through": "/play?room=lorenz"
+    },
+    {
+      "id": "arecibo",
+      "href": "https://nestgate.io/play?room=arecibo",
+      "through": "/play?room=arecibo"
+    },
+    {
+      "id": "the-pour",
+      "href": "https://nestgate.io/play?room=the-pour",
+      "through": "/play?room=the-pour"
+    },
+    {
+      "id": "slope-rider",
+      "href": "https://nestgate.io/play?room=slope-rider",
+      "through": "/play?room=slope-rider"
+    },
+    {
+      "id": "double-pendulum",
+      "href": "https://nestgate.io/play?room=double-pendulum",
+      "through": "/play?room=double-pendulum"
+    },
+    {
+      "id": "epicycles",
+      "href": "https://nestgate.io/play?room=epicycles",
+      "through": "/play?room=epicycles"
+    },
+    {
+      "id": "random-walk",
+      "href": "https://nestgate.io/play?room=random-walk",
+      "through": "/play?room=random-walk"
+    },
+    {
+      "id": "voronoi",
+      "href": "https://nestgate.io/play?room=voronoi",
+      "through": "/play?room=voronoi"
+    },
+    {
+      "id": "mobius",
+      "href": "https://nestgate.io/play?room=mobius",
+      "through": "/play?room=mobius"
+    },
+    {
+      "id": "zeno",
+      "href": "https://nestgate.io/play?room=zeno",
+      "through": "/play?room=zeno"
+    },
+    {
+      "id": "goldbach",
+      "href": "https://nestgate.io/play?room=goldbach",
+      "through": "/play?room=goldbach"
+    },
+    {
+      "id": "quine",
+      "href": "https://nestgate.io/play?room=quine",
+      "through": "/play?room=quine"
+    },
+    {
+      "id": "strange-loop",
+      "href": "https://nestgate.io/play?room=strange-loop",
+      "through": "/play?room=strange-loop"
+    },
+    {
+      "id": "dragon-curve",
+      "href": "https://nestgate.io/play?room=dragon-curve",
+      "through": "/play?room=dragon-curve"
+    },
+    {
+      "id": "fibonacci-word",
+      "href": "https://nestgate.io/play?room=fibonacci-word",
+      "through": "/play?room=fibonacci-word"
+    },
+    {
+      "id": "newton-cubic",
+      "href": "https://nestgate.io/play?room=newton-cubic",
+      "through": "/play?room=newton-cubic"
+    },
+    {
+      "id": "henon",
+      "href": "https://nestgate.io/play?room=henon",
+      "through": "/play?room=henon"
+    },
+    {
+      "id": "rule-30",
+      "href": "https://nestgate.io/play?room=rule-30",
+      "through": "/play?room=rule-30"
+    },
+    {
+      "id": "mandelbulb-slice",
+      "href": "https://nestgate.io/play?room=mandelbulb-slice",
+      "through": "/play?room=mandelbulb-slice"
+    },
+    {
+      "id": "thue-morse",
+      "href": "https://nestgate.io/play?room=thue-morse",
+      "through": "/play?room=thue-morse"
+    },
+    {
+      "id": "rossler",
+      "href": "https://nestgate.io/play?room=rossler",
+      "through": "/play?room=rossler"
+    },
+    {
+      "id": "cantor-set",
+      "href": "https://nestgate.io/play?room=cantor-set",
+      "through": "/play?room=cantor-set"
+    },
+    {
+      "id": "weierstrass",
+      "href": "https://nestgate.io/play?room=weierstrass",
+      "through": "/play?room=weierstrass"
+    },
+    {
+      "id": "peano-curve",
+      "href": "https://nestgate.io/play?room=peano-curve",
+      "through": "/play?room=peano-curve"
+    },
+    {
+      "id": "van-der-pol",
+      "href": "https://nestgate.io/play?room=van-der-pol",
+      "through": "/play?room=van-der-pol"
+    },
+    {
+      "id": "ikeda",
+      "href": "https://nestgate.io/play?room=ikeda",
+      "through": "/play?room=ikeda"
+    },
+    {
+      "id": "duffing",
+      "href": "https://nestgate.io/play?room=duffing",
+      "through": "/play?room=duffing"
+    },
+    {
+      "id": "levy-c",
+      "href": "https://nestgate.io/play?room=levy-c",
+      "through": "/play?room=levy-c"
+    },
+    {
+      "id": "tinkerbell",
+      "href": "https://nestgate.io/play?room=tinkerbell",
+      "through": "/play?room=tinkerbell"
+    },
+    {
+      "id": "gingerbread",
+      "href": "https://nestgate.io/play?room=gingerbread",
+      "through": "/play?room=gingerbread"
+    },
+    {
+      "id": "menger-slice",
+      "href": "https://nestgate.io/play?room=menger-slice",
+      "through": "/play?room=menger-slice"
+    },
+    {
+      "id": "bifurcation",
+      "href": "https://nestgate.io/play?room=bifurcation",
+      "through": "/play?room=bifurcation"
+    },
+    {
+      "id": "stern-brocot",
+      "href": "https://nestgate.io/play?room=stern-brocot",
+      "through": "/play?room=stern-brocot"
+    },
+    {
+      "id": "josephus",
+      "href": "https://nestgate.io/play?room=josephus",
+      "through": "/play?room=josephus"
+    },
+    {
+      "id": "calkin-wilf",
+      "href": "https://nestgate.io/play?room=calkin-wilf",
+      "through": "/play?room=calkin-wilf"
+    },
+    {
+      "id": "fourier-square",
+      "href": "https://nestgate.io/play?room=fourier-square",
+      "through": "/play?room=fourier-square"
+    },
+    {
+      "id": "sierpinski-arrowhead",
+      "href": "https://nestgate.io/play?room=sierpinski-arrowhead",
+      "through": "/play?room=sierpinski-arrowhead"
+    },
+    {
+      "id": "clifford",
+      "href": "https://nestgate.io/play?room=clifford",
+      "through": "/play?room=clifford"
+    },
+    {
+      "id": "dejong",
+      "href": "https://nestgate.io/play?room=dejong",
+      "through": "/play?room=dejong"
+    },
+    {
+      "id": "svensson",
+      "href": "https://nestgate.io/play?room=svensson",
+      "through": "/play?room=svensson"
+    },
+    {
+      "id": "bedhead",
+      "href": "https://nestgate.io/play?room=bedhead",
+      "through": "/play?room=bedhead"
+    },
+    {
+      "id": "hopalong",
+      "href": "https://nestgate.io/play?room=hopalong",
+      "through": "/play?room=hopalong"
+    },
+    {
+      "id": "gumowski-mira",
+      "href": "https://nestgate.io/play?room=gumowski-mira",
+      "through": "/play?room=gumowski-mira"
+    },
+    {
+      "id": "pickover",
+      "href": "https://nestgate.io/play?room=pickover",
+      "through": "/play?room=pickover"
+    },
+    {
+      "id": "aizawa",
+      "href": "https://nestgate.io/play?room=aizawa",
+      "through": "/play?room=aizawa"
+    },
+    {
+      "id": "thomas",
+      "href": "https://nestgate.io/play?room=thomas",
+      "through": "/play?room=thomas"
+    },
+    {
+      "id": "halvorsen",
+      "href": "https://nestgate.io/play?room=halvorsen",
+      "through": "/play?room=halvorsen"
+    },
+    {
+      "id": "rabinovich-fabrikant",
+      "href": "https://nestgate.io/play?room=rabinovich-fabrikant",
+      "through": "/play?room=rabinovich-fabrikant"
+    },
+    {
+      "id": "three-scroll",
+      "href": "https://nestgate.io/play?room=three-scroll",
+      "through": "/play?room=three-scroll"
+    },
+    {
+      "id": "lozi",
+      "href": "https://nestgate.io/play?room=lozi",
+      "through": "/play?room=lozi"
+    },
+    {
+      "id": "baker",
+      "href": "https://nestgate.io/play?room=baker",
+      "through": "/play?room=baker"
+    },
+    {
+      "id": "tent-map",
+      "href": "https://nestgate.io/play?room=tent-map",
+      "through": "/play?room=tent-map"
+    },
+    {
+      "id": "circle-map",
+      "href": "https://nestgate.io/play?room=circle-map",
+      "through": "/play?room=circle-map"
+    },
+    {
+      "id": "standard-map",
+      "href": "https://nestgate.io/play?room=standard-map",
+      "through": "/play?room=standard-map"
+    },
+    {
+      "id": "elliptical-billiard",
+      "href": "https://nestgate.io/play?room=elliptical-billiard",
+      "through": "/play?room=elliptical-billiard"
+    },
+    {
+      "id": "horseshoe",
+      "href": "https://nestgate.io/play?room=horseshoe",
+      "through": "/play?room=horseshoe"
+    },
+    {
+      "id": "logistic-orbit",
+      "href": "https://nestgate.io/play?room=logistic-orbit",
+      "through": "/play?room=logistic-orbit"
+    },
+    {
+      "id": "sinai-billiard",
+      "href": "https://nestgate.io/play?room=sinai-billiard",
+      "through": "/play?room=sinai-billiard"
+    },
+    {
+      "id": "henon-heiles",
+      "href": "https://nestgate.io/play?room=henon-heiles",
+      "through": "/play?room=henon-heiles"
+    },
+    {
+      "id": "quadratic-map",
+      "href": "https://nestgate.io/play?room=quadratic-map",
+      "through": "/play?room=quadratic-map"
+    },
+    {
+      "id": "doubling-map",
+      "href": "https://nestgate.io/play?room=doubling-map",
+      "through": "/play?room=doubling-map"
+    },
+    {
+      "id": "gauss-map",
+      "href": "https://nestgate.io/play?room=gauss-map",
+      "through": "/play?room=gauss-map"
+    },
+    {
+      "id": "manneville",
+      "href": "https://nestgate.io/play?room=manneville",
+      "through": "/play?room=manneville"
+    },
+    {
+      "id": "coupled-tent",
+      "href": "https://nestgate.io/play?room=coupled-tent",
+      "through": "/play?room=coupled-tent"
+    },
+    {
+      "id": "koch-snowflake",
+      "href": "https://nestgate.io/play?room=koch-snowflake",
+      "through": "/play?room=koch-snowflake"
+    },
+    {
+      "id": "cesaro",
+      "href": "https://nestgate.io/play?room=cesaro",
+      "through": "/play?room=cesaro"
+    },
+    {
+      "id": "minkowski-sausage",
+      "href": "https://nestgate.io/play?room=minkowski-sausage",
+      "through": "/play?room=minkowski-sausage"
+    },
+    {
+      "id": "bogdanov",
+      "href": "https://nestgate.io/play?room=bogdanov",
+      "through": "/play?room=bogdanov"
+    },
+    {
+      "id": "kaplan-yorke",
+      "href": "https://nestgate.io/play?room=kaplan-yorke",
+      "through": "/play?room=kaplan-yorke"
+    },
+    {
+      "id": "ricker",
+      "href": "https://nestgate.io/play?room=ricker",
+      "through": "/play?room=ricker"
+    },
+    {
+      "id": "farey",
+      "href": "https://nestgate.io/play?room=farey",
+      "through": "/play?room=farey"
+    },
+    {
+      "id": "gosper",
+      "href": "https://nestgate.io/play?room=gosper",
+      "through": "/play?room=gosper"
+    },
+    {
+      "id": "sierpinski-tri",
+      "href": "https://nestgate.io/play?room=sierpinski-tri",
+      "through": "/play?room=sierpinski-tri"
+    },
+    {
+      "id": "burning-ship",
+      "href": "https://nestgate.io/play?room=burning-ship",
+      "through": "/play?room=burning-ship"
+    },
+    {
+      "id": "tricorn",
+      "href": "https://nestgate.io/play?room=tricorn",
+      "through": "/play?room=tricorn"
+    },
+    {
+      "id": "multibrot",
+      "href": "https://nestgate.io/play?room=multibrot",
+      "through": "/play?room=multibrot"
+    },
+    {
+      "id": "phoenix",
+      "href": "https://nestgate.io/play?room=phoenix",
+      "through": "/play?room=phoenix"
+    },
+    {
+      "id": "lyapunov",
+      "href": "https://nestgate.io/play?room=lyapunov",
+      "through": "/play?room=lyapunov"
+    },
+    {
+      "id": "collatz-tree",
+      "href": "https://nestgate.io/play?room=collatz-tree",
+      "through": "/play?room=collatz-tree"
+    },
+    {
+      "id": "nova",
+      "href": "https://nestgate.io/play?room=nova",
+      "through": "/play?room=nova"
+    },
+    {
+      "id": "magnet-fractal",
+      "href": "https://nestgate.io/play?room=magnet-fractal",
+      "through": "/play?room=magnet-fractal"
+    },
+    {
+      "id": "lambda-map",
+      "href": "https://nestgate.io/play?room=lambda-map",
+      "through": "/play?room=lambda-map"
+    },
+    {
+      "id": "feigenbaum",
+      "href": "https://nestgate.io/play?room=feigenbaum",
+      "through": "/play?room=feigenbaum"
+    },
+    {
+      "id": "menger-carpet",
+      "href": "https://nestgate.io/play?room=menger-carpet",
+      "through": "/play?room=menger-carpet"
+    },
+    {
+      "id": "vicsek",
+      "href": "https://nestgate.io/play?room=vicsek",
+      "through": "/play?room=vicsek"
+    },
+    {
+      "id": "chua",
+      "href": "https://nestgate.io/play?room=chua",
+      "through": "/play?room=chua"
+    },
+    {
+      "id": "cat-map",
+      "href": "https://nestgate.io/play?room=cat-map",
+      "through": "/play?room=cat-map"
+    },
+    {
+      "id": "blancmange",
+      "href": "https://nestgate.io/play?room=blancmange",
+      "through": "/play?room=blancmange"
+    },
+    {
+      "id": "rose",
+      "href": "https://nestgate.io/play?room=rose",
+      "through": "/play?room=rose"
+    },
+    {
+      "id": "kuramoto",
+      "href": "https://nestgate.io/play?room=kuramoto",
+      "through": "/play?room=kuramoto"
+    },
+    {
+      "id": "h-tree",
+      "href": "https://nestgate.io/play?room=h-tree",
+      "through": "/play?room=h-tree"
+    },
+    {
+      "id": "percolation",
+      "href": "https://nestgate.io/play?room=percolation",
+      "through": "/play?room=percolation"
+    },
+    {
+      "id": "ising",
+      "href": "https://nestgate.io/play?room=ising",
+      "through": "/play?room=ising"
+    },
+    {
+      "id": "lotka-volterra",
+      "href": "https://nestgate.io/play?room=lotka-volterra",
+      "through": "/play?room=lotka-volterra"
+    },
+    {
+      "id": "poincare-disc",
+      "href": "https://nestgate.io/play?room=poincare-disc",
+      "through": "/play?room=poincare-disc"
+    },
+    {
+      "id": "cycloid",
+      "href": "https://nestgate.io/play?room=cycloid",
+      "through": "/play?room=cycloid"
+    },
+    {
+      "id": "brusselator",
+      "href": "https://nestgate.io/play?room=brusselator",
+      "through": "/play?room=brusselator"
+    },
+    {
+      "id": "sprott",
+      "href": "https://nestgate.io/play?room=sprott",
+      "through": "/play?room=sprott"
+    },
+    {
+      "id": "delaunay",
+      "href": "https://nestgate.io/play?room=delaunay",
+      "through": "/play?room=delaunay"
+    },
+    {
+      "id": "astroid",
+      "href": "https://nestgate.io/play?room=astroid",
+      "through": "/play?room=astroid"
+    },
+    {
+      "id": "sir",
+      "href": "https://nestgate.io/play?room=sir",
+      "through": "/play?room=sir"
+    },
+    {
+      "id": "nephroid",
+      "href": "https://nestgate.io/play?room=nephroid",
+      "through": "/play?room=nephroid"
+    },
+    {
+      "id": "lemniscate",
+      "href": "https://nestgate.io/play?room=lemniscate",
+      "through": "/play?room=lemniscate"
+    },
+    {
+      "id": "cardioid",
+      "href": "https://nestgate.io/play?room=cardioid",
+      "through": "/play?room=cardioid"
+    },
+    {
+      "id": "deltoid",
+      "href": "https://nestgate.io/play?room=deltoid",
+      "through": "/play?room=deltoid"
+    },
+    {
+      "id": "coupled-logistic",
+      "href": "https://nestgate.io/play?room=coupled-logistic",
+      "through": "/play?room=coupled-logistic"
+    },
+    {
+      "id": "menger-sponge",
+      "href": "https://nestgate.io/play?room=menger-sponge",
+      "through": "/play?room=menger-sponge"
+    },
+    {
+      "id": "theodorus",
+      "href": "https://nestgate.io/play?room=theodorus",
+      "through": "/play?room=theodorus"
+    },
+    {
+      "id": "rule-110",
+      "href": "https://nestgate.io/play?room=rule-110",
+      "through": "/play?room=rule-110"
+    },
+    {
+      "id": "hyperbolic-tiling",
+      "href": "https://nestgate.io/play?room=hyperbolic-tiling",
+      "through": "/play?room=hyperbolic-tiling"
+    },
+    {
+      "id": "mackey-glass",
+      "href": "https://nestgate.io/play?room=mackey-glass",
+      "through": "/play?room=mackey-glass"
+    },
+    {
+      "id": "fermat-spiral",
+      "href": "https://nestgate.io/play?room=fermat-spiral",
+      "through": "/play?room=fermat-spiral"
+    },
+    {
+      "id": "euclid",
+      "href": "https://nestgate.io/play?room=euclid",
+      "through": "/play?room=euclid"
+    },
+    {
+      "id": "oregonator",
+      "href": "https://nestgate.io/play?room=oregonator",
+      "through": "/play?room=oregonator"
+    },
+    {
+      "id": "hofstadter-q",
+      "href": "https://nestgate.io/play?room=hofstadter-q",
+      "through": "/play?room=hofstadter-q"
+    },
+    {
+      "id": "dual-cobweb",
+      "href": "https://nestgate.io/play?room=dual-cobweb",
+      "through": "/play?room=dual-cobweb"
+    },
+    {
+      "id": "beverton-holt",
+      "href": "https://nestgate.io/play?room=beverton-holt",
+      "through": "/play?room=beverton-holt"
+    },
+    {
+      "id": "witch-of-agnesi",
+      "href": "https://nestgate.io/play?room=witch-of-agnesi",
+      "through": "/play?room=witch-of-agnesi"
+    },
+    {
+      "id": "tractrix",
+      "href": "https://nestgate.io/play?room=tractrix",
+      "through": "/play?room=tractrix"
+    },
+    {
+      "id": "catenary",
+      "href": "https://nestgate.io/play?room=catenary",
+      "through": "/play?room=catenary"
+    },
+    {
+      "id": "clothoid",
+      "href": "https://nestgate.io/play?room=clothoid",
+      "through": "/play?room=clothoid"
+    },
+    {
+      "id": "gerono",
+      "href": "https://nestgate.io/play?room=gerono",
+      "through": "/play?room=gerono"
+    },
+    {
+      "id": "cissoid",
+      "href": "https://nestgate.io/play?room=cissoid",
+      "through": "/play?room=cissoid"
+    },
+    {
+      "id": "strophoid",
+      "href": "https://nestgate.io/play?room=strophoid",
+      "through": "/play?room=strophoid"
+    },
+    {
+      "id": "conchoid",
+      "href": "https://nestgate.io/play?room=conchoid",
+      "through": "/play?room=conchoid"
+    },
+    {
+      "id": "limacon",
+      "href": "https://nestgate.io/play?room=limacon",
+      "through": "/play?room=limacon"
+    },
+    {
+      "id": "folium",
+      "href": "https://nestgate.io/play?room=folium",
+      "through": "/play?room=folium"
+    },
+    {
+      "id": "semicubical",
+      "href": "https://nestgate.io/play?room=semicubical",
+      "through": "/play?room=semicubical"
+    },
+    {
+      "id": "kappa",
+      "href": "https://nestgate.io/play?room=kappa",
+      "through": "/play?room=kappa"
+    },
+    {
+      "id": "circular-caustic",
+      "href": "https://nestgate.io/play?room=circular-caustic",
+      "through": "/play?room=circular-caustic"
+    },
+    {
+      "id": "trochoid",
+      "href": "https://nestgate.io/play?room=trochoid",
+      "through": "/play?room=trochoid"
+    },
+    {
+      "id": "hypotrochoid",
+      "href": "https://nestgate.io/play?room=hypotrochoid",
+      "through": "/play?room=hypotrochoid"
+    },
+    {
+      "id": "epitrochoid",
+      "href": "https://nestgate.io/play?room=epitrochoid",
+      "through": "/play?room=epitrochoid"
+    },
+    {
+      "id": "involute",
+      "href": "https://nestgate.io/play?room=involute",
+      "through": "/play?room=involute"
+    },
+    {
+      "id": "evolute",
+      "href": "https://nestgate.io/play?room=evolute",
+      "through": "/play?room=evolute"
+    },
+    {
+      "id": "pedal",
+      "href": "https://nestgate.io/play?room=pedal",
+      "through": "/play?room=pedal"
+    },
+    {
+      "id": "roulette",
+      "href": "https://nestgate.io/play?room=roulette",
+      "through": "/play?room=roulette"
+    },
+    {
+      "id": "damped-sine",
+      "href": "https://nestgate.io/play?room=damped-sine",
+      "through": "/play?room=damped-sine"
+    },
+    {
+      "id": "beats",
+      "href": "https://nestgate.io/play?room=beats",
+      "through": "/play?room=beats"
+    },
+    {
+      "id": "gibbs-square",
+      "href": "https://nestgate.io/play?room=gibbs-square",
+      "through": "/play?room=gibbs-square"
+    },
+    {
+      "id": "sawtooth",
+      "href": "https://nestgate.io/play?room=sawtooth",
+      "through": "/play?room=sawtooth"
+    },
+    {
+      "id": "triangle-wave",
+      "href": "https://nestgate.io/play?room=triangle-wave",
+      "through": "/play?room=triangle-wave"
+    },
+    {
+      "id": "am-modulation",
+      "href": "https://nestgate.io/play?room=am-modulation",
+      "through": "/play?room=am-modulation"
+    },
+    {
+      "id": "fm-modulation",
+      "href": "https://nestgate.io/play?room=fm-modulation",
+      "through": "/play?room=fm-modulation"
+    },
+    {
+      "id": "standing-wave",
+      "href": "https://nestgate.io/play?room=standing-wave",
+      "through": "/play?room=standing-wave"
+    },
+    {
+      "id": "doppler",
+      "href": "https://nestgate.io/play?room=doppler",
+      "through": "/play?room=doppler"
+    },
+    {
+      "id": "interference",
+      "href": "https://nestgate.io/play?room=interference",
+      "through": "/play?room=interference"
+    },
+    {
+      "id": "diffraction",
+      "href": "https://nestgate.io/play?room=diffraction",
+      "through": "/play?room=diffraction"
+    },
+    {
+      "id": "snell",
+      "href": "https://nestgate.io/play?room=snell",
+      "through": "/play?room=snell"
+    },
+    {
+      "id": "polarization",
+      "href": "https://nestgate.io/play?room=polarization",
+      "through": "/play?room=polarization"
+    },
+    {
+      "id": "brewster",
+      "href": "https://nestgate.io/play?room=brewster",
+      "through": "/play?room=brewster"
+    },
+    {
+      "id": "reuleaux",
+      "href": "https://nestgate.io/play?room=reuleaux",
+      "through": "/play?room=reuleaux"
+    },
+    {
+      "id": "log-spiral",
+      "href": "https://nestgate.io/play?room=log-spiral",
+      "through": "/play?room=log-spiral"
+    },
+    {
+      "id": "archimedean",
+      "href": "https://nestgate.io/play?room=archimedean",
+      "through": "/play?room=archimedean"
+    },
+    {
+      "id": "cassini",
+      "href": "https://nestgate.io/play?room=cassini",
+      "through": "/play?room=cassini"
+    },
+    {
+      "id": "foucault",
+      "href": "https://nestgate.io/play?room=foucault",
+      "through": "/play?room=foucault"
+    },
+    {
+      "id": "coriolis",
+      "href": "https://nestgate.io/play?room=coriolis",
+      "through": "/play?room=coriolis"
+    },
+    {
+      "id": "tautochrone",
+      "href": "https://nestgate.io/play?room=tautochrone",
+      "through": "/play?room=tautochrone"
+    },
+    {
+      "id": "catenoid",
+      "href": "https://nestgate.io/play?room=catenoid",
+      "through": "/play?room=catenoid"
+    },
+    {
+      "id": "helicoid",
+      "href": "https://nestgate.io/play?room=helicoid",
+      "through": "/play?room=helicoid"
+    },
+    {
+      "id": "pseudosphere",
+      "href": "https://nestgate.io/play?room=pseudosphere",
+      "through": "/play?room=pseudosphere"
+    },
+    {
+      "id": "airy",
+      "href": "https://nestgate.io/play?room=airy",
+      "through": "/play?room=airy"
+    },
+    {
+      "id": "bragg",
+      "href": "https://nestgate.io/play?room=bragg",
+      "through": "/play?room=bragg"
+    },
+    {
+      "id": "trisectrix",
+      "href": "https://nestgate.io/play?room=trisectrix",
+      "through": "/play?room=trisectrix"
+    },
+    {
+      "id": "watt-curve",
+      "href": "https://nestgate.io/play?room=watt-curve",
+      "through": "/play?room=watt-curve"
+    },
+    {
+      "id": "devil-curve",
+      "href": "https://nestgate.io/play?room=devil-curve",
+      "through": "/play?room=devil-curve"
+    },
+    {
+      "id": "capillary",
+      "href": "https://nestgate.io/play?room=capillary",
+      "through": "/play?room=capillary"
+    },
+    {
+      "id": "rabi",
+      "href": "https://nestgate.io/play?room=rabi",
+      "through": "/play?room=rabi"
+    },
+    {
+      "id": "geodesic",
+      "href": "https://nestgate.io/play?room=geodesic",
+      "through": "/play?room=geodesic"
+    },
+    {
+      "id": "kampyle",
+      "href": "https://nestgate.io/play?room=kampyle",
+      "through": "/play?room=kampyle"
+    },
+    {
+      "id": "hippopede",
+      "href": "https://nestgate.io/play?room=hippopede",
+      "through": "/play?room=hippopede"
+    },
+    {
+      "id": "cartesian-oval",
+      "href": "https://nestgate.io/play?room=cartesian-oval",
+      "through": "/play?room=cartesian-oval"
+    },
+    {
+      "id": "berry",
+      "href": "https://nestgate.io/play?room=berry",
+      "through": "/play?room=berry"
+    },
+    {
+      "id": "runge",
+      "href": "https://nestgate.io/play?room=runge",
+      "through": "/play?room=runge"
+    },
+    {
+      "id": "chebyshev",
+      "href": "https://nestgate.io/play?room=chebyshev",
+      "through": "/play?room=chebyshev"
+    },
+    {
+      "id": "bessel",
+      "href": "https://nestgate.io/play?room=bessel",
+      "through": "/play?room=bessel"
+    },
+    {
+      "id": "hermite",
+      "href": "https://nestgate.io/play?room=hermite",
+      "through": "/play?room=hermite"
+    },
+    {
+      "id": "legendre",
+      "href": "https://nestgate.io/play?room=legendre",
+      "through": "/play?room=legendre"
+    },
+    {
+      "id": "heat-kernel",
+      "href": "https://nestgate.io/play?room=heat-kernel",
+      "through": "/play?room=heat-kernel"
+    },
+    {
+      "id": "cauchy-lorentz",
+      "href": "https://nestgate.io/play?room=cauchy-lorentz",
+      "through": "/play?room=cauchy-lorentz"
+    },
+    {
+      "id": "mexican-hat",
+      "href": "https://nestgate.io/play?room=mexican-hat",
+      "through": "/play?room=mexican-hat"
+    },
+    {
+      "id": "seifert",
+      "href": "https://nestgate.io/play?room=seifert",
+      "through": "/play?room=seifert"
+    },
+    {
+      "id": "trefoil",
+      "href": "https://nestgate.io/play?room=trefoil",
+      "through": "/play?room=trefoil"
+    },
+    {
+      "id": "hopf-fibration",
+      "href": "https://nestgate.io/play?room=hopf-fibration",
+      "through": "/play?room=hopf-fibration"
+    },
+    {
+      "id": "julia-filled",
+      "href": "https://nestgate.io/play?room=julia-filled",
+      "through": "/play?room=julia-filled"
+    },
+    {
+      "id": "figure-eight-knot",
+      "href": "https://nestgate.io/play?room=figure-eight-knot",
+      "through": "/play?room=figure-eight-knot"
+    },
+    {
+      "id": "borromean",
+      "href": "https://nestgate.io/play?room=borromean",
+      "through": "/play?room=borromean"
+    },
+    {
+      "id": "viviani",
+      "href": "https://nestgate.io/play?room=viviani",
+      "through": "/play?room=viviani"
+    },
+    {
+      "id": "torus-knot",
+      "href": "https://nestgate.io/play?room=torus-knot",
+      "through": "/play?room=torus-knot"
+    },
+    {
+      "id": "whitney-umbrella",
+      "href": "https://nestgate.io/play?room=whitney-umbrella",
+      "through": "/play?room=whitney-umbrella"
+    },
+    {
+      "id": "roman-surface",
+      "href": "https://nestgate.io/play?room=roman-surface",
+      "through": "/play?room=roman-surface"
+    },
+    {
+      "id": "spherical-harmonic",
+      "href": "https://nestgate.io/play?room=spherical-harmonic",
+      "through": "/play?room=spherical-harmonic"
+    },
+    {
+      "id": "lissajous-3d",
+      "href": "https://nestgate.io/play?room=lissajous-3d",
+      "through": "/play?room=lissajous-3d"
+    },
+    {
+      "id": "kolakoski",
+      "href": "https://nestgate.io/play?room=kolakoski",
+      "through": "/play?room=kolakoski"
+    },
+    {
+      "id": "beatty",
+      "href": "https://nestgate.io/play?room=beatty",
+      "through": "/play?room=beatty"
+    },
+    {
+      "id": "wythoff",
+      "href": "https://nestgate.io/play?room=wythoff",
+      "through": "/play?room=wythoff"
+    },
+    {
+      "id": "minkowski-qm",
+      "href": "https://nestgate.io/play?room=minkowski-qm",
+      "through": "/play?room=minkowski-qm"
+    },
+    {
+      "id": "ruler-function",
+      "href": "https://nestgate.io/play?room=ruler-function",
+      "through": "/play?room=ruler-function"
+    },
+    {
+      "id": "moser-debruijn",
+      "href": "https://nestgate.io/play?room=moser-debruijn",
+      "through": "/play?room=moser-debruijn"
+    },
+    {
+      "id": "mertens",
+      "href": "https://nestgate.io/play?room=mertens",
+      "through": "/play?room=mertens"
+    },
+    {
+      "id": "liouville",
+      "href": "https://nestgate.io/play?room=liouville",
+      "through": "/play?room=liouville"
+    },
+    {
+      "id": "euler-totient",
+      "href": "https://nestgate.io/play?room=euler-totient",
+      "through": "/play?room=euler-totient"
+    },
+    {
+      "id": "partition",
+      "href": "https://nestgate.io/play?room=partition",
+      "through": "/play?room=partition"
+    },
+    {
+      "id": "paperfold",
+      "href": "https://nestgate.io/play?room=paperfold",
+      "through": "/play?room=paperfold"
+    },
+    {
+      "id": "sylvester",
+      "href": "https://nestgate.io/play?room=sylvester",
+      "through": "/play?room=sylvester"
+    },
+    {
+      "id": "poisson",
+      "href": "https://nestgate.io/play?room=poisson",
+      "through": "/play?room=poisson"
+    },
+    {
+      "id": "brownian",
+      "href": "https://nestgate.io/play?room=brownian",
+      "through": "/play?room=brownian"
+    },
+    {
+      "id": "birthday",
+      "href": "https://nestgate.io/play?room=birthday",
+      "through": "/play?room=birthday"
+    },
+    {
+      "id": "coupon",
+      "href": "https://nestgate.io/play?room=coupon",
+      "through": "/play?room=coupon"
+    },
+    {
+      "id": "zipf",
+      "href": "https://nestgate.io/play?room=zipf",
+      "through": "/play?room=zipf"
+    },
+    {
+      "id": "gamblers-ruin",
+      "href": "https://nestgate.io/play?room=gamblers-ruin",
+      "through": "/play?room=gamblers-ruin"
+    },
+    {
+      "id": "harmonic-series",
+      "href": "https://nestgate.io/play?room=harmonic-series",
+      "through": "/play?room=harmonic-series"
+    },
+    {
+      "id": "basel",
+      "href": "https://nestgate.io/play?room=basel",
+      "through": "/play?room=basel"
+    },
+    {
+      "id": "stirling",
+      "href": "https://nestgate.io/play?room=stirling",
+      "through": "/play?room=stirling"
+    },
+    {
+      "id": "benford",
+      "href": "https://nestgate.io/play?room=benford",
+      "through": "/play?room=benford"
+    },
+    {
+      "id": "central-limit",
+      "href": "https://nestgate.io/play?room=central-limit",
+      "through": "/play?room=central-limit"
+    },
+    {
+      "id": "wallis",
+      "href": "https://nestgate.io/play?room=wallis",
+      "through": "/play?room=wallis"
+    },
+    {
+      "id": "superellipse",
+      "href": "https://nestgate.io/play?room=superellipse",
+      "through": "/play?room=superellipse"
+    },
+    {
+      "id": "cochleoid",
+      "href": "https://nestgate.io/play?room=cochleoid",
+      "through": "/play?room=cochleoid"
+    },
+    {
+      "id": "serpentine",
+      "href": "https://nestgate.io/play?room=serpentine",
+      "through": "/play?room=serpentine"
+    },
+    {
+      "id": "bifolium",
+      "href": "https://nestgate.io/play?room=bifolium",
+      "through": "/play?room=bifolium"
+    },
+    {
+      "id": "butterfly-curve",
+      "href": "https://nestgate.io/play?room=butterfly-curve",
+      "through": "/play?room=butterfly-curve"
+    },
+    {
+      "id": "piriform",
+      "href": "https://nestgate.io/play?room=piriform",
+      "through": "/play?room=piriform"
+    },
+    {
+      "id": "simple-pendulum",
+      "href": "https://nestgate.io/play?room=simple-pendulum",
+      "through": "/play?room=simple-pendulum"
+    },
+    {
+      "id": "blackbody",
+      "href": "https://nestgate.io/play?room=blackbody",
+      "through": "/play?room=blackbody"
+    },
+    {
+      "id": "kepler-laws",
+      "href": "https://nestgate.io/play?room=kepler-laws",
+      "through": "/play?room=kepler-laws"
+    },
+    {
+      "id": "escape-velocity",
+      "href": "https://nestgate.io/play?room=escape-velocity",
+      "through": "/play?room=escape-velocity"
+    },
+    {
+      "id": "coupled-osc",
+      "href": "https://nestgate.io/play?room=coupled-osc",
+      "through": "/play?room=coupled-osc"
+    },
+    {
+      "id": "snell-prism",
+      "href": "https://nestgate.io/play?room=snell-prism",
+      "through": "/play?room=snell-prism"
+    },
+    {
+      "id": "lucky-numbers",
+      "href": "https://nestgate.io/play?room=lucky-numbers",
+      "through": "/play?room=lucky-numbers"
+    },
+    {
+      "id": "gaussian-primes",
+      "href": "https://nestgate.io/play?room=gaussian-primes",
+      "through": "/play?room=gaussian-primes"
+    },
+    {
+      "id": "quadratic-residues",
+      "href": "https://nestgate.io/play?room=quadratic-residues",
+      "through": "/play?room=quadratic-residues"
+    },
+    {
+      "id": "zeckendorf",
+      "href": "https://nestgate.io/play?room=zeckendorf",
+      "through": "/play?room=zeckendorf"
+    },
+    {
+      "id": "egyptian-frac",
+      "href": "https://nestgate.io/play?room=egyptian-frac",
+      "through": "/play?room=egyptian-frac"
+    },
+    {
+      "id": "pell-path",
+      "href": "https://nestgate.io/play?room=pell-path",
+      "through": "/play?room=pell-path"
+    },
+    {
+      "id": "shannon-entropy",
+      "href": "https://nestgate.io/play?room=shannon-entropy",
+      "through": "/play?room=shannon-entropy"
+    },
+    {
+      "id": "bayes-update",
+      "href": "https://nestgate.io/play?room=bayes-update",
+      "through": "/play?room=bayes-update"
+    },
+    {
+      "id": "erdos-renyi",
+      "href": "https://nestgate.io/play?room=erdos-renyi",
+      "through": "/play?room=erdos-renyi"
+    },
+    {
+      "id": "markov-chain",
+      "href": "https://nestgate.io/play?room=markov-chain",
+      "through": "/play?room=markov-chain"
+    },
+    {
+      "id": "huffman-tree",
+      "href": "https://nestgate.io/play?room=huffman-tree",
+      "through": "/play?room=huffman-tree"
+    },
+    {
+      "id": "mutual-info",
+      "href": "https://nestgate.io/play?room=mutual-info",
+      "through": "/play?room=mutual-info"
+    },
+    {
+      "id": "klein-bottle",
+      "href": "https://nestgate.io/play?room=klein-bottle",
+      "through": "/play?room=klein-bottle"
+    },
+    {
+      "id": "cross-cap",
+      "href": "https://nestgate.io/play?room=cross-cap",
+      "through": "/play?room=cross-cap"
+    },
+    {
+      "id": "boy-surface",
+      "href": "https://nestgate.io/play?room=boy-surface",
+      "through": "/play?room=boy-surface"
+    },
+    {
+      "id": "solid-torus",
+      "href": "https://nestgate.io/play?room=solid-torus",
+      "through": "/play?room=solid-torus"
+    },
+    {
+      "id": "hopf-link",
+      "href": "https://nestgate.io/play?room=hopf-link",
+      "through": "/play?room=hopf-link"
+    },
+    {
+      "id": "unknot",
+      "href": "https://nestgate.io/play?room=unknot",
+      "through": "/play?room=unknot"
+    },
+    {
+      "id": "gamma-func",
+      "href": "https://nestgate.io/play?room=gamma-func",
+      "through": "/play?room=gamma-func"
+    },
+    {
+      "id": "error-function",
+      "href": "https://nestgate.io/play?room=error-function",
+      "through": "/play?room=error-function"
+    },
+    {
+      "id": "fresnel-int",
+      "href": "https://nestgate.io/play?room=fresnel-int",
+      "through": "/play?room=fresnel-int"
+    },
+    {
+      "id": "lambert-w",
+      "href": "https://nestgate.io/play?room=lambert-w",
+      "through": "/play?room=lambert-w"
+    },
+    {
+      "id": "sinc-interp",
+      "href": "https://nestgate.io/play?room=sinc-interp",
+      "through": "/play?room=sinc-interp"
+    },
+    {
+      "id": "dirichlet-eta",
+      "href": "https://nestgate.io/play?room=dirichlet-eta",
+      "through": "/play?room=dirichlet-eta"
+    },
+    {
+      "id": "agm-mean",
+      "href": "https://nestgate.io/play?room=agm-mean",
+      "through": "/play?room=agm-mean"
+    },
+    {
+      "id": "twin-primes",
+      "href": "https://nestgate.io/play?room=twin-primes",
+      "through": "/play?room=twin-primes"
+    },
+    {
+      "id": "perfect-num",
+      "href": "https://nestgate.io/play?room=perfect-num",
+      "through": "/play?room=perfect-num"
+    },
+    {
+      "id": "napoleon",
+      "href": "https://nestgate.io/play?room=napoleon",
+      "through": "/play?room=napoleon"
+    },
+    {
+      "id": "smith-chart",
+      "href": "https://nestgate.io/play?room=smith-chart",
+      "through": "/play?room=smith-chart"
+    },
+    {
+      "id": "riemann-sphere",
+      "href": "https://nestgate.io/play?room=riemann-sphere",
+      "through": "/play?room=riemann-sphere"
+    },
+    {
+      "id": "bloch-sphere",
+      "href": "https://nestgate.io/play?room=bloch-sphere",
+      "through": "/play?room=bloch-sphere"
+    },
+    {
+      "id": "route-lab",
+      "href": "https://nestgate.io/play?room=route-lab",
+      "through": "/play?room=route-lab"
+    },
+    {
+      "id": "tetractys",
+      "href": "https://nestgate.io/play?room=tetractys",
+      "through": "/play?room=tetractys"
+    }
+  ]
+}
