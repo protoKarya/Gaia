@@ -1,0 +1,9 @@
+{
+  "stamp": "2026-12-07T15:35:00Z",
+  "node": "eastGate",
+  "tip": "4664e6c41",
+  "mode": "path-checkout from github tip into /opt/Gaia",
+  "files": ["runtime/dromedary.vps.toml", "IDE/bin/ollama-host-shim.py", "data/gut/willis-ollama-edge-inject-2026-12-07.json", "wateringHole/handoffs/LAYERED_AI_*"],
+  "forgejo_branch": "northgate/redox-living-mesh-2026-11-29 @ 4664e6c41",
+  "ok": true
+}
