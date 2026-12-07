@@ -144,12 +144,14 @@
       "/data/gut/head-totality.json",
       "/api/rooms"
     ],
+    "dirt_catalog": "/data/gut/dirt-catalog.json",
     "next": [
       "PLAY sort+=vitruvian · family→zone from this SoT",
       "HUD default #vitruvian as site index (not another face)",
       "chrome-wire trefoil dive by zone",
       "land/primals epitope aperture reads zone as subdomain intent",
-      "CANS credit: dwell/hot-swap increments assembly score per zone"
+      "CANS credit: dwell/hot-swap increments assembly score per zone",
+      "dirt seats redox into class homes using dirt-catalog sort"
     ]
   },
   "stamp": "2026-12-07"

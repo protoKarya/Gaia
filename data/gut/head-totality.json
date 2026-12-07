@@ -61,6 +61,11 @@
     "gut": "/data/gut/vitruvian-site-sort.json",
     "law": "zones index the mesh · Numinous lines + CANS nodes under task credit · no fourth HEAD face"
   },
+  "dirt_catalog": {
+    "gut": "/data/gut/dirt-catalog.json",
+    "index": "wateringHole/fossils/DIRT_CATALOG_2026-12-07.md",
+    "law": "ALL dirt catalogued · class→Vitruvian zone→path · rollups for noisy trees"
+  },
   "credit": {
     "numinous": "https://github.com/blisspixel/numinous",
     "cans": "Michael James McCulloch · CANS · S/H/R topology under task credit"
