@@ -1,0 +1,125 @@
+{
+  "organ": "model-weight-budget",
+  "ts": "2026-12-07T07:49:32-05:00",
+  "law": "N: holds weights \u00b7 C: gate OS \u00b7 budget=20% of N \u00b7 dogfood local \u2192 inject biomegate winners \u2192 dedup/drop low performers",
+  "N_total_TB": 3.64,
+  "budget_pct": 20,
+  "budget_GB": 745.5,
+  "ollama_used_GB": 70.4,
+  "headroom_GB": 675.1,
+  "store": "N:\\ollama\\models",
+  "OLLAMA_MODELS": "N:\\ollama\\models",
+  "M_ollama": "renamed M:\\ollama.MOVED-TO-N-2026-12-07 \u2014 delete after green",
+  "pipeline": [
+    "1 OSINT profile hobbyist stack",
+    "2 Pull onto N: within budget",
+    "3 Dogfood on 5090 (Cline/GaiaIDE)",
+    "4 Inject winners \u2192 biomegate 3090",
+    "5 Dedup / rm low performers on forge+coliseum"
+  ],
+  "hobbyist_queue": [
+    {
+      "tag": "qwen3.8:27b",
+      "role": "Cline #1 all-round agentic",
+      "approx_GB": 18,
+      "vram_GB": 23
+    },
+    {
+      "tag": "laguna-xs:2.1",
+      "role": "Cline long sessions / fast",
+      "approx_GB": 20,
+      "vram_GB": 24
+    },
+    {
+      "tag": "devstral-small-2",
+      "role": "Cline multi-file explore",
+      "approx_GB": 15,
+      "vram_GB": 21
+    },
+    {
+      "tag": "qwen3.6:35b",
+      "role": "Cline speed MoE (35B-A3B)",
+      "approx_GB": 24,
+      "vram_GB": 26
+    },
+    {
+      "tag": "gpt-oss:20b",
+      "role": "Cline 16-24GB tier",
+      "approx_GB": 14,
+      "vram_GB": 16
+    },
+    {
+      "tag": "ornith-1.5:35b",
+      "role": "fast MoE agent (hobbyist)",
+      "approx_GB": 23,
+      "vram_GB": 24
+    },
+    {
+      "tag": "qwen3-coder",
+      "role": "MoE coder 30b class",
+      "approx_GB": 19,
+      "vram_GB": 25
+    },
+    {
+      "tag": "qwen2.5-coder:14b",
+      "role": "mid agent / Continue FIM buddy",
+      "approx_GB": 9,
+      "vram_GB": 12
+    },
+    {
+      "tag": "qwen2.5-coder:32b",
+      "role": "heavy coder dogfood 5090",
+      "approx_GB": 20,
+      "vram_GB": 28
+    },
+    {
+      "tag": "codestral:22b",
+      "role": "FIM specialist",
+      "approx_GB": 13,
+      "vram_GB": 16
+    },
+    {
+      "tag": "flint:40b",
+      "role": "24GB alt dense",
+      "approx_GB": 24,
+      "vram_GB": 24
+    },
+    {
+      "tag": "deepseek-coder-v2:16b",
+      "role": "parity / legacy compare",
+      "approx_GB": 9,
+      "vram_GB": 12
+    },
+    {
+      "tag": "nomic-embed-text",
+      "role": "embed",
+      "approx_GB": 0.3,
+      "vram_GB": 1
+    }
+  ],
+  "biomegate_inject_later": [
+    "winners only after local dogfood"
+  ],
+  "dedup_later": [
+    "drop :latest dupes",
+    "drop weak tissues that lose to new stack"
+  ],
+  "osint_source": [
+    "cline.bot local models",
+    "contenox best ollama coding 2026-12-04",
+    "ollama library ornith"
+  ],
+  "skip_until_64GB": [
+    "qwen3-coder-next (~52GB / ~56GB VRAM)"
+  ],
+  "M_scan": {
+    "ollama": "renamed aside",
+    "gguf_safetensors_found": 0,
+    "note": "ARCHIVE/mokke are rust/git artifacts not weights"
+  },
+  "dedup_candidates_after_dogfood": [
+    "gaia-tissue-*:2026-11-13 losers vs new stack",
+    "qwen3:8b if 27b wins daily",
+    ":latest aliases that shadow dated tissues"
+  ]
+}

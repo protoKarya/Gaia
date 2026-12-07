@@ -1,0 +1,18 @@
+﻿{
+    "id":  "A07-r34-cat-lingerie",
+    "note":  "R34 anthro cat lingerie",
+    "seed":  1782993137,
+    "preset":  "libre-raw",
+    "strength":  0.5,
+    "detail":  "photo-real",
+    "sampler":  "DPM++ 2M",
+    "scheduler":  "Karras",
+    "steps":  30,
+    "cfg":  5.5,
+    "w":  768,
+    "h":  1152,
+    "seconds":  3.9,
+    "prompt":  "photorealistic NSFW Rule34 anthropomorphic cat, black fur, pink inner ears, sheer lace lingerie on furred body, sitting on couch, breasts under fur fluff, seductive expression, detailed muzzle, adult explicit furry, soft lamp light, correct anthro anatomy",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\anthro-20261204-211644\\A07-r34-cat-lingerie.png",
+    "lane":  "anthro-r34-furry"
+}

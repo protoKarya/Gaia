@@ -1,0 +1,114 @@
+﻿{
+    "ok":  true,
+    "organ":  "gaian-cursor-roll",
+    "ts":  "2026-12-05T06:51:33.0095569-05:00",
+    "law":  "Cursor shell · Gaia brains · LOCAL mouths · cloud = guest",
+    "seats":  {
+                  "i0_metal":  {
+                                   "url":  "http://127.0.0.1:3142",
+                                   "alive":  false,
+                                   "alt_3141":  true
+                               },
+                  "i2_hud":  {
+                                 "alive":  true,
+                                 "url":  "http://127.0.0.1:8795/senses"
+                             },
+                  "i1_cursor":  {
+                                    "role":  "Gaian Cursor shell",
+                                    "wire":  "openAIBaseUrl→11434/v1"
+                                }
+              },
+    "mouths":  {
+                   "comfy":  {
+                                 "url":  "http://127.0.0.1:8188/system_stats",
+                                 "alive":  false,
+                                 "err":  "Unable to connect to the remote server",
+                                 "ms":  2021
+                             },
+                   "ide_3142":  {
+                                    "url":  "http://127.0.0.1:3142/",
+                                    "alive":  false,
+                                    "err":  "Unable to connect to the remote server",
+                                    "ms":  2015
+                                },
+                   "ide_3141":  {
+                                    "status":  200,
+                                    "url":  "http://127.0.0.1:3141/",
+                                    "alive":  true,
+                                    "ms":  13
+                                },
+                   "hud_desks":  {
+                                     "status":  200,
+                                     "url":  "http://127.0.0.1:8795/api/desks",
+                                     "alive":  true,
+                                     "ms":  97
+                                 },
+                   "hud_tissue":  {
+                                      "status":  200,
+                                      "url":  "http://127.0.0.1:8795/api/tissue",
+                                      "alive":  true,
+                                      "ms":  8
+                                  },
+                   "forge":  {
+                                 "status":  200,
+                                 "url":  "http://127.0.0.1:7860/",
+                                 "alive":  true,
+                                 "ms":  2001
+                             },
+                   "ollama_tags":  {
+                                       "status":  200,
+                                       "url":  "http://127.0.0.1:11434/api/tags",
+                                       "alive":  true,
+                                       "ms":  38
+                                   },
+                   "hud_localai":  {
+                                       "status":  200,
+                                       "url":  "http://127.0.0.1:8795/api/local-ai",
+                                       "alive":  true,
+                                       "ms":  14235
+                                   },
+                   "ollama_v1":  {
+                                     "status":  200,
+                                     "url":  "http://127.0.0.1:11434/v1/models",
+                                     "alive":  true,
+                                     "ms":  22
+                                 },
+                   "hud_senses":  {
+                                      "status":  200,
+                                      "url":  "http://127.0.0.1:8795/senses",
+                                      "alive":  true,
+                                      "ms":  7
+                                  }
+               },
+    "smokes":  [
+                   {
+                       "chat":  true,
+                       "model":  "gaia-tissue-code:2026-11-13",
+                       "text":  "\nGAIAN_CURSOR_LOCAL"
+                   }
+               ],
+    "cursor":  {
+                   "db_bak":  "C:\\Users\\mokke\\AppData\\Roaming\\Cursor\\User\\globalStorage\\state.vscdb.gaian-roll-20261205-065153.bak",
+                   "wire":  "",
+                   "settings":  "C:\\Users\\mokke\\AppData\\Roaming\\Cursor\\User\\settings.json"
+               },
+    "tissue":  [
+                   "gaia-tissue-code:2026-11-13",
+                   "gaia-tissue-cortex:2026-11-13",
+                   "gaia-tissue-dream:2026-11-13",
+                   "gaia-tissue-fast:2026-11-13",
+                   "gaia-tissue-forge:2026-11-13",
+                   "gaia-tissue-general:2026-11-13",
+                   "gaia-tissue-gut:2026-11-13",
+                   "gaia-tissue-hands:2026-11-16",
+                   "gaia-tissue-heart:2026-11-13",
+                   "gaia-tissue-math:2026-11-13",
+                   "gaia-tissue-oracle:2026-11-13",
+                   "gaia-tissue-reason:2026-11-13",
+                   "gaia-tissue-triage:2026-11-13"
+               ],
+    "tissue_n":  13,
+    "footprint":  "gaian-cursor-footprint",
+    "ready":  true,
+    "preferred":  "gaia-tissue-code:2026-11-13"
+}

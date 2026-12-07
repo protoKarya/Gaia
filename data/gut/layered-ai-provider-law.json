@@ -1,0 +1,26 @@
+{
+  "ts": "2026-12-07T08:22:58-05:00",
+  "organ": "layered-ai-provider-law",
+  "law": "biomegate COLISEUM = AI provider for local/LAN/WAN/mesh; chair dogfoods; Willis+CF+Laravel owned membrane; names not IPs",
+  "layers": {
+    "L0": "http://ollama.gaia:11434/v1",
+    "L1": "http://atomic.gaia:7780/v1",
+    "L2": "http://coliseum.gaia:11434/v1",
+    "L3": "https://ai.primals.eco/v1"
+  },
+  "status": {
+    "L0": "live",
+    "L1": "live",
+    "L2": "live",
+    "L3": "html-face-only"
+  },
+  "campus": "MSU laptop drinks L3 \u2192 biomegate",
+  "mesh": "numinous rooms drink L3 same as campus",
+  "owned": [
+    "CF zones",
+    "Willis VPS",
+    "Laravel/outerMembrane",
+    "dromedary",
+    "biomegate"
+  ]
+}

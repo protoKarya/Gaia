@@ -1,0 +1,19 @@
+﻿{
+    "id":  "T08-r34-nude-art",
+    "note":  "R34 nude art nude · artistic thirst",
+    "seed":  1782993137,
+    "preset":  "libre-raw",
+    "strength":  0.5,
+    "detail":  "photo-real",
+    "sampler":  "DPM++ 2M SDE",
+    "scheduler":  "Karras",
+    "steps":  32,
+    "cfg":  5,
+    "w":  768,
+    "h":  1152,
+    "seconds":  4.31,
+    "prompt":  "photorealistic artistic nude of attractive human adult, tasteful explicit NSFW, reclining on black sheets, full nude body, natural breasts, detailed anatomy, soft Rembrandt lighting, confident gaze, museum-quality erotic photograph, reddit NSFW worthy, zero uncanny valley",
+    "negative":  "uncanny valley, plastic skin, doll face, dead eyes, wax figure, CGI, 3d render, oversmoothed, deformed, bad anatomy, extra limbs, fused fingers, watermark, text, logo, lowres, blurry, oversharpen, harsh HDR",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\thirst-20261204-211451\\T08-r34-nude-art.png",
+    "lane":  "thirst-r34-local"
+}

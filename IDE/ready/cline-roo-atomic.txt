@@ -1,5 +1,36 @@
-﻿# Cline / Roo · point at Tower ATOMIC (in extension settings UI)
+# GaiaIDE · Cline · hostname mouths (not raw IPs)
+
+IPs don't travel to other gates. Use names.
+
+## Preferred — THIS chair (5090 forge)
 API Provider: OpenAI Compatible
-Base URL: http://127.0.0.1:7780/v1
+Base URL: http://ollama.gaia:11434/v1
 API Key: ollama
-Model: gaia-tissue-code:2026-12-05
+Model: qwen3.8:27b
+Context: 32k–64k · Compact Prompt ON · Act mode
+
+Aliases that also hit loopback Ollama:
+  http://ai.gaia:11434/v1
+  http://gaia.home:11434/v1   (if hosts resolve)
+
+## Fleet / ATOMIC (auto-picks forge, falls back to heart)
+Base URL: http://atomic.gaia:7780/v1
+Model: qwen3.8:27b   OR   gaia-tissue-code:2026-12-07
+
+## Heart backup (3090 coliseum — always-on LAN)
+Base URL: http://coliseum.gaia:11434/v1
+Model: whatever is injected there (not qwen3.8 yet)
+
+## WAN / campus / mesh (MSU laptop, numinous rooms) — TARGET
+Base URL: https://ai.primals.eco/v1
+→ CF → Willis/Laravel (owned) → biomegate COLISEUM
+(today still HTML — tip only after /v1/models returns JSON)
+
+## nestgate.io
+Nest/genome API — not the LLM mouth.
+LLM names: ollama.gaia (L0) · atomic.gaia (L1) · coliseum.gaia (L2) · ai.primals.eco (L3)
+
+Law: biomegate = AI provider for LAN + WAN + mesh sites. Chair dogfoods. Names not IPs.
+See wateringHole/handoffs/LAYERED_AI_PROVIDER_BIOMEGATE_LAW_2026-12-07.md
+
+Do NOT use MCP squirrel as the chat provider.

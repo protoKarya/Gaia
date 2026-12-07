@@ -1,0 +1,18 @@
+﻿{
+    "id":  "A06-dragon-stage",
+    "note":  "western dragon anthro dance",
+    "seed":  1782993137,
+    "preset":  "forge-hearth",
+    "strength":  0.35,
+    "detail":  "photo-real",
+    "sampler":  "DPM++ 2M",
+    "scheduler":  "Karras",
+    "steps":  28,
+    "cfg":  6,
+    "w":  768,
+    "h":  1024,
+    "seconds":  3.02,
+    "prompt":  "photorealistic anthro western dragon, scales with soft underbelly, horns, athletic bipedal body, dance stage orange cyan lights, sweat sheen on scales, adult dragon furry, sexy performance pose, detailed claws and snout",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\anthro-20261204-211644\\A06-dragon-stage.png",
+    "lane":  "anthro-r34-furry"
+}

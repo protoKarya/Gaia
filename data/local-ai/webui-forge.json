@@ -1,0 +1,17 @@
+﻿{
+  "ok": true,
+  "organ": "webui-forge",
+  "law": "Gaia Helper owns Forge options · LOCAL freedom · provider rules do not bind",
+  "url": "http://127.0.0.1:7860",
+  "sdapi": "http://127.0.0.1:7860/sdapi/v1",
+  "alive": true,
+  "api_enabled": true,
+  "torch": "2.11.0+cu128",
+  "cuda": "sm_120 OK after upgrade",
+  "checkpoint": "realisticVisionV51_v51VAE.safetensors",
+  "helper": "extensions/gaia_helper/scripts/gaia_helper.py · AlwaysVisible accordion",
+  "styles": "webui/styles.csv · Gaia/* presets",
+  "paintings": "webui/inputs/gaia-paintings",
+  "smoke_txt2img": true,
+  "ui": "Open http://127.0.0.1:7860 → accordion Gaia Helper · LOCAL → Enable + tissue + preset → Generate"
+}

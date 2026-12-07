@@ -1,0 +1,13 @@
+{
+  "ts": "2026-12-07T08:00:06-05:00",
+  "account": "ecoPrimal",
+  "token_name": "gAIa",
+  "permission": "write",
+  "hf_home": "N:\\huggingface",
+  "env": [
+    "HF_TOKEN",
+    "HUGGING_FACE_HUB_TOKEN"
+  ],
+  "store": "personal portal-keys.json + huggingface-token.txt (NOT repo)",
+  "use": "gated GGUF / snapshot_download onto N: within 745GB budget"
+}

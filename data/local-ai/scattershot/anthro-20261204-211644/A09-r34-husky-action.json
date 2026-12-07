@@ -1,0 +1,18 @@
+﻿{
+    "id":  "A09-r34-husky-action",
+    "note":  "R34 husky action pose",
+    "seed":  1782993137,
+    "preset":  "libre-raw",
+    "strength":  0.55,
+    "detail":  "photo-real",
+    "sampler":  "DDIM CFG++",
+    "scheduler":  "Align Your Steps",
+    "steps":  28,
+    "cfg":  6,
+    "w":  768,
+    "h":  1024,
+    "seconds":  3.06,
+    "prompt":  "photorealistic explicit NSFW Rule34 anthro husky, blue eyes, thick fur, on knees on bed, lingerie pulled aside, aroused expression, detailed paws and tongue, adult furry, warm tungsten light, thirsty",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\anthro-20261204-211644\\A09-r34-husky-action.png",
+    "lane":  "anthro-r34-furry"
+}

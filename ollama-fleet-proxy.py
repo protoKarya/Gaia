@@ -201,19 +201,52 @@ def _heart_url():
     return g["url"] if g else "http://192.168.4.114:11434"
 
 
+# Soft aliases when clients ask for a tag that only exists on a flaky overwatch gate.
+MODEL_ALIASES = {
+    "qwen2.5:7b": "qwen2.5:7b-instruct",
+    "qwen2.5:latest": "qwen2.5:7b-instruct",
+    # Cline/UI truncates date tags
+    "gaia-tissue-code:2026-12-0": "gaia-tissue-code:2026-12-07",
+    "gaia-tissue-code:2026-12": "gaia-tissue-code:2026-12-07",
+}
+
+# Cline Act mode always sends tools. Older tissues (FROM qwen2.5-coder) → Ollama 400.
+TOOLS_CAPABLE_DEFAULT = "qwen3.8:27b"
+
+
+def _rewrite_model(model_name: str) -> str:
+    return MODEL_ALIASES.get(model_name, model_name)
+
+
+def _rewrite_for_tools(model_name: str, data: dict) -> str:
+    """If client asks for tools on a non-tools tissue, swap to the local agent king."""
+    if not isinstance(data, dict):
+        return model_name
+    if not data.get("tools"):
+        return model_name
+    m = (model_name or "").lower()
+    if m.startswith("gaia-tissue-") or m in ("", "default"):
+        return TOOLS_CAPABLE_DEFAULT
+    return model_name
+
+
 def pick_gate(model_name):
-    """Pick best gate for a model — lowest priority number wins (heart = 0)."""
+    """Pick best gate — lowest priority among alive owners (5090 forge p0 > 3090 heart p1)."""
+    model_name = _rewrite_model(model_name)
     with LOCK:
-        gates = MODEL_MAP.get(model_name, [])
+        gates = list(MODEL_MAP.get(model_name, []))
         roster = dict(GATES)
     if not gates:
         base = model_name.split(":")[0]
         with LOCK:
             for m, gs in MODEL_MAP.items():
-                if m.startswith(base):
-                    gates = gs
+                if m == model_name or m.startswith(base + ":"):
+                    gates = list(gs)
                     break
     if not gates:
+        # Prefer awake forge loopback, else heart
+        if roster.get("polarisLocal") and GATE_STATUS.get("polarisLocal", {}).get("alive"):
+            return roster["polarisLocal"]["url"]
         return _heart_url()
     gates_sorted = sorted(gates, key=lambda g: roster.get(g, {}).get("priority", 99))
     return roster[gates_sorted[0]]["url"]
@@ -372,15 +405,28 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
                 self._json({"error": str(e)}, 500)
             return
 
-        # Parse model from body
-        model = "qwen2.5:7b"  # default
+        # Parse model from body — default to coliseum coding tissue (not eastGate-only tags)
+        model = "gaia-tissue-code:2026-12-07"
         stream = False
+        data = {}
         try:
-            data = json.loads(body)
-            model = data.get("model", model)
-            stream = data.get("stream", False)
-        except:
+            data = json.loads(body) if body else {}
+            model = data.get("model", model) or model
+            stream = bool(data.get("stream", False))
+        except Exception:
             pass
+
+        # Rewrite aliases in-body so fallback + upstream see a heart-resident tag
+        rewritten = _rewrite_model(model)
+        tools_rewritten = _rewrite_for_tools(rewritten, data if isinstance(data, dict) else {})
+        if tools_rewritten != rewritten:
+            print(f"[tools] {rewritten} +tools -> {tools_rewritten}", flush=True)
+            rewritten = tools_rewritten
+        if rewritten != model and isinstance(data, dict):
+            data["model"] = rewritten
+            body = json.dumps(data).encode()
+            print(f"[alias] {model} -> {rewritten}", flush=True)
+            model = rewritten
 
         target = pick_gate(model)
         gate_name = next((gid for gid, g in GATES.items() if g["url"] == target), "unknown")
@@ -423,9 +469,20 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
             print(f"[error] {gate_name} failed for {model}: {e}", flush=True)
             heart = _heart_url()
             if target != heart:
-                print(f"[fallback] retrying {model} on HEART {heart}", flush=True)
+                # Force heart-resident coding tissue on OpenAI chat fallback
+                fb_model = model
+                if path.startswith("/v1/chat") and "gaia-tissue-code" not in (model or ""):
+                    fb_model = "gaia-tissue-code:2026-12-07"
+                fb_body = body
                 try:
-                    resp = proxy_request(heart, path, body)
+                    doc = json.loads(body.decode() if isinstance(body, (bytes, bytearray)) else (body or "{}"))
+                    doc["model"] = fb_model
+                    fb_body = json.dumps(doc).encode()
+                except Exception:
+                    pass
+                print(f"[fallback] retrying {fb_model} on HEART {heart}", flush=True)
+                try:
+                    resp = proxy_request(heart, path, fb_body)
                     result = resp.read()
                     self.send_response(200)
                     self.send_header("Content-Type", "application/json")
@@ -433,8 +490,8 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
                     self.end_headers()
                     self.wfile.write(result)
                     return
-                except Exception:
-                    pass
+                except Exception as e2:
+                    print(f"[fallback] HEART also failed: {e2}", flush=True)
             self._json({"error": f"fleet route failed: {e}"}, 502)
 
 
@@ -450,9 +507,11 @@ def main():
 ================================================
 """, flush=True)
 
-    # bind first — first scan runs in refresh loop so mesh downs don't delay listen
-    server = http.server.HTTPServer(("0.0.0.0", PORT), FleetHandler)
-    print(f"[fleet] listening on :{PORT} native={GATES_PATH}", flush=True)
+    # ThreadingHTTPServer — single-thread HTTPServer wedged /health whenever a
+    # chat/proxy call blocked (loca.lt + Cursor keep sockets open → CLOSE_WAIT).
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", PORT), FleetHandler)
+    server.daemon_threads = True
+    print(f"[fleet] listening on :{PORT} native={GATES_PATH} threaded=1", flush=True)
     t = threading.Thread(target=fleet_refresh_loop, daemon=True)
     t.start()
     server.serve_forever()

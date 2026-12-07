@@ -14,7 +14,12 @@
       "role": "π BODY · forge"
     },
     "home": {
-      "hosts": ["gaia", "gaia.home", "gaia.local", "GAIA"],
+      "hosts": [
+        "gaia",
+        "gaia.home",
+        "gaia.local",
+        "GAIA"
+      ],
       "loopback": "127.0.0.1",
       "fleet": "http://127.0.0.1:11435",
       "heart": "http://192.168.4.114:11434"
@@ -26,19 +31,21 @@
       "url": "http://192.168.4.114:11434",
       "gpu": "RTX 3090",
       "vram": 24,
-      "priority": 0,
-      "role": "HEART",
+      "priority": 1,
+      "role": "HEART·coliseum",
       "mesh": "lan",
-      "pi": "π.heart"
+      "pi": "π.heart",
+      "note": "always-on LAN mouth · backup when 5090 asleep"
     },
     "polarisLocal": {
       "url": "http://127.0.0.1:11434",
-      "gpu": "local",
+      "gpu": "RTX 5090",
       "vram": 32,
-      "priority": 1,
-      "role": "desk",
-      "mesh": "loopback→GAIA@HOME",
-      "pi": "π.null→o.69.0.96.O"
+      "priority": 0,
+      "role": "FORGE·chair",
+      "mesh": "loopback",
+      "pi": "π.null→o.69.0.96.O",
+      "note": "GaiaIDE on this metal uses 5090 first; biomegate 3090 is coliseum backup"
     },
     "eastGate": {
       "url": "http://192.168.4.248:11436",
@@ -57,7 +64,11 @@
       "role": "forge·pi.gaia",
       "mesh": "lan",
       "pi": "π.43.38.32",
-      "hosts": ["pi.gaia", "hud.gaia"]
+      "hosts": [
+        "pi.gaia",
+        "hud.gaia"
+      ],
+      "note": "same silicon as polarisLocal when on chair — prefer loopback"
     },
     "ironGate": {
       "url": "http://192.168.4.237:11434",
@@ -133,7 +144,10 @@
     "coding_agent_hud": "http://192.168.4.147:8795/api/coding-agent",
     "intraphase": "o.69.0.96.O · GAIA@HOME · local WAN",
     "pi_body": "pi.gaia → 192.168.4.147:11434",
-    "feet": { "left": 7780, "right": 80 },
+    "feet": {
+      "left": 7780,
+      "right": 80
+    },
     "nanowire": "Cursor Override ferry only — not a foot · NOT for gate-to-gate",
     "mesh_law": "Any gate: OLLAMA_HOST=0.0.0.0:11434 → POST /fleet/join · Continue → :7780/v1 on polaris"
   }

@@ -1,62 +1,47 @@
 {
   "ok": true,
   "organ": "self-provider",
-  "law": "HUD + Cursor AI backend = biomeGate HEART · fleet :11435 · cloud APIs = optional guests",
-  "identity": {
-    "who": "GAIA@HOME / o.69.0.96.O",
-    "role": "first-party inference for Kevin · Cursor · HUD · Forge · water",
-    "backend": "biomeGate",
-    "not": "OpenAI / Anthropic / vendor veil"
+  "ts": "2026-12-07T06:54:22-05:00",
+  "law": "biomegate = AI COLISEUM \u00b7 Polaris 5090 = forge \u00b7 eastGate = GUT warehouse \u00b7 chair thin \u00b7 cut Cursor cloud deps",
+  "coliseum": {
+    "host": "biomegate",
+    "ip": "192.168.4.114",
+    "openai": "http://192.168.4.114:11434/v1",
+    "native": "http://192.168.4.114:11434",
+    "hud": "http://192.168.4.114:8095",
+    "api_key": "ollama",
+    "preferred": "gaia-tissue-code:2026-12-07",
+    "also": [
+      "gaia-tissue-cortex:2026-12-07",
+      "gaia-tissue-reason:2026-12-07",
+      "gaia-tissue-heart:2026-12-05",
+      "qwen2.5-coder:14b"
+    ]
   },
-  "mouths": {
-    "text": {
-      "name": "biomeGate HEART via water fleet",
-      "backend": "biomeGate",
-      "base_url": "http://127.0.0.1:11435/v1",
-      "heart": "http://192.168.4.114:11434",
-      "heart_openai": "http://192.168.4.114:11434/v1",
-      "native": "http://192.168.4.114:11434",
-      "desk_fallback": "http://127.0.0.1:11434",
-      "api_key": "ollama",
-      "preferred": "gaia-tissue-code:2026-12-05",
-      "tag_law": "YYYY-MM-DD · never :latest",
-      "mix": [
-        "gaia-tissue-code:2026-12-05",
-        "gaia-tissue-heart:2026-12-05",
-        "gaia-tissue-cortex:2026-11-13",
-        "gaia-tissue-reason:2026-11-13"
-      ],
-      "cursor": {
-        "settings": {
-          "cursor.general.enableLocalModels": true,
-          "cursor.local.ollamaUrl": "http://192.168.4.114:11434",
-          "cursor.local.defaultModel": "gaia-tissue-code:2026-12-05",
-          "gaia.backend": "biomeGate",
-          "gaia.beatingHeart": "http://192.168.4.114:11434"
-        },
-        "models_ui": "Override → http://127.0.0.1:11435/v1 (or nanowire) · key ollama · gaia-tissue-code:2026-12-05"
-      }
-    },
-    "hud": {
-      "local_ai": "http://127.0.0.1:8795/api/local-ai",
-      "fleet": "http://127.0.0.1:8795/api/fleet",
-      "tissue": "http://127.0.0.1:8795/api/tissue",
-      "ai_backend": "biomeGate"
-    },
-    "pixels_forge": {
-      "url": "http://127.0.0.1:7860",
-      "role": "txt2img LOCAL"
-    },
-    "pixels_comfy": {
-      "url": "http://127.0.0.1:8188",
-      "role": "workflows · video"
-    }
+  "forge": {
+    "host": "polaris-chair",
+    "ip": "192.168.4.106",
+    "gpu": "RTX 5090",
+    "openai": "http://127.0.0.1:11434/v1",
+    "lan": "http://192.168.4.106:11434/v1",
+    "models": 14,
+    "role": "heavy sample / sync into coliseum \u00b7 note: WiFi .106 not map .147"
   },
-  "prove_local": [
-    "curl http://192.168.4.114:11434/api/tags",
-    "curl http://127.0.0.1:11435/v1/models",
-    "curl http://127.0.0.1:8795/api/local-ai",
-    "chat/completions with gaia-tissue-code:2026-12-05"
-  ],
-  "dogfood": true
+  "gut_brain": {
+    "host": "eastGate",
+    "ollama": "http://192.168.4.248:11436",
+    "role": "GUT warehouse \u00b7 tissue zoo to sample/inject \u00b7 not Cursor tip"
+  },
+  "cursor": {
+    "base_url": "http://192.168.4.114:11434/v1",
+    "api_key": "ollama",
+    "model": "gaia-tissue-code:2026-12-07",
+    "cut_cloud": true
+  },
+  "inject": {
+    "code": "DONE 14b",
+    "cortex": "DONE",
+    "reason": "DONE",
+    "forge": "queued deepseek 16b"
+  }
 }

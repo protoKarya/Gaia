@@ -1,0 +1,19 @@
+﻿{
+    "id":  "T04-wet-shower",
+    "note":  "wet skin thirst · soft R34 lean",
+    "seed":  1782993137,
+    "preset":  "water",
+    "strength":  0.4,
+    "detail":  "photo-real",
+    "sampler":  "DPM++ 2M SDE",
+    "scheduler":  "Karras",
+    "steps":  30,
+    "cfg":  5,
+    "w":  768,
+    "h":  1024,
+    "seconds":  3.36,
+    "prompt":  "photorealistic wet skin thirst trap, water droplets on collarbones and chest, steamy shower glass, towel low on hips, human face, relaxed jaw, looking over shoulder, soft steam lighting, sensual, NSFW-leaning but elegant, pores and microcontrast natural",
+    "negative":  "uncanny valley, plastic skin, doll face, dead eyes, wax figure, CGI, 3d render, oversmoothed, deformed, bad anatomy, extra limbs, fused fingers, watermark, text, logo, lowres, blurry, oversharpen, harsh HDR",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\thirst-20261204-211451\\T04-wet-shower.png",
+    "lane":  "thirst-r34-local"
+}
