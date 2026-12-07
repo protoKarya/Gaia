@@ -1,6 +1,6 @@
-/* numinous-play — human PLAY board · ALL catalog rooms LIVE · v6
+/* numinous-play — human PLAY board · ALL catalog rooms LIVE · v7
  * RNA law: static/rustscript/src/petals/numinous-play.ts · full canvas still protein until MEITOU port
- * v6: room nav = search + sort + cloud/list/table */
+ * v7: Vitruvian body sort · list/table/cloud · family→zone from gut SoT */
 "use strict";
 (() => {
   const NEST = "https://nestgate.io";
@@ -758,16 +758,34 @@
   }
 
   /** Persist nav chrome across hot-swaps. */
-  let NAV = { q: "", sort: "az", view: "list", starOnly: false };
+  let NAV = { q: "", sort: "body", view: "list", starOnly: false };
   try {
-    const raw = sessionStorage.getItem("numinous-nav-v1");
+    const raw = sessionStorage.getItem("numinous-nav-v2");
     if (raw) NAV = Object.assign(NAV, JSON.parse(raw));
   } catch (_) {}
 
+  /** Vitruvian zone map · SoT data/gut/vitruvian-site-sort.json */
+  let VIT = { zones: [], familyToZone: {}, zoneOrder: {}, zoneLabel: {} };
+
   function saveNav() {
     try {
-      sessionStorage.setItem("numinous-nav-v1", JSON.stringify(NAV));
+      sessionStorage.setItem("numinous-nav-v2", JSON.stringify(NAV));
     } catch (_) {}
+  }
+
+  function absorbVitruvius(data) {
+    const zones = (data && data.zones) || [];
+    const familyToZone = {};
+    const zoneOrder = {};
+    const zoneLabel = {};
+    zones.forEach((z, i) => {
+      zoneOrder[z.id] = typeof z.y === "number" ? z.y : i * 10;
+      zoneLabel[z.id] = z.label || z.id;
+      (z.numinous_families || []).forEach((f) => {
+        familyToZone[f] = z.id;
+      });
+    });
+    VIT = { zones, familyToZone, zoneOrder, zoneLabel };
   }
 
   function roomIdOf(r) {
@@ -794,15 +812,24 @@
     return "other";
   }
 
+  function roomZone(family) {
+    return VIT.familyToZone[family] || "torso";
+  }
+
   function normalizedRooms() {
     return (CATALOG.rooms || [])
       .map((r) => {
         const id = roomIdOf(r);
+        const family = roomFamily(id);
+        const zone = roomZone(family);
         return {
           id,
           raw: typeof r === "string" ? { id } : r || { id },
           star: SPECIALIZED.includes(id),
-          family: roomFamily(id)
+          family,
+          zone,
+          zoneLabel: VIT.zoneLabel[zone] || zone,
+          zoneY: VIT.zoneOrder[zone] != null ? VIT.zoneOrder[zone] : 50
         };
       })
       .filter((r) => r.id);
@@ -815,14 +842,23 @@
       .trim()
       .toLowerCase();
     if (q) {
-      rooms = rooms.filter((r) => r.id.includes(q) || r.family.includes(q));
+      rooms = rooms.filter(
+        (r) =>
+          r.id.includes(q) ||
+          r.family.includes(q) ||
+          r.zone.includes(q) ||
+          String(r.zoneLabel || "")
+            .toLowerCase()
+            .includes(q)
+      );
     }
     const cmp =
       {
         az: (a, b) => a.id.localeCompare(b.id),
         za: (a, b) => b.id.localeCompare(a.id),
         star: (a, b) => Number(b.star) - Number(a.star) || a.id.localeCompare(b.id),
-        family: (a, b) => a.family.localeCompare(b.family) || a.id.localeCompare(b.id)
+        family: (a, b) => a.family.localeCompare(b.family) || a.id.localeCompare(b.id),
+        body: (a, b) => a.zoneY - b.zoneY || a.family.localeCompare(b.family) || a.id.localeCompare(b.id)
       }[NAV.sort] || ((a, b) => a.id.localeCompare(b.id));
     rooms.sort(cmp);
     return rooms;
@@ -869,6 +905,7 @@
     sort.style.cssText =
       "background:#0b1220;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:6px 8px";
     [
+      ["body", "sort Vitruvian body"],
       ["az", "sort A→Z"],
       ["za", "sort Z→A"],
       ["star", "sort ★ first"],
@@ -921,6 +958,7 @@
     wrap.appendChild(grid);
 
     function groupKey(row) {
+      if (NAV.sort === "body") return row.zoneLabel || row.zone;
       if (NAV.sort === "family") return row.family;
       if (NAV.sort === "az" || NAV.sort === "za") return (row.id[0] || "#").toUpperCase();
       if (NAV.sort === "star") return row.star ? "LIVE★ specialized" : "LIVE universal";
@@ -945,7 +983,7 @@
           "width:100%;border-collapse:collapse;font:12px/1.35 ui-monospace,Consolas,monospace;color:#dbe4f0";
         table.innerHTML =
           "<thead><tr>" +
-          ["room", "kind", "family", "open"]
+          ["room", "kind", "family", "zone", "open"]
             .map(
               (h) =>
                 `<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #334155;color:#93a4bd;font-weight:600">${h}</th>`
@@ -959,7 +997,7 @@
           if (gk && gk !== last) {
             last = gk;
             const gr = document.createElement("tr");
-            gr.innerHTML = `<td colspan="4" style="padding:10px 8px 4px;color:#f2c85a;letter-spacing:0.04em">${gk}</td>`;
+            gr.innerHTML = `<td colspan="5" style="padding:10px 8px 4px;color:#f2c85a;letter-spacing:0.04em">${gk}</td>`;
             tb.appendChild(gr);
           }
           const tr = document.createElement("tr");
@@ -974,6 +1012,7 @@
           tr.innerHTML = `<td style="padding:5px 8px;border-bottom:1px solid #1e293b"><code>${row.id}</code></td>
             <td style="padding:5px 8px;border-bottom:1px solid #1e293b">${row.star ? "LIVE★" : "LIVE"}</td>
             <td style="padding:5px 8px;border-bottom:1px solid #1e293b">${row.family}</td>
+            <td style="padding:5px 8px;border-bottom:1px solid #1e293b">${row.zone}</td>
             <td style="padding:5px 8px;border-bottom:1px solid #1e293b"></td>`;
           tr.lastElementChild.appendChild(open);
           tb.appendChild(tr);
@@ -1005,7 +1044,7 @@
           a.style.cssText =
             "display:flex;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;border-radius:8px";
           a.setAttribute("data-chrome-preserve", "1");
-          a.innerHTML = `<span>${row.id}</span><span style="opacity:0.75">${row.star ? "LIVE★" : "LIVE"} · ${row.family}</span>`;
+          a.innerHTML = `<span>${row.id}</span><span style="opacity:0.75">${row.star ? "LIVE★" : "LIVE"} · ${row.family} · ${row.zone}</span>`;
           bindRoomOpen(a, row.id);
           grid.appendChild(a);
         });
@@ -1054,7 +1093,7 @@
     host.style.pointerEvents = "auto";
     const head = document.createElement("div");
     head.className = "sn-kv";
-    head.innerHTML = `<b>PLAY</b> · ${CATALOG.n || LIVE.length || 0} rooms · active <code>${room}</code> · <b>${LIVE.length} LIVE</b> (8★ specialized + universal) · nav list/table/sort · hot-swap · agent <code>/api/rooms</code>`;
+    head.innerHTML = `<b>PLAY</b> · ${CATALOG.n || LIVE.length || 0} rooms · active <code>${room}</code> · <b>${LIVE.length} LIVE</b> (8★ specialized + universal) · Vitruvian sort · hot-swap · agent <code>/api/rooms</code>`;
     host.appendChild(head);
     stage(host, CATALOG, room);
     paintRoomNav(host, room);
@@ -1070,12 +1109,21 @@
     window.addEventListener("popstate", () => {
       if (HOST) mount(HOST, CATALOG, qs("room") || FLAG);
     });
-    fetch("/api/rooms", {
+    const roomsP = fetch("/api/rooms", {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" }
+    }).then((r) => r.json());
+    const vitP = fetch("/data/gut/vitruvian-site-sort.json", {
       credentials: "same-origin",
       headers: { Accept: "application/json" }
     })
-      .then((r) => r.json())
-      .then((data) => mount(host, data || {}))
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    Promise.all([roomsP, vitP])
+      .then(([data, vit]) => {
+        if (vit) absorbVitruvius(vit);
+        mount(host, data || {});
+      })
       .catch(() => {
         host.innerHTML =
           "<p class='sn-kv'>PLAY catalog cold · /api/rooms · credit <a href='" +

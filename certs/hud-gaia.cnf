@@ -1,0 +1,19 @@
+[req]
+distinguished_name=req_distinguished_name
+x509_extensions=v3_req
+prompt=no
+[req_distinguished_name]
+CN=hud.gaia
+O=ecoPrimals
+OU=Gaia π-body
+[v3_req]
+keyUsage=digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=@alt
+[alt]
+DNS.1=hud.gaia
+DNS.2=pi.gaia
+DNS.3=northgate
+DNS.4=localhost
+IP.1=192.168.4.147
+IP.2=127.0.0.1

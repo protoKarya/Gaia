@@ -1,6 +1,6 @@
 /**
  * numinous-play — ALL catalog rooms LIVE · HEAD organ (RNA).
- * Protein: emitted/numinous-play.js (v6 universal LIVE + sort/list/table nav)
+ * Protein: emitted/numinous-play.js (v7 Vitruvian body sort + list/table/cloud)
  * Full canvas instruments remain in protein until MEITOU full-port wave.
  * This petal owns catalog law + specialized list + register surface.
  */
@@ -66,7 +66,7 @@ const api = {
   ensureProtein,
   boot,
   legacyGlobal: "GaiaNuminousPlayRna",
-  v: 6,
+  v: 7,
   layer: "HEAD" as const,
 };
 
