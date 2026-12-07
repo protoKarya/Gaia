@@ -2,12 +2,15 @@
 
 IPs don't travel to other gates. Use names.
 
-## Preferred — THIS chair (5090 forge)
+## Preferred — THIS chair (5090 forge) · OPTIMIZED 2026-12-07
 API Provider: OpenAI Compatible
-Base URL: http://ollama.gaia:11434/v1
+Base URL: http://127.0.0.1:11434/v1   (or ollama.gaia:11434/v1)
 API Key: ollama
-Model: qwen3.8:27b
-Context: 32k–64k · Compact Prompt ON · Act mode
+Act model:  qwen3.8:27b
+Plan model: gaia-tissue-code:2026-12-07
+Context: 65536 · Max Output Tokens: 8192 · Reasoning: Low
+Compact Prompt ON · Act mode · Start New Task after tip changes
+(Files written: %USERPROFILE%\.cline\data\globalState.json)
 
 Aliases that also hit loopback Ollama:
   http://ai.gaia:11434/v1
@@ -33,4 +36,12 @@ LLM names: ollama.gaia (L0) · atomic.gaia (L1) · coliseum.gaia (L2) · ai.prim
 Law: biomegate = AI provider for LAN + WAN + mesh sites. Chair dogfoods. Names not IPs.
 See wateringHole/handoffs/LAYERED_AI_PROVIDER_BIOMEGATE_LAW_2026-12-07.md
 
-Do NOT use MCP squirrel as the chat provider.
+MCP ON (senses — NOT the chat provider):
+  ~/.cline/data/settings/cline_mcp_settings.json
+  → gaia + squirrel + squirrel-hub + membrane · cloudflare disabled
+
+Handoff from Cursor over-agent:
+  wateringHole/handoffs/CLINE_TAKEOVER_FROM_CURSOR_2026-12-07.md
+  Paste the Start prompt into a NEW Cline Act task.
+
+Do NOT use MCP squirrel as the chat Base URL.
