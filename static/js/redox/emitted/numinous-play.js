@@ -1,4 +1,6 @@
-/* numinous-play — human PLAY board · live browser I/O for catalog flagships · v4 */
+/* numinous-play — human PLAY board · ALL catalog rooms LIVE · v6
+ * RNA law: static/rustscript/src/petals/numinous-play.ts · full canvas still protein until MEITOU port
+ * v6: room nav = search + sort + cloud/list/table */
 "use strict";
 (() => {
   const NEST = "https://nestgate.io";
@@ -6,8 +8,8 @@
   const INSTALL = "https://github.com/blisspixel/numinous#install";
   const PLAY_MD = "https://github.com/blisspixel/numinous/blob/main/PLAY.md";
   const FLAG = "times-tables";
-  /** First catalog row = live petalTongue stubs (IN=drag/pointer · OUT=paint). */
-  const LIVE = [
+  /** Specialized petalTongue instruments (exact dials). All other rooms = universal LIVE. */
+  const SPECIALIZED = [
     "times-tables",
     "cellular-automata",
     "chaos-game",
@@ -17,8 +19,20 @@
     "chladni",
     "ripple"
   ];
+  /** LIVE = entire catalog once /api/rooms loads; SPECIALIZED keep hand-tuned dials. */
+  let LIVE = SPECIALIZED.slice();
   const SCREEN = (id) =>
     `https://raw.githubusercontent.com/blisspixel/numinous/main/assets/screens/${encodeURIComponent(id)}.png`;
+
+  function hashRoom(id) {
+    let h = 2166136261;
+    const s = String(id || "room");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
 
   function qs(name) {
     try {
@@ -60,12 +74,12 @@
     const a = document.createElement("a");
     a.className = "grx-vbtn" + (id === active ? " active" : "");
     a.href = `/play?room=${encodeURIComponent(id)}`;
-    a.textContent = id + (LIVE.includes(id) ? " ·LIVE" : "");
+    a.textContent = id + (SPECIALIZED.includes(id) ? " ·LIVE★" : " ·LIVE");
     a.dataset.room = id;
     a.dataset.nestPath = `/play?room=${encodeURIComponent(id)}`;
-    a.title = LIVE.includes(id)
-      ? `room ${id} · live mesh I/O · hot-swap`
-      : `room ${id} · pregen stub · hot-swap`;
+    a.title = SPECIALIZED.includes(id)
+      ? `room ${id} · specialized live dial · hot-swap`
+      : `room ${id} · live universal instrument · hot-swap`;
     a.setAttribute("data-chrome-preserve", "1");
     a.addEventListener("click", (ev) => {
       // Hot-swap on nestgate PLAY face — no full reload / CF HTML cache
@@ -83,36 +97,203 @@
     return a;
   }
 
-  /** Pregen canvas when blisspixel PNG missing — still interactive seed, not dead text. */
-  function pregenStub(mount, room) {
-    const { canvas, hud, ctx } = shell(mount, room, "pregen stub · drag seed");
-    const state = { seed: 1 };
+  /** Universal LIVE instrument — every catalog room gets drag I/O; family from room id hash. */
+  function liveUniversal(mount, room) {
+    const h = hashRoom(room);
+    const family = h % 8;
+    const hue0 = h % 360;
+    const { canvas, hud, ctx } = shell(
+      mount,
+      room,
+      "universal LIVE · family " + family + " · drag"
+    );
+    const state = { x: 0.45 + ((h >>> 8) % 100) / 250, y: 0.4 + ((h >>> 16) % 100) / 250, t: 0 };
+    let raf = 0;
     function paint() {
       const w = canvas.width;
-      const h = canvas.height;
-      ctx.fillStyle = "#05070c";
-      ctx.fillRect(0, 0, w, h);
+      const hgt = canvas.height;
       const cx = w / 2;
-      const cy = h / 2;
-      for (let i = 0; i < 180; i++) {
-        const a = i * 0.35 + state.seed;
-        const r = 40 + (i % 40) * 6 + (state.seed % 7) * 3;
-        const hue = (i * 7 + state.seed * 40) % 360;
-        ctx.strokeStyle = `hsla(${hue},70%,55%,0.45)`;
+      const cy = hgt / 2;
+      ctx.fillStyle = "#05070c";
+      ctx.fillRect(0, 0, w, hgt);
+      const a = 0.4 + state.x * 8;
+      const b = 0.4 + state.y * 8;
+      if (family === 0) {
+        const n = 80 + Math.floor(state.x * 220);
+        const k = 1 + state.y * (n / 2);
+        const r = Math.min(w, hgt) * 0.42;
+        for (let i = 0; i < n; i++) {
+          const a0 = (i / n) * Math.PI * 2 - Math.PI / 2;
+          const j = (i * k) % n;
+          const a1 = (j / n) * Math.PI * 2 - Math.PI / 2;
+          ctx.strokeStyle = `hsla(${(hue0 + i) % 360},85%,62%,0.5)`;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a0) * r, cy + Math.sin(a0) * r);
+          ctx.lineTo(cx + Math.cos(a1) * r, cy + Math.sin(a1) * r);
+          ctx.stroke();
+        }
+      } else if (family === 1) {
+        const cols = 96;
+        const rows = 96;
+        const rule = Math.floor(state.x * 255);
+        const cells = new Uint8Array(cols);
+        cells[Math.floor(cols / 2)] = 1;
+        const cw = w / cols;
+        const ch = hgt / rows;
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            if (!cells[x]) continue;
+            ctx.fillStyle = `hsla(${(hue0 + x * 3 + rule) % 360},80%,55%,0.9)`;
+            ctx.fillRect(x * cw, y * ch, cw + 0.5, ch + 0.5);
+          }
+          const next = new Uint8Array(cols);
+          for (let x = 0; x < cols; x++) {
+            const l = cells[(x - 1 + cols) % cols];
+            const c = cells[x];
+            const r = cells[(x + 1) % cols];
+            next[x] = (rule >> ((l << 2) | (c << 1) | r)) & 1;
+          }
+          cells.set(next);
+        }
+      } else if (family === 2) {
+        const verts = 3 + Math.floor(state.x * 5);
+        const jump = 0.3 + state.y * 0.55;
+        const r = Math.min(cx, cy) * 0.42;
+        const corners = [];
+        for (let i = 0; i < verts; i++) {
+          const ang = (i / verts) * Math.PI * 2 - Math.PI / 2;
+          corners.push([cx + Math.cos(ang) * r, cy + Math.sin(ang) * r]);
+        }
+        let x = cx;
+        let y = cy;
+        ctx.fillStyle = `hsla(${hue0},85%,65%,0.55)`;
+        for (let i = 0; i < 14000; i++) {
+          const c = corners[(Math.random() * corners.length) | 0];
+          x += (c[0] - x) * jump;
+          y += (c[1] - y) * jump;
+          if (i > 20) ctx.fillRect(x, y, 1.2, 1.2);
+        }
+      } else if (family === 3) {
+        const PHI = Math.PI * (3 - Math.sqrt(5));
+        const n = 120 + Math.floor(state.x * 1200);
+        const scale = 0.55 + state.y * 1.1;
+        for (let i = 0; i < n; i++) {
+          const ang = i * PHI;
+          const rad = 6 * Math.sqrt(i) * scale;
+          ctx.fillStyle = `hsla(${(hue0 + i * 2.4) % 360},85%,60%,0.85)`;
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (family === 4) {
+        let bins = 7 + Math.floor(state.x * 34);
+        if (bins % 2 === 0) bins++;
+        const bias = 0.2 + state.y * 0.6;
+        const hist = new Array(bins).fill(0);
+        const rows = bins - 1;
+        for (let i = 0; i < 3500; i++) {
+          let k = 0;
+          for (let r = 0; r < rows; r++) k += Math.random() < bias ? 1 : 0;
+          hist[k]++;
+        }
+        const max = Math.max(...hist, 1);
+        const bw = w / bins;
+        for (let i = 0; i < bins; i++) {
+          const bh = (hist[i] / max) * (hgt * 0.78);
+          ctx.fillStyle = `hsla(${(hue0 + (i / bins) * 120) % 360},80%,55%,0.85)`;
+          ctx.fillRect(i * bw + 1, hgt - 24 - bh, bw - 2, bh);
+        }
+      } else if (family === 5) {
+        const aa = 1 + Math.floor(state.x * 8);
+        const bb = 1 + Math.floor(state.y * 8);
+        const rx = cx * 0.72;
+        const ry = cy * 0.72;
         ctx.beginPath();
-        ctx.arc(cx, cy, r, a, a + 1.2);
+        for (let i = 0; i <= 2000; i++) {
+          const t = (i / 2000) * Math.PI * 2;
+          const x = cx + Math.sin(aa * t + Math.PI / 2) * rx;
+          const y = cy + Math.sin(bb * t) * ry;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `hsla(${hue0},85%,65%,0.85)`;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
+      } else if (family === 6) {
+        const n = 1 + Math.floor(state.x * 11);
+        const m = 1 + Math.floor(state.y * 11);
+        const img = ctx.createImageData(w, hgt);
+        const data = img.data;
+        for (let y = 0; y < hgt; y++) {
+          const yy = (y / hgt) * Math.PI;
+          for (let x = 0; x < w; x++) {
+            const xx = (x / w) * Math.PI;
+            const v =
+              Math.sin(n * xx) * Math.sin(m * yy) + Math.sin(m * xx) * Math.sin(n * yy);
+            const av = Math.min(255, Math.abs(v) * 140);
+            const i = (y * w + x) * 4;
+            data[i] = 40 + av * 0.3;
+            data[i + 1] = 80 + av * 0.7;
+            data[i + 2] = 140 + av;
+            data[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      } else {
+        const sources = 1 + Math.floor(state.x * 4);
+        const wave = 8 + state.y * 36;
+        const img = ctx.createImageData(w, hgt);
+        const data = img.data;
+        const src = [];
+        for (let s = 0; s < sources; s++) {
+          const ang = (s / sources) * Math.PI * 2 + state.t * 0.2;
+          src.push([cx + Math.cos(ang) * w * 0.22, cy + Math.sin(ang) * hgt * 0.22]);
+        }
+        for (let y = 0; y < hgt; y += 2) {
+          for (let x = 0; x < w; x += 2) {
+            let v = 0;
+            for (let s = 0; s < src.length; s++) {
+              const dx = x - src[s][0];
+              const dy = y - src[s][1];
+              v += Math.sin(Math.sqrt(dx * dx + dy * dy) / wave - state.t);
+            }
+            const av = Math.min(255, Math.abs(v) * 70);
+            for (let oy = 0; oy < 2; oy++) {
+              for (let ox = 0; ox < 2; ox++) {
+                const i = ((y + oy) * w + (x + ox)) * 4;
+                data[i] = 20 + (hue0 % 40);
+                data[i + 1] = 90 + av;
+                data[i + 2] = 160 + av * 0.5;
+                data[i + 3] = 255;
+              }
+            }
+          }
+        }
+        ctx.putImageData(img, 0, 0);
       }
       ctx.fillStyle = "#93c5fd";
-      ctx.font = "14px ui-monospace,monospace";
+      ctx.font = "13px ui-monospace,monospace";
       ctx.fillText(room, 24, 40);
-      hud.innerHTML = `<span>PREGEN · NO PNG</span><span>SEED ${state.seed.toFixed(2)}</span><span>mesh IN open</span>`;
+      hud.innerHTML = `<span>DRAG · UNIVERSAL LIVE</span><span>FAM ${family} · A ${a.toFixed(2)} · B ${b.toFixed(2)}</span><span>mesh IN open</span>`;
+    }
+    function tick() {
+      if (family === 7) {
+        state.t += 0.12;
+        paint();
+        raf = requestAnimationFrame(tick);
+      }
     }
     bindDrag(canvas, ({ x, y }) => {
-      state.seed = x * 12 + y * 7;
+      state.x = x;
+      state.y = y;
       paint();
     });
     paint();
+    if (family === 7) tick();
+    const wrap = mount.querySelector("#numinous-live-io");
+    if (wrap) {
+      wrap.addEventListener("remove", () => cancelAnimationFrame(raf), { once: true });
+    }
   }
 
   function shell(mount, room, hint) {
@@ -507,31 +688,27 @@
 
     if (LIVE_FN[room]) {
       LIVE_FN[room](box);
-      const note = document.createElement("p");
-      note.className = "sn-kv";
-      note.innerHTML =
-        "<b>I/O</b> · hot-swap pills · Gaia petalTongue LIVE stub (IN=drag · OUT=paint). Native Numinous = audio/MCP. <b>" +
-        LIVE.length +
-        " LIVE</b> · others pregen.";
-      box.appendChild(note);
     } else {
-      const warn = document.createElement("div");
-      warn.style.cssText =
-        "margin:0 0 8px;padding:6px 10px;border:1px solid #38bdf866;border-radius:8px;color:#7dd3fc;font:11px ui-monospace,monospace";
-      warn.textContent =
-        "PREGEN stub · drag seed · PNG if present. Flagship LIVE: " + LIVE.join(", ") + ".";
-      const img = document.createElement("img");
-      img.alt = `${room} · Numinous screen preview`;
-      img.loading = "lazy";
-      img.src = SCREEN(room);
-      img.style.cssText =
-        "display:block;max-width:min(720px,100%);max-height:42vh;margin:0 auto 10px;border-radius:10px;border:1px solid #1e293b;background:#000";
-      img.onerror = () => {
-        img.remove();
-        pregenStub(box, room);
-      };
-      box.append(warn, img);
+      liveUniversal(box, room);
     }
+    const note = document.createElement("p");
+    note.className = "sn-kv";
+    note.innerHTML =
+      "<b>I/O</b> · ALL rooms LIVE · " +
+      (SPECIALIZED.includes(room) ? "specialized dial" : "universal instrument") +
+      " (IN=drag · OUT=paint). Native Numinous = audio/MCP. Catalog <b>" +
+      (LIVE.length || CATALOG.n || 0) +
+      "</b> · credit blisspixel/numinous · CANS peer: topology credit (S/H/R) complements Numinous lines.";
+    box.appendChild(note);
+    const img = document.createElement("img");
+    img.alt = `${room} · Numinous screen reference`;
+    img.loading = "lazy";
+    img.src = SCREEN(room);
+    img.title = "blisspixel screen reference (optional)";
+    img.style.cssText =
+      "display:block;max-width:min(320px,48%);max-height:18vh;margin:8px auto 0;border-radius:8px;border:1px solid #1e293b;background:#000;opacity:0.85";
+    img.onerror = () => img.remove();
+    box.appendChild(img);
 
     const bar = document.createElement("div");
     bar.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-top:8px";
@@ -553,11 +730,11 @@
       a.textContent = label;
       bar.appendChild(a);
     });
-    LIVE.forEach((id) => {
+    SPECIALIZED.forEach((id) => {
       const a = document.createElement("a");
       a.className = "grx-vbtn" + (id === room ? " active" : "");
       a.href = `/play?room=${id}`;
-      a.textContent = id + " ·LIVE";
+      a.textContent = id + " ·LIVE★";
       a.setAttribute("data-chrome-preserve", "1");
       a.addEventListener("click", (ev) => {
         ev.preventDefault();
@@ -570,8 +747,305 @@
     host.appendChild(box);
   }
 
+  function syncLiveFromCatalog(data) {
+    const rooms = (data && data.rooms) || [];
+    const ids = rooms
+      .map((r) => (typeof r === "string" ? r : r && r.id))
+      .filter(Boolean);
+    if (ids.length) LIVE = ids;
+    else if (data && Array.isArray(data.live) && data.live.length) LIVE = data.live.slice();
+    else LIVE = SPECIALIZED.slice();
+  }
+
+  /** Persist nav chrome across hot-swaps. */
+  let NAV = { q: "", sort: "az", view: "list", starOnly: false };
+  try {
+    const raw = sessionStorage.getItem("numinous-nav-v1");
+    if (raw) NAV = Object.assign(NAV, JSON.parse(raw));
+  } catch (_) {}
+
+  function saveNav() {
+    try {
+      sessionStorage.setItem("numinous-nav-v1", JSON.stringify(NAV));
+    } catch (_) {}
+  }
+
+  function roomIdOf(r) {
+    return typeof r === "string" ? r : (r && r.id) || "";
+  }
+
+  function roomFamily(id) {
+    const s = String(id || "").toLowerCase();
+    if (SPECIALIZED.includes(id)) return "specialized";
+    if (/automata|langton|turmite|wireworld|sandpile|game-of-life|brian|life-/.test(s)) return "automata";
+    if (/mandel|julia|fractal|sierpinski|koch|menger|dragon|hilbert-curve|barnsley|buddhabrot|lyapunov|newton-fractal|ifs/.test(s))
+      return "fractal";
+    if (/lorenz|rossler|aizawa|chen|thomas|sprott|clifford|dejong|ikeda|henon|duffing|chua|attractor|chaos/.test(s))
+      return "chaos";
+    if (/wave|ripple|chladni|lissajous|fourier|oscill|harmonic|pendulum|string|schrodinger|modulation|beat/.test(s))
+      return "wave";
+    if (/voronoi|delaunay|truchet|penrose|tiling|packing|spiral|golden|phyllotaxis|circle-pack|hex/.test(s))
+      return "geometry";
+    if (/galton|random|brownian|markov|monte|noise|perlin|poisson|walk|drunk/.test(s)) return "chance";
+    if (/prime|pascal|collatz|ulam|arith|agm|times|fibonacci|pi-|euler|number|mod-/.test(s)) return "number";
+    if (/n-body|gravity|orbit|kepler|spring|field|maxwell|fluid|diffusion|heat|ising|magnetic/.test(s))
+      return "physics";
+    if (/turing|machine|logic|busy-beaver|halting|register|cellular/.test(s)) return "compute";
+    return "other";
+  }
+
+  function normalizedRooms() {
+    return (CATALOG.rooms || [])
+      .map((r) => {
+        const id = roomIdOf(r);
+        return {
+          id,
+          raw: typeof r === "string" ? { id } : r || { id },
+          star: SPECIALIZED.includes(id),
+          family: roomFamily(id)
+        };
+      })
+      .filter((r) => r.id);
+  }
+
+  function filteredRooms() {
+    let rooms = normalizedRooms();
+    if (NAV.starOnly) rooms = rooms.filter((r) => r.star);
+    const q = String(NAV.q || "")
+      .trim()
+      .toLowerCase();
+    if (q) {
+      rooms = rooms.filter((r) => r.id.includes(q) || r.family.includes(q));
+    }
+    const cmp =
+      {
+        az: (a, b) => a.id.localeCompare(b.id),
+        za: (a, b) => b.id.localeCompare(a.id),
+        star: (a, b) => Number(b.star) - Number(a.star) || a.id.localeCompare(b.id),
+        family: (a, b) => a.family.localeCompare(b.family) || a.id.localeCompare(b.id)
+      }[NAV.sort] || ((a, b) => a.id.localeCompare(b.id));
+    rooms.sort(cmp);
+    return rooms;
+  }
+
+  function bindRoomOpen(el, id) {
+    el.addEventListener("click", (ev) => {
+      if (location.hostname.endsWith("nestgate.io") || document.getElementById("numinous-play")) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        swapRoom(id, true);
+        return;
+      }
+      if (document.getElementById("hud-trefoil-sovereign") || document.getElementById("hud-stage")) {
+        ev.preventDefault();
+        dive(`/play?room=${encodeURIComponent(id)}`);
+      }
+    });
+  }
+
+  function paintRoomNav(host, active) {
+    const wrap = document.createElement("section");
+    wrap.id = "numinous-room-nav";
+    wrap.style.cssText =
+      "margin-top:10px;position:relative;z-index:20;pointer-events:auto;border-top:1px solid #1e293b;padding-top:10px";
+
+    const tools = document.createElement("div");
+    tools.id = "numinous-room-tools";
+    tools.style.cssText =
+      "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font:12px/1.3 ui-monospace,Consolas,monospace;color:#9fb0c7";
+
+    const search = document.createElement("input");
+    search.type = "search";
+    search.id = "numinous-room-search";
+    search.placeholder = "filter rooms…";
+    search.value = NAV.q || "";
+    search.setAttribute("data-chrome-preserve", "1");
+    search.style.cssText =
+      "flex:1 1 160px;min-width:140px;max-width:280px;background:#0b1220;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:6px 10px";
+
+    const sort = document.createElement("select");
+    sort.id = "numinous-room-sort";
+    sort.setAttribute("data-chrome-preserve", "1");
+    sort.style.cssText =
+      "background:#0b1220;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:6px 8px";
+    [
+      ["az", "sort A→Z"],
+      ["za", "sort Z→A"],
+      ["star", "sort ★ first"],
+      ["family", "sort by family"]
+    ].forEach(([v, label]) => {
+      const o = document.createElement("option");
+      o.value = v;
+      o.textContent = label;
+      if (NAV.sort === v) o.selected = true;
+      sort.appendChild(o);
+    });
+
+    const views = document.createElement("div");
+    views.style.cssText = "display:flex;gap:4px;flex-wrap:wrap";
+    const viewBtns = {};
+    ["cloud", "list", "table"].forEach((v) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "grx-vbtn" + (NAV.view === v ? " active" : "");
+      b.textContent = v;
+      b.dataset.view = v;
+      b.setAttribute("data-chrome-preserve", "1");
+      b.title = v === "cloud" ? "pill cloud" : v === "list" ? "sorted list" : "table columns";
+      views.appendChild(b);
+      viewBtns[v] = b;
+    });
+
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "grx-vbtn" + (NAV.starOnly ? " active" : "");
+    star.textContent = "★ only";
+    star.setAttribute("data-chrome-preserve", "1");
+    star.title = "show specialized LIVE★ rooms only";
+
+    const count = document.createElement("span");
+    count.id = "numinous-room-count";
+    count.style.cssText = "margin-left:auto;opacity:0.85";
+
+    tools.appendChild(search);
+    tools.appendChild(sort);
+    tools.appendChild(views);
+    tools.appendChild(star);
+    tools.appendChild(count);
+    wrap.appendChild(tools);
+
+    const grid = document.createElement("div");
+    grid.id = "numinous-room-grid";
+    grid.style.cssText =
+      "max-height:48vh;overflow:auto;padding:4px 0 8px;position:relative;z-index:20;pointer-events:auto";
+    wrap.appendChild(grid);
+
+    function groupKey(row) {
+      if (NAV.sort === "family") return row.family;
+      if (NAV.sort === "az" || NAV.sort === "za") return (row.id[0] || "#").toUpperCase();
+      if (NAV.sort === "star") return row.star ? "LIVE★ specialized" : "LIVE universal";
+      return "";
+    }
+
+    function render() {
+      saveNav();
+      const rooms = filteredRooms();
+      count.textContent = `${rooms.length} / ${normalizedRooms().length}`;
+      Object.entries(viewBtns).forEach(([v, b]) => {
+        b.className = "grx-vbtn" + (NAV.view === v ? " active" : "");
+      });
+      star.className = "grx-vbtn" + (NAV.starOnly ? " active" : "");
+      grid.innerHTML = "";
+      grid.dataset.view = NAV.view;
+
+      if (NAV.view === "table") {
+        grid.style.display = "block";
+        const table = document.createElement("table");
+        table.style.cssText =
+          "width:100%;border-collapse:collapse;font:12px/1.35 ui-monospace,Consolas,monospace;color:#dbe4f0";
+        table.innerHTML =
+          "<thead><tr>" +
+          ["room", "kind", "family", "open"]
+            .map(
+              (h) =>
+                `<th style="text-align:left;padding:6px 8px;border-bottom:1px solid #334155;color:#93a4bd;font-weight:600">${h}</th>`
+            )
+            .join("") +
+          "</tr></thead>";
+        const tb = document.createElement("tbody");
+        let last = "";
+        rooms.forEach((row) => {
+          const gk = groupKey(row);
+          if (gk && gk !== last) {
+            last = gk;
+            const gr = document.createElement("tr");
+            gr.innerHTML = `<td colspan="4" style="padding:10px 8px 4px;color:#f2c85a;letter-spacing:0.04em">${gk}</td>`;
+            tb.appendChild(gr);
+          }
+          const tr = document.createElement("tr");
+          tr.style.cssText = row.id === active ? "background:#132033" : "";
+          const open = document.createElement("a");
+          open.href = `/play?room=${encodeURIComponent(row.id)}`;
+          open.textContent = "→";
+          open.className = "grx-vbtn";
+          open.style.cssText = "padding:2px 8px";
+          open.setAttribute("data-chrome-preserve", "1");
+          bindRoomOpen(open, row.id);
+          tr.innerHTML = `<td style="padding:5px 8px;border-bottom:1px solid #1e293b"><code>${row.id}</code></td>
+            <td style="padding:5px 8px;border-bottom:1px solid #1e293b">${row.star ? "LIVE★" : "LIVE"}</td>
+            <td style="padding:5px 8px;border-bottom:1px solid #1e293b">${row.family}</td>
+            <td style="padding:5px 8px;border-bottom:1px solid #1e293b"></td>`;
+          tr.lastElementChild.appendChild(open);
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        grid.appendChild(table);
+        return;
+      }
+
+      if (NAV.view === "list") {
+        grid.style.display = "flex";
+        grid.style.flexDirection = "column";
+        grid.style.flexWrap = "nowrap";
+        grid.style.gap = "2px";
+        let last = "";
+        rooms.forEach((row) => {
+          const gk = groupKey(row);
+          if (gk && gk !== last) {
+            last = gk;
+            const h = document.createElement("div");
+            h.textContent = gk;
+            h.style.cssText =
+              "margin:8px 0 2px;padding:2px 0;color:#f2c85a;font:11px/1.2 ui-monospace,Consolas,monospace;letter-spacing:0.05em;border-bottom:1px solid #243044";
+            grid.appendChild(h);
+          }
+          const a = document.createElement("a");
+          a.href = `/play?room=${encodeURIComponent(row.id)}`;
+          a.className = "grx-vbtn" + (row.id === active ? " active" : "");
+          a.style.cssText =
+            "display:flex;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;border-radius:8px";
+          a.setAttribute("data-chrome-preserve", "1");
+          a.innerHTML = `<span>${row.id}</span><span style="opacity:0.75">${row.star ? "LIVE★" : "LIVE"} · ${row.family}</span>`;
+          bindRoomOpen(a, row.id);
+          grid.appendChild(a);
+        });
+        return;
+      }
+
+      // cloud (default pills)
+      grid.style.display = "flex";
+      grid.style.flexDirection = "row";
+      grid.style.flexWrap = "wrap";
+      grid.style.gap = "6px";
+      rooms.forEach((row) => grid.appendChild(card(row.raw, active)));
+    }
+
+    search.addEventListener("input", () => {
+      NAV.q = search.value;
+      render();
+    });
+    sort.addEventListener("change", () => {
+      NAV.sort = sort.value;
+      render();
+    });
+    Object.values(viewBtns).forEach((b) =>
+      b.addEventListener("click", () => {
+        NAV.view = b.dataset.view;
+        render();
+      })
+    );
+    star.addEventListener("click", () => {
+      NAV.starOnly = !NAV.starOnly;
+      render();
+    });
+
+    render();
+    host.appendChild(wrap);
+  }
+
   function mount(host, data, roomOpt) {
     CATALOG = data || CATALOG;
+    syncLiveFromCatalog(CATALOG);
     HOST = host;
     const room = roomOpt || qs("room") || CATALOG.flagship || FLAG;
     host.innerHTML = "";
@@ -580,21 +1054,10 @@
     host.style.pointerEvents = "auto";
     const head = document.createElement("div");
     head.className = "sn-kv";
-    head.innerHTML = `<b>PLAY</b> · ${CATALOG.n || 0} rooms · active <code>${room}</code> · <b>${LIVE.length} LIVE</b> + pregen · hot-swap · agent <code>/api/rooms</code>`;
+    head.innerHTML = `<b>PLAY</b> · ${CATALOG.n || LIVE.length || 0} rooms · active <code>${room}</code> · <b>${LIVE.length} LIVE</b> (8★ specialized + universal) · nav list/table/sort · hot-swap · agent <code>/api/rooms</code>`;
     host.appendChild(head);
     stage(host, CATALOG, room);
-    const grid = document.createElement("div");
-    grid.id = "numinous-room-grid";
-    grid.style.cssText =
-      "display:flex;flex-wrap:wrap;gap:6px;max-height:42vh;overflow:auto;padding:8px 0;position:relative;z-index:20;pointer-events:auto";
-    (CATALOG.rooms || []).slice(0, 120).forEach((r) => grid.appendChild(card(r, room)));
-    host.appendChild(grid);
-    if ((CATALOG.rooms || []).length > 120) {
-      const more = document.createElement("p");
-      more.className = "sn-kv";
-      more.textContent = `showing 120 / ${CATALOG.n} · full catalog for agents: /api/rooms`;
-      host.appendChild(more);
-    }
+    paintRoomNav(host, room);
   }
 
   function boot() {
@@ -624,5 +1087,14 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
-  window.GaiaNuminousPlay = { boot, dive, nest: NEST, live: LIVE, swapRoom };
+  window.GaiaNuminousPlay = {
+    boot,
+    dive,
+    nest: NEST,
+    get live() {
+      return LIVE;
+    },
+    specialized: SPECIALIZED,
+    swapRoom
+  };
 })();

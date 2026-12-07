@@ -42,10 +42,10 @@ const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-layer='shad
 <a href='https://primals.eco/' data-tf-dive='up' data-strand='desk' title='primals.eco'>⧉ desk ↑</a></footer>";
 
 pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=99'></script>")).collect();
+    let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=100'></script>")).collect();
     // HUD chrome = ON TOP of human faces (not a face swap). Trefoil TRANS stays on senses/nest/play.
-    sc.push_str("<script src='/static/js/redox/emitted/chrome-wire.js?v=99'></script>");
-    sc.push_str("<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=99'></script>");
+    sc.push_str("<script src='/static/js/redox/emitted/chrome-wire.js?v=100'></script>");
+    sc.push_str("<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=100'></script>");
     let chrome = if thru { THRU } else { "" };
     let body_class = if thru { "gaia-shell" } else { "sn-pane sn-trefoil" };
     let face = if thru { "human" } else { "trans" };

@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "organ": "head",
+  "law": "HEAD totality bubble sits ATOP nestgate.io · github.io is CROWN/MASK · keep the mesh",
+  "stack": [
+    {
+      "layer": "CROWN",
+      "aka": "mask",
+      "home": "https://protokarya.github.io/sporePrint/",
+      "role": "github.io public pages · UPPER science constellation · decorative/public mask above the HEAD"
+    },
+    {
+      "layer": "HEAD",
+      "aka": "totality bubble",
+      "sits_atop": "https://nestgate.io/",
+      "organs": [
+        {
+          "id": "hud",
+          "home": "https://hud.primals.eco/senses",
+          "role": "sovereign senses · Trefoil SKIN · CIS mesh catch"
+        },
+        {
+          "id": "footprint",
+          "home": "https://footprint.primals.eco/",
+          "alt": [
+            "https://footprint.primal.eco/",
+            "https://primals.eco/footprint/"
+          ],
+          "role": "Earth GIS · Local/World/Orrery continuum · planet+moon walks"
+        },
+        {
+          "id": "numinous",
+          "home": "https://nestgate.io/play",
+          "api": "https://nestgate.io/api/rooms",
+          "role": "many-rooms LIVE · blisspixel/numinous lines · McCulloch CANS nodes peer",
+          "live_n": 357
+        }
+      ]
+    },
+    {
+      "layer": "BODY",
+      "aka": "seat · neck · THROUGH",
+      "home": "https://nestgate.io/",
+      "role": "Klein tube · oral nest · HEAD sits here · near primals.eco"
+    },
+    {
+      "layer": "LAND",
+      "mouths": {
+        "IN": "https://primals.eco/",
+        "UP": "https://primal.eco/"
+      }
+    }
+  ],
+  "mesh_keep": [
+    "numinous/McCulloch many-rooms",
+    "FootPrint GIS",
+    "hud.primals.eco"
+  ],
+  "site_sort": {
+    "key": "vitruvian_self",
+    "gut": "/data/gut/vitruvian-site-sort.json",
+    "law": "zones index the mesh · Numinous lines + CANS nodes under task credit · no fourth HEAD face"
+  },
+  "credit": {
+    "numinous": "https://github.com/blisspixel/numinous",
+    "cans": "Michael James McCulloch · CANS · S/H/R topology under task credit"
+  },
+  "stamp": "2026-12-07"
+}
