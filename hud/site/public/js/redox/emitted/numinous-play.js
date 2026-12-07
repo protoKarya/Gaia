@@ -42,6 +42,19 @@
     location.href = NEST + path;
   }
 
+  let CATALOG = { rooms: [], n: 0, flagship: FLAG, credit: CREDIT, law: "" };
+  let HOST = null;
+
+  function swapRoom(id, push) {
+    if (!HOST || !id) return;
+    if (push !== false) {
+      try {
+        history.pushState({ room: id }, "", `/play?room=${encodeURIComponent(id)}`);
+      } catch (_) {}
+    }
+    mount(HOST, CATALOG, id);
+  }
+
   function card(r, active) {
     const id = r.id || "";
     const a = document.createElement("a");
@@ -51,18 +64,55 @@
     a.dataset.room = id;
     a.dataset.nestPath = `/play?room=${encodeURIComponent(id)}`;
     a.title = LIVE.includes(id)
-      ? `room ${id} · live mesh I/O`
-      : `room ${id} · preview`;
+      ? `room ${id} · live mesh I/O · hot-swap`
+      : `room ${id} · pregen stub · hot-swap`;
     a.setAttribute("data-chrome-preserve", "1");
     a.addEventListener("click", (ev) => {
+      // Hot-swap on nestgate PLAY face — no full reload / CF HTML cache
+      if (location.hostname.endsWith("nestgate.io") || document.getElementById("numinous-play")) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        swapRoom(id, true);
+        return;
+      }
       if (document.getElementById("hud-trefoil-sovereign") || document.getElementById("hud-stage")) {
-        if (!location.hostname.endsWith("nestgate.io")) {
-          ev.preventDefault();
-          dive(a.dataset.nestPath);
-        }
+        ev.preventDefault();
+        dive(a.dataset.nestPath);
       }
     });
     return a;
+  }
+
+  /** Pregen canvas when blisspixel PNG missing — still interactive seed, not dead text. */
+  function pregenStub(mount, room) {
+    const { canvas, hud, ctx } = shell(mount, room, "pregen stub · drag seed");
+    const state = { seed: 1 };
+    function paint() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.fillStyle = "#05070c";
+      ctx.fillRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+      for (let i = 0; i < 180; i++) {
+        const a = i * 0.35 + state.seed;
+        const r = 40 + (i % 40) * 6 + (state.seed % 7) * 3;
+        const hue = (i * 7 + state.seed * 40) % 360;
+        ctx.strokeStyle = `hsla(${hue},70%,55%,0.45)`;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, a, a + 1.2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "14px ui-monospace,monospace";
+      ctx.fillText(room, 24, 40);
+      hud.innerHTML = `<span>PREGEN · NO PNG</span><span>SEED ${state.seed.toFixed(2)}</span><span>mesh IN open</span>`;
+    }
+    bindDrag(canvas, ({ x, y }) => {
+      state.seed = x * 12 + y * 7;
+      paint();
+    });
+    paint();
   }
 
   function shell(mount, room, hint) {
@@ -460,43 +510,38 @@
       const note = document.createElement("p");
       note.className = "sn-kv";
       note.innerHTML =
-        "<b>I/O</b> · Gaia petalTongue live stub (IN=drag · OUT=paint). Native Numinous binary is richer (audio/MCP) — install for full instrument. Catalog pills swap rooms · <b>" +
+        "<b>I/O</b> · hot-swap pills · Gaia petalTongue LIVE stub (IN=drag · OUT=paint). Native Numinous = audio/MCP. <b>" +
         LIVE.length +
-        " LIVE</b> on this face.";
+        " LIVE</b> · others pregen.";
       box.appendChild(note);
     } else {
       const warn = document.createElement("div");
       warn.style.cssText =
-        "margin:0 0 8px;padding:6px 10px;border:1px solid #f59e0b66;border-radius:8px;color:#fbbf24;font:11px ui-monospace,monospace";
+        "margin:0 0 8px;padding:6px 10px;border:1px solid #38bdf866;border-radius:8px;color:#7dd3fc;font:11px ui-monospace,monospace";
       warn.textContent =
-        "PREVIEW · PNG screen. Live dials open for: " + LIVE.join(", ") + ".";
+        "PREGEN stub · drag seed · PNG if present. Flagship LIVE: " + LIVE.join(", ") + ".";
       const img = document.createElement("img");
       img.alt = `${room} · Numinous screen preview`;
       img.loading = "lazy";
       img.src = SCREEN(room);
       img.style.cssText =
-        "display:block;max-width:min(720px,100%);max-height:42vh;margin:0 auto 10px;border-radius:10px;border:1px solid #1e293b;background:#000;pointer-events:none";
+        "display:block;max-width:min(720px,100%);max-height:42vh;margin:0 auto 10px;border-radius:10px;border:1px solid #1e293b;background:#000";
       img.onerror = () => {
-        img.replaceWith(
-          Object.assign(document.createElement("p"), {
-            className: "sn-kv",
-            textContent: `no screen yet for ${room} · pick a LIVE pill · or install Numinous`
-          })
-        );
+        img.remove();
+        pregenStub(box, room);
       };
       box.append(warn, img);
     }
 
     const bar = document.createElement("div");
     bar.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-top:8px";
-    const links = [
-      ["install Numinous", INSTALL],
-      ["PLAY.md", PLAY_MD],
-      ["credit · source", data.credit || CREDIT],
-      ["↑ primals land", "https://primals.eco/"],
-      ["BODY nest", `${NEST}/`]
-    ].concat(LIVE.map((id) => [`${id}`, `/play?room=${id}`]));
-    links.forEach(([label, href]) => {
+    [
+      ["install Numinous", INSTALL, false],
+      ["PLAY.md", PLAY_MD, false],
+      ["credit · source", data.credit || CREDIT, false],
+      ["↑ primals land", "https://primals.eco/", false],
+      ["BODY nest", `${NEST}/`, false]
+    ].forEach(([label, href]) => {
       const a = document.createElement("a");
       a.className = "grx-vbtn";
       a.href = href;
@@ -508,35 +553,47 @@
       a.textContent = label;
       bar.appendChild(a);
     });
+    LIVE.forEach((id) => {
+      const a = document.createElement("a");
+      a.className = "grx-vbtn" + (id === room ? " active" : "");
+      a.href = `/play?room=${id}`;
+      a.textContent = id + " ·LIVE";
+      a.setAttribute("data-chrome-preserve", "1");
+      a.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        swapRoom(id, true);
+      });
+      bar.appendChild(a);
+    });
     box.appendChild(bar);
     host.appendChild(box);
   }
 
-  function mount(host, data) {
-    const room = qs("room") || data.flagship || FLAG;
+  function mount(host, data, roomOpt) {
+    CATALOG = data || CATALOG;
+    HOST = host;
+    const room = roomOpt || qs("room") || CATALOG.flagship || FLAG;
     host.innerHTML = "";
     host.style.position = "relative";
     host.style.zIndex = "20";
     host.style.pointerEvents = "auto";
     const head = document.createElement("div");
     head.className = "sn-kv";
-    head.innerHTML = `<b>PLAY</b> · ${data.n || 0} rooms · active <code>${room}</code> · <b>${LIVE.length} LIVE</b> stubs · human face · agent <code>/api/rooms</code> · ${data.law || ""}`;
+    head.innerHTML = `<b>PLAY</b> · ${CATALOG.n || 0} rooms · active <code>${room}</code> · <b>${LIVE.length} LIVE</b> + pregen · hot-swap · agent <code>/api/rooms</code>`;
     host.appendChild(head);
-    stage(host, data || {}, room);
+    stage(host, CATALOG, room);
     const grid = document.createElement("div");
     grid.id = "numinous-room-grid";
     grid.style.cssText =
       "display:flex;flex-wrap:wrap;gap:6px;max-height:42vh;overflow:auto;padding:8px 0;position:relative;z-index:20;pointer-events:auto";
-    (data.rooms || []).slice(0, 120).forEach((r) => grid.appendChild(card(r, room)));
+    (CATALOG.rooms || []).slice(0, 120).forEach((r) => grid.appendChild(card(r, room)));
     host.appendChild(grid);
-    if ((data.rooms || []).length > 120) {
+    if ((CATALOG.rooms || []).length > 120) {
       const more = document.createElement("p");
       more.className = "sn-kv";
-      more.textContent = `showing 120 / ${data.n} · full catalog for agents: /api/rooms`;
+      more.textContent = `showing 120 / ${CATALOG.n} · full catalog for agents: /api/rooms`;
       host.appendChild(more);
-    }
-    if (window.GaiaChromeWire && typeof window.GaiaChromeWire.wire === "function") {
-      window.GaiaChromeWire.wire();
     }
   }
 
@@ -546,6 +603,10 @@
       document.getElementById("sn-play-rooms") ||
       document.querySelector("section[data-organ='play']");
     if (!host) return;
+    HOST = host;
+    window.addEventListener("popstate", () => {
+      if (HOST) mount(HOST, CATALOG, qs("room") || FLAG);
+    });
     fetch("/api/rooms", {
       credentials: "same-origin",
       headers: { Accept: "application/json" }
@@ -563,5 +624,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
-  window.GaiaNuminousPlay = { boot, dive, nest: NEST, live: LIVE };
+  window.GaiaNuminousPlay = { boot, dive, nest: NEST, live: LIVE, swapRoom };
 })();
