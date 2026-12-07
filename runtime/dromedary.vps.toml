@@ -147,28 +147,28 @@ hostnames = ["ai.primals.eco"]
 compress = true
 [sites.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:11434"
+upstream = "http://127.0.0.1:11435"
 
 [[sites.routes]]
 path = "/v1"
 [sites.routes.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:11434"
+upstream = "http://127.0.0.1:11435"
 
 [[sites.routes]]
 path = "/v1/*"
 [sites.routes.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:11434"
+upstream = "http://127.0.0.1:11435"
 
 [[sites.routes]]
 path = "/api"
 [sites.routes.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:11434"
+upstream = "http://127.0.0.1:11435"
 
 [[sites.routes]]
 path = "/api/*"
 [sites.routes.backend]
 type = "proxy"
-upstream = "http://127.0.0.1:11434"
+upstream = "http://127.0.0.1:11435"
