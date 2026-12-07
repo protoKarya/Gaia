@@ -1,0 +1,56 @@
+[
+  {
+    "from": "gaia-globe-pins.js",
+    "to": "src/hud-redox/globe-core/pins.ts",
+    "lines": 408,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-probes.js",
+    "to": "src/hud-redox/globe-core/probes.ts",
+    "lines": 333,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-paint-glass.js",
+    "to": "src/hud-redox/globe-core/paint-glass.ts",
+    "lines": 937,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-paint-life.js",
+    "to": "src/hud-redox/globe-core/paint-life.ts",
+    "lines": 953,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-paint-reach.js",
+    "to": "src/hud-redox/globe-core/paint-reach.ts",
+    "lines": 524,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-tick.js",
+    "to": "src/hud-redox/globe-core/tick.ts",
+    "lines": 707,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-pointer.js",
+    "to": "src/hud-redox/globe-core/pointer.ts",
+    "lines": 313,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-membrane-io.js",
+    "to": "src/hud-redox/globe-core/membrane-io.ts",
+    "lines": 958,
+    "band": "OK"
+  },
+  {
+    "from": "gaia-globe-boot.js",
+    "to": "src/hud-redox/globe-core/boot-browser.ts",
+    "lines": 80,
+    "band": "OK"
+  }
+]

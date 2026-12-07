@@ -34,14 +34,9 @@ window.G = {
   // Sync-load peels if HTML forgot them; then drink from G / GaiaGlobeRedox.
   // ═══════════════════════════════════════════════════════════
   (function __gaiaGlobeEnsurePeels() {
-    if (window.GaiaGlobeRedox && window.GaiaGlobeRedox.resolveSeed && window.__GAIA_GLOBE_PEEL1__) return;
+    if (window.GaiaGlobeRedox && window.GaiaGlobeRedox.resolveSeed && (window.__GAIA_GLOBE_TS_BOOT__ || window.__GAIA_GLOBE_PEEL1__)) return;
     var base = '/static/js/redox/globe-core/';
-    var files = [
-      'gaia-globe-seed.js', 'gaia-globe-locality.js', 'gaia-globe-project.js', 'gaia-globe-boot.js',
-      'gaia-globe-pins.js', 'gaia-globe-probes.js',
-      'gaia-globe-paint-glass.js', 'gaia-globe-paint-life.js', 'gaia-globe-paint-reach.js',
-      'gaia-globe-tick.js', 'gaia-globe-pointer.js', 'gaia-globe-membrane-io.js'
-    ];
+    var files = ['gaia-globe-redox.js'];
     function loadSync(src) {
       try {
         var xhr = new XMLHttpRequest();
