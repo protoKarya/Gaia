@@ -14,7 +14,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Repo = Join-Path $env:USERPROFILE 'Desktop\Gaia'
-$Model = 'gaia-tissue-code:2026-12-05'
+$Model = 'gaia-tissue-code:2026-12-07'
 $Atomic = 'http://127.0.0.1:7780'
 $AtomicV1 = 'http://127.0.0.1:7780/v1'
 $utf8 = New-Object System.Text.UTF8Encoding $false
@@ -175,7 +175,7 @@ $receipt = [pscustomobject]@{
   cursor_local = $Atomic
   model = $Model
   amalgam = 'Cursor ↔ VS Code MCP+mouths'
-  how_in_cursor = 'Model picker → Local / Ollama → gaia-tissue-code:2026-12-05 (FREE). Ultra models = TURBO.'
+  how_in_cursor = 'Model picker → Local / Ollama → gaia-tissue-code:2026-12-07 (FREE). Ultra models = TURBO.'
 }
 $receiptPath = Join-Path $Repo 'runtime\gaia-lane-receipt.json'
 [IO.File]::WriteAllText($receiptPath, ($receipt | ConvertTo-Json -Depth 6), $utf8)

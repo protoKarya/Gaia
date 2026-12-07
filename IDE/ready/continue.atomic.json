@@ -3,14 +3,14 @@
     {
       "title": "Gaia Tower ATOMIC",
       "provider": "openai",
-      "model": "gaia-tissue-code:2026-12-05",
+      "model": "gaia-tissue-code:2026-12-07",
       "apiBase": "http://127.0.0.1:7780/v1",
       "apiKey": "ollama"
     },
     {
       "title": "Gaia Heart direct",
       "provider": "openai",
-      "model": "gaia-tissue-code:2026-12-05",
+      "model": "gaia-tissue-code:2026-12-07",
       "apiBase": "http://192.168.4.114:11434/v1",
       "apiKey": "ollama"
     }
@@ -18,7 +18,7 @@
   "tabAutocompleteModel": {
     "title": "Gaia ATOMIC complete",
     "provider": "openai",
-    "model": "gaia-tissue-code:2026-12-05",
+    "model": "gaia-tissue-code:2026-12-07",
     "apiBase": "http://127.0.0.1:7780/v1",
     "apiKey": "ollama"
   },
