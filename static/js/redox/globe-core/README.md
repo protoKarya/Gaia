@@ -8,7 +8,8 @@
 | `gaia-globe-locality.js` | fingerprint · BroadcastChannel · depth | `…/locality.ts` |
 | `gaia-globe-project.js` | lat/lon → glass facet | `…/project.ts` |
 | `gaia-globe-boot.js` | wire into `window.G` | `…/index.ts` attach |
+| `gaia-globe-pins.js` | PINS · ARCS · scatter/quake feeds | peel2 (TS types later) |
 
-Load **before** `gaia-globe-core.js`. Chassis still OVER — next peels: pins, render-glass, blink-particles, input, touch-metals.
+Load **before** `gaia-globe-core.js`. Chassis **5096→4561** — next: render-glass · blink-particles · input · touch-metals.
 
 Inventory: `data/js-redox-inventory.json` · spec: `FOOTPRINT_NUCLEUS_REDOX.md` cycle 16.
