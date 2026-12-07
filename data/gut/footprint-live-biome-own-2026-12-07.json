@@ -1,0 +1,15 @@
+{
+  "stamp": "2026-12-07T15:56:30Z",
+  "owner": "biomegate",
+  "wan": "Willis thin-public /footprint",
+  "source": "eastGate dist/client + data/reality",
+  "biome_asset": "index-CU7vWO8X.js",
+  "reality_n": 210,
+  "dromedary": "footprint.primals.eco -> :8097",
+  "ext": "/ext -> :3002",
+  "public": {
+    "fp": 200,
+    "js": 200,
+    "geo": 200
+  }
+}
