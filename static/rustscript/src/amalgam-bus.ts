@@ -62,51 +62,48 @@ export function loadWave(urls: string[]): void {
   urls.forEach(ensureScript);
 }
 
+/** Protein first — RNA petals emit here. Hand redox is crushed when twin exists. */
+function P(n: string, v = 4): string {
+  return `/static/js/redox/emitted/${n}.js?v=${v}`;
+}
+
 export function loadEarth(): void {
   loadWave([
-    '/static/js/redox/earth-amalgam.js?v=2', '/static/js/redox/membrane-earth.js?v=2',
-    '/static/js/redox/pi-senses-globe.js?v=2', '/static/js/redox/mercator-globe.js?v=2',
-    '/static/js/redox/hubble-nadir.js?v=2', '/static/js/redox/atlas-geodesic.js?v=2',
-    '/static/js/redox/gaia-athome.js?v=2', '/static/js/redox/minimap-compass.js?v=2',
+    P('earth-amalgam'), P('membrane-earth'), P('pi-senses-globe'), P('mercator-globe'),
+    P('hubble-nadir'), P('atlas-geodesic'), P('gaia-athome'), P('minimap-compass'),
   ]);
 }
 
 export function loadDesk(): void {
   loadWave([
-    '/static/js/redox/ide-tri.js?v=2', '/static/js/redox/desks-eyes.js?v=2',
-    '/static/js/redox/mesh-crosstalk-ide.js?v=2',
-    '/static/js/redox/litho-data.js?v=1', '/static/js/redox/litho-table.js?v=1',
-    '/static/js/redox/litho-rhythm.js?v=1', '/static/js/redox/litho-desk.js?v=2',
+    P('ide-tri'), P('desks-eyes'), P('mesh-crosstalk-ide'),
+    P('litho-data', 1), P('litho-table', 1), P('litho-rhythm', 1), P('litho-desk'),
   ]);
 }
 
 export function loadGut(): void {
   loadWave([
-    '/static/js/redox/vine-gossip-deck.js?v=2', '/static/js/redox/signal-atomic.js?v=2',
-    '/static/js/redox/ectoderm-skin.js?v=2', '/static/js/redox/ectoderm-lightbox.js?v=2',
-    '/static/js/redox/tube-renvois.js?v=2', '/static/js/redox/rain-surface.js?v=2',
-    '/static/js/redox/guidestone-spectrum.js?v=2', '/static/js/redox/anderson-rebalance.js?v=2',
+    P('vine-gossip-deck'), P('signal-atomic'), P('ectoderm-skin'), P('ectoderm-lightbox'),
+    P('tube-renvois'), P('rain-surface'), P('guidestone-spectrum'), P('anderson-rebalance'),
   ]);
 }
 
 export function loadBody(): void {
   loadWave([
-    '/static/js/redox/mobile-anchor.js?v=2',
-    '/static/js/redox/mic-petaltongue-chipmunk.js?v=2',
-    '/static/js/redox/io-bus.js?v=2',
+    P('mobile-anchor'), P('mic-petaltongue-chipmunk'), P('io-bus'),
   ]);
 }
 
 export function loadWood(): void {
-  const R = (n: string, v = 2) => `/static/js/redox/${n}.js?v=${v}`;
   loadWave([
-    R('campfire-skin', 1), R('campfire-stories', 4), R('senses-shell'), R('desk-p-np', 1), R('nest-unify', 1),
-    R('peace-trefoil'), R('selective-perm'), R('pi-windows'), R('aperture-pair'), R('aperture-shannon'),
-    R('desk-book', 1), R('desk-knn'), R('kevin-desk'), R('kenshi-desk'), R('hud-head', 1),
-    R('epitope-sort', 1), R('footprint-live'), R('gis-vcad'), R('hibiscus'), R('history-atlas'),
-    R('layers-data', 1), R('nestgate-corona'), R('planet-water'), R('read-type', 1), R('reagent-mise'),
-    R('reedit'), R('street-town'), R('tetra-knn', 1), R('tube-feet'), R('core-wheel'),
-    R('bench-cicd', 1), R('cad-osint', 1),
+    P('campfire-skin', 1), P('campfire-stories', 4), P('senses-shell'), P('desk-p-np', 1), P('nest-unify', 1),
+    P('peace-trefoil'), P('selective-perm'), P('pi-windows'), P('aperture-pair'), P('aperture-shannon'),
+    P('desk-book', 1), P('desk-knn'), P('kevin-desk'), P('kenshi-desk'), P('hud-head', 1),
+    P('epitope-sort', 1), P('footprint-live', 4), P('earth-goggles', 1), P('surface-walk', 1), P('detroit-desk', 3),
+    P('gis-vcad'), P('hibiscus'), P('history-atlas'),
+    P('layers-data', 1), P('nestgate-corona'), P('planet-water'), P('read-type', 1), P('reagent-mise'),
+    P('reedit', 4), P('street-town'), P('tetra-knn', 1), P('tube-feet'), P('core-wheel'),
+    P('bench-cicd', 1), P('cad-osint', 1),
   ]);
 }
 

@@ -1,0 +1,180 @@
+{
+  "ts": "2026-12-06T18:26:02.571309+00:00",
+  "crushed_hand_n": 33,
+  "crushed_hand": [
+    {
+      "from": "static/js/redox/as-above-so-below.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/as-above-so-below.js",
+      "stem": "as-above-so-below"
+    },
+    {
+      "from": "static/js/redox/campfire-stories.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/campfire-stories.js",
+      "stem": "campfire-stories"
+    },
+    {
+      "from": "static/js/redox/cogen-facets.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/cogen-facets.js",
+      "stem": "cogen-facets"
+    },
+    {
+      "from": "static/js/redox/detroit-desk.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/detroit-desk.js",
+      "stem": "detroit-desk"
+    },
+    {
+      "from": "static/js/redox/gaia-eyes.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/gaia-eyes.js",
+      "stem": "gaia-eyes"
+    },
+    {
+      "from": "static/js/redox/hud-aperture-cross.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-aperture-cross.js",
+      "stem": "hud-aperture-cross"
+    },
+    {
+      "from": "static/js/redox/hud-body-origin.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-body-origin.js",
+      "stem": "hud-body-origin"
+    },
+    {
+      "from": "static/js/redox/hud-cogen-reform.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-cogen-reform.js",
+      "stem": "hud-cogen-reform"
+    },
+    {
+      "from": "static/js/redox/hud-crosswire-faces.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-crosswire-faces.js",
+      "stem": "hud-crosswire-faces"
+    },
+    {
+      "from": "static/js/redox/hud-desk-edge.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-desk-edge.js",
+      "stem": "hud-desk-edge"
+    },
+    {
+      "from": "static/js/redox/hud-dual-ide-inject.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-dual-ide-inject.js",
+      "stem": "hud-dual-ide-inject"
+    },
+    {
+      "from": "static/js/redox/hud-into-us.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-into-us.js",
+      "stem": "hud-into-us"
+    },
+    {
+      "from": "static/js/redox/hud-layer-cam.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-layer-cam.js",
+      "stem": "hud-layer-cam"
+    },
+    {
+      "from": "static/js/redox/hud-nestgate-body.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-nestgate-body.js",
+      "stem": "hud-nestgate-body"
+    },
+    {
+      "from": "static/js/redox/hud-neural-biomeos.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-neural-biomeos.js",
+      "stem": "hud-neural-biomeos"
+    },
+    {
+      "from": "static/js/redox/hud-outer-intra.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-outer-intra.js",
+      "stem": "hud-outer-intra"
+    },
+    {
+      "from": "static/js/redox/hud-rgb-planes.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-rgb-planes.js",
+      "stem": "hud-rgb-planes"
+    },
+    {
+      "from": "static/js/redox/hud-rimworld-colony.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-rimworld-colony.js",
+      "stem": "hud-rimworld-colony"
+    },
+    {
+      "from": "static/js/redox/hud-shared-sphere.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-shared-sphere.js",
+      "stem": "hud-shared-sphere"
+    },
+    {
+      "from": "static/js/redox/hud-steam-local.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-steam-local.js",
+      "stem": "hud-steam-local"
+    },
+    {
+      "from": "static/js/redox/hud-trefoil-outer.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-trefoil-outer.js",
+      "stem": "hud-trefoil-outer"
+    },
+    {
+      "from": "static/js/redox/hud-unified-front.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-unified-front.js",
+      "stem": "hud-unified-front"
+    },
+    {
+      "from": "static/js/redox/hud-unify-one.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/hud-unify-one.js",
+      "stem": "hud-unify-one"
+    },
+    {
+      "from": "static/js/redox/nest-browser.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/nest-browser.js",
+      "stem": "nest-browser"
+    },
+    {
+      "from": "static/js/redox/nestgate-corona.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/nestgate-corona.js",
+      "stem": "nestgate-corona"
+    },
+    {
+      "from": "static/js/redox/null-point.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/null-point.js",
+      "stem": "null-point"
+    },
+    {
+      "from": "static/js/redox/old-faithful.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/old-faithful.js",
+      "stem": "old-faithful"
+    },
+    {
+      "from": "static/js/redox/pi-ide-compose.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/pi-ide-compose.js",
+      "stem": "pi-ide-compose"
+    },
+    {
+      "from": "static/js/redox/pi-senses.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/pi-senses.js",
+      "stem": "pi-senses"
+    },
+    {
+      "from": "static/js/redox/reedit.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/reedit.js",
+      "stem": "reedit"
+    },
+    {
+      "from": "static/js/redox/rustscript-suck.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/rustscript-suck.js",
+      "stem": "rustscript-suck"
+    },
+    {
+      "from": "static/js/redox/senses-boot.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/senses-boot.js",
+      "stem": "senses-boot"
+    },
+    {
+      "from": "static/js/redox/sovereign-browse.js",
+      "to": "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/sovereign-browse.js",
+      "stem": "sovereign-browse"
+    }
+  ],
+  "fossilized_dups_n": 328,
+  "queue_ts_n": 65,
+  "queue_fp_n": 88,
+  "queue_primal_n": 56,
+  "queue_rust_n": 583,
+  "hand_remaining_n": 3,
+  "ts_petals": 207,
+  "emitted": 265,
+  "rewrites": 50
+}

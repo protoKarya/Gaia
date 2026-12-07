@@ -1,0 +1,20 @@
+{
+  "id": "biomegate-usb-amalgam-review",
+  "stamp": "2026-12-05",
+  "feel": "Gaia on a gate — SteamOS-class appliance, not kernel replacement; Linux+GRUB+NUCLEUS+Neural API; lithoSpore USB seed → Threadripper self-datacenter (3090 · +GPU · 128→256GB)",
+  "theory": "whitePaper/gen6/BIOMEGATE_GAIA_ON_A_GATE.md",
+  "plan": "wateringHole/handoffs/BIOMEGATE_USB_AMALGAM_PLAN_2026-12-05.md",
+  "preflight": {
+    "livespore_graphs_scripts": true,
+    "livespore_x86_64_primals_dir": false,
+    "plasmidBin_primals_present": true,
+    "plasmidBin_magic": "MZ/PE (Windows) — not ELF; cannot seed LiveSpore as-is",
+    "note_stage": "need x86_64-linux-musl genomes → livespore-usb/x86_64/primals before create_livespore / Rufus",
+    "benchScale_root": "fossil → claimed infra/benchScale (missing at Gaia/infra); NUCLEUS scenarios + bearDog validate_roundtrip.sh exist",
+    "agentReagents_root": "fossil → claimed infra/agentReagents (missing); bearDog yaml reagents exist",
+    "docker_client": true,
+    "docker_engine": false,
+    "flash_authorized": false
+  },
+  "amalgam": ["linux_kernel", "grub", "steamos_class_ux", "biomeOS_nucleus", "neural_api", "gaia_gate_identity"]
+}

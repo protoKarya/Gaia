@@ -1,6 +1,6 @@
 /**
  * globe-live-feeds — classic senses membrane+geo live petal (rustScript).
- * Wave 1 pilot. Protein twin: static/js/redox/globe-live-feeds.js
+ * Wave 1 pilot. Protein twin: static/js/redox/emitted/globe-live-feeds.js
  */
 import {
   Result, Ok, Err,

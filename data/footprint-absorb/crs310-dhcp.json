@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-12-03T12:10:31.059670+00:00",
+  "identity": "CRS310-LAN1-DHCP",
+  "role": "Sole LAN1 DHCP authority (not ATT, not GL)",
+  "ip": "192.168.4.2/22",
+  "dhcp": {
+    "server": "gaia-lan1",
+    "pool": "192.168.4.100-192.168.4.199",
+    "lease": "12h",
+    "gateway": "192.168.4.2",
+    "dns": [
+      "192.168.4.2",
+      "192.168.4.3"
+    ],
+    "ntp": "192.168.4.2",
+    "dhcp_snooping": true,
+    "foreign_dhcp_input_drop": true
+  },
+  "static_reservations": {
+    "192.168.4.3": "sporeGate GOLGI",
+    "192.168.4.108": "flint7",
+    "192.168.4.109": "outdoorTik-wAPax",
+    "192.168.4.131": "Flint2 AP-only",
+    "192.168.4.147": "northGate/POLARIS",
+    "192.168.4.160": "milkGate MIDBRAIN",
+    "192.168.4.248": "eastGate BRAIN"
+  },
+  "att_segregated": "192.168.1.2/24 on bridge DISABLED",
+  "note": "CRS310 already was DHCP; redox hardened pool+reservations+NTP. Midbrain/LAN2 meld later once single L2 path safe."
+}

@@ -1,4 +1,4 @@
-﻿# Dogfood squirrel mouths: LOCAL tissue (intra) + OpenRouter (online Squirrel MCP key) + Ultra = big brother
+# Dogfood squirrel mouths: LOCAL tissue (intra) + OpenRouter (online Squirrel MCP key) + Ultra = big brother
 $ErrorActionPreference = "Continue"
 $Repo = Join-Path $env:USERPROFILE "Desktop\Gaia"
 $Out = [ordered]@{
@@ -34,7 +34,7 @@ Write-Host "=== SQUIRREL DOGFOOD MOUTHS ==="
 # 1) LOCAL tissue chat
 try {
   $body = @{
-    model = "gaia-tissue-code:2026-11-13"
+    model = "gaia-tissue-code:2026-12-07"
     messages = @(@{ role = "user"; content = "Reply with exactly: SQUIRREL_INTRA_OK" })
     stream = $false
     max_tokens = 24
@@ -42,7 +42,7 @@ try {
   $r = Invoke-RestMethod "http://127.0.0.1:11434/v1/chat/completions" -Method Post -Body $body -ContentType "application/json" -TimeoutSec 90 -Headers @{ Authorization = "Bearer ollama" }
   $txt = $r.choices[0].message.content
   $Out.smokes += @{ mouth = "intra-tissue"; ok = $true; text = $txt; model = $r.model }
-  $Out.mouths.intra = @{ alive = $true; url = "http://127.0.0.1:11434/v1"; model = "gaia-tissue-code:2026-11-13" }
+  $Out.mouths.intra = @{ alive = $true; url = "http://127.0.0.1:11434/v1"; model = "gaia-tissue-code:2026-12-07" }
   Write-Host "INTRA :: $txt"
 } catch {
   $Out.smokes += @{ mouth = "intra-tissue"; ok = $false; err = $_.Exception.Message }

@@ -1,0 +1,26 @@
+name: GaiaIDE · FIM autocomplete only
+version: 2.2.0
+schema: v1
+# Agent work = Cline/Kilo → ATOMIC. Continue = tabs only (frozen upstream).
+models:
+  - name: GaiaIDE FIM (7b)
+    provider: openai
+    model: qwen2.5-coder:7b
+    apiBase: http://127.0.0.1:7780/v1
+    apiKey: ollama
+    roles:
+      - autocomplete
+  - name: GaiaIDE FIM (1.5b)
+    provider: openai
+    model: qwen2.5-coder:1.5b
+    apiBase: http://127.0.0.1:7780/v1
+    apiKey: ollama
+    roles:
+      - autocomplete
+tabAutocompleteModel:
+  name: GaiaIDE FIM
+  provider: openai
+  model: qwen2.5-coder:1.5b
+  apiBase: http://127.0.0.1:7780/v1
+  apiKey: ollama
+mcpServers: []

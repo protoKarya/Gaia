@@ -1,0 +1,1 @@
+{"id":"chatcmpl-650","object":"chat.completion","created":1796647266,"model":"gaia-tissue-code:latest","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":" OK"},"finish_reason":"stop"}],"usage":{"prompt_tokens":277,"completion_tokens":2,"total_tokens":279}}

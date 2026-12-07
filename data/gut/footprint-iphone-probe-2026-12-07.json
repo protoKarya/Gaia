@@ -1,0 +1,80 @@
+{
+  "iphone_safari": {
+    "index_status": 200,
+    "index_cf": null,
+    "css_links": [
+      "/footprint/css/app.css",
+      "/footprint/assets/index-CQQ23Eme.css"
+    ],
+    "js_links": [
+      "/footprint/assets/index-BXxlNv78.js"
+    ],
+    "assets": {
+      "/footprint/css/app.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "HIT",
+        "len": 202,
+        "html": false,
+        "head": "/* FootPrint \u2014 CSS entrypoint */\n@import url('ba"
+      },
+      "/footprint/assets/index-CQQ23Eme.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "MISS",
+        "len": 63442,
+        "html": false,
+        "head": ".leaflet-pane,.leaflet-tile,.leaflet-marker-icon,."
+      },
+      "/footprint/assets/index-BXxlNv78.js": {
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": "HIT",
+        "len": 457838,
+        "html": false,
+        "head": "const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f|"
+      }
+    },
+    "index_has_app_live": false,
+    "index_has_poison_app_css": true
+  },
+  "iphone_chrome": {
+    "index_status": 200,
+    "index_cf": null,
+    "css_links": [
+      "/footprint/css/app.css",
+      "/footprint/assets/index-CQQ23Eme.css"
+    ],
+    "js_links": [
+      "/footprint/assets/index-BXxlNv78.js"
+    ],
+    "assets": {
+      "/footprint/css/app.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "MISS",
+        "len": 202,
+        "html": false,
+        "head": "/* FootPrint \u2014 CSS entrypoint */\n@import url('ba"
+      },
+      "/footprint/assets/index-CQQ23Eme.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "HIT",
+        "len": 63442,
+        "html": false,
+        "head": ".leaflet-pane,.leaflet-tile,.leaflet-marker-icon,."
+      },
+      "/footprint/assets/index-BXxlNv78.js": {
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": "HIT",
+        "len": 457838,
+        "html": false,
+        "head": "const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f|"
+      }
+    },
+    "index_has_app_live": false,
+    "index_has_poison_app_css": true
+  }
+}

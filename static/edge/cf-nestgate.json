@@ -323,7 +323,7 @@
                         },
                         {
                             "host":  "nestgate.io",
-                            "path":  "/static/js/redox/tube-feet.js",
+                            "path":  "/static/js/redox/emitted/tube-feet.js",
                             "method":  "GET",
                             "count":  45,
                             "status":  200,
@@ -363,7 +363,7 @@
                         },
                         {
                             "host":  "nestgate.io",
-                            "path":  "/static/js/redox/layers-data.js",
+                            "path":  "/static/js/redox/emitted/layers-data.js",
                             "method":  "GET",
                             "count":  3,
                             "status":  200,
@@ -371,7 +371,7 @@
                         },
                         {
                             "host":  "nestgate.io",
-                            "path":  "/static/js/redox/kevin-desk.js",
+                            "path":  "/static/js/redox/emitted/kevin-desk.js",
                             "method":  "GET",
                             "count":  2,
                             "status":  200,

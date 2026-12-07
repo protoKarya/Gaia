@@ -30,8 +30,11 @@
 Kevin Composer / Cursor Override
         │
         ▼
-  nanowire https://….loca.lt/v1   (ephemeral · tip file)
+  nanowire https://….loca.lt/v1   (ephemeral · tip file · runtime/gaia-openai-base.txt)
         │
+        ▼
+  songBird DRAWBRIDGE :7780       (Tower ATOMIC · /v1 → gaia-fleet)
+        │  water_tower_interphase.ps1
         ▼
   polaris fleet :11435            (ollama-fleet-proxy.py)
         │  priority 0
@@ -39,8 +42,15 @@ Kevin Composer / Cursor Override
   biomeGate HEART :11434          (192.168.4.114 · OLLAMA_HOST=0.0.0.0)
         │
         ├── also: LAN HUD gaia-hud :8795  → /api/local-ai /api/hud-ai /api/fleet
+        ├── also: dromedary face ai.primals.eco → 127.0.0.1:7780 (when live)
         ├── also: eastGate Ollama LAN .248:11436 (fleet peer · NOT CF path)
         └── also: northGate / polarisLocal peers in fleet-gates.json
+
+Tower A+B (2026-12-05): drawbridge TOWER_OK · nanowire→7780 not raw 11435 · CF nest untouched
+
+REDOX STABILIZE: ATOMIC = :7780 only (default water_tower_interphase.ps1).
+loca.lt = FERRY (-Ferry) · not identity. Named face https://ai.primals.eco/v1 when origin
+serves drawbridge JSON (today: catch-release HTML). Tip atomic: runtime/gaia-tower-atomic.txt
 ```
 
 **Intraphase / mesh identity**

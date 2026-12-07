@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "id": "alexandria",
+  "home": "https://library.primals.eco/",
+  "law": "library.primals.eco is Alexandria · floats ABOVE the ancient Library of Alexandria on FootPrint",
+  "crust": {
+    "id": "ancient-library-of-alexandria",
+    "label": "Ancient Library of Alexandria · Museion / Brucheion",
+    "lat": 31.2008,
+    "lon": 29.9100,
+    "kind": "heritage",
+    "note": "Eratosthenes · first GIS · ground truth under the digital seat"
+  },
+  "above": {
+    "id": "library-primals-eco",
+    "label": "Alexandria · three books of Gaia",
+    "href": "https://library.primals.eco/",
+    "lat": 31.2008,
+    "lon": 29.9100,
+    "role": "ABOVE · digital seat · same pin · FootPrint goggles",
+    "fp": "https://footprint.primal.eco/?lat=31.2008&lon=29.9100&zoom=16&anchor=alexandria&goggles=1&above=1"
+  },
+  "books": ["glossary", "index", "bestiary"],
+  "aliases": ["https://hud.primals.eco/alexandria", "https://library.primals.eco/"]
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "organ": "gut",
+  "wave": "redox-again",
+  "ts": "2026-12-04T21:05:00-05:00",
+  "forge": {
+    "ran_back": true,
+    "seed": 4291856163,
+    "saved": "data/local-ai/eardancer-forge-20261204-210053.png"
+  },
+  "eaten": [
+    {"id": "_neural_hud.pi", "to": "pi_neural_hud.rs", "api": "/api/neural"},
+    {"id": "webpi.pi", "to": "host_faces + pi_webpi.rs", "api": "/api/webpi"},
+    {"id": "ollama-fleet-proxy.py", "to": "ollama_fleet.rs", "api": "/api/fleet"}
+  ],
+  "law": "run it back · redox again · FULL NUCLEUS",
+  "dogfood": true
+}

@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "organ": "tissue-live",
+  "law": "tissue TAG = ISO date · never latest · SELF provider",
+  "tag_law": "YYYY-MM-DD",
+  "alive": true,
+  "endpoint": "http://127.0.0.1:11434",
+  "openai": "http://127.0.0.1:11434/v1",
+  "api_key": "ollama",
+  "preferred": "gaia-tissue-code:2026-11-13",
+  "mix": [
+    "gaia-tissue-code:2026-11-13",
+    "gaia-tissue-cortex:2026-11-13",
+    "gaia-tissue-reason:2026-11-13",
+    "gaia-tissue-forge:2026-11-13",
+    "gaia-tissue-hands:2026-11-16",
+    "gaia-tissue-gut:2026-11-13",
+    "gaia-tissue-dream:2026-11-13",
+    "gaia-tissue-heart:2026-11-13",
+    "gaia-tissue-oracle:2026-11-13",
+    "gaia-tissue-fast:2026-11-13",
+    "gaia-tissue-triage:2026-11-13",
+    "gaia-tissue-math:2026-11-13",
+    "gaia-tissue-general:2026-11-13"
+  ],
+  "self_provider": true,
+  "cloud_fallback": false,
+  "dogfood": true
+}

@@ -1,0 +1,1 @@
+{"model":"qwen2.5:7b-instruct","messages":[{"role":"user","content":"hi"}],"stream":false,"max_tokens":8}

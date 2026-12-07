@@ -27,12 +27,13 @@ fn redact(s: &str) -> String {
     s.replace("192.168.", "lan.").replace("10.13.37.", "lan.")
 }
 
-fn append(path: &Path, line: &str) {
+fn append(path: &Path, line: &str) -> bool {
     if path.metadata().map(|m| m.len()).unwrap_or(0) > CAP {
-        return;
+        return false;
     }
-    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
-        let _ = f.write_all(line.as_bytes());
+    match std::fs::OpenOptions::new().create(true).append(true).open(path) {
+        Ok(mut f) => f.write_all(line.as_bytes()).is_ok(),
+        Err(_) => false,
     }
 }
 
@@ -76,22 +77,24 @@ pub fn post(repo: &Path, body: &str) -> String {
     if path.metadata().map(|m| m.len()).unwrap_or(0) > CAP {
         return "{\"ok\":false,\"error\":\"full\"}".into();
     }
-    append(&path, &line);
+    if !append(&path, &line) {
+        return "{\"ok\":false,\"error\":\"write\",\"hint\":\"neutron ledger not writable by gaia\"}".into();
+    }
     if name == "reedit" || name == "inbox" {
-        append(&dir.join("inbox.jsonl"), &line);
+        let _ = append(&dir.join("inbox.jsonl"), &line);
     }
     if matches!(name, "inbox" | "wire" | "pony") {
         let dual = format!(
             "{{\"ts\":\"{t}\",\"author\":\"{}\",\"to\":\"all-gates\",\"body\":\"{}\",\"channel\":\"pony\",\"from_gate\":\"{}\",\"agent\":\"{}\"}}\n",
             esc(&author), esc(&text), esc(&gate), esc(&agent)
         );
-        append(&dir.join("pony.jsonl"), &dual);
-        append(&dir.join("pony-express.jsonl"), &dual);
+        let _ = append(&dir.join("pony.jsonl"), &dual);
+        let _ = append(&dir.join("pony-express.jsonl"), &dual);
         let mesh = format!(
             "{{\"ts\":{t},\"from_gate\":\"{}\",\"agent\":\"{}\",\"to_gate\":\"all-gates\",\"topic\":\"water-pass\",\"msg\":\"{}\"}}\n",
             esc(&gate), esc(&agent), esc(&text)
         );
-        append(&repo.join("data/hands/mesh-crosstalk.jsonl"), &mesh);
+        let _ = append(&repo.join("data/hands/mesh-crosstalk.jsonl"), &mesh);
     }
     "{\"ok\":true,\"engine\":\"neutrino\",\"prism\":true,\"pass\":\"gate+agent+mesh+water\",\"dual\":\"pony+mesh\"}".into()
 }

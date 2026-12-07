@@ -1,0 +1,48 @@
+name: GaiaIDE · Nucleus ATOMIC
+version: 2.1.0
+schema: v1
+models:
+  - name: GaiaIDE ATOMIC Code
+    provider: openai
+    model: gaia-tissue-code:2026-12-07
+    apiBase: http://127.0.0.1:7780/v1
+    apiKey: ollama
+    roles: [chat, edit, apply]
+  - name: GaiaIDE Cortex
+    provider: openai
+    model: gaia-tissue-cortex:2026-12-07
+    apiBase: http://127.0.0.1:7780/v1
+    apiKey: ollama
+  - name: GaiaIDE Reason
+    provider: openai
+    model: gaia-tissue-reason:2026-12-07
+    apiBase: http://127.0.0.1:7780/v1
+    apiKey: ollama
+tabAutocompleteModel:
+  name: GaiaIDE complete
+  provider: openai
+  model: gaia-tissue-code:2026-12-07
+  apiBase: http://127.0.0.1:7780/v1
+  apiKey: ollama
+mcpServers:
+  - name: squirrel
+    command: C:\Users\mokke\AppData\Local\Programs\Python\Python312\python.exe
+    args: ["C:/Users/mokke/Desktop/Gaia/primals/squirrel/membrane-lens.py"]
+    env:
+      GAIA_ROOT: "C:/Users/mokke/Desktop/Gaia"
+      LOCAL_AI_ENDPOINT: "http://127.0.0.1:7780"
+      OPENAI_BASE_URL: "http://127.0.0.1:7780/v1"
+      OPENAI_API_KEY: ollama
+      GAIA_MODEL: gaia-tissue-code:2026-12-07
+      OLLAMA_HOST: "http://192.168.4.114:11434"
+      SQUIRREL_DOGFOOD: "1"
+  - name: gaia
+    command: C:/Users/mokke/Desktop/Gaia/primals/squirrel/target/release/gaia-hands.exe
+    args: [mcp]
+    env:
+      GAIA_ROOT: "C:/Users/mokke/Desktop/Gaia"
+      LOCAL_AI_ENDPOINT: "http://127.0.0.1:7780"
+      OPENAI_BASE_URL: "http://127.0.0.1:7780/v1"
+      OPENAI_API_KEY: ollama
+      GAIA_MODEL: gaia-tissue-code:2026-12-07
+      OLLAMA_HOST: "http://192.168.4.114:11434"

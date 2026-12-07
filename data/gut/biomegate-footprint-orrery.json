@@ -1,0 +1,29 @@
+{
+  "organ": "biomegate-footprint-orrery",
+  "stamp": "2026-12-06",
+  "law": "eastGate/northGate FootPrint+globe+orrery+celestial → biomeGate heart → HUD",
+  "northgate": "OFFLINE · unreachable 192.168.4.147 · continue from snowglobe handoff on eastgate",
+  "eastgate": {
+    "status": "UP",
+    "ingested": ["data/reality (168 files)", "orrery/globe/footprint JS", "celestial triad", "snowglobe handoff"]
+  },
+  "biomegate": {
+    "host": "http://192.168.4.114:8096",
+    "service": "biomegate-footprint-static.service",
+    "paths": {
+      "footPrint": "/gardens/proto/footPrint/",
+      "globe": "/data/reality/globe-land.json",
+      "hydro": "/data/reality/hydrosphere-globe.json",
+      "celestial": "/data/reality/solar-celestial-triad.json",
+      "constellations": "/data/reality/constellations-myth.geojson",
+      "orrery": "/static/js/gaia-orrery.js",
+      "relief": "/static/js/redox/footprint-relief.js"
+    }
+  },
+  "hud": {
+    "bridge": "static/js/redox/emitted/biomegate-footprint-bridge.js",
+    "tube_feet": ["FootPrint IDE", "GLOBE land", "CELESTIAL triad", "ORRERY engine"],
+    "senses": "orrery + relief + footprint-live via biomegate heart"
+  },
+  "build_on": "full globe orrery + celestial system (Earth → constellations → zodiac → solar)"
+}

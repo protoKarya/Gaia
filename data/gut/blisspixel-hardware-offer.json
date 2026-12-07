@@ -1,0 +1,12 @@
+{
+  "organ": "outreach",
+  "to": "blisspixel/numinous",
+  "issue": 504,
+  "url": "https://github.com/blisspixel/numinous/issues/504",
+  "pivot_from": 435,
+  "frame": "boost them · learn from them · we happen to have hardware",
+  "offer": ["HARDWARE.md", "local compute", "biomeGate playground (sections)"],
+  "no": ["integration ask", "dataset dump", "reopen 435 as snot-glob"],
+  "hardware": "https://github.com/ecoPrimals/wateringHole/blob/main/HARDWARE.md",
+  "when": "2026-12-06"
+}

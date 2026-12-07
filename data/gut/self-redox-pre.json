@@ -1,0 +1,50 @@
+﻿{
+    "phase":  "pre-self-redox",
+    "primals":  {
+                    "beardog":  {
+
+                                },
+                    "coralreef":  {
+
+                                  },
+                    "nestgate":  {
+
+                                 },
+                    "swarmvine":  {
+
+                                  },
+                    "biomeos":  {
+
+                                },
+                    "sweetgrass":  {
+
+                                   },
+                    "songbird":  {
+
+                                 },
+                    "skunkbat":  {
+
+                                 },
+                    "rhizocrypt":  {
+
+                                   },
+                    "loamspine":  {
+
+                                  },
+                    "squirrel":  {
+
+                                 },
+                    "petaltongue":  {
+
+                                    },
+                    "toadstool":  {
+
+                                  },
+                    "barracuda":  {
+
+                                  }
+                },
+    "steam":  true,
+    "ollama":  true,
+    "ts":  "2026-12-03T14:56:42-05:00"
+}

@@ -1,0 +1,34 @@
+{
+  "tag": "ecoprimal-nucleus-cascade-20261206-0027",
+  "github": {
+    "tag": "ecoprimal-nucleus-cascade-20261206-0027",
+    "repos": {
+      "protoKarya/Gaia": {
+        "create_ok": true,
+        "stderr": ""
+      },
+      "ecoPrimal/Gaia": {
+        "create_ok": false,
+        "stderr": "a release with the same tag name already exists: ecoprimal-nucleus-cascade-20261206-0027\n",
+        "uploads": {
+          "ecoprimal-nucleus-windows-x86_64-20261206.zip": true,
+          "ecoprimal-nucleus-linux-x86_64-20261206.zip": true,
+          "_CASCADE_NOTES.md": true,
+          "nucleus-cascade.json": true
+        }
+      }
+    }
+  },
+  "git": {
+    "commit": "7dcbf449b",
+    "pushes": {
+      "origin": true,
+      "eastgate": true,
+      "forge-gaia": false
+    }
+  },
+  "targets": {
+    "windows-x86_64": "ecoprimal-nucleus-windows-x86_64-20261206.zip",
+    "linux-x86_64": "ecoprimal-nucleus-linux-x86_64-20261206.zip"
+  }
+}

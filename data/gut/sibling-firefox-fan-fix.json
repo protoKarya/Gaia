@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "ts": "2026-12-07T06:36:00-05:00",
+  "firefox": {
+    "was": "manual SOCKS 127.0.0.1:9050 (Tor dead)",
+    "now": "network.proxy.type=5 system (Chrome/WinINET direct)",
+    "user_js": true,
+    "action": "fully quit+reopen Firefox"
+  },
+  "fan": {
+    "was": "CHA1 Manual 0% still loud — DC header often treats 0 as uncontrolled full",
+    "now": "CHA1 idle floor 18% controlled PWM",
+    "plane": "quiet",
+    "asus": "still disabled"
+  }
+}

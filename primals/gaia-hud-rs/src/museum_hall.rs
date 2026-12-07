@@ -75,5 +75,5 @@ pub fn page(slug: &str) -> String {
 <p class='text-muted'>Each primal is a real animal in a real habitat. Glossary names it. Index locates it. GIS places it. How-to is the walk for the future.</p>\
 <nav class='sn-self-wide'><b>halls</b><a class='grx-vbtn' href='/museum'>museum</a><a class='grx-vbtn' href='/family'>FAMILY</a><a class='grx-vbtn' href='/bestiary'>bestiary</a><a class='grx-vbtn' href='/history'>history</a><a class='grx-vbtn' href='/campus'>campus</a><a class='grx-vbtn' href='/senses#mesh'>GIS ↗</a></nav>\
 <div id='sn-family'></div><div id='sn-halls'></div><div id='sn-kings'></div><div id='sn-cards'></div><div id='sn-bestiary'></div><div id='sn-campus'></div><div id='sn-print'></div></main>\
-<script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/museum-hall.js?v={v}'></script></body></html>")
+<script src='/static/js/redox/emitted/cogen-facets.js?v={v}'></script><script src='/static/js/redox/emitted/museum-hall.js?v={v}'></script><script src='/static/js/redox/emitted/tube-feet.js?v={v}'></script></body></html>")
 }

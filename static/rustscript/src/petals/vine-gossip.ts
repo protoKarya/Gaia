@@ -1,6 +1,6 @@
 /**
  * vine-gossip — Tower Atomic + swarmVine Gossip deck (rustScript).
- * Wave 4 gut. Protein twin: static/js/redox/vine-gossip-deck.js
+ * Wave 4 gut. Protein twin: static/js/redox/emitted/vine-gossip-deck.js
  */
 import { register } from '../amalgam-bus';
 

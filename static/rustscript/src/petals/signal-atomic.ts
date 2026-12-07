@@ -1,6 +1,6 @@
 /**
  * signal-atomic — C·Fe·N·P·S Periodic Chemistry + Campfire |i^π|=1 (rustScript).
- * Wave 4 gut. Protein twin: static/js/redox/signal-atomic.js
+ * Wave 4 gut. Protein twin: static/js/redox/emitted/signal-atomic.js
  */
 import { Result, Ok, Err, fromNullable, isSome } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';

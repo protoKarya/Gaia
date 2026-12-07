@@ -1,0 +1,47 @@
+﻿{
+    "ts":  "2026-12-05T08:07:38.3608720-05:00",
+    "tests":  {
+                  "fleet_tags":  {
+                                     "detail":  "models=59",
+                                     "ok":  true,
+                                     "ms":  12
+                                 },
+                  "fleet_v1_models":  {
+                                          "detail":  "n=59",
+                                          "ok":  true,
+                                          "ms":  9
+                                      },
+                  "heart_v1_models":  {
+                                          "detail":  "n=4",
+                                          "ok":  true,
+                                          "ms":  14
+                                      },
+                  "fleet_chat_code":  {
+                                          "detail":  "LIVE_USAGE_OK",
+                                          "ok":  true,
+                                          "ms":  4866
+                                      },
+                  "heart_ssh_gpu":  {
+                                        "detail":  "NVIDIA GeForce RTX 3090, 13659 MiB, 0 % active",
+                                        "ok":  true,
+                                        "ms":  578
+                                    },
+                  "heart_tags":  {
+                                     "detail":  "models=4 names=gaia-tissue-code:2026-12-05,qwen2.5-coder:7b,gaia-tissue-heart:2026-12-05,qwen2.5:7b-instruct",
+                                     "ok":  true,
+                                     "ms":  73
+                                 },
+                  "heart_chat_direct":  {
+                                            "detail":  "LIVE_USAGE_OK",
+                                            "ok":  true,
+                                            "ms":  88
+                                        },
+                  "heart_tissue_identity":  {
+                                                "detail":  "GATE_HEART",
+                                                "ok":  true,
+                                                "ms":  10258
+                                            }
+              },
+    "pass":  8,
+    "fail":  0
+}

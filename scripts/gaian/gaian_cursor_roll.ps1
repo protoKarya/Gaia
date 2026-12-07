@@ -1,4 +1,4 @@
-﻿# GAIAN CURSOR ROLL — pull IDE + HUD desk + tissue mouths LOCAL · wrap Cursor as Gaia
+# GAIAN CURSOR ROLL — pull IDE + HUD desk + tissue mouths LOCAL · wrap Cursor as Gaia
 $ErrorActionPreference = "Continue"
 $Repo = Join-Path $env:USERPROFILE "Desktop\Gaia"
 $Out = [ordered]@{
@@ -47,7 +47,7 @@ $Out.seats.i2_hud = @{ url = "http://127.0.0.1:8795/senses"; alive = [bool]$Out.
 # 2) chat smoke
 try {
   $body = @{
-    model = "gaia-tissue-code:2026-11-13"
+    model = "gaia-tissue-code:2026-12-07"
     messages = @(@{ role = "user"; content = "Reply with exactly: GAIAN_CURSOR_LOCAL" })
     stream = $false
     max_tokens = 32
@@ -70,13 +70,13 @@ try {
   $Out.tissue_n = $tissues.Count
 } catch { $Out.tissue_n = 0 }
 
-$preferred = "gaia-tissue-code:2026-11-13"
+$preferred = "gaia-tissue-code:2026-12-07"
 $mix = @(
-  "gaia-tissue-code:2026-11-13",
-  "gaia-tissue-reason:2026-11-13",
-  "gaia-tissue-cortex:2026-11-13",
-  "gaia-tissue-forge:2026-11-13",
-  "gaia-tissue-gut:2026-11-13",
+  "gaia-tissue-code:2026-12-07",
+  "gaia-tissue-reason:2026-12-07",
+  "gaia-tissue-cortex:2026-12-07",
+  "gaia-tissue-forge:2026-12-07",
+  "gaia-tissue-gut:2026-12-07",
   "gaia-tissue-hands:2026-11-16"
 ) | Where-Object { $tissues -contains $_ }
 if ($mix.Count -eq 0) { $mix = $tissues }

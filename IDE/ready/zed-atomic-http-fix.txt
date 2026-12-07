@@ -1,0 +1,16 @@
+﻿# Zed HTTP error fix · 2026-12-07
+
+Cause: settings.json had illegal /* comments */ (Zed UI auto-commented duplicate keys)
+  → gaia_atomic provider failed to load → "error sending HTTP request to 127.0.0.1"
+
+Also: API key must be ollama (env GAIA_ATOMIC_API_KEY or Agent Settings → gaia_atomic)
+
+Mouth is UP: http://127.0.0.1:7780/v1/chat/completions returns 200
+
+After restart:
+1. Ctrl+Shift+/ open Agent
+2. Model = Gaia tissue code tip
+3. If still asks key: paste ollama
+4. Ask again — she sees workspace via built-in tools + MCP squirrel/gaia
+
+Fallback if ATOMIC flakes: switch model picker to ollama · gaia-tissue-code:2026-12-07

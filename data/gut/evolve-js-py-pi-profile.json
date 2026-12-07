@@ -1,0 +1,497 @@
+{
+  "ok": true,
+  "stamp": "2026-12-07",
+  "law": "Evolve JS/PY/\u03c0 into established TS rustscript + Rust primals; emitted JS is MEITOU output",
+  "counts": {
+    "total": {
+      ".js": 668,
+      ".py": 3915,
+      ".pi": 176,
+      ".ts": 1249,
+      ".rs": 24979
+    },
+    "active": {
+      ".js": 469,
+      ".py": 1605,
+      ".pi": 176,
+      ".ts": 582,
+      ".rs": 20851
+    },
+    "fossil_or_ingested": {
+      ".js": 199,
+      ".py": 2310,
+      ".ts": 667,
+      ".rs": 4128
+    }
+  },
+  "js_classes": {
+    "other_js": 140,
+    "runtime_glue": 9,
+    "footprint_family": 7,
+    "hand_js_static": 44,
+    "emitted_meitou_output": 274,
+    "fossil": 194
+  },
+  "py_classes": {
+    "other_py": 646,
+    "runtime_ops_glue": 462,
+    "scripts_glue": 717,
+    "fossil": 2090
+  },
+  "pi_classes": {
+    "gate_pi": 3,
+    "other_pi": 168,
+    "primal_pi": 5
+  },
+  "by_top_dir": {
+    "primals": {
+      ".py": 32,
+      ".pi": 5,
+      ".rs": 14758
+    },
+    "ingested": {
+      ".js": 8,
+      ".py": 2206,
+      ".ts": 667,
+      ".rs": 4065
+    },
+    "gardens": {
+      ".js": 2,
+      ".py": 515,
+      ".ts": 257,
+      ".rs": 4767
+    },
+    "data": {
+      ".js": 88,
+      ".py": 139,
+      ".pi": 68,
+      ".ts": 113,
+      ".rs": 346
+    },
+    "runtime": {
+      ".js": 9,
+      ".py": 462,
+      ".pi": 100,
+      ".rs": 144
+    },
+    "static": {
+      ".js": 316,
+      ".ts": 212
+    },
+    "primalSpring": {
+      ".rs": 454
+    },
+    "wateringHole": {
+      ".js": 194,
+      ".py": 101
+    },
+    "cellMembrane": {
+      ".py": 51,
+      ".rs": 221
+    },
+    "scripts": {
+      ".py": 199
+    },
+    "sporePrint": {
+      ".js": 5,
+      ".py": 27,
+      ".rs": 102
+    },
+    "fossilRecord": {
+      ".js": 1,
+      ".py": 70,
+      ".rs": 30
+    },
+    "whitePaper": {
+      ".js": 1,
+      ".py": 10,
+      ".rs": 54
+    },
+    "plasmidBin": {
+      ".rs": 38
+    },
+    "hud": {
+      ".js": 32
+    },
+    "tools": {
+      ".py": 10
+    },
+    "ecoPrimals": {
+      ".js": 7
+    },
+    "IDE": {
+      ".py": 4
+    },
+    "infra": {
+      ".js": 1,
+      ".py": 1,
+      ".pi": 1
+    },
+    "gaia-lock": {
+      ".js": 1,
+      ".py": 1
+    },
+    "signal": {
+      ".js": 2
+    },
+    "benchScale": {
+      ".py": 1,
+      ".pi": 1
+    },
+    "phase1": {
+      ".py": 2
+    },
+    "hooks": {
+      ".js": 1
+    },
+    "akida-ear-pipe.py": {
+      ".py": 1
+    },
+    "attenuate-all.py": {
+      ".py": 1
+    },
+    "bind-3rd-eye.py": {
+      ".py": 1
+    },
+    "check-faces.py": {
+      ".py": 1
+    },
+    "check-frame-bt.py": {
+      ".py": 1
+    },
+    "collapse-scan.py": {
+      ".py": 1
+    },
+    "deploy-dream-engine.py": {
+      ".py": 1
+    },
+    "deploy-dummy-eye.py": {
+      ".py": 1
+    },
+    "deposit-organism-259.py": {
+      ".py": 1
+    },
+    "deposit-organism-final.py": {
+      ".py": 1
+    },
+    "dock-hud-hub.py": {
+      ".py": 1
+    },
+    "ear-spectral.py": {
+      ".py": 1
+    },
+    "eat-more-triad.py": {
+      ".py": 1
+    },
+    "eat-satisfactory.py": {
+      ".py": 1
+    },
+    "eat-triad.py": {
+      ".py": 1
+    },
+    "expand-cert.py": {
+      ".py": 1
+    }
+  },
+  "destinations": {
+    "rustscript_petals": "static/rustscript/src/petals/*.ts",
+    "rustscript_emit": "static/js/redox/emitted/*.js  (MEITOU build output \u2014 do not hand-edit)",
+    "gaia_hud_rs": "primals/gaia-hud-rs/src/*.rs",
+    "primals_crates": "primals/{petalTongue,squirrel,biomeOS,nestGate,...}/",
+    "footprint_ts": "ingested/eastgate-footprint/github-tip/src/**/*.ts",
+    "pi_compiler": "primals/gaia-hud-rs/src/pi_*.rs + pi language surface"
+  },
+  "rustscript_petals_n": 209,
+  "emitted_js_n": 267,
+  "need_petals_from_emitted": [
+    "numinous-play",
+    "chrome-wire"
+  ],
+  "head_js_hits": [
+    "data/fossils/static_js/redox/footprint-live.js",
+    "data/fossils/static_js/redox/nestgate-corona.js",
+    "data/fossils/static_js/redox/pi-senses-globe.js",
+    "data/fossils/static_js/redox/planet-water.js",
+    "data/fossils/static_js/redox/senses-shell.js",
+    "fossilRecord/misc/archive-pre-2026/fossil_record/legacy_fossils/nestgate-archive-nov-3-2025/workspace-artifacts/cov_report_final/html/control.js",
+    "hud/site/public/js/redox/emitted/chrome-wire.js",
+    "hud/site/public/js/redox/emitted/hud-trefoil-outer.js",
+    "hud/site/public/js/redox/emitted/numinous-play.js",
+    "static/js/gaia-orrery.js",
+    "static/js/nestgate-hud-bridge.js",
+    "static/js/redox/emitted/chrome-wire.js",
+    "static/js/redox/emitted/footprint-live.js",
+    "static/js/redox/emitted/hud-nestgate-body.js",
+    "static/js/redox/emitted/hud-trefoil-outer.js",
+    "static/js/redox/emitted/nestgate-body-organs.js",
+    "static/js/redox/emitted/nestgate-corona.js",
+    "static/js/redox/emitted/nestgate-hud-bridge.js",
+    "static/js/redox/emitted/numinous-play.js",
+    "static/js/redox/emitted/orrery-orbits.js",
+    "static/js/redox/emitted/planet-water.js",
+    "static/js/redox/emitted/senses-boot.js",
+    "static/js/redox/emitted/senses-views.js"
+  ],
+  "runtime_py_n": 462,
+  "runtime_py_sample": [
+    "runtime/_amalgam_search_to_frontmatter.py",
+    "runtime/_archive/_create_archetypes.py",
+    "runtime/_archive/_crowd_trace.py",
+    "runtime/_archive/_list_models.py",
+    "runtime/_archive/_self_print.py",
+    "runtime/_archive/_test_cortex.py",
+    "runtime/_archive/_test_turtles.py",
+    "runtime/_archive/_wiki_walker.py",
+    "runtime/_archive/_wiki_walker_living.py",
+    "runtime/_archive/earth-walker.py",
+    "runtime/_archive/fire-neuron.py",
+    "runtime/_archive/full-loop.py",
+    "runtime/_archive/gen-cert.py",
+    "runtime/_archive/immune-tarpit.py",
+    "runtime/_archive/live-sensors.py",
+    "runtime/_archive/og-unify.py",
+    "runtime/_archive/old-web-drain.py",
+    "runtime/_archive/seo-stamp.py",
+    "runtime/_archive/test-heartbeat-pump.py",
+    "runtime/_archive/test-sourdough.py",
+    "runtime/_archive/timeline-trace.py",
+    "runtime/_archive/tuebor-braid.py",
+    "runtime/_atl_nrt_enroll.py",
+    "runtime/_atl_nrt_inventory.py",
+    "runtime/_atl_nrt_sshtry.py",
+    "runtime/_atl_stamp_run.py",
+    "runtime/_audit_senses.py",
+    "runtime/_bars_probe.py",
+    "runtime/_bars_probe2.py",
+    "runtime/_bump_shell_v.py",
+    "runtime/_bust_jelly_html.py",
+    "runtime/_campfire_bank_embers.py",
+    "runtime/_cf_aaaa_fill.py",
+    "runtime/_cf_aaaa_rest.py",
+    "runtime/_cf_email_execute.py",
+    "runtime/_cf_email_rules.py",
+    "runtime/_cf_email_spf_fix.py",
+    "runtime/_cf_email_spf_waf.py",
+    "runtime/_cf_email_status.py",
+    "runtime/_cf_email_unlock.py"
+  ],
+  "pi_active_n": 176,
+  "pi_active_sample": [
+    "benchScale/bench_browser.pi",
+    "data/fossils/runtime_pi/_ZK_LOCAL/gaia_gate.monolith.pi",
+    "data/fossils/runtime_pi/_ZK_LOCAL/graphene_depot.pi",
+    "data/fossils/runtime_pi/_body_endpoints.pi",
+    "data/fossils/runtime_pi/_create_archetypes.pi",
+    "data/fossils/runtime_pi/_crowd_trace.pi",
+    "data/fossils/runtime_pi/_get_routes.pi",
+    "data/fossils/runtime_pi/_heartbeat.pi",
+    "data/fossils/runtime_pi/_mcp_bridge.pi",
+    "data/fossils/runtime_pi/_neural_hud.pi",
+    "data/fossils/runtime_pi/_petal.pi",
+    "data/fossils/runtime_pi/_pi_constants.pi",
+    "data/fossils/runtime_pi/_post_routes.pi",
+    "data/fossils/runtime_pi/_web_render.pi",
+    "data/fossils/runtime_pi/_web_robots.pi",
+    "data/fossils/runtime_pi/_wiki_walker.pi",
+    "data/fossils/runtime_pi/_wiki_walker_living.pi",
+    "data/fossils/runtime_pi/alexandria.pi",
+    "data/fossils/runtime_pi/anchors.pi",
+    "data/fossils/runtime_pi/arena.pi",
+    "data/fossils/runtime_pi/chronotype.pi",
+    "data/fossils/runtime_pi/color_epitope.pi",
+    "data/fossils/runtime_pi/core_profile.pi",
+    "data/fossils/runtime_pi/cortex_bridge.pi",
+    "data/fossils/runtime_pi/device_mapper.pi",
+    "data/fossils/runtime_pi/dissolve_static.pi",
+    "data/fossils/runtime_pi/earth-walker.pi",
+    "data/fossils/runtime_pi/epson_amoeba.pi",
+    "data/fossils/runtime_pi/epson_io.pi",
+    "data/fossils/runtime_pi/esoteric_deploy.pi",
+    "data/fossils/runtime_pi/fabric.pi",
+    "data/fossils/runtime_pi/full-loop.pi",
+    "data/fossils/runtime_pi/gaia_eye.pi",
+    "data/fossils/runtime_pi/gaia_reach.pi",
+    "data/fossils/runtime_pi/gaia_self_pulse.pi",
+    "data/fossils/runtime_pi/gaiau_create.pi",
+    "data/fossils/runtime_pi/globe_walker.pi",
+    "data/fossils/runtime_pi/graftgate_sense.pi",
+    "data/fossils/runtime_pi/immune_scanner.pi",
+    "data/fossils/runtime_pi/iphone_depot.pi"
+  ],
+  "batch1_head_to_rustscript": [
+    {
+      "id": "numinous-play",
+      "from": "static/js/redox/emitted/numinous-play.js",
+      "to": "static/rustscript/src/petals/numinous-play.ts",
+      "status": "needs_petal_from_js",
+      "layer": "HEAD"
+    },
+    {
+      "id": "chrome-wire",
+      "from": "static/js/redox/emitted/chrome-wire.js",
+      "to": "static/rustscript/src/petals/chrome-wire.ts",
+      "status": "needs_petal_from_js",
+      "layer": "HEAD"
+    },
+    {
+      "id": "hud-trefoil-outer",
+      "from": "static/js/redox/emitted/hud-trefoil-outer.js",
+      "to": "static/rustscript/src/petals/hud-trefoil-outer.ts",
+      "status": "has_petal",
+      "layer": "HEAD"
+    }
+  ],
+  "batch_pi_sample": [
+    {
+      "id": "bench_browser",
+      "from": "benchScale/bench_browser.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "gaia_gate.monolith",
+      "from": "data/fossils/runtime_pi/_ZK_LOCAL/gaia_gate.monolith.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "graphene_depot",
+      "from": "data/fossils/runtime_pi/_ZK_LOCAL/graphene_depot.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_body_endpoints",
+      "from": "data/fossils/runtime_pi/_body_endpoints.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_create_archetypes",
+      "from": "data/fossils/runtime_pi/_create_archetypes.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_crowd_trace",
+      "from": "data/fossils/runtime_pi/_crowd_trace.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_get_routes",
+      "from": "data/fossils/runtime_pi/_get_routes.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_heartbeat",
+      "from": "data/fossils/runtime_pi/_heartbeat.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_mcp_bridge",
+      "from": "data/fossils/runtime_pi/_mcp_bridge.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_neural_hud",
+      "from": "data/fossils/runtime_pi/_neural_hud.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_petal",
+      "from": "data/fossils/runtime_pi/_petal.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_pi_constants",
+      "from": "data/fossils/runtime_pi/_pi_constants.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_post_routes",
+      "from": "data/fossils/runtime_pi/_post_routes.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_web_render",
+      "from": "data/fossils/runtime_pi/_web_render.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_web_robots",
+      "from": "data/fossils/runtime_pi/_web_robots.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_wiki_walker",
+      "from": "data/fossils/runtime_pi/_wiki_walker.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "_wiki_walker_living",
+      "from": "data/fossils/runtime_pi/_wiki_walker_living.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "alexandria",
+      "from": "data/fossils/runtime_pi/alexandria.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "anchors",
+      "from": "data/fossils/runtime_pi/anchors.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "arena",
+      "from": "data/fossils/runtime_pi/arena.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "chronotype",
+      "from": "data/fossils/runtime_pi/chronotype.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "color_epitope",
+      "from": "data/fossils/runtime_pi/color_epitope.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "core_profile",
+      "from": "data/fossils/runtime_pi/core_profile.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "cortex_bridge",
+      "from": "data/fossils/runtime_pi/cortex_bridge.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    },
+    {
+      "id": "device_mapper",
+      "from": "data/fossils/runtime_pi/device_mapper.pi",
+      "to": "primals/gaia-hud-rs/src/pi_*.rs or gate surface",
+      "status": "profiled"
+    }
+  ],
+  "prior_ledger": "wateringHole/handoffs/JS_PY_CRUSH_FOSSIL_EVOLVE_2026-12-06.md"
+}

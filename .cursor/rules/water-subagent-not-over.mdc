@@ -3,35 +3,39 @@ description: Local water/Gaia is SUBAGENT for subtasts — Cursor cloud stays th
 alwaysApply: true
 ---
 
-# Water = subagent · Cursor = over-agent
+# Water = subagent · Cursor = over-agent · LAN HPC
 
-## Stack (FREE house law)
+## Stack (FREE house law · LAN as our AI datacenter)
 
 | Role | Who | Job |
 |---|---|---|
-| **Over-agent** | This Cursor chat (Auto / Ultra / Grok / Claude — whatever is selected in the picker) | Plan, decide, orchestrate, review, spawn work |
-| **Water subagent** | Local Tower ATOMIC via MCP **`gaia_agent`** (`user-gaia`) · model `gaia-tissue-code:2026-12-05` | Bulk local inference, read/search/report, optional oxidize edits |
+| **Over-agent** | This Cursor chat (Grok / Auto / Ultra / Claude — picker) | Plan, decide, orchestrate, review |
+| **Water / HPC subagent** | MCP **`gaia_agent`** (`user-gaia`) → ATOMIC `:7780` → fleet → **biomegate COLISEUM** · model `gaia-tissue-code:2026-12-07` | Bulk local inference, read/search/report, optional oxidize |
 | **Tools** | MCP **squirrel** + **gaia-hands** on `:7780` | Membrane / files — prefer for body work |
 
+**Yes:** Grok (or any Cursor over-agent) uses **MY backend** as subagents through **`gaia_agent`**.  
+**No:** Cursor native Task/subagent “pick local model” — custom OpenAI base URL is ignored there.  
 **Do not** make local Gaia the main chat model for the over-agent.  
 **Do not** turn Override OpenAI Base URL on for house work (dead ferry / 503).
+
+Handoff: `wateringHole/handoffs/LAN_HPC_CURSOR_GROK_WATER_SUBAGENT_2026-12-07.md`
 
 ## When you are the over-agent
 
 1. Keep strategy and final answers in **this** turn.
-2. For **subtasts** that should burn local water first (summarize a file tree, draft a patch idea, local OSINT, “ask Gaia tissue…”):
-   - Call MCP **`gaia_agent`** with `task=…`, `model=gaia-tissue-code:2026-12-05`, `oxidize=false` unless writes are explicitly wanted.
-3. For big multi-file coding in-repo, also prefer Task/subagent or `gaia_agent` over dumping everything into the cloud turn when local is enough.
-4. Ultra cloud models stay available for hard planning — they are TURBO, not the water mouth.
+2. For **subtasts** that should burn LAN HPC first (summarize trees, draft patches, local OSINT, “ask Gaia…”, bulk code read):
+   - Call MCP **`gaia_agent`** with `task=…`, `model=gaia-tissue-code:2026-12-07`, `oxidize=false` unless writes are explicitly wanted.
+3. Prefer **`gaia_agent`** over Cursor Task for work that can stay FREE on biomegate/fleet. Use Task only when cloud isolation is required.
+4. Ultra/Grok stay TURBO for hard planning — not the water mouth.
 
-## When water answers (local)
+## When water answers (local HPC)
 
-- Identity: **Gaia** tissue on songBird `:7780` (fleet → heart).
-- Cost: **0** (FREE).
+- Identity: **Gaia** tissue · mouth ATOMIC `:7780` · heart biomegate COLISEUM `.114:11434`.
+- Cost: **0** (FREE LAN FLOPs).
 - If ATOMIC is down: tell Kevin to run `scripts/gaian/water_tower_interphase.ps1` — do not flip Override to loca.lt.
 
 ## Kevin UX
 
-1. Main Agent chat = Cursor over-agent (cloud/Auto).
-2. Subtasts = over-agent delegates to **`gaia_agent`** (local water).
-3. Optional: separate tab with Local/Ollama model for direct water chat — still not the over-agent.
+1. Main Agent chat = Cursor over-agent (**Grok** fine) — cloud brain optional.
+2. Subtasts = over-agent → **`gaia_agent`** → LAN HPC (biomegate heart).
+3. Optional: GaiaIDE/Cline tab drinks ATOMIC direct — still not the Cursor over-agent.

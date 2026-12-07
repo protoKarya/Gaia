@@ -1,0 +1,15 @@
+{
+    "organ":  "mise-zed",
+    "ts":  "2026-12-07T11:19:17.5209525-05:00",
+    "zed":  "C:\\Users\\mokke\\AppData\\Local\\Programs\\Zed\\Zed.exe",
+    "version":  "1.31.0",
+    "settings":  "C:\\Users\\mokke\\AppData\\Roaming\\Zed\\settings.json",
+    "tip":  "gaia-tissue-code:2026-12-07",
+    "act":  "qwen3.8:27b",
+    "mouths":  [
+                   "http://127.0.0.1:7780/v1/models=200",
+                   "http://127.0.0.1:11434/v1/models=200"
+               ],
+    "shim":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\gaia-zed.cmd",
+    "law":  "Cline primary Â· Zed probe GPL-3 Rust Â· ATOMIC mouth"
+}

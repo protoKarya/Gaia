@@ -1,0 +1,60 @@
+{
+  "organ": "footprint-biome-transplant",
+  "law": "biomegate+WAN own live tip \u00b7 eastGate artifact only",
+  "wan": {
+    "https://footprint.primals.eco/footprint/?view=globe": {
+      "status": 200,
+      "ct": "text/html",
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta name=\"f"
+    },
+    "https://footprint.primals.eco/footprint/?view=local": {
+      "status": 200,
+      "ct": "text/html",
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta name=\"f"
+    },
+    "https://footprint.primals.eco/footprint/css/app.css": {
+      "status": 200,
+      "ct": "text/css",
+      "html": false,
+      "head": "/* FootPrint \u2014 CSS entrypoint */\n@import url('base.cs"
+    },
+    "https://footprint.primals.eco/footprint/data/reality/lithosphere.json": {
+      "status": 200,
+      "ct": "application/json",
+      "html": false,
+      "head": "{\n  \"id\": \"lithosphere\",\n  \"title\": \"Gaia lithosphere \\"
+    },
+    "https://footprint.primals.eco/footprint/data/reality/site-atlas.geojson": {
+      "status": 200,
+      "ct": "application/geo+json",
+      "html": false,
+      "head": "{\n  \"type\": \"FeatureCollection\",\n  \"name\": \"gaia-site-a"
+    },
+    "https://footprint.primals.eco/footprint/data/reality/gate-body.geojson": {
+      "status": 200,
+      "ct": "application/geo+json",
+      "html": false,
+      "head": "{\n  \"type\": \"FeatureCollection\",\n  \"name\": \"gate-body\","
+    },
+    "http://192.168.4.114:8096/footprint/?view=local": {
+      "status": 200,
+      "ct": "text/html",
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta name=\"f"
+    },
+    "http://192.168.4.114:8096/footprint/data/reality/lithosphere.json": {
+      "status": 200,
+      "ct": "application/json",
+      "html": false,
+      "head": "{\n  \"id\": \"lithosphere\",\n  \"title\": \"Gaia lithosphere \\"
+    },
+    "http://192.168.4.114:8096/footprint/data/reality/site-atlas.geojson": {
+      "status": 200,
+      "ct": "application/geo+json",
+      "html": false,
+      "head": "{\n  \"type\": \"FeatureCollection\",\n  \"name\": \"gaia-site-a"
+    }
+  }
+}

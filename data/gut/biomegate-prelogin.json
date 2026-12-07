@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "organ": "biomegate-prelogin-diagnosis",
+  "ts": "2026-12-05T07:26:02.852494",
+  "finding": "biomeGate compute is NOT .3 (Tik). Live Ubuntu answers at .114/.113 with sshd; agent key not enrolled. Classic post-apt NVIDIA/GDM pre-login hang with SSH still up.",
+  "live": {
+    "ip": "192.168.4.114",
+    "alt_ip": "192.168.4.113",
+    "mac": "94:e6:f7:2c:e1:10",
+    "ssh": "OpenSSH_10.2p1 Ubuntu-2ubuntu3.8",
+    "auth": "Permission denied publickey,password \u2014 need console enroll or password"
+  },
+  "dead_wrong": {
+    "ip": "192.168.4.3",
+    "what": "MikroTik Tik / sporeGate GOLGI seat in CRS310 reservations"
+  },
+  "historical_asrock": {
+    "ip": "192.168.4.198",
+    "mac": "b4:2e:99:a7:91:a5",
+    "status": "unreachable now"
+  },
+  "hardware_target": "Threadripper seat \u00b7 double RAM when live \u00b7 join water fleet :11435",
+  "pubkey_to_enroll": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDrOYDeRz5XH/NdVAixDM4E7QTB1nSwjjkiFfYi2f+FD northgate-to-golgiBody",
+  "recovery": [
+    "At biomegate keyboard: Ctrl+Alt+F3 (or F2) \u2192 TTY login",
+    "If GDM/nvidia wedged: sudo systemctl isolate multi-user.target",
+    "sudo mkdir -p /root/.ssh && sudo tee -a /root/.ssh/authorized_keys",
+    "paste northgate-to-golgiBody ed25519 pubkey \u00b7 chmod 600",
+    "from polaris: ssh biomegate \u2192 hostnamectl; nvidia-smi; systemctl enable --now ssh ollama",
+    "then scripts/gaian/water_fleet_enmesh.ps1 and add biomeGate URL to proxy"
+  ]
+}

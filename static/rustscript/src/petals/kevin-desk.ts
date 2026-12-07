@@ -1,6 +1,6 @@
 /**
  * kevin-desk — OUTER TRIAD billboard algebra (rustScript).
- * Protein twin: static/js/redox/kevin-desk.js
+ * Protein twin: static/js/redox/emitted/kevin-desk.js
  */
 import { register } from '../amalgam-bus';
 

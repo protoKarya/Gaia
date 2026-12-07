@@ -1,0 +1,23 @@
+# ═══════════════════════════════════════════════════════════
+# SVARTALFHEIM GATE — owned by biomeGate (dedicated NUCLEUS)
+# Dark-elf Tor pores · seed/spore store · HUD face
+# Polaris GaiaTor DEFERS — do not duplicate start on the chair
+# ═══════════════════════════════════════════════════════════
+DataDirectory /var/lib/tor
+SocksPort 0.0.0.0:9050
+ControlPort 127.0.0.1:9051
+CookieAuthentication 1
+
+# Hidden service — Svartalfheim identity lives on the HEART
+HiddenServiceDir /var/lib/tor/svartalfheim/
+HiddenServicePort 80 127.0.0.1:8096
+HiddenServicePort 8096 127.0.0.1:8096
+HiddenServicePort 11434 127.0.0.1:11434
+# NUCLEUS / nest peers on heart
+HiddenServicePort 8080 127.0.0.1:8080
+HiddenServicePort 8090 127.0.0.1:8090
+HiddenServicePort 8091 127.0.0.1:8091
+HiddenServicePort 7700 127.0.0.1:7700
+HiddenServicePort 7780 127.0.0.1:7780
+
+Log notice stdout

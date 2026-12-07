@@ -11,6 +11,7 @@ pub fn json(repo: &Path) -> String {
 "sources":[{{"id":"osm","name":"OSM Overpass"}},{{"id":"regrid","name":"Regrid parcels"}},{{"id":"fema","name":"FEMA flood"}},{{"id":"usgs","name":"USGS 3DEP"}},{{"id":"nrcs","name":"NRCS soils"}},{{"id":"mi","name":"Michigan GIS"}},{{"id":"parks","name":"US+MI parks"}},{{"id":"kenshi-plate","name":"Kenshi plate bounty"}},{{"id":"water-flow","name":"WATER FLOW CAD"}},{{"id":"body-knn","name":"Body 3D KNN tetra"}},{{"id":"depth-height","name":"Depth+Height CAD"}},{{"id":"admin-nations","name":"Nations · states"}}],
 "prints":[
 {{"id":"uni-msu","label":"Gaia University · FOREHEAD over MSU","kind":"inner","lat":42.7010,"lon":-84.4822,"note":"FootPrint origin · sporePrint birth"}},
+{{"id":"alexandria","label":"library.primals.eco · ABOVE ancient Library of Alexandria","kind":"written","lat":31.2008,"lon":29.9100,"note":"Museion crust · digital seat floats ABOVE · Eratosthenes"}},
 {{"id":"addrc","label":"MSU ADDRC · Gonzales","kind":"inner","lat":42.7226,"lon":-84.4748}},
 {{"id":"wells","label":"Wells Hall · Anderson-QS","kind":"inner","lat":42.7313,"lon":-84.4833}},
 {{"id":"bean","label":"John Bean Building","kind":"inner","lat":42.7184,"lon":-84.5440,"ring":[[42.7196,-84.5456],[42.7196,-84.5424],[42.7172,-84.5424],[42.7172,-84.5456]]}},
@@ -34,12 +35,13 @@ pub fn json(repo: &Path) -> String {
 {{"id":"campus","href":"https://hud.primals.eco/campus","lat":42.726,"lon":-84.50,"kind":"inner"}},
 {{"id":"inner","href":"https://hud.primals.eco/inner","lat":42.726,"lon":-84.50,"kind":"inner"}},
 {{"id":"nestgate","href":"https://nestgate.io/","lat":-33.87,"lon":151.21,"kind":"oral"}},
+{{"id":"alexandria","href":"https://library.primals.eco/","lat":31.2008,"lon":29.9100,"kind":"written","above":"ancient Library of Alexandria","fp":"https://footprint.primal.eco/?lat=31.2008&lon=29.9100&zoom=16&anchor=alexandria&goggles=1&above=1"}},
 {{"id":"kenshi","href":"https://kenshi.primals.eco/","lat":20.0,"lon":20.0,"kind":"oral"}}]}},
 "tideglass":{{"mouth":"https://tideglass.primals.eco/","kind":"protist","role":"GPS gene-sign","paper":"Xing 2026 Cell",
 "pins":[{{"id":"addrc","label":"MSU ADDRC · Gonzales","kind":"sign","lat":42.7226,"lon":-84.4748}},
 {{"id":"wells","label":"Wells Hall · Anderson-QS","kind":"sign","lat":42.7313,"lon":-84.4833}}]}},
 "willis":{{"role":"Circle of Willis · 5 WAN plasmids · back-triangulate chorus+visitors","api":"/api/willis","faces":["syd","fsn","atl","va","nrt"]}},
-"weave":{{"hud":"/senses#earth","fp":"https://footprint.primal.eco/?lat=42.7010&lon=-84.4822&goggles=1","mesh":"/api/gis/mesh","shadow":"/api/shadow","willis":"/api/willis"}},
+"weave":{{"hud":"/senses#earth","fp":"https://footprint.primal.eco/?lat=42.7010&lon=-84.4822&goggles=1","alexandria":"https://library.primals.eco/","fp_alexandria":"https://footprint.primal.eco/?lat=31.2008&lon=29.9100&zoom=16&anchor=alexandria&goggles=1&above=1","mesh":"/api/gis/mesh","shadow":"/api/shadow","willis":"/api/willis"}},
 "wlan":{{"vis":"lan","painted":false,"law":"chromatic GIS + wifi radar stay private · never dump homestead IPs on public GIS"}},
 "locals":{locals},"shared":"one lat/lon grid · each gate is a local · NOAA skin · inner campus on crust · outer VPS on WAN · FootPrint weaves HUD+mesh"}}"#
     )

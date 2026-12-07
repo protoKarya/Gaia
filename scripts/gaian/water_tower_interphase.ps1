@@ -1,4 +1,4 @@
-﻿# WATER TOWER INTERPHASE — songBird drawbridge :7780 → fleet :11435 → biomeGate
+# WATER TOWER INTERPHASE — songBird drawbridge :7780 → fleet :11435 → biomeGate
 # ATOMIC mouth = :7780 (stable). loca.lt = FERRY only (Cursor private-IP ban).
 # Named face when live: https://ai.primals.eco/v1 (dromedary) — not catch-release HTML.
 # Eastgate CF nest untouched.
@@ -122,7 +122,7 @@ if ($wantFerry) {
     python (Join-Path $Repo 'scripts\gaian\gaian_cursor_wire_db.py')
     Write-Host "PHASE B FERRY OK: $base (loca→:7780) — ephemeral · not ATOMIC identity"
     Write-Host 'Named face target: https://ai.primals.eco/v1 when origin serves drawbridge JSON'
-    Write-Host 'Override ferry tip · key ollama · gaia-tissue-code:2026-12-05'
+    Write-Host 'Override ferry tip · key ollama · gaia-tissue-code:2026-12-07'
   }
 } else {
   Write-Host 'FERRY skipped (default). ATOMIC only. Pass -Ferry for loca.lt Override bridge.'

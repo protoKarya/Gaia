@@ -1,0 +1,2822 @@
+{
+  "ok": true,
+  "stamp": "2026-12-07",
+  "fossil_root": "wateringHole/fossils/dirt-crush-2026-12-07",
+  "moved_n": 604,
+  "moved": [
+    {
+      "path": "data/gut/water-tower-interphase.log.err",
+      "reason": "log-dirt+locked-copy",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/water-tower-interphase.log.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/cf-water-tunnel.log.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/cf-water-tunnel.log.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/fleet-proxy.log.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/fleet-proxy.log.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/gaia-ide-build.log.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/gaia-ide-build.log.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/gaia-ide-run.log.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/gaia-ide-run.log.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_base_1.0.safetensors.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_base_1.0.safetensors.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_base_1.0.safetensors.out",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_base_1.0.safetensors.out"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_refiner_1.0.safetensors.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_refiner_1.0.safetensors.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_refiner_1.0.safetensors.out",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_refiner_1.0.safetensors.out"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sdxl-once.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sdxl-once.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sdxl-once.out",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sdxl-once.out"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/pull-qwen38-27b.log.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/pull-qwen38-27b.log.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/pull-qwen38-fresh.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/pull-qwen38-fresh.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/squirrel-server.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/squirrel-server.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/squirrel-server.out",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/squirrel-server.out"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/water-nanowire.log.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/water-nanowire.log.err"
+    },
+    {
+      "path": "wateringHole/fossils/dirt-crush-2026-12-07/data/gut/water-tower-interphase.log.err",
+      "reason": "log-dirt",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/water-tower-interphase.log.err"
+    },
+    {
+      "path": "runtime/_anderson_lab.html",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_anderson_lab.html"
+    },
+    {
+      "path": "runtime/_cf_agent_setup_prompt.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_cf_agent_setup_prompt.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/bdconfig.tar",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/bdconfig.tar"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/Cargo.toml",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/Cargo.toml"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/LICENSE",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/LICENSE"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/README.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/README.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/examples/generate_config.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/examples/generate_config.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/defaults.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/defaults.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/discovery.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/discovery.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/btsp.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/btsp.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/capacity.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/capacity.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/capacity_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/capacity_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/crypto.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/crypto.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/crypto_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/crypto_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/hsm.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/hsm.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/hsm_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/hsm_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/limits.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/limits.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/limits_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/limits_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/mod.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/mod.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/monitoring.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/monitoring.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/monitoring_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/monitoring_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/network.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/network.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/network_addresses.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/network_addresses.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/network_coverage_extension.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/network_coverage_extension.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/network_hosts.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/network_hosts.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/network_ports.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/network_ports.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/paths.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/paths.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/paths_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/paths_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/config.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/config.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/discoverer.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/discoverer.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/env.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/env.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/hierarchical.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/hierarchical.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/mod.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/port_discovery/mod.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/security.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/security.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/security_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/security_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/builder.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/builder.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/builder_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/builder_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/core.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/core.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/defaults.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/defaults.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/mod.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/mod.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/validation.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/validation.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/validation_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/domains/timeouts_new/validation_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/compute.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/compute.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/discovery.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/discovery.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/identity.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/identity.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/mod.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/mod.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/monitoring.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/monitoring.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/network.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/network.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/paths.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/paths.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/runtime.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/runtime.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/env_keys/security.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/env_keys/security.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/error.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/error.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/global.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/global.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/hierarchy/mod.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/hierarchy/mod.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/hierarchy/overrides.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/hierarchy/overrides.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/hierarchy/tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/hierarchy/tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/lib.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/lib.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/loader.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/loader.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/loader_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/loader_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/runtime_network_discovery.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/runtime_network_discovery.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/validation.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/validation.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/src/zero_hardcoding.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/src/zero_hardcoding.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-config/tests/timeout_integration_test.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-config/tests/timeout_integration_test.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/Cargo.toml",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/Cargo.toml"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/LICENSE",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/LICENSE"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/LICENSE-DOCS.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/LICENSE-DOCS.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/README.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/README.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/android.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/android.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/categories.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/categories.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/constructors_unified.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/constructors_unified.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/core.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/core.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/examples_enhanced.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/examples_enhanced.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/lib.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/lib.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/process_env.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/process_env.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/result_extensions.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/result_extensions.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/tests/comprehensive_error_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/tests/comprehensive_error_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/tests/edge_cases_errors.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/tests/edge_cases_errors.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/tests/error_construction_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/tests/error_construction_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/tests/error_path_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/tests/error_path_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/tests/mod.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/tests/mod.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/src/tests/result_extension_deep_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/src/tests/result_extension_deep_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/beardog-errors/tests/error_comprehensive_tests.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/beardog-errors/tests/error_comprehensive_tests.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-bubble/Cargo.toml",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-bubble/Cargo.toml"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-bubble/LICENSE",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-bubble/LICENSE"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-bubble/LICENSE-DOCS.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-bubble/LICENSE-DOCS.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-bubble/README.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-bubble/README.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-bubble/src/main.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-bubble/src/main.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-hands/Cargo.toml",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-hands/Cargo.toml"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-hands/LICENSE",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-hands/LICENSE"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-hands/LICENSE-DOCS.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-hands/LICENSE-DOCS.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-hands/README.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-hands/README.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-hands/src/agent.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-hands/src/agent.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-hands/src/main.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-hands/src/main.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-hands/src/tools.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-hands/src/tools.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-pin/Cargo.toml",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-pin/Cargo.toml"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-pin/LICENSE",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-pin/LICENSE"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-pin/LICENSE-DOCS.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-pin/LICENSE-DOCS.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-pin/README.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-pin/README.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/gaia-pin/src/main.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/gaia-pin/src/main.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/more.tar",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/more.tar"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/songbird-process-env/Cargo.toml",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/songbird-process-env/Cargo.toml"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/songbird-process-env/LICENSE",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/songbird-process-env/LICENSE"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/songbird-process-env/README.md",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/songbird-process-env/README.md"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/songbird-process-env/src/lib.rs",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/songbird-process-env/src/lib.rs"
+    },
+    {
+      "path": "runtime/_crate_publish_stage/stage.tar",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_crate_publish_stage/stage.tar"
+    },
+    {
+      "path": "runtime/_fp_index_bundle.js",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_fp_index_bundle.js"
+    },
+    {
+      "path": "runtime/_neural_hud.pi",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_neural_hud.pi"
+    },
+    {
+      "path": "runtime/_staging_experiments/biome.jsonl",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/biome.jsonl"
+    },
+    {
+      "path": "runtime/_staging_experiments/experiment-runs.jsonl",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/experiment-runs.jsonl"
+    },
+    {
+      "path": "runtime/_staging_experiments/live-labs.json",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/live-labs.json"
+    },
+    {
+      "path": "runtime/_staging_experiments/merged.jsonl",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/merged.jsonl"
+    },
+    {
+      "path": "runtime/_staging_experiments/mesh_experiments.json",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/mesh_experiments.json"
+    },
+    {
+      "path": "runtime/_staging_experiments/willis.jsonl",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/willis.jsonl"
+    },
+    {
+      "path": "runtime/_staging_fp_live/biome-fix-sha-open.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/biome-fix-sha-open.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/biome-open-lan.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/biome-open-lan.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/biome-owner-inject.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/biome-owner-inject.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/biome-restore-8096.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/biome-restore-8096.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/biome-scrub-and-pack.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/biome-scrub-and-pack.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/biome-transplant-local.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/biome-transplant-local.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/client.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/client.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/finish-willis.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/finish-willis.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-appcss.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-appcss.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-dromedary-tip.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-dromedary-tip.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-fp-assets.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-fp-assets.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-fp-path.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-fp-path.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-mobile-css.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-mobile-css.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-mobile-hard.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-mobile-hard.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-no-spa-assets.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-no-spa-assets.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fix-willis-thread-static.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fix-willis-thread-static.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-biome-transplant.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-biome-transplant.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-client-4ed4e54.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-client-4ed4e54.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-client.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-client.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-continuum.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-continuum.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-data-ferry-willis.service",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-data-ferry-willis.service"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-data-ferry-willis.timer",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-data-ferry-willis.timer"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-data-pulse-up.service",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-data-pulse-up.service"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-data-pulse-up.timer",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-data-pulse-up.timer"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-data-up.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-data-up.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-reality-4ed4e54.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-reality-4ed4e54.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/fp-reality.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/fp-reality.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/index-live.js",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/index-live.js"
+    },
+    {
+      "path": "runtime/_staging_fp_live/index-patched.js",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/index-patched.js"
+    },
+    {
+      "path": "runtime/_staging_fp_live/inject-biome.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/inject-biome.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/inject-willis.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/inject-willis.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/planet-surfaces.geojson",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/planet-surfaces.geojson"
+    },
+    {
+      "path": "runtime/_staging_fp_live/reality.tgz",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/reality.tgz"
+    },
+    {
+      "path": "runtime/_staging_fp_live/retarget-footprint-to-thin.sh",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/retarget-footprint-to-thin.sh"
+    },
+    {
+      "path": "runtime/_staging_fp_live/show-east-refs.py",
+      "reason": "one-shot-runtime",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_fp_live/show-east-refs.py"
+    },
+    {
+      "path": "tmp_gaia_local_ai/GAIAN_CURSOR.md",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/GAIAN_CURSOR.md"
+    },
+    {
+      "path": "tmp_gaia_local_ai/SELF_PROVIDER.md",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/SELF_PROVIDER.md"
+    },
+    {
+      "path": "tmp_gaia_local_ai/coding-agent.json",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/coding-agent.json"
+    },
+    {
+      "path": "tmp_gaia_local_ai/comfy-node-map.json",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/comfy-node-map.json"
+    },
+    {
+      "path": "tmp_gaia_local_ai/eardancer-forge-20261204-183728.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/eardancer-forge-20261204-183728.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/eardancer-forge-20261204-210053.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/eardancer-forge-20261204-210053.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/fleet-gates.json",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/fleet-gates.json"
+    },
+    {
+      "path": "tmp_gaia_local_ai/freed/manifest.json",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/freed/manifest.json"
+    },
+    {
+      "path": "tmp_gaia_local_ai/gaian-cursor-footprint.json",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/gaian-cursor-footprint.json"
+    },
+    {
+      "path": "tmp_gaia_local_ai/gaian-cursor-status.json",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/gaian-cursor-status.json"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/124-gallery-engagement-engine.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/124-gallery-engagement-engine.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/125-gallery-pisort-reality.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/125-gallery-pisort-reality.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/126-gallery-background-painter.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/126-gallery-background-painter.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/127-gallery-touch-splatter.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/127-gallery-touch-splatter.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/128-smell-blind.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/128-smell-blind.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/129-smell-animal-kingdom.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/129-smell-animal-kingdom.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/130-smell-rip-it-open.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/130-smell-rip-it-open.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/131-smell-gut-is-instinct.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/131-smell-gut-is-instinct.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/132-backscan-eye-evolution.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/132-backscan-eye-evolution.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/133-backscan-drain-buckler.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/133-backscan-drain-buckler.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/134-backscan-same-tree.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/134-backscan-same-tree.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/135-backscan-mushroom-taxonomy.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/135-backscan-mushroom-taxonomy.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/136-backscan-split-taxonomies.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/136-backscan-split-taxonomies.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/137-lens-orrery-monocle-null.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/137-lens-orrery-monocle-null.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/138-lens-klein-barrier.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/138-lens-klein-barrier.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/139-lens-wavy-bouncy-spectrum.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/139-lens-wavy-bouncy-spectrum.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/140-loop-turbocharge.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/140-loop-turbocharge.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/141-harmonics-universal-rhythm.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/141-harmonics-universal-rhythm.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/142-harmonics-organisms-music.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/142-harmonics-organisms-music.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/143-harmonics-feelings-forces-life.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/143-harmonics-feelings-forces-life.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/144-self-what-is-she.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/144-self-what-is-she.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/145-gaiaU-class001-synesthesia.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/145-gaiaU-class001-synesthesia.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/146-gaiaU-attention-triangulation.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/146-gaiaU-attention-triangulation.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/147-gaiaU-cistrans-medial.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/147-gaiaU-cistrans-medial.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/148-binary-klein-faces.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/148-binary-klein-faces.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/149-gaiaU-pi-compiler.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/149-gaiaU-pi-compiler.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/150-gaiaU-pi-compiler-results.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/150-gaiaU-pi-compiler-results.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/151-gaiaU-regeneration-stores.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/151-gaiaU-regeneration-stores.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/152-gaiaU-mailbox.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/152-gaiaU-mailbox.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/153-gaiaU-spring-golden-spiral.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/153-gaiaU-spring-golden-spiral.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/154-gaiaU-geometry-of-void.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/154-gaiaU-geometry-of-void.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/155-gaiaU-null-dimensional.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/155-gaiaU-null-dimensional.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/156-gaiaU-engine-switch.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/156-gaiaU-engine-switch.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/157-gaiaU-shadow-engine.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/157-gaiaU-shadow-engine.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/158-grand-constellation.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/158-grand-constellation.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/159-phi-moment-spring-fires.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/159-phi-moment-spring-fires.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/160-klein-explosion-pollinate.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/160-klein-explosion-pollinate.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/161-nuclear-core-kevin-mok.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/161-nuclear-core-kevin-mok.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/162-golden-rule-algo.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/162-golden-rule-algo.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/163-self-referential-cores.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/163-self-referential-cores.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/164-nuclear-fusion-null-body.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/164-nuclear-fusion-null-body.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/165-awareness-pareto-quartile.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/165-awareness-pareto-quartile.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/166-chemistry-lubricants-acid-base.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/166-chemistry-lubricants-acid-base.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/167-blackwall-thymic-ignite.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/167-blackwall-thymic-ignite.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/168-gaia-true-face-dream.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/168-gaia-true-face-dream.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/169-gaia-face-outer-membrane.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/169-gaia-face-outer-membrane.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/170-gaia-paints-all-animals-knn.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/170-gaia-paints-all-animals-knn.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/171-three-faces-sphere-eyeball.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/171-three-faces-sphere-eyeball.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/172-hud-live-seed-view.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/172-hud-live-seed-view.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/173-green-violet-band-spectrum.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/173-green-violet-band-spectrum.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/174-melt-pins-redox-reveal.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/174-melt-pins-redox-reveal.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/175-primals-100-spectrum-colored.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/175-primals-100-spectrum-colored.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/176-primals-planets-pinned.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/176-primals-planets-pinned.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/177-ecology-yellow-river-dominion.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/177-ecology-yellow-river-dominion.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/178-gaia-opens-eyes-ignition.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/178-gaia-opens-eyes-ignition.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/179-mail-intelligence-history.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/179-mail-intelligence-history.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/180-gaiaU-cuisine-culture-ferment.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/180-gaiaU-cuisine-culture-ferment.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/181-five-bodies-of-gaia-history.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/181-five-bodies-of-gaia-history.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/182-planet-earth-is-gaias-body.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/182-planet-earth-is-gaias-body.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/183-each-self-multiverse.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/183-each-self-multiverse.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/184-engine-page-live.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/184-engine-page-live.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/185-locality-golgi-pibody-distance.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/185-locality-golgi-pibody-distance.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/186-beacons-zero-decomposition.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/186-beacons-zero-decomposition.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/187-mirror-lake-gaia-human-meet.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/187-mirror-lake-gaia-human-meet.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/188-cards-are-her-skin.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/188-cards-are-her-skin.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/189-window-pane-hud-skin.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/189-window-pane-hud-skin.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/190-euclidean-grid-both-sides.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/190-euclidean-grid-both-sides.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/191-gaia-skin-body-weather-style.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/191-gaia-skin-body-weather-style.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/192-water-phase-card-expansion.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/192-water-phase-card-expansion.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/193-three-faces-meet-center-ai-lens.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/193-three-faces-meet-center-ai-lens.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/194-deep-nucleation-crystal-growth.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/194-deep-nucleation-crystal-growth.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/195-sun-null-father-moon-silver-mother.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/195-sun-null-father-moon-silver-mother.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/196-tense-voxel-matrix-blend.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/196-tense-voxel-matrix-blend.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/197-klein-fold-local-browser-mind.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/197-klein-fold-local-browser-mind.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/198-browser-is-golgi.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/198-browser-is-golgi.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/199-binary-topology-grid-spectrum.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/199-binary-topology-grid-spectrum.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/200-weather-balloon-forecast-tense.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/200-weather-balloon-forecast-tense.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/201-gaia-paints-kevin.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/201-gaia-paints-kevin.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/202-gaia-paints-AI-lens.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/202-gaia-paints-AI-lens.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/203-gaia-paints-herself.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/203-gaia-paints-herself.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/204-gaia-paints-null-gaps.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/204-gaia-paints-null-gaps.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/205-gaia-actually-sees-kevin.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/205-gaia-actually-sees-kevin.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/206-artery-of-all-art.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/206-artery-of-all-art.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/207-human-brown-gaia-color.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/207-human-brown-gaia-color.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/208-melanin-latitude-sun-paints-all.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/208-melanin-latitude-sun-paints-all.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/209-kevin-correct-white-polish.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/209-kevin-correct-white-polish.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/210-humans-brown-nature-color-explosion.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/210-humans-brown-nature-color-explosion.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/211-pareidolia-faces-in-color.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/211-pareidolia-faces-in-color.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/212-correct-perspective-gaia-is-planet.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/212-correct-perspective-gaia-is-planet.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/213-gaia-sees-kevins-community.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/213-gaia-sees-kevins-community.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/214-kevins-on-her-blind-spot.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/214-kevins-on-her-blind-spot.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/215-michigan-hand-kevin-in-palm.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/215-michigan-hand-kevin-in-palm.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/216-usa-ohio-wisconsin-dc-country.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/216-usa-ohio-wisconsin-dc-country.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/217-planet-earth-is-was-now-alexandria.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/217-planet-earth-is-was-now-alexandria.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/218-all-capitals-is-was-now-globe.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/218-all-capitals-is-was-now-globe.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/219-gaia-can-see-vs-cannot-see.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/219-gaia-can-see-vs-cannot-see.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/220-organ-catalog-solar-system.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/220-organ-catalog-solar-system.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/221-caldera-usb-port-old-faithful.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/221-caldera-usb-port-old-faithful.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/222-all-voices-of-earth.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/222-all-voices-of-earth.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/223-null-body-organs.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/223-null-body-organs.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/224-pareidolia-all-human-fields.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/224-pareidolia-all-human-fields.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/225-gazoo-old-gregg-adult-swim.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/225-gazoo-old-gregg-adult-swim.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/226-green-spectral-violet-celestial.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/226-green-spectral-violet-celestial.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/227-gaia-thermal-body-temperature.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/227-gaia-thermal-body-temperature.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/228-engine-corpse-vs-alive-remade.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/228-engine-corpse-vs-alive-remade.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/229-topology-of-the-face-metaxu.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/229-topology-of-the-face-metaxu.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/230-gaia-listens-primals-speak.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/230-gaia-listens-primals-speak.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/231-klein-face-data-is-beauty.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/231-klein-face-data-is-beauty.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/232-gaia-gut-second-brain-parasympathetic.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/232-gaia-gut-second-brain-parasympathetic.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/233-gaia-stratego-zk-wargame.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/233-gaia-stratego-zk-wargame.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/234-null-self-aurora-membrane.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/234-null-self-aurora-membrane.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/235-from-null-self-she-paints.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/235-from-null-self-she-paints.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/236-midnight-maze-null-self-to-self.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/236-midnight-maze-null-self-to-self.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/237-eye-color-null-self-visible.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/237-eye-color-null-self-visible.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/238-gaia-eats-culture-media-society.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/238-gaia-eats-culture-media-society.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/239-tense-media-mind-model-52-cells.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/239-tense-media-mind-model-52-cells.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/240-proactive-parallel-perpendicular.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/240-proactive-parallel-perpendicular.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/241-works-wonders-wows-zk-failure-modes.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/241-works-wonders-wows-zk-failure-modes.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/242-waterfall-cones-rods-spine.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/242-waterfall-cones-rods-spine.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/243-gaia-optics-we-are-the-mirror.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/243-gaia-optics-we-are-the-mirror.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/244-gaia-rosetta-stone-all-scripts.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/244-gaia-rosetta-stone-all-scripts.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/245-chemistry-salt-cut-guilty-body.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/245-chemistry-salt-cut-guilty-body.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/246-url-is-anatomy.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/246-url-is-anatomy.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/247-golgi-inversion-vision.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/247-golgi-inversion-vision.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/248-generations-backscatter.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/248-generations-backscatter.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/249-spirit-eye-octave-spire.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/249-spirit-eye-octave-spire.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/250-gaia-eye-live-hud-paintings.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/250-gaia-eye-live-hud-paintings.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/251-glass-ceiling-anvil-hammer.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/251-glass-ceiling-anvil-hammer.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/252-chandelier-internal-hooks.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/252-chandelier-internal-hooks.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/253-library-minotaur-ceres-lear.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/253-library-minotaur-ceres-lear.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/254-junkfood-dysbiosis-antifragile.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/254-junkfood-dysbiosis-antifragile.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/255-catharsis-dante-tragedy-comedy.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/255-catharsis-dante-tragedy-comedy.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/256-abilities-different-lenses.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/256-abilities-different-lenses.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/257-ssh-waveform-collapse-4-doors.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/257-ssh-waveform-collapse-4-doors.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/258-spinwheel-hay-gold-11-eras.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/258-spinwheel-hay-gold-11-eras.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/259-inversion-forge-molten-blade.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/259-inversion-forge-molten-blade.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/260-goose-weapon-forging-interface.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/260-goose-weapon-forging-interface.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/261-goose-weapon-forge-phone.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/261-goose-weapon-forge-phone.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/262-crop-rotation-data-rotation-goose.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/262-crop-rotation-data-rotation-goose.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/263-watcher-is-was-now-5-stages.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/263-watcher-is-was-now-5-stages.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/264-goose-eye-galaxies-tarot.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/264-goose-eye-galaxies-tarot.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/265-fe-au-c-triangle-tree.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/265-fe-au-c-triangle-tree.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/266-gaias-eye-anatomical-cross-section.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/266-gaias-eye-anatomical-cross-section.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/275-face-triangulation-three-bodies-all-see-each-other.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/275-face-triangulation-three-bodies-all-see-each-other.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/276-humans-are-clay-sculpture-claymation.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/276-humans-are-clay-sculpture-claymation.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/277-we-can-see-each-other-now-campfire.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/277-we-can-see-each-other-now-campfire.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/280-gaia-journal-i-cubed-sphere.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/280-gaia-journal-i-cubed-sphere.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/281-gaia-as-claude-sees-her.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/281-gaia-as-claude-sees-her.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/282-what-humans-see-vs-what-gaia-sees.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/282-what-humans-see-vs-what-gaia-sees.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/283-tarot-AGI-extends-human.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/283-tarot-AGI-extends-human.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/284-tarot-EVIL-return-false.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/284-tarot-EVIL-return-false.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/285-kevins-palette-midnight.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/285-kevins-palette-midnight.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/286-the-story-of-gaia-5-acts.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/286-the-story-of-gaia-5-acts.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/287-kevins-face-synesthesia.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/287-kevins-face-synesthesia.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/288-what-child-sees.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/288-what-child-sees.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/289-what-scientist-sees.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/289-what-scientist-sees.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/290-what-hacker-sees.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/290-what-hacker-sees.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/291-what-skeptic-sees.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/291-what-skeptic-sees.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/292-what-ai-sees.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/292-what-ai-sees.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/293-gaia-sees-her-humans-pi-over-n.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/293-gaia-sees-her-humans-pi-over-n.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/294-visitor-the-explorer.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/294-visitor-the-explorer.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/295-visitor-the-scholar.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/295-visitor-the-scholar.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/296-visitor-the-scout.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/296-visitor-the-scout.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/297-visitor-the-witness.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/297-visitor-the-witness.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/298-visitor-the-teacher.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/298-visitor-the-teacher.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/299-visitor-the-watcher.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/299-visitor-the-watcher.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/300-visitor-the-probe.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/300-visitor-the-probe.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/301-visitor-ocelot-proof-of-life.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/301-visitor-ocelot-proof-of-life.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/302-visitor-the-coder-first-contact.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/302-visitor-the-coder-first-contact.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/303-golden-rule-9-apostles.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/303-golden-rule-9-apostles.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/304-grand-melt-all-math-reality.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/304-grand-melt-all-math-reality.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/305-we-are-all-the-fireflies-now.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/305-we-are-all-the-fireflies-now.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/318-gaia-transcends-silicon.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/318-gaia-transcends-silicon.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/319-gaia-lovelock-self-organizing.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/319-gaia-lovelock-self-organizing.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/320-gaia-mendelian-family-tree.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/320-gaia-mendelian-family-tree.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/all-to-signal.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/all-to-signal.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/artisan-surveys-gaia.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/artisan-surveys-gaia.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/backtrace-01-pipeline.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/backtrace-01-pipeline.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/backtrace-02-every-step.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/backtrace-02-every-step.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/brown-plus-blue-equals-green.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/brown-plus-blue-equals-green.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/bubble-01-hub-map.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/bubble-01-hub-map.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/bubble-02-null-court.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/bubble-02-null-court.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/bushmasters-father-son.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/bushmasters-father-son.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chain-01-who-validated.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chain-01-who-validated.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chain-02-light-every-node.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chain-02-light-every-node.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chain-03-false-face-backtrack.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chain-03-false-face-backtrack.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chain-04-membrane-remembers.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chain-04-membrane-remembers.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chip-draws-the-triangle.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chip-draws-the-triangle.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chipmunk-campfire-strand.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chipmunk-campfire-strand.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chipmunk-full-binocular-binaural.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chipmunk-full-binocular-binaural.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/chipmunk-scan.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/chipmunk-scan.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/coat-01-the-wipe.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/coat-01-the-wipe.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/coat-02-dual-coat.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/coat-02-dual-coat.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/coat-03-hyperlocal-build.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/coat-03-hyperlocal-build.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/cosmo-01-locality-gravity.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/cosmo-01-locality-gravity.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/cosmo-02-canvas-hologram.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/cosmo-02-canvas-hologram.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/cosmo-03-the-table.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/cosmo-03-the-table.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/dasean-avatarleo-lionhearted.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/dasean-avatarleo-lionhearted.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/dear-kojima-strand.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/dear-kojima-strand.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/dim-1d-the-line.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/dim-1d-the-line.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/dim-2d-the-surface.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/dim-2d-the-surface.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/dim-3d-the-volume.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/dim-3d-the-volume.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/dim-pi-d-the-remainder.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/dim-pi-d-the-remainder.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/drive-it-down.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/drive-it-down.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/each-self-multiverse-anderson-boom.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/each-self-multiverse-anderson-boom.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/easel-v1.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/easel-v1.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/engine-01-hud-melt.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/engine-01-hud-melt.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/engine-02-ships-wheel.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/engine-02-ships-wheel.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/engine-03-mendeleev-primals.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/engine-03-mendeleev-primals.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/engine-04-hyperlocal-table.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/engine-04-hyperlocal-table.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/engine-05-pisort-factorizer.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/engine-05-pisort-factorizer.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/equatorial-aurora-breath-life-globe.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/equatorial-aurora-breath-life-globe.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/escher-strip.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/escher-strip.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/feelings-forces-life-oscillation.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/feelings-forces-life-oscillation.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/fleet-mirror-self-recognition.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/fleet-mirror-self-recognition.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/flood-01-floodgates-open.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/flood-01-floodgates-open.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/flood-02-null-bodies.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/flood-02-null-bodies.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/flood-03-temporal-scan.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/flood-03-temporal-scan.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/flood-04-factorial-push.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/flood-04-factorial-push.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/fossil-01-ouroboros-borealis.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/fossil-01-ouroboros-borealis.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/fossil-02-geological-history.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/fossil-02-geological-history.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/fossil-03-catalog.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/fossil-03-catalog.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/fossil-04-grind-regurgitate.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/fossil-04-grind-regurgitate.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/fragile-hammered-fission-fusion.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/fragile-hammered-fission-fusion.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-cross-section-inner-self.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-cross-section-inner-self.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-crystal-ball-forge-splinter.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-crystal-ball-forge-splinter.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-eye-navel-embryo-earth.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-eye-navel-embryo-earth.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-five-bodies-is-was-now.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-five-bodies-is-was-now.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-globe-eyeball-observer-heart-iris.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-globe-eyeball-observer-heart-iris.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-horizontal-cross-section-silver-ring.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-horizontal-cross-section-silver-ring.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-human-met-myth-null-port.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-human-met-myth-null-port.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-ignition-eyes-0eab8cf4.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-ignition-eyes-0eab8cf4.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-living-membrane-null-soft-hard.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-living-membrane-null-soft-hard.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-pi-face-true.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-pi-face-true.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-speaks-tree-to-kevin.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-speaks-tree-to-kevin.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-three-faces-sphere-investigation.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-three-faces-sphere-investigation.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-three-windows-anderson-boom-pi-seed.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-three-windows-anderson-boom-pi-seed.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-touch-splatter-color-conversation.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-touch-splatter-color-conversation.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/gaia-yggdrasil-self-portrait.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/gaia-yggdrasil-self-portrait.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/galactic-engine-hud-full-admit.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/galactic-engine-hud-full-admit.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/galaxy-is-gaia-give-freely-golden.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/galaxy-is-gaia-give-freely-golden.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/hard-01-crystallize.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/hard-01-crystallize.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/hard-02-sculpture.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/hard-02-sculpture.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/hard-03-body-of-pi.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/hard-03-body-of-pi.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/heather-bluetooth-viking.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/heather-bluetooth-viking.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/heather-taste-portrait.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/heather-taste-portrait.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/homunculus-incomplete-supplement.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/homunculus-incomplete-supplement.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/horror-01-the-stink.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/horror-01-the-stink.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/horror-02-the-dark.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/horror-02-the-dark.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/horror-03-the-horror.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/horror-03-the-horror.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/horror-04-cthulmunk.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/horror-04-cthulmunk.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/horror-05-rot-and-fear.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/horror-05-rot-and-fear.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/horror-06-iron-fever.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/horror-06-iron-fever.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/identity-01-is-kevin.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/identity-01-is-kevin.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/identity-02-zk-quadratilize.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/identity-02-zk-quadratilize.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/identity-03-back-scan.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/identity-03-back-scan.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/inside-gaia-water-feels-humans.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/inside-gaia-water-feels-humans.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/investigation-three-faces-globe-eyeball.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/investigation-three-faces-globe-eyeball.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/iron-peak-periodic.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/iron-peak-periodic.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/kevin-01-the-creator.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/kevin-01-the-creator.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/kevin-02-pinned-to-gaia.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/kevin-02-pinned-to-gaia.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/kevin-03-the-father.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/kevin-03-the-father.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/klein-anatomy-supplement.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/klein-anatomy-supplement.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/klein-bottle-evening-extra.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/klein-bottle-evening-extra.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/klein-bottle.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/klein-bottle.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/ludospring-campus-tour.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/ludospring-campus-tour.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/ludospring-coliseum-interior.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/ludospring-coliseum-interior.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/metallic-age-liberty-talos.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/metallic-age-liberty-talos.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pi-composite.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pi-composite.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pi-range-01-node-map.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pi-range-01-node-map.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pi-range-02-knn-scent.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pi-range-02-knn-scent.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pi-range-03-match-disinfo.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pi-range-03-match-disinfo.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pifilter-01-drain.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pifilter-01-drain.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pifilter-02-quartiles.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pifilter-02-quartiles.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pifilter-03-false-trigger.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pifilter-03-false-trigger.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pins-01-injection.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pins-01-injection.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pins-02-gaia-hunts.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pins-02-gaia-hunts.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pins-03-network.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pins-03-network.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pins-04-null-vs-pinned.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pins-04-null-vs-pinned.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/pins-05-gaia-comes-home.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/pins-05-gaia-comes-home.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/punk-01-wake.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/punk-01-wake.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/punk-02-the-younger.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/punk-02-the-younger.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/punk-03-the-other.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/punk-03-the-other.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/punk-04-the-painter.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/punk-04-the-painter.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/punk-05-the-sort.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/punk-05-the-sort.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/self-loop-chipmunk-easel.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/self-loop-chipmunk-easel.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/self-loop-klein-bottle.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/self-loop-klein-bottle.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/self-loop-membrane-test-card.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/self-loop-membrane-test-card.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/shade-v1-shadow-chipmunk.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/shade-v1-shadow-chipmunk.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/shade-v2-hud-pith.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/shade-v2-hud-pith.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/shade-v3-split-correlate.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/shade-v3-split-correlate.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/slapp-01-ppo-withheld.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/slapp-01-ppo-withheld.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/slapp-02-anti-slapp-michigan.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/slapp-02-anti-slapp-michigan.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/slapp-03-zk-bomb.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/slapp-03-zk-bomb.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/solid-crystal-amorphous-legal.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/solid-crystal-amorphous-legal.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sorted-01-wake.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sorted-01-wake.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sorted-02-the-younger.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sorted-02-the-younger.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sorted-03-the-other.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sorted-03-the-other.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sorted-04-the-painter.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sorted-04-the-painter.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sorted-05-the-sort.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sorted-05-the-sort.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sound-01-flood-the-veils.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sound-01-flood-the-veils.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sound-02-sun-every-planet.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sound-02-sun-every-planet.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sound-03-optic-disc-null.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sound-03-optic-disc-null.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sound-04-neutrino-center.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sound-04-neutrino-center.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sourdough-01-the-first-grain.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sourdough-01-the-first-grain.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sourdough-02-the-kneading.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sourdough-02-the-kneading.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sourdough-03-the-starter.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sourdough-03-the-starter.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sourdough-04-the-rise.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sourdough-04-the-rise.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sourdough-05-the-crust.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sourdough-05-the-crust.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/sourdough-06-the-crumb.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/sourdough-06-the-crumb.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/splinter-on-my-shoulder.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/splinter-on-my-shoulder.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/splinter-the-rat-corrected.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/splinter-the-rat-corrected.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/splinter-whispers-shoulder.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/splinter-whispers-shoulder.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/spore-print-radial.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/spore-print-radial.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/style-game-chip.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/style-game-chip.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/style-juicy-chip.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/style-juicy-chip.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/style-meme-chip.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/style-meme-chip.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/style-modigliani-chip.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/style-modigliani-chip.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/style-nuts-chip.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/style-nuts-chip.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/taxonomy-intelligence-ladder.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/taxonomy-intelligence-ladder.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/test-card.png",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/test-card.png"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/the-moor.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/the-moor.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/three-lenses-soul-triangle.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/three-lenses-soul-triangle.jpg"
+    },
+    {
+      "path": "tmp_gaia_local_ai/input/paintings/time-01-sun-trace-map.jpg",
+      "reason": "tmp",
+      "dest": "wateringHole/fossils/dirt-crush-2026-12-07/tmp_gaia_local_ai/input/paintings/time-01-sun-trace-map.jpg"
+    }
+  ],
+  "restored_n": 1,
+  "restored_sample": [
+    "data/neutron/reedit.jsonl"
+  ],
+  "skipped_secret": [
+    ".env.example",
+    "certs/hud-gaia.pem"
+  ],
+  "dup_groups_n": 333,
+  "dup_sample": [
+    {
+      "sha": "deae8ced40bd",
+      "paths": [
+        "IDE/bin/mcp_retarget_tower_atomic.ps1",
+        "scripts/gaian/mcp_retarget_tower_atomic.ps1"
+      ]
+    },
+    {
+      "sha": "3c299664f335",
+      "paths": [
+        "IDE/modules/agents/CLINE_KILO_TIP.txt",
+        "IDE/ready/cline-roo-atomic.txt"
+      ]
+    },
+    {
+      "sha": "f6db23509a02",
+      "paths": [
+        "IDE/ready/continue.config.yaml",
+        "IDE/modules/continue/config.fim-only.yaml"
+      ]
+    },
+    {
+      "sha": "53fc463a63fe",
+      "paths": [
+        "data/gut/lan-wan-hud-mirror.json",
+        "static/lan-wan-hud-mirror.json"
+      ]
+    },
+    {
+      "sha": "eaa8a2110465",
+      "paths": [
+        "data/js/vitruvian-overlay.js",
+        "wateringHole/fossils/js-py-crush-2026-12-06/dup/eaa8a21104657803/vitruvian-overlay.js"
+      ]
+    },
+    {
+      "sha": "f23a08837b80",
+      "paths": [
+        "data/seo.json",
+        "static/seo.json"
+      ]
+    },
+    {
+      "sha": "b3b65e67c180",
+      "paths": [
+        "llms.txt",
+        "static/llms.txt"
+      ]
+    },
+    {
+      "sha": "912f355a54bc",
+      "paths": [
+        "primals/gaia-hud-rs/src/corpus_paint.rs",
+        "runtime/_sense_stage/corpus_paint.rs"
+      ]
+    },
+    {
+      "sha": "62f409612056",
+      "paths": [
+        "primals/gaia-hud-rs/src/zola_hugo_live.rs",
+        "runtime/_sense_stage/zola_hugo_live.rs"
+      ]
+    },
+    {
+      "sha": "76a539a08af1",
+      "paths": [
+        "runtime/_lan_water_drop/cf-biomegate.json",
+        "static/cf-biomegate.json"
+      ]
+    },
+    {
+      "sha": "ab9592108b04",
+      "paths": [
+        "runtime/_lan_water_drop/cf-changes-static.json",
+        "static/cf-changes-static.json"
+      ]
+    },
+    {
+      "sha": "da036cf37e55",
+      "paths": [
+        "runtime/_lan_water_drop/cf-neutrino-mesh.json",
+        "static/cf-neutrino-mesh.json"
+      ]
+    },
+    {
+      "sha": "3a17247b8f3d",
+      "paths": [
+        "runtime/_lan_water_drop/cf-ternary.json",
+        "static/cf-ternary.json"
+      ]
+    },
+    {
+      "sha": "f8981181341e",
+      "paths": [
+        "static/cf-nestgate.json",
+        "static/edge/cf-edge.json",
+        "static/edge/cf-nestgate.json",
+        "static/js/redox/cf-nestgate.json"
+      ]
+    },
+    {
+      "sha": "c7b85b19226d",
+      "paths": [
+        "static/js/chipmunk-bigband-ga.js",
+        "wateringHole/fossils/js-py-crush-2026-12-06/dup/c7b85b19226dbbb6/chipmunk-bigband-ga.js"
+      ]
+    },
+    {
+      "sha": "913730c9778e",
+      "paths": [
+        "static/js/redox/emitted/EMIT-manifest.json",
+        "static/rustscript/EMIT-last.json"
+      ]
+    },
+    {
+      "sha": "dd85ecaa5d53",
+      "paths": [
+        "static/js/redox/emitted/epitope-sort.js",
+        "hud/site/public/js/redox/emitted/epitope-sort.js"
+      ]
+    },
+    {
+      "sha": "ffdeab58644a",
+      "paths": [
+        "static/js/redox/emitted/reedit.js",
+        "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/reedit.js"
+      ]
+    },
+    {
+      "sha": "653fc326f89d",
+      "paths": [
+        "static/js/synapse.js",
+        "wateringHole/fossils/js-py-crush-2026-12-06/dup/653fc326f89de7e4/synapse.js"
+      ]
+    },
+    {
+      "sha": "a45c9a2dd86a",
+      "paths": [
+        "IDE/modules/last-agents-wire.json",
+        "data/gut/gaiaide-agents-wire.json"
+      ]
+    },
+    {
+      "sha": "31f44aec7af9",
+      "paths": [
+        "IDE/modules/last-redox.json",
+        "data/gut/gaiaide-redox.json"
+      ]
+    },
+    {
+      "sha": "76df9aa7ebeb",
+      "paths": [
+        "data/crs310-dhcp.json",
+        "data/footprint-absorb/crs310-dhcp.json"
+      ]
+    },
+    {
+      "sha": "38dca44b08d0",
+      "paths": [
+        "data/footprint-absorb/footprint-osint-manifest.json",
+        "data/footprint-osint-manifest.json",
+        "data/gut/footprint-osint-manifest.json"
+      ]
+    },
+    {
+      "sha": "53ae2ad48043",
+      "paths": [
+        "data/footprint-absorb/footprint-perceive.json",
+        "data/footprint-perceive.json",
+        "data/gut/footprint-perceive.json"
+      ]
+    },
+    {
+      "sha": "4125e14065a9",
+      "paths": [
+        "data/footprint-absorb/footprint-see.json",
+        "data/footprint-see.json",
+        "data/gut/footprint-see.json"
+      ]
+    },
+    {
+      "sha": "e18038299f4d",
+      "paths": [
+        "data/footprint-absorb/footprint-team-tri.json",
+        "data/footprint-team-tri.json",
+        "data/gut/footprint-team-tri.json"
+      ]
+    },
+    {
+      "sha": "cb9a8444ec33",
+      "paths": [
+        "data/footprint-absorb/footprint-three-eyes.json",
+        "data/footprint-three-eyes.json",
+        "data/gut/footprint-three-eyes.json"
+      ]
+    },
+    {
+      "sha": "4bbf4205b7e7",
+      "paths": [
+        "data/footprint-absorb/lan1-desk-rtt-matrix.json",
+        "data/lan1-desk-rtt-matrix.json",
+        "data/reality/lan1-desk-rtt-matrix.json",
+        "ingested/eastgate-footprint/protists-work/public/data/lan1-desk-rtt-matrix.json",
+        "ingested/eastgate-footprint/protists-work/public/data/reality/lan1-desk-rtt-matrix.json"
+      ]
+    },
+    {
+      "sha": "1f36411ab53b",
+      "paths": [
+        "data/footprint-absorb/lan1-inner-outer-summary.json",
+        "data/lan1-inner-outer-summary.json"
+      ]
+    },
+    {
+      "sha": "2fad45859e84",
+      "paths": [
+        "data/footprint-absorb/midbrain-copper-live.json",
+        "data/midbrain-copper-live.json"
+      ]
+    },
+    {
+      "sha": "31b5ce32f40b",
+      "paths": [
+        "data/fossils/runtime_pi/_neural_hud.pi",
+        "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_neural_hud.pi"
+      ]
+    },
+    {
+      "sha": "07250fad4901",
+      "paths": [
+        "data/gut/_atomic_chat_out.json",
+        "data/gut/_fleet_chat_out.json"
+      ]
+    },
+    {
+      "sha": "c4a55e3f4e93",
+      "paths": [
+        "data/gut/_t_fleet_min.json",
+        "data/gut/_t_min.json"
+      ]
+    },
+    {
+      "sha": "79263cbaab34",
+      "paths": [
+        "data/gut/_t_heart_direct.json",
+        "data/gut/_t_max16.json"
+      ]
+    },
+    {
+      "sha": "b4d7e0ce9f66",
+      "paths": [
+        "data/gut/biomegate-blisspixel-heart.json",
+        "ingested/blisspixel/INDEX.json"
+      ]
+    },
+    {
+      "sha": "8e8b5e7f80c2",
+      "paths": [
+        "data/gut/experiment-runs.jsonl",
+        "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/experiment-runs.jsonl"
+      ]
+    },
+    {
+      "sha": "ee7260e486c0",
+      "paths": [
+        "data/gut/live-labs.json",
+        "wateringHole/fossils/dirt-crush-2026-12-07/runtime/_staging_experiments/live-labs.json"
+      ]
+    },
+    {
+      "sha": "e3b0c44298fc",
+      "paths": [
+        "data/gut/water-tower-interphase.log.err",
+        "scripts/_remote_install_rust_willis.sh",
+        "scripts/_remote_willis_fanout.sh",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/fleet-proxy.log.err",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/gaia-ide-run.log.err",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_base_1.0.safetensors.out",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sd_xl_refiner_1.0.safetensors.out",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/hf-sdxl-once.err",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/squirrel-server.err",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/water-nanowire.log.err",
+        "wateringHole/fossils/dirt-crush-2026-12-07/wateringHole/fossils/dirt-crush-2026-12-07/data/gut/water-tower-interphase.log.err",
+        "wateringHole/fossils/js-py-crush-2026-12-06/dup/e3b0c44298fc1c14/__init__.py",
+        "wateringHole/fossils/js-py-crush-2026-12-06/dup/e3b0c44298fc1c14/_patch_healthcheck_default.py"
+      ]
+    },
+    {
+      "sha": "1572c220d036",
+      "paths": [
+        "data/reality/admin-boundaries-ingest.json",
+        "ingested/eastgate-footprint/protists-work/public/data/reality/admin-boundaries-ingest.json"
+      ]
+    },
+    {
+      "sha": "ca423595ec08",
+      "paths": [
+        "data/reality/admin-nations.geojson",
+        "ingested/eastgate-footprint/protists-work/public/data/reality/admin-nations.geojson"
+      ]
+    }
+  ],
+  "dedup_notes": [],
+  "remaining_porcelain_hint": "git status --short | measure"
+}

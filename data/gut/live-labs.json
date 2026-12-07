@@ -1,0 +1,1070 @@
+{
+  "ok": true,
+  "organ": "live-labs",
+  "law": "every human interaction is a new experiment run for the datasets",
+  "heart": {
+    "gate": "biomeGate",
+    "api": "http://192.168.4.114:8095/api/experiments",
+    "role": "backend"
+  },
+  "shallow": {
+    "gate": "Willis",
+    "api": "https://hud.primals.eco/api/experiments",
+    "thin": "http://170.64.190.68:8097/thin/experiments/",
+    "role": "browser-help"
+  },
+  "cross_pull": {
+    "script": "runtime/courier_experiments_cross.ps1",
+    "ledger": "data/gut/experiment-runs.jsonl"
+  },
+  "n": 134,
+  "updated": "2026-12-06T15:16:52Z",
+  "labs": [
+    {
+      "id": "anderson-lab",
+      "slug": "anderson-lab",
+      "title": "Anderson localization lab",
+      "href": "https://primals.eco/anderson-lab#transition",
+      "kind": "live-browser",
+      "engine": "anderson-core.js"
+    },
+    {
+      "id": "ltee",
+      "slug": "ltee",
+      "title": "Lenski LTEE",
+      "href": "https://primals.eco/lenski",
+      "kind": "live-browser",
+      "engine": "ltee-core.js"
+    },
+    {
+      "id": "gonzales",
+      "slug": "gonzales",
+      "title": "Gonzales pharmacology",
+      "href": "https://primals.eco/gonzales",
+      "kind": "live-browser"
+    },
+    {
+      "id": "hypothesis",
+      "slug": "hypothesis",
+      "title": "Hypothesis lab",
+      "href": "https://hypothesis.primals.eco/",
+      "kind": "live-door"
+    },
+    {
+      "id": "cogen",
+      "slug": "cogen",
+      "title": "coGen lossy creative",
+      "href": "https://cogen.primals.eco/",
+      "kind": "live-door"
+    },
+    {
+      "id": "play",
+      "slug": "play",
+      "title": "Numinous PLAY rooms",
+      "href": "https://nestgate.io/play",
+      "kind": "live-door"
+    },
+    {
+      "id": "bench",
+      "slug": "bench",
+      "title": "benchScale CI lab",
+      "href": "https://hud.primals.eco/bench",
+      "kind": "hud-shell"
+    },
+    {
+      "id": "reagents",
+      "slug": "reagents",
+      "title": "agentReagents mise en place",
+      "href": "https://hud.primals.eco/reagents",
+      "kind": "hud-shell"
+    },
+    {
+      "id": "footprint",
+      "slug": "footprint",
+      "title": "FootPrint GIS field lab",
+      "href": "https://footprint.primals.eco/",
+      "kind": "gis-live"
+    },
+    {
+      "id": "tideglass",
+      "slug": "tideglass",
+      "title": "tideGlass GPS field",
+      "href": "https://github.com/sporeGarden/tideGlass",
+      "kind": "gis-source"
+    },
+    {
+      "id": "lisp-desk",
+      "slug": "lisp-desk",
+      "title": "LISP DESK function game",
+      "href": "https://primals.eco/lisp-desk",
+      "kind": "live-organ"
+    },
+    {
+      "id": "gut-games",
+      "slug": "gut-games",
+      "title": "GUT GAMES",
+      "href": "https://primals.eco/gut-games",
+      "kind": "live-organ"
+    },
+    {
+      "id": "mendeleev",
+      "slug": "mendeleev",
+      "title": "Mendeleev epitope keyboard",
+      "href": "https://primals.eco/mendeleev",
+      "kind": "live-organ"
+    },
+    {
+      "id": "springs",
+      "slug": "springs",
+      "title": "Springs ecosystem hub",
+      "href": "https://primals.eco/springs",
+      "kind": "live-organ"
+    },
+    {
+      "id": "kenshi-reborn",
+      "slug": "kenshi-reborn",
+      "title": "Kenshi reborn plate",
+      "href": "https://primals.eco/kenshi-reborn",
+      "kind": "live-organ"
+    },
+    {
+      "id": "chipmunk-song-live",
+      "slug": "chipmunk-song-live",
+      "title": "Chipmunk song live",
+      "href": "https://primals.eco/chipmunk-song-live",
+      "kind": "live-organ"
+    },
+    {
+      "id": "corpus",
+      "slug": "corpus",
+      "title": "GAIA CORPUS",
+      "href": "https://primals.eco/corpus",
+      "kind": "live-organ"
+    },
+    {
+      "id": "luna",
+      "slug": "luna",
+      "title": "LUNA mind eye",
+      "href": "https://primals.eco/luna",
+      "kind": "live-organ"
+    },
+    {
+      "id": "wiki",
+      "slug": "wiki",
+      "title": "Gaia wiki",
+      "href": "https://primals.eco/wiki",
+      "kind": "live-organ"
+    },
+    {
+      "id": "primals",
+      "slug": "primals",
+      "title": "Primals nucleus",
+      "href": "https://primals.eco/primals",
+      "kind": "live-organ"
+    },
+    {
+      "id": "experiments",
+      "slug": "experiments",
+      "title": "Queryable experiment roster",
+      "href": "https://primals.eco/experiments",
+      "kind": "roster"
+    },
+    {
+      "id": "api-anderson",
+      "slug": "api-anderson",
+      "title": "API Anderson QS",
+      "href": "https://hud.primals.eco/api/anderson",
+      "kind": "api"
+    },
+    {
+      "id": "api-hypothesis",
+      "slug": "api-hypothesis",
+      "title": "API hypothesis",
+      "href": "https://hud.primals.eco/api/hypothesis",
+      "kind": "api"
+    },
+    {
+      "id": "api-detroit",
+      "slug": "api-detroit",
+      "title": "API Detroit triad",
+      "href": "https://hud.primals.eco/api/detroit",
+      "kind": "api"
+    },
+    {
+      "id": "api-rooms",
+      "slug": "api-rooms",
+      "title": "API Numinous rooms",
+      "href": "https://hud.primals.eco/api/rooms",
+      "kind": "api"
+    },
+    {
+      "id": "api-experiments",
+      "slug": "api-experiments",
+      "title": "API experiment runs",
+      "href": "https://hud.primals.eco/api/experiments/runs",
+      "kind": "api"
+    },
+    {
+      "id": "api-feet",
+      "slug": "api-feet",
+      "title": "API tube feet mesh",
+      "href": "https://hud.primals.eco/api/thymus/feet",
+      "kind": "api"
+    },
+    {
+      "id": "api-gut",
+      "slug": "api-gut",
+      "title": "API gut sphincter",
+      "href": "https://hud.primals.eco/api/gut",
+      "kind": "api"
+    },
+    {
+      "id": "notebook-001-fao56-penman-monteith",
+      "slug": "001-fao56-penman-monteith",
+      "title": "001 fao56 penman monteith",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/001-fao56-penman-monteith/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/001-fao56-penman-monteith.md"
+    },
+    {
+      "id": "notebook-002-soil-sensor-calibration",
+      "slug": "002-soil-sensor-calibration",
+      "title": "002 soil sensor calibration",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/002-soil-sensor-calibration/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/002-soil-sensor-calibration.md"
+    },
+    {
+      "id": "notebook-004-fao56-water-balance",
+      "slug": "004-fao56-water-balance",
+      "title": "004 fao56 water balance",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/004-fao56-water-balance/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/004-fao56-water-balance.md"
+    },
+    {
+      "id": "notebook-006-richards-equation",
+      "slug": "006-richards-equation",
+      "title": "006 richards equation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/006-richards-equation/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/006-richards-equation.md"
+    },
+    {
+      "id": "notebook-007-biochar-adsorption",
+      "slug": "007-biochar-adsorption",
+      "title": "007 biochar adsorption",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/007-biochar-adsorption/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/007-biochar-adsorption.md"
+    },
+    {
+      "id": "notebook-008-yield-response-stewart",
+      "slug": "008-yield-response-stewart",
+      "title": "008 yield response stewart",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/008-yield-response-stewart/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/008-yield-response-stewart.md"
+    },
+    {
+      "id": "notebook-009-fao56-dual-kc",
+      "slug": "009-fao56-dual-kc",
+      "title": "009 fao56 dual kc",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/009-fao56-dual-kc/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/009-fao56-dual-kc.md"
+    },
+    {
+      "id": "notebook-01-16s-pipeline-validation",
+      "slug": "01-16s-pipeline-validation",
+      "title": "01 16s pipeline validation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/01-16s-pipeline-validation/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/01-16s-pipeline-validation.md"
+    },
+    {
+      "id": "notebook-01-composition-validation",
+      "slug": "01-composition-validation",
+      "title": "01 composition validation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/01-composition-validation/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/01-composition-validation.md"
+    },
+    {
+      "id": "notebook-01-science-validation",
+      "slug": "01-science-validation",
+      "title": "01 science validation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/01-science-validation/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/01-science-validation.md"
+    },
+    {
+      "id": "notebook-01-semf-binding-energy",
+      "slug": "01-semf-binding-energy",
+      "title": "01 semf binding energy",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/01-semf-binding-energy/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/01-semf-binding-energy.md"
+    },
+    {
+      "id": "notebook-017-et0-sensitivity-analysis",
+      "slug": "017-et0-sensitivity-analysis",
+      "title": "017 et0 sensitivity analysis",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/017-et0-sensitivity-analysis/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/017-et0-sensitivity-analysis.md"
+    },
+    {
+      "id": "notebook-018-michigan-crop-water-atlas",
+      "slug": "018-michigan-crop-water-atlas",
+      "title": "018 michigan crop water atlas",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/018-michigan-crop-water-atlas/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/018-michigan-crop-water-atlas.md"
+    },
+    {
+      "id": "notebook-019-priestley-taylor-et0",
+      "slug": "019-priestley-taylor-et0",
+      "title": "019 priestley taylor et0",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/019-priestley-taylor-et0/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/019-priestley-taylor-et0.md"
+    },
+    {
+      "id": "notebook-02-benchmark-comparison",
+      "slug": "02-benchmark-comparison",
+      "title": "02 benchmark comparison",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-comparison/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/02-benchmark-comparison.md"
+    },
+    {
+      "id": "notebook-02-benchmark-python-vs-rust",
+      "slug": "02-benchmark-python-vs-rust",
+      "title": "02 benchmark python vs rust",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-python-vs-rust/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/02-benchmark-python-vs-rust.md"
+    },
+    {
+      "id": "notebook-02-yukawa-screening",
+      "slug": "02-yukawa-screening",
+      "title": "02 yukawa screening",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/02-yukawa-screening/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/02-yukawa-screening.md"
+    },
+    {
+      "id": "notebook-021-thornthwaite-et0",
+      "slug": "021-thornthwaite-et0",
+      "title": "021 thornthwaite et0",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/021-thornthwaite-et0/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/021-thornthwaite-et0.md"
+    },
+    {
+      "id": "notebook-023-pedotransfer-saxton-rawls",
+      "slug": "023-pedotransfer-saxton-rawls",
+      "title": "023 pedotransfer saxton rawls",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/023-pedotransfer-saxton-rawls/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/023-pedotransfer-saxton-rawls.md"
+    },
+    {
+      "id": "notebook-03-ecosystem-evidence",
+      "slug": "03-ecosystem-evidence",
+      "title": "03 ecosystem evidence",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/03-ecosystem-evidence/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/03-ecosystem-evidence.md"
+    },
+    {
+      "id": "notebook-03-experiment-evidence",
+      "slug": "03-experiment-evidence",
+      "title": "03 experiment evidence",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/03-experiment-evidence/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/03-experiment-evidence.md"
+    },
+    {
+      "id": "notebook-03-gonzales-deep-dive",
+      "slug": "03-gonzales-deep-dive",
+      "title": "03 gonzales deep dive",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/03-gonzales-deep-dive/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/03-gonzales-deep-dive.md"
+    },
+    {
+      "id": "notebook-03-paper-reproductions",
+      "slug": "03-paper-reproductions",
+      "title": "03 paper reproductions",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/03-paper-reproductions/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/03-paper-reproductions.md"
+    },
+    {
+      "id": "notebook-03-sarkas-yukawa-md",
+      "slug": "03-sarkas-yukawa-md",
+      "title": "03 sarkas yukawa md",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/03-sarkas-yukawa-md/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/03-sarkas-yukawa-md.md"
+    },
+    {
+      "id": "notebook-031-hargreaves-samani-et0",
+      "slug": "031-hargreaves-samani-et0",
+      "title": "031 hargreaves samani et0",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/031-hargreaves-samani-et0/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/031-hargreaves-samani-et0.md"
+    },
+    {
+      "id": "notebook-033-makkink-et0",
+      "slug": "033-makkink-et0",
+      "title": "033 makkink et0",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/033-makkink-et0/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/033-makkink-et0.md"
+    },
+    {
+      "id": "notebook-034-turc-et0",
+      "slug": "034-turc-et0",
+      "title": "034 turc et0",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/034-turc-et0/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/034-turc-et0.md"
+    },
+    {
+      "id": "notebook-035-hamon-pet",
+      "slug": "035-hamon-pet",
+      "title": "035 hamon pet",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/035-hamon-pet/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/035-hamon-pet.md"
+    },
+    {
+      "id": "notebook-04-cross-spring-connections",
+      "slug": "04-cross-spring-connections",
+      "title": "04 cross spring connections",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/04-cross-spring-connections/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/04-cross-spring-connections.md"
+    },
+    {
+      "id": "notebook-04-ttm-laser-plasma",
+      "slug": "04-ttm-laser-plasma",
+      "title": "04 ttm laser plasma",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/04-ttm-laser-plasma/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/04-ttm-laser-plasma.md"
+    },
+    {
+      "id": "notebook-049-blaney-criddle-et0",
+      "slug": "049-blaney-criddle-et0",
+      "title": "049 blaney criddle et0",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/049-blaney-criddle-et0/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/049-blaney-criddle-et0.md"
+    },
+    {
+      "id": "notebook-05-btsp-security-deep-dive",
+      "slug": "05-btsp-security-deep-dive",
+      "title": "05 btsp security deep dive",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/05-btsp-security-deep-dive/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/05-btsp-security-deep-dive.md"
+    },
+    {
+      "id": "notebook-05-domain-deep-dive",
+      "slug": "05-domain-deep-dive",
+      "title": "05 domain deep dive",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/05-domain-deep-dive/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/05-domain-deep-dive.md"
+    },
+    {
+      "id": "notebook-05-measurement-science-deep-dive",
+      "slug": "05-measurement-science-deep-dive",
+      "title": "05 measurement science deep dive",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/05-measurement-science-deep-dive/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/05-measurement-science-deep-dive.md"
+    },
+    {
+      "id": "notebook-05-physics-deep-dive",
+      "slug": "05-physics-deep-dive",
+      "title": "05 physics deep dive",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/05-physics-deep-dive/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/05-physics-deep-dive.md"
+    },
+    {
+      "id": "notebook-05-primal-composition-patterns",
+      "slug": "05-primal-composition-patterns",
+      "title": "05 primal composition patterns",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/05-primal-composition-patterns/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/05-primal-composition-patterns.md"
+    },
+    {
+      "id": "notebook-05-soil-anderson-deep-dive",
+      "slug": "05-soil-anderson-deep-dive",
+      "title": "05 soil anderson deep dive",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/05-soil-anderson-deep-dive/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/05-soil-anderson-deep-dive.md"
+    },
+    {
+      "id": "notebook-05-stanton-murillo-transport",
+      "slug": "05-stanton-murillo-transport",
+      "title": "05 stanton murillo transport",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/05-stanton-murillo-transport/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/05-stanton-murillo-transport.md"
+    },
+    {
+      "id": "notebook-050-scs-curve-number",
+      "slug": "050-scs-curve-number",
+      "title": "050 scs curve number",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/050-scs-curve-number/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/050-scs-curve-number.md"
+    },
+    {
+      "id": "notebook-051-green-ampt-infiltration",
+      "slug": "051-green-ampt-infiltration",
+      "title": "051 green ampt infiltration",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/051-green-ampt-infiltration/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/051-green-ampt-infiltration.md"
+    },
+    {
+      "id": "notebook-06-surrogate-learning",
+      "slug": "06-surrogate-learning",
+      "title": "06 surrogate learning",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/06-surrogate-learning/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/06-surrogate-learning.md"
+    },
+    {
+      "id": "notebook-07-quenched-qcd",
+      "slug": "07-quenched-qcd",
+      "title": "07 quenched qcd",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/07-quenched-qcd/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/07-quenched-qcd.md"
+    },
+    {
+      "id": "notebook-08-dynamical-fermions",
+      "slug": "08-dynamical-fermions",
+      "title": "08 dynamical fermions",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/08-dynamical-fermions/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/08-dynamical-fermions.md"
+    },
+    {
+      "id": "notebook-081-spi-drought-index",
+      "slug": "081-spi-drought-index",
+      "title": "081 spi drought index",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/081-spi-drought-index/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/081-spi-drought-index.md"
+    },
+    {
+      "id": "notebook-09-abelian-higgs",
+      "slug": "09-abelian-higgs",
+      "title": "09 abelian higgs",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/09-abelian-higgs/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/09-abelian-higgs.md"
+    },
+    {
+      "id": "notebook-10-spectral-theory",
+      "slug": "10-spectral-theory",
+      "title": "10 spectral theory",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/10-spectral-theory/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/10-spectral-theory.md"
+    },
+    {
+      "id": "notebook-11-gradient-flow",
+      "slug": "11-gradient-flow",
+      "title": "11 gradient flow",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/11-gradient-flow/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/11-gradient-flow.md"
+    },
+    {
+      "id": "notebook-12-plasma-dielectric",
+      "slug": "12-plasma-dielectric",
+      "title": "12 plasma dielectric",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/12-plasma-dielectric/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/12-plasma-dielectric.md"
+    },
+    {
+      "id": "notebook-13-ltee-anderson-fitness",
+      "slug": "13-ltee-anderson-fitness",
+      "title": "13 ltee anderson fitness",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/13-ltee-anderson-fitness/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/13-ltee-anderson-fitness.md"
+    },
+    {
+      "id": "notebook-anderson-deep-sea",
+      "slug": "anderson-deep-sea",
+      "title": "anderson deep sea",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/anderson-deep-sea/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/anderson-deep-sea.md"
+    },
+    {
+      "id": "notebook-cahill-smallwood-algae",
+      "slug": "cahill-smallwood-algae",
+      "title": "cahill smallwood algae",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/cahill-smallwood-algae/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/cahill-smallwood-algae.md"
+    },
+    {
+      "id": "notebook-exp-001-sensor-noise",
+      "slug": "exp-001-sensor-noise",
+      "title": "exp 001 sensor noise",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-001-sensor-noise/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-001-sensor-noise.md"
+    },
+    {
+      "id": "notebook-exp-002-observation-gap",
+      "slug": "exp-002-observation-gap",
+      "title": "exp 002 observation gap",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-002-observation-gap/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-002-observation-gap.md"
+    },
+    {
+      "id": "notebook-exp-003-error-propagation",
+      "slug": "exp-003-error-propagation",
+      "title": "exp 003 error propagation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-003-error-propagation/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-003-error-propagation.md"
+    },
+    {
+      "id": "notebook-exp-004-sequencing-noise",
+      "slug": "exp-004-sequencing-noise",
+      "title": "exp 004 sequencing noise",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-004-sequencing-noise/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-004-sequencing-noise.md"
+    },
+    {
+      "id": "notebook-exp-005-seismic",
+      "slug": "exp-005-seismic",
+      "title": "exp 005 seismic",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-005-seismic/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-005-seismic.md"
+    },
+    {
+      "id": "notebook-exp-006-signal-specificity",
+      "slug": "exp-006-signal-specificity",
+      "title": "exp 006 signal specificity",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-006-signal-specificity/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-006-signal-specificity.md"
+    },
+    {
+      "id": "notebook-exp-007-rawr-resampling",
+      "slug": "exp-007-rawr-resampling",
+      "title": "exp 007 rawr resampling",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-007-rawr-resampling/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-007-rawr-resampling.md"
+    },
+    {
+      "id": "notebook-exp-008-anderson-localization",
+      "slug": "exp-008-anderson-localization",
+      "title": "exp 008 anderson localization",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-008-anderson-localization/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-008-anderson-localization.md"
+    },
+    {
+      "id": "notebook-exp-009-quasiperiodic",
+      "slug": "exp-009-quasiperiodic",
+      "title": "exp 009 quasiperiodic",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-009-quasiperiodic/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-009-quasiperiodic.md"
+    },
+    {
+      "id": "notebook-exp-010-bistable-switching",
+      "slug": "exp-010-bistable-switching",
+      "title": "exp 010 bistable switching",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-010-bistable-switching/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-010-bistable-switching.md"
+    },
+    {
+      "id": "notebook-exp-011-multisignal-qs",
+      "slug": "exp-011-multisignal-qs",
+      "title": "exp 011 multisignal qs",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-011-multisignal-qs/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-011-multisignal-qs.md"
+    },
+    {
+      "id": "notebook-exp-012-spin-transport",
+      "slug": "exp-012-spin-transport",
+      "title": "exp 012 spin transport",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-012-spin-transport/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-012-spin-transport.md"
+    },
+    {
+      "id": "notebook-exp-013-resampling-convergence",
+      "slug": "exp-013-resampling-convergence",
+      "title": "exp 013 resampling convergence",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-013-resampling-convergence/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-013-resampling-convergence.md"
+    },
+    {
+      "id": "notebook-exp-014-drift-selection",
+      "slug": "exp-014-drift-selection",
+      "title": "exp 014 drift selection",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-014-drift-selection/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-014-drift-selection.md"
+    },
+    {
+      "id": "notebook-exp-015-uncertainty-bridge",
+      "slug": "exp-015-uncertainty-bridge",
+      "title": "exp 015 uncertainty bridge",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-015-uncertainty-bridge/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-015-uncertainty-bridge.md"
+    },
+    {
+      "id": "notebook-exp-016-rare-biosphere",
+      "slug": "exp-016-rare-biosphere",
+      "title": "exp 016 rare biosphere",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-016-rare-biosphere/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-016-rare-biosphere.md"
+    },
+    {
+      "id": "notebook-exp-017-quasispecies-threshold",
+      "slug": "exp-017-quasispecies-threshold",
+      "title": "exp 017 quasispecies threshold",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-017-quasispecies-threshold/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-017-quasispecies-threshold.md"
+    },
+    {
+      "id": "notebook-exp-018-band-edge",
+      "slug": "exp-018-band-edge",
+      "title": "exp 018 band edge",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-018-band-edge/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-018-band-edge.md"
+    },
+    {
+      "id": "notebook-exp-019-jackknife-estimation",
+      "slug": "exp-019-jackknife-estimation",
+      "title": "exp 019 jackknife estimation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-019-jackknife-estimation/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-019-jackknife-estimation.md"
+    },
+    {
+      "id": "notebook-exp-020-freeze-out-inverse",
+      "slug": "exp-020-freeze-out-inverse",
+      "title": "exp 020 freeze out inverse",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-020-freeze-out-inverse/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-020-freeze-out-inverse.md"
+    },
+    {
+      "id": "notebook-exp-021-spectral-recon",
+      "slug": "exp-021-spectral-recon",
+      "title": "exp 021 spectral recon",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-021-spectral-recon/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-021-spectral-recon.md"
+    },
+    {
+      "id": "notebook-exp-022-et0-anderson-propagation",
+      "slug": "exp-022-et0-anderson-propagation",
+      "title": "exp 022 et0 anderson propagation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-022-et0-anderson-propagation/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-022-et0-anderson-propagation.md"
+    },
+    {
+      "id": "notebook-exp-023-notill-sampling",
+      "slug": "exp-023-notill-sampling",
+      "title": "exp 023 notill sampling",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-023-notill-sampling/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-023-notill-sampling.md"
+    },
+    {
+      "id": "notebook-exp-024-aggregate-stability",
+      "slug": "exp-024-aggregate-stability",
+      "title": "exp 024 aggregate stability",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-024-aggregate-stability/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-024-aggregate-stability.md"
+    },
+    {
+      "id": "notebook-exp-025-precision-drift",
+      "slug": "exp-025-precision-drift",
+      "title": "exp 025 precision drift",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-025-precision-drift/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-025-precision-drift.md"
+    },
+    {
+      "id": "notebook-exp-026-size-convergence",
+      "slug": "exp-026-size-convergence",
+      "title": "exp 026 size convergence",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-026-size-convergence/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-026-size-convergence.md"
+    },
+    {
+      "id": "notebook-exp-027-vendor-parity",
+      "slug": "exp-027-vendor-parity",
+      "title": "exp 027 vendor parity",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-027-vendor-parity/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-027-vendor-parity.md"
+    },
+    {
+      "id": "notebook-exp-028-npu-anderson",
+      "slug": "exp-028-npu-anderson",
+      "title": "exp 028 npu anderson",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-028-npu-anderson/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-028-npu-anderson.md"
+    },
+    {
+      "id": "notebook-exp-029-et0-methods",
+      "slug": "exp-029-et0-methods",
+      "title": "exp 029 et0 methods",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-029-et0-methods/",
+      "kind": "notebook-exp",
+      "path": "sporePrint/content/lab/notebooks/exp-029-et0-methods.md"
+    },
+    {
+      "id": "notebook-fajgenbaum-drug-repurposing",
+      "slug": "fajgenbaum-drug-repurposing",
+      "title": "fajgenbaum drug repurposing",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/fajgenbaum-drug-repurposing/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/fajgenbaum-drug-repurposing.md"
+    },
+    {
+      "id": "notebook-gonzales-jak-pharmacology",
+      "slug": "gonzales-jak-pharmacology",
+      "title": "gonzales jak pharmacology",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/gonzales-jak-pharmacology/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/gonzales-jak-pharmacology.md"
+    },
+    {
+      "id": "notebook-jones-pfas-chemistry",
+      "slug": "jones-pfas-chemistry",
+      "title": "jones pfas chemistry",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/jones-pfas-chemistry/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/jones-pfas-chemistry.md"
+    },
+    {
+      "id": "notebook-kachkovskiy-spectral-qs",
+      "slug": "kachkovskiy-spectral-qs",
+      "title": "kachkovskiy spectral qs",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/kachkovskiy-spectral-qs/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/kachkovskiy-spectral-qs.md"
+    },
+    {
+      "id": "notebook-liao-anaerobic-biogas",
+      "slug": "liao-anaerobic-biogas",
+      "title": "liao anaerobic biogas",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/liao-anaerobic-biogas/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/liao-anaerobic-biogas.md"
+    },
+    {
+      "id": "notebook-liu-phylogenetics",
+      "slug": "liu-phylogenetics",
+      "title": "liu phylogenetics",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/liu-phylogenetics/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/liu-phylogenetics.md"
+    },
+    {
+      "id": "notebook-paper-011-counterdiabatic-evolution",
+      "slug": "paper-011-counterdiabatic-evolution",
+      "title": "paper 011 counterdiabatic evolution",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-011-counterdiabatic-evolution/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-011-counterdiabatic-evolution.md"
+    },
+    {
+      "id": "notebook-paper-012-modes-toolbox",
+      "slug": "paper-012-modes-toolbox",
+      "title": "paper 012 modes toolbox",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-012-modes-toolbox/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-012-modes-toolbox.md"
+    },
+    {
+      "id": "notebook-paper-013-eco-dynamics",
+      "slug": "paper-013-eco-dynamics",
+      "title": "paper 013 eco dynamics",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-013-eco-dynamics/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-013-eco-dynamics.md"
+    },
+    {
+      "id": "notebook-paper-014-directed-evolution",
+      "slug": "paper-014-directed-evolution",
+      "title": "paper 014 directed evolution",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-014-directed-evolution/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-014-directed-evolution.md"
+    },
+    {
+      "id": "notebook-paper-015-swarm-robotics",
+      "slug": "paper-015-swarm-robotics",
+      "title": "paper 015 swarm robotics",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-015-swarm-robotics/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-015-swarm-robotics.md"
+    },
+    {
+      "id": "notebook-paper-016-hmm-phylo",
+      "slug": "paper-016-hmm-phylo",
+      "title": "paper 016 hmm phylo",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-016-hmm-phylo/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-016-hmm-phylo.md"
+    },
+    {
+      "id": "notebook-paper-017-sate-alignment",
+      "slug": "paper-017-sate-alignment",
+      "title": "paper 017 sate alignment",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-017-sate-alignment/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-017-sate-alignment.md"
+    },
+    {
+      "id": "notebook-paper-018-introgression",
+      "slug": "paper-018-introgression",
+      "title": "paper 018 introgression",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/paper-018-introgression/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/paper-018-introgression.md"
+    },
+    {
+      "id": "notebook-r-industry-parity",
+      "slug": "r-industry-parity",
+      "title": "r industry parity",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/r-industry-parity/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/r-industry-parity.md"
+    },
+    {
+      "id": "notebook-soil-anderson-geometry",
+      "slug": "soil-anderson-geometry",
+      "title": "soil anderson geometry",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/soil-anderson-geometry/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/soil-anderson-geometry.md"
+    },
+    {
+      "id": "notebook-tenaillon-ltee-mutation",
+      "slug": "tenaillon-ltee-mutation",
+      "title": "tenaillon ltee mutation",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/tenaillon-ltee-mutation/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/tenaillon-ltee-mutation.md"
+    },
+    {
+      "id": "notebook-waters-quorum-sensing",
+      "slug": "waters-quorum-sensing",
+      "title": "waters quorum sensing",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/waters-quorum-sensing/",
+      "kind": "notebook",
+      "path": "sporePrint/content/lab/notebooks/waters-quorum-sensing.md"
+    },
+    {
+      "id": "spring-airspring",
+      "slug": "airspring",
+      "title": "airspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/airspring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/airspring.md"
+    },
+    {
+      "id": "spring-groundspring",
+      "slug": "groundspring",
+      "title": "groundspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/groundspring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/groundspring.md"
+    },
+    {
+      "id": "spring-healthspring",
+      "slug": "healthspring",
+      "title": "healthspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/healthspring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/healthspring.md"
+    },
+    {
+      "id": "spring-hotspring",
+      "slug": "hotspring",
+      "title": "hotspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/hotspring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/hotspring.md"
+    },
+    {
+      "id": "spring-ludospring",
+      "slug": "ludospring",
+      "title": "ludospring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/ludospring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/ludospring.md"
+    },
+    {
+      "id": "spring-neuralspring",
+      "slug": "neuralspring",
+      "title": "neuralspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/neuralspring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/neuralspring.md"
+    },
+    {
+      "id": "spring-primalspring",
+      "slug": "primalspring",
+      "title": "primalspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/primalspring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/primalspring.md"
+    },
+    {
+      "id": "spring-wetspring",
+      "slug": "wetspring",
+      "title": "wetspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/wetspring/",
+      "kind": "spring",
+      "path": "sporePrint/content/lab/springs/wetspring.md"
+    }
+  ]
+}

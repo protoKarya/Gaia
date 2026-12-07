@@ -1,5 +1,5 @@
 {
-  "opilot.host": "http://127.0.0.1:7780",
-  "opilot.completionModel": "gaia-tissue-code:2026-12-07",
-  "opilot.enableInlineCompletions": true
+  "_cut": "2026-12-07",
+  "_law": "Opilot CUT — Continue owns FIM; Cline/Kilo own agents",
+  "_see": "data/gut/vscode-cut-unused-2026-12-07.json"
 }

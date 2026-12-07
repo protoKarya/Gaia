@@ -19,10 +19,10 @@
     "glyph": "☮",
     "geometry": "TESSERACT",
     "read": "circle + stem + fork = 4-space folded into the eye · peace-trefoil / FOV knot on GIS",
-    "hooks": ["/static/js/redox/rr-cube.js", "/static/js/redox/peace-trefoil.js"]
+    "hooks": ["/static/js/redox/emitted/rr-cube.js", "/static/js/redox/emitted/peace-trefoil.js"]
   },
   "hud": {
-    "js": "/static/js/redox/rr-cube.js?v=2",
+    "js": "/static/js/redox/emitted/rr-cube.js?v=2",
     "dual": "/static/dual-ide.htm",
     "senses": "/senses#membrane",
     "data_geom": "outer-cube-inner-peace"

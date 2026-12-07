@@ -1,0 +1,26 @@
+{
+  "ts": "2026-12-07T07:59:27-05:00",
+  "law": "20% of N (~745GB) for weights; C: no weights; dogfood local \u2192 inject biomegate \u2192 dedup",
+  "pulling": "qwen3.8:27b",
+  "rate_note": "~41 MB/s sparse-alloc (logical Length lies on sparse partials)",
+  "N_blobs_logical_GB": 61.45,
+  "N_blobs_allocated_GB": 50.97,
+  "budget_GB": 745.5,
+  "headroom_alloc_GB": 694.5,
+  "M_ollama": "M:\\ollama.MOVED-TO-N-2026-12-07 (delete after dogfood green)",
+  "M_other_weights": "none (ARCHIVE/mokke are rust/git, not GGUF)",
+  "pipeline": [
+    "OSINT",
+    "fill N",
+    "dogfood 5090",
+    "inject biomegate winners",
+    "dedup losers"
+  ],
+  "osint_top": [
+    "qwen3.8:27b",
+    "laguna-xs:2.1",
+    "qwen3.6:35b",
+    "devstral-small-2",
+    "gpt-oss:20b"
+  ]
+}

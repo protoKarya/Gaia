@@ -196,6 +196,44 @@ type = "proxy"
 upstream = "http://127.0.0.1:8443"
 
 # ═══════════════════════════════════════════
+# LARVAL · outerMembrane Laravel Rust · primals↔WAN↔external interface
+# BEFORE wildcard. Grey DNS outer.primals.eco → Willis :8105.
+# Does NOT own hud.primals.eco. CF = weather only.
+# ═══════════════════════════════════════════
+
+[[sites]]
+hostnames = ["outer.primals.eco", "www.outer.primals.eco"]
+compress = true
+[sites.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8105"
+
+# ═══════════════════════════════════════════
+# AI · Tower ATOMIC interphase (songBird drawbridge → fleet → biomeGate)
+# Co-located with songBird :7780. Eastgate CF nest untouched.
+# Cursor Override base = https://ai.primals.eco/v1 when this face is live.
+# ═══════════════════════════════════════════
+
+[[sites]]
+hostnames = ["ai.primals.eco"]
+compress = true
+[sites.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:7780"
+
+[[sites.routes]]
+path = "/v1"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:7780"
+
+[[sites.routes]]
+path = "/v1/*"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:7780"
+
+# ═══════════════════════════════════════════
 # WILDCARD: *.primals.eco (catch-all)
 # ═══════════════════════════════════════════
 
@@ -235,17 +273,23 @@ type = "redirect"
 target = "https://primals.eco"
 
 # ═══════════════════════════════════════════
-# NESTGATE.IO — face home is Pages; MCP subdomains stay proxied.
-# One home: ecoprimals.github.io/nestgate.io (ecoPrimals/nestgate.io origin).
-# Apex must not paint the corona as a second body. Subroute keeps /forge.
+# NESTGATE.IO — brand home is OUR gaia-hud TRANS face.
+# github.io stays visit-only (/forge). Apex no longer redirects off-domain.
 # ═══════════════════════════════════════════
 
 [[sites]]
-hostnames = ["nestgate.io", "www.nestgate.io"]
+hostnames = ["www.nestgate.io"]
 compress = true
 [sites.backend]
 type = "redirect"
-target = "https://ecoprimals.github.io/nestgate.io/"
+target = "https://nestgate.io/"
+
+[[sites]]
+hostnames = ["nestgate.io"]
+compress = true
+[sites.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
 
 [[sites.routes]]
 path = "/forge"

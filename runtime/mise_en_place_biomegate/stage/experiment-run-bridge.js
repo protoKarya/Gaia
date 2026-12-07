@@ -1,0 +1,170 @@
+/*! experiment-run-bridge.js — every human lab interaction → POST /api/experiments/runs */
+(function () {
+  'use strict';
+  if (window.__gaiaExpBridge) return;
+  window.__gaiaExpBridge = true;
+
+  var ENDPOINTS = [
+    '/api/experiments/runs',
+    (location.protocol === 'https:' ? 'https://hud.primals.eco' : '') + '/api/experiments/runs'
+  ];
+  // LAN heart when browser is on house mesh
+  if (/^(192\.168\.|10\.|127\.)/.test(location.hostname) || location.hostname === 'localhost') {
+    ENDPOINTS.unshift('http://192.168.4.114:8095/api/experiments/runs');
+  }
+
+  function uid() {
+    return 'run-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function postRun(payload) {
+    var body = JSON.stringify(Object.assign({
+      id: uid(),
+      source: 'browser',
+      interaction: 'human',
+      gate_hint: location.hostname
+    }, payload || {}));
+    var ok = false;
+    ENDPOINTS.forEach(function (url) {
+      try {
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: body,
+          mode: 'cors',
+          keepalive: true
+        }).then(function (r) { if (r.ok) ok = true; }).catch(function () {});
+      } catch (e) {}
+    });
+    try {
+      window.dispatchEvent(new CustomEvent('gaia:experiment-logged', { detail: payload }));
+    } catch (e) {}
+    return ok;
+  }
+
+  window.gaiaExperimentRun = postRun;
+
+  window.addEventListener('gaia:experiment-run', function (ev) {
+    postRun((ev && ev.detail) || {});
+  });
+
+  function detectLab() {
+    var p = (location.pathname || '').toLowerCase();
+    if (p.indexOf('anderson') >= 0) return 'anderson-lab';
+    if (p.indexOf('lenski') >= 0 || p.indexOf('ltee') >= 0) return 'ltee';
+    if (p.indexOf('gonzal') >= 0) return 'gonzales';
+    if (p.indexOf('experiment') >= 0) return 'experiments';
+    var h = document.querySelector('h1');
+    if (h && /Anderson/i.test(h.textContent || '')) return 'anderson-lab';
+    if (h && /Lenski|LTEE|evolution/i.test(h.textContent || '')) return 'ltee';
+    return '';
+  }
+
+  function hookAnderson() {
+    var lab = 'anderson-lab';
+    // page-open = interaction experiment
+    postRun({
+      lab: lab,
+      kind: 'page-open',
+      seed: String((document.getElementById('seed') || {}).value || ''),
+      params_json: JSON.stringify({ hash: location.hash || '', href: location.href }),
+      result_json: JSON.stringify({ event: 'open' })
+    });
+    if (location.hash === '#transition') {
+      postRun({
+        lab: lab,
+        kind: 'preset-transition',
+        interaction: 'human-hash',
+        params_json: JSON.stringify({ preset: 'p1-three-block-sizes' }),
+        result_json: JSON.stringify({ queued: true })
+      });
+    }
+    var runBtn = document.getElementById('run');
+    if (runBtn) {
+      runBtn.addEventListener('click', function () {
+        postRun({
+          lab: lab,
+          kind: 'curve-request',
+          seed: String((document.getElementById('seed') || {}).value || ''),
+          params_json: JSON.stringify({
+            dim: (document.getElementById('dim') || {}).value,
+            size: (document.getElementById('size') || {}).value,
+            w0: (document.getElementById('w0') || {}).value,
+            w1: (document.getElementById('w1') || {}).value,
+            steps: (document.getElementById('steps') || {}).value,
+            reals: (document.getElementById('reals') || {}).value
+          }),
+          result_json: JSON.stringify({ event: 'click-run' })
+        });
+      }, true);
+    }
+    ['p1', 'p2'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', function () {
+        postRun({
+          lab: lab,
+          kind: 'preset',
+          interaction: 'human',
+          params_json: JSON.stringify({ preset: id }),
+          result_json: JSON.stringify({ event: 'preset' })
+        });
+      }, true);
+    });
+    // when results table grows, log a completed curve summary
+    var rows = document.getElementById('rows');
+    if (rows && window.MutationObserver) {
+      var last = 0;
+      new MutationObserver(function () {
+        var n = rows.querySelectorAll('tr').length;
+        if (n <= last) return;
+        last = n;
+        var cells = rows.querySelectorAll('tr:last-child td');
+        var vals = [];
+        cells.forEach(function (c) { vals.push((c.textContent || '').trim()); });
+        if (vals.length < 3) return;
+        postRun({
+          lab: lab,
+          kind: 'curve-result',
+          seed: String((document.getElementById('seed') || {}).value || ''),
+          params_json: JSON.stringify({ row: vals }),
+          result_json: JSON.stringify({ curve: vals[0], W: vals[1], mean: vals[2], err: vals[3], lattices: vals[4], seconds: vals[6] }),
+          seconds: parseFloat(vals[6]) || 0
+        });
+      }).observe(rows, { childList: true, subtree: true });
+    }
+  }
+
+  function hookGeneric(lab) {
+    postRun({
+      lab: lab,
+      kind: 'page-open',
+      params_json: JSON.stringify({ href: location.href, hash: location.hash || '' }),
+      result_json: JSON.stringify({ event: 'open' })
+    });
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var btn = t.closest('button,a.gaia-exp,[data-experiment]');
+      if (!btn) return;
+      postRun({
+        lab: lab,
+        kind: 'ui-click',
+        params_json: JSON.stringify({
+          id: btn.id || '',
+          text: (btn.textContent || '').trim().slice(0, 80),
+          data: btn.getAttribute('data-experiment') || ''
+        }),
+        result_json: JSON.stringify({ event: 'click' })
+      });
+    }, true);
+  }
+
+  function boot() {
+    var lab = detectLab();
+    if (lab === 'anderson-lab') hookAnderson();
+    else if (lab) hookGeneric(lab);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

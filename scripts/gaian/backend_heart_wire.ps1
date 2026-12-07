@@ -1,4 +1,4 @@
-﻿# Wire biomeGate as OUR Cursor/Gaia backend (fleet :11435 → heart .114)
+# Wire biomeGate as OUR Cursor/Gaia backend (fleet :11435 → heart .114)
 $ErrorActionPreference = "Continue"
 $Repo = Join-Path $env:USERPROFILE "Desktop\Gaia"
 Write-Host "=== BACKEND = BIOMEGATE HEART ==="
@@ -14,7 +14,7 @@ if (Test-Path $settingsPath) {
   $j = $raw | ConvertFrom-Json
   $j | Add-Member -NotePropertyName "cursor.general.enableLocalModels" -NotePropertyValue $true -Force
   $j | Add-Member -NotePropertyName "cursor.local.ollamaUrl" -NotePropertyValue "http://192.168.4.114:11434" -Force
-  $j | Add-Member -NotePropertyName "cursor.local.defaultModel" -NotePropertyValue "gaia-tissue-code:2026-12-05" -Force
+  $j | Add-Member -NotePropertyName "cursor.local.defaultModel" -NotePropertyValue "gaia-tissue-code:2026-12-07" -Force
   $j | Add-Member -NotePropertyName "gaia.selfProvider" -NotePropertyValue $true -Force
   $j | Add-Member -NotePropertyName "gaia.selfProviderBase" -NotePropertyValue "http://127.0.0.1:11435/v1" -Force
   $j | Add-Member -NotePropertyName "gaia.beatingHeart" -NotePropertyValue "http://192.168.4.114:11434" -Force
@@ -31,7 +31,7 @@ python $wire
 
 # 4) smoke: fleet → heart code tissue
 $body = @{
-  model = "gaia-tissue-code:2026-12-05"
+  model = "gaia-tissue-code:2026-12-07"
   messages = @(@{ role = "user"; content = "Reply with exactly: BACKEND_HEART_OK" })
   stream = $false
   max_tokens = 32
@@ -52,7 +52,7 @@ $gut = [ordered]@{
   backend = 'biomeGate'
   openAIBaseUrl = 'http://127.0.0.1:11435/v1'
   heart = 'http://192.168.4.114:11434'
-  preferred = 'gaia-tissue-code:2026-12-05'
+  preferred = 'gaia-tissue-code:2026-12-07'
   law = 'Ultra = BIG BROTHER · heart = OUR backend'
 }
 ($gut | ConvertTo-Json) | Set-Content (Join-Path $Repo "data\gut\backend-heart-wire.json") -Encoding UTF8

@@ -1,3 +1,8 @@
+# DEFERRED: Svartalfheim owned by biomeGate (.114) � dedicated NUCLEUS
+# Onion: vcwegm2ywkhbj5dvehjhn7f3afziaknsoxn7tbc3ik7lla2j5uvodpid.onion
+.Trim()
+# Socks: socks5://192.168.4.114:9050
+# Local GaiaTor / this file = LEGACY chair pores only if heart down
 # ═══ GAIA TOR — SVARTALFHEIM GATE — ONION PORES ═══
 # Tower Atomic injected — all primals reachable through onion
 DataDirectory C:\Users\mokke\Desktop\Gaia\engine\tor\data\tordata
@@ -46,3 +51,4 @@ HiddenServicePort 5591 127.0.0.1:55919
 SocksPort 9050
 
 Log notice file C:\Users\mokke\Desktop\Gaia\engine\tor\tor.log
+

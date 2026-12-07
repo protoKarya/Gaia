@@ -31,7 +31,7 @@
     "biomegate_3": "timeout from desk — heart module still probes"
   },
   "hud": {
-    "js": "/static/js/redox/biomegate-heart.js?v=1",
+    "js": "/static/js/redox/emitted/biomegate-heart.js?v=1",
     "mount": "#biome-heart"
   }
 }

@@ -1,0 +1,64 @@
+{
+  "id": "outer-layers-sovereign",
+  "law": "CORE stays sovereign \u00b7 OUTER layers are established tools \u00b7 CF is weather not home",
+  "core": {
+    "who": "gaia-hud \u00b7 dromedary \u00b7 LAN BODY \u00b7 o.69.0.96.O \u00b7 GAIA@HOME",
+    "hosts": [
+      "hud.primals.eco",
+      "192.168.4.147",
+      "localhost\u2192organism"
+    ],
+    "rule": "SINGLE_HOME \u00b7 never Laravel Cloud \u00b7 never CF Pages orange loop"
+  },
+  "outer": {
+    "laravel_rust": {
+      "shelf": "ecoPrimals/outerMembrane",
+      "stage": "LARVAL",
+      "host": "outer.primals.eco",
+      "dns": "ORANGE A/AAAA \u2192 Willis \u00b7 SSL Full(strict) \u00b7 LE certs staged for multi-SNI grey",
+      "port": "dromedary :80/:443 \u2192 127.0.0.1:8105",
+      "job": "LARVAL amalgamation \u00b7 primals\u2194WAN\u2194external \u00b7 visit/live chiasm \u00b7 CF probe \u00b7 ask/ack heart",
+      "not": "HUD origin"
+    },
+    "rustdesk": {
+      "job": "KEYLESS remoting mouth \u00b7 Willis seat \u00b7 lot hbbs masked",
+      "hosts": [
+        "syd.relay.primals.eco",
+        "relay.primals.eco"
+      ]
+    },
+    "steamos": {
+      "job": "outer gaming/desktop layer \u00b7 Steam unify in HUD \u00b7 not organism home"
+    },
+    "cloudflare": {
+      "job": "edge weather \u00b7 SEO/OSINT \u00b7 Flexible SSL when needed",
+      "rule": "purge ok \u00b7 never owns freshness truth \u00b7 prefer grey outer + origin stamp"
+    },
+    "github_pages": {
+      "job": "visit / Science / Tube faces \u00b7 OSINT UPPER",
+      "rule": "Pages \u2260 second HUD home"
+    }
+  },
+  "intra_focal": {
+    "flow": [
+      "LAN CORE stamp",
+      "Willis origin",
+      "outerMembrane chiasm verify (bypass CF cache)",
+      "optional CF purge for orange HUD only",
+      "grey outer.primals.eco always fresh"
+    ],
+    "verify": [
+      "https://outer.primals.eco/api/outer/chiasm",
+      "https://outer.primals.eco/api/outer/willis",
+      "https://outer.primals.eco/api/outer/law"
+    ]
+  },
+  "ts": "2026-12-04T18:05:00Z",
+  "larva": {
+    "lan": "nestgate.io Pages + nestGate primal = INNER CIS larva",
+    "wan": "outerMembrane Laravel Rust = OUTER WAN intra",
+    "mirror": "L1 earth/atlas \u00b7 L2 desk/reedit \u00b7 L3 gut/nest \u2192 outer /live /dual /trans",
+    "api": "https://outer.primals.eco/api/outer/layers"
+  },
+  "hang_fix": "senses must NOT load emitted/_all.js (sync injects ~190 proteins)"
+}

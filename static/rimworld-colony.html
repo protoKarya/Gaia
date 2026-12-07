@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIMWORLD → HUD · colony teacher — Gaia</title>
+<style>
+:root {
+  --bg:#08090b; --card:#14110e; --border:#3f3428; --text:#e8e0d4;
+  --muted:#8a857e; --amber:#d4a574; --green:#5aad72; --blue:#5b8fd4;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:ui-monospace,'Cascadia Code',monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0 }
+body { font:15px/1.55 var(--font); color:var(--text); background:var(--bg); min-height:100vh; padding:32px 20px 64px }
+.shell { max-width:980px; margin:0 auto }
+h1 { font-weight:500; letter-spacing:-.02em; font-size:1.85rem; color:#f5f0e8 }
+.sub { color:var(--muted); margin:8px 0 28px }
+.live { display:inline-flex; gap:8px; align-items:center; color:var(--green); font:12px var(--mono); margin-bottom:18px }
+.live i { width:8px; height:8px; border-radius:50%; background:var(--green); display:inline-block; box-shadow:0 0 10px var(--green) }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px }
+.card h3 { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); font-weight:500; margin-bottom:8px }
+.card .rim { color:var(--amber); font-size:.92rem }
+.card .gaia { color:var(--blue); font-size:.92rem; margin-top:4px }
+.card .hud { color:var(--muted); font:12px/1.4 var(--mono); margin-top:8px }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 }
+a.btn, button.btn {
+  border:1px solid var(--border); background:transparent; color:var(--amber);
+  border-radius:999px; padding:7px 14px; font:13px var(--font); text-decoration:none; cursor:pointer
+}
+a.btn.hot { border-color:var(--green); color:var(--green) }
+pre { margin-top:24px; background:#0f1114; border:1px solid #1e2228; border-radius:10px; padding:14px; overflow:auto; font:11px/1.4 var(--mono); color:#94a3b8; max-height:280px }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="live" id="live"><i></i> RimWorld · checking…</div>
+  <h1>RimWorld → ONE NUCLEUS HUD</h1>
+  <p class="sub">Colony sim chrome is the teacher. Play feeds the grammar: pawns, alerts, stockpile, work, tempo.</p>
+  <div class="actions">
+    <a class="btn hot" href="steam://rungameid/294100">steam:// RimWorld</a>
+    <a class="btn" href="/static/dual-ide.htm">open HUD dual-ide</a>
+    <a class="btn" href="/data/gut/rimworld-hud-target.json">target JSON</a>
+  </div>
+  <div class="grid" id="map"></div>
+  <pre id="raw">loading…</pre>
+</div>
+<script>
+(function () {
+  function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]})}
+  Promise.all([
+    fetch('/data/gut/rimworld-hud-target.json',{cache:'no-store'}).then(function(r){return r.json()}),
+    fetch('/runtime/membrane/rimworld-play.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+  ]).then(function(arr){
+    var t=arr[0], p=arr[1];
+    var live=document.getElementById('live');
+    if (p && p.playing) live.innerHTML='<i></i> PLAYING NOW · pid '+(p.pid||'?')+' · '+esc(p.exe||'RimWorldWin64');
+    else live.innerHTML='<i style="background:#f87171;box-shadow:none"></i> docked · launch when ready';
+    document.getElementById('map').innerHTML=(t.map||[]).map(function(m){
+      return '<div class="card"><h3>'+esc(m.hud||'map')+'</h3><div class="rim">RIM · '+esc(m.rim)+'</div><div class="gaia">GAIA · '+esc(m.gaia)+'</div><div class="hud">'+esc(m.hud)+'</div></div>';
+    }).join('');
+    document.getElementById('raw').textContent=JSON.stringify({target:t,play:p},null,2);
+  }).catch(function(e){
+    document.getElementById('raw').textContent=String(e);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "law": "biomegate+WAN \u00b7 dromedary must match thin tip",
+  "origin80": {
+    "east_244": true,
+    "biomegate_gate": false,
+    "relative_litho": 2,
+    "len": 456016
+  },
+  "wan": {
+    "js": "/footprint/assets/index-BXcpT_cv.js",
+    "east_244": true,
+    "east_245": true,
+    "east_248": true,
+    "biomegate_gate": false,
+    "relative_litho": 2
+  }
+}

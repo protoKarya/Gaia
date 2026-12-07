@@ -1,0 +1,16 @@
+{
+    "organ":  "forge-github-wide-ai-tools",
+    "ts":  "2026-12-07T11:03:48.6649499-05:00",
+    "handoff":  "wateringHole/handoffs/FORGE_GITHUB_WIDE_AI_TOOLS_2026-12-07.md",
+    "remotes":  [
+                    "origin",
+                    "eastgate",
+                    "forge-gaia",
+                    "origin-shadow"
+                ],
+    "next":  [
+                 "forgejo-mcp wire",
+                 "AGENTS adapters",
+                 ".forgejo local-ai-pr-review self-hosted"
+             ]
+}

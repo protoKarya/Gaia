@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "organ": "link-unify",
+  "law": "one home per view · rewrite aliases · scrub local leaks on WAN",
+  "stamp": "2026-12-07",
+  "walk": "/data/gut/link-walk-unify.json",
+  "alias": {
+    "https://footprint.primal.eco/": "https://footprint.primals.eco/",
+    "https://footprint.primal.eco": "https://footprint.primals.eco/",
+    "https://primals.eco/footprint": "https://footprint.primals.eco/",
+    "https://primals.eco/footprint/": "https://footprint.primals.eco/",
+    "https://www.nestgate.io/": "https://nestgate.io/",
+    "https://www.nestgate.io/play": "https://nestgate.io/play",
+    "https://www.hud.primals.eco/senses": "https://hud.primals.eco/senses",
+    "https://hud.home.primals.eco/senses": "https://hud.primals.eco/senses",
+    "https://www.primals.eco/": "https://primals.eco/",
+    "http://nestgate.io/": "https://nestgate.io/",
+    "http://hud.primals.eco/senses": "https://hud.primals.eco/senses",
+    "https://protokarya.github.io/thesis/": "https://protokarya.github.io/sporePrint/thesis/"
+  },
+  "scrub_hosts": [
+    "127.0.0.1",
+    "localhost",
+    "hud.gaia",
+    "pi.gaia",
+    "192.168.",
+    "170.64.190.68",
+    ":8795",
+    ":8095",
+    ":8096",
+    ":8097",
+    "/as/"
+  ],
+  "scrub_to": {
+    "footprint": "https://footprint.primals.eco/",
+    "nestgate": "https://nestgate.io/",
+    "hud": "https://hud.primals.eco/senses",
+    "water": "https://water.primals.eco/",
+    "default": "https://primals.eco/"
+  },
+  "canon": {
+    "land": "https://primals.eco/",
+    "up": "https://primal.eco/",
+    "through": "https://nestgate.io/",
+    "play": "https://nestgate.io/play",
+    "hud": "https://hud.primals.eco/senses",
+    "footprint": "https://footprint.primals.eco/",
+    "crown": "https://protokarya.github.io/sporePrint/"
+  }
+}

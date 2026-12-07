@@ -72,5 +72,5 @@ pub fn page(slug: &str) -> String {
 <nav class='sn-self-wide'><b>click brings · ↗ walks</b><a class='grx-vbtn' href='/history'>all</a><a class='grx-vbtn' href='/senses#mesh'>GIS ↗</a><a class='grx-vbtn' href='https://detroit.primals.eco/'>Cash for Kids ↗</a></nav>\
 <div id='sn-then'></div><div id='sn-now'></div></div>\
 <aside class='phi-minor' id='sn-edge'><b>BROWSE</b><div id='sn-nest'></div><div id='sn-catalog'></div><div id='sn-glossary'></div></aside></main>\
-<script src='/static/js/redox/cogen-facets.js?v={v}'></script><script src='/static/js/redox/history-atlas.js?v={v}'></script><script src='/static/js/redox/alexandria-book.js?v={v}'></script></body></html>")
+<script src='/static/js/redox/emitted/cogen-facets.js?v={v}'></script><script src='/static/js/redox/emitted/history-atlas.js?v={v}'></script><script src='/static/js/redox/emitted/alexandria-book.js?v={v}'></script><script src='/static/js/redox/emitted/tube-feet.js?v={v}'></script></body></html>")
 }

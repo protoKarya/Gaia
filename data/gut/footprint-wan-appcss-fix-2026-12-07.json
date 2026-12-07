@@ -1,0 +1,15 @@
+{
+  "organ": "footprint-wan-appcss-fix",
+  "ts": "2026-12-07T16:45:00Z",
+  "why_white": "Cloudflare had cached /footprint/css/app.css as text/html (SPA shell). HTML+JS still loaded → unstyled white UI. eastGate/biomegate LAN served real text/css so looked live.",
+  "fix": [
+    "Willis origin rewrite of app.css + cache-bust app.4ed4e54.css",
+    "index.html stylesheet → /footprint/css/app.4ed4e54.css",
+    "CF purge files for footprint.primals.eco app.css + index"
+  ],
+  "after": {
+    "https://footprint.primals.eco/footprint/css/app.css": "text/css",
+    "https://footprint.primals.eco/footprint/css/app.4ed4e54.css": "text/css",
+    "sha": "4ed4e54"
+  }
+}

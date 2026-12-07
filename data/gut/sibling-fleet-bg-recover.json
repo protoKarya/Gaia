@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "organ": "sibling-fleet-bg-recover",
+  "ts": "2026-12-05T10:00:00-05:00",
+  "note": "prior BG fleet task exited · restarted · tip rotated after 502",
+  "fleet": "ok",
+  "nanowire": "https://better-ducks-read.loca.lt/v1",
+  "override_model": "gaia-tissue-code:2026-12-05",
+  "api_key": "ollama"
+}

@@ -49,7 +49,7 @@
     },
     {
       "what": "split litho organ",
-      "now": "/static/css/litho-desk.css + /static/js/redox/litho-desk.js"
+      "now": "/static/css/litho-desk.css + /static/js/redox/emitted/litho-desk.js"
     },
     {
       "what": "Pixel face trefoil-labeled",

@@ -9,7 +9,7 @@ fn one(h: &str) -> bool { (h == "primal.eco" || h.ends_with(".primal.eco")) && !
 fn wrap(host: &str, path: &str, trans: bool, title: &str, pill: &str, panels: &str, origin: &str, main: &str, scripts: &[&str]) -> String {
     let seo = crate::seo_protocol::lead(host, path, title, pill);
     let n = v();
-    let mut sc = format!("<script>window.GAIA_MESH_V={n}</script><script src='/static/js/redox/phi-panels.js?v={n}'></script><script src='/static/js/redox/mouth-pair.js?v={n}'></script><script src='/static/sky.js?v={n}'></script><script src='/static/js/redox/zodiac-wan.js?v={n}'></script><script src='/static/js/redox/tidal-lock.js?v={n}'></script><script src='/static/js/redox/tube-feet.js?v={n}'></script>");
+    let mut sc = format!("<script>window.GAIA_MESH_V={n}</script><script src='/static/js/redox/phi-panels.js?v={n}'></script><script src='/static/js/redox/mouth-pair.js?v={n}'></script><script src='/static/sky.js?v={n}'></script><script src='/static/js/redox/zodiac-wan.js?v={n}'></script><script src='/static/js/redox/tidal-lock.js?v={n}'></script><script src='/static/js/redox/emitted/tube-feet.js?v={n}'></script>");
     for s in scripts { sc.push_str(&format!("<script src='{s}?v={n}'></script>")); }
     let face = if trans { "trans" } else if host.starts_with("kenshi.") { "kenshi" } else if host.starts_with("water.") { "water" } else if host.starts_with("gaia.") { "gaia" } else if one(host) { "zenith" } else { "gis" };
     let nav = if trans {
@@ -50,7 +50,7 @@ fn kenshi_desk(host: &str) -> String {
 <button type='button' data-card='fog'>4. Fog Islands, then say which ground is the sea</button>\
 <p id='kd-card'>Stand still. Watch the large body and the sun. If the body stays and the sun moves, the lock is to the planet.</p>\
 <p><a class='grx-vbtn' href='https://hud.primals.eco/senses'>main HUD ↗</a> <a class='grx-vbtn' href='https://footprint.primal.eco/'>footPrint GIS ↗</a></p></aside>",
-        &["/static/js/redox/kenshi-desk.js", "/static/js/redox/gis-vcad.js"])
+        &["/static/js/redox/emitted/kenshi-desk.js", "/static/js/redox/emitted/gis-vcad.js"])
 }
 fn hud_nest(host: &str) -> String {
     wrap(host, "/", true, "hud.nestgate.io · RSS spine · browser in a browser",
@@ -59,7 +59,7 @@ fn hud_nest(host: &str) -> String {
         "<aside class='phi-minor' data-phase='1' data-ch='P' id='sn-spine'><b>RSS SPINE</b></aside>\
 <section class='phi-major' data-phase='2' data-ch='i'><div id='sn-addr'></div><iframe id='sn-pore' class='sn-frame' sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox' title='Gaia pore'></iframe></section>\
 <aside class='phi-minor' data-phase='3' data-ch='NP' id='sn-doors'><b>DOORS</b><p class='sn-kv'>Gaia is not a Tor exit. .onion opens in Tor Browser.</p></aside>",
-        &["/static/js/redox/nest-browser.js"])
+        &["/static/js/redox/emitted/nest-browser.js"])
 }
 
 fn water(host: &str) -> String {
@@ -69,7 +69,7 @@ fn water(host: &str) -> String {
         "<aside class='phi-minor' data-phase='1' data-ch='P'><b>POOL</b><p class='sn-kv'>catch &amp; release lands here. not a puddle. Old Faithful.</p><a class='grx-vbtn' href='https://nestgate.io/rss'>RSS spine ↗</a><a class='grx-vbtn' href='https://hud.primals.eco/senses'>HUD IN ↗</a></aside>\
 <section class='phi-major' data-phase='2' data-ch='i'><canvas id='sn-faithful' width='720' height='720' class='sn-frame'></canvas></section>\
 <aside class='phi-minor' data-phase='3' data-ch='NP' id='sn-hooks'><b>HOOKS</b><p class='sn-kv'>settled bounces · likely redox later</p></aside>",
-        &["/static/js/redox/old-faithful.js"])
+        &["/static/js/redox/emitted/old-faithful.js"])
 }
 
 fn gaia_self(host: &str) -> String {

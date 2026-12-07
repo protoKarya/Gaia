@@ -1,0 +1,33 @@
+{
+  "organ": "self-walk",
+  "engine": "esotericWebb",
+  "law": "≤3° freedom · bag=grey/dark matter (brain INSIDE) · relations not absolute locus · prove trio",
+  "bag": {
+    "id": "bag",
+    "href": "https://hud.primals.eco/webb",
+    "matter": "grey/dark",
+    "role": "brain INSIDE",
+    "law": "absolute position unknown · only relations · infinite depth via relative sort",
+    "reach": {
+      "touch1": "ANYTHING you grab = first anchor",
+      "touch2": "second object = space between the two",
+      "touch3": "third = WHAT YOU ARE LOOKING FOR"
+    },
+    "prior": [
+      "wateringHole/publications/STICKY_NOTE_SOVEREIGN_IDENTITY.md",
+      "primals/nestGate/NEUTRINO_TO_EASTGATE.md (6 nanowires → bag-of-holding)",
+      "tube_feet ≤3 hops",
+      "detroit triad ≤3 hops"
+    ]
+  },
+  "freedom": {
+    "max_hop": 3,
+    "diameter_target": 2,
+    "meaning": "touch triad · 3° = find-by-relation"
+  },
+  "faces": {
+    "human": "https://hud.primals.eco/webb",
+    "agent": "https://hud.primals.eco/api/self-walk",
+    "bag": "https://hud.primals.eco/webb"
+  }
+}

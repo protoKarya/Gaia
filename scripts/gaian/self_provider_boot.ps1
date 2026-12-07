@@ -1,4 +1,4 @@
-﻿# SELF provider boot — prove LOCAL mouths · stamp gut · align Cursor defaults
+# SELF provider boot — prove LOCAL mouths · stamp gut · align Cursor defaults
 $ErrorActionPreference = "Continue"
 $Repo = Join-Path $env:USERPROFILE "Desktop\Gaia"
 $Out = [ordered]@{ ok = $true; organ = "self-provider-boot"; ts = (Get-Date).ToString("o"); mouths = @{}; smokes = @() }
@@ -28,7 +28,7 @@ Probe "polaris_ollama" "http://192.168.4.147:11434/api/tags"
 # chat smoke
 try {
   $body = @{
-    model = "gaia-tissue-code:2026-11-13"
+    model = "gaia-tissue-code:2026-12-07"
     messages = @(@{ role = "user"; content = "Reply with exactly: LOCAL_SELF_PROVIDER_OK" })
     stream = $false
   } | ConvertTo-Json -Depth 5
@@ -55,7 +55,7 @@ if (Test-Path $settingsPath) {
     $j = Get-Content $settingsPath -Raw | ConvertFrom-Json
     $j | Add-Member -NotePropertyName "cursor.general.enableLocalModels" -NotePropertyValue $true -Force
     $j | Add-Member -NotePropertyName "cursor.local.ollamaUrl" -NotePropertyValue "http://127.0.0.1:11434" -Force
-    $j | Add-Member -NotePropertyName "cursor.local.defaultModel" -NotePropertyValue "gaia-tissue-code:2026-11-13" -Force
+    $j | Add-Member -NotePropertyName "cursor.local.defaultModel" -NotePropertyValue "gaia-tissue-code:2026-12-07" -Force
     # keep a clear self-provider marker
     $j | Add-Member -NotePropertyName "gaia.selfProvider" -NotePropertyValue $true -Force
     $j | Add-Member -NotePropertyName "gaia.selfProviderBase" -NotePropertyValue "http://127.0.0.1:11434/v1" -Force

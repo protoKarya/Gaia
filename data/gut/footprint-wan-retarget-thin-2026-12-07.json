@@ -1,0 +1,17 @@
+{
+  "law": "WAN\u2192Willis thin :8097 (biomegate mirror) \u00b7 eastGate artifact",
+  "origin80": {
+    "east_244": false,
+    "biomegate_gate": true,
+    "relative_litho": 4
+  },
+  "wan": {
+    "js": "/footprint/assets/index-BXcpT_cv.js",
+    "east_244": false,
+    "east_245": false,
+    "east_248": false,
+    "biomegate_gate": true,
+    "relative_litho": 4,
+    "relative_atlas": 3
+  }
+}

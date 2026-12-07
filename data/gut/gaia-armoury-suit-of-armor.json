@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "organ": "gaia-armoury-suit-of-armor",
+  "ts": "2026-12-07T06:40:00-05:00",
+  "law": "Armoury Crate is Gaia's suit of armor — leverage Fan Xpert; do not strip the crate for quiet",
+  "owner": "armoury",
+  "armor": {
+    "breastplate": "ArmouryCrateService",
+    "mail": "AsusFanControlService",
+    "rivets": "AsSysCtrlService",
+    "plume": "ROG Live Service",
+    "gauntlet_gpu": "MSI Afterburner / MACM",
+    "rust_dead": ["GaiaChassisFanApply", "FanStore attenuate re-arm"]
+  },
+  "quiet_via": "Fan Xpert Silent (+ BIOS if DC/TURBO latch)",
+  "handoff": "wateringHole/handoffs/GAIA_ARMOURY_SUIT_OF_ARMOR_2026-12-07.md"
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "law": "hud.gaia IS Gaia@home · INNER · LAN — anyone who pulls Gaia to self (FootPrint EXE) can use and share across each other. UPPER to that is hud.primals.eco.",
+  "inner": {
+    "id": "gaia@home",
+    "hosts": ["hud.gaia", "pi.gaia", "northgate", "192.168.4.147"],
+    "mouths": {
+      "http": "http://hud.gaia:8795/senses",
+      "tls": "https://hud.gaia:9443/senses",
+      "ide": "http://hud.gaia:8795/static/dual-ide.htm",
+      "footprint": "http://192.168.4.147:3002"
+    },
+    "share": "FootPrint LAN relay · π-body · hyperlocal · mesh seat northGate"
+  },
+  "upper": {
+    "id": "hud.primals.eco",
+    "home": "https://hud.primals.eco/senses",
+    "ide": "https://hud.primals.eco/static/dual-ide.htm",
+    "law": "UPPER face above Gaia@home · public WAN · same π HUD · π IDE composition"
+  },
+  "compose": {
+    "null_body": true,
+    "left": "visualization · Earth · litho",
+    "right": "feel · membrane · eyes FEEL",
+    "orthogonality": "overlaid compositional · not nested windows"
+  }
+}

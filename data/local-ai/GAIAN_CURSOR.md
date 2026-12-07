@@ -15,7 +15,7 @@
 
 1. Selector sets `cursor.general.enableLocalModels=true`
 2. `cursor.local.ollamaUrl=http://127.0.0.1:7780` (songBird dissolves TCP/UDS)
-3. `cursor.local.defaultModel=gaia-tissue-code:2026-12-05`
+3. `cursor.local.defaultModel=gaia-tissue-code:2026-12-07` (ideGrade FULL)
 4. `useOpenAIKey=false` — **no Override fight** (private-IP Bad Request avoided)
 5. **Model picker → Local / Ollama → gaia-tissue-*** = FREE house
 

@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "organ": "tower-atomic-songbird-interphase",
+  "ts": "2026-12-05T11:25:00-05:00",
+  "law": "eastgate CF nest sacred · loca.lt temporary · songBird drawbridge = interphase",
+  "tower_atomic": ["bearDog", "songBird", "skunkBat"],
+  "graph": "primals/biomeOS/graphs/tower_atomic_bootstrap.toml",
+  "signals": ["tower.health", "tower.mesh_status", "tower.publish", "tower.discover"],
+  "drawbridge": "http://127.0.0.1:7780",
+  "fleet": "http://127.0.0.1:11435",
+  "heart": "http://192.168.4.114:11434",
+  "target": "Cursor → songBird drawbridge /v1 → fleet → biomeGate",
+  "phase_a": "wire SONGBIRD_DRAWBRIDGE_ROUTES + PROXY_ROUTES to fleet",
+  "phase_b_options": ["dromedary_path", "songbird_tls_onion", "non_eastgate_named_cf"],
+  "phase_c": "retire loca.lt",
+  "hold": ["footprint_mesh_json", "eastgate_cf_nest", "part_swaps"],
+  "handoff": "wateringHole/handoffs/TOWER_ATOMIC_SONGBIRD_INTERPHASE_2026-12-05.md",
+  "fleet_now": "threaded_ok",
+  "drawbridge_probe": "502_bare_root_listening"
+}

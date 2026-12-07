@@ -1,0 +1,32 @@
+{
+  "organ": "footprint-full-live-status",
+  "ts": "2026-12-07T16:31:00Z",
+  "canonical": "sporeGarden/footPrint@4ed4e54",
+  "law": "biomegate owns GIS · Willis WAN mirror · eastGate ARTIFACT",
+  "wan": {
+    "url": "https://footprint.primals.eco/footprint/",
+    "js": "index-B3xQqc6L.js",
+    "sha": "4ed4e54",
+    "css": "text/css (cache-bust if CF stale)",
+    "geojson": "200",
+    "note": "tip reinjected via east→Willis; SPA CSS catch-all fixed by real symlink"
+  },
+  "eastgate": {
+    "role": "ARTIFACT",
+    "path": "/opt/Gaia/gardens/proto/footPrint/dist/client",
+    "sha": "4ed4e54",
+    "stamp": "EASTGATE_ARTIFACT.md"
+  },
+  "biomegate": {
+    "role": "OWNER (pending inject)",
+    "lan": "http://192.168.4.114:8096/footprint/",
+    "current_js": "index-CU7vWO8X.js",
+    "blocker": "SSH hop denied from desk/east (need biomegate key/password)"
+  },
+  "next": [
+    "Unlock biomegate SSH → inject-biome.sh 4ed4e54",
+    "Stand up /ext GIS API on biomegate → Willis :3002",
+    "Cherry-pick forgejo e4e104a uniques onto sporeGarden",
+    "Purge CF cache for /footprint/css/* if needed"
+  ]
+}

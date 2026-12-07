@@ -1,18 +1,50 @@
 {
-  "ts": "2026-12-03T12:30:00Z",
+  "ts": "2026-12-03T17:40:00Z",
   "type": "LAN-WAN-HUD-MIRROR",
-  "law": "LAN HUD and WAN HUD are mirrors · reorder and stabilize both · vis=lan private · homestead WAN unpainted",
+  "law": "as above · so below · TRUE LOCAL = FootPrint exe / 127.0.0.1 · LAN browser optional · WAN never required",
+  "true_local": {
+    "law": "internet OFF by default · FootPrint Electron exe · CAD on 127.0.0.1 · HUD on 127.0.0.1:8795",
+    "exe": "gardens/proto/footPrint/desktop/main.mjs",
+    "launch": "npm run desktop:run  OR  electron desktop/main.mjs",
+    "mode_default": "local",
+    "mode_lan_optional": "--lan / FOOTPRINT_MODE=lan / chrome LOCAL toggle",
+    "eyes": "all three Pi-eyes → http://127.0.0.1:$PORT/?trueLocal=1&offline=1",
+    "offline": true,
+    "internet_required": false
+  },
+  "as_above_so_below": {
+    "law": "ABOVE = local HUD loopback (WAN optional) · BELOW = TRUE LOCAL FootPrint exe + HUD intra · INTRA az 45°",
+    "above": {
+      "face": "hud.primals.eco",
+      "true_local": "http://127.0.0.1:8795/senses",
+      "wan": "https://hud.primals.eco/senses",
+      "pore": "/as/hud.primals.eco/senses"
+    },
+    "below": {
+      "local": "http://127.0.0.1:8795/senses",
+      "hud_gaia": "http://hud.gaia:8795/senses",
+      "lan": "http://192.168.4.147:8795/senses",
+      "footprint_exe": "electron desktop/main.mjs · mode=local",
+      "footprint_intra": "http://127.0.0.1:8795/as/footprint.primal.eco/",
+      "footprint_panel": "#layer-panel #fp-hud-mirror",
+      "cam_spot": "mirror",
+      "layers": "1-2-3",
+      "intra_az": 45
+    },
+    "engine": "/static/js/redox/emitted/as-above-so-below.js"
+  },
   "sovereign_browse": {
     "role": "membrane browser for the organism",
     "eats": "the role of Mozilla/Chromium/Edge for Gaia faces — not a day-one Blink rewrite",
-    "render_pods": "system browsers stay optional pods; HUD is the sovereign surface",
-    "scopes": ["lan", "wan", "local"]
+    "render_pods": "system browsers stay optional pods for LAN · TRUE LOCAL is the FootPrint exe",
+    "scopes": ["true_local", "lan", "wan", "footprint"]
   },
   "lan": {
     "bind": "0.0.0.0:8795",
-    "gates": ["northGate", "eastGate", "swiftGate"],
+    "gates": ["northGate", "eastGate", "polaris", "swiftGate"],
     "octets": { "northGate": ".147", "eastGate": ".248", "swiftGate": ".100" },
     "base": "http://192.168.4.147:8795",
+    "hud_gaia": "http://hud.gaia:8795",
     "as_path": "/as/{host}/{path}",
     "start": "runtime/_lan_hud_start.ps1"
   },
@@ -25,13 +57,21 @@
       "id": "hud-senses",
       "lan": "http://192.168.4.147:8795/as/hud.primals.eco/senses",
       "wan": "https://hud.primals.eco/senses",
-      "local": "/senses"
+      "local": "/senses",
+      "below": "http://hud.gaia:8795/senses"
+    },
+    {
+      "id": "hud-mirror-spot",
+      "lan": "http://192.168.4.147:8795/senses#mirror",
+      "wan": "https://hud.primals.eco/senses#mirror",
+      "local": "/senses#mirror"
     },
     {
       "id": "footprint",
       "lan": "http://192.168.4.147:8795/as/footprint.primal.eco/",
       "wan": "https://footprint.primal.eco/",
-      "local": "/as/footprint.primal.eco/"
+      "local": "/as/footprint.primal.eco/",
+      "intra": "#layer-panel #fp-hud-mirror"
     },
     {
       "id": "campfire",
@@ -46,6 +86,18 @@
       "local": "/api/gis/mesh"
     },
     {
+      "id": "water",
+      "lan": "http://192.168.4.147:8795/water",
+      "wan": "https://water.primals.eco/",
+      "local": "/water"
+    },
+    {
+      "id": "tissue",
+      "lan": "http://192.168.4.147:8795/api/tissue",
+      "wan": "https://hud.primals.eco/api/tissue",
+      "local": "/api/tissue"
+    },
+    {
       "id": "cogen-pnp",
       "lan": "http://192.168.4.147:8795/as/cogen.primals.eco/",
       "wan": "https://protokarya.github.io/sporePrint/cogen/p-np-modalities/",
@@ -55,7 +107,7 @@
       "id": "upper-sporeprint",
       "lan": null,
       "wan": "https://protokarya.github.io/sporePrint/",
-      "note": "UPPER github.io — WAN mirror; LAN drinks via WAN or future Pages sync"
+      "note": "UPPER github.io — WAN mirror; LAN drinks via WAN or Pages sync"
     },
     {
       "id": "nestgate-tube",

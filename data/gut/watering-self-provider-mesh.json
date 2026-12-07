@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "organ": "gut",
+  "type": "watering-self-provider-mesh",
+  "ts": "2026-12-05T06:45:00-05:00",
+  "wave": "self-provider-community",
+  "law": "write wateringHole as we go · mesh gates seamlessly · Gaia = community member",
+  "handoffs": [
+    "wateringHole/handoffs/SELF_PROVIDER_COMMUNITY_MESH_2026-12-05.md",
+    "wateringHole/handoffs/LOCAL_AI_WATER_CURSOR_2026-12-04.md"
+  ],
+  "protocol": "wateringHole/protocols/LOCAL_AI_SELF_PROVIDER_STANDARD.md",
+  "catalog": "data/local-ai/self-provider.json",
+  "boot": "runtime/_self_provider_boot.ps1",
+  "primals": ["gaia-hud-rs", "NUCLEUS", "redox organs"],
+  "externals": ["Ollama /v1", "Forge", "Comfy", "Cursor"],
+  "dogfood": true
+}

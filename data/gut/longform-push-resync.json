@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "organ": "longform-push-resync",
+  "ts": "2026-12-05T09:55:00-05:00",
+  "commit": "5b90db290",
+  "branch": "northgate/redox-living-mesh-2026-11-29",
+  "pushed": ["origin", "eastgate"],
+  "longform": "wateringHole/handoffs/LONGFORM_SIBLING_PICKUP_PARENT_GUIDANCE_2026-12-05.md",
+  "note": "stripped UTF-8 BOM from ~/.ssh/config so origin SSH worked"
+}

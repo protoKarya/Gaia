@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FootPrint — Home Planner</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+
+  <!-- Top Toolbar -->
+  <header id="toolbar" role="toolbar" aria-label="Main toolbar">
+    <div class="toolbar-left">
+      <button id="btn-toggle-layers" class="sidebar-toggle" title="Toggle layers panel" aria-label="Toggle layers panel" aria-expanded="false" aria-controls="layer-panel">&#9776;</button>
+      <span class="logo" aria-hidden="true">FootPrint</span>
+    </div>
+    <div class="toolbar-center">
+      <label for="location-picker" class="sr-only">Known location</label>
+      <select id="location-picker" title="Jump to known location" aria-label="Jump to known location">
+        <option value="">Known Locations…</option>
+      </select>
+      <label for="geocoder-input" class="sr-only">Search address</label>
+      <input type="text" id="geocoder-input" placeholder="Search address…" autocomplete="off" aria-label="Search address" />
+      <button id="geocoder-btn" title="Search" aria-label="Search address">&#128269;</button>
+    </div>
+    <div class="toolbar-right">
+      <button id="btn-new" title="New Project" aria-label="New project">New</button>
+      <button id="btn-save" title="Save Project" aria-label="Save project">Save</button>
+      <button id="btn-load" title="Load Project" aria-label="Load project">Load</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="btn-grid" title="Toggle engineering grid" aria-label="Toggle engineering grid" aria-pressed="false">Grid</button>
+      <button id="btn-snap" title="Toggle snap" aria-label="Toggle snap to grid" aria-pressed="false">Snap</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="btn-measure" title="Measure distance/area" aria-label="Measure distance or area" aria-pressed="false">Measure</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="btn-tutorial" title="Start guided tutorial" aria-label="Start guided tutorial">Guide</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="btn-legend" title="Map symbol legend (L)" aria-label="Map symbol legend">Legend</button>
+      <button id="btn-keys" title="Keyboard and mouse guide (?)" aria-label="Keyboard and mouse guide">Keys</button>
+      <button id="btn-view-local" title="Local desk map (1) — mercator CAD escape · parcels/home" aria-label="Local view pack">Local</button>
+      <button id="btn-view-world" title="World OSINT (2 / O) — CENTRAL globe · orrery · galaxy continuum" aria-label="World view pack">World</button>
+      <button id="btn-view-globe" title="Globe (3) — unified central Earth sphere" aria-label="Globe view pack">Globe</button>
+      <button id="btn-view-orrery" title="Orrery (4) — central solar system sphere" aria-label="Orrery member">Orrery</button>
+      <button id="btn-view-galaxy" title="Galaxy (5) — central Oort · Milky Way · beyond" aria-label="Galaxy member">Galaxy</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="btn-walk-moon" title="Walk ☾ LUNA (selenographic)" aria-label="Walk Luna">☾ Luna</button>
+      <button id="btn-walk-ganymede" title="Ganymede = Kenshi.Reborn" aria-label="Walk Ganymede Kenshi.Reborn">Ganymede</button>
+      <button id="btn-walk-mars" title="Walk ♂ Mars surface (areocentric)" aria-label="Walk Mars surface">♂ Mars</button>
+      <button id="btn-walk-mercury" title="Begin ☿ Mercury surface" aria-label="Walk Mercury surface">☿</button>
+      <button id="btn-walk-neptune" title="Begin ♆ Neptune teaching grid" aria-label="Walk Neptune">♆</button>
+      <button id="btn-walk-sun" title="☉ Sun photosphere · Skellig dancer" aria-label="Walk Sun">☉</button>
+      <button id="btn-skellig" title="Skellig sun-dancer home triad" aria-label="Skellig sun dancer">Skellig</button>
+      <button id="btn-osint" title="World GIS pack alias (O)" aria-label="Load World OSINT pack">OSINT</button>
+      <button id="btn-pack" title="Pack home geode tiles for offline" aria-label="Pack offline tiles">Pack</button>
+      <button id="btn-net" title="Network mode — offline capable, online unleashed" aria-label="Network mode">Online</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="btn-places" title="My Places bookmarks" aria-label="My Places">Places</button>
+      <button id="btn-tour-rec" title="Record tour" aria-label="Record tour">Rec</button>
+      <button id="btn-tour-play" title="Play last tour" aria-label="Play last tour">Play</button>
+      <button id="btn-tour-stop" title="Stop tour" aria-label="Stop tour">Stop</button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div id="app">
+
+    <!-- Left Sidebar: Layers + Data Sources -->
+    <aside id="layer-panel" role="complementary" aria-label="Layers and data sources">
+      <div class="panel-header">
+        <h3 id="layer-panel-title">Layers</h3>
+        <button id="btn-add-layer" title="Add custom layer" aria-label="Add custom layer">+</button>
+      </div>
+      <ul id="layer-list" role="listbox" aria-labelledby="layer-panel-title"></ul>
+
+      <div class="panel-header data-header">
+        <h3 id="places-title">My Places</h3>
+        <button id="btn-place-add" title="Bookmark map center" aria-label="Add place here">+</button>
+      </div>
+      <div id="places-panel">
+        <ul id="places-list" role="list" aria-labelledby="places-title"></ul>
+      </div>
+
+      <div class="panel-header data-header">
+        <h3 id="data-sources-title">Data Sources</h3>
+      </div>
+      <ul id="data-source-list" role="list" aria-labelledby="data-sources-title"></ul>
+
+      <div id="discovery-panel" class="hidden">
+        <div class="panel-header">
+          <h3>Discovery</h3>
+          <button id="btn-dismiss-discover" title="Dismiss" aria-label="Dismiss discovery panel">&times;</button>
+        </div>
+        <ul id="discovery-list" role="list"></ul>
+      </div>
+    </aside>
+
+    <!-- Map Container -->
+    <main id="map" role="application" aria-label="Interactive map"></main>
+
+    <!-- Desk-corner Earth: minimap + trackball + voxel localizer (syncs with map FOV) -->
+    <div id="globe-trackball" class="globe-trackball" title="Earth trackball — drag to roll · wheel to zoom · dbl-click home · FOV follows map"></div>
+
+    <!-- Right Sidebar: Properties -->
+    <aside id="props-panel" class="collapsed" role="complementary" aria-label="Shape properties">
+      <div class="panel-header">
+        <h3>Properties</h3>
+        <button id="btn-close-props" title="Close" aria-label="Close properties panel">&times;</button>
+      </div>
+      <div id="props-content">
+        <p class="hint">Select a shape to view properties.</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Load Modal (hidden) -->
+  <div id="modal-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Load Project</h3>
+        <button id="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Agent Panel -->
+  <div id="agent-panel" class="agent-collapsed" role="complementary" aria-label="AI Agent">
+    <div id="agent-panel-header">
+      <span id="agent-status-dot" class="agent-dot-disconnected" aria-hidden="true"></span>
+      <span class="agent-title">Agent</span>
+      <span id="agent-badge" class="agent-badge hidden" aria-live="polite">0</span>
+      <button id="btn-toggle-agent" title="Toggle agent panel" aria-label="Toggle agent panel" aria-expanded="false">&#9650;</button>
+    </div>
+    <div id="agent-panel-body">
+      <ul id="agent-log" role="log" aria-live="polite" aria-label="Agent messages"></ul>
+      <div id="agent-input-row">
+        <label for="agent-input" class="sr-only">Message the AI</label>
+        <input type="text" id="agent-input" placeholder="Message the AI..." autocomplete="off" aria-label="Message the AI" />
+        <button id="agent-send" aria-label="Send message">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Bar -->
+  <footer id="status-bar" role="status" aria-label="Map status" aria-live="polite">
+    <span id="status-coords">Lat: --  Lng: --</span>
+    <span class="status-sep">|</span>
+    <span id="status-zoom">Zoom: --</span>
+    <span class="status-sep">|</span>
+    <span id="status-scale">1:--</span>
+    <span class="status-sep">|</span>
+    <span id="status-snap">Snap: ON</span>
+    <span class="status-sep">|</span>
+    <span id="status-grid">Grid: OFF</span>
+    <span class="status-sep">|</span>
+    <span id="status-elev">Elev: --</span>
+    <span class="status-sep">|</span>
+    <span id="status-cas">CAS: --</span>
+    <span class="status-sep">|</span>
+    <span id="status-net">ONLINE · UNLEASHED</span>
+  </footer>
+
+  <!-- Measurement tooltip container -->
+  <div id="measure-tooltip" class="hidden"></div>
+
+  <script type="module" src="/src/client/app.ts"></script>
+</body>
+</html>

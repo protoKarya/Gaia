@@ -1,0 +1,28 @@
+﻿{
+    "ts":  "2026-12-03T20:09:22.5886975Z",
+    "host":  "POLARIS",
+    "c_free_before_gb":  90.946,
+    "c_free_after_gb":  170.89,
+    "reclaimed_gb":  79.944,
+    "phases":  [
+                   "temp\u003e2d crush (blind-librarian 16GB, cargo-tools, converge, atlas-look…)",
+                   "downloads dedup + ISO fossilize",
+                   "bak stamps + redox-archive-259 + eaten archaeology fossilize",
+                   "cargo debug delete (biomeOS/swarm/webb/bingo/hud)",
+                   "phase2: leftover temp scrap + crush regenerable gut clone mirrors after FOSSIL_CLONE_INDEX"
+               ],
+    "kept_fossil":  [
+                        "ubuntu ISO",
+                        "biomeos.bak stamps",
+                        "archaeology",
+                        "FOSSIL_CLONE_INDEX.json"
+                    ],
+    "untouched":  [
+                      "Steam",
+                      "live plasmidBin/NUCLEUS",
+                      "Ollama models",
+                      "cargo release bins"
+                  ],
+    "fossil_dir":  "C:\\Users\\mokke\\Desktop\\Gaia\\fossilRecord\\crush-2026-12-03",
+    "law":  "dedup · crush · fossilize"
+}

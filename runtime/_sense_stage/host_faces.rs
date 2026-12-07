@@ -42,7 +42,7 @@ fn hud_nest(host: &str) -> String {
         "<aside class='phi-minor' data-phase='1' data-ch='P' id='sn-spine'><b>RSS SPINE</b></aside>\
 <section class='phi-major' data-phase='2' data-ch='i'><div id='sn-addr'></div><iframe id='sn-pore' class='sn-frame' sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox' title='Gaia pore'></iframe></section>\
 <aside class='phi-minor' data-phase='3' data-ch='NP' id='sn-doors'><b>DOORS</b><p class='sn-kv'>Gaia is not a Tor exit. .onion opens in Tor Browser.</p></aside>",
-        &["/static/js/redox/nest-browser.js"])
+        &["/static/js/redox/emitted/nest-browser.js"])
 }
 
 fn water(host: &str) -> String {
@@ -52,7 +52,7 @@ fn water(host: &str) -> String {
         "<aside class='phi-minor' data-phase='1' data-ch='P'><b>POOL</b><p class='sn-kv'>catch &amp; release lands here. not a puddle. Old Faithful.</p><a class='grx-vbtn' href='https://nestgate.io/rss'>RSS spine ↗</a><a class='grx-vbtn' href='https://hud.primals.eco/senses'>HUD IN ↗</a></aside>\
 <section class='phi-major' data-phase='2' data-ch='i'><canvas id='sn-faithful' width='720' height='720' class='sn-frame'></canvas></section>\
 <aside class='phi-minor' data-phase='3' data-ch='NP' id='sn-hooks'><b>HOOKS</b><p class='sn-kv'>settled bounces · likely redox later</p></aside>",
-        &["/static/js/redox/old-faithful.js"])
+        &["/static/js/redox/emitted/old-faithful.js"])
 }
 
 fn gaia_self(host: &str) -> String {
@@ -62,7 +62,7 @@ fn gaia_self(host: &str) -> String {
         "<section class='phi-minor' data-phase='1' data-ch='P'><b>VITRUVIAN</b><canvas id='sn-vitruvius' width='640' height='640' class='sn-frame'></canvas></section>\
 <section class='phi-major' data-phase='2' data-ch='i'><b>☮ RATIO</b><canvas id='sn-peace' width='640' height='640' class='sn-frame'></canvas></section>\
 <section class='phi-minor' data-phase='3' data-ch='NP'><b>TERRA</b><canvas id='sn-terra' width='640' height='640' class='sn-frame'></canvas><div id='sn-hubble'></div></section>",
-        &["/static/js/redox/gaia-vitruvius.js", "/static/js/redox/peace-ratio.js"])
+        &["/static/js/redox/emitted/gaia-vitruvius.js", "/static/js/redox/emitted/peace-ratio.js"])
 }
 
 pub fn render(host: &str, path: &str) -> Option<String> {

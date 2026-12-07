@@ -1,0 +1,37 @@
+{
+  "https://footprint.primals.eco/footprint/?m=20261207": {
+    "status": 200,
+    "ct": "text/html",
+    "cf": "DYNAMIC",
+    "html": true,
+    "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta name=\"footprint-api\" c"
+  },
+  "https://footprint.primals.eco/footprint/css/app.mobile-20261207.css": {
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "cf": "HIT",
+    "html": true,
+    "head": "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0;url=/footprint/\">"
+  },
+  "https://footprint.primals.eco/footprint/css/app.live.css": {
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "cf": "MISS",
+    "html": true,
+    "head": "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0;url=/footprint/\">"
+  },
+  "https://footprint.primals.eco/footprint/assets/index-B3xQqc6L.js": {
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "cf": "MISS",
+    "html": true,
+    "head": "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0;url=/footprint/\">"
+  },
+  "https://footprint.primals.eco/footprint/assets/vendor-leaflet-Dn9YrUTg.js": {
+    "status": 200,
+    "ct": "text/javascript",
+    "cf": "HIT",
+    "html": false,
+    "head": "var wa=Object.defineProperty;var Ea=(Ye,ue,H)=>ue in Ye?wa(Ye,ue,{enum"
+  }
+}

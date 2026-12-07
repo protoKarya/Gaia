@@ -14,11 +14,26 @@
   }
 
   // src/petals/kevin-desk.ts
+  var OUTER_TRIAD = [
+    { id: "kevin", href: "https://kevin.primals.eco/", card: "kevin \xB7 ME", role: "SEO landing" },
+    { id: "hud", href: "https://hud.primals.eco/senses", card: "hud \xB7 Earth", role: "instrument" },
+    { id: "water", href: "https://water.primals.eco/", card: "water \xB7 Faithful", role: "GUT" }
+  ];
+  var BEATS = [
+    { k: "WHO", href: "https://kevin.primals.eco/#who" },
+    { k: "WHAT", href: "https://thesis.primals.eco/" },
+    { k: "WHY", href: "https://sporeprint.primals.eco/philosophy/" },
+    { k: "WHERE", href: "https://hud.primals.eco/senses#watering" },
+    { k: "HOW", href: "https://kevin.primals.eco/#metal" }
+  ];
   function mount(host) {
-    if (host) host.dataset.petal = "kevin-desk";
+    if (!host) return;
+    host.dataset.petal = "kevin-desk";
+    host.innerHTML = "<b>OUTER TRIAD</b> " + OUTER_TRIAD.map((t) => `<a class="grx-vbtn" href="${t.href}">${t.card}</a>`).join(" ") + "<div>" + BEATS.map((b) => `<a class="grx-vbtn" href="${b.href}">${b.k}</a>`).join(" ") + "</div>";
   }
-  var api = { mount, legacyGlobal: "GaiaKevinDesk", v: 2 };
+  var api = { mount, OUTER_TRIAD, BEATS, legacyGlobal: "GaiaKevinDesk", v: 6, rna: true };
   register("kevin-desk", api);
   var w = window;
-  if (!w["GaiaKevinDesk"]) w["GaiaKevinDesk"] = api;
+  if (!w.GaiaKevinDesk) w.GaiaKevinDesk = api;
+  else Object.assign(w.GaiaKevinDesk, api);
 })();

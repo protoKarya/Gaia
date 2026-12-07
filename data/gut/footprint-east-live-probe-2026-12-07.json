@@ -1,0 +1,68 @@
+{
+  "http://192.168.4.244:8080/data/lithosphere.json": {
+    "error": "<urlopen error timed out>"
+  },
+  "http://192.168.4.244:8080/data/site-atlas.geojson": {
+    "error": "<urlopen error timed out>"
+  },
+  "http://192.168.4.244:8080/data/now.json": {
+    "error": "<urlopen error timed out>"
+  },
+  "http://192.168.4.244:8443/pulse": {
+    "error": "<urlopen error timed out>"
+  },
+  "http://192.168.4.244:8443/now.json": {
+    "error": "<urlopen error timed out>"
+  },
+  "http://192.168.4.114:8096/footprint/": {
+    "status": 200,
+    "ct": "text/html",
+    "len": "9781",
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head>   <meta name=\"footpr"
+  },
+  "http://192.168.4.114:8096/footprint/.sporegarden-sha": {
+    "error": "HTTP Error 404: File not found"
+  },
+  "http://192.168.4.114:8096/footprint/css/app.css": {
+    "status": 200,
+    "ct": "text/css",
+    "len": "202",
+    "head": "/* FootPrint \u2014 CSS entrypoint */ @import url('base.css'); "
+  },
+  "https://footprint.primals.eco/footprint/": {
+    "status": 200,
+    "ct": "text/html",
+    "len": null,
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head>   <meta name=\"footpr"
+  },
+  "https://footprint.primals.eco/footprint/?view=globe": {
+    "status": 200,
+    "ct": "text/html",
+    "len": null,
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head>   <meta name=\"footpr"
+  },
+  "https://footprint.primals.eco/footprint/?view=local": {
+    "status": 200,
+    "ct": "text/html",
+    "len": null,
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head>   <meta name=\"footpr"
+  },
+  "https://hud.primals.eco/data/lithosphere.json": {
+    "status": 200,
+    "ct": "application/json; charset=utf-8",
+    "len": "12656",
+    "head": "{   \"id\": \"lithosphere\",   \"title\": \"Gaia lithosphere \\u2014"
+  },
+  "https://hud.primals.eco/data/site-atlas.geojson": {
+    "status": 200,
+    "ct": "text/html; charset=utf-8",
+    "len": null,
+    "head": "<!DOCTYPE html><html lang='en' data-face='trans' data-hud-id"
+  },
+  "https://outer.primals.eco/api/outer/mesh": {
+    "status": 200,
+    "ct": "application/json",
+    "len": "1889",
+    "head": "{\"name\":\"outer-mesh\",\"framework\":\"laravel-rust\",\"stage\":\"LAR"
+  }
+}

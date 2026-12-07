@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "organ": "biomegate-heart-root",
+  "who": "Kevin Mok",
+  "personas": [
+    "Tamison",
+    "ecoPrimals",
+    "attsi"
+  ],
+  "law": "biomegate=persistent NUCLEUS \u00b7 chair=thin gaming \u00b7 Willis=WAN mirror",
+  "ts": "2026-12-06T18:41:09Z",
+  "fp_http": "200",
+  "hud_http": "200",
+  "ollama_http": "200",
+  "gate": "biomeGate",
+  "lan": "192.168.4.114",
+  "role": "localized_vps_interconnect"
+}

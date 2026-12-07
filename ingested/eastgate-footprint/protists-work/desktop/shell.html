@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="und">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FootPrint · EARTH · rgb→1</title>
+  <style>
+    :root {
+      --bg: #05080e;
+      --bar: #0c121a;
+      --r: #e74c3c;
+      --g: #2ecc71;
+      --b: #3498db;
+      --text: #e8e0d4;
+      --accent: #f2c85a;
+      --card: #152033;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: ui-monospace, 'IBM Plex Mono', monospace;
+      overflow: hidden;
+    }
+    #chrome {
+      height: 36px; display: flex; align-items: center; gap: 12px;
+      padding: 0 12px; background: var(--bar);
+      border-bottom: 1px solid #1e2836; font-size: 11px; letter-spacing: 0.06em;
+      z-index: 30; position: relative;
+    }
+    #chrome .mark { color: var(--g); font-weight: 700; }
+    #chrome .mode { color: var(--accent); }
+    #chrome .hint { opacity: 0.55; margin-left: auto; font-size: 10px; }
+    #chrome button {
+      background: transparent; border: 1px solid #3a4555; color: var(--text);
+      font: inherit; font-size: 10px; letter-spacing: 0.06em; padding: 3px 8px;
+      cursor: pointer; text-transform: uppercase;
+    }
+    #chrome button:hover { border-color: var(--accent); color: var(--accent); }
+    #chrome button.on { border-color: var(--g); color: var(--g); }
+
+    /* ONE Earth stage — desktop 16:9 · mobile 9:16 (90° cant) */
+    #earth {
+      position: relative;
+      height: calc(100% - 36px);
+      background: #010208;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #earth-stage {
+      position: relative;
+      width: min(100%, calc((100% - 0px) * 16 / 9));
+      height: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      background: #010208;
+    }
+    @media (orientation: portrait) and (max-width: 1100px), (max-width: 700px) {
+      #earth-stage {
+        width: 100%;
+        height: min(100%, calc(100vw * 16 / 9));
+        aspect-ratio: 9 / 16;
+      }
+    }
+    /* soft night under the iframe — NEVER above HUD / stars */
+    #earth::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, #0a1424 0%, #03050c 55%, #010208 100%);
+    }
+    #earth-stage iframe {
+      position: absolute; inset: 0;
+      border: 0; width: 100%; height: 100%;
+      background: transparent;
+      z-index: 2;
+    }
+    #ingest {
+      position: absolute; z-index: 40; left: 14px; bottom: 16px;
+      display: flex; gap: 8px; align-items: center;
+      padding: 8px 12px;
+      background: rgba(6, 10, 16, 0.9);
+      border: 1px solid #2a3340;
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    #ingest .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      box-shadow: 0 0 8px currentColor;
+    }
+    #ingest .dot.r { background: var(--r); color: var(--r); }
+    #ingest .dot.g { background: var(--g); color: var(--g); }
+    #ingest .dot.b { background: var(--b); color: var(--b); }
+    #ingest .lab { opacity: 0.85; }
+    #ingest .fuse { color: var(--accent); margin-left: 4px; }
+
+    #over {
+      position: fixed; inset: 36px 0 0 0; z-index: 100;
+      background: rgba(4, 8, 14, 0.78);
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+    #over.hidden { display: none; }
+    .over-card {
+      width: min(520px, 92vw);
+      background: var(--card);
+      border: 1px solid var(--accent);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      padding: 22px 24px 20px;
+    }
+    .over-card h2 { margin: 0 0 6px; font-size: 18px; color: #fff; }
+    .over-card .sub { opacity: 0.7; font-size: 12px; margin-bottom: 14px; }
+    .over-steps { margin: 0 0 16px; padding: 0; list-style: none; }
+    .over-steps li {
+      display: flex; gap: 10px; margin: 8px 0; font-size: 12px; line-height: 1.35;
+    }
+    .over-steps .n {
+      flex: 0 0 22px; height: 22px; border-radius: 50%;
+      background: var(--accent); color: #111;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+    }
+    .over-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .over-actions button {
+      font: inherit; font-size: 12px; padding: 8px 14px; cursor: pointer;
+      border: 1px solid #4a5568; background: transparent; color: var(--text);
+    }
+    .over-actions .go {
+      background: var(--accent); border-color: var(--accent); color: #111; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header id="chrome">
+    <span class="mark">FOOTPRINT</span>
+    <span class="mode" id="u-mode">EARTH · rgb→1</span>
+    <button type="button" id="btn-tri" title="Show tri invert panes">TRI</button>
+    <button type="button" id="btn-earth" class="on" title="Unified global Earth">EARTH</button>
+    <button type="button" id="btn-over-help">?</button>
+    <button type="button" id="btn-see">SEE</button>
+    <span class="hint" id="hub">ingest…</span>
+  </header>
+
+  <div id="earth">
+    <div id="earth-stage">
+      <iframe id="earth-base" class="base" title="Earth · one outer JS globe" allow="fullscreen"></iframe>
+      <div id="ingest">
+        <span class="dot r" id="dot-r"></span>
+        <span class="dot g" id="dot-g"></span>
+        <span class="dot b" id="dot-b"></span>
+        <span class="lab">hubs</span>
+        <span class="fuse" id="fuse-lab">→ 1 EARTH · no veil</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="over" role="dialog" aria-modal="true">
+    <div class="over-card">
+      <h2>EARTH · rgb→1</h2>
+      <p class="sub">Tri view ingested + inverted into one global planet. Satellite north-up. Drag the globe. Scroll to dive.</p>
+      <ul class="over-steps">
+        <li><span class="n">1</span><span>R+G+B fuse as one stage — delocal fp-lang, no gate nicknames.</span></li>
+        <li><span class="n">2</span><span>Start at world ocean · Esri satellite · big trackball.</span></li>
+        <li><span class="n">3</span><span>TRI button returns the invert panes. EARTH is the unify.</span></li>
+      </ul>
+      <div class="over-actions">
+        <button type="button" id="over-skip">SKIP</button>
+        <button type="button" class="go" id="over-go">ENTER EARTH</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const port = params.get('port') || '3002';
+    const local = `http://127.0.0.1:${port}`;
+    const WORLD = '#seven-seas'; // zoom 2 · world ocean — Google-Earth open
+    const PROBE_MS = 1200;
+
+    // Desktop EXE: local first — LAN/WAN hubs are veils, never block the base Earth
+    const HUB = {
+      R: params.get('leftHub')   || local,
+      G: params.get('centerHub') || `http://primals.eco:${port}`,
+      B: params.get('rightHub')  || `http://192.168.4.248:${port}`,
+    };
+    const WAN_FALLBACK = params.get('wanHub') || 'https://hud.primals.eco';
+
+    async function probe(base) {
+      if (!base) return false;
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), PROBE_MS);
+      try {
+        const r = await fetch(`${base}/api/health`, {
+          mode: 'cors',
+          cache: 'no-store',
+          signal: ctrl.signal,
+        });
+        return r.ok;
+      } catch (_) {
+        return false;
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    async function resolve(color) {
+      if (color === 'R') {
+        if (await probe(local)) return local;
+        if (await probe(HUB.R)) return HUB.R;
+        return local;
+      }
+      const primary = HUB[color];
+      if (await probe(primary)) return primary;
+      if (color === 'G') {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), PROBE_MS);
+          const r = await fetch(`${WAN_FALLBACK}/footprint/`, {
+            mode: 'cors',
+            cache: 'no-store',
+            signal: ctrl.signal,
+          });
+          clearTimeout(t);
+          if (r.ok) return WAN_FALLBACK;
+        } catch (_) {}
+        return (await probe(local)) ? local : primary;
+      }
+      if (await probe(local)) return local;
+      if (await probe(HUB.R)) return HUB.R;
+      return primary;
+    }
+
+    function earthUrl(hub, agent) {
+      const a = agent ? '&agent=1' : '';
+      // earth=1 · keepView · world hash · lang=fp · pane suppresses welcome
+      return `${hub}/footprint/?earth=1&view=global&keepView=1&pane=1&lang=fp${a}&eyesHub=${encodeURIComponent(hub)}${WORLD}`;
+    }
+
+    // ONE iframe only — G/B were stacked veils under the moving sphere (ghost continents)
+    document.getElementById('earth-base').src = earthUrl(local, true);
+    document.getElementById('hub').textContent = `Σ 127.0.0.1:${port} · one globe`;
+
+    (async () => {
+      const resolved = {
+        R: await resolve('R'),
+        G: await resolve('G'),
+        B: await resolve('B'),
+      };
+      const live = {
+        R: await probe(resolved.R),
+        G: await probe(resolved.G) || resolved.G.includes('hud.primals'),
+        B: await probe(resolved.B),
+      };
+      document.getElementById('dot-r').style.opacity = live.R ? '1' : '0.25';
+      document.getElementById('dot-g').style.opacity = live.G ? '1' : '0.25';
+      document.getElementById('dot-b').style.opacity = live.B ? '1' : '0.25';
+      document.getElementById('fuse-lab').textContent = '→ 1 EARTH · outer only';
+      document.getElementById('hub').textContent =
+        `Σ ${resolved.R.replace(/^https?:\/\//,'')} · no veil stack`;
+
+      document.getElementById('earth-base').src = earthUrl(resolved.R, true);
+    })();
+
+    // TRI = reopen invert shell (same-origin /earth-shell-tri or sibling file)
+    document.getElementById('btn-tri').onclick = () => {
+      const q = location.search || `?port=${port}`;
+      if (location.pathname.includes('earth-shell')) {
+        location.href = `/earth-shell-tri${q}`;
+      } else {
+        location.href = new URL('shell-tri.html', location.href).href + q;
+      }
+    };
+    document.getElementById('btn-earth').onclick = () => {
+      location.reload();
+    };
+
+    const OVER_KEY = 'fp_earth_global_v1';
+    const over = document.getElementById('over');
+    function hideOver() {
+      over.classList.add('hidden');
+      try { localStorage.setItem(OVER_KEY, '1'); } catch (_) {}
+    }
+    document.getElementById('over-go').onclick = hideOver;
+    document.getElementById('over-skip').onclick = hideOver;
+    document.getElementById('btn-over-help').onclick = () => over.classList.remove('hidden');
+    try { if (localStorage.getItem(OVER_KEY) === '1') hideOver(); } catch (_) {}
+
+    const seeBox = document.createElement('div');
+    seeBox.style.cssText =
+      'display:none;position:fixed;left:50%;bottom:56px;transform:translateX(-50%);' +
+      'z-index:120;max-width:min(720px,92vw);background:rgba(12,18,28,0.95);' +
+      'border:1px solid #f2c85a;color:#f2e8d5;padding:10px 14px;font-size:12px;line-height:1.4;';
+    document.body.appendChild(seeBox);
+    document.getElementById('btn-see').onclick = async () => {
+      seeBox.style.display = 'block';
+      seeBox.textContent = 'EARTH · rgb→1 …';
+      try {
+        const r = await fetch(`${local}/api/intelligence/see`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'earth', formula: 'rgb→1', lang: 'fp-lang' }),
+        });
+        const j = await r.json();
+        seeBox.textContent = j.insight || j.error || JSON.stringify(j);
+      } catch (_) {
+        seeBox.textContent = 'SEE · tissue quiet';
+      }
+    };
+  </script>
+</body>
+</html>

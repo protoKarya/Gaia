@@ -1,7 +1,7 @@
 {
   "ts": "2026-12-02T22:10:00Z",
   "type": "GITHUBIO-UPPER",
-  "law": "protokarya.github.io/sporePrint is UPPER written host \u00b7 primals doors redirect or live-render \u00b7 CATCH unpublished UPPER + dead gateways into HUD mesh",
+  "law": "protokarya.github.io/sporePrint is UPPER written host · primals doors redirect or live-render · CATCH unpublished UPPER + dead gateways into HUD mesh",
   "upper_door": "https://protokarya.github.io/sporePrint/",
   "primals_door": "https://sporeprint.primals.eco/",
   "hud_mesh": "https://hud.primals.eco/senses#mesh",
@@ -13,10 +13,12 @@
     "knome": "https://protokarya.github.io/sporePrint/methodology/knome-evolution/",
     "living_systems": "https://protokarya.github.io/sporePrint/lab/living-systems/",
     "pseudospore": "https://protokarya.github.io/sporePrint/pseudospore/",
-    "science": "https://protokarya.github.io/sporePrint/science/",
-    "hypothesis": "https://protokarya.github.io/sporePrint/hypothesis/",
-    "cogen": "https://protokarya.github.io/sporePrint/cogen/",
-    "lossy_is_creative": "https://protokarya.github.io/sporePrint/cogen/lossy-is-creative/"
+    "science": "https://protokarya.github.io/sporePrint/science/"
+  },
+  "live_not_upper_yet": {
+    "hypothesis": "https://hypothesis.primals.eco/",
+    "cogen": "https://cogen.primals.eco/",
+    "note": "content exists in sporePrint/content but Pages build has no /hypothesis/ or /cogen/ yet — doors stay on gaia-hud live"
   },
   "doors": {
     "thesis": "https://thesis.primals.eco/",

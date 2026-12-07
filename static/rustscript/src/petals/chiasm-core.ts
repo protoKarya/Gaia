@@ -1,6 +1,6 @@
 /**
  * chiasm-core — Left(mobile) ⟂ Right(browser) lock (rustScript).
- * Protein twin: static/js/redox/chiasm-core.js
+ * Protein twin: static/js/redox/emitted/chiasm-core.js
  */
 import { Option, Some, None, fromNullable, isSome } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';
@@ -37,17 +37,15 @@ function apply(): void {
   b.dataset.bodyState = st.locked ? 'locked' : 'float';
   document.documentElement.dataset.chiasm = st.role;
 
-  let pill = document.getElementById('stereo-hud-pill');
-  if (!pill && document.getElementById('hud-one')) {
-    pill = document.createElement('div');
-    pill.id = 'stereo-hud-pill';
-    pill.style.cssText = 'position:fixed;top:8px;right:8px;z-index:1002;font:10px ui-monospace,monospace;padding:4px 8px;border-radius:8px;border:1px solid #5aad72;background:#0a0c10;color:#5aad72';
-    document.body.appendChild(pill);
-  }
+  // NEVER wipe #stereo-hud-pill — stereo-chiasm owns L·3rd·R gold triad SVGs on ALL browsers
+  const pill = document.getElementById('stereo-hud-pill');
   if (pill) {
-    const lab = st.role === 'left' ? 'L·mobile' : st.role === 'right' ? 'R·browser' : '3rd·HUD';
-    pill.textContent = (st.locked ? '🔒 ' : '○ ') + lab + ' · ▣ outer · ☮ inner';
     pill.classList.toggle('trinocular', st.locked);
+    const txt = document.getElementById('sc-pill-txt');
+    if (txt) {
+      const lab = st.role === 'left' ? 'L·mobile' : st.role === 'right' ? 'R·browser' : '3rd·HUD';
+      txt.textContent = (st.locked ? '🔒 ' : '○ ') + lab;
+    }
   }
 }
 

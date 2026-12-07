@@ -1,26 +1,65 @@
 {
-  "law": "UP GitHub → DOWN as WATER → biomeGate INNER → OUT to all LAN gates incl POLARIS",
-  "stamp": "2026-12-02T20:45:00Z",
+  "law": "UP GitHub/protoKarya → DOWN as WATER → LAN NUCLEUS/mesh → OUT gates (POLARIS included)",
+  "stamp": "2026-12-03T17:30:00Z",
   "ternary": "1 > .000 < 0",
   "flow": [
-    "UP → github.com/protoKarya/Gaia (branch northgate/redox-living-mesh)",
-    "DOWN as WATER → water.primals.eco + wateringHole handoffs",
-    "INTO biomeGate INNER heart (when DHCP seats · not Tik .2/.3)",
-    "OUT → LAN gates: eastGate · sporeGate · POLARIS · others"
+    "UP → github.com/protoKarya/* + gardens/proto (tideGlass · footPrint · seaFloor · inkFish · octoPus)",
+    "DOWN as WATER → water.primals.eco · /water · wateringHole · Old Faithful",
+    "LOCAL AI → gaia-tissue-* on Ollama :11434 (POLARIS) · fleet when :11435 up",
+    "INTO FULL NUCLEUS polaris (projectNUCLEUS/graphs/nucleus_complete.toml)",
+    "OUT → swarmVine gossip · mesh crosstalk · eastGate · sporeGate · LAN peers"
   ],
   "lan": {
     "mikrotik_tik": ["192.168.4.2", "192.168.4.3"],
     "eastGate": "192.168.4.248",
     "sporeGate": "192.168.4.132",
-    "POLARIS": ["192.168.4.147", "192.168.4.112", "192.168.1.231"],
+    "POLARIS": ["192.168.4.147", "192.168.4.112"],
+    "hud": "http://hud.gaia:8795",
+    "hud_tls": "https://hud.gaia:9443",
+    "ollama_polaris": "http://127.0.0.1:11434",
+    "fleet_proxy": "http://127.0.0.1:11435",
     "biomeGate": "SEEKING"
   },
+  "protoKarya": {
+    "org": "https://github.com/protoKarya",
+    "upper": "https://protokarya.github.io/sporePrint/",
+    "local_clones": "data/gut/forgejo-clones/protoKarya",
+    "gardens_proto": "gardens/proto",
+    "products": [
+      { "id": "tideGlass", "role": "GPS gene-sign · sovereign drug repurposing", "mouth": "https://tideglass.primals.eco/", "api": "/api/tideglass", "path": "gardens/proto/tideGlass" },
+      { "id": "footPrint", "role": "land-sign · water-flow CAD", "mouth": "https://footprint.primal.eco/", "path": "gardens/proto/footPrint" },
+      { "id": "seaFloor", "role": "organism cartography · gate terrain", "path": "data/gut/forgejo-clones/protoKarya/seaFloor" },
+      { "id": "inkFish", "role": "Steam/VR sovereignty ink", "path": "data/gut/forgejo-clones/protoKarya/inkFish" },
+      { "id": "octoPus", "role": "deployment mesh · reach every gate (Ollama+ink)", "path": "data/gut/forgejo-clones/protoKarya/octoPus" },
+      { "id": "sporePrint", "role": "immortal library UPPER", "mouth": "https://protokarya.github.io/sporePrint/" }
+    ]
+  },
+  "tissue": {
+    "role": "Gaia local AI · water GUT strand prefers gaia-tissue-gut",
+    "ollama": "http://127.0.0.1:11434",
+    "moe": "moe-chain.py · triage→expert tissues",
+    "models_expected": [
+      "gaia-tissue-gut", "gaia-tissue-hands", "gaia-tissue-heart", "gaia-tissue-forge",
+      "gaia-tissue-cortex", "gaia-tissue-math", "gaia-tissue-code", "gaia-tissue-oracle",
+      "gaia-tissue-dream", "gaia-tissue-reason", "gaia-tissue-triage", "gaia-tissue-fast",
+      "gaia-tissue-general", "qwen3:8b"
+    ],
+    "water_voice": "gaia-tissue-gut:latest",
+    "hands_voice": "gaia-tissue-hands:latest",
+    "manifest": "data/gaia-tissue/manifest.json",
+    "fleet": "data/body/ollama-fleet.json"
+  },
   "pulses": [
+    "/static/cf-water-down.json",
     "/static/cf-outer-heart.json",
-    "/static/cf-outer-ack.json",
-    "/static/cf-outer-enmesh.json",
-    "/static/cf-biomegate.json",
-    "/static/cf-water-down.json"
+    "/static/cf-neutrino-mesh.json",
+    "/api/water",
+    "/api/tissue",
+    "/api/wateringhole",
+    "/api/tideglass",
+    "/api/vine/gossip"
   ],
-  "water": "https://water.primals.eco/"
+  "water": "https://water.primals.eco/",
+  "lan_water": "http://hud.gaia:8795/water",
+  "engine": "/static/js/redox/emitted/old-faithful.js"
 }

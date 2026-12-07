@@ -1,0 +1,18 @@
+{
+  "id": "biomegate-heart-dual-usb",
+  "stamp": "2026-12-05",
+  "dedicated_ai_node": true,
+  "role": "BEATING_HEART",
+  "heart": "http://192.168.4.114:11434",
+  "fleet": "http://127.0.0.1:11435/v1",
+  "fleet_priority": 0,
+  "usb": {
+    "label": "LITHOSPORE",
+    "linux_musl": "D:/biomeOS/primals",
+    "windows_pe": "D:/biomeOS/windows/primals",
+    "handshake": "D:/handshake/handshake.ps1"
+  },
+  "enmesh": { "heart": 4, "fleet": 59, "east": 41, "north": 14 },
+  "cursor": "gaia.selfProviderBase → :11435/v1 · heart preferred",
+  "handoff": "wateringHole/handoffs/BIOMEGATE_HEART_AND_DUAL_USB_2026-12-05.md"
+}

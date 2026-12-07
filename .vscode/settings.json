@@ -49,8 +49,15 @@
     "gaia.shellRole":  "gaiaide",
     "gaia.coliseum":  "http://192.168.4.114:11434/v1",
     "gaia.waterModel":  "gaia-tissue-code:2026-12-07",
+    "chat.agent.enabled":  true,
+    "chat.mcp.autoApproveTools":  true,
+    "gaia.localOnly":  true,
+    "gaia.applyLaw":  "agent edits arrive as reviewable diffs · human approves · never auto-commit",
+    "gaia.localAudit":  "IDE/bin/local-only-audit.ps1",
+    "github.copilot.mcp.server.enabled":  false,
+    "chat.mcp.access":  "all",
     "opilot.host":  "http://127.0.0.1:7780",
-    "opilot.completionModel":  "qwen2.5-coder:7b",
+    "opilot.completionModel":  "qwen2.5-coder:1.5b",
     "gaia.openaiBase":  "http://127.0.0.1:7780/v1",
     "gaia.towerAtomic":  "http://127.0.0.1:7780/v1",
     "gaia.preferredModel":  "gaia-tissue-code:2026-12-07",
@@ -59,16 +66,9 @@
     "gaia.agentPrimary":  "cline",
     "gaia.lane":  "nucleus-atomic-agents",
     "gaia.gaianCursorLaw":  "AGENT=Cline/Kilo→ATOMIC · FIM=Continue · Aider/OpenCode=terminal · Copilot OFF",
-    "chat.agent.enabled": true,
-    "chat.mcp.autoApproveTools":  true,
-    "gaia.localOnly":  true,
-    "gaia.applyLaw":  "agent edits arrive as reviewable diffs · human approves · never auto-commit",
-    "gaia.localAudit":  "IDE/bin/local-only-audit.ps1",
-    "github.copilot.mcp.server.enabled":  false,
     "github.copilot.enable":  {
                                   "*":  false
                               },
     "github.copilot.chat.enabled":  false,
-    "extensions.autoUpdate": false,
-    "chat.mcp.access": "all"
+    "extensions.autoUpdate":  false
 }

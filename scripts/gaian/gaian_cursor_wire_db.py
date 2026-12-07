@@ -10,11 +10,12 @@ import sqlite3
 import sys
 
 # biomeGate BEATING HEART tissues (date tags) — fleet :11435 prefers heart first
-PREF = "gaia-tissue-code:2026-12-05"
-# house (dogfood / parity climb) — heart dates first, polaris archive after
+PREF = "gaia-tissue-code:2026-12-07"
+# house (dogfood / parity climb) — tip first, archive tags after
 HOUSE = [
-    "gaia-tissue-code:2026-12-05",
+    "gaia-tissue-code:2026-12-07",
     "gaia-tissue-heart:2026-12-05",
+    "gaia-tissue-code:2026-12-05",
     "gaia-tissue-code:2026-11-13",
     "gaia-tissue-reason:2026-11-13",
     "gaia-tissue-cortex:2026-11-13",
@@ -48,25 +49,25 @@ def main() -> int:
     if not os.path.isfile(db):
         print("missing state.vscdb", file=sys.stderr)
         return 1
-    # bak off C: when tight — nest N: preferred
+    # DRIVE LAW: never full-copy state.vscdb onto C (gate). Nest N: only · keep max 1.
+    # Live DB is ~25GB; each bak was another 25GB clone that clogged C and N.
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    bak_dirs = [
-        r"N:\gaia-cursor-bak",
-        os.path.expandvars(r"%USERPROFILE%\Desktop\Gaia\runtime\cursor-bak"),
-        os.path.dirname(db),
-    ]
+    bak_dir = r"N:\gaia-cursor-bak"
     bak = None
-    for d in bak_dirs:
-        try:
-            os.makedirs(d, exist_ok=True)
-            cand = os.path.join(d, f"state.vscdb.gaian-hybrid-{stamp}.bak")
-            shutil.copy2(db, cand)
-            bak = cand
-            break
-        except OSError as e:
-            print(f"bak skip {d}: {e}", file=sys.stderr)
-    if not bak:
-        print("WARN: no bak written — continuing wire", file=sys.stderr)
+    try:
+        os.makedirs(bak_dir, exist_ok=True)
+        for old in os.listdir(bak_dir):
+            if old.startswith("state.vscdb") and old.endswith(".bak"):
+                try:
+                    os.remove(os.path.join(bak_dir, old))
+                except OSError as e:
+                    print(f"bak rotate skip {old}: {e}", file=sys.stderr)
+        cand = os.path.join(bak_dir, f"state.vscdb.gaian-hybrid-{stamp}.bak")
+        shutil.copy2(db, cand)
+        bak = cand
+        print(f"bak N-only (max1): {bak}")
+    except OSError as e:
+        print(f"WARN: no bak on N: ({e}) — continuing wire; refusing C bak", file=sys.stderr)
     con = sqlite3.connect(db)
     row = con.execute("select value from ItemTable where key=?", (KEY,)).fetchone()
     if not row:

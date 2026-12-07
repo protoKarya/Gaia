@@ -1,0 +1,1066 @@
+﻿{
+    "libraries":  [
+                      "C:\\Program Files (x86)\\Steam",
+                      "M:\\SteamLibrary"
+                  ],
+    "count":  131,
+    "persona":  "Tamison",
+    "law":  "STEAM MELD · relaunch via steam://rungameid · never kill steam.exe",
+    "generated":  "2026-12-03T20:12:00.4417361Z",
+    "steam64":  "76561198002558137",
+    "featured":  {
+                     "rimworld":  "294100",
+                     "note":  "RimWorld = HUD colony teacher",
+                     "kenshi":  null
+                 },
+    "games":  [
+                  {
+                      "appid":  "2497920",
+                      "name":  "A Difficult Game About Climbing",
+                      "installdir":  "A Difficult Game About Climbing",
+                      "state":  "4",
+                      "size":  596262606,
+                      "run":  "steam://rungameid/2497920"
+                  },
+                  {
+                      "appid":  "3244220",
+                      "name":  "A Game About Digging A Holeâ„¢",
+                      "installdir":  "A Game About Digging A Hole",
+                      "state":  "4",
+                      "size":  2314631774,
+                      "run":  "steam://rungameid/3244220"
+                  },
+                  {
+                      "appid":  "1944430",
+                      "name":  "Amnesia: The Bunker",
+                      "installdir":  "Amnesia The Bunker",
+                      "state":  "4",
+                      "size":  17867971336,
+                      "run":  "steam://rungameid/1944430"
+                  },
+                  {
+                      "appid":  "1887840",
+                      "name":  "Another Crab\u0027s Treasure",
+                      "installdir":  "Another Crab\u0027s Treasure",
+                      "state":  "4",
+                      "size":  8297545355,
+                      "run":  "steam://rungameid/1887840"
+                  },
+                  {
+                      "appid":  "342180",
+                      "name":  "Arizona SunshineÂ® VR Legacy",
+                      "installdir":  "ArizonaSunshine",
+                      "state":  "4",
+                      "size":  28365611042,
+                      "run":  "steam://rungameid/342180"
+                  },
+                  {
+                      "appid":  "3751950",
+                      "name":  "Assassin\u0027s Creed Black Flag Resynced",
+                      "installdir":  "Assassin\u0027s Creed Black Flag Resynced",
+                      "state":  "4",
+                      "size":  72101130995,
+                      "run":  "steam://rungameid/3751950"
+                  },
+                  {
+                      "appid":  "2379780",
+                      "name":  "Balatro",
+                      "installdir":  "Balatro",
+                      "state":  "4",
+                      "size":  66662933,
+                      "run":  "steam://rungameid/2379780"
+                  },
+                  {
+                      "appid":  "2358720",
+                      "name":  "Black Myth: Wukong",
+                      "installdir":  "BlackMythWukong",
+                      "state":  "4",
+                      "size":  149864365377,
+                      "run":  "steam://rungameid/2358720"
+                  },
+                  {
+                      "appid":  "1569580",
+                      "name":  "Blue Prince",
+                      "installdir":  "Blue Prince",
+                      "state":  "4",
+                      "size":  4242011831,
+                      "run":  "steam://rungameid/1569580"
+                  },
+                  {
+                      "appid":  "674140",
+                      "name":  "Bugsnax",
+                      "installdir":  "Bugsnax",
+                      "state":  "4",
+                      "size":  9594221751,
+                      "run":  "steam://rungameid/674140"
+                  },
+                  {
+                      "appid":  "1588550",
+                      "name":  "Cairn",
+                      "installdir":  "Cairn",
+                      "state":  "6",
+                      "size":  12762090076,
+                      "run":  "steam://rungameid/1588550"
+                  },
+                  {
+                      "appid":  "333640",
+                      "name":  "Caves of Qud",
+                      "installdir":  "Caves of Qud",
+                      "state":  "4",
+                      "size":  1409922053,
+                      "run":  "steam://rungameid/333640"
+                  },
+                  {
+                      "appid":  "1640820",
+                      "name":  "Chinese Frontiers",
+                      "installdir":  "Chinese Frontiers",
+                      "state":  "4",
+                      "size":  27745217971,
+                      "run":  "steam://rungameid/1640820"
+                  },
+                  {
+                      "appid":  "1430680",
+                      "name":  "Clash: Artifacts of Chaos",
+                      "installdir":  "Clash - Artifacts of Chaos",
+                      "state":  "4",
+                      "size":  12617638757,
+                      "run":  "steam://rungameid/1430680"
+                  },
+                  {
+                      "appid":  "1368140",
+                      "name":  "Corsair Cove",
+                      "installdir":  "CorsairCove",
+                      "state":  "6",
+                      "size":  29960738393,
+                      "run":  "steam://rungameid/1368140"
+                  },
+                  {
+                      "appid":  "848480",
+                      "name":  "Creeper World 4",
+                      "installdir":  "Creeper World 4",
+                      "state":  "4",
+                      "size":  619509031,
+                      "run":  "steam://rungameid/848480"
+                  },
+                  {
+                      "appid":  "3321460",
+                      "name":  "Crimson Desert Enhanced",
+                      "installdir":  "Crimson Desert",
+                      "state":  "4",
+                      "size":  181497015818,
+                      "run":  "steam://rungameid/3321460"
+                  },
+                  {
+                      "appid":  "2096600",
+                      "name":  "Crysis 2 Remastered",
+                      "installdir":  "Crysis2Remastered",
+                      "state":  "4",
+                      "size":  57712163179,
+                      "run":  "steam://rungameid/2096600"
+                  },
+                  {
+                      "appid":  "2096610",
+                      "name":  "Crysis 3 Remastered",
+                      "installdir":  "Crysis3Remastered",
+                      "state":  "4",
+                      "size":  19315379818,
+                      "run":  "steam://rungameid/2096610"
+                  },
+                  {
+                      "appid":  "1715130",
+                      "name":  "Crysis Remastered",
+                      "installdir":  "Crysis Remastered",
+                      "state":  "4",
+                      "size":  21330901122,
+                      "run":  "steam://rungameid/1715130"
+                  },
+                  {
+                      "appid":  "1292940",
+                      "name":  "Cube Escape Collection",
+                      "installdir":  "Cube Escape Collection",
+                      "state":  "4",
+                      "size":  123918887,
+                      "run":  "steam://rungameid/1292940"
+                  },
+                  {
+                      "appid":  "726980",
+                      "name":  "Cyber Warrior",
+                      "installdir":  "Cyber Warrior",
+                      "state":  "4",
+                      "size":  276675024,
+                      "run":  "steam://rungameid/726980"
+                  },
+                  {
+                      "appid":  "1422450",
+                      "name":  "Deadlock",
+                      "installdir":  "Deadlock",
+                      "state":  "4",
+                      "size":  38993274990,
+                      "run":  "steam://rungameid/1422450"
+                  },
+                  {
+                      "appid":  "3280350",
+                      "name":  "DEATH STRANDING 2: ON THE BEACH",
+                      "installdir":  "DEATH STRANDING 2 - ON THE BEACH",
+                      "state":  "4",
+                      "size":  120749267297,
+                      "run":  "steam://rungameid/3280350"
+                  },
+                  {
+                      "appid":  "2321470",
+                      "name":  "Deep Rock Galactic: Survivor",
+                      "installdir":  "Deep Rock Survivor",
+                      "state":  "6",
+                      "size":  3712658876,
+                      "run":  "steam://rungameid/2321470"
+                  },
+                  {
+                      "appid":  "2524850",
+                      "name":  "Denshattack!",
+                      "installdir":  "Denshattack",
+                      "state":  "4",
+                      "size":  8046913884,
+                      "run":  "steam://rungameid/2524850"
+                  },
+                  {
+                      "appid":  "3361470",
+                      "name":  "Digseum",
+                      "installdir":  "Digseum",
+                      "state":  "4",
+                      "size":  121468687,
+                      "run":  "steam://rungameid/3361470"
+                  },
+                  {
+                      "appid":  "2285550",
+                      "name":  "Doloc Town",
+                      "installdir":  "Doloc Town",
+                      "state":  "4",
+                      "size":  1870127290,
+                      "run":  "steam://rungameid/2285550"
+                  },
+                  {
+                      "appid":  "3629430",
+                      "name":  "DREADMOOR",
+                      "installdir":  "DREADMOOR",
+                      "state":  "6",
+                      "size":  6783967543,
+                      "run":  "steam://rungameid/3629430"
+                  },
+                  {
+                      "appid":  "1562430",
+                      "name":  "DREDGE",
+                      "installdir":  "DREDGE",
+                      "state":  "4",
+                      "size":  796014527,
+                      "run":  "steam://rungameid/1562430"
+                  },
+                  {
+                      "appid":  "4078200",
+                      "name":  "Dwarf Eats Mountain",
+                      "installdir":  "Dwarf Eat Mountain",
+                      "state":  "4",
+                      "size":  137991825,
+                      "run":  "steam://rungameid/4078200"
+                  },
+                  {
+                      "appid":  "2897610",
+                      "name":  "Egging On",
+                      "installdir":  "Egging On",
+                      "state":  "4",
+                      "size":  2395858283,
+                      "run":  "steam://rungameid/2897610"
+                  },
+                  {
+                      "appid":  "2622380",
+                      "name":  "ELDEN RING NIGHTREIGN",
+                      "installdir":  "ELDEN RING NIGHTREIGN",
+                      "state":  "4",
+                      "size":  28283089397,
+                      "run":  "steam://rungameid/2622380"
+                  },
+                  {
+                      "appid":  "2135150",
+                      "name":  "Elin",
+                      "installdir":  "Elin",
+                      "state":  "4",
+                      "size":  2423368120,
+                      "run":  "steam://rungameid/2135150"
+                  },
+                  {
+                      "appid":  "3407390",
+                      "name":  "ENDLESS Legendâ„¢ 2",
+                      "installdir":  "ENDLESS Legend 2",
+                      "state":  "6",
+                      "size":  13390050434,
+                      "run":  "steam://rungameid/3407390"
+                  },
+                  {
+                      "appid":  "2057760",
+                      "name":  "Esoteric Ebb",
+                      "installdir":  "Esoteric Ebb",
+                      "state":  "4",
+                      "size":  7159740135,
+                      "run":  "steam://rungameid/2057760"
+                  },
+                  {
+                      "appid":  "1046790",
+                      "name":  "Eternal Threads",
+                      "installdir":  "Eternal Threads",
+                      "state":  "4",
+                      "size":  9107316884,
+                      "run":  "steam://rungameid/1046790"
+                  },
+                  {
+                      "appid":  "362490",
+                      "name":  "Exanima",
+                      "installdir":  "Exanima",
+                      "state":  "4",
+                      "size":  8356642650,
+                      "run":  "steam://rungameid/362490"
+                  },
+                  {
+                      "appid":  "427520",
+                      "name":  "Factorio",
+                      "installdir":  "Factorio",
+                      "state":  "4",
+                      "size":  5363643066,
+                      "run":  "steam://rungameid/427520"
+                  },
+                  {
+                      "appid":  "2186990",
+                      "name":  "Fatekeeper",
+                      "installdir":  "Fatekeeper",
+                      "state":  "4",
+                      "size":  42808647752,
+                      "run":  "steam://rungameid/2186990"
+                  },
+                  {
+                      "appid":  "486780",
+                      "name":  "Fruit Ninja VR",
+                      "installdir":  "FruitNinjaVR",
+                      "state":  "4",
+                      "size":  924110113,
+                      "run":  "steam://rungameid/486780"
+                  },
+                  {
+                      "appid":  "1762930",
+                      "name":  "Goat Simulator: Remastered",
+                      "installdir":  "Goat Simulator Remastered",
+                      "state":  "4",
+                      "size":  13787218476,
+                      "run":  "steam://rungameid/1762930"
+                  },
+                  {
+                      "appid":  "431240",
+                      "name":  "Golf With Your Friends",
+                      "installdir":  "Golf With Your Friends",
+                      "state":  "4",
+                      "size":  6018004668,
+                      "run":  "steam://rungameid/431240"
+                  },
+                  {
+                      "appid":  "4117800",
+                      "name":  "H3VR Studio",
+                      "installdir":  "H3VR Studio",
+                      "state":  "4",
+                      "size":  156657660,
+                      "run":  "steam://rungameid/4117800"
+                  },
+                  {
+                      "appid":  "546560",
+                      "name":  "Half-Life: Alyx",
+                      "installdir":  "Half-Life Alyx",
+                      "state":  "4",
+                      "size":  73476732397,
+                      "run":  "steam://rungameid/546560"
+                  },
+                  {
+                      "appid":  "4315040",
+                      "name":  "Hearth and Hamlet",
+                      "installdir":  "Hearth and Hamlet",
+                      "state":  "4",
+                      "size":  966493416,
+                      "run":  "steam://rungameid/4315040"
+                  },
+                  {
+                      "appid":  "747350",
+                      "name":  "Hellblade: Senua\u0027s Sacrifice VR Edition",
+                      "installdir":  "Hellblade Senua\u0027s Sacrifice - VR",
+                      "state":  "4",
+                      "size":  24747009205,
+                      "run":  "steam://rungameid/747350"
+                  },
+                  {
+                      "appid":  "4364730",
+                      "name":  "IGTAP: an Incremental Game That\u0027s Also a Platformer",
+                      "installdir":  "IGTAP an Incremental Game That\u0027s Also a Platformer",
+                      "state":  "4",
+                      "size":  703108334,
+                      "run":  "steam://rungameid/4364730"
+                  },
+                  {
+                      "appid":  "300570",
+                      "name":  "Infinifactory",
+                      "installdir":  "Infinifactory",
+                      "state":  "4",
+                      "size":  1838108759,
+                      "run":  "steam://rungameid/300570"
+                  },
+                  {
+                      "appid":  "2950790",
+                      "name":  "IRON NEST: Heavy Turret Simulator",
+                      "installdir":  "Iron Nest Heavy Turret Simulator",
+                      "state":  "4",
+                      "size":  3965160998,
+                      "run":  "steam://rungameid/2950790"
+                  },
+                  {
+                      "appid":  "3936270",
+                      "name":  "It\u0027s Fine",
+                      "installdir":  "Its Fine",
+                      "state":  "4",
+                      "size":  372447552,
+                      "run":  "steam://rungameid/3936270"
+                  },
+                  {
+                      "appid":  "233860",
+                      "name":  "Kenshi",
+                      "installdir":  "Kenshi",
+                      "state":  "4",
+                      "size":  12317638705,
+                      "run":  "steam://rungameid/233860"
+                  },
+                  {
+                      "appid":  "1771300",
+                      "name":  "Kingdom Come: Deliverance II",
+                      "installdir":  "KingdomComeDeliverance2",
+                      "state":  "4",
+                      "size":  96422090071,
+                      "run":  "steam://rungameid/1771300"
+                  },
+                  {
+                      "appid":  "4197610",
+                      "name":  "Librarian: Tidy Up the Arcane Library!",
+                      "installdir":  "Librarian Tidy Up the Arcane Library!",
+                      "state":  "4",
+                      "size":  1209051941,
+                      "run":  "steam://rungameid/4197610"
+                  },
+                  {
+                      "appid":  "1627720",
+                      "name":  "Lies of P",
+                      "installdir":  "Lies of P",
+                      "state":  "4",
+                      "size":  63620082454,
+                      "run":  "steam://rungameid/1627720"
+                  },
+                  {
+                      "appid":  "3373660",
+                      "name":  "Look Outside",
+                      "installdir":  "Look Outside",
+                      "state":  "4",
+                      "size":  1276320823,
+                      "run":  "steam://rungameid/3373660"
+                  },
+                  {
+                      "appid":  "2956680",
+                      "name":  "LORT",
+                      "installdir":  "LORT",
+                      "state":  "4",
+                      "size":  3633888352,
+                      "run":  "steam://rungameid/2956680"
+                  },
+                  {
+                      "appid":  "3405340",
+                      "name":  "Megabonk",
+                      "installdir":  "Megabonk",
+                      "state":  "4",
+                      "size":  522734781,
+                      "run":  "steam://rungameid/3405340"
+                  },
+                  {
+                      "appid":  "686060",
+                      "name":  "Mewgenics",
+                      "installdir":  "Mewgenics",
+                      "state":  "4",
+                      "size":  5156954972,
+                      "run":  "steam://rungameid/686060"
+                  },
+                  {
+                      "appid":  "4519130",
+                      "name":  "MOLDRISE",
+                      "installdir":  "MOLDRISE",
+                      "state":  "4",
+                      "size":  481745592,
+                      "run":  "steam://rungameid/4519130"
+                  },
+                  {
+                      "appid":  "2350790",
+                      "name":  "Moonlighter 2: The Endless Vault",
+                      "installdir":  "Moonlighter 2 The Endless Vault",
+                      "state":  "6",
+                      "size":  5593442394,
+                      "run":  "steam://rungameid/2350790"
+                  },
+                  {
+                      "appid":  "4711740",
+                      "name":  "Mortal Shell II - Open Beta",
+                      "installdir":  "Mortal Shell II Demo",
+                      "state":  "4",
+                      "size":  59965175516,
+                      "run":  "steam://rungameid/4711740"
+                  },
+                  {
+                      "appid":  "1084600",
+                      "name":  "My Time at Sandrock",
+                      "installdir":  "My Time at Sandrock",
+                      "state":  "4",
+                      "size":  39648857561,
+                      "run":  "steam://rungameid/1084600"
+                  },
+                  {
+                      "appid":  "230270",
+                      "name":  "N++",
+                      "installdir":  "N++",
+                      "state":  "4",
+                      "size":  1455844051,
+                      "run":  "steam://rungameid/230270"
+                  },
+                  {
+                      "appid":  "1649950",
+                      "name":  "News Tower",
+                      "installdir":  "News Tower",
+                      "state":  "4",
+                      "size":  1887768780,
+                      "run":  "steam://rungameid/1649950"
+                  },
+                  {
+                      "appid":  "1433990",
+                      "name":  "NGU INDUSTRIES",
+                      "installdir":  "NGU INDUSTRIES",
+                      "state":  "4",
+                      "size":  136241122,
+                      "run":  "steam://rungameid/1433990"
+                  },
+                  {
+                      "appid":  "3983860",
+                      "name":  "Nightwater",
+                      "installdir":  "Isle of Industry",
+                      "state":  "4",
+                      "size":  1494287243,
+                      "run":  "steam://rungameid/3983860"
+                  },
+                  {
+                      "appid":  "3681010",
+                      "name":  "Nioh 3",
+                      "installdir":  "Nioh3",
+                      "state":  "4",
+                      "size":  135814438021,
+                      "run":  "steam://rungameid/3681010"
+                  },
+                  {
+                      "appid":  "1371980",
+                      "name":  "No Rest for the Wicked",
+                      "installdir":  "NoRestForTheWicked",
+                      "state":  "4",
+                      "size":  48428628501,
+                      "run":  "steam://rungameid/1371980"
+                  },
+                  {
+                      "appid":  "881100",
+                      "name":  "Noita",
+                      "installdir":  "Noita",
+                      "state":  "4",
+                      "size":  1639174567,
+                      "run":  "steam://rungameid/881100"
+                  },
+                  {
+                      "appid":  "452070",
+                      "name":  "Oblivion Soundtrack",
+                      "installdir":  "Oblivion Soundtrack",
+                      "state":  "4",
+                      "size":  762089004,
+                      "run":  "steam://rungameid/452070"
+                  },
+                  {
+                      "appid":  "2026000",
+                      "name":  "Our Adventurer Guild",
+                      "installdir":  "Our Adventurer Guild",
+                      "state":  "4",
+                      "size":  3833907522,
+                      "run":  "steam://rungameid/2026000"
+                  },
+                  {
+                      "appid":  "794260",
+                      "name":  "Outward",
+                      "installdir":  "Outward",
+                      "state":  "4",
+                      "size":  26595699487,
+                      "run":  "steam://rungameid/794260"
+                  },
+                  {
+                      "appid":  "3410180",
+                      "name":  "Overlooting",
+                      "installdir":  "Overlooting",
+                      "state":  "4",
+                      "size":  324552272,
+                      "run":  "steam://rungameid/3410180"
+                  },
+                  {
+                      "appid":  "1458140",
+                      "name":  "Pacific Drive",
+                      "installdir":  "Pacific Drive",
+                      "state":  "4",
+                      "size":  26878433800,
+                      "run":  "steam://rungameid/1458140"
+                  },
+                  {
+                      "appid":  "3199650",
+                      "name":  "Pathologic 3",
+                      "installdir":  "Pathologic 3",
+                      "state":  "4",
+                      "size":  43736987734,
+                      "run":  "steam://rungameid/3199650"
+                  },
+                  {
+                      "appid":  "3527290",
+                      "name":  "PEAK",
+                      "installdir":  "PEAK",
+                      "state":  "4",
+                      "size":  16440924932,
+                      "run":  "steam://rungameid/3527290"
+                  },
+                  {
+                      "appid":  "446750",
+                      "name":  "Portal Stories: VR",
+                      "installdir":  "Portal Stories VR",
+                      "state":  "4",
+                      "size":  4455761053,
+                      "run":  "steam://rungameid/446750"
+                  },
+                  {
+                      "appid":  "3357650",
+                      "name":  "PRAGMATA",
+                      "installdir":  "PRAGMATA",
+                      "state":  "4",
+                      "size":  36949337842,
+                      "run":  "steam://rungameid/3357650"
+                  },
+                  {
+                      "appid":  "480490",
+                      "name":  "Prey",
+                      "installdir":  "Prey",
+                      "state":  "4",
+                      "size":  20203960826,
+                      "run":  "steam://rungameid/480490"
+                  },
+                  {
+                      "appid":  "4026250",
+                      "name":  "Project P.I.T.T.",
+                      "installdir":  "Project P.I.T.T",
+                      "state":  "4",
+                      "size":  308409977,
+                      "run":  "steam://rungameid/4026250"
+                  },
+                  {
+                      "appid":  "108600",
+                      "name":  "Project Zomboid",
+                      "installdir":  "ProjectZomboid",
+                      "state":  "4",
+                      "size":  10234791029,
+                      "run":  "steam://rungameid/108600"
+                  },
+                  {
+                      "appid":  "2585830",
+                      "name":  "Promise Mascot Agency",
+                      "installdir":  "Promise Mascot Agency",
+                      "state":  "4",
+                      "size":  6627665932,
+                      "run":  "steam://rungameid/2585830"
+                  },
+                  {
+                      "appid":  "667720",
+                      "name":  "Red Faction Guerrilla Re-Mars-tered",
+                      "installdir":  "Red Faction Guerrilla Re-MARS-tered",
+                      "state":  "4",
+                      "size":  32524972996,
+                      "run":  "steam://rungameid/667720"
+                  },
+                  {
+                      "appid":  "4574820",
+                      "name":  "Rejected Draft",
+                      "installdir":  "Rejected Draft",
+                      "state":  "4",
+                      "size":  521190329,
+                      "run":  "steam://rungameid/4574820"
+                  },
+                  {
+                      "appid":  "3812600",
+                      "name":  "ReStory: Chill Electronics Repairs",
+                      "installdir":  "Restory",
+                      "state":  "6",
+                      "size":  1159957971,
+                      "run":  "steam://rungameid/3812600"
+                  },
+                  {
+                      "appid":  "294100",
+                      "name":  "RimWorld",
+                      "installdir":  "RimWorld",
+                      "state":  "4",
+                      "size":  741617106,
+                      "run":  "steam://rungameid/294100"
+                  },
+                  {
+                      "appid":  "1963610",
+                      "name":  "Road to Vostok",
+                      "installdir":  "Road to Vostok",
+                      "state":  "4",
+                      "size":  6178352288,
+                      "run":  "steam://rungameid/1963610"
+                  },
+                  {
+                      "appid":  "435120",
+                      "name":  "Rusty Lake Hotel",
+                      "installdir":  "Rusty Lake Hotel",
+                      "state":  "4",
+                      "size":  58646115,
+                      "run":  "steam://rungameid/435120"
+                  },
+                  {
+                      "appid":  "744190",
+                      "name":  "Rusty Lake Paradise",
+                      "installdir":  "Rusty Lake Paradise",
+                      "state":  "4",
+                      "size":  115070702,
+                      "run":  "steam://rungameid/744190"
+                  },
+                  {
+                      "appid":  "532110",
+                      "name":  "Rusty Lake: Roots",
+                      "installdir":  "Rusty Lake Roots",
+                      "state":  "4",
+                      "size":  87996548,
+                      "run":  "steam://rungameid/532110"
+                  },
+                  {
+                      "appid":  "1643320",
+                      "name":  "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+                      "installdir":  "S.T.A.L.K.E.R. 2 Heart of Chornobyl",
+                      "state":  "4",
+                      "size":  207273736289,
+                      "run":  "steam://rungameid/1643320"
+                  },
+                  {
+                      "appid":  "1031460",
+                      "name":  "Sail Forth",
+                      "installdir":  "Sail Forth",
+                      "state":  "4",
+                      "size":  604491156,
+                      "run":  "steam://rungameid/1031460"
+                  },
+                  {
+                      "appid":  "555880",
+                      "name":  "Sairento VR",
+                      "installdir":  "Sairento VR",
+                      "state":  "4",
+                      "size":  23386997161,
+                      "run":  "steam://rungameid/555880"
+                  },
+                  {
+                      "appid":  "526870",
+                      "name":  "Satisfactory",
+                      "installdir":  "Satisfactory",
+                      "state":  "6",
+                      "size":  30444302660,
+                      "run":  "steam://rungameid/526870"
+                  },
+                  {
+                      "appid":  "1592280",
+                      "name":  "Selaco",
+                      "installdir":  "Selaco",
+                      "state":  "6",
+                      "size":  3411183826,
+                      "run":  "steam://rungameid/1592280"
+                  },
+                  {
+                      "appid":  "1295660",
+                      "name":  "Sid Meier\u0027s Civilization VII",
+                      "installdir":  "Sid Meier\u0027s Civilization VII",
+                      "state":  "4",
+                      "size":  26698424380,
+                      "run":  "steam://rungameid/1295660"
+                  },
+                  {
+                      "appid":  "4594150",
+                      "name":  "Sir, We Have an Orc Problem",
+                      "installdir":  "Sir, We Have an Orc Problem",
+                      "state":  "4",
+                      "size":  133431176,
+                      "run":  "steam://rungameid/4594150"
+                  },
+                  {
+                      "appid":  "446770",
+                      "name":  "Skeet: VR Target Shooting",
+                      "installdir":  "Skeet VR Target Shooting",
+                      "state":  "4",
+                      "size":  457834253,
+                      "run":  "steam://rungameid/446770"
+                  },
+                  {
+                      "appid":  "1657630",
+                      "name":  "Slime Rancher 2",
+                      "installdir":  "Slime Rancher 2",
+                      "state":  "4",
+                      "size":  3977299044,
+                      "run":  "steam://rungameid/1657630"
+                  },
+                  {
+                      "appid":  "4992070",
+                      "name":  "Sort Them Ducks",
+                      "installdir":  "Sort Them Ducks",
+                      "state":  "4",
+                      "size":  2970684209,
+                      "run":  "steam://rungameid/4992070"
+                  },
+                  {
+                      "appid":  "2837790",
+                      "name":  "Spinny Dungeon",
+                      "installdir":  "Spinny Dungeon",
+                      "state":  "4",
+                      "size":  178379050,
+                      "run":  "steam://rungameid/2837790"
+                  },
+                  {
+                      "appid":  "413150",
+                      "name":  "Stardew Valley",
+                      "installdir":  "Stardew Valley",
+                      "state":  "4",
+                      "size":  691846347,
+                      "run":  "steam://rungameid/413150"
+                  },
+                  {
+                      "appid":  "3990420",
+                      "name":  "Steam Frame Wireless Adapter Driver",
+                      "installdir":  "Steam Frame Wireless Adapter Driver",
+                      "state":  "4",
+                      "size":  31614283,
+                      "run":  "steam://rungameid/3990420"
+                  },
+                  {
+                      "appid":  "250820",
+                      "name":  "SteamVR",
+                      "installdir":  "SteamVR",
+                      "state":  "4",
+                      "size":  5826534382,
+                      "run":  "steam://rungameid/250820"
+                  },
+                  {
+                      "appid":  "228980",
+                      "name":  "Steamworks Common Redistributables",
+                      "installdir":  "Steamworks Shared",
+                      "state":  "4",
+                      "size":  656839360,
+                      "run":  "steam://rungameid/228980"
+                  },
+                  {
+                      "appid":  "1574580",
+                      "name":  "Strange Horticulture",
+                      "installdir":  "Strange Horticulture",
+                      "state":  "4",
+                      "size":  716009385,
+                      "run":  "steam://rungameid/1574580"
+                  },
+                  {
+                      "appid":  "3024040",
+                      "name":  "Stronghold Crusader: Definitive Edition",
+                      "installdir":  "Stronghold Crusader Definitive Edition",
+                      "state":  "4",
+                      "size":  6730673704,
+                      "run":  "steam://rungameid/3024040"
+                  },
+                  {
+                      "appid":  "1962700",
+                      "name":  "Subnautica 2",
+                      "installdir":  "Subnautica2",
+                      "state":  "6",
+                      "size":  16425833908,
+                      "run":  "steam://rungameid/1962700"
+                  },
+                  {
+                      "appid":  "2124120",
+                      "name":  "SULFUR",
+                      "installdir":  "SULFUR",
+                      "state":  "4",
+                      "size":  1129225235,
+                      "run":  "steam://rungameid/2124120"
+                  },
+                  {
+                      "appid":  "617830",
+                      "name":  "SUPERHOT VR",
+                      "installdir":  "SUPERHOT VR",
+                      "state":  "4",
+                      "size":  1706387472,
+                      "run":  "steam://rungameid/617830"
+                  },
+                  {
+                      "appid":  "457420",
+                      "name":  "Surgeon Simulator VR: Meet The Medic",
+                      "installdir":  "Surgeon Simulator VR Meet The Medic",
+                      "state":  "4",
+                      "size":  828257520,
+                      "run":  "steam://rungameid/457420"
+                  },
+                  {
+                      "appid":  "482400",
+                      "name":  "System Shock",
+                      "installdir":  "System Shock Remake",
+                      "state":  "4",
+                      "size":  8493659635,
+                      "run":  "steam://rungameid/482400"
+                  },
+                  {
+                      "appid":  "1466060",
+                      "name":  "Tainted Grail: The Fall of Avalon",
+                      "installdir":  "Tainted Grail FoA",
+                      "state":  "4",
+                      "size":  42485496528,
+                      "run":  "steam://rungameid/1466060"
+                  },
+                  {
+                      "appid":  "1129920",
+                      "name":  "Tales From Off-Peak City Vol. 1",
+                      "installdir":  "Tales From Off-Peak City",
+                      "state":  "4",
+                      "size":  3329912193,
+                      "run":  "steam://rungameid/1129920"
+                  },
+                  {
+                      "appid":  "3641000",
+                      "name":  "The Incident at Galley House",
+                      "installdir":  "The Incident at Galley House",
+                      "state":  "4",
+                      "size":  1901400828,
+                      "run":  "steam://rungameid/3641000"
+                  },
+                  {
+                      "appid":  "305620",
+                      "name":  "The Long Dark",
+                      "installdir":  "TheLongDark",
+                      "state":  "4",
+                      "size":  21066053057,
+                      "run":  "steam://rungameid/305620"
+                  },
+                  {
+                      "appid":  "3472550",
+                      "name":  "The Mr. Rabbit Magic Show",
+                      "installdir":  "The Mr. Rabbit Magic Show",
+                      "state":  "4",
+                      "size":  116666909,
+                      "run":  "steam://rungameid/3472550"
+                  },
+                  {
+                      "appid":  "1449110",
+                      "name":  "The Outer Worlds 2",
+                      "installdir":  "TheOuterWorlds2",
+                      "state":  "6",
+                      "size":  82516623258,
+                      "run":  "steam://rungameid/1449110"
+                  },
+                  {
+                      "appid":  "1515210",
+                      "name":  "The Past Within",
+                      "installdir":  "The Past Within",
+                      "state":  "4",
+                      "size":  578371114,
+                      "run":  "steam://rungameid/1515210"
+                  },
+                  {
+                      "appid":  "835960",
+                      "name":  "The Talos Principle 2",
+                      "installdir":  "The Talos Principle 2",
+                      "state":  "4",
+                      "size":  114817290499,
+                      "run":  "steam://rungameid/835960"
+                  },
+                  {
+                      "appid":  "552440",
+                      "name":  "The Talos Principle VR",
+                      "installdir":  "The Talos Principle VR",
+                      "state":  "4",
+                      "size":  6656775091,
+                      "run":  "steam://rungameid/552440"
+                  },
+                  {
+                      "appid":  "1145960",
+                      "name":  "The White Door",
+                      "installdir":  "The White Door",
+                      "state":  "4",
+                      "size":  118211859,
+                      "run":  "steam://rungameid/1145960"
+                  },
+                  {
+                      "appid":  "2800080",
+                      "name":  "Thief VR: Legacy of Shadow",
+                      "installdir":  "Project Shadow",
+                      "state":  "4",
+                      "size":  34976914412,
+                      "run":  "steam://rungameid/2800080"
+                  },
+                  {
+                      "appid":  "3372980",
+                      "name":  "Tower Wizard",
+                      "installdir":  "Tower Wizard",
+                      "state":  "4",
+                      "size":  113263912,
+                      "run":  "steam://rungameid/3372980"
+                  },
+                  {
+                      "appid":  "3838370",
+                      "name":  "TR-49",
+                      "installdir":  "TR-49",
+                      "state":  "4",
+                      "size":  1044229804,
+                      "run":  "steam://rungameid/3838370"
+                  },
+                  {
+                      "appid":  "1877960",
+                      "name":  "Trimps",
+                      "installdir":  "Trimps",
+                      "state":  "4",
+                      "size":  202601074,
+                      "run":  "steam://rungameid/1877960"
+                  },
+                  {
+                      "appid":  "1849790",
+                      "name":  "Uncle Chop\u0027s Rocket Shop",
+                      "installdir":  "Space Garage",
+                      "state":  "4",
+                      "size":  1281770693,
+                      "run":  "steam://rungameid/1849790"
+                  },
+                  {
+                      "appid":  "2291850",
+                      "name":  "Underground Blossom",
+                      "installdir":  "Underground Blossom",
+                      "state":  "4",
+                      "size":  177241863,
+                      "run":  "steam://rungameid/2291850"
+                  },
+                  {
+                      "appid":  "2186680",
+                      "name":  "Warhammer 40,000: Rogue Trader",
+                      "installdir":  "Warhammer 40,000 Rogue Trader",
+                      "state":  "4",
+                      "size":  39203014292,
+                      "run":  "steam://rungameid/2186680"
+                  },
+                  {
+                      "appid":  "1497460",
+                      "name":  "Wheel World",
+                      "installdir":  "WheelWorld",
+                      "state":  "4",
+                      "size":  5746869501,
+                      "run":  "steam://rungameid/1497460"
+                  }
+              ]
+}

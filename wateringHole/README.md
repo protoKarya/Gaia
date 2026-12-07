@@ -14,6 +14,16 @@ This is not documentation about a subdirectory. This is the living reference for
 
 ---
 
+## Mortar · Cooperative Ingest (living law)
+
+**Stop birthing primals to re-climb public summits.** Existing Rust primals are **bricks**; public work is **mortar**. Credit radiates when a face is **live** on a mouth.
+
+- **Protocol (who / why / where / credit):** [protocols/MORTAR_COOPERATIVE_INGEST.md](protocols/MORTAR_COOPERATIVE_INGEST.md)
+- **coGen 46 (why trust is coGen):** `../whitePaper/coGen/TRUST_IS_COOPERATIVE_GENERATION.md`
+- Summits so far: blisspixel/numinous · dhh→37signals · jesseduffield
+
+---
+
 ## Core Concepts
 
 ### What is a Primal?
@@ -354,12 +364,13 @@ Long-term architectural standards — rarely change.
 | `PRIMAL_SPRING_GARDEN_TAXONOMY.md` | Primal / spring / garden / tool taxonomy |
 | `SECRETS_AND_SEEDS_STANDARD.md` | Seed and credential management |
 
-### `protocols/` — Wire Protocols & IPC (10 standards)
+### `protocols/` — Wire Protocols & IPC
 
-Stable once shipped — wire formats, capability system, coordination patterns.
+Stable once shipped — wire formats, capability system, coordination patterns. Plus living mortar law.
 
 | Standard | Summary |
 |----------|---------|
+| `MORTAR_COOPERATIVE_INGEST.md` | Public summits as mortar · who/why/where · credit when live · stop new primals |
 | `BTSP_PROTOCOL_STANDARD.md` | BearDog Trust Security Protocol |
 | `RIBOCIPHER_TRANSPORT_SIGNAL_STANDARD.md` | Transport signal routing (3 tiers) |
 | `CAPABILITY_WIRE_STANDARD.md` | Capability-based wire format |

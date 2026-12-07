@@ -1,0 +1,29 @@
+﻿{
+    "ts":  "2026-12-05T09:27:01.1816150-05:00",
+    "mouths":  {
+                   "east_lan":  {
+                                    "alive":  true,
+                                    "models":  41
+                                },
+                   "house":  {
+                                 "alive":  true,
+                                 "models":  14
+                             },
+                   "north":  {
+                                 "alive":  true,
+                                 "models":  14
+                             },
+                   "fleet":  {
+                                 "alive":  true,
+                                 "models":  59
+                             },
+                   "east_tun":  {
+                                    "alive":  false
+                                },
+                   "heart":  {
+                                 "alive":  true,
+                                 "models":  4
+                             }
+               },
+    "law":  "LAN-first · no eastgate CF disruption"
+}

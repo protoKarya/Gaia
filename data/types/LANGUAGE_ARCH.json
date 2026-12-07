@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "law": "DNA=Rust · RNA=rustScript(TS) · protein=emitted JS · footPrint+rustChip are the TS/silicon exemplars · JS evolves to TS · HTML/JSON normalize to common schemas",
+  "stack": "github>hud-skin>nest-body~primals",
+  "counted_at": "2026-12-04",
+  "how_many_types": {
+    "extensions_in_whole_tree": 250,
+    "living_surface_families": 18,
+    "canonical_target_families": 7,
+    "note": "250 raw extensions includes Godot/eaten noise. Living surface collapses to ~18 families. Unify targets 7."
+  },
+  "canonical_families": [
+    {
+      "id": "rust",
+      "role": "DNA · CORE · primals/gaia-hud-rs · dromedary · toadStool",
+      "ext": [".rs", ".toml"],
+      "living_count_approx": 15293,
+      "law": "source of truth for organs + APIs"
+    },
+    {
+      "id": "rustscript_ts",
+      "role": "RNA · TypeScript with Rust constraints (@protokarya/rustscript)",
+      "ext": [".ts"],
+      "exemplars": ["gardens/proto/footPrint", "static/rustscript", "gardens/springs/rustChip"],
+      "petals": 66,
+      "law": "JS evolves HERE · Brand/Result/Option · emit protein"
+    },
+    {
+      "id": "javascript_protein",
+      "role": "emitted browser protein · do not hand-edit emitted/",
+      "ext": [".js"],
+      "legacy_hand": "~83 under static/js/redox (excl emitted)",
+      "emitted": 67,
+      "law": "MEITOU emit from petals/*.ts · retire hand JS"
+    },
+    {
+      "id": "html_faces",
+      "role": "mouth markup · living shells + nestgate Klein + Zola UPPER",
+      "ext": [".html", ".htm"],
+      "law": "viewport + common data-* attrs · cells bind JSON schemas"
+    },
+    {
+      "id": "json_data",
+      "role": "backend bolus · /api/* · manifests · catalogs",
+      "ext": [".json", ".jsonl", ".geojson"],
+      "law": "validate against data/types/COMMON_SCHEMA.json"
+    },
+    {
+      "id": "css_skin",
+      "role": "presentation · gaia-unify · corpus-paint · senses-redox · sporePrint main.css",
+      "ext": [".css", ".scss"],
+      "law": "mobile breakpoints required · no orphan face CSS"
+    },
+    {
+      "id": "wgsl_compute",
+      "role": "GPU springs · coralForge / metalForge",
+      "ext": [".wgsl"],
+      "law": "stays WGSL · not unified into TS"
+    }
+  ],
+  "noise_or_sidecar_families": [
+    "python (runtime stamps)",
+    "shell/ps1 (ops)",
+    "markdown (handoffs/docs)",
+    "yaml (CI/gates)",
+    "dart (amoeba flutter)",
+    "csharp/godot (eaten TR49)",
+    "ogg/png/jpg (assets)"
+  ],
+  "js_to_ts_queue": {
+    "priority": [
+      "static/js/redox/emitted/hud-trefoil-outer.js",
+      "static/js/redox/emitted/senses-boot.js",
+      "static/js/redox/emitted/nestgate-corona.js",
+      "static/js/nestgate-hud-bridge.js",
+      "static/js/redox/amalgam-bus.js"
+    ],
+    "already_petaled": 66,
+    "emitted_stubs_need_real_bodies": ["nestgate-corona", "pi-senses"]
+  },
+  "html_json_normalize": {
+    "data_attrs": ["data-organ", "data-stack", "data-face", "data-strand", "data-tf-dive", "data-living"],
+    "api_shapes": ["amoeba", "senses", "corona", "heart", "nest"],
+    "schema": "data/types/COMMON_SCHEMA.json"
+  },
+  "exemplars": {
+    "footPrint": "gardens/proto/footPrint — TS + rustscript Brand/Result + typed sources",
+    "rustChip": "gardens/springs/rustChip — silicon / Akida path",
+    "hud_rustscript": "static/rustscript — RNA petals → emitted protein"
+  }
+}

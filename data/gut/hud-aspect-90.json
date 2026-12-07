@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "organ": "hud-aspect-90",
+  "law": "mobile vs desktop HUD shift = 90° · same eye · orthogonal frame",
+  "desktop": { "aspect": "16:9", "mode": "landscape", "role": "cinematic · right eye · browser" },
+  "mobile": { "aspect": "9:16", "mode": "portrait", "role": "vertical social · left eye · phone" },
+  "shift_deg": 90,
+  "chiasm": "optic chiasm fuses hemifields · aspect chiasm fuses frames",
+  "forge": "prompt tags: `16:9 aspect ratio` · `9:16 aspect ratio`",
+  "apis": ["/api/chiasm", "StereoChiasm.aspectLaw()"],
+  "dogfood": true
+}

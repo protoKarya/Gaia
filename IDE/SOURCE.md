@@ -7,7 +7,7 @@
 | **ready binary (win)** | `IDE/bin/gaia-ide.exe` (embed-vendor) · also `%LOCALAPPDATA%\Gaia\bin\gaia-ide.exe` |
 | **Linux install** | `primals/biomeOS/crates/gaia-ide/scripts/install.sh` → `~/.local/bin/gaia-ide` |
 | **Continue seeds** | `IDE/ready/continue.*.json` · runtime mirrors |
-| **Opilot** | `IDE/ready/opilot.settings.json` → `opilot.host` native fleet |
+| **Opilot** | CUT 2026-12-07 — Continue owns FIM; see `data/gut/vscode-cut-unused-2026-12-07.json` |
 | **coding-agent HUD card** | `data/gut/coding-agent-mesh.json` · `/api/coding-agent` |
 | **mise amalgam** | `wateringHole/handoffs/MISE_LOCAL_ONLY_IDE_OSINT_AMALGAM_2026-12-05.md` |
 

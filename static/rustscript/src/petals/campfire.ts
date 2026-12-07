@@ -1,6 +1,6 @@
 /**
  * campfire — ternary 1 > .000 < 0 seat law (rustScript).
- * MEITOU catch-up. Protein twin: static/js/redox/campfire-stories.js
+ * MEITOU catch-up. Protein twin: static/js/redox/emitted/campfire-stories.js
  */
 import { register } from '../amalgam-bus';
 

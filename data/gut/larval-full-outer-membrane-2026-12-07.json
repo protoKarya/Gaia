@@ -1,0 +1,17 @@
+{
+  "organ": "larval-full-outer-membrane",
+  "ts": "2026-12-07T19:31:25Z",
+  "law": "Laravel Rust outerMembrane = FULL OUTER WAN membrane",
+  "deploy": "built on eastGate \u00b7 installed Willis :8105",
+  "wan": {
+    "https://outer.primals.eco/api/outer/law": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "https://outer.primals.eco/api/outer/mesh": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "https://outer.primals.eco/api/outer/layers": {
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    }
+  }
+}

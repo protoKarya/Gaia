@@ -1,0 +1,28 @@
+# Zed ↔ Cursor/VS Code parity · 2026-12-07
+
+FIXED: Invalid settings — every openai_compatible model needs FULL capabilities
+  tools · images · parallel_tool_calls · prompt_cache_key · chat_completions · …
+
+DONE toward parity
+  base_keymap = VSCode
+  project_panel dock = left
+  telemetry off
+  agent default = gaia_atomic / gaia-tissue-code:2026-12-07
+  MCP context_servers = squirrel + gaia (same as Cline/Cursor)
+  mouths: ATOMIC :7780 · coliseum · ollama forge
+
+YOU
+  1. Close the red toast · or reopen Zed (settings already rewritten)
+  2. Agent panel → model "Gaia tissue code tip"
+  3. If key prompt: ollama  (env GAIA_ATOMIC_API_KEY also set)
+  4. Settings → AI → MCP Servers → green dots on squirrel/gaia
+
+STILL GAP vs Cursor/GaiaIDE (honest)
+  - No Cline Plan/Act split UI (Zed Agent is one panel)
+  - No Continue FIM yet (Zed edit prediction ≠ our 1.5b tip)
+  - Extension ecosystem ≠ VS Code marketplace
+  - Cline remains primary until dogfood wins
+
+Reload: close Zed toast · Agent panel sparkle icon
+Settings: %APPDATA%\Zed\settings.json
+Seed:     IDE\ready\zed.settings.json

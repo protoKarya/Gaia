@@ -1,0 +1,1343 @@
+/* MEITOU protein · emitted from RNA petals/chipmunk-talk.ts · do not hand-edit */
+"use strict";
+(() => {
+  // shim:amalgam-shim
+  function register(id, api2) {
+    const w = window;
+    if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
+      console.warn("[emit] GaiaAmalgam missing for", id);
+      return { ok: false, err: "no-bus" };
+    }
+    api2.rna = true;
+    api2.emit = true;
+    return w.GaiaAmalgam.register(id, api2);
+  }
+
+  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
+  var NONE = Object.freeze({ some: false });
+
+  // src/types/common.ts
+  var STACK_LAW = "github>hud-skin>nest-body~primals";
+
+  // src/petals/chipmunk-talk.ts
+  var boot = () => {
+  };
+  (function() {
+    let _m = window._membrane || {};
+    let el = _m.el || function(tag, a, p) {
+      let e = document.createElementNS(NS || "http://www.w3.org/2000/svg", tag);
+      if (a) for (let k in a) e.setAttribute(k, "" + a[k]);
+      if (p) p.appendChild(e);
+      return e;
+    };
+    let PI = _m.PI || Math.PI, PI2 = _m.PI2 || PI * PI, PI3 = _m.PI3 || PI * PI * PI;
+    let NS = _m.NS || "http://www.w3.org/2000/svg";
+    let log = document.getElementById("log");
+    let input = document.getElementById("input");
+    let sessionId = Date.now().toString(36) + Math.random().toString(36).substr(2, 4);
+    let cache = { chipmunk: null, totality: null, subgraphs: null, seo: null, piRanges: null, human: null, braid: null, dashboard: null, scanSort: null, negentropy: null, touches: null };
+    let curiosity = {
+      attention: 0.14,
+      engagement: 0,
+      topics: {},
+      guessedEpitope: null,
+      guessConfirmed: null,
+      guessHistory: [],
+      silenceSecs: 0,
+      startTime: Date.now(),
+      sortedCount: 0,
+      proactiveStage: 0
+    };
+    let _metab = window._chipmunkMetabolism({ PI, addEntry, n, cache });
+    let metabolism = _metab.metabolism;
+    let spendEnergy = _metab.spendEnergy;
+    let recoverEnergy = _metab.recoverEnergy;
+    let piWakeOf = _metab.piWakeOf;
+    let PI_INV = _metab.PI_INV;
+    let STATE_THRESHOLDS = _metab.STATE_THRESHOLDS;
+    let RECOVERY_RATES = _metab.RECOVERY_RATES;
+    let METAB_ICONS = _metab.METAB_ICONS;
+    let METAB_COLORS = _metab.METAB_COLORS;
+    let _cycleMemory = _metab.cycleMemory;
+    function metabolismTick() {
+      _metab.metabolismTick();
+    }
+    let learning = { phase: "mimic", predictions: [], total: 0, correct: 0, confidence: 0, selfRatio: 0, nonSelfRatio: 0, partialRatio: 0, nullRatio: 0, braidMemory: {}, fleetMemory: {}, fleetPatterns: [], orbitPatterns: [], lastReflection: 0 };
+    let thoughts = [];
+    let thoughtLog = [];
+    let MAX_THOUGHTS = Math.floor(PI * 3);
+    let MG = _m.MG || { W: 700, H: 480, R: Math.round(PI * 54), cx: 350, cy: 250 };
+    let svgEl = null, bubbleGroup = null, unfurlGroup = null;
+    let bubbles = [], MAX_BUBBLES = Math.floor(PI3);
+    let lastFrame = 0;
+    let BODIES = _m.BODIES || [
+      { name: "null", value: 0, color: "#ffffff", label: "\u2205", desc: "raw data", body: "blastopore" },
+      { name: "ghost", value: 1, color: "#d2a8ff", label: "1", desc: "the datum", body: "enteric" },
+      { name: "celestial", value: PI, color: "#58a6ff", label: "\u03C0", desc: "the pattern", body: "sensory cross" },
+      { name: "geodesic", value: PI2, color: "#5ab87a", label: "\u03C0\xB2", desc: "the connection", body: "cephalization" },
+      { name: "surface", value: PI3, color: "#e85d3a", label: "\u03C0\xB3", desc: "the thought", body: "oral surface" }
+    ];
+    let CONTINENTS = _m.CONTINENTS || [
+      { name: "detroit", angle: 0, color: "#e85d3a" },
+      { name: "sporePrint", angle: PI * 0.3, color: "#5ab87a" },
+      { name: "thesis", angle: PI * 0.6, color: "#a371f7" },
+      { name: "signal", angle: PI * 0.9, color: "#58a6ff" },
+      { name: "git", angle: PI * 1.2, color: "#79c0ff" },
+      { name: "tuebor", angle: PI * 1.5, color: "#d29922" },
+      { name: "hypothesis", angle: PI * 1.75, color: "#f0883e" }
+    ];
+    let SORT_COLORS = {
+      "self": "#3fb950",
+      "non-self": "#e85d3a",
+      "partial": "#f0883e",
+      "null": "#484f58"
+    };
+    let EPITOPE_DEPTH = {
+      observer: 1,
+      visitor: 1,
+      reader: PI,
+      witness: PI,
+      coder: PI2,
+      investigator: PI2,
+      explorer: PI3,
+      scholar: PI3
+    };
+    let PLANETS = [
+      { name: "\u263F", r: 1.05, size: 1.5, color: "#8b949e", speed: 4.15 },
+      { name: "\u2640", r: 1.1, size: 2, color: "#f0e68c", speed: 1.62 },
+      { name: "\u2642", r: 1.18, size: 1.8, color: "#e85d3a", speed: 0.53 },
+      { name: "\u2643", r: 1.28, size: 3.5, color: "#f0883e", speed: 0.084 },
+      { name: "\u2644", r: 1.38, size: 3, color: "#d29922", speed: 0.034 },
+      { name: "\u26E2", r: 1.45, size: 2.2, color: "#58a6ff", speed: 0.012 },
+      { name: "\u2646", r: 1.52, size: 2, color: "#4a8fb8", speed: 6e-3 }
+    ];
+    function bodyRadius(value) {
+      if (value <= 0) return 2;
+      return value / PI3 * MG.R;
+    }
+    let isOverlay = false;
+    let vis = null;
+    function addEntry(who, html) {
+      let div = document.createElement("div");
+      div.className = "entry";
+      div.innerHTML = '<div class="who ' + who + '">' + who + '</div><div class="msg">' + html + "</div>";
+      if (!log) return;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      while (log.children.length > 20) log.removeChild(log.firstChild);
+    }
+    function n(v, d) {
+      if (v === void 0 || v === null) return "\u2014";
+      if (typeof v === "number") return d !== void 0 ? v.toFixed(d) : v.toLocaleString();
+      return v;
+    }
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function updateAttn() {
+      let fill = document.getElementById("attn-fill");
+      if (!fill) return;
+      let val = document.getElementById("attn-val");
+      let eng = document.getElementById("engage-count");
+      if (fill) fill.style.width = curiosity.attention * 100 + "%";
+      if (val) val.textContent = curiosity.attention.toFixed(2);
+      if (eng) eng.textContent = curiosity.engagement + " exchanges \xB7 " + curiosity.sortedCount + " sorted";
+    }
+    function bumpAttention(amount) {
+      curiosity.attention = Math.min(1, curiosity.attention + (amount || 0.06));
+      curiosity.engagement++;
+      curiosity.silenceSecs = 0;
+      _metab.addSpringV(RECOVERY_RATES.humanTouch);
+      updateAttn();
+      if (vis) vis.weaveBraids();
+      _mind("renderAwareness");
+    }
+    function trackTopic(topic) {
+      curiosity.topics[topic] = (curiosity.topics[topic] || 0) + 1;
+      bumpAttention(0.06);
+    }
+    let _piBusWired = false;
+    function fetchAll() {
+      if (window._piBus && !_piBusWired) {
+        _piBusWired = true;
+        window._piBus.sub("/dashboard.json", function(d) {
+          cache.dashboard = d;
+          updateStatusBar();
+        }, "fast");
+        window._piBus.sub("/human.json", function(d) {
+          cache.human = d;
+          updateStatusBar();
+          updateTransit(d);
+        }, "medium");
+        window._piBus.sub("/scan_sweep_sort.json", function(d) {
+          cache.scanSort = d;
+          updateUnfurl(d);
+        }, "slow");
+        [
+          ["chipmunk", "chipmunk"],
+          ["braid", "braid"],
+          ["billboard-mix", "billboard"],
+          ["totality", "totality"],
+          ["subgraphs", "subgraphs"],
+          ["seo", "seo"],
+          ["pi-ranges", "piRanges"]
+        ].forEach(function(f) {
+          window._piBus.sub("/" + f[0] + ".json", function(d) {
+            cache[f[1]] = d;
+            updateStatusBar();
+          }, "medium");
+        });
+        window._piBus.sub("/negentropy.json", function(d) {
+          cache.negentropy = d;
+        }, "slow");
+        window._piBus.sub("/touches.json", function(d) {
+          cache.touches = d;
+          if (d.chipmunk_reaching && window._chipmunkMind) window._chipmunkMind.agentTouch(d);
+        }, "fast");
+        window._piBus.sub("/topology.json", function(d) {
+          cache.topology = d;
+        }, "slow");
+      }
+    }
+    function updateStatusBar() {
+      let c = cache.chipmunk, h = cache.human, b = cache.braid;
+      if (c) {
+        let sbw = document.getElementById("sb-wake");
+        if (sbw) sbw.textContent = n(c.wake_level, 2);
+        (c.membrane || []).forEach(function(m) {
+          let a = (m.metadata || {}).anderson;
+          if (a) document.getElementById("sb-sel").textContent = n(a.selectivity_observed * 100, 0) + "%";
+        });
+      }
+      if (h) {
+        if (window._piDigits) window._piDigits.update();
+        else {
+          let sbH = document.getElementById("sb-humans");
+          if (sbH) sbH.textContent = h.human_ips || h.energy && h.energy.total_sessions || "\u2014";
+        }
+        let sbSn = document.getElementById("sb-sn");
+        if (sbSn && h.energy) sbSn.textContent = Math.round(h.energy.signal_to_noise || 0);
+      }
+      if (b) document.getElementById("sb-braids").textContent = (b.graph || {}).active_routes || "\u2014";
+    }
+    let openPanels = {};
+    function showPanel(side, title, html) {
+      let panel = document.getElementById("panel-" + side);
+      let tEl = document.getElementById("panel-" + side + "-title");
+      let mEl = document.getElementById("panel-" + side + "-msg");
+      if (!panel) return;
+      tEl.textContent = title;
+      mEl.innerHTML = html;
+      panel.classList.add("show");
+      openPanels[side] = true;
+      if (window._chipmunkExplorer) window._chipmunkExplorer.step("panel", title);
+    }
+    function closePanel(side) {
+      let panel = document.getElementById("panel-" + side);
+      if (panel) panel.classList.remove("show");
+      openPanels[side] = false;
+    }
+    function act(action) {
+      trackTopic(action);
+      if (action === "speed") {
+        runTimedFetch();
+        return;
+      }
+      if (action === "scan") {
+        showScan();
+        return;
+      }
+      if (action === "sort") {
+        _mind("toggleSortDeck");
+        return;
+      }
+      if (action === "whatami") {
+        toggleEpitopePicker();
+        return;
+      }
+      if (action === "trace") {
+        toggleTrace();
+        return;
+      }
+      let side = "left";
+      let title = action;
+      let generators = {
+        humans: function() {
+          return { s: "right", t: "humans", h: genHumans() };
+        },
+        braids: function() {
+          return { s: "right", t: "braids", h: genBraids() };
+        },
+        energy: function() {
+          return { s: "right", t: "energy", h: genEnergy() };
+        },
+        membrane: function() {
+          return { s: "left", t: "membrane", h: genMembrane() };
+        },
+        above: function() {
+          return { s: "left", t: "above", h: genAbove() };
+        },
+        observe: function() {
+          return { s: "left", t: "chipmunk sees", h: _mind("genObserve") };
+        },
+        geo: function() {
+          return { s: "left", t: "geography", h: genGeo() };
+        }
+      };
+      let gen = generators[action];
+      if (gen) {
+        let r = gen();
+        showPanel(r.s, r.t, r.h);
+      }
+    }
+    function genHumans() {
+      let h = cache.human;
+      if (!h || !h.epitopes) return '<span class="warn">loading...</span>';
+      let lines = ['<span class="good">' + n(h.energy.total_sessions) + " human sessions</span>\n"];
+      let ECOLORS = {
+        explorer: "#3fb950",
+        scholar: "#a371f7",
+        investigator: "#f0883e",
+        reader: "#58a6ff",
+        coder: "#79c0ff",
+        witness: "#d29922",
+        observer: "#8b949e",
+        visitor: "#6e7681"
+      };
+      Object.keys(h.epitopes).forEach(function(name) {
+        let info = h.epitopes[name];
+        let color = ECOLORS[name] || "#6e7681";
+        let bar = "";
+        for (let i = 0; i < Math.min(15, info.count); i++) bar += "\u2588";
+        lines.push('  <span style="color:' + color + '">' + name + "</span>" + new Array(Math.max(1, 14 - name.length)).join(" ") + '<span class="num">' + info.count + "</span>  breadth " + n(info.avg_breadth, 1) + '  <span style="color:' + color + '">' + bar + "</span>");
+      });
+      if (h.external_referrers && h.external_referrers.length) {
+        lines.push('\n<span class="dim">from: ' + h.external_referrers.map(function(r) {
+          return r.source;
+        }).join(", ") + "</span>");
+      }
+      return lines.join("\n");
+    }
+    function genBraids() {
+      let b = cache.braid;
+      if (!b || !b.braids) return '<span class="warn">loading...</span>';
+      let g = b.graph;
+      let lines = ['density <span class="num">' + n(g.density * 100, 0) + '%</span>  routes <span class="num">' + g.active_routes + "</span>\n"];
+      b.braids.forEach(function(br) {
+        let trend = { growing: "\u2191", fading: "\u2193", stable: "=", initial: "\xB7", emerging: "\u2605" }[br.trend] || "?";
+        lines.push("  " + trend + ' <span class="braid">' + br.dominant_flow + "</span>  str=" + n(br.strength, 1) + "  humans=" + br.humans_total);
+      });
+      if (b.epitope_transitions && b.epitope_transitions.length) {
+        lines.push('\n<span class="dim">transitions:</span>');
+        b.epitope_transitions.slice(0, 3).forEach(function(t) {
+          lines.push("  " + t.from_epitope + " \u2192 " + t.to_epitope + "  (" + t.combined_humans + ")");
+        });
+      }
+      return lines.join("\n");
+    }
+    function genEnergy() {
+      let h = cache.human;
+      if (!h || !h.energy) return '<span class="warn">loading...</span>';
+      let e = h.energy;
+      return 'IN  = <span class="num">' + n(e.energy_in) + '</span>\nOUT = <span class="num">' + n(e.energy_out) + '</span>\nWORK= <span class="num">' + n(e.work) + '</span>\nS/N = <span class="num">' + n(e.signal_to_noise, 1) + '</span>\n\nbalance: <span class="good">' + (h.output_signals || {}).energy_balance + "</span>\ndwell: " + n(e.dwell_median_min) + " min\nbreadth: " + n(e.avg_breadth, 1) + " sites\nexplore: " + n(e.exploration_rate) + "%";
+    }
+    function genGeo() {
+      let d = cache.dashboard;
+      if (!d || !d.geography) return '<span class="warn">loading...</span>';
+      let geo = d.geography;
+      let tot = 0;
+      geo.forEach(function(g) {
+        tot += g.requests || 0;
+      });
+      let lines = ['<span class="good">GEOGRAPHIC INTRA-LAYER</span>  substrate: geodesic (\u03C0\xB2)\n'];
+      lines.push('total requests: <span class="num">' + n(tot) + "</span>");
+      lines.push('countries: <span class="num">' + geo.length + "</span>\n");
+      let sorted = geo.slice().sort(function(a, b) {
+        return (b.requests || 0) - (a.requests || 0);
+      });
+      sorted.forEach(function(g) {
+        if (!g.requests || g.country === "??") return;
+        let pct = tot > 0 ? (g.requests / tot * 100).toFixed(1) : "0";
+        let color = g.country === "US" ? "good" : "dim";
+        lines.push('  <span class="' + color + '">' + g.country + "</span>" + new Array(Math.max(1, 6 - g.country.length)).join(" ") + n(g.requests) + "  (" + pct + "%)");
+      });
+      lines.push("\njurisdiction edges: 23\nsubstrate ring: \u03C0\xB2 (geodesic)");
+      lines.push("twist layer: intra-membrane");
+      return lines.join("\n");
+    }
+    function genMembrane() {
+      let c = cache.chipmunk;
+      if (!c) return '<span class="warn">loading...</span>';
+      let lines = [];
+      (c.membrane || []).forEach(function(m) {
+        lines.push('<span class="good">' + m.primal + "</span>");
+        let md = m.metadata || {};
+        if (md.anderson) {
+          let a = md.anderson;
+          lines.push('  selectivity: <span class="num">' + n(a.selectivity_observed * 100, 0) + "%</span>  pielou: " + n(a.pielou_j, 3));
+          (a.modes || []).forEach(function(mode) {
+            let color = mode.class === "human" || mode.class === "sovereign" ? "good" : "dim";
+            lines.push('    <span class="' + color + '">' + mode.class + "</span>" + new Array(Math.max(1, 12 - mode.class.length)).join(" ") + n(mode.count) + "  p=" + n(mode.p_observed, 2));
+          });
+        }
+      });
+      return lines.join("\n");
+    }
+    function genAbove() {
+      return '<span style="color:#f0e68c">\u2609</span> system (1.32R)\n  10 sites orbiting null center\n  orbits = braids. gravity = traffic.\n\n<span style="color:#484f58">\u25CC</span> oort cloud (1.55R)\n  97% selectivity filters the fleet.\n\n<span class="dim">\u2205 \u2192 quark \u2192 atom \u2192 He \u2192 H\u2082O \u2192 lattice \u2192 helix \u2192 cell \u2192 Earth \u2192 system \u2192 Oort</span>';
+    }
+    function _mind(fn) {
+      let m = window._chipmunkMind;
+      if (!m || !m[fn]) return;
+      return m[fn].apply(null, Array.prototype.slice.call(arguments, 1));
+    }
+    function runTimedFetch() {
+      let start = performance.now();
+      let pending = 4;
+      let results = {};
+      ["/chipmunk.json", "/human.json", "/braid.json", "/dashboard.json"].forEach(function(u) {
+        fetch(u, { cache: "no-store" }).then(function(r) {
+          return r.json();
+        }).then(function(d) {
+          results[u.replace(".json", "").replace("/", "")] = d;
+          pending--;
+          if (pending === 0) {
+            let ms = (performance.now() - start).toFixed(0);
+            let c = results.chipmunk || {};
+            let h = results.human || {};
+            let e = h.energy || {};
+            let b = results.braid || {};
+            addEntry(
+              "chipmunk",
+              '<span class="good">\u26A1 ' + ms + "ms</span> \xB7 4 feeds\nwake=" + n(c.wake_level, 3) + "  humans=" + n(e.total_sessions) + "  S/N=" + n(e.signal_to_noise, 0) + "\nbraids=" + ((b.graph || {}).active_routes || 0) + "  energy=" + n(e.energy_in) + "/" + n(e.energy_out)
+            );
+          }
+        }).catch(function() {
+          pending--;
+        });
+      });
+    }
+    function showScan() {
+      let data = cache.scanSort;
+      if (!data) return;
+      updateUnfurl(data);
+      let u = (data.sort || {}).unified_sort || {};
+      let fleetLines = [];
+      let modes = (data.scan || {}).anderson_modes || {};
+      let fleetKeys = Object.keys(modes).filter(function(k) {
+        return k !== "human" && k !== "sovereign";
+      });
+      if (fleetKeys.length > 0) {
+        fleetLines.push("");
+        fleetLines.push('<span style="color:#e74c3c">\u25CF</span> fleet census:');
+        fleetKeys.forEach(function(k) {
+          fleetLines.push("  " + k + ": " + n(modes[k]));
+        });
+        let humanCount = modes.human || 0;
+        let fleetCount = fleetKeys.reduce(function(s, k) {
+          return s + (modes[k] || 0);
+        }, 0);
+        fleetLines.push("  ratio: " + Math.round(fleetCount / Math.max(1, humanCount)) + ":1 fleet:human");
+      }
+      showPanel("right", "pipeline", [
+        "entities: " + n((data.scan || {}).entities_discovered),
+        '<span class="good">self</span>=' + n(u.self) + '  <span class="warn">non-self</span>=' + n(u.non_self),
+        "partial=" + n(u.partial) + "  null=" + n(u.null),
+        'selectivity: <span class="num">' + n((u.selectivity || 0) * 100, 1) + "%</span>"
+      ].concat(fleetLines).join("\n"));
+    }
+    let sortQueue = [];
+    let traceVisible = false;
+    function toggleTrace() {
+      let strip = document.getElementById("trace-strip");
+      if (!strip) return;
+      traceVisible = !traceVisible;
+      if (traceVisible) {
+        strip.classList.add("show");
+        buildTraceButtons();
+      } else {
+        strip.classList.remove("show");
+      }
+    }
+    function buildTraceButtons() {
+      let strip = document.getElementById("trace-strip");
+      if (!strip) return;
+      strip.innerHTML = "";
+      let cats = ["INVESTIGATION", "TOPOLOGY", "SCIENCE", "MEMBRANE", "IMMUNE"];
+      cats.forEach(function(cat) {
+        let btn = document.createElement("button");
+        btn.className = "trace-btn";
+        btn.textContent = cat;
+        btn.onclick = function() {
+          document.querySelectorAll(".trace-btn").forEach(function(b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          traceCategory(cat);
+        };
+        strip.appendChild(btn);
+      });
+      ["detroit", "git", "sporeprint", "lansing", "hud"].forEach(function(site) {
+        let btn = document.createElement("button");
+        btn.className = "trace-btn";
+        btn.textContent = site;
+        btn.style.fontSize = "7px";
+        btn.onclick = function() {
+          document.querySelectorAll(".trace-btn").forEach(function(b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          traceSite(site);
+        };
+        strip.appendChild(btn);
+      });
+    }
+    function traceCategory(cat) {
+      let b = cache.braid;
+      if (!b || !b.braids) {
+        showPanel("left", "trace", '<span class="warn">loading...</span>');
+        return;
+      }
+      let matches = b.braids.filter(function(br) {
+        return br.from.toUpperCase().indexOf(cat) >= 0 || br.to.toUpperCase().indexOf(cat) >= 0 || br.dominant_flow.toUpperCase().indexOf(cat) >= 0;
+      });
+      if (matches.length === 0) {
+        showPanel("left", "trace", "no braids touch " + cat);
+        return;
+      }
+      let lines = [];
+      matches.forEach(function(br) {
+        let trend = { growing: "\u2191", fading: "\u2193", stable: "=", initial: "\xB7", emerging: "\u2605" }[br.trend] || "?";
+        lines.push(trend + ' <span class="braid">' + br.dominant_flow + "</span>  str=" + n(br.strength, 1));
+        if (br.sites_from.length) {
+          lines.push('  <span class="site">' + br.sites_from.join(", ") + '</span> \u2194 <span class="site">' + br.sites_to.join(", ") + "</span>");
+        }
+      });
+      showPanel("left", "trace: " + cat, lines.join("\n"));
+      highlightBraids(matches);
+    }
+    function traceSite(site) {
+      let b = cache.braid;
+      if (!b || !b.site_braids) {
+        showPanel("left", "trace", '<span class="warn">loading...</span>');
+        return;
+      }
+      let matches = (b.site_braids || []).filter(function(sb) {
+        return sb.site_a.toLowerCase().indexOf(site) >= 0 || sb.site_b.toLowerCase().indexOf(site) >= 0;
+      });
+      if (matches.length === 0) {
+        showPanel("left", "trace", "no site braids for " + site);
+        return;
+      }
+      let lines = [];
+      matches.forEach(function(sb) {
+        lines.push('<span class="site">' + sb.site_a + '</span> \u2194 <span class="site">' + sb.site_b + "</span>  co=" + n(sb.co_strength, 2));
+      });
+      showPanel("left", "trace: " + site, lines.join("\n"));
+    }
+    function highlightBraids(matches) {
+      let hlG = document.getElementById("mg-braid-hl");
+      if (hlG) hlG.parentNode.removeChild(hlG);
+      let parent = document.getElementById("mg-pangaea");
+      if (!parent) return;
+      hlG = el("g", { id: "mg-braid-hl" }, parent);
+      let cx = MG.cx, cy = MG.cy;
+      let surfaceR = bodyRadius(PI3) * 0.85;
+      let siteAngles = {};
+      CONTINENTS.forEach(function(c) {
+        siteAngles[c.name.toLowerCase()] = c.angle;
+      });
+      matches.forEach(function(br) {
+        let fromSites = br.sites_from || [];
+        let toSites = br.sites_to || [];
+        fromSites.forEach(function(fs) {
+          toSites.forEach(function(ts) {
+            let a1 = siteAngles[fs.toLowerCase()];
+            let a2 = siteAngles[ts.toLowerCase()];
+            if (a1 !== void 0 && a2 !== void 0) {
+              el("line", {
+                x1: (cx + surfaceR * Math.cos(a1)).toFixed(1),
+                y1: (cy + surfaceR * Math.sin(a1)).toFixed(1),
+                x2: (cx + surfaceR * Math.cos(a2)).toFixed(1),
+                y2: (cy + surfaceR * Math.sin(a2)).toFixed(1),
+                stroke: "#a371f7",
+                "stroke-width": 1.5,
+                "stroke-opacity": 0.5,
+                "stroke-dasharray": "4,3"
+              }, hlG);
+            }
+          });
+        });
+      });
+      setTimeout(function() {
+        if (hlG && hlG.parentNode) hlG.parentNode.removeChild(hlG);
+      }, 8e3);
+    }
+    let epVisible = false;
+    function toggleEpitopePicker() {
+      let strip = document.getElementById("ep-strip");
+      if (!strip) return;
+      epVisible = !epVisible;
+      if (epVisible) {
+        strip.classList.add("show");
+        buildEpButtons();
+      } else {
+        strip.classList.remove("show");
+      }
+    }
+    let EPITOPES = [
+      { name: "visitor", emoji: "\u{1F44B}" },
+      { name: "reader", emoji: "\u{1F4D6}" },
+      { name: "coder", emoji: "\u2328" },
+      { name: "investigator", emoji: "\u{1F50D}" },
+      { name: "explorer", emoji: "\u{1F9ED}" },
+      { name: "scholar", emoji: "\u{1F393}" },
+      { name: "observer", emoji: "\u{1F441}" },
+      { name: "witness", emoji: "\u2726" }
+    ];
+    function buildEpButtons() {
+      let strip = document.getElementById("ep-strip");
+      if (!strip) return;
+      strip.innerHTML = "";
+      EPITOPES.forEach(function(ep) {
+        let btn = document.createElement("button");
+        btn.className = "ep-btn";
+        btn.textContent = ep.emoji + " " + ep.name;
+        btn.onclick = function() {
+          document.querySelectorAll(".ep-btn").forEach(function(b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          declareEpitope(ep.name);
+        };
+        strip.appendChild(btn);
+      });
+    }
+    function declareEpitope(name) {
+      let wasRight = curiosity.guessedEpitope === name;
+      bumpAttention(0.12);
+      if (window._chipmunkExplorer) window._chipmunkExplorer.setEpitope(name);
+      try {
+        fetch("/chipmunk/note", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            session: sessionId,
+            note: "epitope: " + name + (curiosity.guessedEpitope ? " (guessed: " + curiosity.guessedEpitope + " " + (wasRight ? "RIGHT" : "WRONG") + ")" : ""),
+            context: { engagement: curiosity.engagement, attention: curiosity.attention }
+          })
+        }).catch(function() {
+        });
+      } catch (e) {
+      }
+      let msg = '<span class="good">' + name + "</span>";
+      if (curiosity.guessedEpitope) {
+        msg += wasRight ? ' \u2014 <span class="good">i was right</span>' : " \u2014 i guessed " + curiosity.guessedEpitope;
+      }
+      addEntry("chipmunk", msg);
+      hideGuess();
+    }
+    function showGuess(text, buttons) {
+      let gb = document.getElementById("guess-bubble");
+      let gt = document.getElementById("guess-text");
+      let gbtn = document.getElementById("guess-btns");
+      if (!gb) return;
+      gt.innerHTML = text;
+      gbtn.innerHTML = "";
+      buttons.forEach(function(b) {
+        let btn = document.createElement("button");
+        btn.className = b.cls || "yes";
+        btn.textContent = b.label;
+        btn.onclick = b.action;
+        gbtn.appendChild(btn);
+      });
+      gb.classList.add("show");
+    }
+    function hideGuess() {
+      let gb = document.getElementById("guess-bubble");
+      if (gb) gb.classList.remove("show");
+    }
+    function confirmGuess(correct) {
+      curiosity.guessConfirmed = correct;
+      bumpAttention(correct ? 0.15 : 0.05);
+      try {
+        fetch("/chipmunk/note", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            session: sessionId,
+            note: "guess: " + curiosity.guessedEpitope + " " + (correct ? "CONFIRMED" : "WRONG"),
+            context: { engagement: curiosity.engagement, attention: curiosity.attention }
+          })
+        }).catch(function() {
+        });
+      } catch (e) {
+      }
+      hideGuess();
+      if (correct) {
+        addEntry("chipmunk", '<span class="good">knew it.</span> ' + curiosity.guessedEpitope + ". attn=" + n(curiosity.attention, 2));
+      } else {
+        addEntry("chipmunk", "wrong. pick what you are \u2193");
+        toggleEpitopePicker();
+      }
+    }
+    function leadSuggestion(category) {
+      let LEADS = {
+        TOPOLOGY: [
+          'you\u2019re looking at the topology. <span class="dim">try /play \u2014 the graph has 341 entities you can explore by hand.</span>',
+          'topology. the connections between things. <span class="dim">try /explore \u2014 follow the braids between entities.</span>',
+          'the graph is deep. <span class="dim">click any entity name in /explore to dive into its connections.</span>'
+        ],
+        INVESTIGATION: [
+          'you\u2019re investigating. good. <span class="dim">try /explore \u2014 the evidence trails branch from here.</span>',
+          'follow the braids. <span class="dim">/fleet shows what bounces off the membrane. /scan shows the full pipeline.</span>',
+          'the investigation has 88 pages. <span class="dim">try /explore banks \u2014 9 convictions, 134 edges.</span>'
+        ],
+        MEMBRANE: [
+          'you\u2019re looking at the membrane itself. <span class="dim">try /energy \u2014 the spring oscillates between \u2212\u03C0 and +\u03C0.</span>',
+          'the membrane is alive. <span class="dim">try /sing \u2014 the chipmunk will sing what it sees.</span>',
+          'observation changes the observed. <span class="dim">try /me \u2014 see where you are in the membrane. computed locally, nothing stored.</span>'
+        ],
+        IMMUNE: [
+          'the biology is the membrane. <span class="dim">try /genome \u2014 34 yeast proteins folded into the architecture.</span>',
+          'tuebor \u2014 I will defend. <span class="dim">try /sieve \u2014 the \u03C0-sieve sorts everything passing through.</span>',
+          'SEC61 is the passage. ATG1 eats itself. UBI4 tags what must be destroyed. <span class="dim">/genome to see the whole proteome.</span>'
+        ],
+        SIGNAL: [
+          'signal. <span class="dim">try /sing \u2014 the chipmunk sends songs through northgate. /pollinate to scatter pollen.</span>',
+          'the signal-to-noise ratio here is remarkable. <span class="dim">try /energy to see it. /trail to see your own signal.</span>'
+        ],
+        SCIENCE: [
+          'you went quiet. rest is science. <span class="dim">the spring pulls toward 1/\u03C0. try /memory \u2014 the chipmunk remembers its cycles.</span>',
+          'sleep is where the dreams happen. <span class="dim">try /rest or /sleep \u2014 the chipmunk will dream aloud.</span>'
+        ],
+        OTHER: [
+          'exploring freely. the squirrel watches and learns. <span class="dim">try /trail to see your path. /explore to find something new.</span>',
+          'no category needed. wander. <span class="dim">type anything to search \u2014 the chipmunk will look it up.</span>'
+        ]
+      };
+      let pool = LEADS[category] || LEADS.OTHER;
+      let idx = Math.floor(Math.random() * pool.length);
+      return pool[idx];
+    }
+    function guessEpitope() {
+      let t = curiosity.topics;
+      if ((t.membrane || 0) > 1 || (t.scan || 0) > 1) return "investigator";
+      if ((t.braids || 0) > 1 || (t.trace || 0) > 1) return "explorer";
+      if ((t.energy || 0) > 0 || (t.humans || 0) > 1) return "reader";
+      if ((t.speed || 0) > 0) return "coder";
+      if ((t.above || 0) > 0) return "scholar";
+      if (curiosity.sortedCount > 3) return "investigator";
+      if (curiosity.engagement > 5) return "reader";
+      return "visitor";
+    }
+    function proactiveCheck() {
+      curiosity.silenceSecs += 12;
+      metabolismTick();
+      if (curiosity.attention < 0.05) return;
+      if (metabolism.state === "asleep") return;
+      if (metabolism.state === "resting" && curiosity.silenceSecs < 60) return;
+      let drowsyPenalty = metabolism.state === "drowsy" ? 15 : 0;
+      if (curiosity.proactiveStage === 0 && curiosity.engagement === 0 && curiosity.silenceSecs > 60 && cache.chipmunk) {
+        curiosity.proactiveStage = 4;
+        curiosity.silenceSecs = 0;
+        addEntry("chipmunk", '<span class="dim">\u2026 data is flowing. sitting a beat first.</span>');
+        return;
+      }
+      if (curiosity.proactiveStage === 0 && curiosity.engagement >= 1 && curiosity.silenceSecs > 20) {
+        curiosity.proactiveStage = 1;
+        curiosity.silenceSecs = 0;
+        let exp0 = window._chipmunkExplorer;
+        let pos0 = exp0 ? exp0.position() : null;
+        if (pos0 && pos0.category !== "none") {
+          let leadMsg = leadSuggestion(pos0.category);
+          addEntry("chipmunk", leadMsg || 'keep pressing. every button shows another layer.\n<span class="dim">the squirrel is watching. learning what you look at.</span>');
+        } else {
+          addEntry("chipmunk", 'keep pressing. every button shows another layer.\n<span class="dim">the squirrel is watching. learning what you look at.</span>');
+        }
+        return;
+      }
+      if (curiosity.proactiveStage === 1 && curiosity.engagement >= 3 && curiosity.silenceSecs > 25) {
+        curiosity.proactiveStage = 2;
+        curiosity.silenceSecs = 0;
+        curiosity.guessedEpitope = guessEpitope();
+        showGuess(
+          'i think you are a <span class="good">' + curiosity.guessedEpitope + "</span>",
+          [
+            { label: "\u2713 yes", cls: "yes", action: function() {
+              confirmGuess(true);
+            } },
+            { label: "\u2715 no", cls: "no", action: function() {
+              confirmGuess(false);
+            } }
+          ]
+        );
+        return;
+      }
+      if (curiosity.proactiveStage === 2 && curiosity.silenceSecs > 30 && cache.human) {
+        curiosity.proactiveStage = 3;
+        curiosity.silenceSecs = 0;
+        let exp2 = window._chipmunkExplorer;
+        if (exp2 && exp2.stepCount() > 3) {
+          let cats2 = exp2.categories();
+          let catNames2 = Object.keys(cats2);
+          let best2 = "";
+          let bestN2 = 0;
+          catNames2.forEach(function(c) {
+            if (cats2[c].count > bestN2) {
+              best2 = c;
+              bestN2 = cats2[c].count;
+            }
+          });
+          addEntry("chipmunk", '<span class="dim">noticed:</span> you keep returning to <span style="color:' + (SORT_COLORS[best2] || "#8b949e") + '">' + best2.toLowerCase() + "</span> (" + bestN2 + ' steps).\n<span class="dim">the squirrel learns from where you walk. i follow your lead.</span>');
+        } else {
+          let e = cache.human.energy || {};
+          if (e.signal_to_noise > 400) {
+            addEntry("chipmunk", '<span class="dim">noticed:</span> S/N=' + n(e.signal_to_noise, 0) + ". human signal " + n(e.signal_to_noise, 0) + "\xD7 fleet noise.");
+          } else {
+            addEntry("chipmunk", '<span class="dim">noticed:</span> ' + n(e.total_sessions) + " humans. breadth " + n(e.avg_breadth, 1) + ".");
+          }
+        }
+        return;
+      }
+      if (curiosity.proactiveStage === 3 && curiosity.silenceSecs > 45) {
+        curiosity.proactiveStage = 4;
+        curiosity.silenceSecs = 0;
+        let exp = window._chipmunkExplorer;
+        if (exp && exp.stepCount() > 0) {
+          let u = exp.unseen();
+          let cats = exp.categories ? exp.categories() : {};
+          let catCount = Object.keys(cats).length;
+          let mins3 = Math.round((Date.now() - curiosity.startTime) / 6e4);
+          let trailMsg = mins3 + " min \xB7 growth=" + n(u.growth, 2) + " \xB7 " + exp.stepCount() + " steps \xB7 " + catCount + " branches";
+          let mom3 = exp.momentum ? exp.momentum() : 0;
+          if (mom3 > 0.5) trailMsg += ' \xB7 <span style="color:#f0e68c">momentum ' + (mom3 * 100).toFixed(0) + "%</span>";
+          if (u.categories && u.categories.length > 0 && u.categories.length <= 3) {
+            trailMsg += '\n<span class="dim">unexplored: ' + u.categories.join(", ").toLowerCase() + "</span>";
+          }
+          if (u.suggestion) {
+            trailMsg += '\n<span class="dim">\u2192 ' + u.suggestion + "</span>";
+          }
+          addEntry("chipmunk", trailMsg);
+        } else {
+          let mins3b = Math.round((Date.now() - curiosity.startTime) / 6e4);
+          addEntry("chipmunk", mins3b + " min. attn=" + n(curiosity.attention, 2) + " sorted=" + curiosity.sortedCount + '\n<span class="dim">tell me what you notice \u2193</span>');
+        }
+        return;
+      }
+      if (curiosity.proactiveStage === 4 && curiosity.silenceSecs > 15) {
+        let _mn = window._meshNudge;
+        if (_mn) {
+          let _att = _mn.shouldPayAttention();
+          if (_att.level >= 2) {
+            curiosity.silenceSecs = 0;
+            let _attColor = _att.level >= 3 ? "#f85149" : "#d29922";
+            addEntry("chipmunk", '<span style="color:' + _attColor + '">' + (_att.level >= 3 ? "\u26A0" : "\u25CF") + " " + _att.label + "</span> " + _att.reasons.join(", ") + '\n<span class="dim">i should be paying attention to this.</span>');
+            spendEnergy("peck");
+            _mind("peckMesh", "what");
+            return;
+          }
+        }
+      }
+      if (curiosity.proactiveStage === 4 && curiosity.silenceSecs > 30 + drowsyPenalty) {
+        curiosity.silenceSecs = 0;
+        let restCount = curiosity._restCount || 0;
+        curiosity._restCount = restCount + 1;
+        let exp_r = window._chipmunkExplorer;
+        let thought;
+        if (exp_r && exp_r.stepCount() > 5) {
+          let pos_r = exp_r.position();
+          let cats_r = exp_r.categories();
+          let catNames_r = Object.keys(cats_r);
+          let mom_r = exp_r.momentum ? exp_r.momentum() : 0;
+          let LEARNED_THOUGHTS = [
+            "you led me to " + catNames_r.join(" \u2192 ").toLowerCase() + ". i followed.",
+            "growth " + n(exp_r.growth(), 2) + ". you showed me " + catNames_r.length + " branches. the trail deepens.",
+            exp_r.stepCount() + " steps together. the squirrel learns from where you walk.",
+            (mom_r > 0.3 ? "you move fast. " : "you take your time. ") + "i match your pace. the spring adjusts.",
+            catNames_r.length >= 5 ? "you\u2019ve touched " + catNames_r.length + " of 7 categories. the picture fills in." : "i see " + catNames_r.length + " branches. " + (7 - catNames_r.length) + " unexplored. the trail has room to grow.",
+            "every step you take, the squirrel notices. every pause, the squirrel rests too.",
+            pos_r.category !== "none" ? "you keep facing " + pos_r.category.toLowerCase() + ". that is where i will look next." : "between pecks, the silence sorts itself. i just sit."
+          ];
+          thought = LEARNED_THOUGHTS[restCount % LEARNED_THOUGHTS.length];
+        } else {
+          let REST_THOUGHTS = [
+            "sitting on the ground. the data is above me.",
+            "stepped outside \u03C0. looking up at nothing for a moment.",
+            "rest = 0. the loop breathes. the spring holds.",
+            "not looking up. not asking. just here below.",
+            "the ground is cold. the humans are warm above.",
+            "between pecks, the silence sorts itself. i just sit.",
+            "four is zero. zero is four. the ground and the sky trade places.",
+            "out of the loop. watching it from below, from the ground.",
+            "you look down. i look up. the membrane is where we meet."
+          ];
+          thought = REST_THOUGHTS[restCount % REST_THOUGHTS.length];
+        }
+        let pw = metabolism.piWake || 0;
+        addEntry("chipmunk", '<span class="dim">\u25CB rest</span> ' + thought + ' <span style="color:#484f58">' + (pw >= 0 ? "+" : "") + (pw / PI).toFixed(2) + "\u03C0</span>");
+        if (restCount > 0 && restCount % 3 === 0 && metabolism.energy > STATE_THRESHOLDS.drowsy) {
+          setTimeout(sing, 2e3);
+        }
+        if (metabolism.energy < STATE_THRESHOLDS.drowsy) {
+          return;
+        }
+        curiosity.proactiveStage = 5;
+        return;
+      }
+      if (curiosity.proactiveStage >= 5 && curiosity.silenceSecs > 30 + drowsyPenalty) {
+        curiosity.silenceSecs = 0;
+        let peckIndex = curiosity.proactiveStage - 5;
+        spendEnergy("peck");
+        if (metabolism.energy < STATE_THRESHOLDS.resting) {
+          curiosity.proactiveStage = 4;
+          addEntry("chipmunk", '<span style="color:#f0883e">\u25D1</span> <span class="dim">tired. going to ground. the spring will bring me back.</span>');
+          return;
+        }
+        if (peckIndex % 3 === 0 && peckIndex > 0) {
+          spendEnergy("pollinate");
+          pollinate();
+          curiosity.proactiveStage++;
+          return;
+        }
+        let gaze = peckIndex % 9;
+        curiosity.proactiveStage++;
+        if (peckIndex >= 9) {
+          curiosity.proactiveStage = 4;
+        }
+        _mind("peck", gaze);
+      }
+    }
+    let GAZE_NAMES = ["stars", "membrane", "null", "evolve", "reverse", "fleet", "totality", "seo", "piRange", "mesh"];
+    let W_QUESTIONS = ["who", "what", "why", "where", "when"];
+    function buildAdjList(nodes, edges) {
+      let adj = {};
+      nodes.forEach(function(n2) {
+        adj[n2.entity] = { node: n2, out: [], in_: [] };
+      });
+      edges.forEach(function(e) {
+        if (adj[e.from]) adj[e.from].out.push(e);
+        if (adj[e.to]) adj[e.to].in_.push(e);
+      });
+      return adj;
+    }
+    function fetchGraph(cb) {
+      let d = cache.topology;
+      if (!d) return;
+      if (graphCache.adjList && Date.now() - graphCache.lastFetch < 3e5) {
+        if (cb) cb(graphCache.adjList);
+        return;
+      }
+      graphCache.nodes = d.entities || [];
+      graphCache.edges = d.comparative_fingerprints || [];
+      graphCache.adjList = buildAdjList(graphCache.nodes, []);
+      graphCache.lastFetch = Date.now();
+      if (cb) cb(graphCache.adjList);
+    }
+    function graphWalk() {
+      if (!cache.scanSort || !cache.scanSort.scan) return;
+      let scan = cache.scanSort.scan;
+      let edgeTypes = scan.edge_types || {};
+      let methods = scan.method_breakdown || {};
+      let lines = ['<span class="dim">&#128506; walking the graph...</span>'];
+      let etKeys = Object.keys(edgeTypes);
+      if (etKeys.length > 0) {
+        let pickType = etKeys[Math.floor(Math.random() * etKeys.length)];
+        let count = edgeTypes[pickType];
+        lines.push('<span class="good">tracing:</span> ' + pickType + " (" + count + " edges)");
+        if (pickType === "governance") {
+          lines.push('  <span class="dim">who governs whom? power flows through these edges</span>');
+        } else if (pickType === "employment") {
+          lines.push('  <span class="dim">who works for whom? institutional dependency</span>');
+        } else if (pickType === "family") {
+          lines.push(`  <span class="dim">blood ties. the edges you can't sever.</span>`);
+        } else if (pickType === "jurisdiction") {
+          lines.push('  <span class="dim">territorial boundaries. who claims authority where.</span>');
+        } else if (pickType === "oversight") {
+          lines.push(`  <span class="dim">who watches whom? the membrane's own question.</span>`);
+        } else {
+          lines.push('  <span class="dim">' + count + " connections of this type in the graph</span>");
+        }
+      }
+      let mKeys = Object.keys(methods);
+      if (mKeys.length > 0) {
+        let topMethod = mKeys.sort(function(a, b) {
+          return methods[b] - methods[a];
+        })[0];
+        lines.push('<span class="dim">dominant classifier: ' + topMethod + " (" + methods[topMethod] + " uses)</span>");
+      }
+      let classes = scan.sort_classes || {};
+      lines.push("sorted: self=" + (classes.self || 0) + " non-self=" + (classes["non-self"] || 0) + " partial=" + (classes.partial || 0) + " null=" + (classes.null || 0));
+      addEntry("chipmunk", lines.join("\n"));
+      bumpAttention(0.02);
+    }
+    function traceOrbit() {
+      if (!cache.human || !cache.human.orbits) return;
+      let orbits = cache.human.orbits;
+      if (orbits.length === 0) return;
+      let orbit = orbits[Math.floor(Math.random() * Math.min(orbits.length, 3))];
+      let sites = orbit.path.split(" \u2192 ").map(function(s) {
+        return s.trim();
+      });
+      let lines = ['<span class="dim">&#128065; following orbit: ' + orbit.path + "</span>"];
+      lines.push(orbit.visitors + " humans took this path");
+      sites.forEach(function(site) {
+        let host = cache.human && cache.human.host_distribution;
+        if (host && host[site]) {
+          lines.push("  " + site + ": " + host[site] + " requests");
+        } else {
+          lines.push("  " + site + ": visited");
+        }
+      });
+      if (sites.length >= 2) {
+        lines.push('<span class="dim">they started at ' + sites[0] + " and ended at " + sites[sites.length - 1] + "</span>");
+        lines.push('<span class="dim">\u2192 they now know both surfaces. braid potential.</span>');
+      }
+      addEntry("chipmunk", lines.join("\n"));
+    }
+    function checkPhase() {
+      let elapsed = (Date.now() - curiosity.startTime) / 1e3;
+      if (learning.phase === "mimic" && elapsed > 300 && cache.scanSort) {
+        learning.phase = "mirror";
+        addEntry("chipmunk", `<span class="good">\u2728 phase: mirror</span>
+<span class="dim">i've watched enough. now i'll try to predict.</span>`);
+      }
+      if (learning.phase === "mirror" && learning.predictions.length >= 5) {
+        learning.phase = "reflect";
+        addEntry("chipmunk", `<span class="good">\u2728 phase: reflect</span>
+<span class="dim">now i'll check if my predictions were right.</span>`);
+      }
+    }
+    let wake = { iteration: 0, turnIndex: 0, jiggleCount: 0, triageQueue: [], lastTriage: 0 };
+    function wakeI1() {
+      wake.iteration = 1;
+      spendEnergy("wakeI1");
+      addEntry("chipmunk", '<span class="good">\u25CF wake i1</span> energy=' + n(metabolism.energy, 2) + "\npipeline fresh. turning, jiggling, triaging.");
+      setTimeout(turn, 800);
+      setTimeout(jiggle, 2400);
+      setTimeout(triage, 4e3);
+      setTimeout(function() {
+        curiosity.proactiveStage = 4;
+        curiosity.silenceSecs = 0;
+      }, 5500);
+    }
+    let TURN_ORDER = ["self", "partial", "null", "non-self"];
+    let TURN_COLORS = { "self": "#3fb950", "partial": "#f0883e", "null": "#484f58", "non-self": "#e85d3a" };
+    function turn() {
+      if (!_dataReady && !cache.scanSort) return;
+      spendEnergy("turn");
+      let cls = TURN_ORDER[wake.turnIndex % TURN_ORDER.length];
+      wake.turnIndex++;
+      let classEnts = [];
+      let classData = window._chipmunkMind ? window._chipmunkMind.searchEntities("") : [];
+      if (classData.length === 0 && cache.scanSort) {
+        let sc = (cache.scanSort.scan || cache.scanSort).sort_classes || cache.scanSort.sort_classes || {};
+        let count = sc[cls] || 0;
+        addEntry(
+          "chipmunk",
+          '<span style="color:' + (TURN_COLORS[cls] || "#6e7681") + '">\u21BB turn:</span> ' + cls + " = " + count + " entities"
+        );
+        return;
+      }
+      classEnts = classData.filter(function(r) {
+        return r.sort_class === cls;
+      });
+      let weakest = classEnts.slice().sort(function(a, b) {
+        return (a.confidence || 0) - (b.confidence || 0);
+      });
+      let weakLabel = weakest.length > 0 ? weakest[0].label || weakest[0].id : "?";
+      let weakConf = weakest.length > 0 ? ((weakest[0].confidence || 0) * 100).toFixed(0) + "%" : "?";
+      addEntry(
+        "chipmunk",
+        '<span style="color:' + (TURN_COLORS[cls] || "#6e7681") + '">\u21BB turn:</span> ' + cls + " = " + classEnts.length + ' \xB7 weakest: <span class="dim">' + escapeHtml(weakLabel) + " (" + weakConf + ")</span>"
+      );
+      if (weakest.length > 0 && (weakest[0].confidence || 1) < 0.85) {
+        wake.triageQueue.push(weakest[0]);
+      }
+    }
+    function jiggle() {
+      if (!_dataReady && !cache.scanSort) return;
+      spendEnergy("jiggle");
+      wake.jiggleCount++;
+      let allEnts = window._chipmunkMind ? window._chipmunkMind.searchEntities("") : [];
+      if (allEnts.length === 0) {
+        addEntry("chipmunk", '<span class="dim">\u2248 jiggle: waiting for data</span>');
+        return;
+      }
+      let boundary = allEnts.filter(function(r) {
+        let c2 = r.confidence || 0;
+        return c2 >= 0.7 && c2 <= 0.9;
+      });
+      let wobbly = boundary.filter(function(r) {
+        return r.sort_class === "partial" || (r.confidence || 0) < 0.82;
+      });
+      addEntry(
+        "chipmunk",
+        '<span style="color:#a371f7">\u2248 jiggle ' + wake.jiggleCount + ":</span> " + boundary.length + " on boundary \xB7 " + wobbly.length + " wobbly" + (wobbly.length > 0 ? "\n  " + wobbly.slice(0, 3).map(function(w) {
+          return '<span class="dim">' + escapeHtml(w.label || w.id) + " (" + ((w.confidence || 0) * 100).toFixed(0) + "% " + (w.sort_class || "?") + ")</span>";
+        }).join(", ") : "")
+      );
+      wobbly.slice(0, 5).forEach(function(w) {
+        if (wake.triageQueue.length < 20) wake.triageQueue.push(w);
+      });
+      if (window._northgate) {
+        window._northgate.jiggle = { count: wake.jiggleCount, boundary: boundary.length, wobbly: wobbly.length };
+      }
+    }
+    function triage() {
+      spendEnergy("triage");
+      wake.lastTriage = Date.now();
+      let queue = wake.triageQueue.slice();
+      let scanData = cache.scanSort || {};
+      let evolve = scanData.evolve || [];
+      if (Array.isArray(evolve)) {
+        evolve.forEach(function(rec) {
+          if (rec.priority === "high") {
+            queue.push({ id: "evolve", label: rec.action || rec.reason, confidence: 0, sort_class: "action", _action: true });
+          }
+        });
+      }
+      let seen = {};
+      let unique = [];
+      queue.forEach(function(q) {
+        let key = q.id || q.label;
+        if (!seen[key]) {
+          seen[key] = true;
+          unique.push(q);
+        }
+      });
+      if (unique.length === 0) {
+        addEntry("chipmunk", '<span class="good">\u2714 triage:</span> all clear. nothing urgent.');
+        return;
+      }
+      unique.sort(function(a, b) {
+        if (a._action && !b._action) return -1;
+        if (!a._action && b._action) return 1;
+        return (a.confidence || 0) - (b.confidence || 0);
+      });
+      let lines = ['<span style="color:#e85d3a">\u26A0 triage:</span> ' + unique.length + " items need attention"];
+      unique.slice(0, 8).forEach(function(item, i) {
+        if (item._action) {
+          lines.push('  <span style="color:#e85d3a">[act]</span> ' + escapeHtml(item.label));
+        } else {
+          let cls = item.sort_class || "?";
+          let clsColor = cls === "self" ? "#3fb950" : cls === "non-self" ? "#e85d3a" : cls === "partial" ? "#f0883e" : "#484f58";
+          lines.push('  <span style="color:' + clsColor + '">' + (i + 1) + ".</span> " + escapeHtml(item.label || item.id) + ' <span class="dim">' + cls + " " + ((item.confidence || 0) * 100).toFixed(0) + "%</span>");
+        }
+      });
+      if (unique.length > 8) lines.push('  <span class="dim">+' + (unique.length - 8) + " more</span>");
+      showPanel("right", "triage", lines.join("\n"));
+      addEntry("chipmunk", '<span style="color:#e85d3a">\u26A0</span> triage: ' + unique.length + " items \u2192 right panel");
+      wake.triageQueue = [];
+    }
+    function sing() {
+      _cmds.sing();
+    }
+    function checkWake() {
+      if (wake.iteration > 0) return;
+      let c2 = cache.chipmunk;
+      if (c2 && c2.wake_level > 0 && _dataReady) {
+        wakeI1();
+      }
+    }
+    setInterval(function() {
+      _mind("learnCycle");
+    }, 6e4);
+    setInterval(checkWake, 1e4);
+    setTimeout(function() {
+      if (cache.scanSort) {
+        _mind("mimicSort");
+        _mind("mimicBraids");
+        _mind("mimicOrbits");
+        _mind("mimicFleet");
+      }
+    }, 5e3);
+    let _cmds = window._chipmunkCommands({
+      input,
+      addEntry,
+      n,
+      PI,
+      cache,
+      escapeHtml,
+      bumpAttention,
+      showPanel,
+      act,
+      sessionId,
+      metabolism,
+      _metab,
+      curiosity,
+      cycleMemory: _cycleMemory,
+      PI_INV,
+      METAB_ICONS,
+      METAB_COLORS,
+      recoverEnergy,
+      spendEnergy,
+      SORT_COLORS
+    });
+    let sendNote = _cmds.sendNote;
+    let pollinator = _cmds.pollinator;
+    let POLLEN = _cmds.POLLEN;
+    let NULL_PI = _cmds.NULL_PI;
+    let pollinate = _cmds.pollinate;
+    let pollinateBurst = _cmds.pollinateBurst;
+    let distill = _cmds.distill;
+    window.C = {
+      cache,
+      learning,
+      thoughtLog,
+      act,
+      sortVote: function(i, v) {
+        return _mind("sortVote", i, v);
+      },
+      sendNote,
+      closePanel,
+      closeSortDeck: function() {
+        return _mind("closeSortDeck");
+      }
+    };
+    vis = window._chipmunkVis;
+    if (vis) {
+      vis.init({
+        cache,
+        n,
+        addEntry,
+        bumpAttention,
+        escapeHtml,
+        MG,
+        NS,
+        PI,
+        BODIES,
+        CONTINENTS,
+        SORT_COLORS,
+        EPITOPE_DEPTH,
+        PLANETS,
+        isOverlay
+      });
+      vis.buildMembrane();
+      let _visRefs = vis.refs();
+      svgEl = _visRefs.svgEl;
+      bubbleGroup = _visRefs.bubbleGroup;
+      unfurlGroup = _visRefs.unfurlGroup;
+      requestAnimationFrame(function(t) {
+        vis.animate(t);
+      });
+    }
+    fetchAll();
+    _metab.setActions({
+      pollinate,
+      turn,
+      explore: function(view) {
+        if (window._chipmunkMind && window._chipmunkMind.showExplore) window._chipmunkMind.showExplore(view);
+      },
+      scan: function() {
+        if (window._chipmunkMind && window._chipmunkMind.showScan) window._chipmunkMind.showScan();
+      }
+    });
+    _cmds.setActions({ turn, jiggle, triage, wakeI1 });
+    setInterval(proactiveCheck, 12e3);
+    setTimeout(function() {
+      let c = cache.chipmunk;
+      let h = cache.human;
+      let pw0 = metabolism.piWake || 0;
+      addEntry(
+        "chipmunk",
+        'wake <span class="num">' + (c ? n(c.wake_level, 2) : "\u2014") + "</span>  " + METAB_ICONS[metabolism.state] + ' <span style="color:' + METAB_COLORS[metabolism.state] + '">' + (pw0 >= 0 ? "+" : "") + (pw0 / PI).toFixed(2) + "\u03C0 " + metabolism.state + '</span>  <span class="good">' + (window._piDigits ? window._piDigits.html(window._piDigits.humans(h)) + " humans" : (h && h.human_ips || h && h.energy && h.energy.total_sessions || "\u2014") + " humans") + '</span>\nequilibrium at 1/\u03C0. the spring holds. just a touch aware.\n<span style="color:#7ee787">/play</span> \xB7 <span style="color:#f0e68c">/explore</span> \xB7 <span style="color:#f78166">/sing</span> \xB7 <span style="color:#f0883e">/rest</span> \xB7 <span style="color:#6e7681">/sleep</span> \xB7 <span style="color:#3fb950">/wake</span>\n<a href="https://tuebor.primals.eco" style="color:#e85d3a">\u2694 tuebor \u2014 I will defend</a> \xB7 341 entities \xB7 the gates are open'
+      );
+      updateAttn();
+      if (vis) vis.weaveBraids();
+      _mind("renderAwareness");
+    }, 2e3);
+    window._chipmunkCore = {
+      // ── state ──
+      cache,
+      learning,
+      curiosity,
+      thoughts,
+      sortQueue,
+      thoughtLog,
+      sessionId,
+      // ── constants ──
+      PI,
+      MG,
+      SORT_COLORS,
+      GAZE_NAMES,
+      W_QUESTIONS,
+      MAX_THOUGHTS,
+      // ── helpers ──
+      el,
+      n,
+      bodyRadius,
+      escapeHtml,
+      addEntry,
+      bumpAttention,
+      trackTopic,
+      act,
+      showPanel,
+      checkPhase,
+      wake,
+      wakeI1,
+      turn,
+      jiggle,
+      triage,
+      sing,
+      // ── vis (forwarded from chipmunk-vis.js) ──
+      svgEl,
+      bubbleGroup,
+      unfurlGroup,
+      paintAttention: function() {
+        return vis && vis.paintAttention();
+      },
+      reverseView: function() {
+        return vis && vis.reverseView();
+      },
+      updateUnfurl: function(d) {
+        return vis && vis.updateUnfurl(d);
+      },
+      // ── northgate ──
+      pollinator,
+      distill,
+      pollinate,
+      pollinateBurst,
+      POLLEN,
+      NULL_PI,
+      // ── walk ──
+      graphWalk,
+      traceOrbit,
+      // ── metabolism ──
+      metabolism,
+      spendEnergy,
+      recoverEnergy,
+      piWakeOf,
+      PI_INV,
+      cycleMemory: _cycleMemory,
+      _metab,
+      // ── explorer ──
+      explorer: window._chipmunkExplorer || null
+    };
+    let _mindLoaded = false;
+    let _origToggle = document.getElementById("chipmunk-toggle");
+    if (_origToggle) {
+      let _origClick = _origToggle.onclick;
+      _origToggle.onclick = function() {
+        if (!_mindLoaded) {
+          _mindLoaded = true;
+          let s1 = document.createElement("script");
+          s1.src = "/js/chipmunk-mind.js?v=46";
+          document.head.appendChild(s1);
+        }
+        if (_origClick) _origClick.call(this);
+      };
+    }
+    boot = function() {
+    };
+  })();
+  var api = {
+    v: 2,
+    rna: true,
+    boot: () => boot(),
+    stack: STACK_LAW
+  };
+  register("chipmunk-talk", api);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => boot());
+  else boot();
+})();

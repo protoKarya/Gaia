@@ -1,6 +1,6 @@
 /**
  * senses-boot — HUD cam layers 1-2-3 · SKIN entry (RNA rustScript).
- * Protein: emitted/senses-boot.js · twin static/js/redox/senses-boot.js
+ * Protein: emitted/senses-boot.js · twin static/js/redox/emitted/senses-boot.js
  * Prefers emitted trefoil / bridge · stack law github>hud-skin>nest-body~primals
  */
 import { Result, Ok, Err } from "@protokarya/rustscript";
@@ -99,6 +99,22 @@ function syncVisibility(): void {
 }
 
 function fly(to: string): void {
+  const dest = (to || "").toLowerCase();
+  if (["vitruvian", "vitruvius", "live", "corona", "mesh", "body", "full"].includes(dest)) {
+    st.spot = "vitruvian";
+    st.tab = "vitruvian";
+    st.layer = 1;
+    try {
+      history.replaceState(null, "", "#vitruvian");
+    } catch {
+      /* ignore */
+    }
+    const Vl = (window as unknown as { GaiaVitruvianLive?: { mount?: () => HTMLElement | null } })
+      .GaiaVitruvianLive;
+    Vl?.mount?.();
+    syncVisibility();
+    return;
+  }
   const Cam = (window as unknown as { GaiaHudCam?: CamApi }).GaiaHudCam;
   if (!Cam) return;
   const sp = Cam.goto(to, st.senses) || Cam.byTab(to) || Cam.byId(to);
@@ -156,7 +172,7 @@ async function refresh(isPulse: boolean): Promise<Result<void, BootErr>> {
 }
 
 function show(tab: string): void {
-  fly(tab || st.spot || "desk");
+  fly(tab || st.spot || "vitruvian");
 }
 
 function pickTab(): string | null {
@@ -183,7 +199,8 @@ function pickTab(): string | null {
   }
   if (["desks", "desk", "pixel", "eyes", "litho", "lithodesk", "brain"].includes(h)) return "desk";
   if (["mirror", "browse", "above", "below", "aasb"].includes(h)) return "mirror";
-  if (["mesh", "crosstalk", "spore"].includes(h)) return "mesh";
+  if (["vitruvian", "vitruvius", "live", "corona", "full", "body"].includes(h)) return "vitruvian";
+  if (["mesh", "crosstalk", "spore"].includes(h)) return "vitruvian";
   if (["detroit", "record", "publicrecord", "walk", "surface", "tuebor"].includes(h)) return "detroit";
   if (["primals", "nucleus", "dogfood", "roster"].includes(h)) return "desk";
   if (["university", "forehead", "gaiau", "gaia", "msu"].includes(h)) return "university";
@@ -196,7 +213,8 @@ function pickTab(): string | null {
   if (h === "1" || h === "l1") return "earth";
   if (h === "2" || h === "l2") return "desk";
   if (h === "3" || h === "l3") return "skunky";
-  return "desk";
+  // default FULL LIVE HUD = nestgate Vitruvian (tags redox onto body)
+  return "vitruvian";
 }
 
 function ensure(src: string): void {
@@ -259,15 +277,62 @@ function composeMainHud(): void {
   }
 }
 
+/** Invert buried center: FootPrint + REEDIT land IN #hud-stage (not edge collapse). */
+function invertCenterFootprint(): boolean {
+  const stage = document.getElementById("hud-stage");
+  if (!stage) return false;
+  const hostWin = window as unknown as {
+    GaiaFootLive?: { mount?: (el: HTMLElement) => void; boot?: () => void };
+    GaiaReedit?: { mount?: (el: HTMLElement) => void };
+  };
+  document.documentElement.dataset.hudCenter = "inverted";
+  document.documentElement.classList.add("gaia-klein-inverted");
+  stage.dataset.center = "footprint";
+  stage.style.cssText =
+    (stage.getAttribute("style") || "") +
+    ";display:block!important;position:relative;z-index:35;min-height:58vh;padding:8px;opacity:1;visibility:visible";
+  if (!document.getElementById("sn-footprint-live")) {
+    const box = document.createElement("div");
+    box.id = "sn-footprint-live";
+    box.setAttribute("data-mount", "footprint-live");
+    box.setAttribute("data-law", "hud.primals.eco CENTER · FootPrint inject");
+    box.style.cssText = "position:relative;z-index:36;margin:0 auto;max-width:1100px;width:100%";
+    stage.prepend(box);
+    if (hostWin.GaiaFootLive?.mount) hostWin.GaiaFootLive.mount(box);
+    else hostWin.GaiaFootLive?.boot?.();
+  }
+  const h = (location.hash || "").replace(/^#/, "").toLowerCase();
+  if (["watering", "reedit", "brain", "discuss", "ask"].includes(h) && !document.getElementById("sn-reedit")) {
+    const rd = document.createElement("div");
+    rd.id = "sn-reedit";
+    rd.style.cssText = "position:relative;z-index:37;margin:12px auto;max-width:720px";
+    stage.appendChild(rd);
+    hostWin.GaiaReedit?.mount?.(rd);
+  }
+  return !!document.getElementById("sn-footprint-live");
+}
+
 function rescueEmptyStage(): void {
   if (isEyeChild()) return;
-  if (document.getElementById("hud-trefoil-sovereign")) return;
+  // INVERT CENTER FIRST — FootPrint is the meat at hud.primals.eco, not buried edges
+  invertCenterFootprint();
+  if (document.getElementById("hud-vitruvian-live") && document.getElementById("sn-footprint-live")) return;
+  const Vl = (window as unknown as { GaiaVitruvianLive?: { mount?: () => HTMLElement | null } })
+    .GaiaVitruvianLive;
+  if (Vl?.mount && !document.getElementById("sn-footprint-live")) {
+    const stage0 = document.getElementById("hud-stage");
+    const empty0 = !!(stage0 && stage0.children.length < 2 && !document.getElementById("pi-compose"));
+    if (empty0 || st.tab === "vitruvian" || st.spot === "vitruvian") {
+      if (Vl.mount()) return;
+    }
+  }
+  if (document.getElementById("hud-trefoil-sovereign") && document.getElementById("sn-footprint-live")) return;
   const Tf = (window as unknown as { GaiaTrefoilOuter?: { mountSovereign?: () => HTMLElement | null } })
     .GaiaTrefoilOuter;
-  if (Tf?.mountSovereign) {
+  if (Tf?.mountSovereign && !document.getElementById("sn-footprint-live")) {
     if (Tf.mountSovereign()) return;
   }
-  if (document.getElementById("gaia-athome-collapse")) return;
+  if (document.getElementById("sn-footprint-live") || document.getElementById("gaia-athome-collapse")) return;
   const stage = document.getElementById("hud-stage");
   const ouro = document.getElementById("hud-ouroboros");
   const pi = document.getElementById("pi-compose");
@@ -277,39 +342,7 @@ function rescueEmptyStage(): void {
     (ouro && ouro.querySelector("canvas, iframe, svg, .sn-box"))
   );
   if (hasMeat) return;
-  const w = window as unknown as {
-    __GAIA_LOCALHOST__?: string;
-    GaiaBodyOrigin?: {
-      organismIp?: () => string;
-      state?: { cfg?: { body?: { hud?: string }; athome?: { collapse?: string } } };
-    };
-  };
-  const org = w.__GAIA_LOCALHOST__ || w.GaiaBodyOrigin?.organismIp?.() || "o.69.0.96.O";
-  const bodyHud =
-    w.GaiaBodyOrigin?.state?.cfg?.body?.hud ||
-    "http://192.168.4.147:8080/static/dual-ide.htm?klein=up&at=home";
-  const athome =
-    w.GaiaBodyOrigin?.state?.cfg?.athome?.collapse || "http://192.168.4.248:8080/?at=home";
-  const host = stage || ouro || document.getElementById("hud-one") || document.body;
-  const box = document.createElement("div");
-  box.id = "gaia-athome-collapse";
-  box.setAttribute("data-law", "WAN=superposition · LAN GAIA@HOME=collapse");
-  box.style.cssText =
-    "position:relative;z-index:40;margin:12vh auto 0;max-width:640px;padding:18px 20px;" +
-    "border:1px solid #fbbf2466;border-radius:14px;background:rgba(15,10,4,.92);" +
-    "color:#fde68a;font:13px/1.45 ui-monospace,monospace;text-align:center;box-shadow:0 0 40px #fbbf2422";
-  box.innerHTML = `
-    <div style="font-size:11px;color:#94a3b8;letter-spacing:.08em">WAN SHELL · SUPERPOSITION</div>
-    <div style="font-size:22px;margin:8px 0 4px;color:#fde047">GAIA@HOME · ${org}</div>
-    <div style="color:#7dd3fc;margin-bottom:12px">3.14~~~~~~~ · localhost for ALL · collapse the empty Trefoil</div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
-      <a href="https://nestgate.io/" style="border:1px solid #86efac;color:#86efac;border-radius:999px;padding:6px 14px;text-decoration:none">BODY · nestgate.io</a>
-      <a href="${bodyHud}" style="border:1px solid #fde047;color:#fde047;border-radius:999px;padding:6px 14px;text-decoration:none">BODY · dual-ide · π.43.38.32</a>
-      <a href="${athome}" style="border:1px solid #58a6ff;color:#58a6ff;border-radius:999px;padding:6px 14px;text-decoration:none">GAIA@HOME · o.69.0.96.O</a>
-      <a href="/static/dual-ide.htm?klein=up&at=home" style="border:1px solid #86efac;color:#86efac;border-radius:999px;padding:6px 14px;text-decoration:none">this origin · dual-ide</a>
-    </div>
-    <p style="margin:12px 0 0;font-size:10px;color:#64748b">hud.primals.eco is the thin face — Open GAIA@HOME to fill. ${STACK_LAW}</p>`;
-  host.appendChild(box);
+  invertCenterFootprint();
 }
 
 function boot(): void {
@@ -331,13 +364,14 @@ function boot(): void {
   ensure("/static/js/redox/emitted/hud-cogen-reform.js?v=5");
   ensure("/static/js/redox/emitted/cogen-facets.js?v=3");
   ensure("/static/js/redox/emitted/hud-layer-cam.js?v=48");
-  ensure("/static/js/redox/emitted/as-above-so-below.js?v=49");
-  ensure("/static/js/redox/emitted/hud-body-origin.js?v=5");
+  ensure("/static/js/redox/emitted/as-above-so-below.js?v=50");
+  ensure("/static/js/redox/emitted/hud-body-origin.js?v=6");
   ensure("/static/js/redox/emitted/hud-trefoil-outer.js?v=3");
   ensure("/static/js/redox/emitted/hud-outer-intra.js?v=2");
   ensure("/static/js/redox/emitted/hud-nestgate-body.js?v=4");
-  ensure("/static/js/redox/emitted/footprint-live.js?v=3");
-  ensure("/static/js/redox/emitted/willis-chorus.js?v=1");
+    ensure("/static/js/redox/emitted/footprint-live.js?v=5");
+    ensure("/static/js/redox/emitted/reedit.js?v=4");
+    ensure("/static/js/redox/emitted/willis-chorus.js?v=1");
   ensure("/static/js/redox/emitted/earth-goggles.js?v=1");
   ensure("/static/js/redox/emitted/surface-walk.js?v=1");
   ensure("/static/js/redox/emitted/detroit-desk.js?v=3");
@@ -345,11 +379,13 @@ function boot(): void {
   ensure("/static/js/redox/emitted/gaia-university.js?v=2");
   ensure("/static/js/redox/emitted/hypothesis-lab.js?v=2");
   ensure("/static/js/redox/emitted/gaia-vitruvius.js?v=1");
+  ensure("/static/js/redox/emitted/vitruvian-overlay.js?v=2");
   ensure("/static/js/redox/emitted/peace-ratio.js?v=1");
   ensure("/static/js/redox/emitted/nestgate-corona.js?v=4");
+  ensure("/static/js/redox/emitted/hud-vitruvian-live.js?v=1");
   ensure("/static/js/redox/emitted/sovereign-browse.js?v=3");
   ensure("/static/js/redox/emitted/amalgam-bus.js?v=14");
-  ensure("/static/js/stereo-chiasm.js?v=4");
+  ensure("/static/js/redox/emitted/stereo-chiasm.js?v=5");
   ensure("/static/js/redox/emitted/gaia-eyes.js?v=3");
   const Am = (window as unknown as {
     GaiaAmalgam?: { loadEmitted?: () => void; absorb?: () => void; cutover?: (m: string) => void };

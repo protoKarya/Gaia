@@ -5,8 +5,8 @@
 | **Cursor / OpenAI-compat** | `http://192.168.4.114:11434/v1` |
 | Heart native | `http://192.168.4.114:11434` |
 | API key | `ollama` |
-| Preferred | `gaia-tissue-code:2026-12-05` |
-| Also | `gaia-tissue-heart:2026-12-05` |
+| Preferred | `gaia-tissue-code:2026-12-07` |
+| Also | `gaia-tissue-heart:2026-12-05` · Act `qwen3.8:27b` |
 | HUD (heart) | `http://192.168.4.114:8095/senses` |
 | Desk fallback | `http://127.0.0.1:11434/v1` (only if heart down) |
 

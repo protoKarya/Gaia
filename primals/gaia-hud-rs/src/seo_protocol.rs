@@ -17,8 +17,9 @@ pub fn lead(host: &str, path: &str, title: &str, desc: &str) -> String {
     let site = if nest { "nestgate.io" } else if one { "primal.eco" } else { "primals.eco" };
     let home = format!("https://{site}/");
     let (sib, _, _) = crate::mouth_pair::other(host);
+    let llm = canon(host, "/llms.txt");
     format!(
-        "<link rel='canonical' href='{url}'><link rel='me' href='{sib}'>\
+        "<link rel='canonical' href='{url}'><link rel='me' href='{sib}'><link rel='describedby' type='text/plain' href='{llm}'>\
 <meta name='robots' content='index,follow,max-image-preview:large'>\
 <meta name='description' content='{}'>\
 <meta property='og:type' content='website'><meta property='og:site_name' content='{site}'>\
@@ -30,9 +31,7 @@ pub fn lead(host: &str, path: &str, title: &str, desc: &str) -> String {
     )
 }
 
-pub fn robots(host: &str) -> String {
-    format!("User-agent: *\nAllow: /\nSitemap: {}\n", canon(host, "/sitemap.xml"))
-}
+pub fn robots(host: &str) -> String { crate::llms_door::robots(host) }
 
 pub fn heart() -> String {
     for p in ["/opt/Gaia/data/zk-public/willis-live.json", "data/zk-public/willis-live.json"] { if let Ok(s) = std::fs::read_to_string(p) { if s.trim().starts_with('{') { return s.trim().to_string(); } } }
@@ -60,7 +59,7 @@ fn loc(url: &str, pri: &str) -> String {
 pub fn seo_json(host: &str) -> String {
     let h = host.trim_start_matches("www.");
     let gsc = if h.ends_with("nestgate.io") { "https://nestgate.io/" } else if h == "primal.eco" || h.ends_with(".primal.eco") { "sc-domain:primal.eco" } else { "sc-domain:primals.eco" };
-    format!("{{\"ok\":true,\"host\":\"{}\",\"gsc\":\"{gsc}\",\"sitemap\":\"{}\",\"indexnow\":\"{}\",\"doors\":\"host-scoped\",\"note\":\"www 301 apex · nestgate TRANS canonical / · fossils live as canonical / until Google recrawls\"}}", esc(h), canon(h, "/sitemap.xml"), indexnow_key(h))
+    format!("{{\"ok\":true,\"host\":\"{}\",\"gsc\":\"{gsc}\",\"sitemap\":\"{}\",\"llms\":\"{}\",\"robots\":\"{}\",\"indexnow\":\"{}\",\"doors\":\"host-scoped · open to humans and agents\"}}", esc(h), canon(h, "/sitemap.xml"), canon(h, "/llms.txt"), canon(h, "/robots.txt"), indexnow_key(h))
 }
 
 pub fn sitemap(host: &str, repo: &Path) -> String {
@@ -75,13 +74,14 @@ pub fn sitemap(host: &str, repo: &Path) -> String {
     } else if h.starts_with("detroit") || h.starts_with("publicrecord") || h.starts_with("clutch") {
         &[("https://detroit.primals.eco/", "1.0"), ("https://detroit.primals.eco/network/", "0.9"), ("https://detroit.primals.eco/analysis/", "0.9"), ("https://detroit.primals.eco/evidence/", "0.9"), ("https://detroit.primals.eco/timeline/", "0.8"), ("https://detroit.primals.eco/sources/", "0.8"), ("https://detroit.primals.eco/validate/", "0.8"), ("https://detroit.primals.eco/legal/", "0.7"), ("https://clutch.primals.eco/", "0.8")]
     } else if h.starts_with("tuebor") { &[("https://tuebor.primals.eco/", "1.0")]
-    } else if h.starts_with("spore") || h.starts_with("cogen") || h.starts_with("hypothesis") {
-        &[("https://sporeprint.primals.eco/", "1.0"), ("https://sporeprint.primals.eco/hypothesis/", "0.9"), ("https://sporeprint.primals.eco/cogen/", "0.9"), ("https://cogen.primals.eco/", "0.8"), ("https://hypothesis.primals.eco/", "0.8"), ("https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE", "0.8"), ("https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION", "0.8")]
+    } else if h.starts_with("spore") || h.starts_with("cogen") || h.starts_with("hypothesis") || h.starts_with("thesis") || h.starts_with("kantheosis") || h.starts_with("philosophy") || h.starts_with("knome") {
+        &[("https://sporeprint.primals.eco/", "1.0"), ("https://sporeprint.primals.eco/philosophy/", "0.9"), ("https://thesis.primals.eco/", "0.9"), ("https://kantheosis.primals.eco/", "0.9"), ("https://sporeprint.primals.eco/cogen/", "0.8"), ("https://hypothesis.primals.eco/", "0.8"), ("https://kevin.primals.eco/", "0.8")]
     } else {
-        &[("https://hud.primals.eco/senses", "1.0"), ("https://primals.eco/", "1.0"), ("https://gaia.primals.eco/", "0.8"), ("https://hud.primals.eco/alexandria", "0.8"), ("https://hud.primals.eco/glossary", "0.7"), ("https://hud.primals.eco/catalog", "0.7"), ("https://hud.primals.eco/museum", "0.8"), ("https://hud.primals.eco/bestiary", "0.7"), ("https://hud.primals.eco/history", "0.8"), ("https://hud.primals.eco/cellmembrane", "0.8"), ("https://hud.primals.eco/amoeba", "0.7"), ("https://kevin.primals.eco/", "0.8"), ("https://water.primals.eco/", "0.7"), ("https://wiki.primals.eco/", "0.7"), ("https://anderson.primals.eco/", "0.7"), ("https://gorilla.primals.eco/", "0.7")]
+        &[("https://kevin.primals.eco/", "1.0"), ("https://me.primals.eco/", "0.9"), ("https://hud.primals.eco/senses", "1.0"), ("https://primals.eco/", "1.0"), ("https://reedit.primals.eco/", "0.9"), ("https://sporeprint.primals.eco/", "0.9"), ("https://thesis.primals.eco/", "0.8"), ("https://kantheosis.primals.eco/", "0.8"), ("https://detroit.primals.eco/", "0.8"), ("https://hud.primals.eco/senses#watering", "0.8"), ("https://water.primals.eco/", "0.7"), ("https://kenshi.primals.eco/", "0.7"), ("https://gorilla.primals.eco/", "0.7")]
     };
     for (u, p) in urls { out.push_str(&loc(u, p)); }
     out.push_str(&loc(&canon(h, "/"), "0.8"));
+    out.push_str(&loc(&canon(h, "/llms.txt"), "0.7"));
     if h.starts_with("detroit") {
         if let Ok(rd) = std::fs::read_dir(repo.join("publicRecord/site/content/analysis")) {
             let mut n = 0usize;

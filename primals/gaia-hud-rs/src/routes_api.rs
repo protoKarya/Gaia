@@ -38,13 +38,33 @@ pub fn dispatch_api(
     const JSON: &str = "application/json; charset=utf-8";
     const SVG: &str = "image/svg+xml; charset=utf-8";
     const SSE: &str = "text/event-stream";
+    if method == "GET" && (path.starts_with("/api/neural/rpc/") || path.starts_with("/api/biomeos/rpc/")) {
+        return Some((JSON, crate::pi_neural_hud::rpc_get(repo, path)));
+    }
     if path == "/mcp" || path.starts_with("/mcp/") || path == "/api/mcp" || path.starts_with("/api/mcp/") {
         return Some(if method == "GET" { (SSE, ": gaia-mcp\n\n".into()) } else { (JSON, handle_mcp(body, repo, ua, authed)) });
     }
     let qp = |k: &str| query_param(query, k);
     let qf = |k: &str, d: f64| qp(k).and_then(|s| s.parse::<f64>().ok()).unwrap_or(d);
+    // path-style lab filter survives CF/dromedary query stripping:
+    // GET /api/experiments/runs/anderson-lab[/limit]
+    if method == "GET" {
+        if let Some(rest) = path.strip_prefix("/api/experiments/runs/").or_else(|| path.strip_prefix("/api/experiment-runs/")) {
+            let mut parts = rest.split('/').filter(|p| !p.is_empty());
+            let lab = parts.next().unwrap_or("").to_string();
+            let lim = parts.next().and_then(|s| s.parse().ok()).or_else(|| qp("limit").and_then(|s| s.parse().ok())).unwrap_or(100);
+            return Some((JSON, crate::experiment_lab::list_runs(repo, lim, &lab)));
+        }
+    }
     match (method, path) {
         ("POST", "/mirror-message" | "/api/mirror-message") => Some((JSON, crate::mirror_message::receive(repo, body))),
+        ("GET", "/api/experiments" | "/api/labs" | "/experiments.json" | "/live-labs.json") => Some((JSON, crate::experiment_lab::catalog(repo))),
+        ("GET", "/api/experiments/runs" | "/api/experiment-runs" | "/experiment-runs.json") => {
+            let lim = qp("limit").and_then(|s| s.parse().ok()).unwrap_or(100);
+            let lab = qp("lab").unwrap_or_default();
+            Some((JSON, crate::experiment_lab::list_runs(repo, lim, &lab)))
+        }
+        ("POST", "/api/experiments/runs" | "/api/experiment-runs") => Some((JSON, crate::experiment_lab::post_run(repo, body))),
         ("POST", "/chiasm" | "/api/chiasm") => Some((JSON, apply_post(&mut rooms.lock().unwrap(), body))),
         ("GET", "/chiasm" | "/api/chiasm") => {
             let rid = qp("chiasm").or_else(|| qp("room")).unwrap_or_else(|| "house".into());
@@ -63,7 +83,21 @@ pub fn dispatch_api(
         ("GET", "/api/pi" | "/api/tube" | "/api/senses/globe") => Some((JSON, build_pi_senses_json(repo))),
         ("GET", "/api/mesh/crosstalk" | "/api/mesh/tasks") => Some((JSON, get_crosstalk_json(repo))),
         ("POST", "/api/mesh/crosstalk" | "/api/mesh/tasks") => Some((JSON, post_crosstalk_json(repo, body))),
-        ("GET", "/api/bingocube/veil") => Some((JSON, build_veil_json(&qp("seed").unwrap_or_else(|| "house".into()), qf("x", 0.40), &qp("mode").unwrap_or_else(|| "fog".into())))),
+        ("GET", "/api/bingocube/veil") => {
+            let seed = qp("seed").unwrap_or_else(|| "msu".into());
+            let x = qf("x", 0.40);
+            let mode = qp("mode").unwrap_or_else(|| "fog".into());
+            Some((JSON, build_veil_json(&seed, x, &mode)))
+        }
+        // path-style survives CF query strip: /api/bingocube/veil/<seed>/<x>/<mode>
+        ("GET", p) if p.starts_with("/api/bingocube/veil/") => {
+            let rest = p.trim_start_matches("/api/bingocube/veil/");
+            let mut parts = rest.split('/').filter(|s| !s.is_empty());
+            let seed = parts.next().unwrap_or("msu").to_string();
+            let x = parts.next().and_then(|s| s.parse().ok()).unwrap_or(0.40);
+            let mode = parts.next().unwrap_or("fog").to_string();
+            Some((JSON, build_veil_json(&seed, x, &mode)))
+        }
         ("POST", "/api/voice/converse") => Some((JSON, handle_voice_converse(body))),
         ("GET", "/api/anderson" | "/anderson.json") => { let (hh, ch) = human_chorus_counts(); Some((JSON, build_anderson_json(repo, qf("theta", 28.0), qf("phi", 18.0), hh, ch))) }
         ("GET", "/api/nestgate/corona" | "/api/corona") => Some((JSON, build_nestgate_corona_json(repo, qp("klein").is_some_and(|v| v == "1" || v == "true")))),
@@ -86,15 +120,33 @@ pub fn dispatch_api(
         }
         ("GET", "/api/paintings" | "/paintings.json") => Some((JSON, eat_all_paintings(repo, &qp("band").unwrap_or_else(|| "all".into()), &qp("q").unwrap_or_default()))),
         ("GET", "/api/spectrum" | "/api/guidestones" | "/spectrum.json") => Some((JSON, build_spectrum_json(repo))),
-        ("GET", "/api/neural/status") => Some((JSON, build_vantage_json(repo, "in"))),
-        ("POST", "/api/neural/rpc") => Some((JSON, call_neural(repo, &str_field(body, "method").unwrap_or_else(|| "health.check".into()), "{}"))),
+        ("GET", "/api/neural/status" | "/api/biomeos/status" | "/api/neural" | "/api/biomeos"
+            | "/api/neural/health" | "/api/biomeos/health" | "/api/neural/lifecycle" | "/api/biomeos/lifecycle"
+            | "/api/neural/capabilities" | "/api/biomeos/capabilities" | "/api/neural/graphs" | "/api/biomeos/graphs"
+            | "/api/neural/topology" | "/api/biomeos/topology") => {
+            Some((JSON, crate::pi_neural_hud::rpc_get(repo, path)))
+        }
+        ("POST", "/api/neural/rpc" | "/api/biomeos/rpc" | "/api/neural/call" | "/api/biomeos/call") => {
+            let method = str_field(body, "method").unwrap_or_else(|| "health".into());
+            // Prefer explicit params blob; default empty object for Neural JSON-RPC.
+            let params = str_field(body, "params_json").unwrap_or_else(|| "{}".into());
+            let params = if params.trim_start().starts_with('{') || params.trim_start().starts_with('[') {
+                params
+            } else {
+                "{}".into()
+            };
+            Some((JSON, call_neural(repo, &method, &params)))
+        }
         ("GET", "/api/petaltongue/svg") => {
             let m = qp("mode").unwrap_or_else(|| "local".into());
             let (alive, caps, _) = probe_all_primals(repo);
             Some((SVG, render_vantage_svg(&m, alive, caps, 365, m == "out")))
         }
         ("GET", "/geo-beacons" | "/api/geo-beacons") => Some((JSON, format!("{{\"ok\":true,\"investigation_gis\":{},\"shadowcast\":{}}}", std::fs::read_to_string(repo.join("data/shadows/investigation-gis.json")).unwrap_or_else(|_| "{}".into()), std::fs::read_to_string(repo.join("data/shadows/shadowcast-reality.json")).unwrap_or_else(|_| "{}".into())))),
-        ("GET", "/api/amoeba") => { let (_, utc, _, _, beats, breaths) = solar_coords(); Some((JSON, format!("{{\"temporal\":{{\"sexagesimal\":\"{utc}\",\"golden_phase\":0.618,\"active_cron_rings\":[\"R0\",\"R1\",\"R3\",\"R6\"]}},\"heart\":{{\"beats\":{beats},\"breaths\":{breaths},\"bpm\":72}},\"visitors\":3}}"))) }
+        ("GET", "/api/amoeba" | "/amoeba.json") => {
+            let v = qp("vantage").unwrap_or_else(|| "local".into());
+            Some((JSON, crate::senses_world::build_amoeba_json(repo, &v, path, ua)))
+        }
         _ => crate::gate_thymus::dispatch(method, path, query, repo, body),
     }
 }

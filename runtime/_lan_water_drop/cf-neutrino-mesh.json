@@ -18,5 +18,5 @@
     "mesh crosstalk → dual inbox/pony/pony-express",
     "WATER down LAN fan-out drinks the same beads"
   ],
-  "hud": "/static/js/redox/neutrino-mesh-pass.js"
+  "hud": "/static/js/redox/emitted/neutrino-mesh-pass.js"
 }

@@ -69,6 +69,8 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
         }
     }
     if host.starts_with("www.") { let loc = format!("https://{}{}", &host[4..], path); let _ = stream.write_all(format!("HTTP/1.1 301 Moved Permanently\r\nLocation: {loc}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()); return; }
+    // prove trio path clip + dedupe before unify redirect
+    let path = crate::nest_unify::clip_path(&path);
     if let Some(loc) = crate::nest_unify::location(&host, &path) { let _ = stream.write_all(format!("HTTP/1.1 302 Found\r\nLocation: {loc}\r\nCache-Control: no-store\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()); return; }
     if method == "OPTIONS" { return send(stream, 204, "text/plain", b"", "/", &host); }
     let mut veil = hdr_val(hdr_block, "x-visitor-veil:");
@@ -105,8 +107,14 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
         _ => {}
     }
     let accept = hdr_val(hdr_block, "accept:").to_ascii_lowercase();
-    if path == "/api/footprint" && accept.contains("text/html") && !accept.contains("application/json") {
+    let wants_html = accept.contains("text/html") && !accept.contains("application/json");
+    if path == "/api/footprint" && wants_html {
         let _ = stream.write_all(b"HTTP/1.1 302 Found\r\nLocation: /as/footprint.primal.eco/\r\nCache-Control: no-store\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+        return;
+    }
+    // Agent JSON mouths stay JSON. Human browser navigate → human PLAY face (not raw catalog dump).
+    if wants_html && matches!(path.as_str(), "/api/rooms" | "/api/play" | "/api/numinous" | "/rooms.json") {
+        let _ = stream.write_all(b"HTTP/1.1 302 Found\r\nLocation: https://nestgate.io/play\r\nCache-Control: no-store\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
         return;
     }
     if let Some((ct, payload)) = dispatch_api(method, &path, query, body, &ua, &repo, &rooms, authed) {

@@ -1,0 +1,28 @@
+{
+  "id": "nestgate-hud-body",
+  "law": "CROSSWIRE · nestgate.io = IN (cis) · primals.eco + primal.eco = OUT (trans) · HUD click → body area",
+  "faces": {
+    "in": {
+      "face": "cis",
+      "hosts": ["https://nestgate.io", "https://in.nestgate.io", "https://ecoprimals.github.io/nestgate.io"],
+      "role": "BODY chassis · what comes in"
+    },
+    "out": {
+      "face": "trans",
+      "hosts": ["https://primals.eco", "https://primal.eco", "https://hud.primals.eco"],
+      "role": "public face · what goes out"
+    }
+  },
+  "chassis": "ONE sphere · two faces · eight layers · one corona",
+  "rule": "Clicking a HUD unify arm crosswires into a body layer on the active face (IN or OUT).",
+  "wires": [
+    { "unify": "feel", "layer": "skin", "in": "https://nestgate.io/chipmunk", "out": "https://hud.primals.eco/" },
+    { "unify": "earth", "layer": "head", "in": "https://nestgate.io/senses", "out": "https://hud.primals.eco/" },
+    { "unify": "neural", "layer": "brain", "in": "https://nestgate.io/neural", "out": "https://primals.eco/" },
+    { "unify": "steam", "layer": "heart", "in": "https://nestgate.io/polaris", "out": "https://primal.eco/" },
+    { "unify": "body", "layer": "guts", "in": "https://nestgate.io/", "out": "https://primals.eco/" },
+    { "unify": "colony", "layer": "muscle", "in": "https://nestgate.io/spacedock", "out": "https://hud.primals.eco/static/dual-ide.htm" },
+    { "unify": "fp", "layer": "ground", "in": "https://nestgate.io/atlas", "out": "https://primals.eco/" },
+    { "unify": "all", "layer": "metabolism", "in": "https://nestgate.io/#layers", "out": "https://hud.primals.eco/static/dual-ide.htm" }
+  ]
+}

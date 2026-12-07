@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "ts": "2026-12-07T06:46:00-05:00",
+  "heart": {
+    "ip": "192.168.4.114",
+    "ollama": "http://192.168.4.114:11434",
+    "openai": "http://192.168.4.114:11434/v1",
+    "hud": "http://192.168.4.114:8095",
+    "models": 4,
+    "chat": "BIOMEGATE_HEART_OK",
+    "drawbridge": "127.0.0.1:7780_loopback_only"
+  },
+  "chair_down": ["11435_fleet", "7780_drawbridge", "8795_hud"],
+  "wan": {
+    "hud.primals.eco": "200_skin",
+    "ai.primals.eco": "200_catch_release_not_heart_proxy_yet",
+    "wan_sees_lan_heart": false
+  },
+  "improve": [
+    "heart_drawbridge_0.0.0.0",
+    "wan_ai_v1_to_heart",
+    "sync_more_tissues",
+    "optional_chair_fleet"
+  ],
+  "handoff": "wateringHole/handoffs/BIOMEGATE_BACKEND_LAN_WAN_TICKLE_2026-12-07.md"
+}

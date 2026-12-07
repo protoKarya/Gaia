@@ -1,0 +1,17 @@
+{
+  "stamp": "2026-12-07T15:36:00Z",
+  "symptom": "output-token limit reached before a tool call (attempt 1-3/3)",
+  "mouth_live": true,
+  "provider": "openai-compat → 127.0.0.1:7780/v1 → fleet",
+  "model_ui": "gaia-tissue-code:2026-12- (often truncated)",
+  "cause": "max output tokens exhausted on prose/thinking before first tool XML/JSON",
+  "not_the_fix": "MCP squirrel between Cline and Ollama",
+  "optimize": [
+    "raise Cline max output tokens to 4096-8192",
+    "Compact Prompt ON + Start New Task",
+    "model qwen3.8:27b full tag",
+    "Base URL http://127.0.0.1:11434/v1 (direct chair Ollama)",
+    "smaller turns — no queued execute! pile"
+  ],
+  "squirrel_role": "membrane senses only — optional, not chat provider, not tool-loop"
+}

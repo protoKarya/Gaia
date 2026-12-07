@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "organ": "tower-a-b-executed",
+  "ts": "2026-12-05T11:32:00-05:00",
+  "phase_a": {
+    "drawbridge": "http://127.0.0.1:7780/v1",
+    "fleet": "http://127.0.0.1:11435/v1",
+    "prove": ["models_200", "TOWER_OK"]
+  },
+  "phase_b": {
+    "nanowire_port": 7780,
+    "tip_file": "runtime/gaia-openai-base.txt",
+    "dromedary_host": "ai.primals.eco",
+    "dromedary_upstream": "http://127.0.0.1:7780"
+  },
+  "script": "scripts/gaian/water_tower_interphase.ps1",
+  "profile": "primals/biomeOS/config/primal_launch_profiles.toml",
+  "preferred": "gaia-tissue-code:2026-12-05",
+  "eastgate_cf_nest": "untouched",
+  "composer_dogfood": "PENDING_HUMAN_OVERRIDE"
+}

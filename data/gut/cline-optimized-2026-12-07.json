@@ -1,0 +1,26 @@
+{
+  "stamp": "2026-12-07T15:40:00Z",
+  "path": "%USERPROFILE%\\.cline\\data\\globalState.json + settings/providers.json",
+  "before": {
+    "maxTokens": null,
+    "contextWindow": 128000,
+    "reasoningEffort": "medium",
+    "actModel": "gaia-tissue-code:2026-12-07",
+    "planModel": "gaia-tissue-code:2026-12-07"
+  },
+  "after": {
+    "maxTokens": 8192,
+    "contextWindow": 65536,
+    "reasoningEffort": "low",
+    "actModel": "qwen3.8:27b",
+    "planModel": "gaia-tissue-code:2026-12-07",
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "temperature_act": 0
+  },
+  "ui_check": [
+    "Max Output Tokens = 8192",
+    "Context Window = 65536",
+    "Reasoning Effort = Low",
+    "Start New Task"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "organ": "biomegate-latent-memory",
+  "stamp": "2026-12-06T13:57:00Z",
+  "event": "POLARIS power-cycle; biomegate survived",
+  "lost": false,
+  "desk_boot": "2026-12-06T08:56:25-05:00",
+  "heart_uptime": "19h+ (boot 2026-12-05 13:33)",
+  "services_active": 9,
+  "blisspixel_n": 19,
+  "loop": "CLOSED",
+  "repo": "https://github.com/ecoPrimals/biomeGate",
+  "law": "forge=desk volatile · latent memory=biomegate + GitHub genome",
+  "catchup": "scripts/biomegate_latent_catchup.ps1",
+  "handoff": "wateringHole/handoffs/BIOMEGATE_LATENT_MEMORY_CATCHUP_2026-12-06.md"
+}

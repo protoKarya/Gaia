@@ -91,8 +91,7 @@
       <h3>
         <span>\u2B06 NESTGATE \xB7 BODY \xB7 GLOBE\xB7BODY RHYTHM (${st.klein ? "TRANS \u21C6 INVERTED" : "CIS \u21C4 NORMAL"})</span>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <a href="https://primals.eco/" class="grx-mini-btn on" data-strand="desk" data-tf-dive="up">\u29C9 HUD IDE / land</a>
-          <a href="https://hud.primals.eco/" class="grx-mini-btn" data-strand="dissolve">DISSOLVE</a>
+          <a href="https://hud.primals.eco/senses?sovereign=1&up=1#desks" class="grx-mini-btn on">\u29C9 HUD SKIN</a>
           <button class="grx-mini-btn ${st.klein ? "on" : ""}" data-ng-klein="1">Klein Flip (${st.klein ? "TRANS" : "CIS"})</button>
           <button class="grx-mini-btn" data-ng-art="1">4th-Seat Planet</button>
           <a href="https://primals.eco/" class="grx-mini-btn">\u2248 primals</a>

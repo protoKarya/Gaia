@@ -1,7 +1,11 @@
-﻿# WATER NANOWIRE — Cursor-only public mouth. Does NOT touch eastgate cloudflared / nestgate workflows.
-# Path: Cursor Override → https://….loca.lt/v1 → polaris :11435 fleet → biomeGate (and peers via LAN)
+# WATER NANOWIRE — Cursor-only public mouth. Does NOT touch eastgate cloudflared / nestgate workflows.
+# Path: Cursor Override → https://….loca.lt/v1 → songBird drawbridge :7780 → fleet :11435 → biomeGate
+# Prefer: scripts/gaian/water_tower_interphase.ps1 (wires Tower ATOMIC first).
 # Eastgate stays on its own CF named tunnel. We only *read* eastgate Ollama over LAN (.248:11436).
-param([switch]$Stop)
+param(
+  [switch]$Stop,
+  [int]$Port = 7780
+)
 $ErrorActionPreference = 'Continue'
 $Repo = Join-Path $env:USERPROFILE 'Desktop\Gaia'
 $tip = Join-Path $Repo 'runtime\gaia-openai-base.txt'
@@ -15,7 +19,7 @@ if ($Stop) {
     Remove-Item $pidFile -Force -ErrorAction SilentlyContinue
   }
   Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue | Where-Object {
-    $_.CommandLine -match 'localtunnel' -and $_.CommandLine -match '11435'
+    $_.CommandLine -match 'localtunnel' -and ($_.CommandLine -match '11435' -or $_.CommandLine -match '7780')
   } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
   Write-Host 'nanowire stopped (eastgate untouched)'
   exit 0
@@ -40,7 +44,7 @@ foreach ($c in @(
 )) { if ($c -and (Test-Path $c)) { $npx = $c; break } }
 if (-not $npx) { Write-Error 'npx.cmd not found'; exit 1 }
 # cmd.exe wrapper — Start-Process cannot run npx.ps1 / bare npx on Win32
-$p = Start-Process -FilePath 'cmd.exe' -ArgumentList @('/c', "`"$npx`" --yes localtunnel --port 11435") -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" -WindowStyle Hidden
+$p = Start-Process -FilePath 'cmd.exe' -ArgumentList @('/c', "`"$npx`" --yes localtunnel --port $Port") -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err" -WindowStyle Hidden
 Set-Content $pidFile $p.Id -Encoding ascii
 
 $url = $null
@@ -59,5 +63,5 @@ $env:GAIA_OPENAI_BASE = $base
 python (Join-Path $Repo 'scripts\gaian\gaian_cursor_wire_db.py')
 
 Write-Host "NANOWIRE $base"
-Write-Host 'law: Cursor→nanowire→fleet→heart · eastgate CF workflows UNTOUCHED'
-Write-Host 'Override OpenAI Base URL = that URL · key ollama · model gaia-tissue-code:2026-12-05 · Reload Window'
+Write-Host "law: Cursor→nanowire→drawbridge:$Port→fleet→heart · eastgate CF workflows UNTOUCHED"
+Write-Host 'Override OpenAI Base URL = that URL · key ollama · model gaia-tissue-code:2026-12-07 · Reload Window'

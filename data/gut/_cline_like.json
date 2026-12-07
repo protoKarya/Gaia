@@ -1,0 +1,1 @@
+{"model":"gaia-tissue-code:2026-12-07","messages":[{"role":"system","content":"You are Cline"},{"role":"user","content":"hi"}],"stream":false,"temperature":0,"max_tokens":8192,"tools":[{"type":"function","function":{"name":"read_file","description":"read","parameters":{"type":"object","properties":{"path":{"type":"string"}},"required":["path"]}}}]}

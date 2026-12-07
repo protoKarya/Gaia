@@ -1,8 +1,8 @@
-﻿{
+{
     "ok":  true,
     "organ":  "gaian-cursor-roll",
     "ts":  "2026-12-05T06:51:33.0095569-05:00",
-    "law":  "Cursor shell · Gaia brains · LOCAL mouths · cloud = guest",
+    "law":  "Cursor shell Â· Gaia brains Â· LOCAL mouths Â· cloud = guest",
     "seats":  {
                   "i0_metal":  {
                                    "url":  "http://127.0.0.1:3142",
@@ -15,7 +15,7 @@
                              },
                   "i1_cursor":  {
                                     "role":  "Gaian Cursor shell",
-                                    "wire":  "openAIBaseUrl→11434/v1"
+                                    "wire":  "openAIBaseUrlâ†’11434/v1"
                                 }
               },
     "mouths":  {
@@ -83,7 +83,7 @@
     "smokes":  [
                    {
                        "chat":  true,
-                       "model":  "gaia-tissue-code:2026-11-13",
+                       "model":  "gaia-tissue-code:2026-12-07",
                        "text":  "\nGAIAN_CURSOR_LOCAL"
                    }
                ],
@@ -93,22 +93,13 @@
                    "settings":  "C:\\Users\\mokke\\AppData\\Roaming\\Cursor\\User\\settings.json"
                },
     "tissue":  [
-                   "gaia-tissue-code:2026-11-13",
-                   "gaia-tissue-cortex:2026-11-13",
-                   "gaia-tissue-dream:2026-11-13",
-                   "gaia-tissue-fast:2026-11-13",
-                   "gaia-tissue-forge:2026-11-13",
-                   "gaia-tissue-general:2026-11-13",
-                   "gaia-tissue-gut:2026-11-13",
-                   "gaia-tissue-hands:2026-11-16",
-                   "gaia-tissue-heart:2026-11-13",
-                   "gaia-tissue-math:2026-11-13",
-                   "gaia-tissue-oracle:2026-11-13",
-                   "gaia-tissue-reason:2026-11-13",
-                   "gaia-tissue-triage:2026-11-13"
+                   "gaia-tissue-code:2026-12-07"
                ],
-    "tissue_n":  13,
+    "tissue_n":  1,
     "footprint":  "gaian-cursor-footprint",
     "ready":  true,
-    "preferred":  "gaia-tissue-code:2026-11-13"
+    "preferred":  "gaia-tissue-code:2026-12-07",
+    "tip":  "eef235be1+",
+    "ideGrade":  "FULL",
+    "gradedAt":  "2026-12-07T10:57:21.4884980-05:00"
 }

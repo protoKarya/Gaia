@@ -1,0 +1,12 @@
+{
+  "stamp": "2026-12-05",
+  "problem": "Cursor Override OpenAI Base URL blocked private IPs with HTTP 403",
+  "were_we_using_gaia": false,
+  "reason": "override was 127.0.0.1:11434 · Cursor cloud forbids private networks · composer fell back",
+  "fix": "https://tame-dingos-judge.loca.lt/v1 → fleet :11435 → biomeGate",
+  "smoke": "PUBLIC_GAIA_OK",
+  "openAIBaseUrl_now": "https://tame-dingos-judge.loca.lt/v1",
+  "model": "gaia-tissue-code:2026-12-05",
+  "key": "ollama",
+  "reload": true
+}

@@ -1,0 +1,22 @@
+﻿{
+    "law":  "chair=gaming+AMOEBA+client · biomegate=persistent NUCLEUS · Willis=WAN mirror",
+    "personas":  [
+                     "Tamison",
+                     "ecoPrimals",
+                     "attsi"
+                 ],
+    "who":  "Kevin Mok",
+    "willis":  "https://hud.primals.eco",
+    "keep":  [
+                 "GaiaGpuEnvelope",
+                 "GaiaMacmFanBridge",
+                 "RustDesk",
+                 "Steam"
+             ],
+    "ts":  1796564462,
+    "chair":  "polaris-thin",
+    "ok":  true,
+    "heart":  "http://192.168.4.114:8096",
+    "retired_amalgam":  true,
+    "thin_startup":  "C:\\Users\\mokke\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\gaia-chair-thin.bat"
+}

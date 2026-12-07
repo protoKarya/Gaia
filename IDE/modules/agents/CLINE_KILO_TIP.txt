@@ -1,13 +1,15 @@
-Cline / Kilo — OpenAI Compatible (NOT MCP squirrel)
+# GaiaIDE · Cline (PRIMARY AGENT) · OpenAI Compatible
+API Provider: OpenAI Compatible
+Base URL: http://127.0.0.1:7780/v1
+API Key: ollama
+Model: gaia-tissue-code:2026-12-07
+Features: Use Compact Prompt = ON
+MCP: enable squirrel + gaia only (allowlist)
+Law: Plan → Act → approve diffs. Short tasks. New chat when context fills.
 
-Base URL:  http://127.0.0.1:11434/v1     (or :7780/v1 for fleet)
-API Key:   ollama
-Model:     qwen3.8:27b
-Context:   32k+ · Compact Prompt ON · Act mode
+# Kilo (SECONDARY) — same Base URL / Key / Model
 
-If you see "does not support tools" / fleet 400:
-  → tissue was non-tools; use qwen3.8:27b or tissue rebased FROM it
-If you see truncated gaia-tissue-code:2026-12-0:
-  → type full …2026-12-07 or use qwen3.8:27b
+# Continue — AUTOCOMPLETE ONLY (do not use for agent)
+FIM model: qwen2.5-coder:1.5b via http://127.0.0.1:7780/v1
 
-Squirrel MCP = membrane senses. It is NOT the chat provider.
+# Copilot / Auto / MAI — DISABLED in GaiaIDE

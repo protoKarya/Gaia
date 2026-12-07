@@ -1,0 +1,674 @@
+/* MEITOU protein · emitted from RNA petals/nestgate-body-organs.ts · do not hand-edit */
+"use strict";
+(() => {
+  // shim:amalgam-shim
+  function register(id, api2) {
+    const w = window;
+    if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
+      console.warn("[emit] GaiaAmalgam missing for", id);
+      return { ok: false, err: "no-bus" };
+    }
+    api2.rna = true;
+    api2.emit = true;
+    return w.GaiaAmalgam.register(id, api2);
+  }
+
+  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
+  var NONE = Object.freeze({ some: false });
+
+  // src/types/common.ts
+  var STACK_LAW = "github>hud-skin>nest-body~primals";
+
+  // src/petals/nestgate-body-organs.ts
+  var boot = () => {
+  };
+  (function(global) {
+    let LAYER_META = [
+      { id: "skin", idx: 1, color: "#5aad72", cisLabel: "chipmunk \xB7 signal", transLabel: "outer \xB7 ghost \xB7 painting" },
+      { id: "head", idx: 2, color: "#ff8c6b", cisLabel: "senses \xB7 eyes \xB7 ear", transLabel: "space deck \xB7 mouth" },
+      { id: "brain", idx: 3, color: "#9b7ed4", cisLabel: "neurons \xB7 cortex", transLabel: "klein triad \xB7 fold" },
+      { id: "heart", idx: 4, color: "#e056fd", cisLabel: "pulse \xB7 big band", transLabel: "polaris \xB7 north star" },
+      { id: "guts", idx: 5, color: "#ffd93d", cisLabel: "reedit \xB7 intake", transLabel: "cis\u25C9trans hub \xB7 tract" },
+      { id: "metabolism", idx: 6, color: "#f0883e", cisLabel: "cron rings \xB7 O", transLabel: "beats+breaths HOTP" },
+      { id: "muscle", idx: 7, color: "#d45b5b", cisLabel: "neural APU \xB7 17 rust", transLabel: "spacedock \xB7 models" },
+      { id: "ground", idx: 8, color: "#58a6ff", cisLabel: "earth \xB7 seismic", transLabel: "terra 1.00 \xB7 mesh" }
+    ];
+    let ORGANS = [
+      { id: "chipmunk", label: "chipmunk", say: "membrane sorter & entity deck (nestgate.io/chipmunk)", layer: "skin", face: "cis", url: "/chipmunk", hook: "??" },
+      { id: "signal", label: "signal", say: "observatory: what touches the membrane", layer: "skin", face: "cis", url: "/signal", hook: "?" },
+      { id: "outer", label: "outer face", say: "the face the houses show (out.nestgate.io)", layer: "skin", face: "trans", url: "/outer-face", hook: "??" },
+      { id: "ghost", label: "ghost", say: "the thin veil over any face", layer: "skin", face: "trans", url: "/ghost", hook: "?" },
+      { id: "senses", label: "all senses", say: "every sense at once (in.nestgate.io / hud)", layer: "head", face: "cis", url: "/senses", hook: "???" },
+      { id: "windows", label: "windows", say: "observation windows: the eyes", layer: "head", face: "cis", url: "/spacedeck", hook: "?" },
+      { id: "room", label: "room face", say: "the ear in the room", layer: "head", face: "cis", url: "/static/tv-face.html", hook: "?" },
+      { id: "deck", label: "space deck", say: "the mouth & command bridge", layer: "head", face: "trans", url: "/static/deck.html", hook: "??" },
+      { id: "neurons", label: "neurons", say: "inbox \xB7 boot \xB7 notes \xB7 synapse wire", layer: "brain", face: "cis", url: "/neural", hook: "?" },
+      { id: "klein", label: "klein", say: "sensation: the klein triad //\\\\ fold", layer: "brain", face: "trans", url: "/static/klein.html", hook: "??" },
+      { id: "bigband", label: "big band", say: "rapping chipmunk \xB7 6-VPS GA sorter \xB7 beat/breath OTP", layer: "heart", face: "cis", url: "/chipmunk-song-live.html", hook: "???" },
+      { id: "polaris", label: "polaris", say: "north star: heartbeat, compute, tissues", layer: "heart", face: "trans", url: "/polaris", hook: "?" },
+      { id: "reedit", label: "reedit", say: "fermented RSS/science/code/legal bolus", layer: "guts", face: "cis", url: "/reedit", hook: "?" },
+      { id: "hub", label: "cis\u25C9trans", say: "the tract: what came in, where it goes", layer: "guts", face: "trans", url: "/static/hub.html", hook: "???" },
+      { id: "crons", label: "cron \xB7 O", say: "active cron rings, base-12 sexagesimal & \u03C6 phase", layer: "metabolism", face: "cis", url: "/nestgate#layers", hook: "O" },
+      { id: "hotp", label: "beat\xB7breath", say: "RFC 4226 Beat+Breath OsRng-whitened OTP gate", layer: "metabolism", face: "trans", url: "/chipmunk-song-live.html", hook: "O" },
+      { id: "apu", label: "neural APU", say: "biomeOS Neural APU \u2192 17 Rust primals (quorum 13)", layer: "muscle", face: "cis", url: "/neural", hook: "???" },
+      { id: "dock", label: "space dock", say: "the gallery: models & what the hands made", layer: "muscle", face: "trans", url: "/spacedock", hook: "??" },
+      { id: "earth", label: "earth", say: "seismic quakes, ISS orbit & solar wind", layer: "ground", face: "cis", url: "/static/atlas.html", hook: "O" },
+      { id: "terra", label: "terra 1.00", say: "core 1.00 / .55 / .19 & MERCATOR house mesh", layer: "ground", face: "trans", url: "/nestgate", hook: "O" }
+    ];
+    let CRON_RING_DEFS = [
+      { id: "r0-pulse", ring: 0, period: "1s", label: "lub-DUB heartbeat", color: "#e056fd" },
+      { id: "r1-breath", ring: 1, period: "4b", label: "lung breath step", color: "#f778ba" },
+      { id: "r2-pi", ring: 2, period: "\u03C0 min", label: "squirrel \u03C0 scan", color: "#5aad72" },
+      { id: "r3-phi", ring: 3, period: "\u03C6 hr", label: "golden phase", color: "#ffd93d" },
+      { id: "r4-reedit", ring: 4, period: "15m", label: "reedit bolus", color: "#f0883e" },
+      { id: "r5-braid", ring: 5, period: "1h", label: "sweetGrass braid", color: "#9b7ed4" },
+      { id: "r6-sidereal", ring: 6, period: "23h56m", label: "sidereal sky", color: "#58a6ff" }
+    ];
+    let state = {
+      klein: false,
+      unrolled: false,
+      organState: {},
+      // id -> 0 (asleep), 1 (see: live expanding circle), 2 (touch: φ minor pane)
+      foldedLayers: {},
+      activeCronRings: [0, 1, 2],
+      sexagesimal: "\u2014",
+      goldenPhase: "0.618",
+      beats: 0,
+      breaths: 0,
+      bpm: 102,
+      toggleMap: {},
+      circleDrawerOpen: false
+    };
+    ORGANS.forEach(function(o) {
+      state.organState[o.id] = 0;
+    });
+    state.organState.chipmunk = 1;
+    function byId(id) {
+      return document.getElementById(id);
+    }
+    function resolveOrganUrl(url) {
+      let host = global.location.hostname || "";
+      let folded = /^hud\./.test(host) || host === "in.nestgate.io";
+      if (folded && url.charAt(0) === "/" && url.indexOf("/static/") !== 0 && url.indexOf("/js/") !== 0) {
+        return "//primals.eco" + url;
+      }
+      return url;
+    }
+    function syncOutToGaiaOne(hookEvt) {
+      if (!global.gaiaOne || !global.gaiaOne.set) return;
+      let woken = ORGANS.filter(function(o) {
+        return state.organState[o.id] > 0;
+      }).map(function(o) {
+        return o.id;
+      });
+      let front = null;
+      ORGANS.forEach(function(o) {
+        if (state.organState[o.id] === 2) front = o.id;
+      });
+      let payload = {
+        klein: state.klein,
+        woken,
+        front,
+        crons: state.activeCronRings.map(String)
+      };
+      if (hookEvt) payload.hook = hookEvt;
+      global.gaiaOne.set(payload);
+    }
+    function pullHook(mark, target, opts) {
+      opts = opts || {};
+      let norm = String(mark || "?").trim();
+      if (norm === "\u25CB" || norm === "\u25C9" || norm === "\u25EF" || norm === "0") norm = "O";
+      let organ = ORGANS.find(function(o) {
+        return o.id === target || o.layer === target;
+      }) || ORGANS[0];
+      let ts = Date.now();
+      if (global._hooks && typeof global._hooks.call === "function" && norm.charAt(0) === "?") {
+        try {
+          global._hooks.call({ hooks: norm.split(""), body: target || organ.id, raw: norm + " " + (target || organ.id) }, "human");
+        } catch (_) {
+        }
+      }
+      if (norm === "?") {
+        if (state.organState[organ.id] === 0) state.organState[organ.id] = 1;
+        announceHook("? button hook \u2192 woke " + organ.label + " on " + organ.layer + " (" + organ.face + ")", "#58a6ff");
+      } else if (norm === "??") {
+        let key = target || "klein";
+        state.toggleMap[key] = !state.toggleMap[key];
+        if (key === "klein" || opts.foldKlein) {
+          state.klein = !state.klein;
+        } else {
+          state.organState[organ.id] = state.organState[organ.id] ? 0 : 1;
+        }
+        if (opts.buttonEl) {
+          opts.buttonEl.setAttribute("aria-pressed", state.toggleMap[key] ? "true" : "false");
+          opts.buttonEl.classList.toggle("ng-hook-on", !!state.toggleMap[key]);
+        }
+        announceHook("?? toggle hook \u2192 " + key + " " + (state.toggleMap[key] ? "ON (folded)" : "OFF (upright)"), "#bc8cff");
+      } else if (norm === "???") {
+        let nextState = ((state.organState[organ.id] || 0) + 1) % 3;
+        if (nextState === 2) {
+          ORGANS.forEach(function(o) {
+            if (o.id !== organ.id && state.organState[o.id] === 2) state.organState[o.id] = 1;
+          });
+        }
+        state.organState[organ.id] = nextState;
+        if (global.ChipmunkBigBandHUD && global._ngBigBandSynth) {
+          try {
+            global._ngBigBandSynth.evolveNow();
+          } catch (_) {
+          }
+        }
+        let modeNames = ["asleep", "see (live bubble)", "touch (\u03C6 38.2% pane)"];
+        announceHook("??? deep hook \u2192 " + organ.label + " \u2192 " + modeNames[nextState], "#3fb950");
+      } else if (norm === "O") {
+        if (target === "pop" && global._bubblePop && typeof global._bubblePop.activate === "function") {
+          global._bubblePop.activate();
+        } else if (target === "irreducible") {
+          let irr = byId("irreducible");
+          if (irr) irr.style.display = irr.style.display === "none" ? "block" : "none";
+        } else {
+          state.circleDrawerOpen = !state.circleDrawerOpen;
+          let drawer = byId("ng-circle-drawer");
+          if (drawer) drawer.classList.toggle("open", state.circleDrawerOpen);
+        }
+        announceHook("O circle hook \u2192 cron rings [" + state.activeCronRings.join(",") + "] \xB7 bubbles " + (state.circleDrawerOpen ? "EXPANDED" : "DOCKED"), "#ffd93d");
+      }
+      renderAll();
+      syncOutToGaiaOne({ mark: norm, target: target || organ.id, layer: organ.layer, mode: String(state.organState[organ.id] || 0), ts });
+      return state;
+    }
+    function announceHook(text, color) {
+      let toast = byId("ng-hook-toast");
+      if (toast) {
+        toast.textContent = text;
+        toast.style.borderColor = color || "#5aad72";
+        toast.style.color = color || "#e6edf3";
+        toast.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function() {
+          toast.classList.remove("show");
+        }, 3200);
+      }
+      let log = byId("log");
+      if (log) {
+        let d = document.createElement("div");
+        d.className = "entry";
+        d.innerHTML = '<div class="who chipmunk">hook</div><div class="msg" style="color:' + (color || "#5aad72") + '">' + text + "</div>";
+        log.prepend(d);
+      }
+    }
+    function pollOrganism() {
+      fetch("/amoeba").then(function(r) {
+        return r.ok ? r.json() : Promise.reject();
+      }).then(function(d) {
+        let t = d.temporal || {};
+        let p = d.pulse || {};
+        let h = p.heart || {};
+        let l = p.lung || {};
+        if (Array.isArray(t.active_cron_rings) && t.active_cron_rings.length) {
+          state.activeCronRings = t.active_cron_rings;
+        }
+        if (t.sexagesimal) state.sexagesimal = t.sexagesimal;
+        if (t.golden_phase != null) state.goldenPhase = String(t.golden_phase);
+        state.beats = h.total_beats || p.total_beats || state.beats + 4;
+        state.breaths = l.total_breaths || p.total_breaths || Math.floor(state.beats / 4);
+        state.bpm = +(h.bpm || p.bpm || state.bpm).toFixed(1);
+        renderCronDrawer();
+        syncOutToGaiaOne();
+      }).catch(function() {
+        state.beats += 4;
+        state.breaths += 1;
+        let step = Math.floor(state.beats / 4) % 7;
+        state.activeCronRings = [0, 1, step];
+        renderCronDrawer();
+      });
+    }
+    function injectStyles() {
+      if (byId("ng-bridge-styles")) return;
+      let st = document.createElement("style");
+      st.id = "ng-bridge-styles";
+      st.textContent = [
+        ".ng-hook-strip{display:inline-flex;align-items:center;gap:4px;margin-left:4px;flex-wrap:wrap}",
+        '.ng-hk-btn{font:700 10px "JetBrains Mono",ui-monospace,monospace;padding:2px 8px;border-radius:999px;border:1px solid #2a3444;background:#0e131b;color:#c9d1d9;cursor:pointer;transition:all .16s;line-height:1.4}',
+        ".ng-hk-btn:hover{transform:translateY(-1px);border-color:#58a6ff;color:#fff}",
+        '.ng-hk-btn[data-hk="?"]{border-color:rgba(88,166,255,.45);color:#58a6ff}',
+        '.ng-hk-btn[data-hk="??"]{border-color:rgba(188,140,255,.45);color:#bc8cff}',
+        '.ng-hk-btn[data-hk="???"]{border-color:rgba(63,185,80,.45);color:#3fb950}',
+        '.ng-hk-btn[data-hk="O"]{border-color:rgba(255,217,61,.55);color:#ffd93d}',
+        ".ng-hk-btn.active,.ng-hook-on{background:rgba(90,173,114,.24)!important;box-shadow:0 0 12px rgba(90,173,114,.35)}",
+        '#ng-hook-toast{position:fixed;top:58px;right:14px;z-index:9600;background:rgba(10,14,20,.94);border:1px solid #5aad72;border-radius:999px;padding:5px 13px;font:11px "JetBrains Mono",monospace;color:#e6edf3;pointer-events:none;opacity:0;transform:translateY(-6px);transition:all .2s}',
+        "#ng-hook-toast.show{opacity:1;transform:translateY(0)}",
+        /* O Circle Cron & Expanding Bubble Drawer */
+        '#ng-circle-drawer{position:fixed;right:14px;bottom:52px;z-index:9300;width:min(420px,94vw);background:rgba(10,13,19,.96);border:1px solid rgba(255,217,61,.4);border-radius:16px;padding:12px 14px;color:#e6edf3;font:11px "JetBrains Mono",monospace;box-shadow:0 18px 50px rgba(0,0,0,.7);display:none;backdrop-filter:blur(12px)}',
+        "#ng-circle-drawer.open{display:block}",
+        ".ng-cron-rings{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}",
+        ".ng-cron-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid #222a36;background:#0d1117;font-size:9.5px;color:#8b949e;cursor:pointer;transition:all .2s}",
+        ".ng-cron-pill.lit{color:#fff;border-color:let(--cc,#ffd93d);box-shadow:0 0 12px color-mix(in srgb,let(--cc,#ffd93d) 40%,transparent);transform:scale(1.05)}",
+        ".ng-bubble-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}",
+        ".ng-mini-bubble{width:46px;height:46px;border-radius:50%;border:1.5px solid let(--lc,#5aad72);background:#0b0f16;color:let(--lc,#5aad72);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;cursor:pointer;transition:transform .28s cubic-bezier(.2,.9,.3,1),box-shadow .25s;text-align:center;padding:2px}",
+        ".ng-mini-bubble:hover,.ng-mini-bubble.awake{transform:scale(1.26);z-index:4;box-shadow:0 0 18px color-mix(in srgb,let(--lc,#5aad72) 45%,transparent);background:#111923}",
+        /* Full NestGate 8-Layer Viewpoint inside hud.primals.eco */
+        '#hud-nestgate-layers{padding:12px;color:#e0dcd6;font-family:"JetBrains Mono","Courier New",monospace}',
+        ".ng-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:8px 10px;background:#0d1117;border:1px solid #1e2633;border-radius:8px}",
+        ".ng-corona-wrap{display:grid;grid-template-columns:minmax(290px,460px) 1fr;gap:14px;align-items:start}",
+        "@media(max-width:900px){.ng-corona-wrap{grid-template-columns:1fr}}",
+        ".ng-stage{position:relative;width:100%;aspect-ratio:1;max-width:460px;margin:0 auto}",
+        ".ng-stage svg{width:100%;height:100%;display:block;overflow:visible}",
+        ".ng-discs{position:absolute;inset:0;pointer-events:none}",
+        '.ng-bubble{--z:1;position:absolute;left:calc(let(--x) - let(--d)*let(--z)/2);top:calc(let(--y) - let(--d)*let(--z)/2);width:calc(let(--d)*let(--z));aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:auto;cursor:pointer;background:#0d1117;border:1.5px solid let(--lc,#5aad72);color:let(--lc,#5aad72);font:8.5px/1.15 "JetBrains Mono",monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:left .45s ease,top .45s ease,width .45s cubic-bezier(.2,.9,.3,1),box-shadow .3s}',
+        ".ng-bubble:hover,.ng-bubble:focus-visible{--z:2.35;z-index:20;box-shadow:0 0 24px rgba(90,173,114,.4)}",
+        ".ng-bubble.see{background:#05070c;box-shadow:0 0 14px color-mix(in srgb,let(--lc) 45%,transparent)}",
+        ".ng-bubble.touch{--z:2.6;z-index:25;border-width:2.5px}",
+        ".ng-bubble iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(.055);pointer-events:none;opacity:.92}",
+        ".ng-bubble .hk-tag{font-size:7px;opacity:.75;color:#e6edf3}",
+        ".ng-board{display:grid;grid-template-columns:1fr 1fr;gap:6px}",
+        "@media(max-width:560px){.ng-board{grid-template-columns:1fr}}",
+        ".ng-face-card{background:#0d1117;border:1px solid #1e2430;border-left:3px solid let(--lc,#5aad72);border-radius:6px;padding:7px 9px}",
+        ".ng-face-card.trans{border-left:1px solid #1e2430;border-right:3px solid let(--lc,#5aad72)}",
+        ".ng-face-head{display:flex;justify-content:space-between;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:#8b949e;margin-bottom:5px}",
+        '.ng-organ-chip{display:inline-flex;align-items:center;gap:4px;margin:2px 3px 2px 0;padding:2px 8px;border-radius:999px;border:1px solid #252d3a;background:#121720;color:#c9d1d9;font:9.5px "JetBrains Mono",monospace;cursor:pointer}',
+        ".ng-organ-chip.awake{border-color:let(--lc);color:let(--lc);background:rgba(90,173,114,.1)}",
+        /* φ 38.2% Minor Pane when an organ bubble is expanded to state 2 (touch) */
+        "#ng-phi-pane{position:fixed;top:0;right:0;width:min(38.2vw,540px);height:100vh;z-index:9400;background:#08090b;border-left:2px solid #5aad72;display:none;flex-direction:column;box-shadow:-16px 0 48px rgba(0,0,0,.75)}",
+        "#ng-phi-pane.open{display:flex}",
+        '#ng-phi-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#0d1117;border-bottom:1px solid #1e2228;font:10px "JetBrains Mono",monospace;color:#8b949e}',
+        "#ng-phi-frame{flex:1;width:100%;border:0;background:#08090b}"
+      ].join("\n");
+      document.head.appendChild(st);
+    }
+    function ensureGlobalChrome() {
+      injectStyles();
+      if (!byId("ng-hook-toast")) {
+        let toast = document.createElement("div");
+        toast.id = "ng-hook-toast";
+        document.body.appendChild(toast);
+      }
+      if (!byId("ng-phi-pane")) {
+        let pane = document.createElement("aside");
+        pane.id = "ng-phi-pane";
+        pane.setAttribute("aria-label", "NestGate \u03C6 38.2% Organ Bubble Pane");
+        pane.innerHTML = '<div id="ng-phi-head"><span id="ng-phi-title">\u03C6 38.2% \xB7 organ bubble</span><div style="display:flex;gap:6px"><a id="ng-phi-ext" href="/nestgate" target="_blank" rel="noopener" style="color:#58a6ff;text-decoration:none">\u2197 open</a><button type="button" id="ng-phi-close" style="background:#161b22;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:1px 8px;cursor:pointer;font:inherit">Esc \xD7</button></div></div><iframe id="ng-phi-frame" title="Expanded NestGate Organ Bubble" src="about:blank"></iframe>';
+        document.body.appendChild(pane);
+        byId("ng-phi-close").onclick = function() {
+          ORGANS.forEach(function(o) {
+            if (state.organState[o.id] === 2) state.organState[o.id] = 1;
+          });
+          renderAll();
+          syncOutToGaiaOne();
+        };
+      }
+      if (!byId("ng-circle-drawer")) {
+        let dr = document.createElement("div");
+        dr.id = "ng-circle-drawer";
+        dr.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="color:#ffd93d;font-weight:700">\u25EF CRON RINGS &amp; EXPANDING BUBBLES (O HOOK)</span><button type="button" id="ng-drawer-close" style="background:none;border:0;color:#8b949e;cursor:pointer;font-size:14px">\xD7</button></div><div style="font-size:9.5px;color:#8b949e" id="ng-cron-meta">sexagesimal \u2014 \xB7 \u03C6 \u2014 \xB7 beats 0 \xB7 breaths 0</div><div class="ng-cron-rings" id="ng-cron-list"></div><div style="font-size:9px;color:#6e7681;margin-top:4px">EXPANDING NESTGATE LAYER BUBBLES (hover grows \xB7 click wakes \xB7 2nd click opens \u03C6 pane):</div><div class="ng-bubble-strip" id="ng-drawer-bubbles"></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><button type="button" class="ng-hk-btn" data-hk="O" id="ng-trig-pop">\u25EF Bubble Pop (n-gon \u2192 \u03C0)</button><button type="button" class="ng-hk-btn" data-hk="??" id="ng-trig-klein">?? Invert Klein (cis\u2194trans)</button><button type="button" class="ng-hk-btn" data-hk="???" id="ng-trig-layers">??? Open All 8 Layers</button><a href="/chipmunk" class="ng-hk-btn" style="text-decoration:none;color:#5aad72;border-color:#5aad72">\u{1F43F}\uFE0F /chipmunk</a></div>';
+        document.body.appendChild(dr);
+        byId("ng-drawer-close").onclick = function() {
+          state.circleDrawerOpen = false;
+          dr.classList.remove("open");
+        };
+        byId("ng-trig-pop").onclick = function() {
+          pullHook("O", "pop");
+        };
+        byId("ng-trig-klein").onclick = function() {
+          pullHook("??", "klein", { foldKlein: true });
+        };
+        byId("ng-trig-layers").onclick = function() {
+          if (global.hudOne && typeof global.hudOne.show === "function") global.hudOne.show("layers");
+          state.circleDrawerOpen = false;
+          dr.classList.remove("open");
+        };
+      }
+      let hudBar = byId("hud-one");
+      if (hudBar && !byId("ng-topbar-hooks")) {
+        let strip = document.createElement("span");
+        strip.id = "ng-topbar-hooks";
+        strip.className = "ng-hook-strip";
+        strip.innerHTML = '<button type="button" class="ng-hk-btn" data-hk="?" title="? Hook \u2014 1D Button/Pulse: wake organ &amp; pull hook-keys">?</button><button type="button" class="ng-hk-btn" data-hk="??" title="?? Hook \u2014 2D Toggle: flip cis\u2194trans Klein fold &amp; sort">??</button><button type="button" class="ng-hk-btn" data-hk="???" title="??? Hook \u2014 3D Deep: cycle \u03C6 bubble pane &amp; evolve Big Band GA">???</button><button type="button" class="ng-hk-btn" data-hk="O" title="O Hook \u2014 Active Cron Rings &amp; Expanding NestGate Bubbles">O \xB7 crons</button><button type="button" class="ng-hk-btn" id="ng-bigband-pill" title="Rapping Chipmunk &amp; 6-VPS Sovereign Big Band (Beat+Breath OTP)" style="border-color:rgba(63,185,80,.55);color:#56d364">\u{1F43F}\uFE0F\u{1F3A4} band</button>';
+        let tabs = byId("hud-tabs");
+        if (tabs) hudBar.insertBefore(strip, tabs);
+        else hudBar.appendChild(strip);
+        let btns = strip.querySelectorAll("button[data-hk]");
+        btns[0].onclick = function() {
+          pullHook("?", "chipmunk", { buttonEl: this });
+        };
+        btns[1].onclick = function() {
+          pullHook("??", "klein", { foldKlein: true, buttonEl: this });
+        };
+        btns[2].onclick = function() {
+          if (global.hudOne && typeof global.hudOne.show === "function") global.hudOne.show("layers");
+          pullHook("???", "bigband", { buttonEl: this });
+        };
+        btns[3].onclick = function() {
+          pullHook("O", "crons", { buttonEl: this });
+        };
+        byId("ng-bigband-pill").onclick = function() {
+          if (global.ChipmunkBigBandHUD) {
+            let bd = byId("cb-portal-backdrop");
+            if (bd) bd.classList.remove("cb-docked");
+            else global._ngBigBandSynth = global.ChipmunkBigBandHUD.mountEntryPortal();
+          } else {
+            pullHook("???", "bigband");
+          }
+        };
+      }
+    }
+    function buildHudLayersSection() {
+      let sec = byId("hud-nestgate-layers");
+      if (!sec) return;
+      sec.innerHTML = '<div class="ng-toolbar"><div><strong style="color:#5aad72">nestgate.io //\\\\ 8-LAYER KLEIN BODY &amp; CHIPMUNK CORONA</strong> <span style="font-size:10px;color:#8b949e" id="ng-corona-status">cis \xB7 in | terra 1.00 | trans \xB7 out</span></div><div style="display:flex;flex-wrap:wrap;gap:5px"><button type="button" class="ng-hk-btn" data-hk="?" id="ng-wake-all">? wake all</button><button type="button" class="ng-hk-btn" id="ng-sleep-all">sleep</button><button type="button" class="ng-hk-btn" data-hk="??" id="ng-invert-btn">?? invert \xB7 klein</button><button type="button" class="ng-hk-btn" data-hk="O" id="ng-crons-btn">O cron rings</button><a href="/chipmunk" class="ng-hk-btn" style="text-decoration:none;color:#56d364;border-color:#56d364">\u{1F43F}\uFE0F nestgate.io/chipmunk</a><a href="/chipmunk-song-live.html" class="ng-hk-btn" style="text-decoration:none;color:#39d3f5;border-color:#39d3f5">\u{1F3BA} Big Band OTP Studio</a></div></div><div class="ng-corona-wrap"><div class="ng-stage" id="ng-stage"><svg viewBox="0 0 1000 1000" id="ng-corona-svg" aria-label="8 NestGate layers, cron rings, and expanding organ bubbles"></svg><div class="ng-discs" id="ng-discs"></div></div><div class="ng-board" id="ng-board"></div></div>';
+      byId("ng-wake-all").onclick = function() {
+        ORGANS.forEach(function(o) {
+          if (!state.organState[o.id]) state.organState[o.id] = 1;
+        });
+        pullHook("?", "chipmunk");
+      };
+      byId("ng-sleep-all").onclick = function() {
+        ORGANS.forEach(function(o) {
+          state.organState[o.id] = 0;
+        });
+        renderAll();
+        syncOutToGaiaOne();
+      };
+      byId("ng-invert-btn").onclick = function() {
+        pullHook("??", "klein", { foldKlein: true, buttonEl: this });
+      };
+      byId("ng-crons-btn").onclick = function() {
+        pullHook("O", "crons", { buttonEl: this });
+      };
+    }
+    function renderCoronaAndBoard() {
+      let svgEl = byId("ng-corona-svg");
+      let discsEl = byId("ng-discs");
+      let boardEl = byId("ng-board");
+      if (!svgEl || !discsEl || !boardEl) return;
+      let C = 500;
+      let cisLeft = !state.klein;
+      let parts = [];
+      parts.push('<path d="M500,26 A474,474 0 0 0 500,974 Z" fill="' + (cisLeft ? "#00bfa5" : "#ff9100") + '" fill-opacity="0.045"/>');
+      parts.push('<path d="M500,26 A474,474 0 0 1 500,974 Z" fill="' + (cisLeft ? "#ff9100" : "#00bfa5") + '" fill-opacity="0.045"/>');
+      parts.push('<text x="20" y="34" fill="' + (cisLeft ? "#00bfa5" : "#ff9100") + '" font-size="18" font-family="monospace">' + (cisLeft ? "cis \xB7 in" : "trans \xB7 out") + "</text>");
+      parts.push('<text x="980" y="34" text-anchor="end" fill="' + (cisLeft ? "#ff9100" : "#00bfa5") + '" font-size="18" font-family="monospace">' + (cisLeft ? "out \xB7 trans" : "in \xB7 cis") + "</text>");
+      let ordered = state.klein ? LAYER_META.slice().reverse() : LAYER_META;
+      let ringRadiusByLayer = {};
+      ordered.forEach(function(L, i) {
+        let r = 135 + i * 42;
+        ringRadiusByLayer[L.id] = r;
+        let anyAwake = ORGANS.some(function(o) {
+          return o.layer === L.id && state.organState[o.id] > 0;
+        });
+        parts.push('<circle cx="500" cy="500" r="' + r + '" fill="none" stroke="' + L.color + '" stroke-opacity="' + (anyAwake ? "0.82" : "0.28") + '" stroke-width="' + (anyAwake ? "2.4" : "1.3") + '"/>');
+        parts.push('<text x="500" y="' + (500 - r + 13) + '" text-anchor="middle" fill="' + L.color + '" font-size="14" font-family="monospace">' + L.id + "</text>");
+      });
+      let cronR = 478;
+      parts.push('<circle cx="500" cy="500" r="' + cronR + '" fill="none" stroke="#ffd93d" stroke-opacity="0.35" stroke-dasharray="4 6"/>');
+      CRON_RING_DEFS.forEach(function(cr, idx) {
+        let ang = idx / CRON_RING_DEFS.length * Math.PI * 2 - Math.PI / 2;
+        let cx = C + Math.cos(ang) * cronR;
+        let cy = C + Math.sin(ang) * cronR;
+        let isLit = state.activeCronRings.indexOf(cr.ring) >= 0;
+        parts.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (isLit ? 11 : 6) + '" fill="' + cr.color + '" fill-opacity="' + (isLit ? "0.95" : "0.3") + '"><title>O cron ring ' + cr.ring + ": " + cr.label + " (" + cr.period + ")</title></circle>");
+      });
+      parts.push('<circle cx="500" cy="500" r="88" fill="#143a66" fill-opacity="0.55" stroke="#5aad72" stroke-width="2.2"/>');
+      parts.push('<circle cx="500" cy="500" r="48" fill="none" stroke="#d4af37" stroke-opacity="0.7" stroke-width="1.8"/>');
+      parts.push('<circle cx="500" cy="500" r="17" fill="none" stroke="#d4af37" stroke-opacity="0.85" stroke-width="1.8"/>');
+      parts.push('<text x="500" y="505" text-anchor="middle" fill="#e8f6ee" font-size="16" font-family="monospace">terra 1.00</text>');
+      svgEl.innerHTML = parts.join("");
+      ["cis", "trans"].forEach(function(face) {
+        let list = ORGANS.filter(function(o) {
+          return o.face === face;
+        });
+        let side = face === "cis" !== state.klein ? -1 : 1;
+        list.forEach(function(o, idx) {
+          let r = ringRadiusByLayer[o.layer] || 220;
+          let span = 1.38 * Math.PI;
+          let m = -span / 2 + (idx + 0.5) / list.length * span;
+          let x = C + side * r * Math.cos(m);
+          let y = C + r * Math.sin(m);
+          let layerColor = (LAYER_META.find(function(l) {
+            return l.id === o.layer;
+          }) || {}).color || "#5aad72";
+          let el = byId("ng-bub-" + o.id);
+          if (!el) {
+            el = document.createElement("div");
+            el.id = "ng-bub-" + o.id;
+            el.className = "ng-bubble";
+            el.tabIndex = 0;
+            el.setAttribute("role", "button");
+            el.onclick = function() {
+              let next = ((state.organState[o.id] || 0) + 1) % 3;
+              if (next === 2) {
+                ORGANS.forEach(function(other) {
+                  if (other.id !== o.id && state.organState[other.id] === 2) state.organState[other.id] = 1;
+                });
+              }
+              state.organState[o.id] = next;
+              announceHook(o.hook + " bubble \u2192 " + o.label + " (" + ["asleep", "see", "touch \u03C6-pane"][next] + ")", layerColor);
+              renderAll();
+              syncOutToGaiaOne();
+            };
+            discsEl.appendChild(el);
+          }
+          let st = state.organState[o.id] || 0;
+          el.className = "ng-bubble" + (st === 1 ? " see" : st === 2 ? " touch" : "");
+          el.style.setProperty("--lc", layerColor);
+          el.style.setProperty("--x", (x / 10).toFixed(2) + "%");
+          el.style.setProperty("--y", (y / 10).toFixed(2) + "%");
+          el.style.setProperty("--d", "7.2%");
+          el.title = o.layer + " \xB7 " + o.face + " \xB7 " + o.label + " [" + o.hook + "] \u2014 " + o.say;
+          if (st > 0 && !el.querySelector("iframe")) {
+            el.innerHTML = '<iframe src="' + resolveOrganUrl(o.url) + '" loading="lazy" title="' + o.label + '"></iframe>';
+          } else if (st === 0 && el.querySelector("iframe")) {
+            el.innerHTML = "";
+          }
+          if (st === 0) {
+            el.innerHTML = '<span class="hk-tag">' + o.hook + "</span><span>" + o.label + "</span>";
+          }
+        });
+      });
+      let rowsHtml = [];
+      ordered.forEach(function(L) {
+        ["cis", "trans"].forEach(function(face) {
+          let actualFace = state.klein ? face === "cis" ? "trans" : "cis" : face;
+          let organsHere = ORGANS.filter(function(o) {
+            return o.layer === L.id && o.face === actualFace;
+          });
+          let chips = organsHere.map(function(o) {
+            let st = state.organState[o.id] || 0;
+            return '<button type="button" class="ng-organ-chip' + (st > 0 ? " awake" : "") + '" style="--lc:' + L.color + '" data-oid="' + o.id + '" title="' + o.say + '"><span style="opacity:.7">' + o.hook + "</span> " + o.label + (st === 2 ? " \u25C9" : st === 1 ? " \u25CB" : "") + "</button>";
+          }).join("");
+          rowsHtml.push(
+            '<div class="ng-face-card ' + actualFace + '" style="--lc:' + L.color + '"><div class="ng-face-head"><span>' + L.id + "</span><span>" + actualFace + (actualFace === "cis" ? " \xB7 in" : " \xB7 out") + "</span></div><div>" + chips + "</div></div>"
+          );
+        });
+      });
+      boardEl.innerHTML = rowsHtml.join("");
+      boardEl.querySelectorAll(".ng-organ-chip").forEach(function(btn) {
+        btn.onclick = function() {
+          let oid = btn.getAttribute("data-oid");
+          let o = ORGANS.find(function(x) {
+            return x.id === oid;
+          });
+          if (o) pullHook("???", o.id);
+        };
+      });
+      let statusEl = byId("ng-corona-status");
+      if (statusEl) {
+        let awakeCnt = ORGANS.filter(function(o) {
+          return state.organState[o.id] > 0;
+        }).length;
+        statusEl.textContent = awakeCnt + "/" + ORGANS.length + " bubbles awake \xB7 " + (state.klein ? "INVERTED (trans\u2194cis)" : "UPRIGHT (cis\u2194trans)") + " \xB7 crons [" + state.activeCronRings.join(",") + "]";
+      }
+    }
+    function renderCronDrawer() {
+      let meta = byId("ng-cron-meta");
+      if (meta) {
+        meta.textContent = "base-12 " + state.sexagesimal + " \xB7 \u03C6 " + state.goldenPhase + " \xB7 beats " + state.beats + " \xB7 breaths " + state.breaths + " (" + state.bpm + " bpm)";
+      }
+      let list = byId("ng-cron-list");
+      if (list) {
+        list.innerHTML = CRON_RING_DEFS.map(function(cr) {
+          let lit = state.activeCronRings.indexOf(cr.ring) >= 0;
+          return '<button type="button" class="ng-cron-pill' + (lit ? " lit" : "") + '" style="--cc:' + cr.color + '" data-cring="' + cr.ring + '"><span>' + (lit ? "\u25C9" : "\u25CB") + "</span><span>R" + cr.ring + " " + cr.label + " (" + cr.period + ")</span></button>";
+        }).join("");
+        list.querySelectorAll(".ng-cron-pill").forEach(function(b) {
+          b.onclick = function() {
+            let r = +b.getAttribute("data-cring");
+            let idx = state.activeCronRings.indexOf(r);
+            if (idx >= 0) state.activeCronRings.splice(idx, 1);
+            else state.activeCronRings.push(r);
+            renderAll();
+            syncOutToGaiaOne({ mark: "O", target: "cron-" + r, layer: "metabolism", mode: "toggle", ts: Date.now() });
+          };
+        });
+      }
+      let bStrip = byId("ng-drawer-bubbles");
+      if (bStrip) {
+        bStrip.innerHTML = ORGANS.slice(0, 12).map(function(o) {
+          let col = (LAYER_META.find(function(l) {
+            return l.id === o.layer;
+          }) || {}).color || "#5aad72";
+          let awake = state.organState[o.id] > 0;
+          return '<button type="button" class="ng-mini-bubble' + (awake ? " awake" : "") + '" style="--lc:' + col + '" data-oid="' + o.id + '" title="' + o.layer + " \xB7 " + o.say + '"><span style="font-size:7px;color:#fff">' + o.hook + "</span><span>" + o.label.slice(0, 7) + "</span></button>";
+        }).join("");
+        bStrip.querySelectorAll(".ng-mini-bubble").forEach(function(b) {
+          b.onclick = function() {
+            pullHook("???", b.getAttribute("data-oid"));
+          };
+        });
+      }
+    }
+    function renderPhiPane() {
+      let pane = byId("ng-phi-pane");
+      let frame = byId("ng-phi-frame");
+      if (!pane || !frame) return;
+      let front = ORGANS.find(function(o) {
+        return state.organState[o.id] === 2;
+      });
+      if (!front) {
+        pane.classList.remove("open");
+        return;
+      }
+      let url = resolveOrganUrl(front.url);
+      byId("ng-phi-title").textContent = "\u03C6 38.2% \xB7 " + front.layer + " \xB7 " + front.face + " \xB7 " + front.label + " [" + front.hook + "]";
+      byId("ng-phi-ext").href = url;
+      if (frame.getAttribute("data-loaded") !== url) {
+        frame.src = url;
+        frame.setAttribute("data-loaded", url);
+      }
+      pane.classList.add("open");
+    }
+    function renderAll() {
+      renderCoronaAndBoard();
+      renderCronDrawer();
+      renderPhiPane();
+    }
+    function bindExistingDomHooks() {
+      let buttons = document.querySelectorAll(".ring-btn, [data-hook]");
+      buttons.forEach(function(btn) {
+        if (btn._ngBound) return;
+        btn._ngBound = true;
+        let iconEl = btn.querySelector(".icon");
+        let lblEl = btn.querySelector(".lbl");
+        let explicitHook = btn.getAttribute("data-hook");
+        let rawIcon = iconEl ? iconEl.textContent.trim() : "";
+        let lbl = lblEl ? lblEl.textContent.trim().toLowerCase() : "";
+        let hookMark = explicitHook || null;
+        if (!hookMark) {
+          if (/^\?{1,3}$/.test(rawIcon)) hookMark = rawIcon;
+          else if (rawIcon === "\u25CB" || rawIcon === "\u25C9" || rawIcon === "\u25EF" || rawIcon === "O") hookMark = "O";
+          else if (btn.getAttribute("data-dim") === "1d") hookMark = "?";
+          else if (btn.getAttribute("data-dim") === "2d") hookMark = "??";
+          else if (btn.getAttribute("data-dim") === "3d") hookMark = "???";
+        }
+        if (!hookMark) return;
+        btn.setAttribute("data-hook", hookMark);
+        let targetMap = {
+          speed: "polaris",
+          sort: "klein",
+          neutron: "hub",
+          pipeline: "hub",
+          membrane: "signal",
+          humans: "chipmunk",
+          braids: "crons",
+          trace: "signal",
+          energy: "hotp",
+          eyes: "windows",
+          above: "outer",
+          green: "irreducible",
+          "you are here": "terra"
+        };
+        let target = btn.getAttribute("data-hook-target") || targetMap[lbl] || "chipmunk";
+        btn.addEventListener("click", function() {
+          pullHook(hookMark, target, { buttonEl: btn });
+        });
+      });
+    }
+    function init() {
+      ensureGlobalChrome();
+      buildHudLayersSection();
+      bindExistingDomHooks();
+      renderAll();
+      pollOrganism();
+      setInterval(pollOrganism, 15e3);
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+          let anyFront = false;
+          ORGANS.forEach(function(o) {
+            if (state.organState[o.id] === 2) {
+              state.organState[o.id] = 1;
+              anyFront = true;
+            }
+          });
+          if (anyFront || state.circleDrawerOpen) {
+            state.circleDrawerOpen = false;
+            let dr = byId("ng-circle-drawer");
+            if (dr) dr.classList.remove("open");
+            renderAll();
+            syncOutToGaiaOne();
+          }
+        }
+      });
+      if (global.gaiaOne && global.gaiaOne.on) {
+        global.gaiaOne.on(function(st, changed, wasHeard) {
+          if (!wasHeard) return;
+          if (changed.klein) state.klein = !!st.klein;
+          if (changed.woken && Array.isArray(st.woken)) {
+            ORGANS.forEach(function(o) {
+              state.organState[o.id] = st.woken.indexOf(o.id) >= 0 ? 1 : 0;
+            });
+          }
+          if (changed.front) {
+            if (st.front && state.organState[st.front] != null) state.organState[st.front] = 2;
+          }
+          if (changed.crons && Array.isArray(st.crons)) {
+            state.activeCronRings = st.crons.map(Number).filter(function(n) {
+              return !isNaN(n);
+            });
+          }
+          renderAll();
+        });
+      }
+    }
+    global.NestGateHooks = {
+      LAYERS: LAYER_META,
+      ORGANS,
+      CRON_RINGS: CRON_RING_DEFS,
+      pull: pullHook,
+      state: function() {
+        return state;
+      },
+      render: renderAll
+    };
+    boot = init;
+  })(window);
+  var api = {
+    v: 2,
+    rna: true,
+    boot: () => boot(),
+    stack: STACK_LAW,
+    legacyGlobal: "NestGateHooks"
+  };
+  register("nestgate-body-organs", api);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => boot());
+  else boot();
+})();

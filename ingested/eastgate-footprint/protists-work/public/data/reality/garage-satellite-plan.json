@@ -1,0 +1,81 @@
+{
+  "ts": "2026-12-01T14:30:00Z",
+  "status": "WIRING · Kevin moved milkGate into garage · midbrain plant live path described",
+  "site": {
+    "place": "garage · GREEN · MIDBRAIN",
+    "lat": 42.6886522,
+    "lon": -84.5433364,
+    "osm_way": 737634272,
+    "role_now": "MIDBRAIN between FOREBRAIN (LAN1) and HINDBRAIN (LAN2)",
+    "role_next": "SETI@home on milkGate RISC-V · WiFi/LTE beacon",
+    "role_eventually": "GPS / satellite sense + geo-orbit optical eye"
+  },
+  "brain_renumber": {
+    "forebrain": "LAN1 · House 1 · Tik / eastGate / northGate / Flint2",
+    "midbrain": "GARAGE · Flint7 + milkGate",
+    "hindbrain": "LAN2 · Omada / House 2"
+  },
+  "plant_live_path": {
+    "wire": "Tik → fiber/RJ45 → Flint7 → RJ45 → milkGate → fiber → Omada (LAN2)",
+    "radio_compare": "ATT1 → flint → flint → flint → ATT2 (air hops vs mixed copper+fiber spine)",
+    "flint2": "LIVE on LAN1 and LAN2 fog simultaneously"
+  },
+  "moves": [
+    {
+      "node": "milkGate",
+      "ip": "192.168.4.160",
+      "hw": "Milk-V Jupiter 2 RISC-V · SpacemiT K3 · 60 TOPS · 10GbE SFP+",
+      "from": "prior seat",
+      "to": "garage MIDBRAIN",
+      "why": "RISC-V soma on spine coil · SETI@home start · GPS/sat eventual",
+      "status_2026_12_01": "MOVED into garage · ICMP DOWN from eastGate until plant finishes"
+    },
+    {
+      "node": "flint7",
+      "mac": "94:83:C4:ED:06:BC",
+      "to": "garage · between Tik and milkGate",
+      "why": "RJ45 fan-in from Tik fiber plant"
+    }
+  ],
+  "copper_fiber_plant": {
+    "fore_to_mid": "MikroTik ↔ fiber/RJ45 ↔ Flint7 ↔ RJ45 ↔ milkGate",
+    "mid_to_hind": "milkGate ↔ fiber ↔ Omada/JetStream (.111)",
+    "note": "Spine is MIXED media now — compare RTT vs radio fog jumps"
+  },
+  "slate7_beacon": {
+    "model": "GL.iNet Slate 7 (GL-BE3600)",
+    "wiring": "optional into garage switch — repeater / USB modem failover",
+    "can": {
+      "wifi": "YES · dual-band Wi-Fi 7",
+      "ethernet": "YES · dual 2.5GbE",
+      "lte_5g": "YES via USB",
+      "bluetooth": "NO"
+    }
+  },
+  "eventually": {
+    "seti_at_home": {
+      "node": "milkGate",
+      "idea": "RISC-V midbrain starts SETI@home — sky search compute on garage soma"
+    },
+    "gps_satellite_relay": {
+      "idea": "garage roof GNSS → NMEA/PPS into milkGate → LAN time + position",
+      "why_garage": "clearer sky · less house RF · GREEN midbrain"
+    },
+    "telescope_geo_orbit": {
+      "idea": "optical tube on garage → LEO/GEO plates · milkGate AI plate-solve"
+    }
+  },
+  "day_checklist": [
+    "Confirm Tik → Flint7 link lights",
+    "Confirm Flint7 → milkGate RJ45",
+    "Confirm milkGate → Omada fiber · ping .111 from eastGate",
+    "Static/DHCP milkGate still .160 on flat subnet",
+    "Sample radio ATT1↔flint hops vs wire RTT through midbrain",
+    "FootPrint Places: FORE / MID / HIND bookmarks",
+    "When milkGate answers — seed SETI@home + chrony GPS path"
+  ],
+  "cad": {
+    "private_plates": ["brain-triad-lan.geojson", "house-inner-tri.geojson", "lan-wire-radio-cad.geojson"],
+    "upper_look_down": "upper-triad-cloud.json · hud.primals.eco"
+  }
+}
