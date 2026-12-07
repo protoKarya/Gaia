@@ -273,3 +273,7 @@ depot/ecoprimal-nucleus/windows-x86_64/gaia-hud
 /gates/biomegate/**
 ingested/eastgate-footprint/protists-work/public/data/reality/*.geojson
 ingested/eastgate-footprint/github-tip/public/data/reality/*.geojson
+
+ingested/eastgate-footprint/**/crs309-spine-wan-redox.json
+ingested/eastgate-footprint/**/northgate-rustdesk-invite.json
+ingested/eastgate-footprint/**/relay-dns-public-mismatch.json
