@@ -267,7 +267,9 @@ depot/ecoprimal-nucleus/windows-x86_64/gaia-hud
 
 
 # redox keep-push 2026-12-07 — ingest islands + FootPrint geojson twins (SoT = data/reality)
-ingested/blisspixel/
-gates/biomegate/
+/ingested/blisspixel/
+/ingested/blisspixel/**
+/gates/biomegate/
+/gates/biomegate/**
 ingested/eastgate-footprint/protists-work/public/data/reality/*.geojson
 ingested/eastgate-footprint/github-tip/public/data/reality/*.geojson
