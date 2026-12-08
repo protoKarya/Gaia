@@ -28,5 +28,14 @@
     "when": "2026-11-17T12:00:00-05:00"
   },
   "wan_status": "24/24 routes LIVE",
-  "wan_confirmed": "2026-11-17T08:35:00Z"
+  "wan_confirmed": "2026-11-17T08:35:00Z",
+  "lan_geometry": {
+    "law": "flat plane folded over Klein face \u2192 pyramid",
+    "plane": "192.168.4.0/22",
+    "apex": "192.168.4.248",
+    "northGate": "192.168.4.106",
+    "plate": "/data/lan-klein-pyramid.json",
+    "arp_solve": "/data/flat-lan-arp-solve.json",
+    "as_of": "2026-12-08T14:32:56Z"
+  }
 }
