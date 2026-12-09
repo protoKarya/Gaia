@@ -10,13 +10,18 @@
 
 ### Gallery remake smoke
 - Source: `paintings/124-gallery-engagement-engine.jpg`
-- Path: Comfy upload → I2I (`i2i-realisticvision-512.json`) → output
-- Elapsed: **~22.3s** · 1280×720
-- Evidence: `gaia/sovereign-local/results/gallery-remake-007.json`
-- Deposit: `paintings/remakes/124-gallery-engagement-engine.remake-007.png`
-- Script: `gaia/sovereign-local/scripts/gallery-remake-smoke-007.py`
+- Path: Comfy upload → I2I → output
+- Evidence: `results/gallery-remake-007.json`
+- Deposit: `paintings/remakes/124-…remake-007.png`
 
-**Not yet:** HUD/WAN absorb of remakes · batch remake of 336 · video ladder
+### Batch 124–127 (EXECUTED)
+- Script: `scripts/gallery-remake-batch-007.py`
+- Evidence: `results/gallery-remake-batch-007.json` · **4/4 OK**
+- Deposits: `paintings/remakes/124…127-*.remake-007.png`
+- Synced to eastGate `/opt/Gaia/paintings/remakes/`
+- Serve: **`http://192.168.4.248:8443/paintings/remakes/…` = 200** · `:8080` still 404 (different root)
+
+**Not yet:** full 336 batch · WAN CF cache of new remakes · WebUI↔Comfy · video ladder
 
 ### primal.eco
 - DNS → Cloudflare (A + AAAA)

@@ -1,0 +1,56 @@
+{
+  "stamp": "gallery-remake-batch-007",
+  "when": "2026-12-09T00:59:40Z",
+  "ok": true,
+  "count": 4,
+  "ok_count": 4,
+  "comfy_devices": [
+    {
+      "name": "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+      "vram_total": 34162343936
+    }
+  ],
+  "items": [
+    {
+      "source": "paintings/124-gallery-engagement-engine.jpg",
+      "uploaded": "124-gallery-engagement-engine.jpg",
+      "prompt_id": "42ead03b-9bdc-403f-a6b5-e7d4145142cd",
+      "elapsed_s": 1.03,
+      "ok": true,
+      "comfy_output": "gaia_gallery_124-gallery-engagement-engine_007_00001_.png",
+      "deposit": "paintings/remakes/124-gallery-engagement-engine.remake-007.png",
+      "bytes": 1405636
+    },
+    {
+      "source": "paintings/125-gallery-pisort-reality.jpg",
+      "uploaded": "125-gallery-pisort-reality.jpg",
+      "prompt_id": "085889ea-a34a-4031-8cf2-602601a172f6",
+      "elapsed_s": 2.02,
+      "ok": true,
+      "comfy_output": "gaia_gallery_125-gallery-pisort-reality_007_00001_.png",
+      "deposit": "paintings/remakes/125-gallery-pisort-reality.remake-007.png",
+      "bytes": 1531205
+    },
+    {
+      "source": "paintings/126-gallery-background-painter.jpg",
+      "uploaded": "126-gallery-background-painter.jpg",
+      "prompt_id": "b968391f-7789-473f-8a1b-62d0a1bdbd0f",
+      "elapsed_s": 2.03,
+      "ok": true,
+      "comfy_output": "gaia_gallery_126-gallery-background-painter_007_00001_.png",
+      "deposit": "paintings/remakes/126-gallery-background-painter.remake-007.png",
+      "bytes": 1849144
+    },
+    {
+      "source": "paintings/127-gallery-touch-splatter.jpg",
+      "uploaded": "127-gallery-touch-splatter.jpg",
+      "prompt_id": "fd8a39ab-98b6-4b40-bca0-b8ea907f540a",
+      "elapsed_s": 2.06,
+      "ok": true,
+      "comfy_output": "gaia_gallery_127-gallery-touch-splatter_007_00001_.png",
+      "deposit": "paintings/remakes/127-gallery-touch-splatter.remake-007.png",
+      "bytes": 2112257
+    }
+  ],
+  "note": "Batch I2I remakes 124-127 deposited under paintings/remakes/"
+}
