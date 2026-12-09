@@ -1,0 +1,41 @@
+{
+    "ts":  "2026-12-08T08:10:00-05:00",
+    "wave":  "mesh-flat-redox-tighten",
+    "drives":  {
+                   "C":  "machine",
+                   "M":  "kevin",
+                   "N":  "nest"
+               },
+    "gates":  {
+                  "eastGate":  {
+                                   "ip":  "192.168.4.248",
+                                   "role":  "BRAIN",
+                                   "old":  "192.168.4.244 DEAD"
+                               },
+                  "biomeGate":  {
+                                    "ip":  "192.168.4.114",
+                                    "role":  "LAN_BACKEND"
+                                },
+                  "polaris":  {
+                                  "ip":  "192.168.4.106",
+                                  "role":  "DESK_PILOT",
+                                  "models":  "N:\\ollama\\models"
+                              }
+              },
+    "ai_routing":  {
+                       "pilot":  "Polaris :11434",
+                       "gaming_plus_ai":  "biomeGate :11434",
+                       "production_web":  "biomeGate",
+                       "promote":  "Polaris -\u003e biomeGate"
+                   },
+    "stack":  {
+                  "bricks":  "Rust primals",
+                  "interphase":  "LARVAL local+Willis",
+                  "proxy":  "dromedary"
+              },
+    "heart_pull":  {
+                       "note":  "/data/now.json is 404 — canonical is /now.json",
+                       "pulse":  "http://192.168.4.248:8443/pulse",
+                       "now_json":  "http://192.168.4.248:8080/now.json"
+                   }
+}

@@ -277,3 +277,13 @@ ingested/eastgate-footprint/github-tip/public/data/reality/*.geojson
 ingested/eastgate-footprint/**/crs309-spine-wan-redox.json
 ingested/eastgate-footprint/**/northgate-rustdesk-invite.json
 ingested/eastgate-footprint/**/relay-dns-public-mismatch.json
+
+# SNN heavy weights / connectomes — keep on nest disk, not GitHub
+ingested/snn/heavy/
+ingested/snn/hf/**/ckpt/
+ingested/snn/hf/**/fly-brain/data/
+ingested/snn/hf/FlyDrone-ESN/src/W_drone_components.pkl
+ingested/snn/animat-steve/
+ingested/snn/richer-topology-esn-drones/
+ingested/snn/snn-energy-bench/
+unsloth_compiled_cache/

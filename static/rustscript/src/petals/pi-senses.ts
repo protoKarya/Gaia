@@ -120,8 +120,35 @@ export function mount(host: HTMLElement | null): Result<void, PiErr> {
   return Ok(undefined);
 }
 
-const api = { mount, legacyGlobal: "GaiaPiSenses", v: 3, rna: true };
+function ensurePiHost(): HTMLElement | null {
+  let el = document.getElementById("ng-pi-globe");
+  if (el) return el;
+  const fold = document.getElementById("hud-body-klein");
+  const parent = fold || document.getElementById("hud-stage") || document.querySelector("main.sn-wrap");
+  if (!parent) return null;
+  el = document.createElement("div");
+  el.id = "ng-pi-globe";
+  el.dataset.mount = "pi-senses";
+  el.style.cssText = "pointer-events:auto;position:relative;z-index:43";
+  parent.insertBefore(el, parent.firstChild);
+  return el;
+}
+
+function boot(): void {
+  if (document.documentElement.dataset.piSensesBound === "1") {
+    const host = ensurePiHost();
+    if (host) mount(host);
+    return;
+  }
+  document.documentElement.dataset.piSensesBound = "1";
+  const host = ensurePiHost();
+  if (host) mount(host);
+}
+
+const api = { mount, boot, ensurePiHost, legacyGlobal: "GaiaPiSenses", v: 4, rna: true };
 register("pi-senses", api);
 const w = window as unknown as Record<string, unknown>;
 w.GaiaPiSenses = api;
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => boot());
+else boot();
 export { api as piSenses };

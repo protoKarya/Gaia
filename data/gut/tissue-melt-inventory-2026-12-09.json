@@ -1,0 +1,93 @@
+{
+  "host": "http://127.0.0.1:11434",
+  "tissue_count": 0,
+  "tissue": [],
+  "open_sample": [
+    {
+      "name": "deepseek-coder-v2:16b",
+      "size_gb": 8.91,
+      "digest": "63fb193b3a9b4322"
+    },
+    {
+      "name": "gemma3:12b",
+      "size_gb": 8.16,
+      "digest": "b92b218582c521ba"
+    },
+    {
+      "name": "hermes4:14b",
+      "size_gb": 9.0,
+      "digest": "ce5cb56a789801c7"
+    },
+    {
+      "name": "hf.co/ArliAI/Mistral-Nemo-12B-ArliAI-RPMax-v1.1-GGUF:Q4_K_M",
+      "size_gb": 7.48,
+      "digest": "2d6c578b75a6b0da"
+    },
+    {
+      "name": "hf.co/bartowski/NousResearch_Hermes-4-14B-GGUF:Q4_K_M",
+      "size_gb": 9.0,
+      "digest": "ce5cb56a789801c7"
+    },
+    {
+      "name": "kitchen-tinyllama:q4km",
+      "size_gb": 0.67,
+      "digest": "ffdacee02f7bb3b7"
+    },
+    {
+      "name": "llama3.2:3b",
+      "size_gb": 2.02,
+      "digest": "a80c4f17acd55265"
+    },
+    {
+      "name": "phi4:latest",
+      "size_gb": 9.05,
+      "digest": "ac896e5b8b34a1f4"
+    },
+    {
+      "name": "qwen2.5-coder:14b",
+      "size_gb": 8.99,
+      "digest": "9ec8897f747e246e"
+    },
+    {
+      "name": "qwen2.5-coder:32b",
+      "size_gb": 19.85,
+      "digest": "b92d6a0bd47ee791"
+    },
+    {
+      "name": "qwen3-vl:4b",
+      "size_gb": 3.34,
+      "digest": "a1b29c246319cdcb"
+    },
+    {
+      "name": "qwen3-vl:8b",
+      "size_gb": 6.19,
+      "digest": "9cf69da2b16d097f"
+    },
+    {
+      "name": "qwen3.6:35b-a3b",
+      "size_gb": 22.62,
+      "digest": "a7eb95c53bcf96b4"
+    },
+    {
+      "name": "qwen3.8:27b",
+      "size_gb": 17.74,
+      "digest": "b45285c1cc1fafaf"
+    },
+    {
+      "name": "qwen3:14b",
+      "size_gb": 9.28,
+      "digest": "bdbd181c33f2ed1b"
+    },
+    {
+      "name": "qwen3:8b",
+      "size_gb": 5.23,
+      "digest": "b3d9ba7c899cfd11"
+    },
+    {
+      "name": "qwen4:35b-a3b",
+      "size_gb": 36.98,
+      "digest": "2590105c1e3ff8b0"
+    }
+  ],
+  "open_count_sample": 17
+}

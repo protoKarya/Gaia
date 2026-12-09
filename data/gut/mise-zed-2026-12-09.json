@@ -1,0 +1,16 @@
+{
+    "organ":  "mise-zed",
+    "ts":  "2026-12-09T11:10:06.0100567-05:00",
+    "zed":  "C:\\Users\\mokke\\AppData\\Local\\Programs\\Zed\\Zed.exe",
+    "version":  "1.31.0",
+    "settings":  "C:\\Users\\mokke\\AppData\\Roaming\\Zed\\settings.json",
+    "tip":  "hermes4:14b",
+    "act":  "qwen3.6:35b-a3b",
+    "mouths":  [
+                   "http://127.0.0.1:7780/v1/models=200",
+                   "http://127.0.0.1:11434/api/tags=200"
+               ],
+    "shim":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\gaia-zed.cmd",
+    "root":  "N:\\Gaia",
+    "law":  "open-only Â· hermes4:14b default Â· ATOMIC + Polaris Â· nest N:\\Gaia"
+}

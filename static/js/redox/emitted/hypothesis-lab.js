@@ -63,7 +63,7 @@
       el.innerHTML = `<div class="sn-box" style="border-color:#d4a574">
       <h3><span>H\u2081 LAB \xB7 LOSSY \u27C2 WRITTEN = i</span>
         <a class="grx-vbtn" href="https://sporeprint.primals.eco/cogen/LOSSY_IS_CREATIVE" target="_blank" rel="noopener">coGen #12 \u2197</a>
-        <a class="grx-vbtn" href="https://sporeprint.primals.eco/cogen/EPITOPE_SORT_COMPRESSION" target="_blank" rel="noopener">#14 \u2197</a>
+        <a class="grx-vbtn" href="https://protokarya.github.io/sporePrint/cogen/epitope-sort-compression/" target="_blank" rel="noopener">#14 \u2197</a>
         <span class="sn-pill">${d.verdict || ""} \xB7 ${d.pass || 0}/${d.n || 0}</span></h3>
       <p class="sn-kv">${d.sort || ""} \xB7 ${d.law || ""}</p>
       <p class="sn-kv"><b>H\u2080</b> ${d.h0 || ""} \xB7 <b>H\u2081</b> ${d.h1 || ""}</p>

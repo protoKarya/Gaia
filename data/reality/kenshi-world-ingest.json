@@ -1,0 +1,22 @@
+{
+  "ts": "2026-12-09T17:56:04.765705+00:00",
+  "feature_count": 107,
+  "life_count": 73,
+  "towns": 20,
+  "sky_moons": 5,
+  "moon": "ganymede",
+  "parent": "jupiter",
+  "seat": [
+    180.0,
+    30.0
+  ],
+  "day_face": [
+    171.0,
+    25.5,
+    179.5,
+    34.5
+  ],
+  "biomemap_cached": true,
+  "out": "N:\\Gaia\\data\\reality\\kenshi-world.geojson",
+  "life": "N:\\Gaia\\data\\reality\\kenshi-life.geojson"
+}

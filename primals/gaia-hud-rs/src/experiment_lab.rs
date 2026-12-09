@@ -94,7 +94,7 @@ pub fn post_run(repo: &Path, body: &str) -> String {
     }
 }
 
-/// Difference-first live face — humans choose more when they see the spread.
+/// Difference-first live face — preprint GPS dwells here · humans choose more when they see the spread.
 pub fn page(repo: &Path) -> String {
     let cat = catalog(repo);
     let n_labs = cat.matches("\"id\":").count().max(cat.matches("\"slug\":").count());
@@ -102,14 +102,19 @@ pub fn page(repo: &Path) -> String {
     let n_runs = f64_field(&runs, "n").unwrap_or(0.0) as u64;
     format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
-<title>Live experiments · see the difference · choose more</title>\
-<link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp3'>\
-<link rel='stylesheet' href='/static/css/experiments-desk.css?v=3'></head>\
-<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='experiments'>\
+<title>Live experiments · GPS preprint · see the difference</title>\
+<link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp4'>\
+<link rel='stylesheet' href='/static/css/experiments-desk.css?v=4'></head>\
+<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='experiments' data-preprint='gps-zenodo'>\
 <div class='exp-shell'>\
-<p class='exp-kicker'>MESH · HEART biomeGate · SHALLOW Willis</p>\
+<p class='exp-kicker'>MESH · HEART biomeGate · SHALLOW Willis · PREPRINT LIVE</p>\
 <h1>Live experiments</h1>\
-<p class='exp-lead'>Base RNG runs are already poured so you can <b>see the difference</b>. Open a lab, change a knob, come back — your interaction becomes another row. Differences are why you choose again.</p>\
+<p class='exp-lead'>tideGlass One Health + GPS Zenodo <a href='https://doi.org/10.5281/zenodo.17653393'>10.5281/zenodo.17653393</a> — human·dog·cat then the kingdom. Every cell/skin pick is a run.</p>\
+<div id='tideglass-kingdom' data-petal='tideglass-kingdom'></div>\
+<div id='tideglass-redox' data-petal='tideglass-redox'></div>\
+<div id='tideglass-gis' data-petal='tideglass-gis'></div>\
+<div id='null-center-walk' data-petal='null-center-walk'></div>\
+<div id='gps-preprint-lab' data-petal='gps-preprint-lab'></div>\
 <p id='exp-meta' class='muted'>{n_labs} labs · {n_runs}+ runs</p>\
 <p id='exp-status' class='muted'>loading…</p>\
 <div class='exp-grid'>\
@@ -123,7 +128,42 @@ pub fn page(repo: &Path) -> String {
 </section></div></div>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
 <script src='/static/js/redox/emitted/experiment-run-bridge.js?v=4'></script>\
-<script src='/static/js/redox/emitted/experiments-desk.js?v=4'></script>\
+<script src='/static/js/redox/emitted/tideglass-kingdom.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=1'></script>\
+<script src='/static/js/redox/emitted/tideglass-gis.js?v=2'></script>\
+<script src='/static/js/redox/emitted/null-center-walk.js?v=1'></script>\
+<script src='/static/js/redox/emitted/gps-preprint-lab.js?v=2'></script>\
+<script src='/static/js/redox/emitted/experiments-desk.js?v=6'></script>\
 </body></html>"
     )
+}
+
+/// Dedicated GPS / tideGlass face — preprint + One Health kingdom cell/skin surface.
+pub fn gps_page(_repo: &Path) -> String {
+    "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<title>tideGlass · One Health · GPS living experiments</title>\
+<meta name='description' content='tideGlass One Health experiment surface — human dog cat then animal kingdom cell/skin types. GPS Zenodo 10.5281/zenodo.17653393'>\
+<link rel='canonical' href='https://hud.primals.eco/gps'>\
+<link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp5'>\
+<link rel='stylesheet' href='/static/css/experiments-desk.css?v=5'></head>\
+<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='tideglass' data-preprint='gps-zenodo' data-kingdom='1'>\
+<div class='exp-shell'>\
+<p class='exp-kicker'>TIDEGLASS · ONE HEALTH · GPS · ADDRC · GONZALES</p>\
+<h1>tideGlass living experiments</h1>\
+<p class='exp-lead'>Full surface: <b>human · dog · cat</b> first, then the animal kingdom. <b>GPS</b> = gene-sign · <b>GIS</b> = science footprint of skin·cells·species — explore + listen.</p>\
+<div id='tideglass-kingdom' data-petal='tideglass-kingdom'></div>\
+<div id='tideglass-redox' data-petal='tideglass-redox'></div>\
+<div id='tideglass-gis' data-petal='tideglass-gis'></div>\
+<div id='null-center-walk' data-petal='null-center-walk'></div>\
+<div id='gps-preprint-lab' data-petal='gps-preprint-lab'></div>\
+<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='#tideglass-gis'>science footprint</a> · <a href='https://kevin.primals.eco/'><b>I AM MY OWN NULL CENTER</b></a> · <a href='https://sporeprint.primals.eco/science/'>sporePrint science</a> · <a href='https://cogen.primals.eco/'>coGen</a> · <a href='https://hud.primals.eco/webb'>self walk</a></p>\
+</div>\
+<script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=4'></script>\
+<script src='/static/js/redox/emitted/tideglass-kingdom.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=1'></script>\
+<script src='/static/js/redox/emitted/tideglass-gis.js?v=2'></script>\
+<script src='/static/js/redox/emitted/null-center-walk.js?v=1'></script>\
+<script src='/static/js/redox/emitted/gps-preprint-lab.js?v=2'></script>\
+</body></html>".into()
 }

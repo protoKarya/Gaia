@@ -1,0 +1,22 @@
+---
+description: Drive law — C=machine, M=Kevin user, N=Gaia nest
+alwaysApply: true
+---
+
+# Drive law (Polaris desk)
+
+| Drive | Owner | Use |
+|---|---|---|
+| **C:** | The computer (OS) | Windows, apps, small caches only — do not dump models/weights here |
+| **M:** | Kevin (human user) | Kevin’s personal storage — agents do not treat as nest |
+| **N:** | **Gaia nest** | Organism repo, Ollama models, shared AI weights, gut stamps, sovereign-local |
+
+## AI paths on nest
+
+- Ollama: `OLLAMA_MODELS=N:\ollama\models` · boot via `gaia/sovereign-local/scripts/ollama-nest-serve.cmd`
+- Gaia tree: `N:\Gaia`
+- Prefer new model / Comfy weight installs under `N:\` (not `C:\Users\...\AppData` long-term)
+
+## Routing reminder
+
+Local pilot on Polaris (N: models) → promote to biomeGate LAN backend → gaming offload uses biomeGate.

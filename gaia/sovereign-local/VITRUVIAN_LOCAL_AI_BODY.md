@@ -37,9 +37,15 @@ This sheet maps **Hermes (both)** · **Unsloth** · **Ollama/Comfy/OpenClaw** on
                                  │
                     MEDIA HAND (Comfy nest)
               Sulphur · LTX · SDXL · Banana*=weather API
+
+              NODE ATOMICS (Polaris tcp_only · 2026-12-09)
+         toadStool :7792 · barraCuda :7793 · coralReef :7794
+         = Rust backend for local COMPUTE (not LLM tongue / not Comfy)
 ```
 
-\*Banana Partner = **outer weather** through SKIN — not a local organ. Prompts leave the tube.
+\*Banana Partner = **outer weather** through SKIN — not a local organ. Prompts leave the tube.  
+Node inject: `scripts/gaian/inject-node-atomic-polaris.ps1` · stamp `data/gut/node-atomic-polaris.json`.  
+Shader audit: `wateringHole/handoffs/HANDOFF_BARRACUDA_NODE_ATOMIC_AI_BACKEND_013.md` — ~861 WGSL; attention/RoPE/flash present; **do not** replace Ollama/Comfy.
 
 ---
 

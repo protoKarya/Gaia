@@ -1,0 +1,5 @@
+stamp: fleet-lan-deny-eastgate-004
+from: eastGate 192.168.4.248
+to: http://192.168.4.106:11435/api/tags
+result: curl_http=000 Connection timed out after 3005 milliseconds
+verdict: CONNECTION_DENIED_OK (separate gate, not self-LAN probe)

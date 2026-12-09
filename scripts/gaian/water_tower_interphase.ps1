@@ -34,7 +34,7 @@ if ($Stop) {
     if ($old) { Stop-Process -Id ([int]$old) -Force -EA SilentlyContinue }
     Remove-Item $pidFile -Force -EA SilentlyContinue
   }
-  Write-Host 'tower interphase stop note: biomeOS may respawn songbird — re-run without -Stop to re-wire'
+  Write-Host 'tower interphase stop note: biomeOS may respawn songbird - re-run without -Stop to re-wire'
   exit 0
 }
 
@@ -76,11 +76,11 @@ for ($i = 0; $i -lt 25; $i++) {
   } catch { }
 }
 if (-not $ok) {
-  Write-Host 'WARN: drawbridge /v1/models not 200 yet — see data/gut/water-tower-interphase.log'
+  Write-Host 'WARN: drawbridge /v1/models not 200 yet - see data/gut/water-tower-interphase.log'
   if (Test-Path $log) { Get-Content $log -Tail 20 }
   if (Test-Path "$log.err") { Get-Content "$log.err" -Tail 20 }
 } else {
-  Write-Host 'PHASE A OK: ATOMIC drawbridge http://127.0.0.1:7780/v1 → fleet'
+  Write-Host 'PHASE A OK: ATOMIC drawbridge http://127.0.0.1:7780/v1 -> fleet'
   $atomicTip = Join-Path $Repo 'runtime\gaia-tower-atomic.txt'
   Set-Content $atomicTip 'http://127.0.0.1:7780/v1' -Encoding utf8
   Write-Host "ATOMIC tip file: $atomicTip"
@@ -120,12 +120,12 @@ if ($wantFerry) {
     Set-Content $tip $base -Encoding utf8
     $env:GAIA_OPENAI_BASE = $base
     python (Join-Path $Repo 'scripts\gaian\gaian_cursor_wire_db.py')
-    Write-Host "PHASE B FERRY OK: $base (loca→:7780) — ephemeral · not ATOMIC identity"
+    Write-Host "PHASE B FERRY OK: $base (loca->:7780) - ephemeral - not ATOMIC identity"
     Write-Host 'Named face target: https://ai.primals.eco/v1 when origin serves drawbridge JSON'
-    Write-Host 'Override ferry tip · key ollama · gaia-tissue-code:2026-12-07'
+    Write-Host 'Override ferry tip - key ollama - gaia-tissue-code:2026-12-07'
   }
 } else {
   Write-Host 'FERRY skipped (default). ATOMIC only. Pass -Ferry for loca.lt Override bridge.'
 }
 
-Write-Host 'law: ATOMIC=:7780 songBird · fleet · heart · ferry=loca optional · CF nest UNTOUCHED'
+Write-Host 'law: ATOMIC=:7780 songBird - fleet - heart - ferry=loca optional - CF nest UNTOUCHED'

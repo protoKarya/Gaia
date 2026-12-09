@@ -42,4 +42,4 @@ Fallback still valid: `inference.register_provider` with Fleet endpoint.
 ## Still open
 
 - Cancellation / hard timeout matrix.  
-- Prefer `LOCAL_AI_DEFAULT_MODEL=gaia-tissue-code:2026-12-07` (default today was `mistral-nemo:12b` from fleet order).
+- Prefer `LOCAL_AI_DEFAULT_MODEL=hermes4:14b` (open-only pivot 2026-12-09; tissues melted).

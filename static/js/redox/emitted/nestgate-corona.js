@@ -42,7 +42,8 @@
     klein: false,
     data: null,
     artIdx: 0,
-    timer: null
+    timer: null,
+    host: null
   };
   async function fetchCorona() {
     const where = `/api/nestgate/corona?klein=${st.klein ? "1" : "0"}`;
@@ -73,8 +74,38 @@
       return Err({ kind: "fetch", where });
     }
   }
+  function ensureHost() {
+    let host = st.host || document.getElementById("ng-corona-stage");
+    if (host) {
+      st.host = host;
+      return host;
+    }
+    const fold = document.getElementById("hud-body-klein");
+    const stage = document.getElementById("hud-stage") || document.querySelector("main.sn-wrap");
+    const parent = fold || stage || document.body;
+    host = document.createElement("div");
+    host.id = "ng-corona-stage";
+    host.dataset.mount = "nestgate-corona";
+    host.dataset.organ = "body";
+    host.style.cssText = "pointer-events:auto;position:relative;z-index:43";
+    parent.appendChild(host);
+    st.host = host;
+    return host;
+  }
+  function ensurePiHost() {
+    let el = document.getElementById("ng-pi-globe");
+    if (el) return el;
+    const fold = document.getElementById("hud-body-klein");
+    const parent = fold || document.getElementById("hud-stage") || document.querySelector("main.sn-wrap") || document.body;
+    el = document.createElement("div");
+    el.id = "ng-pi-globe";
+    el.dataset.mount = "pi-senses";
+    el.style.cssText = "pointer-events:auto;position:relative;z-index:43";
+    parent.insertBefore(el, parent.firstChild);
+    return el;
+  }
   function paint() {
-    const host = document.getElementById("ng-corona-stage");
+    const host = ensureHost();
     if (!host || !st.data) return;
     const d = st.data;
     const clk = document.getElementById("sn-utc");
@@ -130,11 +161,13 @@
     if (!host) return Err({ kind: "no_host" });
     host.dataset.petal = "nestgate-corona";
     host.dataset.organ = "body";
+    st.host = host;
     void load();
     return Ok(void 0);
   }
   function boot() {
-    st.klein = location.hash.includes("klein");
+    st.klein = location.hash.includes("klein") || document.documentElement.dataset.klein === "1";
+    ensureHost();
     if (document.documentElement.dataset.ngCoronaBound === "1") {
       void load();
       return;
@@ -145,6 +178,7 @@
       if (!t) return;
       if (t.closest("[data-ng-klein]")) {
         st.klein = !st.klein;
+        document.documentElement.dataset.klein = st.klein ? "1" : "0";
         const bus = window.GaiaRedoxBus;
         if (bus) bus.setKlein(st.klein);
         void load();
@@ -160,14 +194,15 @@
       void load();
     }, 15e3);
     const pi = window.GaiaPiSenses;
-    if (pi) pi.mount(document.getElementById("ng-pi-globe"));
+    if (pi) pi.mount(ensurePiHost());
   }
   var api = {
     mount,
     load,
     paint,
+    ensureHost,
     legacyGlobal: "GaiaNestGateCorona",
-    v: 3,
+    v: 4,
     rna: true
   };
   register("nestgate-corona", api);

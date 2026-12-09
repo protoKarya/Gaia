@@ -302,7 +302,9 @@
       </div>
       <div class="vl-bar">${zoneJumps}</div>
       <div class="vl-panel" id="vl-panel"></div>
-      <div id="ng-corona-stage" data-live="1" aria-label="nestgate corona live"></div>
+      ${document.getElementById("ng-corona-stage") && !document.getElementById("ng-corona-stage")?.closest?.("#hud-vitruvian-live")
+        ? `<p class="sn-kv"><a class="vl-chip" href="#hud-body-klein">BODY Klein · orrery + π desk ↑</a> · already folded into HUD SKIN</p>`
+        : `<div id="ng-corona-stage" data-live="1" aria-label="nestgate corona live"></div>`}
     </div>`;
     box.querySelector("#vl-fig")?.addEventListener("click", (ev) => {
       const g = ev.target?.closest?.("[data-zone]");

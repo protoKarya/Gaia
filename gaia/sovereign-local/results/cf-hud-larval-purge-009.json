@@ -1,0 +1,665 @@
+{
+  "stamp": "cf-hud-larval-purge-009",
+  "token_present": true,
+  "token_len": 53,
+  "verify_status": 401,
+  "verify_ok": true,
+  "account_verify_status": 200,
+  "zones": [
+    {
+      "name": "nestgate.io",
+      "id": "5b578579\u2026",
+      "status": "active"
+    },
+    {
+      "name": "primal.eco",
+      "id": "829f2cc9\u2026",
+      "status": "active"
+    },
+    {
+      "name": "primals.eco",
+      "id": "f0618326\u2026",
+      "status": "active"
+    }
+  ],
+  "zone": "primals.eco",
+  "dns_interesting": [
+    {
+      "name": "ai.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "88eb46dc\u2026"
+    },
+    {
+      "name": "atl.relay.primals.eco",
+      "type": "A",
+      "content": "155.138.203.137",
+      "proxied": false,
+      "id": "bed39136\u2026"
+    },
+    {
+      "name": "detroit.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "cf7e5e3c\u2026"
+    },
+    {
+      "name": "detroit.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "038174e2\u2026"
+    },
+    {
+      "name": "footprint.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "034fde2c\u2026"
+    },
+    {
+      "name": "fsn.relay.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": false,
+      "id": "ec6f2029\u2026"
+    },
+    {
+      "name": "hud.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "7f83951a\u2026"
+    },
+    {
+      "name": "hud.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "82fe517d\u2026"
+    },
+    {
+      "name": "kantheosis.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "afdb12ec\u2026"
+    },
+    {
+      "name": "kantheosis.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "952654e1\u2026"
+    },
+    {
+      "name": "kenshi.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "42ca9cc5\u2026"
+    },
+    {
+      "name": "kenshi.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "9621b363\u2026"
+    },
+    {
+      "name": "kevin.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "e0f69d2f\u2026"
+    },
+    {
+      "name": "kevin.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "e3078a3b\u2026"
+    },
+    {
+      "name": "knome.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "6b7096d1\u2026"
+    },
+    {
+      "name": "knome.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "3ce8628e\u2026"
+    },
+    {
+      "name": "mail.primals.eco",
+      "type": "A",
+      "content": "162.226.225.148",
+      "proxied": false,
+      "id": "8098c911\u2026"
+    },
+    {
+      "name": "me.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "c3928d2d\u2026"
+    },
+    {
+      "name": "me.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "90d662ea\u2026"
+    },
+    {
+      "name": "metaverse.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "13e51273\u2026"
+    },
+    {
+      "name": "metaverse.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "7331cf43\u2026"
+    },
+    {
+      "name": "nrt.relay.primals.eco",
+      "type": "A",
+      "content": "108.160.128.29",
+      "proxied": false,
+      "id": "8ff13bd6\u2026"
+    },
+    {
+      "name": "outer.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "b140c405\u2026"
+    },
+    {
+      "name": "*.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "65b252b2\u2026"
+    },
+    {
+      "name": "*.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "e520c364\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "8a81f6e9\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "32f0982d\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "A",
+      "content": "40.160.96.29",
+      "proxied": false,
+      "id": "960947f8\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "A",
+      "content": "155.138.203.137",
+      "proxied": false,
+      "id": "1ba1f714\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": false,
+      "id": "9fe5a5dd\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": false,
+      "id": "79231b81\u2026"
+    },
+    {
+      "name": "syd.relay.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": false,
+      "id": "31e0432d\u2026"
+    },
+    {
+      "name": "va.relay.primals.eco",
+      "type": "A",
+      "content": "40.160.96.29",
+      "proxied": false,
+      "id": "3c3efcd6\u2026"
+    },
+    {
+      "name": "water.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "1206ae01\u2026"
+    },
+    {
+      "name": "www.primals.eco",
+      "type": "A",
+      "content": "2.28.141.35",
+      "proxied": true,
+      "id": "a8ff7a06\u2026"
+    },
+    {
+      "name": "www.primals.eco",
+      "type": "A",
+      "content": "170.64.190.68",
+      "proxied": true,
+      "id": "87d3bfc2\u2026"
+    },
+    {
+      "name": "ai.primals.eco",
+      "type": "AAAA",
+      "content": "2400:6180:10:200::fba2:a000",
+      "proxied": true,
+      "id": "ebe5e1cf\u2026"
+    },
+    {
+      "name": "atl.relay.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": false,
+      "id": "6f74e959\u2026"
+    },
+    {
+      "name": "detroit.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "e6e50d06\u2026"
+    },
+    {
+      "name": "detroit.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "d52c16c0\u2026"
+    },
+    {
+      "name": "detroit.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "f578110a\u2026"
+    },
+    {
+      "name": "detroit.primals.eco",
+      "type": "AAAA",
+      "content": "2400:6180:10:200::fba2:a000",
+      "proxied": true,
+      "id": "5a88f37f\u2026"
+    },
+    {
+      "name": "fsn.relay.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": false,
+      "id": "16f8b376\u2026"
+    },
+    {
+      "name": "hud.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "87db8231\u2026"
+    },
+    {
+      "name": "hud.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "f3b15092\u2026"
+    },
+    {
+      "name": "hud.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "3c6119f4\u2026"
+    },
+    {
+      "name": "kantheosis.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "c2134366\u2026"
+    },
+    {
+      "name": "kantheosis.primals.eco",
+      "type": "AAAA",
+      "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8",
+      "proxied": true,
+      "id": "1d6830fb\u2026"
+    },
+    {
+      "name": "kantheosis.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "1e4c97b3\u2026"
+    },
+    {
+      "name": "kantheosis.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "d2e9b0d7\u2026"
+    },
+    {
+      "name": "kenshi.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "edf040ea\u2026"
+    },
+    {
+      "name": "kenshi.primals.eco",
+      "type": "AAAA",
+      "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8",
+      "proxied": true,
+      "id": "e6289db6\u2026"
+    },
+    {
+      "name": "kenshi.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "db7e2abf\u2026"
+    },
+    {
+      "name": "kenshi.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "a08c08c6\u2026"
+    },
+    {
+      "name": "knome.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "df158ec8\u2026"
+    },
+    {
+      "name": "knome.primals.eco",
+      "type": "AAAA",
+      "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8",
+      "proxied": true,
+      "id": "e355cb2a\u2026"
+    },
+    {
+      "name": "knome.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "a0c3fe79\u2026"
+    },
+    {
+      "name": "knome.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "866df969\u2026"
+    },
+    {
+      "name": "me.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "ef2bccd9\u2026"
+    },
+    {
+      "name": "me.primals.eco",
+      "type": "AAAA",
+      "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8",
+      "proxied": true,
+      "id": "d7cc804c\u2026"
+    },
+    {
+      "name": "me.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "be8eb5a7\u2026"
+    },
+    {
+      "name": "me.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "f85f0176\u2026"
+    },
+    {
+      "name": "metaverse.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "97fa527d\u2026"
+    },
+    {
+      "name": "metaverse.primals.eco",
+      "type": "AAAA",
+      "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8",
+      "proxied": true,
+      "id": "e4a5b746\u2026"
+    },
+    {
+      "name": "metaverse.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "a964b449\u2026"
+    },
+    {
+      "name": "metaverse.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "5c9bf9ee\u2026"
+    },
+    {
+      "name": "nrt.relay.primals.eco",
+      "type": "AAAA",
+      "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8",
+      "proxied": false,
+      "id": "dbfa9938\u2026"
+    },
+    {
+      "name": "outer.primals.eco",
+      "type": "AAAA",
+      "content": "2400:6180:10:200::fba2:a000",
+      "proxied": true,
+      "id": "1845ec79\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "dddc0dd4\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "ce10e6a5\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "a58cfc18\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": false,
+      "id": "efc7fa33\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "AAAA",
+      "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8",
+      "proxied": false,
+      "id": "6e872e58\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": false,
+      "id": "8d0cbb46\u2026"
+    },
+    {
+      "name": "relay.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": false,
+      "id": "1e7fbdd9\u2026"
+    },
+    {
+      "name": "va.relay.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": false,
+      "id": "0d91f71b\u2026"
+    },
+    {
+      "name": "water.primals.eco",
+      "type": "AAAA",
+      "content": "2400:6180:10:200::fba2:a000",
+      "proxied": true,
+      "id": "88fd1d5d\u2026"
+    },
+    {
+      "name": "www.primals.eco",
+      "type": "AAAA",
+      "content": "2604:2dc0:101:200::4d13",
+      "proxied": true,
+      "id": "661d6281\u2026"
+    },
+    {
+      "name": "www.primals.eco",
+      "type": "AAAA",
+      "content": "2001:19f0:5400:3738:5400:7ff:fe1c:69f9",
+      "proxied": true,
+      "id": "99fc4edb\u2026"
+    },
+    {
+      "name": "www.primals.eco",
+      "type": "AAAA",
+      "content": "2a01:4f8:c012:d696::1",
+      "proxied": true,
+      "id": "7f2385c3\u2026"
+    },
+    {
+      "name": "beacon.primals.eco",
+      "type": "CNAME",
+      "content": "relay.primals.eco",
+      "proxied": false,
+      "id": "3c35f480\u2026"
+    },
+    {
+      "name": "www.outer.primals.eco",
+      "type": "CNAME",
+      "content": "outer.primals.eco",
+      "proxied": true,
+      "id": "49858e01\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "MX",
+      "content": "route3.mx.cloudflare.net",
+      "proxied": false,
+      "id": "95c71885\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "MX",
+      "content": "route2.mx.cloudflare.net",
+      "proxied": false,
+      "id": "900d29d4\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "MX",
+      "content": "route1.mx.cloudflare.net",
+      "proxied": false,
+      "id": "d2812e12\u2026"
+    },
+    {
+      "name": "cf2024-1._domainkey.primals.eco",
+      "type": "TXT",
+      "content": "\"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78k\" \"m4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB\"",
+      "proxied": false,
+      "id": "4b84f881\u2026"
+    },
+    {
+      "name": "_dmarc.primals.eco",
+      "type": "TXT",
+      "content": "v=DMARC1; p=none; adkim=r; aspf=r; rua=mailto:gaia@primal.eco; fo=1",
+      "proxied": false,
+      "id": "d9693bf6\u2026"
+    },
+    {
+      "name": "gaia._domainkey.primals.eco",
+      "type": "TXT",
+      "content": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtebUE0gkCXHHeE6VRPJrez13kciAvIKr2eacrypCamUEdOm8Snu02X1Bb5yB53X+FepN1LwFpZDyggRqjEVsfzUCDIMnckNFFbxR+34rGBeSfVCiao4NLQFHhet0O/SDSSmMiQN1Qr9Ehgz4X3OxNaAXsps45I7FNMVRxMl45DdAL/8qnp8z1dbCpriUwzk7A73u+EVUAkApvJqxQ1jAdpKqNou8+dFdc1UQ8YJcEcID/72DU3vfjiyoxfjCzmNUjdzJmuHsB4baHKUMlq//Vs1yq/4H2tPXAnyMqVecU6wR0twmarjo2U2VpxKjF5OdUvMOioSzFmXTr5R0m98KiwIDAQAB",
+      "proxied": false,
+      "id": "bffd5e6c\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "TXT",
+      "content": "v=spf1 include:_spf.mx.cloudflare.net ip4:170.64.190.68 ip4:2.28.141.35 ip4:155.138.203.137 ip4:108.160.128.29 ip4:40.160.96.29 ~all",
+      "proxied": false,
+      "id": "e22d600f\u2026"
+    },
+    {
+      "name": "primals.eco",
+      "type": "TXT",
+      "content": "\"google-site-verification=yQVRSt0tB1nHT31KkRZe4GAykuskG9Y5174cfRI2q-U\"",
+      "proxied": false,
+      "id": "11a7a5ec\u2026"
+    }
+  ],
+  "purge_files_status": 200,
+  "purge_files_ok": true,
+  "purge_files_errors": [],
+  "purge_hosts_status": 200,
+  "purge_hosts_ok": true,
+  "purge_hosts_errors": [],
+  "ok": true
+}

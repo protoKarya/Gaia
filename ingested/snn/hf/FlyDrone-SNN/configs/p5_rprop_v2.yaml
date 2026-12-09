@@ -1,0 +1,23 @@
+# P5: Reward-based e-prop (Bellec 2020) + Domain Randomization (Gate G4)
+# Criteria: noise + wind + mass +/-10% -> crash <= 5% (vs teacher)
+ckpt: flydrone/ckpt/p5_rprop_v2
+init_ckpt: flydrone/ckpt/p4_nav_full_v2
+teacher_speed: 1.0
+mass_rand: 0.10
+motor_rand: 0.05
+wind_std: 0.35
+depth_noise_std: 0.25
+depth_dropout: 0.05
+imu_noise_std: 0.01
+action_delay_steps: 0
+episodes: 20
+episode_sec: 15.0
+n_envs: 16
+n_workers: 4
+eval_every: 4
+eval_episodes: 20
+sigma: 0.05
+lr: 0.0001
+lr_theta: 0.00002
+bc_anchor: 0.15
+seed: 0

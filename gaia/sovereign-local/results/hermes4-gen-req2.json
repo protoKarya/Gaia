@@ -1,0 +1,1 @@
+{"model":"hermes4:14b","prompt":"Say HERMES4_OK only.","stream":false,"think":false,"options":{"num_predict":32,"temperature":0}}

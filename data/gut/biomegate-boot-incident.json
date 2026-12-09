@@ -1,0 +1,21 @@
+{
+  "stamp": "biomegate-akida-boot-incident",
+  "when_utc": "2026-12-08T15:11:00Z",
+  "observation": {
+    "boot": "2026-12-08 10:07 local",
+    "ssh_alive_until": "~10:09:50",
+    "uptime_at_drop_sec": "~150",
+    "after": "ping 192.168.4.114 false; ssh timeout",
+    "akida_on_that_boot": "no 1e7c while reachable",
+    "leds": "solid blue + red/blue blink after x16 reseat",
+    "eastGate_akida": "LIVE"
+  },
+  "verdict": "Not a fast boot-loop from LAN view — hung or stuck pre-net after ~2.5 min. Pull card to stabilize.",
+  "action": [
+    "PSU off",
+    "PULL Akida",
+    "Cold boot biomeGate bare",
+    "Confirm ssh stable >=5 min",
+    "Retry PCIEX1 only"
+  ]
+}

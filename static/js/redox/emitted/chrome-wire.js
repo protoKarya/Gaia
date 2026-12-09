@@ -62,6 +62,13 @@
     "http://nestgate.io/": "https://nestgate.io/",
     "http://hud.primals.eco/senses": MAP.head,
     "https://protokarya.github.io/thesis/": "https://protokarya.github.io/sporePrint/thesis/",
+    "https://protokarya.github.io/science/": "https://protokarya.github.io/sporePrint/science/",
+    "https://protokarya.github.io/springs/": "https://protokarya.github.io/sporePrint/springs/",
+    "https://protokarya.github.io/springs": "https://protokarya.github.io/sporePrint/springs/",
+    "https://protokarya.github.io/primals/": "https://protokarya.github.io/sporePrint/primals/",
+    "https://protokarya.github.io/primals": "https://protokarya.github.io/sporePrint/primals/",
+    "https://protokarya.github.io/guidestone/": "https://protokarya.github.io/sporePrint/guidestone/",
+    "https://protokarya.github.io/certification/manifest.json": "https://protokarya.github.io/sporePrint/certification/manifest.json",
     "https://primals.eco/senses": MAP.head,
     "https://primals.eco/senses#mesh": MAP.mesh,
     "https://primals.eco/senses#membrane": MAP.membrane,
@@ -83,6 +90,11 @@
         return MAP.head + hash;
       }
       return ALIAS[noHash] + hash;
+    }
+    const m = noHash.match(/^https:\/\/protokarya\.github\.io\/(springs|science|thesis|primals|guidestone|certification)(\/.*)?$/i);
+    if (m) {
+      const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
+      return "https://protokarya.github.io/sporePrint/" + m[1] + (m[2] || "/") + hash;
     }
     return href;
   }

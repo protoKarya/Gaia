@@ -16,8 +16,8 @@ import {
 } from './view-packs.js';
 import { diveYellowstoneTaq } from './sources/yellowstone-taq.js';
 import { setFocusedBody, type WalkBodyId } from './globe/planet-bodies.js';
-import { divePlanetSurface, diveSkelligSunDancer, hookPlanetSurfaceMap } from './sources/planet-surfaces.js';
-import { diveGanymedeKenshi, hookSolarMoonsMap } from './sources/solar-moons-gis.js';
+import { diveBodyGlobe, diveSkelligSunDancer, hookPlanetSurfaceMap } from './sources/planet-surfaces.js';
+import { hookSolarMoonsMap } from './sources/solar-moons-gis.js';
 import { SOLAR_MOONS } from './globe/solar-moons.js';
 import './earth-chrome.css';
 
@@ -350,8 +350,9 @@ export function initEarthChrome(map: L.Map): void {
   const keys = ensurePanel('earth-keys', 'Controls — keyboard & mouse', CONTROLS_HTML);
 
   const walk = (id: WalkBodyId, label: string): void => {
-    divePlanetSurface(id);
-    toast(`${label} · body lon/lat walk`);
+    // Globe first — scroll-in / second click can mercator-walk the plate
+    diveBodyGlobe(id);
+    toast(`${label} · body globe`);
   };
 
   const toggle = (panel: HTMLElement): void => {
@@ -369,21 +370,35 @@ export function initEarthChrome(map: L.Map): void {
   document.getElementById('btn-taq')?.addEventListener('click', () => {
     void diveYellowstoneTaq(map).then(() => toast('Yellowstone · zoom to Taq'));
   });
-  document.getElementById('btn-walk-moon')?.addEventListener('click', () => walk('moon', '☾ LUNA'));
-  document.getElementById('btn-walk-ganymede')?.addEventListener('click', () => {
-    diveGanymedeKenshi();
-    toast(`Ganymede · Kenshi.Reborn · ${SOLAR_MOONS.length} moons catalog`);
-  });
-  document.getElementById('btn-walk-mars')?.addEventListener('click', () => walk('mars', '♂ Mars'));
-  document.getElementById('btn-walk-mercury')?.addEventListener('click', () => walk('mercury', '☿ Mercury'));
-  document.getElementById('btn-walk-neptune')?.addEventListener('click', () => walk('neptune', '♆ Neptune'));
   document.getElementById('btn-walk-sun')?.addEventListener('click', () => walk('sun', '☉ Sun'));
+  document.getElementById('btn-walk-mercury')?.addEventListener('click', () => walk('mercury', '☿ Mercury'));
+  document.getElementById('btn-walk-venus')?.addEventListener('click', () => walk('venus', '♀ Venus'));
+  document.getElementById('btn-walk-earth')?.addEventListener('click', () => {
+    setFocusedBody(null);
+    void applyViewPack('globe').then((n) => toast(`♁ Earth true globe · ${String(n)} layers`));
+  });
+  document.getElementById('btn-walk-moon')?.addEventListener('click', () => walk('moon', '☾ LUNA'));
+  document.getElementById('btn-walk-mars')?.addEventListener('click', () => walk('mars', '♂ Mars'));
+  document.getElementById('btn-walk-jupiter')?.addEventListener('click', () => walk('jupiter', '♃ Jupiter'));
+  document.getElementById('btn-walk-saturn')?.addEventListener('click', () => walk('saturn', '♄ Saturn'));
+  document.getElementById('btn-walk-uranus')?.addEventListener('click', () => walk('uranus', '♅ Uranus'));
+  document.getElementById('btn-walk-neptune')?.addEventListener('click', () => walk('neptune', '♆ Neptune'));
+  document.getElementById('btn-walk-pluto')?.addEventListener('click', () => walk('pluto', '♇ Pluto'));
+  document.getElementById('btn-walk-ganymede')?.addEventListener('click', () => {
+    diveBodyGlobe('ganymede');
+    toast(`Ganymede · Kenshi.Reborn globe · ${SOLAR_MOONS.length} moons catalog`);
+  });
+  document.getElementById('btn-walk-callisto')?.addEventListener('click', () => {
+    diveBodyGlobe('callisto');
+    toast('Callisto · sibling globe · path to Kenshi');
+  });
   document.getElementById('btn-skellig')?.addEventListener('click', () => {
     diveSkelligSunDancer();
     toast('Skellig · SUN DANCER OF SKELLIGE');
   });
   const bindPack = (id: ViewPackId, label: string): void => {
     document.getElementById(`btn-view-${id}`)?.addEventListener('click', () => {
+      if (id === 'globe') setFocusedBody(null); // Earth true globe
       void applyViewPack(id).then((n) => toast(`${label} pack · ${String(n)} layers`));
     });
   };
@@ -462,8 +477,12 @@ export function initEarthChrome(map: L.Map): void {
       walk('moon', '☾ LUNA');
     } else if ((e.key === 'g' || e.key === 'G') && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
-      diveGanymedeKenshi();
-      toast('Ganymede · Kenshi.Reborn');
+      diveBodyGlobe('ganymede');
+      toast('Ganymede · Kenshi.Reborn globe');
+    } else if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      diveBodyGlobe('callisto');
+      toast('Callisto · sibling globe');
     } else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       walk('mars', '♂ Mars');

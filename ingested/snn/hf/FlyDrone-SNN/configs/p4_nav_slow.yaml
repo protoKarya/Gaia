@@ -1,0 +1,20 @@
+# Stage 2: Slow Navigation (Gate G2)
+# Target: crash <= 3%, progress >= 70% of teacher on held_out spawns
+ckpt: flydrone/ckpt/p4_nav_slow
+init_ckpt: flydrone/ckpt/p3_hover
+city: true
+sensor: depth
+clean: true
+input_map: retinotopic
+input_pool: sensory
+retino_mode: spatial
+act: rpm
+teacher_speed: 0.35
+n_envs: 16
+episodes: 80
+ctrl_steps: 500
+dagger_episodes: 30
+eval_every: 5
+lr: 0.0005
+lr_theta: 0.0002
+seed: 0

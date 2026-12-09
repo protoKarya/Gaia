@@ -1,0 +1,19 @@
+{
+  "ts": "2026-12-08T14:44:00Z",
+  "host": "biomegate",
+  "ip": "192.168.4.114",
+  "ssh": {
+    "status": "FIXED",
+    "user": "root",
+    "identity": "~/.ssh/id_ed25519_vps",
+    "alias": "ssh biomegate",
+    "authorized_key_comment": "northgate-to-golgiBody",
+    "note": "Prior agent enrolled this key 2026-12-05. Network password auth is not the path — use the vps key. Brief Connection-closed after password spam recovered."
+  },
+  "inject": {
+    "path": "/root/akida-inject",
+    "status": "PUSHED",
+    "akida_pcie_present": false,
+    "next": "physical transplant then /root/akida-inject/scripts/biomegate-akida-bringup.sh /root/akida-inject"
+  }
+}

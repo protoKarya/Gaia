@@ -1,101 +1,97 @@
 ﻿{
-    "mcpServers":  {
-                       "cloudflare":  {
-                                          "url":  "https://mcp.cloudflare.com/mcp",
-                                          "disabled":  true
-                                      },
-                       "membrane":  {
-                                        "url":  "http://nestgate.io/mcp",
-                                        "disabled":  false
-                                    },
-                       "gaia":  {
-                                    "command":  "c:\\Users\\mokke\\Desktop\\Gaia\\primals\\squirrel\\target\\release\\gaia-hands.exe",
-                                    "args":  [
-                                                 "mcp"
-                                             ],
-                                    "env":  {
-                                                "GAIA_ROOT":  "c:\\Users\\mokke\\Desktop\\Gaia",
-                                                "GAIA_ROLE":  "subagent",
-                                                "OLLAMA_HOST":  "http://127.0.0.1:7780",
-                                                "LOCAL_AI_ENDPOINT":  "http://127.0.0.1:7780",
-                                                "OPENAI_BASE_URL":  "http://127.0.0.1:7780/v1",
-                                                "OPENAI_API_KEY":  "ollama",
-                                                "GAIA_MODEL":  "gaia-tissue-code:2026-12-07"
-                                            },
-                                    "disabled":  false,
-                                    "alwaysAllow":  [
-                                                        "read_file",
-                                                        "list_dir",
-                                                        "grep"
-                                                    ]
-                                },
-                       "squirrel":  {
-                                        "command":  "python",
-                                        "args":  [
-                                                     "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\squirrel\\membrane-lens.py"
-                                                 ],
-                                        "env":  {
-                                                    "MEMBRANE_LOCAL":  "https://ecoprimals.github.io/nestgate.io",
-                                                    "MEMBRANE_URL":  "https://ecoprimals.github.io/nestgate.io",
-                                                    "SIGNAL_URL":  "https://ecoprimals.github.io/nestgate.io",
-                                                    "NEUTRON_URL":  "https://ecoprimals.github.io/nestgate.io",
-                                                    "MEMBRANE_REMOTE":  "https://ecoprimals.github.io/nestgate.io",
-                                                    "SIGNAL_REMOTE":  "https://ecoprimals.github.io/nestgate.io",
-                                                    "NEUTRON_REMOTE":  "https://ecoprimals.github.io/nestgate.io",
-                                                    "SQUIRREL_OPENROUTER_KEY_FILE":  "C:\\Users\\mokke\\Desktop\\Gaia\\runtime\\secrets\\openrouter-squirrel.key",
-                                                    "SQUIRREL_ONLINE_DEPRECATED":  "1",
-                                                    "SQUIRREL_DOGFOOD":  "1",
-                                                    "OPENROUTER_BASE_URL":  "",
-                                                    "GAIA_ROLE":  "subagent",
-                                                    "OLLAMA_HOST":  "http://127.0.0.1:7780",
-                                                    "LOCAL_AI_ENDPOINT":  "http://127.0.0.1:7780",
-                                                    "OPENAI_BASE_URL":  "http://127.0.0.1:7780/v1",
-                                                    "OPENAI_API_KEY":  "ollama",
-                                                    "GAIA_MODEL":  "gaia-tissue-code:2026-12-07"
-                                                },
-                                        "disabled":  false,
-                                        "alwaysAllow":  [
-                                                            "observe_membrane",
-                                                            "membrane_counts",
-                                                            "read_journal",
-                                                            "chipmunk_status",
-                                                            "human_epitopes",
-                                                            "topology",
-                                                            "scan_sweep_sort",
-                                                            "human_notes",
-                                                            "braid_connections",
-                                                            "raw_feed",
-                                                            "read_stories",
-                                                            "neutron_read",
-                                                            "neutron_write",
-                                                            "particle_model",
-                                                            "space_weather",
-                                                            "arena_rate",
-                                                            "arena_leaderboard",
-                                                            "grandma_check",
-                                                            "zk_hammer",
-                                                            "polaris_tap",
-                                                            "neural_api",
-                                                            "pony_express",
-                                                            "mail_inbox",
-                                                            "globe_walker"
-                                                        ]
-                                    },
-                       "squirrel-hub":  {
-                                            "command":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\squirrel.exe",
-                                            "args":  [
-                                                         "mcp"
-                                                     ],
-                                            "env":  {
-                                                        "GAIA_ROOT":  "C:\\Users\\mokke\\Desktop\\Gaia",
-                                                        "GAIA_ROLE":  "subagent",
-                                                        "OLLAMA_HOST":  "http://127.0.0.1:7780",
-                                                        "LOCAL_AI_ENDPOINT":  "http://127.0.0.1:7780",
-                                                        "OPENAI_BASE_URL":  "http://127.0.0.1:7780/v1",
-                                                        "OPENAI_API_KEY":  "ollama",
-                                                        "GAIA_MODEL":  "gaia-tissue-code:2026-12-07"
-                                                    },
-                                            "disabled":  false
-                                        }
-                   }
-}
+  "mcpServers": {
+    "cloudflare": {
+      "url": "https://mcp.cloudflare.com/mcp",
+      "disabled": true
+    },
+    "membrane": {
+      "url": "http://nestgate.io/mcp",
+      "disabled": false
+    },
+    "gaia": {
+      "command": "N:\\Gaia\\primals\\squirrel\\target\\release\\gaia-hands.exe",
+      "args": ["mcp"],
+      "env": {
+        "GAIA_ROOT": "N:\\Gaia",
+        "GAIA_ROLE": "subagent",
+        "OLLAMA_HOST": "http://127.0.0.1:11434",
+        "LOCAL_AI_ENDPOINT": "http://127.0.0.1:11434",
+        "OPENAI_BASE_URL": "http://127.0.0.1:7780/v1",
+        "OPENAI_API_KEY": "ollama",
+        "GAIA_MODEL": "hermes4:14b",
+        "GAIA_THINK": "0"
+      },
+      "disabled": false,
+      "alwaysAllow": [
+        "gaia_agent",
+        "read_file",
+        "list_dir",
+        "grep"
+      ]
+    },
+    "squirrel": {
+      "command": "python",
+      "args": ["N:\\Gaia\\primals\\squirrel\\membrane-lens.py"],
+      "env": {
+        "MEMBRANE_LOCAL": "https://ecoprimals.github.io/nestgate.io",
+        "MEMBRANE_URL": "https://ecoprimals.github.io/nestgate.io",
+        "SIGNAL_URL": "https://ecoprimals.github.io/nestgate.io",
+        "NEUTRON_URL": "https://ecoprimals.github.io/nestgate.io",
+        "MEMBRANE_REMOTE": "https://ecoprimals.github.io/nestgate.io",
+        "SIGNAL_REMOTE": "https://ecoprimals.github.io/nestgate.io",
+        "NEUTRON_REMOTE": "https://ecoprimals.github.io/nestgate.io",
+        "SQUIRREL_OPENROUTER_KEY_FILE": "N:\\Gaia\\runtime\\secrets\\openrouter-squirrel.key",
+        "SQUIRREL_ONLINE_DEPRECATED": "1",
+        "SQUIRREL_DOGFOOD": "1",
+        "OPENROUTER_BASE_URL": "",
+        "GAIA_ROLE": "subagent",
+        "OLLAMA_HOST": "http://127.0.0.1:11435",
+        "LOCAL_AI_ENDPOINT": "http://127.0.0.1:11435",
+        "OPENAI_BASE_URL": "http://127.0.0.1:7780/v1",
+        "OPENAI_API_KEY": "ollama",
+                        "GAIA_MODEL": "hermes4:14b"
+                    },
+                    "disabled": false,
+                    "alwaysAllow": [
+                        "observe_membrane",
+        "membrane_counts",
+        "read_journal",
+        "chipmunk_status",
+        "human_epitopes",
+        "topology",
+        "scan_sweep_sort",
+        "human_notes",
+        "braid_connections",
+        "raw_feed",
+        "read_stories",
+        "neutron_read",
+        "neutron_write",
+        "particle_model",
+        "space_weather",
+        "arena_rate",
+        "arena_leaderboard",
+        "grandma_check",
+        "zk_hammer",
+        "polaris_tap",
+        "neural_api",
+        "pony_express",
+        "mail_inbox",
+        "globe_walker"
+      ]
+    },
+    "squirrel-hub": {
+      "command": "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\squirrel.exe",
+      "args": ["mcp"],
+      "env": {
+        "GAIA_ROOT": "N:\\Gaia",
+        "GAIA_ROLE": "subagent",
+        "OLLAMA_HOST": "http://127.0.0.1:11435",
+        "LOCAL_AI_ENDPOINT": "http://127.0.0.1:11435",
+        "OPENAI_BASE_URL": "http://127.0.0.1:7780/v1",
+        "OPENAI_API_KEY": "ollama",
+                        "GAIA_MODEL": "hermes4:14b"
+                    },
+                    "disabled": false
+                }
+            }
+        }

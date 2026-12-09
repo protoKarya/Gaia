@@ -1,0 +1,13 @@
+{
+  "gate": "biomeGate",
+  "ip": "192.168.4.114",
+  "when_utc": "2026-12-08T15:01:10.5916931Z",
+  "pci": null,
+  "vendor_device": null,
+  "devnode": null,
+  "enumerate": 0,
+  "role": "primary_npu_hpc",
+  "state": "SEATED_CLAIM_OS_BLIND",
+  "inject_pack": "/root/akida-inject",
+  "blocker": "no 1e7c on lspci after reboot+rescan"
+}

@@ -2,6 +2,7 @@
 /**
  * Globe paint factory — solar / earth / sky.
  */
+import { drawFocusedBodyGlobe, hydrateBodyGlobeSurfaces } from './paint-body-globe.js';
 import { drawEarth } from './paint-earth.js';
 import { drawGalaxy, ensureGalaxyTargets } from './paint-galaxy.js';
 import { drawSky } from './paint-sky.js';
@@ -11,6 +12,7 @@ import type { GlobePaintBag } from './paint-types.js';
 export type { GlobePaintBag } from './paint-types.js';
 
 export function createGlobePainters(g: GlobePaintBag) {
+  void hydrateBodyGlobeSurfaces();
   return {
     drawSolar: () => drawSolar(g),
     drawGalaxy: () => {
@@ -19,7 +21,12 @@ export function createGlobePainters(g: GlobePaintBag) {
       });
       drawGalaxy(g);
     },
-    drawEarth: (lon0: number, lat0: number, zoom: number) => drawEarth(g, lon0, lat0, zoom),
+    drawEarth: (lon0: number, lat0: number, zoom: number) => {
+      // Focused non-Earth body → that body's globe; else true Earth land globe
+      if (drawFocusedBodyGlobe(g, lon0, lat0)) return;
+      drawEarth(g, lon0, lat0, zoom);
+    },
     drawSky: (lat0: number, lon0: number) => drawSky(g, lat0, lon0),
+    drawBodyGlobe: (lon0: number, lat0: number) => drawFocusedBodyGlobe(g, lon0, lat0),
   };
 }

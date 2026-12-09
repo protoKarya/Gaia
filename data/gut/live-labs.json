@@ -17,9 +17,51 @@
     "script": "runtime/courier_experiments_cross.ps1",
     "ledger": "data/gut/experiment-runs.jsonl"
   },
-  "n": 134,
-  "updated": "2026-12-06T15:16:52Z",
+  "n": 139,
+  "updated": "2026-12-09T19:15:00Z",
+  "preprint": {
+    "id": "gps-zenodo",
+    "doi": "10.5281/zenodo.17653393",
+    "zenodo": "https://zenodo.org/records/17653393",
+    "stamp": "data/gut/gps-zenodo-17653393.json",
+    "face": "https://hud.primals.eco/gps"
+  },
   "labs": [
+    {
+      "id": "gps-zenodo",
+      "slug": "gps",
+      "title": "GPS preprint · Zenodo 17653393",
+      "href": "https://hud.primals.eco/gps",
+      "kind": "preprint-live",
+      "doi": "10.5281/zenodo.17653393",
+      "zenodo": "https://zenodo.org/records/17653393",
+      "portal": "http://apps.octad.org/GPS/",
+      "stamp": "/data/gut/gps-zenodo-17653393.json"
+    },
+    {
+      "id": "gps-rcl",
+      "slug": "gps-rcl",
+      "title": "GPS · RCL (robust collaborative learning)",
+      "href": "https://hud.primals.eco/gps#rcl",
+      "kind": "preprint-component",
+      "parent": "gps-zenodo"
+    },
+    {
+      "id": "gps4drug",
+      "slug": "gps4drug",
+      "title": "GPS4Drug · structure→expression→screen",
+      "href": "http://apps.octad.org/GPS/",
+      "kind": "preprint-component",
+      "parent": "gps-zenodo"
+    },
+    {
+      "id": "gps-molsearch",
+      "slug": "gps-molsearch",
+      "title": "MolSearch · MCTS lead optimization",
+      "href": "https://hud.primals.eco/gps#molsearch",
+      "kind": "preprint-component",
+      "parent": "gps-zenodo"
+    },
     {
       "id": "anderson-lab",
       "slug": "anderson-lab",
@@ -88,9 +130,83 @@
     {
       "id": "tideglass",
       "slug": "tideglass",
-      "title": "tideGlass GPS field",
-      "href": "https://github.com/sporeGarden/tideGlass",
-      "kind": "gis-source"
+      "title": "tideGlass One Health · kingdom cell/skin",
+      "href": "https://hud.primals.eco/gps",
+      "kind": "preprint-live",
+      "doi": "10.5281/zenodo.17653393",
+      "mouth": "https://tideglass.primals.eco/",
+      "kingdom": "/data/gut/tideglass-kingdom.json",
+      "redox": "https://hud.primals.eco/gps#redox",
+      "play": "https://nestgate.io/play"
+    },
+    {
+      "id": "tideglass-redox",
+      "slug": "tideglass-redox",
+      "title": "tideGlass redox · Numinous + labs",
+      "href": "https://hud.primals.eco/gps#redox",
+      "kind": "redox-mesh",
+      "parent": "tideglass",
+      "doors": ["numinous", "gonzales", "footprint", "gps", "anderson", "ltee"]
+    },
+    {
+      "id": "tideglass-gis",
+      "slug": "tideglass-gis",
+      "title": "tideGlass science footprint · tissue GIS",
+      "href": "https://hud.primals.eco/gps#tideglass-gis",
+      "kind": "tissue-gis",
+      "parent": "tideglass",
+      "law": "GIS of skin · cells · species · explore + listen (not Earth FootPrint)"
+    },
+    {
+      "id": "tideglass-human",
+      "slug": "tideglass-human",
+      "title": "tideGlass · human cells/skins",
+      "href": "https://hud.primals.eco/gps#human",
+      "kind": "kingdom-species",
+      "parent": "tideglass"
+    },
+    {
+      "id": "tideglass-dog",
+      "slug": "tideglass-dog",
+      "title": "tideGlass · canine cells/skins",
+      "href": "https://hud.primals.eco/gps#dog",
+      "kind": "kingdom-species",
+      "parent": "tideglass"
+    },
+    {
+      "id": "tideglass-cat",
+      "slug": "tideglass-cat",
+      "title": "tideGlass · feline cells/skins",
+      "href": "https://hud.primals.eco/gps#cat",
+      "kind": "kingdom-species",
+      "parent": "tideglass"
+    },
+    {
+      "id": "tideglass-mouse",
+      "slug": "tideglass-mouse",
+      "title": "tideGlass · murine cells/skins",
+      "href": "https://hud.primals.eco/gps#mouse",
+      "kind": "kingdom-species",
+      "parent": "tideglass",
+      "tier": "near"
+    },
+    {
+      "id": "tideglass-pig",
+      "slug": "tideglass-pig",
+      "title": "tideGlass · porcine barrier bridge",
+      "href": "https://hud.primals.eco/gps#pig",
+      "kind": "kingdom-species",
+      "parent": "tideglass",
+      "tier": "near"
+    },
+    {
+      "id": "tideglass-zebrafish",
+      "slug": "tideglass-zebrafish",
+      "title": "tideGlass · zebrafish whole-animal",
+      "href": "https://hud.primals.eco/gps#zebrafish",
+      "kind": "kingdom-species",
+      "parent": "tideglass",
+      "tier": "wide"
     },
     {
       "id": "lisp-desk",

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nestgate.io — Klein Face — //\\</title>
+<title>nestgate.io — Klein Face — //\\ · SHAPE=TOTALITY</title>
+<link rel="stylesheet" href="/static/css/senses-redox.css?v=47">
 <style>
 /* GAIA UNIFIED DESIGN SYSTEM — Organic Dark
    The living organism. Dark with warm accents.
@@ -376,7 +377,8 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
 })();
 </script>
 <nav class="gaia-nav"><div class="gaia-nav-inner"><a href="/" class="gaia-nav-brand">gaia</a><a href="/#organism">Organism</a><a href="/#investigation">Investigation</a><a href="/#knowledge">Knowledge</a><a href="/#infrastructure">Infrastructure</a><a href="https://nestgate.io">NestGate</a></div></nav>
-<main class="gaia-shell" style="padding-top:24px;padding-bottom:48px">
+<main class="gaia-shell sn-wrap" data-shape="totality" data-organ="nestgate-body" style="padding-top:24px;padding-bottom:48px">
+<div id="sn-self-sort" data-petal="nestgate-shape-sort" aria-label="Vitruvian self-sort · SHAPE depth · ? ?? ???"></div>
 <div class="body-face">
   <!-- HEADER -->
   <div class="cell header">
@@ -384,7 +386,7 @@ main.gaia-shell .hud-mini.touch{position:fixed;left:0;top:0;width:100vw;height:1
       <div class="heartbeat"></div>
       <span>nestgate.io</span>
       <span class="prism">//\\</span>
-      <span style="color:#576574">BODY · nestgate ≈ primals · HUD=SKIN above · GitHub↑ ABOVE · TO/THROUGH this tube · INNER of OUTER Trefoil</span>
+      <span style="color:#576574">BODY · SHAPE=TOTALITY · Vitruvian self-sort ? ?? ??? · HUD=SKIN above · INNER of OUTER Trefoil</span>
     </div>
     <div class="stats" id="stats">loading...</div>
   </div>
@@ -821,6 +823,7 @@ setInterval(rotatePainting, 20000);
 <!-- MEITOU living BODY proteins · RNA petals → emitted · stack law -->
 <script>document.documentElement.dataset.stack='github>hud-skin>nest-body~primals';document.documentElement.dataset.organBody='nestgate';document.documentElement.dataset.organSkin='hud';</script>
 <script src="/static/js/redox/emitted/amalgam-bus.js?v=8"></script>
+<script src="/static/js/redox/emitted/nestgate-shape-sort.js?v=1"></script>
 <script src="/static/js/redox/emitted/nestgate-hud-bridge.js?v=7"></script>
 <script src="/static/js/redox/emitted/pi-senses.js?v=7"></script>
 <script src="/static/js/redox/emitted/nestgate-corona.js?v=7"></script>
@@ -853,14 +856,15 @@ setInterval(rotatePainting, 20000);
     ['painting-cell','painting'], ['sensor-list','sensors'], ['neuron-list','neurons'], ['pulse-data','pulse'],
     ['reedit-feed','reedit'], ['temporal-data','time'], ['model-grid','models'], ['earth-data','earth']];
   var ORDER = ['skin','head','brain','heart','guts','metabolism','muscle','ground'];    // from the top of the body down
-  var WANDER = [ // on the sky ring: name, size, colour
-    ['sun',13,'#ffd93d'], ['moon',9,'#c8d6e5'], ['mercury',4,'#a8a8a8'], ['venus',5.5,'#f5e6c8'], ['mars',4.5,'#ff6b6b'],
+  var WANDER = [ // Earth-centric AU order later; size/colour here. Luna closest · WP Lunar distance 0.00257 au
+    ['moon',9,'#c8d6e5'], ['sun',13,'#ffd93d'], ['mercury',4,'#a8a8a8'], ['venus',5.5,'#f5e6c8'], ['mars',4.5,'#ff6b6b'],
     ['jupiter',7,'#d4a574'], ['saturn',6.5,'#e8d090'], ['uranus',5,'#7fdbda'], ['neptune',5,'#4d96ff']];
+  // mean AU from Earth when live wander.au missing · FootPrint META + Wikipedia (data/gut/earth-au-distances.json)
+  var AU_EARTH_MEAN = {moon:0.00257, sun:1, mercury:1.039, venus:1.138, mars:1.688, jupiter:5.203, saturn:9.555, uranus:19.182, neptune:30.058};
 
   // THE SKY is not worked out here. /static/sky.js is the one sky every face reads: gaiaSky.wander(ms, lonEast)
-  // gives how far round the sun's path the sun, the moon and the planets stand (ecliptic longitude, degrees, seen
-  // from the earth), the point of that path on the meridian at lonEast, and the moon's elongation and lit part.
-  // How good it is, and how it was checked, is written at the top of that file.
+  // gives ecliptic longitude (seen from Earth) AND au_from_earth (Luna ≈ 0.00257 au · Sun ≈ 1 au · planets live).
+  // Corona paints radius by log AU outside geosync so Luna is the innermost celestial body — not the Sun.
 
   var NS = 'http://www.w3.org/2000/svg', C = 500, SHELL0 = 132, STEP = 37, GAP = 10, SPAN = 168 * Math.PI / 180, VIRTUAL_W = 1280, VIRTUAL_H = 800;
   var board = document.getElementById('body-board'), back = document.getElementById('body-back'), say = document.getElementById('sphere-say'),
@@ -995,41 +999,65 @@ setInterval(rotatePainting, 20000);
       if (awake.length > 1 && (awake.length > 2 || n === 0)) gTri.appendChild(svg('line', {'class': 'tri', x1: i.x, y1: i.y, x2: o.x, y2: o.y}));
     });
   }
-  function drawSky(){                             // the sky ring: where sun, moon and planets stand at the shared time
-    var S0 = window.gaiaSky, O = window.gaiaOne, rs = shell('sky');
+  function mapAuR(au){                             // FootPrint mapAuRadius · log so Luna…Neptune share the sky band
+    if (window.gaiaSky && window.gaiaSky.mapAuRadius) return window.gaiaSky.mapAuRadius(au, 40);
+    return Math.log(1 + Math.max(0, au)) / Math.log(41);
+  }
+  function skyRadius(au, rInner, rOuter){          // Luna near geosync · Neptune near outer sky
+    var t = Math.max(0.06, Math.min(1, mapAuR(au)));
+    return rInner + (rOuter - rInner) * t;
+  }
+  function drawSky(){                             // sky band: longitude = ecliptic · radius = AU from Earth (Luna closest)
+    var S0 = window.gaiaSky, O = window.gaiaOne, rOuter = shell('sky'), rInner = shell('geosync') + 16;
     var awake = HUDS.filter(function(h){ return h.state > 0; });
     clear(gSky);
-    gSky.appendChild(svg('circle', {'class': 'skyring', cx: C, cy: C, r: rs}));
-    if (!S0 || !S0.wander) {                       // the one sky did not load: the ring stands empty and says so
-      rest = (awake.length ? awake.length + ' awake \u00b7 ' : 'one body \u00b7 eight layers \u00b7 ') + 'the sky is not here: /static/sky.js did not load \u00b7 rings not to scale';
+    gSky.appendChild(svg('circle', {'class': 'skyring', cx: C, cy: C, r: rOuter}));
+    gSky.appendChild(svg('circle', {'class': 'skyring', cx: C, cy: C, r: rInner, 'stroke-opacity': '.25'}));
+    if (!S0 || !S0.wander) {
+      rest = (awake.length ? awake.length + ' awake \u00b7 ' : 'one body \u00b7 eight layers \u00b7 ') + 'the sky is not here: /static/sky.js did not load \u00b7 AU rings need sky.js';
       if (!told) say.textContent = rest;
       return;
     }
     var ahead = O ? O.state.ahead : 0, place = O && O.state.place, ms = Date.now() + ahead, moonName = S0.moonName;
-    var sky = S0.wander(ms, place ? place.lon : anchorLon || 0);   // the meridian of the pin every face stands on, or of the gate's anchor
+    var sky = S0.wander(ms, place ? place.lon : anchorLon || 0);
+    var auOf = function(name){
+      if (S0.auFromEarth) return S0.auFromEarth(name, sky);
+      return (sky.au && sky.au[name] != null) ? sky.au[name] : (AU_EARTH_MEAN[name] || 1);
+    };
+    // faint AU guide rings (mean): Luna · Sun · Jupiter
+    [['moon',0.00257],['sun',1],['jupiter',5.203]].forEach(function(g){
+      var rr = skyRadius(g[1], rInner, rOuter);
+      gSky.appendChild(svg('circle', {'class': 'skyring', cx: C, cy: C, r: rr, 'stroke-dasharray': '2 6', 'stroke-opacity': '.22'}));
+      gSky.appendChild(svg('text', {'class': 'halo', x: C + 4, y: C - rr + 4, style: 'fill:#576574;font-size:9px'}, g[0] + ' ' + g[1] + ' au'));
+    });
     for (var t = 0; t < 360; t += 30) {
-      var p = onSky(t, rs - 5, sky), q = onSky(t, rs + 5, sky);
+      var p = onSky(t, rOuter - 5, sky), q = onSky(t, rOuter + 5, sky);
       gSky.appendChild(svg('line', {'class': 'tick', x1: p[0], y1: p[1], x2: q[0], y2: q[1]}));
     }
-    var S = onSky(sky.sun, rs, sky), M = onSky(sky.moon, rs, sky);
+    var moonAu = auOf('moon'), sunAu = auOf('sun');
+    var S = onSky(sky.sun, skyRadius(sunAu, rInner, rOuter), sky), M = onSky(sky.moon, skyRadius(moonAu, rInner, rOuter), sky);
     gSky.appendChild(svg('path', {'class': 'syz', d: 'M' + C + ',' + C + ' L' + S[0] + ',' + S[1] + ' L' + M[0] + ',' + M[1] + ' Z'}));
     var last = null, stack = 0;
-    WANDER.map(function(w){ return {name: w[0], size: w[1], colour: w[2], lon: sky[w[0]]}; })
-      .sort(function(a, b){ return a.lon - b.lon; })
+    WANDER.map(function(w){
+      var au = auOf(w[0]);
+      return {name: w[0], size: w[1], colour: w[2], lon: sky[w[0]], au: au, r: skyRadius(au, rInner, rOuter)};
+    })
+      .sort(function(a, b){ return a.au - b.au || a.lon - b.lon; })   // paint near→far (Luna first)
       .forEach(function(w){
-        var p = onSky(w.lon, rs, sky), g = svg('g', {'class': 'wander'});
-        stack = last != null && w.lon - last < 9 ? stack + 1 : 0; last = w.lon;   // close together: the names step down
-        var toward = p[0] < C ? 1 : -1;                                           // the name stands beside its mark, on the side towards the middle
+        var p = onSky(w.lon, w.r, sky), g = svg('g', {'class': 'wander', 'data-au': String(w.au)});
+        stack = last != null && Math.abs(w.lon - last) < 9 ? stack + 1 : 0; last = w.lon;
+        var toward = p[0] < C ? 1 : -1;
         g.appendChild(svg('circle', {cx: p[0], cy: p[1], r: w.size, fill: w.colour, 'fill-opacity': w.name === 'moon' ? (0.3 + 0.7 * sky.lit).toFixed(2) : '.95'}));
-        g.appendChild(svg('text', {'class': 'halo', x: p[0] + toward * (w.size + 6), y: p[1] + 4 + stack * 14, 'text-anchor': toward > 0 ? 'start' : 'end'}, w.name));
-        g.appendChild(svg('title', {}, w.name + ' \u00b7 ecliptic longitude ' + w.lon.toFixed(1) + '\u00b0' +
+        g.appendChild(svg('text', {'class': 'halo', x: p[0] + toward * (w.size + 6), y: p[1] + 4 + stack * 14, 'text-anchor': toward > 0 ? 'start' : 'end'},
+          w.name === 'moon' ? 'luna' : w.name));
+        g.appendChild(svg('title', {}, (w.name === 'moon' ? 'Luna' : w.name) + ' \u00b7 ' + w.au.toFixed(w.au < 0.01 ? 5 : 3) + ' au from Earth \u00b7 lon ' + w.lon.toFixed(1) + '\u00b0' +
           (w.name === 'moon' ? ' \u00b7 ' + moonName(sky.elong) + ', ' + Math.round(sky.lit * 100) + '% lit' : '')));
         gSky.appendChild(g);
       });
     rest = (awake.length ? awake.length + ' awake \u00b7 ' : 'one body \u00b7 eight layers \u00b7 ') +
-      'sun ' + Math.round(sky.sun) + '\u00b0 \u00b7 moon ' + moonName(sky.elong) + ' ' + Math.round(sky.lit * 100) + '% \u00b7 ' +
+      'luna ' + moonAu.toFixed(5) + ' au \u00b7 sun ' + sunAu.toFixed(3) + ' au \u00b7 ' + moonName(sky.elong) + ' ' + Math.round(sky.lit * 100) + '% \u00b7 ' +
       (place ? 'the meridian over ' + String(place.name).split(' \u2014 ')[0] + ' up' : anchorLon == null ? 'Greenwich meridian up' : 'the meridian over the anchor up') +
-      (ahead ? ' \u00b7 ' + S0.stamp(ms, true) : '') + (klein ? ' \u00b7 inverted' : '') + ' \u00b7 rings not to scale';
+      (ahead ? ' \u00b7 ' + S0.stamp(ms, true) : '') + (klein ? ' \u00b7 inverted' : '') + ' \u00b7 radius = Earth AU (log) \u00b7 WP+FootPrint';
     if (!told) say.textContent = rest;
   }
   function draw(){ drawBody(); drawSky(); }

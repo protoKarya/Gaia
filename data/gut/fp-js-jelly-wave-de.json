@@ -1,0 +1,18 @@
+{
+  "ts": "2026-12-09T16:01:02Z",
+  "proved_at": "2026-12-09T16:03:00Z",
+  "wave": "D+E",
+  "orrery": "retired-stub -> FootPrint ?view=orrery",
+  "globe_core": "thin chassis · legacy=?legacyChassis=1",
+  "pt_host": "kept (WASM bridge)",
+  "primal": "gaia-hud-rs tube_feet orrery -> FootPrint CIS",
+  "tip_bundle": "index-DHm4xR_C.js",
+  "nucleus_chunk": "nucleus-dogfood-B5Kkx6-s.js",
+  "biomegate": {
+    "static_orrery_bytes": 1830,
+    "static_globe_core_bytes": 1650,
+    "legacy_bytes": 271481,
+    "footprint_www": "/opt/Gaia/footprint-www/footprint"
+  },
+  "handoff": "wateringHole/handoffs/FOOTPRINT_JS_JELLY_EXECUTE_DE_2026-12-09.md"
+}

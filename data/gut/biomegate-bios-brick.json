@@ -1,0 +1,13 @@
+{
+  "stamp": "biomegate-no-boot-rootcause",
+  "when_utc": "2026-12-08T15:16:00Z",
+  "root_cause": "open case flipped; RTX 3090 unseated (not primarily BIOS brick)",
+  "also": "BIOS Above4G/40-bit + knob-to-3 may still need CMOS clear if POST fails after GPU reseat",
+  "lan_at_report": { "ping_192.168.4.114": false },
+  "next": [
+    "resear 3090 + move into old closed case",
+    "Akida out until ssh stable",
+    "then PCIEX1 only"
+  ],
+  "board": "TRX40 AORUS MASTER"
+}

@@ -1,0 +1,22 @@
+{
+  "ts": "2026-12-09T16:05:00Z",
+  "action": "melt_gaia_tissue_open_only",
+  "host": "http://127.0.0.1:11434",
+  "removed": [
+    "gaia-self:2026-12-08",
+    "gaia-tissue-code:2026-12-05",
+    "gaia-tissue-code:2026-12-07",
+    "gaia-tissue-cortex:2026-12-07",
+    "gaia-tissue-forge:2026-12-07",
+    "gaia-tissue-heart:2026-12-05",
+    "gaia-tissue-reason:2026-12-07",
+    "gaia:latest"
+  ],
+  "tissue_left": 0,
+  "archive": "gaia/sovereign-local/configs/modelfiles/_archived_tissue_experiment_2026-12-09",
+  "pins": {
+    "agent": "hermes4:14b",
+    "code_act": ["qwen3.6:35b-a3b", "qwen4:35b-a3b"],
+    "fast": "qwen3:8b"
+  }
+}

@@ -81,6 +81,18 @@ pub fn build_senses_json(repo: &Path, vantage: &str, path_hint: &str, ua: &str) 
     )
 }
 
+/// LARVAL protective catalog — progressive senses petals · mobile/desk tiers.
+/// Prefer gut stamp; fallback embeds minimal law so WAN never 500s.
+pub fn capability_json(repo: &Path) -> String {
+    let path = repo.join("data/gut/senses-capability.json");
+    if let Ok(raw) = std::fs::read_to_string(&path) {
+        if raw.trim_start().starts_with('{') {
+            return raw;
+        }
+    }
+    r#"{"ok":true,"id":"senses-capability","stage":"LARVAL","law":"progressive petals · FootPrint CIS · no legacy globe chassis","tiers":{"mobile":{"max_scripts":8},"reduced":{"max_scripts":18},"desk":{"max_scripts":48}},"footprint":{"lan":"http://192.168.4.114:8096/footprint/","wan":"https://footprint.primals.eco/footprint/"}}"#.into()
+}
+
 /// Body-layer cells on nestgate.io — one living bolus for pulse/sensors/temporal/earth/reedit/neurons/models.
 pub fn build_amoeba_json(repo: &Path, vantage: &str, path_hint: &str, ua: &str) -> String {
     let atomic_tot = observe_request(path_hint, ua);

@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "organ": "earth-au-distances",
+  "law": "Earth-centric AU · Luna is the closest celestial body to Earth · Sun ≈ 1 au · FootPrint META + Wikipedia",
+  "stack": "github>hud-skin>nest-body~primals",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Lunar_distance",
+    "https://en.wikipedia.org/wiki/Astronomical_unit",
+    "ingested/eastgate-footprint/.../globe/orrery.ts META.meanAu"
+  ],
+  "notes": {
+    "moon": "mean lunar distance ≈ 384399 km ≈ 0.00257 au (WP Lunar distance)",
+    "sun": "1 au ≡ mean Earth–Sun distance (WP Astronomical unit)",
+    "planets": "live geocentric AU from Schlyter/sky.js wander · meanAu heliocentric for FootPrint stage",
+    "paint": "nestgate corona maps log(1+au_from_earth) outside geosync · Luna innermost"
+  },
+  "au_from_earth_mean": {
+    "moon": 0.00257,
+    "sun": 1.0,
+    "mercury": 1.039,
+    "venus": 1.138,
+    "mars": 1.688,
+    "jupiter": 5.203,
+    "saturn": 9.555,
+    "uranus": 19.182,
+    "neptune": 30.058
+  },
+  "heliocentric_mean_au_footprint": {
+    "sun": 0,
+    "mercury": 0.387,
+    "venus": 0.723,
+    "earth": 1.0,
+    "mars": 1.524,
+    "jupiter": 5.203,
+    "saturn": 9.555,
+    "uranus": 19.182,
+    "neptune": 30.058,
+    "moon_earth": 0.00257
+  },
+  "order_from_earth": ["moon", "sun", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune"]
+}

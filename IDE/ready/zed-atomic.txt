@@ -1,20 +1,15 @@
-# Zed Â· Gaia mise Â· GPL-3 Rust Cursor-class probe
+# Zed Â· Gaia mise Â· OPEN MODELS ONLY Â· 2026-12-09
 
 Binary: %LOCALAPPDATA%\Programs\Zed\Zed.exe
 Settings: %APPDATA%\Zed\settings.json
 Launch:  gaia-zed   OR   .\IDE\bin\mise-zed.ps1 -Open
 
-Providers (Agent panel model picker):
-  gaia_atomic   -> http://127.0.0.1:7780/v1   (PRIMARY)
-    models: gaia-tissue-code:2026-12-07 Â· qwen3.8:27b Â· qwen2.5-coder:14b
-  gaia_coliseum -> http://192.168.4.114:11434/v1
-  ollama        -> http://127.0.0.1:11434 (auto_discover)
+Providers (Agent panel):
+  ollama        -> http://127.0.0.1:11434   DEFAULT agent = hermes4:14b
+  gaia_atomic   -> http://127.0.0.1:7780/v1  hermes / qwen3.6 / qwen4 / qwen3.8
+  gaia_coliseum -> http://192.168.4.114:11434/v1  (when green)
 
-API key: Agent Settings for gaia_atomic = ollama
-  (User env GAIA_ATOMIC_API_KEY already set)
+API key for gaia_atomic / coliseum: ollama
+  (User env GAIA_ATOMIC_API_KEY set)
 
-Law: Cline remains GaiaIDE primary until Zed proves better.
-Dogfood: one multi-file task in Zed Agent vs Cline Act.
-
-Parity: IDE/ready/zed-parity.txt · full capabilities (fixes parallel_tool_calls toast)
-MCP: squirrel + gaia in settings context_servers · base_keymap=VSCode · panel left
+Law: open models only (tissues melted). Cursor = capstone later.

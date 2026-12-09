@@ -104,6 +104,30 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         "/api/webpi" | "/webpi.json" => Some((JSON, crate::pi_webpi::json(repo))),
         "/api/neural-hud" | "/neural-hud.json" => Some((JSON, crate::pi_neural_hud::json(repo))),
         "/api/aspect" | "/api/hud-aspect" | "/aspect.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/hud-aspect-90.json")).unwrap_or_else(|_| "{\"ok\":true,\"desktop\":\"16:9\",\"mobile\":\"9:16\",\"shift_deg\":90}".into()))),
+        "/api/senses/capability" | "/api/senses-capability" | "/senses-capability.json" => {
+            Some((JSON, crate::senses_world::capability_json(repo)))
+        }
+        "/api/wan-totality" | "/api/totality" | "/wan-totality.json" | "/data/wan-totality.json" => {
+            Some((
+                JSON,
+                std::fs::read_to_string(repo.join("data/wan-totality.json"))
+                    .or_else(|_| std::fs::read_to_string(repo.join("data/gut/wan-totality-stats.json")))
+                    .unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"wan-totality\"}".into()),
+            ))
+        }
+        "/api/wan-totality/catalog" | "/api/totality/catalog" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wan-totality-catalog.json"))
+                .unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"wan-totality-catalog\"}".into()),
+        )),
+        "/api/shape-totality" | "/api/shape" | "/shape-totality.json" | "/data/shape-totality.json" => {
+            Some((
+                JSON,
+                std::fs::read_to_string(repo.join("data/gut/shape-totality.json"))
+                    .or_else(|_| std::fs::read_to_string(repo.join("data/shape-totality.json")))
+                    .unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"shape-totality\"}".into()),
+            ))
+        }
         "/api/snapshot" | "/snapshot.json" => Some((JSON, crate::rain_flow::membrane_json())),
         "/api/graph.json" | "/graph.json" | "/api/graph" | "/api/clutch" => Some((JSON, crate::clutch_graph::json(repo))),
         "/api/gis/reality" | "/api/noaa" | "/api/nesdis" => Some((JSON, crate::noaa_reality::json())),
@@ -130,6 +154,8 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         // /api/reedit handled above early-return (POST+GET)
         "/api/bill" | "/api/faces" | "/bill.json" => Some((JSON, crate::kevin_bill::json())),
         "/api/detroit" | "/api/publicrecord" | "/api/tuebor" | "/api/surface-walk" | "/detroit.json" => Some((JSON, crate::detroit_bill::json())),
+        "/api/gps" | "/api/gps/zenodo" | "/gps-zenodo.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/gps-zenodo-17653393.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"gps-zenodo\"}".into()))),
+        "/api/tideglass" | "/api/tideglass/kingdom" | "/tideglass-kingdom.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/tideglass-kingdom.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"tideglass-kingdom\"}".into()))),
         "/api/experiments" | "/api/labs" | "/experiments.json" | "/live-labs.json" => Some((JSON, crate::experiment_lab::catalog(repo))),
         "/api/experiments/runs" | "/api/experiment-runs" | "/experiment-runs.json" => Some((JSON, if method == "POST" {
             crate::experiment_lab::post_run(repo, body)

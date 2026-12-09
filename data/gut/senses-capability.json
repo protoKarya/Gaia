@@ -1,0 +1,62 @@
+{
+  "id": "senses-capability",
+  "stage": "LARVAL",
+  "law": "LARVAL = protective interphase · progressive petals · never dump full desk chassis on mobile/WAN caches",
+  "ts": "2026-12-09T16:40:00Z",
+  "footprint": {
+    "lan": "http://192.168.4.114:8096/footprint/",
+    "wan": "https://footprint.primals.eco/footprint/",
+    "orrery": "?view=orrery&keepView=1&cis=1&embed=1",
+    "globe": "?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1"
+  },
+  "forbidden": [
+    "/static/js/gaia-globe-core.legacy.js",
+    "fat gaia-orrery chassis fetch",
+    "HTML SPA fallback as JS"
+  ],
+  "tiers": {
+    "mobile": {
+      "max_scripts": 8,
+      "petals": [
+        "/static/js/redox/emitted/amalgam-bus.js",
+        "/static/js/redox/emitted/biomegate-footprint-bridge.js",
+        "/static/js/redox/emitted/null-point.js",
+        "/static/js/redox/emitted/footprint-live.js",
+        "/static/js/redox/emitted/senses-boot.js",
+        "/static/js/redox/emitted/senses-larval-gate.js"
+      ],
+      "note": "FootPrint CIS iframe is the meat · no stereo-chiasm · no aperture megascript"
+    },
+    "reduced": {
+      "max_scripts": 18,
+      "extra": [
+        "/static/js/redox/emitted/hud-desk-edge.js",
+        "/static/js/redox/emitted/hud-body-origin.js",
+        "/static/js/redox/emitted/hud-trefoil-outer.js",
+        "/static/js/redox/emitted/hud-layer-cam.js",
+        "/static/js/redox/emitted/orrery-orbits.js",
+        "/static/js/redox/emitted/footprint-relief.js",
+        "/static/js/redox/emitted/chrome-wire.js"
+      ]
+    },
+    "desk": {
+      "max_scripts": 48,
+      "note": "Full RNA emit set · still no legacy globe chassis · gaia-pt-host only if WASM needed"
+    }
+  },
+  "redox_queue": {
+    "P0_compat_shims": ["redox/orrery-orbits.js", "redox/footprint-relief.js"],
+    "P1_promote_to_rna_ts": [
+      "biomegate-footprint-bridge",
+      "coding-agent-hud",
+      "klein-fold-hud",
+      "hud-persistent-ide"
+    ],
+    "P2_rust_primals": [
+      "senses capability JSON (gaia-hud-rs)",
+      "solar/atlas already senses_world.rs",
+      "orrery math → barraCuda / FootPrint TS fixtures"
+    ],
+    "P3_wan_deploy": ["eastGate static sync", "Willis HUD gaia-hud-rs rebuild"]
+  }
+}

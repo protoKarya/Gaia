@@ -42,17 +42,16 @@
       return base + "?view=orrery&keepView=1&cis=1&embed=1";
     }
     function ensureOrrery() {
-      if (document.querySelector('iframe[src*="view=orrery"],iframe[src*="footprint"][data-cis],#fp-hud-mirror,[data-fold="cis-mesh"]')) {
-        return;
-      }
-      if (window.GAIA_ORRERY || document.getElementById("gaia-orrery-js")) return;
+      // Wave F: never fetch gaia-orrery.js — WAN/eastGate still serve fat pre-jelly.
+      if (window.GAIA_ORRERY) return;
       window.G = window.G || {};
       window.G.drawModules = window.G.drawModules || [];
-      var s = document.createElement("script");
-      s.id = "gaia-orrery-js";
-      s.src = "/static/js/gaia-orrery.js?v=73";
-      s.async = true;
-      document.head.appendChild(s);
+      window.GAIA_ORRERY = {
+        retired: true,
+        prefer: "footprint-orrery",
+        url: fpOrreryUrl,
+        law: "WAN/LAN FootPrint owns solar orrery · inline marker (no chassis fetch)"
+      };
     }
     function ensureTurn3d() {
       if (window.GaiaTurn3d) return window.GaiaTurn3d;

@@ -36,8 +36,12 @@ describe('planet-bodies · Skellig sun-dancer + moons', () => {
     expect(nearestWalkBody(bodies, screen, 105, 102)).toBe('moon');
     expect(nearestWalkBody(bodies, screen, 205, 148)).toBe('ganymede');
     expect(nearestWalkBody(bodies, screen, 10, 10)).toBeNull();
-    expect(isWalkBody('pluto')).toBe(false);
+    expect(isWalkBody('pluto')).toBe(true);
+    expect(isWalkBody('venus')).toBe(true);
+    expect(isWalkBody('jupiter')).toBe(true);
     expect(isWalkBody('moon')).toBe(true);
     expect(isWalkBody('ganymede')).toBe(true);
+    expect(isWalkBody('callisto')).toBe(true);
+    expect(planetBody('earth')?.hasGlobe).toBe(true);
   });
 });

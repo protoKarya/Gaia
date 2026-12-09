@@ -75,7 +75,11 @@ export function initGlobeTrackball(map: L.Map): void {
   hookSolarMoonsMap(map);
   onFocusedBodyChange(() => {
     if (member === 'solar') drawSolarFn();
+    if (member === 'globe') draw();
     updateRealityLock();
+  });
+  window.addEventListener('footprint:body-globe-hydrated', () => {
+    if (member === 'globe') draw();
   });
 
   const canvas = document.createElement('canvas');

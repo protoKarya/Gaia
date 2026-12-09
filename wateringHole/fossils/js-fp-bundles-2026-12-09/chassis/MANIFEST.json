@@ -1,0 +1,34 @@
+{
+  "ts": "2026-12-09T16:01:02Z",
+  "wave": "D+E",
+  "actions": [
+    {
+      "do": "retire-orrery",
+      "fossil": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\chassis\\gaia-orrery.js",
+      "shim_bytes": 1830
+    },
+    {
+      "do": "thin-globe-core",
+      "fossil": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\chassis\\gaia-globe-core.js",
+      "legacy": "static/js/gaia-globe-core.legacy.js",
+      "shim_bytes": 1650,
+      "legacy_bytes": 271481
+    },
+    {
+      "do": "patch-orrery-orbits-rna"
+    },
+    {
+      "do": "patch-orrery-orbits-emitted"
+    },
+    {
+      "do": "patch-biomegate-bridge"
+    },
+    {
+      "do": "primal-tube-feet-orrery"
+    },
+    {
+      "do": "write-primal-math",
+      "path": "ingested\\eastgate-footprint\\protists-work\\src\\client\\globe\\primal-math.ts"
+    }
+  ]
+}

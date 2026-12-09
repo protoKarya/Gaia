@@ -5,6 +5,8 @@
  */
 import { CAS_PATH } from '../constants.js';
 import { HOME } from './globe/constants.js';
+import { orreryAt } from './globe/orrery.js';
+import { orreryNucleusScene } from './globe/primal-math.js';
 import { isPetalTongueConnected, rpcCall, rpcNotify } from './petal-tongue.js';
 
 export type NucleusDogfoodReport = {
@@ -100,6 +102,7 @@ export async function probeNucleusRender(
     const live = await rpcCall<{ status?: string }>('health.liveness');
     const caps = await rpcCall<{ capabilities?: string[] }>('capabilities.list').catch(() => null);
     const scene = footprintCompassScene(skyYear);
+    const orreryScene = orreryNucleusScene(new Date(), orreryAt(new Date()));
     let scenePushed = false;
     try {
       await rpcCall('visualization.render.scene', { scene, format: 'json' });
@@ -107,6 +110,11 @@ export async function probeNucleusRender(
     } catch {
       rpcNotify('visualization.render.scene', { scene, format: 'json' });
       scenePushed = true;
+    }
+    try {
+      await rpcCall('visualization.render.scene', { scene: orreryScene, format: 'json' });
+    } catch {
+      rpcNotify('visualization.render.scene', { scene: orreryScene, format: 'json' });
     }
     return {
       petalConnected: true,
@@ -118,6 +126,7 @@ export async function probeNucleusRender(
       capabilities: caps?.capabilities ?? null,
       note: [
         scenePushed ? 'petalTongue scene↑' : 'petalTongue',
+        `orreryNodes=${orreryScene.nodes.length}`,
         casOk ? 'CAS↑' : 'CAS↓',
         nestgateFootprint ? 'nestGate footprint.ping↑' : 'footprint.ping↓',
         plateNote || 'plate?',

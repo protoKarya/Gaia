@@ -7,9 +7,9 @@
 ## Gaia AI IDE law (2026-12-07)
 
 - **Mouth:** `http://127.0.0.1:7780/v1` (ATOMIC) → fleet → coliseum. WAN tip `https://ai.primals.eco/v1`.
-- **Models:** Plan/dogfood `gaia-tissue-code:2026-12-07` · Act `qwen3.8:27b` · FIM `qwen2.5-coder:1.5b`. Never `latest`.
-- **Agents:** Cline primary **until a better sovereign option proves itself** · Kilo secondary · Continue = FIM only · Aider/OpenCode = terminal · Copilot OFF. Watch: Zed / Unaligned (GPL-3 Rust) — see `wateringHole/handoffs/SOVEREIGN_CURSOR_CLASS_HUNT_2026-12-07.md`.
-- **MCP:** `squirrel` (senses) + `gaia`/`gaia-hands` (files). MCP ≠ chat base URL. Sparse tools per turn.
+- **Models (open only · 2026-12-09):** Agent `hermes4:14b` · Act `qwen3.6:35b-a3b` / `qwen4:35b-a3b` / `qwen3.8:27b` · Fast `qwen3:8b` · FIM `qwen2.5-coder:1.5b` if present. **No `gaia-tissue-*`** (melted experiment). Catalog: `gaia/sovereign-local/MODEL_CATALOG.md`.
+- **Agents:** Cline primary **until a better sovereign option proves itself** · Kilo secondary · Continue = FIM only · Aider/OpenCode = terminal · Copilot OFF. Watch: Zed / Unaligned / OpenCursor — see `SOVEREIGN_CURSOR_CLASS_HUNT` + `LOCAL_AGENTIC_PROOF_GAPS_AND_CURSOR_CLASS_OSINT`.
+- **MCP:** `squirrel` (senses) + `gaia`/`gaia-hands` (files · `GAIA_MODEL=hermes4:14b`). MCP ≠ chat base URL. Sparse tools per turn.
 - **Git absorb:** push `origin` (GitHub `protoKarya/Gaia`) + `eastgate` / `forge-gaia` (Forgejo). Organism pulls; don’t rsync fossils.
 - **Lane:** FREE local. Cursor Ultra = optional turbo only. No cloud MCP defaults.
 

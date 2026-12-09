@@ -15,6 +15,9 @@ const BASE = cogenBase();
 function slugPaper(name: string): string {
   return String(name || "").toLowerCase().replace(/_/g, "-");
 }
+function paperHref(name: string): string {
+  return `${BASE}${slugPaper(name)}/`;
+}
 const TCOL: Record<string, string> = { oral: "#4ade80", written: "#d4a574", i: "#c084fc", o: "#4ade80", w: "#d4a574" };
 const FAM: Fam[] = [
   { id: "sporePrint", org: "protoKarya", ch: "i", kids: [["spore", "https://sporeprint.primals.eco/", "i"], ["cogen", BASE, "i"], ["hypothesis", "https://sporeprint.primals.eco/hypothesis/", "i"]] },
@@ -104,7 +107,7 @@ export function mount(el: HTMLElement | null, mode?: string): void {
     .join("");
   const papers = wide(
     uniq(P as unknown as unknown[][], 0),
-    (r) => BASE + slugPaper(String(r[0])) + "/",
+    (r) => paperHref(String(r[0])),
     (r) => String(r[0]).replace(/_/g, " ").slice(0, 22),
     1,
     "coGen · 27",

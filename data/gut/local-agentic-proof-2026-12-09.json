@@ -1,0 +1,23 @@
+{
+  "ts": "2026-12-09T16:00:00Z",
+  "law": "local agentic proof before Cursor capstone",
+  "fail": {
+    "host": "http://127.0.0.1:11435",
+    "model": "qwen3:8b",
+    "error": "fleet route failed: timed out"
+  },
+  "pass": {
+    "host": "http://127.0.0.1:11434",
+    "model": "hermes4:14b",
+    "tool": "list_dir",
+    "answer": [
+      "gaia_3body_pi_waltz_00001_.mp4",
+      "gaia_3body_self_fulcrum_00001_.mp4"
+    ],
+    "seconds": 18.9
+  },
+  "mcp_pin": {
+    "OLLAMA_HOST": "http://127.0.0.1:11434",
+    "GAIA_MODEL": "hermes4:14b"
+  }
+}

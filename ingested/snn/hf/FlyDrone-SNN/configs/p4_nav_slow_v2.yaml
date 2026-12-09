@@ -1,0 +1,21 @@
+# P4 Stage 2: Slow Navigation (speed=0.35, Gate G2)
+# Criteria: held_out crash <= 3%, progress >= 70% of teacher
+ckpt: flydrone/ckpt/p4_nav_slow_v2
+init_ckpt: flydrone/ckpt/p3_hover_v2
+teacher_speed: 0.35
+dart_episodes: 48
+dart_coll_sigma: 0.05
+dart_torque_sigma: 0.06
+init_rpy_noise: 0.12
+episode_sec: 15.0
+n_envs: 16
+n_workers: 4
+rls_reg: 1.0
+rls_passes: 1
+offline_epochs: 2
+dagger_episodes: 16
+eval_every: 4
+eval_episodes: 20
+lr: 0.0002
+lr_theta: 0.00003
+seed: 0

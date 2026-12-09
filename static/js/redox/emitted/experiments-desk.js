@@ -20,9 +20,57 @@
     },
     'gonzales': {
       tease: 'Pharmacology response surface',
-      why: 'Dose × assay. Run rolls a human assay into the table.',
+      why: 'Dose × assay. Run rolls a human assay into the table. GPS preprint lives next door.',
       href: '/gonzales', open: true,
       metric: 'response', lo: 0, hi: 1, loLabel: 'quiet', hiLabel: 'hot'
+    },
+    'gps-zenodo': {
+      tease: 'GPS preprint · Zenodo 17653393',
+      why: 'Transcriptomic drug discovery software. Dwell RCL · GPS4Drug · MolSearch — each click stamps a living run.',
+      href: '/gps', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'glance', hiLabel: 'dwell'
+    },
+    'gps-rcl': {
+      tease: 'RCL · clean LINCS profiles',
+      why: 'Robust collaborative learning component of GPS. Open Zenodo face then stamp a run.',
+      href: '/gps#rcl', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'noisy', hiLabel: 'robust'
+    },
+    'gps4drug': {
+      tease: 'GPS4Drug · structure → expression',
+      why: 'Screen libraries from chemical structure. Portal + ledger.',
+      href: 'http://apps.octad.org/GPS/', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'miss', hiLabel: 'hit'
+    },
+    'gps-molsearch': {
+      tease: 'MolSearch · MCTS optimize',
+      why: 'Multi-objective lead optimization. Dwell then stamp.',
+      href: '/gps#molsearch', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'raw', hiLabel: 'optimized'
+    },
+    'tideglass': {
+      tease: 'tideGlass · One Health kingdom',
+      why: 'Human·dog·cat first, then animal kingdom. Pick skin + cell, stamp a living assay.',
+      href: '/gps', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'dry', hiLabel: 'tide'
+    },
+    'tideglass-human': {
+      tease: 'Human cell/skin panel',
+      why: 'HEPG2 · PHH · keratinocytes · PBMC · neural — GPS + barrier models.',
+      href: '/gps#human', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'idle', hiLabel: 'assay'
+    },
+    'tideglass-dog': {
+      tease: 'Canine cell/skin panel',
+      why: 'Gonzales AD path — keratinocyte · PBMC · sensory · hepatocyte.',
+      href: '/gps#dog', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'idle', hiLabel: 'assay'
+    },
+    'tideglass-cat': {
+      tease: 'Feline cell/skin panel',
+      why: 'One Health feline branch — skin · immune · neural · liver.',
+      href: '/gps#cat', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'idle', hiLabel: 'assay'
     },
     'footprint': {
       tease: 'Field GIS — layers on the ground',
@@ -44,9 +92,15 @@
     },
     'play': {
       tease: 'Numinous PLAY rooms',
-      why: 'Rooms THROUGH nestgate. Run logs a play beat.',
+      why: 'Rooms THROUGH nestgate. Redox-linked to tideGlass kingdom · menagerie · Gray–Scott.',
       href: 'https://nestgate.io/play', open: true,
       metric: 'score', lo: 0, hi: 1, loLabel: 'quiet', hiLabel: 'alive'
+    },
+    'tideglass-redox': {
+      tease: 'tideGlass redox mesh',
+      why: 'Cross-system doors: Numinous · Gonzales · FootPrint · GPS · LTEE · Anderson.',
+      href: '/gps#redox', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'closed', hiLabel: 'open'
     },
     'bench': {
       tease: 'benchScale CI lab',
@@ -339,7 +393,7 @@
     var labs = (state.cat.labs || []).filter(function (l) {
       return /live-browser|live-door|hud-shell|gis-live|live-organ|roster|api/.test(l.kind || '');
     });
-    var featured = ['anderson-lab', 'ltee', 'gonzales', 'cogen', 'footprint', 'hypothesis', 'bench', 'play', 'springs'];
+    var featured = ['tideglass', 'tideglass-redox', 'play', 'gonzales', 'gps-zenodo', 'anderson-lab', 'ltee', 'footprint', 'hypothesis', 'cogen'];
     var byId = {};
     (state.cat.labs || []).forEach(function (l) { byId[l.id] = l; });
     featured.forEach(function (id) {

@@ -1,0 +1,14 @@
+{
+  "ts": "2026-12-09T15:09:08Z",
+  "law": "\u03c0-body = 3-body + Gaia-self \u2014 images + Sulphur I2V video",
+  "stills": [
+    "gaia_3body_av_hero_wide_00001_.png",
+    "gaia_3body_av_jitte_close_00001_.png",
+    "gaia_3body_av_self_gaze_00001_.png"
+  ],
+  "hero": "gaia_3body_av_hero_wide_00001_.png",
+  "videos": [
+    "gaia_3body_pi_waltz_00001_.mp4"
+  ],
+  "video_engine": "Sulphur-3-Q4_K_M + MiniMax H3 TE/VAE + turbo 8step"
+}

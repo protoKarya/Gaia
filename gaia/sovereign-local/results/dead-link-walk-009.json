@@ -1,0 +1,97 @@
+{
+  "id": "dead-link-walk",
+  "ts": "2026-12-09T17:42:45Z",
+  "law": "CROWN github.io + faces \u00b7 walk 404/dead \u00b7 redox redirects or retire",
+  "probed": 138,
+  "dead_n": 0,
+  "dead": [],
+  "by_host": {
+    "ai.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "defenddetroit.github.io": {
+      "ok": 2,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "detroit.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "ecoprimals.github.io": {
+      "ok": 4,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "footprint.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "gaia.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "github.com": {
+      "ok": 2,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "hud.primals.eco": {
+      "ok": 2,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "kevin.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "library.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "nestgate.io": {
+      "ok": 4,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "outer.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "protokarya.github.io": {
+      "ok": 103,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "sporeprint.primals.eco": {
+      "ok": 11,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "tuebor.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    },
+    "water.primals.eco": {
+      "ok": 1,
+      "dead": 0,
+      "dead_urls": []
+    }
+  },
+  "seeds_n": 58,
+  "hop2_n": 437
+}

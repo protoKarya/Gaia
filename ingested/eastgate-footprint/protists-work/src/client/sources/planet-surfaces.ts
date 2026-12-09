@@ -113,6 +113,27 @@ export function hookPlanetSurfaceMap(map: L.Map): void {
   });
 }
 
+/** Open a body's globe sphere (Earth = true land; others = body globe). */
+export function diveBodyGlobe(bodyId: WalkBodyId): void {
+  const meta = planetBody(bodyId);
+  if (!meta) return;
+  setFocusedBody(bodyId === 'earth' ? null : bodyId);
+  enableSource(dataSourceId(PLANET_SURFACES_ID));
+  applyMemberMode('globe');
+  if (mapRef) {
+    mapRef.setView([meta.walk.lat, meta.walk.lon], Math.min(meta.walk.zoom, 4), { animate: true });
+    window.setTimeout(() => {
+      void fetchSource(dataSourceId(PLANET_SURFACES_ID));
+      mapRef?.invalidateSize({ animate: false });
+    }, 120);
+  }
+  window.dispatchEvent(
+    new CustomEvent('footprint:body-globe', {
+      detail: { body: bodyId, name: meta.name, crs: meta.crs },
+    }),
+  );
+}
+
 /** Dive onto a body plate — Mercator walks body lon/lat as GIS. */
 export function divePlanetSurface(bodyId: WalkBodyId): void {
   if (isSolarMoonId(bodyId) && bodyId !== 'moon') {

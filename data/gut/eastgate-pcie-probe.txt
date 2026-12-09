@@ -1,0 +1,54 @@
+=== eastGate Akida why-it-works dump ===
+eastgate
+7.2.15-76070215-generic
+--- device ---
+0000:07:00.0 Co-processor [0b40]: Brainchip Inc AKD1000 Neural Network Coprocessor [Akida] [1e7c:bca1] (rev 01)
+BDF=0000:07:00.0
+0000:07:00.0 Co-processor [0b40]: Brainchip Inc AKD1000 Neural Network Coprocessor [Akida] [1e7c:bca1] (rev 01)
+	Physical Slot: 12
+	Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+
+	Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+	Latency: 0, Cache Line Size: 64 bytes
+	Interrupt: pin A routed to IRQ 270
+	IOMMU group: 22
+	Region 0: Memory at 4002c00000 (64-bit, prefetchable) [size=4M]
+	Region 2: Memory at 4002800000 (64-bit, prefetchable) [size=4M]
+	Region 4: Memory at 4002400000 (64-bit, prefetchable) [size=4M]
+	Capabilities: <access denied>
+	Kernel driver in use: akida-pcie
+	Kernel modules: akida_pcie
+
+--- parent bridge ---
+sysfs=/sys/bus/pci/devices/0000:07:00.0
+/sys/devices/pci0000:00/0000:00:1d.0/0000:07:00.0
+parent_dir=/sys/devices/pci0000:00/0000:00:1d.0
+/sys/bus/pci/devices/0000:07:00.0/..
+dev /sys/bus/pci/devices/0000:07:00.0
+realpath /sys/devices/pci0000:00/0000:00:1d.0/0000:07:00.0
+pci_chain ['0000:00:1d.0', '0000:07:00.0']
+parent_bdf 0000:00:1d.0
+enable 1
+irq 270
+current_link_speed 5.0 GT/s PCIe
+current_link_width 1
+max_link_speed 5.0 GT/s PCIe
+max_link_width 2
+numa_node -1
+local_cpulist 0-23
+resource:
+0x0000004002c00000 0x0000004002ffffff 0x000000000014220c
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000004002800000 0x0000004002bfffff 0x000000000014220c
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000004002400000 0x00000040027fffff 0x000000000014220c
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+0x0000000000000000 0x0000000000000000 0x0000000000000000
+
+driver akida-pcie
+--- Above 4G / BAR ---

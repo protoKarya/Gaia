@@ -19,6 +19,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
             "book" | "catalog" => "catalog".into(),
             "spore" | "print" | "footprint" => "sporeprint".into(),
             "evidence" | "cashforkids" => "detroit".into(),
+            "tideglass" | "gps" => "gps".into(),
             lab => lab.to_string(),
         };
     }
@@ -53,7 +54,8 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         "lenski" => "ltee".into(),
         "gonzalez" => "gonzales".into(),
         "experiments" | "live-labs" | "labs" | "experiment-runs" => "experiments".into(),
-        "footprint" | "tideglass" | "sign" | "wlan" => "senses".into(),
+        "gps" | "gps4drug" | "gps-zenodo" | "tideglass" | "zenodo-gps" | "molsearch" | "gps-rcl" => "gps".into(),
+        "footprint" | "sign" | "wlan" => "senses".into(),
         "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "stonehenge" | "anchors" => "history".into(),
         "land" | "apex" | "home" | "ecoprimal" | "ecoprimals" => "primals".into(),
         other => other.to_string(),
@@ -84,6 +86,13 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         }
         // GIS / organ shells on HUD (senses, paintings, …)
         let slug = map_alias(host, head);
+        // living experiments + GPS preprint must win before dissolve
+        if slug == "experiments" {
+            return Some(crate::experiment_lab::page(repo));
+        }
+        if slug == "gps" {
+            return Some(crate::experiment_lab::gps_page(repo));
+        }
         if let Some(shell) = render_core_shell(&slug) {
             return Some(shell);
         }
@@ -92,6 +101,16 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         }
         // last resort: dissolve with note — never silent empty
         return crate::living_shells::render_core_shell("dissolve");
+    }
+    // tideGlass mouth · kingdom experiment surface (not garden zola fossil)
+    if host.starts_with("tideglass.") || host == "tideglass.primals.eco" || host == "gps.primals.eco" {
+        let clean = path.trim_matches('/');
+        if clean == "experiments" || clean.starts_with("experiments/") {
+            return Some(crate::experiment_lab::page(repo));
+        }
+        if clean.is_empty() || matches!(clean, "index" | "gps" | "kingdom" | "lab") {
+            return Some(crate::experiment_lab::gps_page(repo));
+        }
     }
     if let Some(face) = crate::host_faces::render(host, &path) { return Some(face); }
     if host.starts_with("reedit.") { return Some(crate::reedit::page(host, &path)); }
@@ -127,15 +146,27 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
             return None;
         }
         // Brand home = Klein / Vitruvian corona (static/nestgate.html). Not the empty Trefoil stub.
+        // SHAPE=TOTALITY self-sort (? ?? ??? → surfaces) rides here via nestgate-shape-sort.
         if clean.is_empty() || matches!(clean, "index" | "klein" | "corona" | "face" | "tube") {
             let p = repo.join("static/nestgate.html");
             if let Ok(html) = std::fs::read_to_string(&p) {
+                let mut html = html;
                 // inject chrome-wire so ↑ HUD IDE / LAN /as/ rewrite works on BODY
-                let html = if html.contains("chrome-wire.js") {
-                    html
-                } else {
-                    html.replacen("</body>", "<script src='/static/js/redox/emitted/chrome-wire.js?v=50'></script></body>", 1)
-                };
+                if !html.contains("chrome-wire.js") {
+                    html = html.replacen(
+                        "</body>",
+                        "<script src='/static/js/redox/emitted/chrome-wire.js?v=50'></script></body>",
+                        1,
+                    );
+                }
+                if !html.contains("nestgate-shape-sort.js") {
+                    let inject = concat!(
+                        "<div id='sn-self-sort' data-petal='nestgate-shape-sort'></div>",
+                        "<script src='/static/js/redox/emitted/nestgate-shape-sort.js?v=1'></script>",
+                        "</body>",
+                    );
+                    html = html.replacen("</body>", inject, 1);
+                }
                 return Some(html);
             }
         }
@@ -181,6 +212,9 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     }
     if slug == "experiments" {
         return Some(crate::experiment_lab::page(repo));
+    }
+    if slug == "gps" {
+        return Some(crate::experiment_lab::gps_page(repo));
     }
     if let Some(shell) = render_core_shell(&slug) {
         return Some(shell);

@@ -150,7 +150,12 @@
         document.documentElement.dataset.hudCenter = "inverted";
         document.documentElement.classList.add("gaia-klein-inverted");
       }
+      document.body.classList.add("fp-cis-live");
+      document.body.classList.remove("sn-earth-focus");
       mount(box);
+      try {
+        window.GaiaSensesBoot && window.GaiaSensesBoot.paint && window.GaiaSensesBoot.paint();
+      } catch (_) {}
     }
   }
   var api = {

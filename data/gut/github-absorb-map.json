@@ -1,0 +1,61 @@
+{
+    "ts":  "2026-12-08T07:47:47.2747158-05:00",
+    "protoKarya_live_absorb":  [
+                                   {
+                                       "to":  "ecoPrimals",
+                                       "repo":  "sourDough",
+                                       "action":  "transfer"
+                                   },
+                                   {
+                                       "to":  "ecoPrimals",
+                                       "repo":  "cellMembrane",
+                                       "action":  "transfer"
+                                   },
+                                   {
+                                       "to":  "sporeGarden",
+                                       "repo":  "sporePrint",
+                                       "action":  "transfer",
+                                       "note":  "fix homepage to sporeprint.primals.eco"
+                                   },
+                                   {
+                                       "to":  "ecoPrimals",
+                                       "alt":  "syntheticChemistry",
+                                       "repo":  "rustChip",
+                                       "action":  "transfer"
+                                   },
+                                   {
+                                       "to":  "ecoPrimals",
+                                       "repo":  "metalForge",
+                                       "action":  "transfer_or_flesh"
+                                   },
+                                   {
+                                       "to":  null,
+                                       "repo":  "seaFloor",
+                                       "action":  "archive",
+                                       "note":  "junk stub 6KB"
+                                   },
+                                   {
+                                       "to":  "sporeGarden|ecoPrimals",
+                                       "repo":  "amoeba",
+                                       "action":  "decide"
+                                   },
+                                   {
+                                       "to":  "ecoPrimals/hud + metal Gaia",
+                                       "repo":  "Gaia",
+                                       "action":  "shadow_law",
+                                       "note":  "2.1GB monorepo"
+                                   }
+                               ],
+    "junk_later":  [
+                       "defendDetroit/detroit",
+                       "amicusContra empty archived stubs",
+                       "ecoPrimals/swarmVine thin",
+                       "protoKarya archived mega-dumps noise"
+                   ],
+    "already_canonical":  [
+                              "sporeGarden/footPrint",
+                              "defendDetroit/publicRecord",
+                              "ecoPrimals primals",
+                              "syntheticChemistry springs"
+                          ]
+}

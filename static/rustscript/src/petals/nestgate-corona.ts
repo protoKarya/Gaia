@@ -31,11 +31,18 @@ const PLANET_ART = [
   "134-backscan-same-tree.jpg",
 ];
 
-const st: { klein: boolean; data: CoronaPayload | null; artIdx: number; timer: number | null } = {
+const st: {
+  klein: boolean;
+  data: CoronaPayload | null;
+  artIdx: number;
+  timer: number | null;
+  host: HTMLElement | null;
+} = {
   klein: false,
   data: null,
   artIdx: 0,
   timer: null,
+  host: null,
 };
 
 async function fetchCorona(): Promise<Result<CoronaPayload, CoronaErr>> {
@@ -71,8 +78,27 @@ async function fetchCorona(): Promise<Result<CoronaPayload, CoronaErr>> {
   }
 }
 
+function ensureHost(): HTMLElement | null {
+  let host = st.host || document.getElementById("ng-corona-stage");
+  if (host) {
+    st.host = host;
+    return host;
+  }
+  const fold = document.getElementById("hud-body-klein");
+  const stage = document.getElementById("hud-stage") || document.querySelector("main.sn-wrap");
+  const parent = fold || stage || document.body;
+  host = document.createElement("div");
+  host.id = "ng-corona-stage";
+  host.dataset.mount = "nestgate-corona";
+  host.dataset.organ = "body";
+  host.style.cssText = "pointer-events:auto;position:relative;z-index:43";
+  parent.appendChild(host);
+  st.host = host;
+  return host;
+}
+
 function paint(): void {
-  const host = document.getElementById("ng-corona-stage");
+  const host = ensureHost();
   if (!host || !st.data) return;
   const d = st.data;
   const clk = document.getElementById("sn-utc");
@@ -138,12 +164,27 @@ export function mount(host: HTMLElement | null): Result<void, CoronaErr> {
   if (!host) return Err({ kind: "no_host" });
   host.dataset.petal = "nestgate-corona";
   host.dataset.organ = "body";
+  st.host = host;
   void load();
   return Ok(undefined);
 }
 
+function ensurePiHost(): HTMLElement | null {
+  let el = document.getElementById("ng-pi-globe");
+  if (el) return el;
+  const fold = document.getElementById("hud-body-klein");
+  const parent = fold || document.getElementById("hud-stage") || document.querySelector("main.sn-wrap") || document.body;
+  el = document.createElement("div");
+  el.id = "ng-pi-globe";
+  el.dataset.mount = "pi-senses";
+  el.style.cssText = "pointer-events:auto;position:relative;z-index:43";
+  parent.insertBefore(el, parent.firstChild);
+  return el;
+}
+
 function boot(): void {
-  st.klein = location.hash.includes("klein");
+  st.klein = location.hash.includes("klein") || document.documentElement.dataset.klein === "1";
+  ensureHost();
   if (document.documentElement.dataset.ngCoronaBound === "1") {
     void load();
     return;
@@ -154,6 +195,7 @@ function boot(): void {
     if (!t) return;
     if (t.closest("[data-ng-klein]")) {
       st.klein = !st.klein;
+      document.documentElement.dataset.klein = st.klein ? "1" : "0";
       const bus = (window as unknown as { GaiaRedoxBus?: { setKlein: (k: boolean) => void } }).GaiaRedoxBus;
       if (bus) bus.setKlein(st.klein);
       void load();
@@ -169,7 +211,7 @@ function boot(): void {
     void load();
   }, 15000);
   const pi = (window as unknown as { GaiaPiSenses?: { mount: (el: HTMLElement | null) => void } }).GaiaPiSenses;
-  if (pi) pi.mount(document.getElementById("ng-pi-globe"));
+  if (pi) pi.mount(ensurePiHost());
 }
 
 const api = {

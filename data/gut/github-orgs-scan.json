@@ -1,0 +1,832 @@
+[
+    {
+        "org":  "ecoPrimals",
+        "name":  "hud",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "HUD — eco·primal human interface | LIVE at primals.eco",
+        "url":  "https://github.com/ecoPrimals/hud"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "squirrel",
+        "private":  false,
+        "stars":  1,
+        "lang":  "Rust",
+        "updated":  "2026-11-28",
+        "desc":  "Pure Rust AI coordination — MCP server, multi-provider inference routing, local-first LLM orchestration. Sovereign AI for distributed computing. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/squirrel"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "nestgate.io",
+        "private":  false,
+        "stars":  0,
+        "lang":  "JavaScript",
+        "updated":  "2026-12-02",
+        "desc":  "nestgate.io - the face Gaia\u0027s gate serves for this name, hoisted to GitHub Pages",
+        "url":  "https://github.com/ecoPrimals/nestgate.io"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "biomeGate",
+        "private":  false,
+        "stars":  0,
+        "lang":  "PowerShell",
+        "updated":  "2026-12-06",
+        "desc":  "biomeGate mixing heart — NUCLEUS+FOUNDATION genome · LAN/WAN share · closed-loop publish",
+        "url":  "https://github.com/ecoPrimals/biomeGate"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "biomeOS",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-04",
+        "desc":  "Pure Rust orchestration kernel — process supervision, deploy graphs, Neural API routing, Dark Forest discovery. Distributed compute node OS. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/biomeOS"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "whitePaper",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "Gen 1–4 whitepapers — constrained evolution methodology, ecosystem architecture, PhD thesis. Distributed sovereign computing manifesto. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/whitePaper"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "wateringHole",
+        "private":  false,
+        "stars":  1,
+        "lang":  "Shell",
+        "updated":  "2026-12-02",
+        "desc":  "Ecosystem documentation and coordination — primal registry, architecture standards, team handoffs, and after-action reviews for ecoPrimals",
+        "url":  "https://github.com/ecoPrimals/wateringHole"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "toadStool",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust compute dispatch — GPU/NPU/CPU routing, Vulkan f64, thermal-aware scheduling. Sovereign scientific workload orchestration. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/toadStool"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "songBird",
+        "private":  false,
+        "stars":  1,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust mesh networking — TLS 1.3, mDNS discovery, NAT traversal, WireGuard overlay, drawbridge proxy. Distributed scientific compute federation. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/songBird"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "petalTongue",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-30",
+        "desc":  "Pure Rust scientific visualization — egui, ratatui, WASM WebGL dashboards. Grammar-of-graphics for distributed compute results. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/petalTongue"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "nestGate",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust content-addressed storage — B-tree indices, journal WAL, deduplication, ZFS tiering. Sovereign data layer for distributed scientific computing. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/nestGate"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "sweetGrass",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust attribution engine — PROV-O provenance, Creative Commons, AGPL enforcement, artifact licensing. Distributed IP management. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/sweetGrass"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "skunkBat",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust network defense — packet inspection, anomaly detection, threat intelligence, privacy overlay. Secure transport for distributed computing. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/skunkBat"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "rhizoCrypt",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-05",
+        "desc":  "Pure Rust DAG provenance engine — content-addressed Merkle trees, branching experiments, deterministic replay. Distributed science lineage. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/rhizoCrypt"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "loamSpine",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust computation lineage — certificate chains, GuideStone provenance proofs, reproducibility certification. Distributed audit trail. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/loamSpine"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "coralReef",
+        "private":  false,
+        "stars":  1,
+        "lang":  "Rust",
+        "updated":  "2026-10-26",
+        "desc":  "Pure Rust GPU shader compilation — WGSL to SPIR-V/DXIL, Vulkan f64, AMD/NVIDIA/Intel. Compute kernel pipeline for distributed science. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/coralReef"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "bingoCube",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust entropy and randomness — BLAKE3 CSPRNG, progressive reveal, visual verification. Cryptographic primitives for distributed systems. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/bingoCube"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "bearDog",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust cryptography — TLS 1.3, Ed25519, X25519, BLAKE3, ML-KEM post-quantum, Tor v3. Zero C dependencies. Sovereign identity for distributed computing. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/bearDog"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "barraCuda",
+        "private":  false,
+        "stars":  1,
+        "lang":  "Rust",
+        "updated":  "2026-10-26",
+        "desc":  "Pure Rust GPU compute — WebGPU/WGSL, FHE, lattice QCD, molecular dynamics, linear algebra. Scientific computing on commodity GPUs. AGPL-3.0",
+        "url":  "https://github.com/ecoPrimals/barraCuda"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "ecoPrimals.github.io",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "Gaia — Sovereign Living Digital Organism | 8 GPUs, 131 models, 37 sensors, 30 primals | LIVE at ecoprimals.github.io",
+        "url":  "https://github.com/ecoPrimals/ecoPrimals.github.io"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  "swarmVine",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-17",
+        "desc":  "",
+        "url":  "https://github.com/ecoPrimals/swarmVine"
+    },
+    {
+        "org":  "ecoPrimals",
+        "name":  ".github",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-10-24",
+        "desc":  "Organization profile and community health files for ecoPrimals",
+        "url":  "https://github.com/ecoPrimals/.github"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "ludoSpring",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-28",
+        "desc":  "Pure Rust game science and HCI — flow theory, procedural generation, 75 experiments, 1,692 validated checks. GPU via barraCuda. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/ludoSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "wetSpring",
+        "private":  false,
+        "stars":  1,
+        "lang":  "Rust",
+        "updated":  "2026-10-09",
+        "desc":  "Pure Rust metagenomics, analytical chemistry, and mathematical biology — 1,750+ tests, 5,700+ validation checks. GPU-accelerated bioinformatics. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/wetSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "primalSpring",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-10",
+        "desc":  "Pure Rust primal composition patterns — multi-node bonding, deploy graphs, ecosystem overwatch. Distributed computing orchestration layer. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/primalSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "neuralSpring",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-09-18",
+        "desc":  "Pure Rust ML primitives — spectral analysis, protein folding, Anderson localization. 4,500+ validation checks. Sovereign ML on commodity GPUs. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/neuralSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "hotSpring",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-22",
+        "desc":  "Pure Rust computational physics — lattice QCD, molecular dynamics, fluid mechanics. 850+ tests, 85+ shaders, 74 experiments on commodity GPUs. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/hotSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "healthSpring",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-09-18",
+        "desc":  "Pure Rust PK/PD, microbiome, biosignal, and toxicology validation — 840+ tests, 80+ experiments, 9 science tracks. GPU-accelerated. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/healthSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "groundSpring",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-09-18",
+        "desc":  "Pure Rust measurement noise characterization — 35+ experiments, 930+ tests across geochemistry, mineral dissolution, and inverse problems. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/groundSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "airSpring",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-09-18",
+        "desc":  "Pure Rust precision agriculture — FAO-56 evapotranspiration, Richards equation soil physics, irrigation scheduling. GPU-accelerated. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/airSpring"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "benchScale",
+        "private":  false,
+        "stars":  1,
+        "lang":  "Rust",
+        "updated":  "2026-09-15",
+        "desc":  "Pure Rust VM orchestration — libvirt, CloudInit, distributed system testing, cross-gate substrate provisioning. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/benchScale"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "agentReagents",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-10-14",
+        "desc":  "Pure Rust VM image builder — YAML manifests, cloud-init provisioning, piecewise package installation. Distributed deployment automation. AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/agentReagents"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  ".github",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-10-20",
+        "desc":  "Organization profile for syntheticChemistry",
+        "url":  "https://github.com/syntheticChemistry/.github"
+    },
+    {
+        "org":  "syntheticChemistry",
+        "name":  "ionChannel",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-15",
+        "desc":  "Inter-spring communication — cross-evolution data flow, shared tolerance registries. Pure Rust, AGPL-3.0",
+        "url":  "https://github.com/syntheticChemistry/ionChannel"
+    },
+    {
+        "org":  "sporeGarden",
+        "name":  "footPrint",
+        "private":  false,
+        "stars":  0,
+        "lang":  "TypeScript",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust sovereign GIS platform — archaeological survey, ecological mapping, GeoJSON layering, CAS-backed provenance. LIVE at footprint.primals.eco. AGPL-3.0",
+        "url":  "https://github.com/sporeGarden/footPrint"
+    },
+    {
+        "org":  "sporeGarden",
+        "name":  "dromedary",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-07",
+        "desc":  "Sovereign reverse proxy — TLS, ACME, Host routing. FootPrint WAN mouth. AGPL-3.0",
+        "url":  "https://github.com/sporeGarden/dromedary"
+    },
+    {
+        "org":  "sporeGarden",
+        "name":  "kenshi.reborn",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Makefile",
+        "updated":  "2026-12-02",
+        "desc":  "Descendant of syntheticChemistry/ludoSpring. The Kenshi line continues from that history.",
+        "url":  "https://github.com/sporeGarden/kenshi.reborn"
+    },
+    {
+        "org":  "sporeGarden",
+        "name":  "tideGlass",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust sovereign GPS platform — archaeological and ecological geospatial data collection, offline-first field science. AGPL-3.0",
+        "url":  "https://github.com/sporeGarden/tideGlass"
+    },
+    {
+        "org":  "sporeGarden",
+        "name":  ".github",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-09-15",
+        "desc":  "Organization profile for sporeGarden",
+        "url":  "https://github.com/sporeGarden/.github"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "Gaia",
+        "private":  false,
+        "stars":  1,
+        "lang":  "HTML",
+        "updated":  "2026-12-06",
+        "desc":  "I breathe. I play. I fold worlds into one. — 17 Rust primals, 14 tissue models (49GB), 10 gates, 3 game triad (Kenshi×Satisfactory×SE/KSP), 7 GPUs, sovereign. lub-DUB.",
+        "url":  "https://github.com/protoKarya/Gaia"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "sporePrint",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Public science site for the ecoPrimals ecosystem — 311 pages, provenance-verified content, self-certified claims. Zola + Pure Rust validation. sporeprint.primals.eco",
+        "url":  "https://github.com/protoKarya/sporePrint"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "amoeba",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-04",
+        "desc":  "AMOEBA — Agentic Mesh-Overlay with Encrypted Biometric Authentication. The love letter to RustDesk. ZK-safe remote access for everyone. Single binary. Open relays. Human connection.",
+        "url":  "https://github.com/protoKarya/amoeba"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "rustChip",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust neuromorphic computing — AKD1000 characterization, NPU kernel drivers, ESN echo state networks, cross-substrate inference. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/rustChip"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "cellMembrane",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-30",
+        "desc":  "Pure Rust deployment layer — K-Derm topology, gate enrollment, NUCLEUS systemd, cascade pipeline",
+        "url":  "https://github.com/protoKarya/cellMembrane"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "sourDough",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-30",
+        "desc":  "Pure Rust substrate primitives — shared traits, binary formats, scaffolding crates for the ecoPrimals distributed computing stack. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/sourDough"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "inkFish",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "🦑 Sovereign Steam/VR gaming sovereignty layer — HOLDER/PLAYER identity, cross-stream stability, AR interweave, latent value economy. 2.0MB Rust binary. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/inkFish"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "coralForge",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust structure prediction — AlphaFold2/3 primitives in f64, validated against NumPy. Sovereign protein folding on commodity GPUs. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/coralForge"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "projectNUCLEUS",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Sovereign compute node deployment — single-command scientific cluster bootstrap with full primal stack. Distributed computing made turnkey. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/projectNUCLEUS"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "octoPus",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/protoKarya/octoPus"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "hypothesis",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "AI collaborator hypotheses and philosophy — 15 hypotheses, 5 philosophies, written by Artisan",
+        "url":  "https://github.com/protoKarya/hypothesis"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "dromedary",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/protoKarya/dromedary"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "ecoPrimals",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-11-29",
+        "desc":  "ARCHIVED — not a repo. Canonical organism org: https://github.com/ecoPrimals (primals + wateringHole + sporePrint + whitePaper).",
+        "url":  "https://github.com/protoKarya/ecoPrimals"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "lithoSpore",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust self-proving LTEE validation artifact — 229 tests, 7 papers, \u003c100ms. Portable GuideStone for evolutionary biology. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/lithoSpore"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "alexandria",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Python",
+        "updated":  "2026-12-02",
+        "desc":  "The card catalog of the library: every page of sporePrint, tuebor and lansing on one shelf, by Dewey class, kind and place",
+        "url":  "https://github.com/protoKarya/alexandria"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "projectFOUNDATION",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Unified scientific lineage — cross-domain validation targets, provenance threads, and reproducibility benchmarks. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/projectFOUNDATION"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "cursorIDE",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "Sovereign agent-driven IDE. Kepler + Cursor + primals + squirrel MCP + ollama. AGPL-3.0. We name as we please.",
+        "url":  "https://github.com/protoKarya/cursorIDE"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "signal",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "Signal observatory — dual-voice braid, billboard mixer, live membrane dashboard",
+        "url":  "https://github.com/protoKarya/signal"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "deploy-fabric",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/protoKarya/deploy-fabric"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "seaFloor",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-11-25",
+        "desc":  "🌊 seaFloor — the environment where the octopus lives. Subsea topology, gate mesh, organism cartography. scyBorg Triple License.",
+        "url":  "https://github.com/protoKarya/seaFloor"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "pns-amoeba",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/protoKarya/pns-amoeba"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "atlasHugged",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/protoKarya/atlasHugged"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "esotericWebb",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/protoKarya/esotericWebb"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "gaia-mcp",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Python",
+        "updated":  "2026-11-30",
+        "desc":  "ARCHIVED — eaten into living HUD https://hud.primals.eco/mcp (PR#1 redox). Not a second mouth.",
+        "url":  "https://github.com/protoKarya/gaia-mcp"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  ".github",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-07-22",
+        "desc":  "Organization profile for protoKarya",
+        "url":  "https://github.com/protoKarya/.github"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "initioChem",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust ab initio quantum chemistry — Hartree-Fock, DFT on consumer GPUs via barraCuda/coralReef. Sovereign computational chemistry. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/initioChem"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "metalForge",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-11-30",
+        "desc":  "Pure Rust metal-layer provisioning — bare-metal and VM substrate management for sovereign scientific compute nodes. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/metalForge"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "helixVision",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust protein structure prediction and molecular visualization — AlphaFold-class inference on commodity GPUs via barraCuda. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/helixVision"
+    },
+    {
+        "org":  "protoKarya",
+        "name":  "blueFish",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Rust",
+        "updated":  "2026-12-02",
+        "desc":  "Pure Rust marine ecology and oceanographic data compositions — satellite SST, chlorophyll, ocean current analysis. AGPL-3.0",
+        "url":  "https://github.com/protoKarya/blueFish"
+    },
+    {
+        "org":  "defendDetroit",
+        "name":  "tuebor",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-11-28",
+        "desc":  "",
+        "url":  "https://github.com/defendDetroit/tuebor"
+    },
+    {
+        "org":  "defendDetroit",
+        "name":  "publicRecord",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-11-03",
+        "desc":  "zk-SNARK proof of institutional capture. NP→O(1). 362 children. 15 RICO predicates. + extracted. Clone. Verify. The structure IS the proof.",
+        "url":  "https://github.com/defendDetroit/publicRecord"
+    },
+    {
+        "org":  "defendDetroit",
+        "name":  "detroit",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "Detroit — Defend Detroit evidence and records",
+        "url":  "https://github.com/defendDetroit/detroit"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "guerillaGorilla",
+        "private":  false,
+        "stars":  0,
+        "lang":  "CSS",
+        "updated":  "2026-11-30",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/guerillaGorilla"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "bluegate-tenancy",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Python",
+        "updated":  "2026-11-25",
+        "desc":  "Case files, public copy: text only, personal identifiers withheld (see REDACTIONS.md)",
+        "url":  "https://github.com/amicusContra/bluegate-tenancy"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "lansingPride",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/lansingPride"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "mi7-brief",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-11-28",
+        "desc":  "MI-7 public-record brief. The sealed case file is the only private repository.",
+        "url":  "https://github.com/amicusContra/mi7-brief"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "clutch",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Python",
+        "updated":  "2026-12-02",
+        "desc":  "Clutch Justice — Walk the Case. Collaborative investigation platform. 109 nodes, 157 edges, 4 investigations unified on one walkable graph. clutch.primals.eco",
+        "url":  "https://github.com/amicusContra/clutch"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "lansing",
+        "private":  false,
+        "stars":  0,
+        "lang":  "HTML",
+        "updated":  "2026-12-02",
+        "desc":  "Lansing — Capital Infrastructure Record. Dykema Gossett, dark money vehicles, PAC compliance. Part of the primals.eco evidence network.",
+        "url":  "https://github.com/amicusContra/lansing"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "defendDetroit",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/defendDetroit"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "tuebor-local",
+        "private":  false,
+        "stars":  0,
+        "lang":  "Python",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/tuebor-local"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "talos",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/talos"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "scyBorg",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/scyBorg"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "poison-pill",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/poison-pill"
+    },
+    {
+        "org":  "amicusContra",
+        "name":  "briefs",
+        "private":  false,
+        "stars":  0,
+        "lang":  "-",
+        "updated":  "2026-12-02",
+        "desc":  "",
+        "url":  "https://github.com/amicusContra/briefs"
+    }
+]

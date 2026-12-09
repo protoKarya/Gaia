@@ -1,0 +1,13 @@
+{
+  "stamp": "cf-nestgate-shape-purge-009",
+  "token_present": true,
+  "zone": "nestgate.io",
+  "zone_id_prefix": "5b578579\u2026",
+  "purge_files_status": 200,
+  "purge_files_ok": true,
+  "purge_files_errors": [],
+  "purge_hosts_status": 200,
+  "purge_hosts_ok": true,
+  "purge_hosts_errors": [],
+  "ok": true
+}

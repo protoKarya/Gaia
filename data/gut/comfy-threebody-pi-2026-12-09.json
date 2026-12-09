@@ -1,0 +1,85 @@
+{
+  "ts": "2026-12-09T15:04:50Z",
+  "law": "\u03c0-body = 3-body (Self/Partner/Universe or IS/WAS/WILLBE) + Gaia-self fulcrum",
+  "sources": [
+    "whitePaper/gAIa/GAIA_THREE_BODY_THESIS_OCT11.md",
+    "whitePaper/coGen/PI_BODY_PROBLEM.md",
+    "whitePaper/coGen/THREEBODY_PI_MECHANICS.md",
+    "wateringHole/handoffs/PI_BODY_TRIAD_2026-11-30.md",
+    "runtime/pi_crush.pi (Luna Apollo Terra)"
+  ],
+  "results": [
+    {
+      "name": "threebody_self_partner_universe",
+      "seed": 311026,
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_3body_threebody_self_partner_universe_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "0ab4fc60-869f-444a-a161-b93f61d9884a"
+        }
+      ]
+    },
+    {
+      "name": "pi_body_self_fulcrum",
+      "seed": 420176,
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_3body_pi_body_self_fulcrum_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "cf51c122-f73e-4385-ac4c-ec81990de8b3"
+        }
+      ]
+    },
+    {
+      "name": "threebody_plus_self_jitte",
+      "seed": 3141592,
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_3body_threebody_plus_self_jitte_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "937177f1-7afe-462a-b146-93dbd943f3c4"
+        }
+      ]
+    },
+    {
+      "name": "luna_apollo_terra_with_gaia",
+      "seed": 691101,
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_3body_luna_apollo_terra_with_gaia_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "1a0f36dd-015e-4123-a7d7-bacdfc0bb2e2"
+        }
+      ]
+    }
+  ]
+}

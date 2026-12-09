@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "organ": "snn-ingest-singularityedge",
+  "ts": "2026-12-09T14:37:15.632356+00:00",
+  "source": {
+    "message": "Jan @ Singularity Edge \u2014 Animat-Steve SNN Minecraft/Mineclonia agent",
+    "gitlab": "https://gitlab.com/singularityedge/animat-steve",
+    "hf_org": "https://huggingface.co/SingularityEdge",
+    "site": "https://singularityedge.gitlab.io/"
+  },
+  "law": "SNN ingest \u2260 Ollama GGUF. Nest stage for NODE/barraCuda ESN/Akida research. Online plasticity + neuromodulators.",
+  "routing": {
+    "animat_steve": "JAX+XLA SNN \u00b7 Luanti/Mineclonia \u00b7 local plasticity \u00b7 neuromodulators (ACh/NE/DA/Fear)",
+    "flydrone_snn": "FlyWire connectome LIF \u00b7 HF checkpoints \u00b7 drone RPM",
+    "flydrone_esn": "ESN reservoir \u00b7 barraCuda ml.esn_predict affinity",
+    "snn_energy_bench": "energy / neuromorphic bench OSINT",
+    "not_tongue": "Do not ollama create these as chat models"
+  },
+  "results": {
+    "git": [
+      {
+        "name": "animat-steve",
+        "status": "present",
+        "path": "N:\\Gaia\\ingested\\snn\\animat-steve",
+        "head": "3ef4187",
+        "url": "https://gitlab.com/singularityedge/animat-steve.git"
+      },
+      {
+        "name": "snn-energy-bench",
+        "status": "present",
+        "path": "N:\\Gaia\\ingested\\snn\\snn-energy-bench",
+        "head": "d975c65",
+        "url": "https://gitlab.com/singularityedge/snn-energy-bench.git"
+      },
+      {
+        "name": "richer-topology-esn-drones",
+        "status": "present",
+        "path": "N:\\Gaia\\ingested\\snn\\richer-topology-esn-drones",
+        "head": "e488a01",
+        "url": "https://gitlab.com/singularityedge/richer-topology-esn-drones.git"
+      }
+    ],
+    "hf": [
+      {
+        "repo": "SingularityEdge/FlyDrone-SNN",
+        "status": "ok",
+        "path": "N:\\Gaia\\ingested\\snn\\hf\\FlyDrone-SNN",
+        "bytes": 508865290,
+        "files_sample": [
+          ".gitattributes",
+          ".gitattributes.metadata",
+          ".gitignore",
+          ".gitignore",
+          ".gitignore.metadata",
+          "2025_Completeness_783.csv",
+          "2025_Completeness_783.csv.metadata",
+          "2025_Connectivity_783.parquet",
+          "2025_Connectivity_783.parquet.metadata",
+          "CACHEDIR.TAG",
+          "LICENCE.md",
+          "LICENCE.md.metadata",
+          "PLAN_E2E.md",
+          "PLAN_E2E.md.metadata",
+          "README.md",
+          "README.md.metadata",
+          "REPORT_E2E.md",
+          "REPORT_E2E.md.metadata",
+          "RESEARCH_DIRECTION.md",
+          "RESEARCH_DIRECTION.md.metadata",
+          "__init__.py",
+          "__init__.py.metadata",
+          "accept_retinotopy_v5.py",
+          "accept_retinotopy_v5.py.metadata",
+          "analyze_io.py",
+          "analyze_io.py.metadata",
+          "args.json",
+          "args.json",
+          "args.json",
+          "args.json",
+          "args.json",
+          "args.json",
+          "args.json.metadata",
+          "args.json.metadata",
+          "args.json.metadata",
+          "args.json.metadata",
+          "args.json.metadata",
+          "args.json.metadata",
+          "bench_depth.py",
+          "bench_depth.py.metadata"
+        ]
+      },
+      {
+        "repo": "SingularityEdge/FlyDrone-ESN",
+        "status": "ok",
+        "path": "N:\\Gaia\\ingested\\snn\\hf\\FlyDrone-ESN",
+        "bytes": 829242486,
+        "files_sample": [
+          ".gitattributes",
+          ".gitattributes.metadata",
+          ".gitignore",
+          "36119362dd3eb8cd64199426d6e28f8296bfd478.json",
+          "CACHEDIR.TAG",
+          "LICENSE",
+          "LICENSE.metadata",
+          "README.md",
+          "README.md.metadata",
+          "W.pkl",
+          "W.pkl.metadata",
+          "W_drone_components.pkl",
+          "W_drone_components.pkl.metadata",
+          "W_in.pkl",
+          "W_in.pkl.metadata",
+          "W_out.pkl",
+          "W_out.pkl.metadata",
+          "bias.pkl",
+          "bias.pkl.metadata",
+          "biases.pkl",
+          "biases.pkl.metadata",
+          "database_interaction.ipynb",
+          "database_interaction.ipynb.metadata",
+          "drone_realtime_simulation.py",
+          "drone_realtime_simulation.py.metadata",
+          "graph.graphml",
+          "graph.graphml.metadata",
+          "paper.pdf",
+          "paper.pdf.metadata",
+          "requirements.txt",
+          "requirements.txt.metadata",
+          "tom-select.complete.min.js",
+          "tom-select.complete.min.js.metadata",
+          "tom-select.css",
+          "tom-select.css.metadata",
+          "utils.js",
+          "utils.js.metadata",
+          "utils.py",
+          "utils.py.metadata",
+          "vis-network.css"
+        ]
+      }
+    ]
+  }
+}

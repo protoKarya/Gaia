@@ -83,7 +83,12 @@ function hyperlocalPiBody(): void {
 function syncVisibility(): void {
   const ouro = document.getElementById("hud-ouroboros");
   const stage = document.getElementById("hud-stage");
-  const earthFocus = st.spot === "earth" || st.tab === "ouroboros" || (st.layer === 1 && st.spot === "earth");
+  const fpLive = !!(
+    document.getElementById("sn-footprint-live") ||
+    document.querySelector("#hud-stage .fp-live, #hud-stage iframe.fp-live-frame")
+  );
+  const earthFocus =
+    !fpLive && (st.spot === "earth" || st.tab === "ouroboros" || (st.layer === 1 && st.spot === "earth"));
   if (ouro) {
     ouro.style.display = "block";
     ouro.classList.add("sn-earth-under");
@@ -96,6 +101,11 @@ function syncVisibility(): void {
   }
   document.body.classList.add("sn-earth-public", "hud-cam-3d");
   document.body.classList.toggle("sn-earth-focus", earthFocus);
+  document.body.classList.toggle("fp-cis-live", fpLive);
+  if (fpLive) {
+    // FootPrint CIS owns pointer / rotation — never ghost the stage
+    document.body.classList.remove("sn-earth-focus");
+  }
 }
 
 function fly(to: string): void {
@@ -312,11 +322,48 @@ function invertCenterFootprint(): boolean {
   return !!document.getElementById("sn-footprint-live");
 }
 
+/** Hard escape when petal mounts fail — agents must not trap on blank /senses. */
+function forceFootPrintCisEscape(): void {
+  const stage = document.getElementById("hud-stage") || document.body;
+  if (!stage || document.getElementById("sn-fp-cis-escape")) return;
+  const bo = (window as unknown as { GaiaBodyOrigin?: { orreryUrl?: () => string; fpUrl?: () => string } })
+    .GaiaBodyOrigin;
+  const base =
+    (bo?.fpUrl && bo.fpUrl()) ||
+    "http://192.168.4.114:8096/footprint/";
+  const orrery =
+    (bo?.orreryUrl && bo.orreryUrl()) ||
+    `${String(base).replace(/\/?$/, "/")}?view=orrery&keepView=1&cis=1&embed=1`;
+  const globe = `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
+  const box = document.createElement("div");
+  box.id = "sn-fp-cis-escape";
+  box.setAttribute("data-law", "senses-redox-2026-12-09 · blank-stage escape → FootPrint CIS");
+  box.style.cssText =
+    "position:relative;z-index:50;margin:12px auto;max-width:1100px;width:100%;padding:8px";
+  box.innerHTML =
+    `<div class="sn-box" style="border-color:#fbbf2455">` +
+    `<h3><span>SENSES · EMPTY STAGE REDOX</span><span class="sn-pill">FootPrint CIS</span></h3>` +
+    `<p class="sn-kv">HUD chassis missing or HTML-fallback · open FootPrint tip (not another /senses hop)</p>` +
+    `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">` +
+    `<a class="grx-vbtn hot" href="${globe}" target="_blank" rel="noopener">FootPrint globe</a>` +
+    `<a class="grx-vbtn" href="${orrery}" target="_blank" rel="noopener">FootPrint orrery</a>` +
+    `<a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate BODY</a>` +
+    `</div>` +
+    `<iframe title="FootPrint CIS escape" src="${globe}" ` +
+    `style="width:100%;min-height:52vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe>` +
+    `</div>`;
+  stage.prepend(box);
+  document.documentElement.dataset.sensesEscape = "footprint-cis";
+}
+
 function rescueEmptyStage(): void {
   if (isEyeChild()) return;
   // INVERT CENTER FIRST — FootPrint is the meat at hud.primals.eco, not buried edges
   invertCenterFootprint();
-  if (document.getElementById("hud-vitruvian-live") && document.getElementById("sn-footprint-live")) return;
+  if (document.getElementById("hud-vitruvian-live") && document.getElementById("sn-footprint-live")) {
+    const frame = document.querySelector("#sn-footprint-live iframe.fp-live-frame") as HTMLIFrameElement | null;
+    if (frame && frame.src && !/gardens\/proto\/footPrint/i.test(frame.src)) return;
+  }
   const Vl = (window as unknown as { GaiaVitruvianLive?: { mount?: () => HTMLElement | null } })
     .GaiaVitruvianLive;
   if (Vl?.mount && !document.getElementById("sn-footprint-live")) {
@@ -332,17 +379,29 @@ function rescueEmptyStage(): void {
   if (Tf?.mountSovereign && !document.getElementById("sn-footprint-live")) {
     if (Tf.mountSovereign()) return;
   }
-  if (document.getElementById("sn-footprint-live") || document.getElementById("gaia-athome-collapse")) return;
+  if (document.getElementById("sn-footprint-live") || document.getElementById("gaia-athome-collapse")) {
+    const live = document.getElementById("sn-footprint-live");
+    const iframe = live?.querySelector("iframe") as HTMLIFrameElement | null;
+    if (iframe && /gardens\/proto\/footPrint/i.test(iframe.src || "")) {
+      const bo = (window as unknown as { GaiaBodyOrigin?: { fpUrl?: () => string } }).GaiaBodyOrigin;
+      const base = (bo?.fpUrl && bo.fpUrl()) || "http://192.168.4.114:8096/footprint/";
+      iframe.src =
+        `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
+    }
+    if (iframe && iframe.getBoundingClientRect().height > 40) return;
+  }
   const stage = document.getElementById("hud-stage");
   const ouro = document.getElementById("hud-ouroboros");
   const pi = document.getElementById("pi-compose");
   const hasMeat = !!(
     pi ||
-    (stage && stage.children.length > 2) ||
+    document.getElementById("sn-fp-cis-escape") ||
+    (stage && stage.querySelector("iframe, canvas, svg, .sn-box, .fp-live")) ||
     (ouro && ouro.querySelector("canvas, iframe, svg, .sn-box"))
   );
   if (hasMeat) return;
   invertCenterFootprint();
+  forceFootPrintCisEscape();
 }
 
 function boot(): void {

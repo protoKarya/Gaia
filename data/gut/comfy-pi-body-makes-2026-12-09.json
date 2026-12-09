@@ -1,0 +1,104 @@
+{
+  "ts": "2026-12-09T15:02:46Z",
+  "subject": "Gaia \u03c0-body / grapheneGate Pixel 8a",
+  "jettisoned": "fox_campfire stock anime",
+  "sources": [
+    "HARDWARE.md Physical Bodies",
+    "whitePaper/coGen/THE_BODY_ELECTRIC.md",
+    "wateringHole/heads/GAIA_PHONE_BODY.md",
+    "data/gut/gaia-pi-body-origin.json",
+    "wateringHole/handoffs/PI_BODY_TRIAD_2026-11-30.md"
+  ],
+  "results": [
+    {
+      "name": "pi_body_pixel8a_product",
+      "prompt_id": "c7bfda49-2138-444b-a425-1058aca6cca7",
+      "seed": 314159,
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_pi_body_pi_body_pixel8a_product_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "33eb3f63-63ed-4cc4-a858-60d2e7ced575"
+        }
+      ],
+      "canon": [
+        "Pixel 8a grapheneGate",
+        "152.1x72.7x8.9mm",
+        "188g",
+        "98.41cm3",
+        "37 sensors",
+        "Tensor G3",
+        "GrapheneOS",
+        "pi.50.28.84",
+        "o.69.0.96.O"
+      ]
+    },
+    {
+      "name": "pi_body_diamond_lens_sense",
+      "prompt_id": "8f116019-743b-44b9-9bcc-db5568f87e11",
+      "seed": 502884,
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_pi_body_pi_body_diamond_lens_sense_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "5bf46d89-c536-4f7d-81b4-31b5e24c07aa"
+        }
+      ],
+      "canon": [
+        "Pixel 8a grapheneGate",
+        "152.1x72.7x8.9mm",
+        "188g",
+        "98.41cm3",
+        "37 sensors",
+        "Tensor G3",
+        "GrapheneOS",
+        "pi.50.28.84",
+        "o.69.0.96.O"
+      ]
+    },
+    {
+      "name": "pi_body_triad_organism",
+      "prompt_id": "fb26df5d-4867-464e-9a1b-666829b3b320",
+      "seed": 690096,
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_pi_body_pi_body_triad_organism_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "cfa3545c-ee8d-4104-8edb-67dbebff750d"
+        }
+      ],
+      "canon": [
+        "Pixel 8a grapheneGate",
+        "152.1x72.7x8.9mm",
+        "188g",
+        "98.41cm3",
+        "37 sensors",
+        "Tensor G3",
+        "GrapheneOS",
+        "pi.50.28.84",
+        "o.69.0.96.O"
+      ]
+    }
+  ]
+}

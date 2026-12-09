@@ -1,0 +1,16 @@
+{
+  "organ": "dual-seat-inject",
+  "ts": "2026-12-09T09:48:55.5865859-05:00",
+  "polaris": {
+    "atomic": "http://127.0.0.1:7780/v1",
+    "fleet": "http://127.0.0.1:11435",
+    "ollama": "http://127.0.0.1:11434",
+    "node": {"toad":7792,"barra":7793,"coral":7794}
+  },
+  "biomegate": {
+    "ip": "192.168.4.114",
+    "ollama": "http://192.168.4.114:11434",
+    "role": "HPC_BACKEND · COLISEUM heart"
+  },
+  "law": "Polaris chair NODE=compute · biomeGate HPC atomics via systemd · SNN on nest not tongue"
+}

@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "organ": "gps-zenodo",
+  "law": "preprint is a snapshot · living experiments keep GPS runnable · every human click is a run",
+  "stack": "github>hud-skin>nest-body~primals",
+  "zenodo": {
+    "record": 17653393,
+    "concept": 15198638,
+    "doi": "10.5281/zenodo.17653393",
+    "url": "https://zenodo.org/records/17653393",
+    "doi_url": "https://doi.org/10.5281/zenodo.17653393",
+    "badge": "https://zenodo.org/badge/DOI/10.5281/zenodo.17653393.svg",
+    "version_seen": "v5",
+    "published": "2025-11-19",
+    "resource_type": "software",
+    "access_right": "open",
+    "creators": ["Michigan State University"],
+    "title": "Deep learning-based screening and design of novel therapeutics that reverse disease-associated transcriptional phenotype",
+    "portal": "http://apps.octad.org/GPS/",
+    "octad": "http://octad.org/",
+    "github": "https://github.com/Bin-Chen-Lab/GPS",
+    "geo": ["GSE291867", "GSE291190", "GSE291833"],
+    "contact": "contact@octad.org"
+  },
+  "components": [
+    {
+      "id": "rcl",
+      "name": "RCL",
+      "say": "Robust collaborative learning · clean noisy LINCS expression profiles",
+      "artifact": "RCL.zip",
+      "bytes": 21572450,
+      "lab": "gps-rcl"
+    },
+    {
+      "id": "gps4drug",
+      "name": "GPS4Drug",
+      "say": "Structure → gene expression → screen large libraries",
+      "artifact": "GPS4Drugs.zip",
+      "bytes": 21700495,
+      "lab": "gps4drug",
+      "portal": "http://apps.octad.org/GPS/"
+    },
+    {
+      "id": "molsearch",
+      "name": "MolSearch",
+      "say": "Monte Carlo Tree Search · multi-objective lead optimization",
+      "artifact": "MolSearch.zip",
+      "bytes": 518192441,
+      "lab": "gps-molsearch"
+    }
+  ],
+  "figures": {
+    "artifact": "data_for_GPS_figures.zip",
+    "bytes": 151193802
+  },
+  "disease_demos": [
+    {
+      "id": "hcc",
+      "name": "Hepatocellular carcinoma",
+      "claim": "novel compound IC50 4 µM → 0.5 µM · PK + in vivo activity"
+    },
+    {
+      "id": "ipf",
+      "name": "Idiopathic pulmonary fibrosis",
+      "claim": "repurposing + novel anti-fibrotic via multi-cell-type reversal"
+    }
+  ],
+  "mesh": {
+    "live_lab": "https://hud.primals.eco/gps",
+    "experiments": "https://hud.primals.eco/experiments",
+    "tideglass": "https://tideglass.primals.eco/",
+    "gonzales": "https://primals.eco/gonzales",
+    "footprint_gis": "https://footprint.primals.eco/footprint/?lat=42.7226&lon=-84.4748&zoom=15&anchor=addrc&goggles=1",
+    "gis_law": "GPS=gene-sign · GIS=FootPrint · pins ADDRC+Wells",
+    "sporeprint_science": "https://sporeprint.primals.eco/science/",
+    "notebook": "https://protokarya.github.io/sporePrint/lab/notebooks/03-gonzales-deep-dive/",
+    "api_catalog": "/api/experiments",
+    "api_stamp": "/data/gut/gps-zenodo-17653393.json",
+    "api_runs": "/api/experiments/runs?lab=gps-zenodo"
+  },
+  "gaia_role": {
+    "rebuild": "tideGlass / helixVision GPS rebuild on mesh compute",
+    "addr": "MSU ADDRC · Gonzales pharmacology face",
+    "springs": "wetSpring Anderson + healthSpring MATRIX feed three-angle repurposing"
+  }
+}

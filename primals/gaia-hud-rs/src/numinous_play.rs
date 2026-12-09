@@ -24,6 +24,7 @@ pub fn page_bits() -> (&'static str, &'static str, &'static str, &'static str, &
             "/static/js/redox/emitted/amalgam-bus.js",
             "/static/js/redox/emitted/nestgate-hud-bridge.js",
             "/static/js/redox/emitted/stereo-chiasm.js",
+            "/static/js/redox/emitted/tideglass-redox.js",
             "/static/js/redox/emitted/numinous-play.js",
             "/static/js/redox/emitted/chrome-wire.js",
         ],

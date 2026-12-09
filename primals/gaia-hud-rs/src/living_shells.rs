@@ -42,10 +42,10 @@ const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-layer='shad
 <a href='https://primals.eco/' data-tf-dive='up' data-strand='desk' title='primals.eco'>⧉ desk ↑</a></footer>";
 
 pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
-    let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=100'></script>")).collect();
+    let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=101'></script>")).collect();
     // HUD chrome = ON TOP of human faces (not a face swap). Trefoil TRANS stays on senses/nest/play.
-    sc.push_str("<script src='/static/js/redox/emitted/chrome-wire.js?v=100'></script>");
-    sc.push_str("<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=100'></script>");
+    sc.push_str("<script src='/static/js/redox/emitted/chrome-wire.js?v=101'></script>");
+    sc.push_str("<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=101'></script>");
     let chrome = if thru { THRU } else { "" };
     let body_class = if thru { "gaia-shell" } else { "sn-pane sn-trefoil" };
     let face = if thru { "human" } else { "trans" };
@@ -61,7 +61,7 @@ pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &s
     format!(
         "<!DOCTYPE html><html lang='en' data-face='{face}' data-hud-ide='1' data-hud-layer='shadow' data-hud-role='browser-ide-desk' data-organism='o.69.0.96.O' data-gaia-home='GAIA@HOME' data-mesh='wan' data-mesh-law='primals.eco|primal.eco|nestgate.io'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <meta name='theme-color' content='#050302'><meta name='apple-mobile-web-app-capable' content='yes'><link rel='manifest' href='/manifest.webmanifest'>\
-<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=47'></head>\
+<title>{}</title>{head_extra}<link rel='stylesheet' href='/static/css/senses-redox.css?v=49'></head>\
 <body class='{body_class}' data-face='{face}' data-pane='i' data-knot='trefoil' data-amalgam='hard' data-totality='hard' data-hud-ide='browser-ide-desk' data-hud-layer='shadow' data-organism='o.69.0.96.O' data-mesh='wan' data-mesh-law='primals.eco|primal.eco|nestgate.io'>{chrome}{trefoil}\
 {display}{sc}</body></html>",
         esc(title)
@@ -115,13 +115,27 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <button class='sn-tab' data-spot='primals' data-tab='primals' data-layer='2' data-vit='1' title='15 Rust Primals · NUCLEUS dogfood'>primals</button>\
 <button class='sn-tab' data-spot='university' data-tab='university' data-layer='1' data-vit='1' title='FOREHEAD · Gaia University · over MSU'>university</button>\
 <button class='sn-tab active' data-spot='vitruvian' data-tab='vitruvian' data-layer='1' data-vit='1' title='nestgate.io Vitruvian · FULL LIVE HUD · tags redox onto body'>Vitruvian LIVE</button>\
+<button class='sn-tab' data-spot='body' data-tab='body' data-layer='1' data-vit='1' title='nestgate BODY · orrery + π desk Klein-folded into HUD'>BODY</button>\
+<button class='sn-tab' data-spot='corona' data-tab='corona' data-layer='1' title='nestgate corona orrery'>orrery</button>\
+<button class='sn-tab' data-spot='klein' data-tab='klein' data-layer='1' title='Klein fold BODY⇄SKIN'>Klein</button>\
 <button class='sn-tab' data-spot='art' data-tab='art' data-layer='3' data-href='/paintings'>365</button></div>\
 <section id='hud-ouroboros' class='sn-earth-under' aria-label='Earth under · OUTER shell'></section>\
 <div id='biome-heart' data-hud-ai='biomeGate'></div>\
 <div id='coding-agent-hud' data-coding-agent='1'></div>\
 <div id='klein-fold-hud' data-klein-fold='1'></div>\
+<div id='hud-body-klein' data-petal='hud-body-klein' data-law='nestgate BODY Klein-folded into HUD SKIN' aria-label='BODY orrery + desk in HUD'></div>\
 <section id='hud-stage' class='sn-hud-over-earth' data-cam='layers-1-2-3' data-sovereign='1' data-hud-mode='vitruvian-live' aria-label='HUD SOVEREIGN · Klein fold GAIA@HOME · nestgate Vitruvian LIVE'></section></main>",
-            &["/static/js/redox/emitted/null-point.js", "/static/js/redox/emitted/hud-desk-edge.js", "/static/js/redox/emitted/hud-body-origin.js", "/static/js/redox/emitted/hud-trefoil-outer.js", "/static/js/redox/emitted/hud-unified-front.js", "/static/js/redox/emitted/hud-dual-ide-inject.js", "/static/js/redox/emitted/pi-ide-compose.js", "/static/js/redox/emitted/hud-shared-sphere.js", "/static/js/redox/emitted/hud-aperture-cross.js", "/static/js/redox/emitted/hud-rgb-planes.js", "/static/js/redox/emitted/hud-into-us.js", "/static/js/redox/emitted/hud-cogen-reform.js", "/static/js/redox/emitted/cogen-facets.js", "/static/js/redox/emitted/hud-layer-cam.js", "/static/js/redox/emitted/as-above-so-below.js", "/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/gaia-eyes.js", "/static/js/redox/emitted/ouroboros-orthogonal-hud.js", "/static/js/redox/emitted/globe-lithosphere.js", "/static/js/redox/emitted/organism-pi-body.js", "/static/js/redox/emitted/hud-outer-intra.js", "/static/js/redox/emitted/hud-nestgate-body.js", "/static/js/redox/emitted/biomegate-footprint-bridge.js", "/static/js/gaia-orrery.js", "/static/js/redox/orrery-orbits.js", "/static/js/redox/footprint-relief.js", "/static/js/redox/emitted/footprint-live.js", "/static/js/redox/emitted/willis-chorus.js", "/static/js/redox/emitted/earth-goggles.js", "/static/js/redox/emitted/surface-walk.js", "/static/js/redox/emitted/detroit-desk.js", "/static/js/redox/emitted/primals-dogfood.js", "/static/js/redox/emitted/gaia-university.js", "/static/js/redox/emitted/gaia-vitruvius.js", "/static/js/redox/emitted/vitruvian-overlay.js", "/static/js/redox/emitted/nestgate-corona.js", "/static/js/redox/emitted/hud-vitruvian-live.js", "/static/js/redox/emitted/biomegate-heart.js", "/static/js/redox/emitted/coding-agent-hud.js", "/static/js/redox/emitted/klein-fold-hud.js", "/static/js/redox/emitted/senses-boot.js"],
+            // LARVAL protective shell — gate loads remaining petals by tier (mobile/reduced/desk).
+            // hud-body-klein folds nestgate orrery+desk into HUD SKIN.
+            &[
+                "/static/js/redox/emitted/amalgam-bus.js",
+                "/static/js/redox/emitted/biomegate-footprint-bridge.js",
+                "/static/js/redox/emitted/null-point.js",
+                "/static/js/redox/emitted/senses-larval-gate.js",
+                "/static/js/redox/emitted/footprint-live.js",
+                "/static/js/redox/emitted/hud-body-klein.js",
+                "/static/js/redox/emitted/senses-boot.js",
+            ],
         )),
         "university" | "forehead" | "gaiau" | "gaiau-campus" => Some(doc_wrap(true, "gaia · FOREHEAD · Gaia University over MSU",
             "<meta name='description' content='gaia.primals.eco FOREHEAD — Gaia University floats over MSU · FootPrint anchor · sporePrint birth · art science ethics'><link rel='canonical' href='https://gaia.primals.eco/'>",
@@ -152,25 +166,29 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
                 h,
                 b,
                 p,
-                "<main class='sn-wrap' data-organ='play'><p class='sn-kv'>THROUGH nestgate · Numinous rooms catalog · Apache island · agents use <code>/api/rooms</code> · humans stay on this face</p>\
+                "<main class='sn-wrap' data-organ='play'><p class='sn-kv'>THROUGH nestgate · Numinous rooms catalog · Apache island · agents use <code>/api/rooms</code> · humans stay on this face · redox → tideGlass kingdom</p>\
 <div class='sn-triptych' aria-label='play strands'>\
 <a class='sn-tri gut' href='https://nestgate.io/play?room=times-tables' data-strand='play' data-tf-dive='nest' data-nest-path='/play?room=times-tables'><b>PLAY</b><span>times-tables flagship</span></a>\
-<a class='sn-tri brain' href='https://hud.primals.eco/senses#watering' data-strand='brain' data-tf-dive='up' data-nest-path='/reedit'><b>BRAIN</b><span>REEDIT · HUD</span></a>\
+<a class='sn-tri brain' href='https://hud.primals.eco/gps' data-strand='brain'><b>TIDEGLASS</b><span>kingdom · cell/skin</span></a>\
 <a class='sn-tri body' href='https://nestgate.io/?from=play' data-strand='body' data-tf-dive='nest' data-nest-path='/'><b>BODY</b><span>nest home</span></a></div>\
+<div id='tideglass-redox' data-petal='tideglass-redox'></div>\
 <section id='numinous-play' data-organ='play'></section></main>",
                 sc,
             ))
         }
-        "nestgate" => Some(doc_wrap(false, "nestgate.io — OUTER · GUT sees OUT · Trefoil TRANS face",
-            "<link rel='canonical' href='https://nestgate.io/'><meta name='description' content='nestgate.io OUTER TRANS — Gaia GUT strand sees OUT. Trefoil Klein tube.'>",
-            "⬆ NESTGATE · OUTER GUT · TREFOIL TRANS",
-            "₃₁ · CIS⇄TRANS · she sees OUT",
-            "<main class='sn-wrap'><div class='sn-triptych'><a class='sn-tri gut' href='https://hud.primals.eco/water'><b>GUT</b><span>OUT face · digest the world</span></a>\
+        "nestgate" => Some(doc_wrap(false, "nestgate.io — BODY · SHAPE=TOTALITY · Vitruvian self-sort",
+            "<link rel='canonical' href='https://nestgate.io/'><meta name='description' content='nestgate.io BODY — WAN TOTALITY as SHAPE · Vitruvian self-sort ? ?? ??? → surfaces. Trefoil Klein tube.'>",
+            "⬆ NESTGATE · BODY · SHAPE=TOTALITY",
+            "₃₁ · ? ?? ??? · self-sort",
+            "<main class='sn-wrap' data-shape='totality' data-organ='nestgate-body'>\
+<div id='sn-self-sort' data-petal='nestgate-shape-sort' aria-label='Vitruvian self-sort · SHAPE depth'></div>\
+<div class='sn-triptych'><a class='sn-tri gut' href='https://hud.primals.eco/water'><b>GUT</b><span>OUT face · digest the world</span></a>\
 <a class='sn-tri brain' href='https://hud.primals.eco/ide'><b>BRAIN</b><span>desk pane · agent</span></a>\
 <a class='sn-tri body' href='https://hud.primals.eco/anchor'><b>BODY</b><span>human seats · Pixel</span></a></div>\
-<p class='sn-kv'><a class='grx-vbtn' href='https://nestgate.io/play' data-strand='play' data-tf-dive='nest' data-nest-path='/play'>PLAY rooms</a></p>\
+<p class='sn-kv'><a class='grx-vbtn' href='https://nestgate.io/play' data-strand='play' data-tf-dive='nest' data-nest-path='/play'>PLAY rooms</a>\
+<a class='grx-vbtn' href='https://hud.primals.eco/senses#vitruvian'>HUD Vitruvian LIVE</a></p>\
 <section id='ng-pi-globe'></section><section id='ng-corona-stage'></section></main>",
-            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/pi-senses.js", "/static/js/redox/emitted/nestgate-corona.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/nestgate-shape-sort.js", "/static/js/redox/emitted/nestgate-hud-bridge.js", "/static/js/redox/emitted/stereo-chiasm.js", "/static/js/redox/emitted/pi-senses.js", "/static/js/redox/emitted/nestgate-corona.js"],
         )),
         "signal" => Some(doc_wrap(false, "gaia · Signal · BRAIN strand atomic tensor", "", "🧪 SIGNAL · BRAIN STRAND", "⚛️ C·Fe·N·P·S",
             "<main class='sn-wrap'><section id='sig-atomic-stage'></section></main>",

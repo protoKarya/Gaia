@@ -27,6 +27,9 @@
   function slugPaper(name) {
     return String(name || "").toLowerCase().replace(/_/g, "-");
   }
+  function paperHref(name) {
+    return BASE + slugPaper(name) + "/";
+  }
   var TCOL = { oral: "#4ade80", written: "#d4a574", i: "#c084fc", o: "#4ade80", w: "#d4a574" };
   var FAM = [
     { id: "sporePrint", org: "protoKarya", ch: "i", kids: [["spore", "https://sporeprint.primals.eco/", "i"], ["cogen", BASE, "i"], ["hypothesis", "https://sporeprint.primals.eco/hypothesis/", "i"]] },
@@ -120,7 +123,7 @@
     const rest = FAM.filter((f) => f.id !== mine).map((f) => chip(`https://github.com/${f.org}`, `FAMILY \xB7 ${f.id}`, f.ch)).join("");
     const papers = wide(
       uniq(P, 0),
-      (r) => BASE + slugPaper(String(r[0])) + "/",
+      (r) => paperHref(String(r[0])),
       (r) => String(r[0]).replace(/_/g, " ").slice(0, 22),
       1,
       "coGen \xB7 27"

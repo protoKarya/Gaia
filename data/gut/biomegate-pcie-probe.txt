@@ -1,0 +1,102 @@
+﻿=== HOST ===
+biomegate
+7.0.0-44-generic
+ 10:03:20 up 3 min,  1 user,  load average: 0.75, 0.59, 0.26
+         system boot  2026-12-08 09:59
+=== DMI ===
+TRX40 AORUS MASTER
+TRX40 AORUS MASTER
+F8h
+=== CMDLINE ===
+BOOT_IMAGE=/BOOT/ubuntu_nin1qy@/vmlinuz-7.0.0-44-generic root=ZFS=rpool/ROOT/ubuntu_nin1qy ro quiet splash crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+=== AKIDA / 1e7c ===
+=== PHYSICAL SLOTS (all devices reporting Physical Slot) ===
+=== CO-PROC / UNKNOWN / NEW ===
+none
+=== ROOT PORTS WITH PresDet ===
+=== IOMMU groups sample ===
+[    0.000000] AMD-Vi: Using global IVHD EFR:0x58f77ef22294ade, EFR2:0x0
+[    1.955700] iommu: Default domain type: Translated
+[    1.955700] iommu: DMA domain TLB invalidation policy: lazy mode
+[    2.028779] pci 0000:60:00.2: AMD-Vi: IOMMU performance counters supported
+[    2.028982] pci 0000:60:01.0: Adding to iommu group 0
+[    2.029036] pci 0000:60:02.0: Adding to iommu group 1
+[    2.029086] pci 0000:60:03.0: Adding to iommu group 2
+[    2.029139] pci 0000:60:04.0: Adding to iommu group 3
+[    2.029189] pci 0000:60:05.0: Adding to iommu group 4
+[    2.029257] pci 0000:60:07.0: Adding to iommu group 5
+[    2.029287] pci 0000:60:07.1: Adding to iommu group 6
+[    2.029357] pci 0000:60:08.0: Adding to iommu group 7
+[    2.029387] pci 0000:60:08.1: Adding to iommu group 8
+[    2.029419] pci 0000:61:00.0: Adding to iommu group 9
+[    2.029449] pci 0000:62:00.0: Adding to iommu group 10
+[    2.032585] pci 0000:40:00.2: AMD-Vi: IOMMU performance counters supported
+[    2.032763] pci 0000:40:01.0: Adding to iommu group 11
+[    2.032794] pci 0000:40:01.1: Adding to iommu group 12
+[    2.032842] pci 0000:40:02.0: Adding to iommu group 13
+[    2.032893] pci 0000:40:03.0: Adding to iommu group 14
+=== AER / link train noise ===
+[    1.917055] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    1.924496] acpi PNP0A08:01: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    1.929906] acpi PNP0A08:02: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    1.950279] acpi PNP0A08:03: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    2.071438] pcieport 0000:00:01.1: AER: enabled with IRQ 39
+[    2.071879] pcieport 0000:00:07.1: AER: enabled with IRQ 41
+[    2.072132] pcieport 0000:00:08.1: AER: enabled with IRQ 42
+[    2.072454] pcieport 0000:20:07.1: AER: enabled with IRQ 44
+[    2.072715] pcieport 0000:20:08.1: AER: enabled with IRQ 45
+[    2.072971] pcieport 0000:40:01.1: AER: enabled with IRQ 46
+[    2.073311] pcieport 0000:40:03.1: AER: enabled with IRQ 47
+[    2.073699] pcieport 0000:40:07.1: AER: enabled with IRQ 49
+[    2.074001] pcieport 0000:40:08.1: AER: enabled with IRQ 51
+[    2.076237] pcieport 0000:60:07.1: AER: enabled with IRQ 61
+[    2.076543] pcieport 0000:60:08.1: AER: enabled with IRQ 63
+[    3.723696] ata1: SATA link down (SStatus 0 SControl 300)
+[    3.723697] ata2: SATA link down (SStatus 0 SControl 300)
+=== Above-4G hint (64-bit BAR windows on bridges) ===
+00:01.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse GPP Bridge [1022:1483] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+00:07.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+00:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+20:07.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+20:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+40:01.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse GPP Bridge [1022:1483] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+40:03.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse GPP Bridge [1022:1483] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: b0000000-c1ffffff [size=288M] [32-bit]
+40:07.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+40:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+41:00.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Matisse Switch Upstream [1022:57ad] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+42:02.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Matisse PCIe GPP Bridge [1022:57a3] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+42:05.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Matisse PCIe GPP Bridge [1022:57a3] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+42:06.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Matisse PCIe GPP Bridge [1022:57a3] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+42:08.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Matisse PCIe GPP Bridge [1022:57a4] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+42:09.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Matisse PCIe GPP Bridge [1022:57a4] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+42:0a.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Matisse PCIe GPP Bridge [1022:57a4] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+60:07.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+60:08.1 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD] Starship/Matisse Internal PCIe GPP Bridge 0 to bus[E:B] [1022:1484] (prog-if 00 [Normal decode])
+  	Prefetchable memory behind bridge: 00000000fff00000-00000000000fffff [disabled] [64-bit]
+=== DEVNODES / MOD ===
+NO_DEV
+NO_MOD
+=== PACK KO vs running kernel ===
+running=7.0.0-44-generic
+total 995
+drwx---rwx 2 root root       3 Dec  8 09:44 .
+drwxr-xr-x 8 root root      12 Dec  8 09:44 ..
+-rw-r--r-- 1 root root 2124384 Dec  8 09:44 akida-pcie.ko.eastgate-7.2.15
+=== DONE ===

@@ -1,0 +1,44 @@
+{
+  "ts": "2026-12-09T14:58:38Z",
+  "engine": "z_image_turbo_bf16 + qwen_3_4b lumina2",
+  "results": [
+    {
+      "name": "fox_campfire",
+      "prompt_id": "da761797-d258-4235-8cb5-4b1bfd3ca22c",
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_make_fox_campfire_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "3e48e9bd-5fb6-475c-815f-ec9cad257c9c"
+        }
+      ],
+      "seed": 42
+    },
+    {
+      "name": "gaia_organism",
+      "prompt_id": "fe6610fa-0e9c-4a2f-a90d-2d32df8053e8",
+      "status": "success",
+      "images": [
+        {
+          "filename": "gaia_make_gaia_organism_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1024,
+            "height": 1024
+          },
+          "id": "92a62b3a-9a38-457d-886b-1f2ff450276f"
+        }
+      ],
+      "seed": 260912
+    }
+  ]
+}

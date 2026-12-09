@@ -1,0 +1,49 @@
+{
+  "stamp": "akida-dual-seat-post-surgery",
+  "when_utc": "2026-12-08T15:05:00Z",
+  "claimed_by_kevin": {
+    "biomeGate": "seated (LED blink)",
+    "eastGate": "seated (other card)"
+  },
+  "verified": {
+    "eastGate": {
+      "host": "eastgate",
+      "ip": "192.168.4.248",
+      "kernel": "7.2.15-76070215-generic",
+      "pci": "0000:07:00.0",
+      "upstream": "0000:00:1d.0",
+      "physical_slot": 12,
+      "id": "1e7c:bca1",
+      "link": "5GT/s x1",
+      "bars_above_4g": true,
+      "dev": "/dev/akida0",
+      "driver": "akida-pcie",
+      "state": "LIVE"
+    },
+    "biomeGate": {
+      "host": "biomegate",
+      "ip": "192.168.4.114",
+      "board": "TRX40 AORUS MASTER",
+      "bios": "F8h",
+      "kernel": "7.0.0-44-generic",
+      "led": "blinking",
+      "pci_1e7c": null,
+      "dev": null,
+      "pack": "/root/akida-inject",
+      "pack_ko": "akida-pcie.ko.eastgate-7.2.15 (WRONG vermagic until rebuild)",
+      "state": "POWER_BLINK_OS_BLIND",
+      "osint": "BrainChip UG 3.2: cold off + reseat/orient; prefer PCIEX1 on AORUS MASTER",
+      "doc": "gaia/sovereign-local/inject/akida-biomegate/TROUBLESHOOT_OSINT.md"
+    },
+    "polaris": {
+      "pnp_ven_1e7c": false,
+      "state": "NO_CARD"
+    }
+  },
+  "next": [
+    "PSU off 30-60s biomeGate",
+    "Reseat Akida into PCIEX1 (chipset x1) with UG orientation",
+    "Above 4G Decoding ON",
+    "lspci -d 1e7c: then rebuild ko for 7.0.0-44 and bring-up"
+  ]
+}

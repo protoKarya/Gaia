@@ -1,0 +1,19 @@
+{
+  "ts": "2026-12-09T15:28:22.034396+00:00",
+  "law": [
+    "Build out Earth true-local map",
+    "Alaska\u2013Russia ice bridge (Beringia) carries human diaspora",
+    "Humans are tracked by THEIR footprints",
+    "Human satellites (ISS, Hubble, \u2026) are orbital footprints",
+    "Reality anchors: Earth \u00b7 Luna \u00b7 Sol \u00b7 Venus"
+  ],
+  "files": [
+    "N:\\Gaia\\data\\reality\\bering-ice-bridge.geojson",
+    "N:\\Gaia\\data\\reality\\human-diaspora.geojson",
+    "N:\\Gaia\\data\\reality\\human-satellites.geojson"
+  ],
+  "earth_hub": {
+    "lon": -84.48,
+    "lat": 42.73
+  }
+}

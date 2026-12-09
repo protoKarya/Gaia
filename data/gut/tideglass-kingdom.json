@@ -1,0 +1,347 @@
+{
+  "ok": true,
+  "organ": "tideglass-kingdom",
+  "law": "One Health · start human·dog·cat · branch the animal kingdom · every cell/skin pick is a living run",
+  "stack": "github>hud-skin>nest-body~primals",
+  "preprint": {
+    "doi": "10.5281/zenodo.17653393",
+    "zenodo": "https://zenodo.org/records/17653393",
+    "gps": "https://hud.primals.eco/gps",
+    "note": "GPS = gene perturbation signature · not geographic positioning"
+  },
+  "gis": {
+    "law": "science footprint · GIS of skin · cells · species — explore + listen (not Earth FootPrint)",
+    "kind": "tissue-gis",
+    "face": "https://hud.primals.eco/gps#tideglass-gis",
+    "layers": ["species", "skin-depth", "cell-features"],
+    "listen": ["speech", "tone-by-role"],
+    "earth_footprint_note": "FootPrint Earth is a separate organ — not this science GIS"
+  },
+  "gonzales": {
+    "face": "https://primals.eco/gonzales",
+    "compartments": ["immune", "skin", "neural"],
+    "note": "IL-31 · JAK · canine AD → cross-species human bridge"
+  },
+  "redox": {
+    "law": "tideGlass ↔ Numinous ↔ Gonzales ↔ FootPrint ↔ GPS ↔ living labs — one mesh, many mouths",
+    "doors": [
+      { "id": "numinous", "label": "Numinous PLAY", "href": "https://nestgate.io/play", "kind": "play", "say": "rooms THROUGH nestgate BODY" },
+      { "id": "menagerie", "label": "menagerie room", "href": "https://nestgate.io/play?room=menagerie", "kind": "play-room", "say": "animal form play · kingdom rhyme" },
+      { "id": "cellular-automata", "label": "cellular automata", "href": "https://nestgate.io/play?room=cellular-automata", "kind": "play-room", "say": "cell lattice · tissue pattern" },
+      { "id": "gray-scott", "label": "Gray–Scott", "href": "https://nestgate.io/play?room=gray-scott", "kind": "play-room", "say": "reaction–diffusion · skin morphogen" },
+      { "id": "murmuration", "label": "murmuration", "href": "https://nestgate.io/play?room=murmuration", "kind": "play-room", "say": "flock dynamics · organism swarm" },
+      { "id": "wireworld", "label": "Wireworld", "href": "https://nestgate.io/play?room=wireworld", "kind": "play-room", "say": "signal on tissue grid" },
+      { "id": "gonzales", "label": "Gonzales", "href": "https://primals.eco/gonzales", "kind": "lab", "say": "immune · skin · neural pharmacology" },
+      { "id": "gps", "label": "GPS preprint", "href": "https://hud.primals.eco/gps", "kind": "preprint", "say": "Zenodo 17653393 living face" },
+      { "id": "experiments", "label": "all live labs", "href": "https://hud.primals.eco/experiments", "kind": "desk", "say": "queryable experiment ledger" },
+      { "id": "tideglass-gis", "label": "science footprint", "href": "https://hud.primals.eco/gps#tideglass-gis", "kind": "gis", "say": "GIS of skin · cells · species · listen" },
+      { "id": "earth-footprint", "label": "Earth FootPrint (other organ)", "href": "https://footprint.primals.eco/", "kind": "gis-earth", "say": "geo crust · not tissue GIS" },
+      { "id": "anderson", "label": "Anderson lab", "href": "https://primals.eco/anderson-lab#transition", "kind": "lab", "say": "localization transition" },
+      { "id": "ltee", "label": "LTEE", "href": "https://primals.eco/lenski", "kind": "lab", "say": "Lenski long-term evolution" },
+      { "id": "kevin", "label": "I AM MY OWN NULL CENTER", "href": "https://kevin.primals.eco/", "kind": "null", "say": "kevin · ME · everything orbits here" },
+      { "id": "webb", "label": "self walk", "href": "https://hud.primals.eco/webb", "kind": "walker", "say": "esotericWebb · ≤3°" },
+      { "id": "hypothesis", "label": "hypothesis", "href": "https://hypothesis.primals.eco/", "kind": "door", "say": "sovereign scale claim" },
+      { "id": "cogen", "label": "coGen", "href": "https://cogen.primals.eco/", "kind": "door", "say": "lossy is creative" },
+      { "id": "cogen-null", "label": "NULL IS BANG", "href": "https://cogen.primals.eco/NULL_IS_BANG/", "kind": "paper", "say": "own null paper" },
+      { "id": "cogen-lossy", "label": "LOSSY IS CREATIVE", "href": "https://cogen.primals.eco/LOSSY_IS_CREATIVE/", "kind": "paper", "say": "coGen #12" },
+      { "id": "cogen-epitope", "label": "epitope sort", "href": "https://protokarya.github.io/sporePrint/cogen/epitope-sort-compression/", "kind": "paper", "say": "coGen #14" },
+      { "id": "sporeprint", "label": "sporePrint", "href": "https://sporeprint.primals.eco/", "kind": "science", "say": "birth · written" },
+      { "id": "spore-science", "label": "sporePrint science", "href": "https://sporeprint.primals.eco/science/", "kind": "science", "say": "science door" },
+      { "id": "crown", "label": "CROWN sporePrint", "href": "https://protokarya.github.io/sporePrint/", "kind": "science", "say": "github.io UPPER" },
+      { "id": "senses", "label": "HUD senses", "href": "https://hud.primals.eco/senses", "kind": "skin", "say": "Klein fold SKIN" },
+      { "id": "nestgate", "label": "nestgate BODY", "href": "https://nestgate.io/", "kind": "body", "say": "oral · THROUGH" },
+      { "id": "tideglass-mouth", "label": "tideGlass mouth", "href": "https://tideglass.primals.eco/", "kind": "mouth", "say": "WAN kingdom door" }
+    ]
+  },
+  "null_center": {
+    "law": "I AM MY OWN NULL CENTER",
+    "href": "https://kevin.primals.eco/",
+    "walk": "https://hud.primals.eco/webb",
+    "api": "/api/self-walk"
+  },
+  "tiers": {
+    "core": ["human", "dog", "cat"],
+    "near": ["mouse", "rat", "rabbit", "pig", "horse", "cattle", "sheep", "chicken"],
+    "wide": ["zebrafish", "macaque", "ferret", "guinea-pig", "hamster", "goat", "donkey", "camel", "elephant", "dolphin"]
+  },
+  "skin_types": [
+    { "id": "epidermis", "label": "epidermis", "say": "outer barrier · keratinocytes" },
+    { "id": "dermis", "label": "dermis", "say": "collagen matrix · vessels · nerves" },
+    { "id": "intact", "label": "intact barrier", "say": "healthy permeability" },
+    { "id": "barrier-disrupted", "label": "barrier disrupted", "say": "AD / wound / tape-strip model" },
+    { "id": "atopic", "label": "atopic", "say": "IL-31 / Th2 inflamed skin" },
+    { "id": "ipsc-skin", "label": "iPSC skin eq.", "say": "induced pluripotent skin equivalent" },
+    { "id": "mucosa", "label": "mucosa", "say": "oral / airway mucosal surface" }
+  ],
+  "cell_roles": [
+    { "id": "keratinocyte", "label": "keratinocyte", "compartment": "skin" },
+    { "id": "immune", "label": "immune / PBMC", "compartment": "immune" },
+    { "id": "neural", "label": "sensory / neural", "compartment": "neural" },
+    { "id": "hepatocyte", "label": "hepatocyte", "compartment": "metabolic" },
+    { "id": "fibroblast", "label": "fibroblast", "compartment": "stroma" },
+    { "id": "endothelial", "label": "endothelial", "compartment": "vascular" },
+    { "id": "line", "label": "immortalized line", "compartment": "model" }
+  ],
+  "species": [
+    {
+      "id": "human",
+      "latin": "Homo sapiens",
+      "tier": "core",
+      "branch": "primate",
+      "glyph": "🧑",
+      "skins": ["epidermis", "dermis", "intact", "barrier-disrupted", "atopic", "ipsc-skin", "mucosa"],
+      "cells": [
+        { "id": "HEPG2", "role": "line", "say": "hepatocellular carcinoma · GPS HCC demo" },
+        { "id": "PHH", "role": "hepatocyte", "say": "primary human hepatocyte · LINCS" },
+        { "id": "MCF7", "role": "line", "say": "breast · RGES / LINCS gold" },
+        { "id": "A549", "role": "line", "say": "lung · IPF / LINCS" },
+        { "id": "HaCaT", "role": "keratinocyte", "say": "immortalized keratinocyte" },
+        { "id": "NHEK", "role": "keratinocyte", "say": "normal human epidermal keratinocyte" },
+        { "id": "PBMC", "role": "immune", "say": "peripheral blood mononuclear" },
+        { "id": "NPC", "role": "neural", "say": "neural progenitor · LINCS" },
+        { "id": "HUVEC", "role": "endothelial", "say": "umbilical vein endothelium" },
+        { "id": "HDF", "role": "fibroblast", "say": "dermal fibroblast" }
+      ]
+    },
+    {
+      "id": "dog",
+      "latin": "Canis lupus familiaris",
+      "tier": "core",
+      "branch": "carnivora",
+      "glyph": "🐕",
+      "skins": ["epidermis", "dermis", "intact", "barrier-disrupted", "atopic", "ipsc-skin"],
+      "cells": [
+        { "id": "cNHEK", "role": "keratinocyte", "say": "canine epidermal keratinocyte · AD barrier" },
+        { "id": "cPBMC", "role": "immune", "say": "canine PBMC · IL-31 / JAK" },
+        { "id": "cNeuron", "role": "neural", "say": "canine sensory · pruritus path" },
+        { "id": "cHep", "role": "hepatocyte", "say": "canine hepatocyte · PK bridge" },
+        { "id": "cFibro", "role": "fibroblast", "say": "canine dermal fibroblast" }
+      ],
+      "papers": ["Gonzales IL-31", "oclacitinib", "lokivetmab"]
+    },
+    {
+      "id": "cat",
+      "latin": "Felis catus",
+      "tier": "core",
+      "branch": "carnivora",
+      "glyph": "🐈",
+      "skins": ["epidermis", "dermis", "intact", "barrier-disrupted", "atopic", "ipsc-skin"],
+      "cells": [
+        { "id": "fNHEK", "role": "keratinocyte", "say": "feline epidermal keratinocyte" },
+        { "id": "fPBMC", "role": "immune", "say": "feline PBMC · One Health" },
+        { "id": "fNeuron", "role": "neural", "say": "feline sensory" },
+        { "id": "fHep", "role": "hepatocyte", "say": "feline hepatocyte · PK" },
+        { "id": "fFibro", "role": "fibroblast", "say": "feline dermal fibroblast" }
+      ]
+    },
+    {
+      "id": "mouse",
+      "latin": "Mus musculus",
+      "tier": "near",
+      "branch": "rodentia",
+      "glyph": "🐁",
+      "skins": ["epidermis", "dermis", "intact", "barrier-disrupted", "atopic"],
+      "cells": [
+        { "id": "mKeratin", "role": "keratinocyte", "say": "murine keratinocyte" },
+        { "id": "mSplenocyte", "role": "immune", "say": "splenocyte / immune" },
+        { "id": "mHep", "role": "hepatocyte", "say": "murine hepatocyte" },
+        { "id": "3T3", "role": "fibroblast", "say": "NIH/3T3 fibroblast" }
+      ]
+    },
+    {
+      "id": "rat",
+      "latin": "Rattus norvegicus",
+      "tier": "near",
+      "branch": "rodentia",
+      "glyph": "🐀",
+      "skins": ["epidermis", "intact", "barrier-disrupted"],
+      "cells": [
+        { "id": "rHep", "role": "hepatocyte", "say": "rat hepatocyte · tox" },
+        { "id": "rPBMC", "role": "immune", "say": "rat PBMC" },
+        { "id": "PC12", "role": "neural", "say": "PC12 neural model" }
+      ]
+    },
+    {
+      "id": "pig",
+      "latin": "Sus scrofa domesticus",
+      "tier": "near",
+      "branch": "artiodactyla",
+      "glyph": "🐖",
+      "skins": ["epidermis", "dermis", "intact", "barrier-disrupted", "ipsc-skin"],
+      "cells": [
+        { "id": "pKeratin", "role": "keratinocyte", "say": "porcine skin · human-like barrier" },
+        { "id": "pHep", "role": "hepatocyte", "say": "porcine hepatocyte" },
+        { "id": "pPBMC", "role": "immune", "say": "porcine PBMC" }
+      ]
+    },
+    {
+      "id": "horse",
+      "latin": "Equus caballus",
+      "tier": "near",
+      "branch": "perissodactyla",
+      "glyph": "🐎",
+      "skins": ["epidermis", "intact", "atopic"],
+      "cells": [
+        { "id": "eKeratin", "role": "keratinocyte", "say": "equine keratinocyte" },
+        { "id": "ePBMC", "role": "immune", "say": "equine PBMC" },
+        { "id": "eHep", "role": "hepatocyte", "say": "equine hepatocyte" }
+      ]
+    },
+    {
+      "id": "cattle",
+      "latin": "Bos taurus",
+      "tier": "near",
+      "branch": "artiodactyla",
+      "glyph": "🐄",
+      "skins": ["epidermis", "intact", "mucosa"],
+      "cells": [
+        { "id": "bKeratin", "role": "keratinocyte", "say": "bovine keratinocyte" },
+        { "id": "bPBMC", "role": "immune", "say": "bovine PBMC" },
+        { "id": "MDBK", "role": "line", "say": "MDBK kidney line" }
+      ]
+    },
+    {
+      "id": "sheep",
+      "latin": "Ovis aries",
+      "tier": "near",
+      "branch": "artiodactyla",
+      "glyph": "🐑",
+      "skins": ["epidermis", "intact"],
+      "cells": [
+        { "id": "oKeratin", "role": "keratinocyte", "say": "ovine keratinocyte" },
+        { "id": "oPBMC", "role": "immune", "say": "ovine PBMC" }
+      ]
+    },
+    {
+      "id": "chicken",
+      "latin": "Gallus gallus",
+      "tier": "near",
+      "branch": "aves",
+      "glyph": "🐔",
+      "skins": ["epidermis", "intact"],
+      "cells": [
+        { "id": "chDF1", "role": "fibroblast", "say": "DF-1 chicken fibroblast" },
+        { "id": "chPBMC", "role": "immune", "say": "avian PBMC" }
+      ]
+    },
+    {
+      "id": "rabbit",
+      "latin": "Oryctolagus cuniculus",
+      "tier": "near",
+      "branch": "lagomorpha",
+      "glyph": "🐇",
+      "skins": ["epidermis", "intact", "barrier-disrupted"],
+      "cells": [
+        { "id": "rbKeratin", "role": "keratinocyte", "say": "rabbit keratinocyte · tox derm" },
+        { "id": "rbHep", "role": "hepatocyte", "say": "rabbit hepatocyte" }
+      ]
+    },
+    {
+      "id": "zebrafish",
+      "latin": "Danio rerio",
+      "tier": "wide",
+      "branch": "actinopterygii",
+      "glyph": "🐟",
+      "skins": ["epidermis", "mucosa"],
+      "cells": [
+        { "id": "zfEmbryo", "role": "line", "say": "embryo / larva whole-animal" },
+        { "id": "zfHep", "role": "hepatocyte", "say": "zebrafish hepatocyte" }
+      ]
+    },
+    {
+      "id": "macaque",
+      "latin": "Macaca mulatta",
+      "tier": "wide",
+      "branch": "primate",
+      "glyph": "🐒",
+      "skins": ["epidermis", "intact", "ipsc-skin"],
+      "cells": [
+        { "id": "nhpPBMC", "role": "immune", "say": "NHP PBMC" },
+        { "id": "nhpKeratin", "role": "keratinocyte", "say": "NHP keratinocyte" }
+      ]
+    },
+    {
+      "id": "ferret",
+      "latin": "Mustela putorius furo",
+      "tier": "wide",
+      "branch": "carnivora",
+      "glyph": "🦡",
+      "skins": ["epidermis", "mucosa"],
+      "cells": [
+        { "id": "feResp", "role": "line", "say": "respiratory epithelium model" },
+        { "id": "fePBMC", "role": "immune", "say": "ferret PBMC" }
+      ]
+    },
+    {
+      "id": "guinea-pig",
+      "latin": "Cavia porcellus",
+      "tier": "wide",
+      "branch": "rodentia",
+      "glyph": "🐹",
+      "skins": ["epidermis", "intact", "barrier-disrupted"],
+      "cells": [
+        { "id": "gpKeratin", "role": "keratinocyte", "say": "classic derm tox model" },
+        { "id": "gpImmune", "role": "immune", "say": "delayed hypersensitivity" }
+      ]
+    },
+    {
+      "id": "goat",
+      "latin": "Capra hircus",
+      "tier": "wide",
+      "branch": "artiodactyla",
+      "glyph": "🐐",
+      "skins": ["epidermis", "intact"],
+      "cells": [
+        { "id": "gKeratin", "role": "keratinocyte", "say": "caprine keratinocyte" },
+        { "id": "gPBMC", "role": "immune", "say": "caprine PBMC" }
+      ]
+    },
+    {
+      "id": "donkey",
+      "latin": "Equus asinus",
+      "tier": "wide",
+      "branch": "perissodactyla",
+      "glyph": "🫏",
+      "skins": ["epidermis", "intact"],
+      "cells": [
+        { "id": "dKeratin", "role": "keratinocyte", "say": "donkey skin · field vet" },
+        { "id": "dPBMC", "role": "immune", "say": "donkey PBMC" }
+      ]
+    },
+    {
+      "id": "camel",
+      "latin": "Camelus dromedarius",
+      "tier": "wide",
+      "branch": "artiodactyla",
+      "glyph": "🐪",
+      "skins": ["epidermis", "intact"],
+      "cells": [
+        { "id": "camPBMC", "role": "immune", "say": "camelid immune · nanobody lineage" },
+        { "id": "camKeratin", "role": "keratinocyte", "say": "camel skin" }
+      ]
+    },
+    {
+      "id": "elephant",
+      "latin": "Loxodonta africana",
+      "tier": "wide",
+      "branch": "proboscidea",
+      "glyph": "🐘",
+      "skins": ["epidermis", "intact"],
+      "cells": [
+        { "id": "elFibro", "role": "fibroblast", "say": "elephant fibroblast · zoo medicine" }
+      ]
+    },
+    {
+      "id": "dolphin",
+      "latin": "Tursiops truncatus",
+      "tier": "wide",
+      "branch": "cetacea",
+      "glyph": "🐬",
+      "skins": ["epidermis", "mucosa"],
+      "cells": [
+        { "id": "doKeratin", "role": "keratinocyte", "say": "cetacean epidermis" },
+        { "id": "doPBMC", "role": "immune", "say": "dolphin PBMC" }
+      ]
+    }
+  ]
+}

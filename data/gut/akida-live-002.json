@@ -1,0 +1,29 @@
+{
+  "ts": "2026-12-08T14:20:00Z",
+  "probe_from": "POLARIS",
+  "finding": "AKD1000 live on eastGate via rustChip; absent from Polaris PCI",
+  "polaris": {
+    "pci_ven_1e7c": false,
+    "note": "Windows PnP/registry scan found no BrainChip device"
+  },
+  "eastGate": {
+    "ip": "192.168.4.248",
+    "device": "BrainChip AKD1000",
+    "pcie": "0000:07:00.0",
+    "vendor_product": "1e7c:bca1",
+    "devnode": "/dev/akida0",
+    "kernel_module": "akida_pcie",
+    "iommu_group": 22,
+    "nps": 80,
+    "sram_mb": 10,
+    "rustchip_cli": "/home/eastgate/Development/ecoPrimals/springs/rustChip/target/release/akida",
+    "enumerate": "OK",
+    "verify": "All checks passed. Hardware is ready."
+  },
+  "biomeGate": {
+    "ip": "192.168.4.114",
+    "role": "intended transplant target (LAN HPC heart)",
+    "status": "not yet seated"
+  },
+  "runbook": "gaia/sovereign-local/AKIDA_RUSTCHIP.md"
+}

@@ -16,3 +16,6 @@ path = "src/gpu_watch_main.rs"
 [profile.release]
 opt-level = 2
 strip = true
+
+[workspace]
+members = ["."]

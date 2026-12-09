@@ -1,0 +1,20 @@
+# Stage 3: Full-Speed Navigation (Gate G3)
+# Target: crash <= 2% (Wilson UB <= 5%), progress >= 80% of teacher on held_out spawns
+ckpt: flydrone/ckpt/p4_nav_full
+init_ckpt: flydrone/ckpt/p4_nav_slow
+city: true
+sensor: depth
+clean: true
+input_map: retinotopic
+input_pool: sensory
+retino_mode: spatial
+act: rpm
+teacher_speed: 1.0
+n_envs: 16
+episodes: 100
+ctrl_steps: 750
+dagger_episodes: 40
+eval_every: 5
+lr: 0.0003
+lr_theta: 0.0001
+seed: 0

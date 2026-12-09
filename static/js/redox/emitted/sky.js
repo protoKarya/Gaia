@@ -173,7 +173,11 @@
         saturn: 0.812 * Math.sin(2 * Mj - 5 * Mt - 67.6 * DEG) - 0.229 * Math.cos(2 * Mj - 4 * Mt - 2 * DEG) + 0.119 * Math.sin(Mj - 2 * Mt - 3 * DEG) + 0.046 * Math.sin(2 * Mj - 6 * Mt - 69 * DEG) + 0.014 * Math.sin(Mj - 3 * Mt + 32 * DEG),
         uranus: 0.04 * Math.sin(Mt - 2 * Mu + 6 * DEG) + 0.035 * Math.sin(Mt - 3 * Mu + 33 * DEG) - 0.015 * Math.sin(Mj - Mu + 20 * DEG)
       };
-      let out = { sun: s.sunLon, moon: s.moonLon, elong: s.elong, lit: s.lit };
+      let au = {
+        moon: Math.max(1e-6, s.far / 23454.8),
+        sun: Math.max(1e-6, s.sunFar)
+      };
+      let out = { sun: s.sunLon, moon: s.moonLon, elong: s.elong, lit: s.lit, au: au };
       Object.keys(ORBITS).forEach(function(n) {
         let q = ORBITS[n](d), e = q[4], E = kepler(rev(q[5]) * DEG, e), xv = q[3] * (Math.cos(E) - e), yv = q[3] * Math.sqrt(1 - e * e) * Math.sin(E);
         let r = Math.sqrt(xv * xv + yv * yv), u = Math.atan2(yv, xv) + q[2] * DEG, N = q[0] * DEG, i = q[1] * DEG;
@@ -183,11 +187,33 @@
           x = flat * Math.cos(lon);
           y = flat * Math.sin(lon);
         }
-        out[n] = rev(Math.atan2(y + ys, x + xs) / DEG);
+        let gx = x + xs, gy = y + ys;
+        out[n] = rev(Math.atan2(gy, gx) / DEG);
+        au[n] = Math.max(1e-6, Math.sqrt(gx * gx + gy * gy));
       });
       let lst = (turn(ms) + (lonEast || 0)) * DEG;
       out.meridian = rev(Math.atan2(Math.sin(lst), Math.cos(lst) * Math.cos(ecl)) / DEG);
+      out.au = au;
       return out;
+    }
+    let AU_EARTH_MEAN = {
+      moon: 0.00257,
+      sun: 1,
+      mercury: 1.039,
+      venus: 1.138,
+      mars: 1.688,
+      jupiter: 5.203,
+      saturn: 9.555,
+      uranus: 19.182,
+      neptune: 30.058
+    };
+    function mapAuRadius(au, outerAu) {
+      outerAu = outerAu == null ? 40 : outerAu;
+      return Math.log(1 + Math.max(0, au)) / Math.log(1 + outerAu);
+    }
+    function auFromEarth(name, skyOut) {
+      if (skyOut && skyOut.au && skyOut.au[name] != null) return skyOut.au[name];
+      return AU_EARTH_MEAN[name] != null ? AU_EARTH_MEAN[name] : 1;
     }
     function apart(p, q) {
       let c = Math.sin(p.lat * DEG) * Math.sin(q.lat * DEG) + Math.cos(p.lat * DEG) * Math.cos(q.lat * DEG) * Math.cos((p.lon - q.lon) * DEG);
@@ -565,6 +591,9 @@
     sky.round = round;
     sky.tint = tint;
     sky.wander = wander;
+    sky.AU_EARTH_MEAN = AU_EARTH_MEAN;
+    sky.mapAuRadius = mapAuRadius;
+    sky.auFromEarth = auFromEarth;
     sky.deltaT = deltaT;
     sky.of = of;
     sky.cal = cal;

@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "ts": "2026-12-09T14:48:35.577021+00:00",
+  "organ": "node-esn-smoke",
+  "mouth": "127.0.0.1:7793",
+  "method": "ml.esn_predict",
+  "tiny_predict": [
+    -0.4167227917802808
+  ],
+  "step1": {
+    "ok": true,
+    "prediction": [
+      -0.4167227917802808
+    ],
+    "state_len": 8
+  },
+  "step2": {
+    "ok": true,
+    "prediction": [
+      -0.36648919643475986
+    ]
+  },
+  "flydrone_esn": {
+    "W_pkl": "N:\\Gaia\\ingested\\snn\\hf\\FlyDrone-ESN\\src\\W.pkl",
+    "exists": true,
+    "note": "CSR 25000x25000 \u2014 convert/subsample before NODE IPC; do not dump full JSON"
+  },
+  "law": "NODE ESN smoke \u00b7 FlyDrone-ESN affinity staged \u00b7 Animat stays JAX study"
+}

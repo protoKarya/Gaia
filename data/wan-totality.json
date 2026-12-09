@@ -1,0 +1,168 @@
+{
+  "id": "wan-totality",
+  "ts": "2026-12-09T17:07:54Z",
+  "breadth_live_hosts": 60,
+  "breadth_dns_hosts": 28,
+  "breadth_zones": 3,
+  "width_ok_pages": 611,
+  "width_probes": 814,
+  "depth_avg_paths": 10.18,
+  "depth_max_paths": 14,
+  "faces": {
+    "hud": "https://hud.primals.eco/senses",
+    "body": "https://nestgate.io/",
+    "land": "https://primals.eco/",
+    "water": "https://water.primals.eco/",
+    "outer": "https://outer.primals.eco/",
+    "gis": "https://footprint.primals.eco/footprint/",
+    "ai": "https://ai.primals.eco/v1"
+  },
+  "top": [
+    {
+      "host": "hud.primals.eco",
+      "ok_pages": 14,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/footprint/",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    },
+    {
+      "host": "agent.nestgate.io",
+      "ok_pages": 12,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    },
+    {
+      "host": "api.nestgate.io",
+      "ok_pages": 12,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    },
+    {
+      "host": "beacon.nestgate.io",
+      "ok_pages": 12,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    },
+    {
+      "host": "gaia.nestgate.io",
+      "ok_pages": 12,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    },
+    {
+      "host": "hud.nestgate.io",
+      "ok_pages": 12,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    },
+    {
+      "host": "mcp.nestgate.io",
+      "ok_pages": 12,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    },
+    {
+      "host": "nestgate.io",
+      "ok_pages": 12,
+      "paths": [
+        "/",
+        "/api/pulse",
+        "/api/senses/capability",
+        "/atlas",
+        "/llms.txt",
+        "/manifest.webmanifest",
+        "/play",
+        "/pulse",
+        "/robots.txt",
+        "/rss",
+        "/senses",
+        "/static/js/gaia-orrery.js"
+      ]
+    }
+  ],
+  "source": "data/gut/wan-totality-catalog.json"
+}

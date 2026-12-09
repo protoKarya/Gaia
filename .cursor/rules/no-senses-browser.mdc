@@ -1,0 +1,12 @@
+# Do not browser `/senses`
+
+`https://hud.primals.eco/senses` (and LAN `*/senses`) traps agent browsers — blank stage + Cursor “Take control” overlay.
+
+## Law
+
+- **Never** `browser_navigate` to `*/senses*` for audits or demos.
+- Prove HUD chassis via **HTTP GET** of `/static/js/*` bodies (check for HTML fallback vs real JS).
+- Prove GIS/orrery via FootPrint tip: `http://192.168.4.114:8096/footprint/?view=orrery` or WAN `footprint.primals.eco`.
+- Empty-stage escape is FootPrint CIS iframe — not another `/senses` hop.
+
+Handoff: `wateringHole/handoffs/FOOTPRINT_P0_RUNTIME_SENSES_REDOX_2026-12-09.md`

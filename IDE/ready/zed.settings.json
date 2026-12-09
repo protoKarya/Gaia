@@ -4,7 +4,11 @@
     "metrics": false
   },
   "base_keymap": "VSCode",
-  "theme": "One Dark",
+  "theme": {
+    "mode": "dark",
+    "light": "One Dark",
+    "dark": "Ayu Dark"
+  },
   "ui_font_size": 14,
   "buffer_font_size": 14,
   "tab_size": 2,
@@ -25,8 +29,8 @@
   "assistant": {
     "version": "2",
     "default_model": {
-      "provider": "gaia_atomic",
-      "model": "gaia-tissue-code:2026-12-07"
+      "provider": "ollama",
+      "model": "qwen2.5-coder:14b"
     },
     "dock": "right"
   },
@@ -36,67 +40,49 @@
       "allow_all_hosts": true
     },
     "default_model": {
-      "provider": "gaia_atomic",
-      "model": "gaia-tissue-code:2026-12-07"
+      "provider": "ollama",
+      "model": "qwen2.5-coder:14b"
     },
     "favorite_models": [
-      {
-        "provider": "gaia_atomic",
-        "model": "gaia-tissue-code:2026-12-07"
-      },
-      {
-        "provider": "gaia_atomic",
-        "model": "qwen3.8:27b"
-      },
-      {
-        "provider": "gaia_atomic",
-        "model": "qwen2.5-coder:14b"
-      },
-      {
-        "provider": "ollama",
-        "model": "gaia-tissue-code:2026-12-07"
-      }
+      { "provider": "ollama", "model": "qwen2.5-coder:14b" },
+      { "provider": "ollama", "model": "hermes4:14b" },
+      { "provider": "ollama", "model": "qwen3:8b" },
+      { "provider": "ollama", "model": "qwen3.6:35b-a3b" },
+      { "provider": "ollama", "model": "llama3.2:3b" }
     ],
     "always_allow_tool_actions": false,
     "play_sound_when_agent_done": false,
     "default_width": 420,
-    "flexible": false,
-    "dock": "right",
-    "threads_sidebar": {
-      "position": "left",
-      "default_width": 280,
-      "auto_open": false
-    }
+    "dock": "right"
   },
   "context_servers": {
     "squirrel": {
       "command": "C:\\Users\\mokke\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-      "args": [
-        "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\squirrel\\membrane-lens.py"
-      ],
+      "args": ["N:\\Gaia\\primals\\squirrel\\membrane-lens.py"],
       "env": {
-        "GAIA_ROOT": "C:\\Users\\mokke\\Desktop\\Gaia",
+        "GAIA_ROOT": "N:\\Gaia",
         "SQUIRREL_DOGFOOD": "1",
         "SQUIRREL_ONLINE_DEPRECATED": "1",
         "OPENROUTER_BASE_URL": "",
-        "OLLAMA_HOST": "http://127.0.0.1:7780",
-        "LOCAL_AI_ENDPOINT": "http://127.0.0.1:7780",
+        "OLLAMA_HOST": "http://127.0.0.1:11434",
+        "LOCAL_AI_ENDPOINT": "http://127.0.0.1:11434",
         "OPENAI_BASE_URL": "http://127.0.0.1:7780/v1",
         "OPENAI_API_KEY": "ollama",
-        "GAIA_MODEL": "gaia-tissue-code:2026-12-07"
+        "GAIA_MODEL": "hermes4:14b"
       }
     },
     "gaia": {
-      "command": "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\squirrel\\target\\release\\gaia-hands.exe",
+      "command": "N:\\Gaia\\primals\\squirrel\\target\\release\\gaia-hands.exe",
       "args": ["mcp"],
       "env": {
-        "GAIA_ROOT": "C:\\Users\\mokke\\Desktop\\Gaia",
+        "GAIA_ROOT": "N:\\Gaia",
         "GAIA_ROLE": "subagent",
-        "OLLAMA_HOST": "http://127.0.0.1:7780",
-        "LOCAL_AI_ENDPOINT": "http://127.0.0.1:7780",
+        "OLLAMA_HOST": "http://127.0.0.1:11434",
+        "LOCAL_AI_ENDPOINT": "http://127.0.0.1:11434",
         "OPENAI_BASE_URL": "http://127.0.0.1:7780/v1",
         "OPENAI_API_KEY": "ollama",
-        "GAIA_MODEL": "gaia-tissue-code:2026-12-07"
+        "GAIA_MODEL": "hermes4:14b",
+        "GAIA_THINK": "0"
       }
     }
   },
@@ -105,78 +91,6 @@
       "api_url": "http://127.0.0.1:11434",
       "auto_discover": true,
       "context_window": 32768
-    },
-    "openai_compatible": {
-      "gaia_atomic": {
-        "api_url": "http://127.0.0.1:7780/v1",
-        "available_models": [
-          {
-            "name": "gaia-tissue-code:2026-12-07",
-            "display_name": "Gaia tissue code tip",
-            "max_tokens": 65536,
-            "max_output_tokens": 8192,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": true,
-              "interleaved_reasoning": true,
-              "max_tokens_parameter": true
-            }
-          },
-          {
-            "name": "qwen3.8:27b",
-            "display_name": "Qwen3.8 27B Act",
-            "max_tokens": 65536,
-            "max_output_tokens": 8192,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": true,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": true
-            }
-          },
-          {
-            "name": "qwen2.5-coder:14b",
-            "display_name": "Qwen2.5 coder 14B",
-            "max_tokens": 32768,
-            "max_output_tokens": 8192,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": true,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": true
-            }
-          }
-        ]
-      },
-      "gaia_coliseum": {
-        "api_url": "http://192.168.4.114:11434/v1",
-        "available_models": [
-          {
-            "name": "gaia-tissue-code:2026-12-07",
-            "display_name": "Coliseum tissue tip",
-            "max_tokens": 65536,
-            "max_output_tokens": 8192,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": true,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": true
-            }
-          }
-        ]
-      }
     }
   }
 }

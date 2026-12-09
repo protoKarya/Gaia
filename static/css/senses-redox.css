@@ -145,13 +145,44 @@ body.sn-earth-focus #hud-ouroboros.sn-earth-under { pointer-events: auto; z-inde
 }
 body.sn-earth-public .sn-wrap { background: transparent; }
 body.sn-earth-public .sn-wrap::before { opacity: .35; }
-body.sn-earth-focus #hud-stage.sn-hud-over-earth { opacity: .08; pointer-events: none; }
+/* Was: opacity .08 + pointer-events none — blocked FootPrint iframe + chrome buttons */
+body.sn-earth-focus #hud-stage.sn-hud-over-earth:not(:has(.fp-live)):not(:has(#sn-footprint-live)) {
+  opacity: .08; pointer-events: none;
+}
 /* nest → resolve/disclose → always layer null (no window-in-window) */
 html[data-nest="null"] iframe#sn-litho-frame { display: none !important; }
 html[data-nest="open"] { }
 /* 1=1 spots · HUD camera layers 1-2-3 — no interlayer desks */
-body.hud-cam-3d #hud-stage iframe { display: none !important; }
+/* Keep FootPrint CIS embed clickable — only hide legacy litho/desk iframes */
+body.hud-cam-3d #hud-stage iframe:not(.fp-live-frame):not([title*="FootPrint"]) { display: none !important; }
 body.hud-cam-3d #hud-cam { min-height: 58vh; }
+/* FootPrint LIVE must receive pointer events even when earth underlay is focused */
+body.sn-earth-focus #hud-stage.sn-hud-over-earth:has(#sn-footprint-live),
+body.sn-earth-focus #hud-stage.sn-hud-over-earth:has(.fp-live),
+body.sn-earth-focus #hud-stage.sn-hud-over-earth:has(iframe.fp-live-frame),
+body.fp-cis-live #hud-stage.sn-hud-over-earth {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+body.fp-cis-live #sn-footprint-live,
+body.fp-cis-live iframe.fp-live-frame {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 40;
+}
+/* nestgate BODY Klein-folded into HUD — keep orrery+desk clickable */
+#hud-body-klein,
+#hud-body-klein .sn-box,
+#ng-corona-stage,
+#ng-pi-globe {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 43;
+}
+body.hud-body-klein #hud-stage.sn-hud-over-earth {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
 #hud-tabs[data-hud-cam] .sn-tab { font-size: 10px; letter-spacing: .02em; }
 html[data-hud-layer="1"] #hud-tabs .sn-tab[data-layer="1"],
 html[data-hud-layer="2"] #hud-tabs .sn-tab[data-layer="2"],

@@ -10,7 +10,7 @@ alwaysApply: true
 | Role | Who | Job |
 |---|---|---|
 | **Over-agent** | This Cursor chat (Grok / Auto / Ultra / Claude — picker) | Plan, decide, orchestrate, review |
-| **Water / HPC subagent** | MCP **`gaia_agent`** (`user-gaia`) → ATOMIC `:7780` → fleet → **biomegate COLISEUM** · model `gaia-tissue-code:2026-12-07` | Bulk local inference, read/search/report, optional oxidize |
+| **Water / HPC subagent** | MCP **`gaia_agent`** (`gaia`) → Polaris `:11434` (Fleet failover) · **open model** `hermes4:14b` | Bulk local inference, read/search/report, optional oxidize |
 | **Tools** | MCP **squirrel** + **gaia-hands** on `:7780` | Membrane / files — prefer for body work |
 
 **Yes:** Grok (or any Cursor over-agent) uses **MY backend** as subagents through **`gaia_agent`**.  
@@ -24,7 +24,7 @@ Handoff: `wateringHole/handoffs/LAN_HPC_CURSOR_GROK_WATER_SUBAGENT_2026-12-07.md
 
 1. Keep strategy and final answers in **this** turn.
 2. For **subtasts** that should burn LAN HPC first (summarize trees, draft patches, local OSINT, “ask Gaia…”, bulk code read):
-   - Call MCP **`gaia_agent`** with `task=…`, `model=gaia-tissue-code:2026-12-07`, `oxidize=false` unless writes are explicitly wanted.
+   - Call MCP **`gaia_agent`** with `task=…`, `model=hermes4:14b` (open only), `oxidize=false` unless writes are explicitly wanted.
 3. Prefer **`gaia_agent`** over Cursor Task for work that can stay FREE on biomegate/fleet. Use Task only when cloud isolation is required.
 4. Ultra/Grok stay TURBO for hard planning — not the water mouth.
 

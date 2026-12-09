@@ -99,6 +99,26 @@ export function hookSolarMoonsMap(map: L.Map): void {
   });
 }
 
+/** Moon body globe (Ganymede/Callisto/Luna) — sphere first. */
+export function diveMoonGlobe(moonId: string): void {
+  const meta = planetBody(moonId);
+  setFocusedBody(moonId);
+  enableSource(dataSourceId(SOLAR_MOONS_GIS_ID));
+  applyMemberMode('globe');
+  if (mapRef && meta) {
+    mapRef.setView([meta.walk.lat, meta.walk.lon], Math.min(meta.walk.zoom, 4), { animate: true });
+    window.setTimeout(() => {
+      void fetchSource(dataSourceId(SOLAR_MOONS_GIS_ID));
+      mapRef?.invalidateSize({ animate: false });
+    }, 120);
+  }
+  window.dispatchEvent(
+    new CustomEvent('footprint:moon-globe', {
+      detail: { body: moonId, name: meta?.name, alias: meta?.alias, crs: meta?.crs },
+    }),
+  );
+}
+
 export function diveMoon(moonId: string): void {
   const meta = planetBody(moonId);
   if (!meta || !mapRef) {
@@ -121,5 +141,5 @@ export function diveMoon(moonId: string): void {
 }
 
 export function diveGanymedeKenshi(): void {
-  diveMoon('ganymede');
+  diveMoonGlobe('ganymede');
 }

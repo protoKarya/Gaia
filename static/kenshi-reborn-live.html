@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-face="gis" data-kenshi-globe="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kenshi.reborn · live · FootPrint · snowglobe · model</title>
+<style>
+:root {
+  --bg:#08090b; --card:#141719; --border:#2a3040; --amber:#d4a574; --text:#e0dcd6; --muted:#8a857e;
+  --font: ui-sans-serif, system-ui, sans-serif; --mono: ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); }
+body { display: grid; grid-template-rows: auto 1fr; }
+header {
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline;
+  padding: 12px 16px; border-bottom: 1px solid var(--border); background: #0c1016;
+}
+header strong { color: var(--amber); letter-spacing: .04em; }
+header a { color: var(--amber); text-decoration: none; font-size: 12px; }
+header .pill {
+  font: 11px/1 var(--mono); color: var(--muted); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 10px;
+}
+main {
+  display: grid; grid-template-columns: 240px 1fr 320px; gap: 12px; padding: 12px; min-height: 0;
+}
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+}
+.panel h2 { font: 700 12px/1.2 var(--mono); color: var(--amber); text-transform: uppercase; letter-spacing: .08em; }
+#kenshi-globe-host { display: flex; justify-content: center; align-items: center; min-height: 220px; }
+#map-frame, #model-frame {
+  flex: 1; width: 100%; min-height: 420px; border: 0; border-radius: 8px; background: #05080e;
+}
+#model {
+  width: 100%; height: 100%; min-height: 420px; border-radius: 8px; background: #05080e; display: block;
+}
+.status { font: 11px/1.4 var(--mono); color: var(--muted); }
+.status b { color: var(--amber); }
+.town-list { overflow: auto; max-height: 280px; font: 11px/1.45 var(--mono); }
+.town-list div { padding: 4px 0; border-bottom: 1px solid #1e2228; }
+.town-list .cam { color: #ff6b4a; }
+</style>
+</head>
+<body>
+<header>
+  <strong>kenshi.reborn</strong>
+  <span class="pill">Jupiter III · Ganymede · Kenshi.Reborn</span>
+  <a href="http://localhost:5173/?lat=30&lon=180&zoom=5">FootPrint · Ganymede</a>
+  <a href="/static/kenshi-reborn.html">engine card</a>
+  <a href="/data/kenshi-reborn/">A-Life model</a>
+  <span class="pill" id="live-pill">wiring…</span>
+</header>
+<main>
+  <section class="panel">
+    <h2>Snowglobe</h2>
+    <div id="kenshi-globe-host"></div>
+    <p class="status" id="globe-status">drinking world plate…</p>
+    <div class="town-list" id="town-list"></div>
+  </section>
+  <section class="panel">
+    <h2>FootPrint map</h2>
+    <iframe id="map-frame" title="FootPrint Kenshi on Ganymede" src="http://localhost:5173/?lat=30&lon=180&zoom=5"></iframe>
+    <p class="status">Law: Kenshi only via <b>Ganymede/Callisto</b> · not Earth · solar locals cross-anchor home</p>
+  </section>
+  <section class="panel">
+    <h2>Model</h2>
+    <canvas id="model" width="640" height="640"></canvas>
+    <p class="status" id="model-status">zone model · live plate</p>
+  </section>
+</main>
+<script src="/static/js/kenshi-globe.js?v=live3"></script>
+<script>
+(async function () {
+  const GEO = [
+    '/data/reality/kenshi-world.geojson',
+    'http://127.0.0.1:3847/data/reality/kenshi-world.geojson',
+    'http://localhost:5173/data/reality/kenshi-world.geojson',
+    'http://localhost:3000/data/reality/kenshi-world.geojson',
+  ];
+  const BIOME = [
+    '/data/game/biomemap.png',
+    'http://127.0.0.1:3847/data/game/biomemap.png',
+    'http://localhost:5173/data/game/biomemap.png',
+    'http://localhost:3000/data/game/biomemap.png',
+  ];
+
+  async function loadJson(urls) {
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { cache: 'no-store' });
+        if (r.ok) return { url: u, doc: await r.json() };
+      } catch (_) {}
+    }
+    return null;
+  }
+  async function loadImg(urls) {
+    for (const u of urls) {
+      try {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = u; });
+        return { url: u, img };
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  const pack = await loadJson(GEO);
+  const biome = await loadImg(BIOME);
+  const pill = document.getElementById('live-pill');
+  const list = document.getElementById('town-list');
+  const gstat = document.getElementById('globe-status');
+  const mstat = document.getElementById('model-status');
+
+  if (!pack) {
+    pill.textContent = 'plate missing';
+    gstat.textContent = 'kenshi-world.geojson not reachable';
+    return;
+  }
+  pill.textContent = 'LIVE';
+  gstat.textContent = 'plate ' + pack.url;
+
+  const feats = pack.doc.features || [];
+  const towns = feats.filter(f => f.properties && f.properties.kind === 'kenshi-town');
+  const cam = feats.find(f => f.properties && f.properties.kind === 'kenshi-camera');
+  const routes = feats.filter(f => f.properties && f.properties.kind === 'kenshi-route');
+  list.innerHTML = towns.map(t => {
+    const p = t.properties;
+    return `<div><b>${p.name}</b> · z${p.zx},${p.zy}<br>${p.faction || ''}</div>`;
+  }).join('') + (cam ? `<div class="cam"><b>camera</b> · z${cam.properties.zx},${cam.properties.zy}</div>` : '');
+
+  // MODEL — look-down plate with biomemap + towns
+  const cv = document.getElementById('model');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const WEST = 178, EAST = 182, SOUTH = 28, NORTH = 32;
+  function xy(lon, lat) {
+    return [
+      ((lon - WEST) / (EAST - WEST)) * W,
+      (1 - (lat - SOUTH) / (NORTH - SOUTH)) * H,
+    ];
+  }
+  function paint() {
+    ctx.fillStyle = '#05080e';
+    ctx.fillRect(0, 0, W, H);
+    if (biome) {
+      ctx.globalAlpha = 0.95;
+      ctx.drawImage(biome.img, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+    ctx.strokeStyle = '#f2d48a99';
+    ctx.lineWidth = 2;
+    routes.forEach(r => {
+      const c = r.geometry.coordinates || [];
+      if (c.length < 2) return;
+      ctx.beginPath();
+      c.forEach((pt, i) => {
+        const [x, y] = xy(pt[0], pt[1]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+    towns.forEach(t => {
+      const [x, y] = xy(t.geometry.coordinates[0], t.geometry.coordinates[1]);
+      const major = ['The Hub', 'Squin', 'Rebirth'].includes(t.properties.name);
+      ctx.beginPath();
+      ctx.arc(x, y, major ? 6 : 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = t.properties.name === 'Rebirth' ? '#e8b86d' : '#c4a35a';
+      ctx.fill();
+      if (major) {
+        ctx.fillStyle = '#f5f0e8';
+        ctx.font = '11px ui-monospace,monospace';
+        ctx.fillText(t.properties.name, x + 8, y + 3);
+      }
+    });
+    if (cam) {
+      const [x, y] = xy(cam.geometry.coordinates[0], cam.geometry.coordinates[1]);
+      ctx.strokeStyle = '#ff6b4a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, 10, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    mstat.textContent = biome
+      ? `biomemap model · ${towns.length} towns · ${biome.url}`
+      : `vector model · ${towns.length} towns (biomemap missing)`;
+  }
+  paint();
+  setInterval(async () => {
+    const again = await loadJson(GEO);
+    if (again) {
+      pack.doc = again.doc;
+      location.reload();
+    }
+  }, 180000);
+})();
+</script>
+</body>
+</html>

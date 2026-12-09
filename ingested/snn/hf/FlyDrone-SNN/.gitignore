@@ -1,0 +1,38 @@
+# Credentials & secrets (NEVER commit)
+application_default_credentials.json
+*credentials*.json
+*.pem
+*.key
+.env
+.env.*
+
+# Large external data, connectome binaries, 3D assets, checkpoints, datasets
+Assets/
+data_ext/
+fly-brain/data/
+flydrone/ckpt/
+flydrone/results/
+datasets/
+results/
+*.pkl
+*.parquet
+*.tsv
+*.obj
+*.npz
+*.npy
+*.h5
+*.pt
+*.pth
+
+# Python & OS caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+desktop.ini
+Thumbs.db
+.DS_Store
+*.log

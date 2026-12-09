@@ -44,7 +44,7 @@ export function paint(host?: HTMLElement | null): HTMLElement | null {
       <span class="grx-vbtn" style="font-size:9px">tense ${bitsHint("tense").toFixed(1)}b</span>
     </div>
     <p style="margin:4px 0 0;font:9px ui-monospace,monospace">
-      <a class="grx-vbtn" href="/sporeprint/cogen/EPITOPE_SORT_COMPRESSION">coGen #14 ↗</a>
+      <a class="grx-vbtn" href="https://protokarya.github.io/sporePrint/cogen/epitope-sort-compression/">coGen #14 ↗</a>
       <a class="grx-vbtn" href="https://tuebor.primals.eco/">tuebor sort ↗</a>
       <a class="grx-vbtn" href="https://detroit.primals.eco/">detroit ↗</a>
     </p>`;

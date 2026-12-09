@@ -62,6 +62,7 @@ export {
   ORRERY_PLANET_ORDER,
 } from './orrery.js';
 export type { OrreryBody, PlanetId } from './orrery.js';
+export { orreryNucleusScene } from './primal-math.js';
 export {
   PLANET_BODIES,
   WALK_BODY_IDS,

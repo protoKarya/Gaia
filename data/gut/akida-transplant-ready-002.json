@@ -1,0 +1,16 @@
+{
+  "ts": "2026-12-08T14:53:00Z",
+  "status": "READY_FOR_KEVIN_SHUTDOWN",
+  "ssh_biomegate": "OK id_ed25519_vps",
+  "inject_on_biomegate": "/root/akida-inject",
+  "seats": {
+    "polaris_win_pnp": false,
+    "eastGate": "LIVE 0000:07:00.0",
+    "biomeGate": "EMPTY awaiting seat"
+  },
+  "docs": [
+    "gaia/sovereign-local/SHUTDOWN_AKIDA_MOVE.md",
+    "gaia/sovereign-local/LAW.md",
+    "gaia/sovereign-local/STATUS.md"
+  ]
+}

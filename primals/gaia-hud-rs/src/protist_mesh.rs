@@ -37,7 +37,7 @@ pub fn json(repo: &Path) -> String {
 {{"id":"nestgate","href":"https://nestgate.io/","lat":-33.87,"lon":151.21,"kind":"oral"}},
 {{"id":"alexandria","href":"https://library.primals.eco/","lat":31.2008,"lon":29.9100,"kind":"written","above":"ancient Library of Alexandria","fp":"https://footprint.primal.eco/?lat=31.2008&lon=29.9100&zoom=16&anchor=alexandria&goggles=1&above=1"}},
 {{"id":"kenshi","href":"https://kenshi.primals.eco/","lat":20.0,"lon":20.0,"kind":"oral"}}]}},
-"tideglass":{{"mouth":"https://tideglass.primals.eco/","kind":"protist","role":"GPS gene-sign","paper":"Xing 2026 Cell",
+"tideglass":{{"mouth":"https://tideglass.primals.eco/","kind":"protist","role":"One Health kingdom · GPS gene-sign","paper":"Xing 2026 · Zenodo 17653393","doi":"10.5281/zenodo.17653393","zenodo":"https://zenodo.org/records/17653393","live":"https://hud.primals.eco/gps","portal":"http://apps.octad.org/GPS/","kingdom":"/data/gut/tideglass-kingdom.json","redox":"https://hud.primals.eco/gps#redox","play":"https://nestgate.io/play","rooms":["menagerie","cellular-automata","gray-scott","murmuration","wireworld"],
 "pins":[{{"id":"addrc","label":"MSU ADDRC · Gonzales","kind":"sign","lat":42.7226,"lon":-84.4748}},
 {{"id":"wells","label":"Wells Hall · Anderson-QS","kind":"sign","lat":42.7313,"lon":-84.4833}}]}},
 "willis":{{"role":"Circle of Willis · 5 WAN plasmids · back-triangulate chorus+visitors","api":"/api/willis","faces":["syd","fsn","atl","va","nrt"]}},

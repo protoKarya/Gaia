@@ -166,7 +166,8 @@ const META: Record<
   { name: string; glyph: string; color: string; meanAu: number }
 > = {
   sun: { name: 'Sun', glyph: '☉', color: '#f5c542', meanAu: 0 },
-  moon: { name: 'Moon', glyph: '☾', color: '#c0c8d4', meanAu: 0.00257 },
+  // Luna · Earth–Moon mean AU (WP Lunar distance) — closest celestial body to Earth, NOT heliocentric
+  moon: { name: 'Luna', glyph: '☾', color: '#c0c8d4', meanAu: 0.00257 },
   mercury: { name: 'Mercury', glyph: '☿', color: '#b0b8c0', meanAu: 0.387 },
   venus: { name: 'Venus', glyph: '♀', color: '#e8c878', meanAu: 0.723 },
   earth: { name: 'Earth', glyph: '⊕', color: '#2ecc71', meanAu: 1.0 },

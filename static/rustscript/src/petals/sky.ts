@@ -96,17 +96,37 @@ let DEG = Math.PI / 180, DAY = 86400000;
         + 0.046 * Math.sin(2 * Mj - 6 * Mt - 69 * DEG) + 0.014 * Math.sin(Mj - 3 * Mt + 32 * DEG),
       uranus: 0.040 * Math.sin(Mt - 2 * Mu + 6 * DEG) + 0.035 * Math.sin(Mt - 3 * Mu + 33 * DEG) - 0.015 * Math.sin(Mj - Mu + 20 * DEG)
     };
-    let out = {sun: s.sunLon, moon: s.moonLon, elong: s.elong, lit: s.lit};
+    // Earth-centric AU · Luna closest (WP 0.00257) · FootPrint META + Wikipedia
+    let au: Record<string, number> = {
+      moon: Math.max(1e-6, s.far / 23454.8),
+      sun: Math.max(1e-6, s.sunFar),
+    };
+    let out: any = {sun: s.sunLon, moon: s.moonLon, elong: s.elong, lit: s.lit, au};
     Object.keys(ORBITS).forEach(function (n) {
       let q = ORBITS[n](d), e = q[4], E = kepler(rev(q[5]) * DEG, e), xv = q[3] * (Math.cos(E) - e), yv = q[3] * Math.sqrt(1 - e * e) * Math.sin(E);
       let r = Math.sqrt(xv * xv + yv * yv), u = Math.atan2(yv, xv) + q[2] * DEG, N = q[0] * DEG, i = q[1] * DEG;
       let x = r * (Math.cos(N) * Math.cos(u) - Math.sin(N) * Math.sin(u) * Math.cos(i)), y = r * (Math.sin(N) * Math.cos(u) + Math.cos(N) * Math.sin(u) * Math.cos(i));
       if (pull[n]) { let flat = Math.sqrt(x * x + y * y), lon = Math.atan2(y, x) + pull[n] * DEG; x = flat * Math.cos(lon); y = flat * Math.sin(lon); }
-      out[n] = rev(Math.atan2(y + ys, x + xs) / DEG);               // seen from the earth: the sun's place added
+      let gx = x + xs, gy = y + ys;
+      out[n] = rev(Math.atan2(gy, gx) / DEG);               // seen from the earth: the sun's place added
+      au[n] = Math.max(1e-6, Math.sqrt(gx * gx + gy * gy));
     });
     let lst = (turn(ms) + (lonEast || 0)) * DEG;
     out.meridian = rev(Math.atan2(Math.sin(lst), Math.cos(lst) * Math.cos(ecl)) / DEG);
+    out.au = au;
     return out;
+  }
+
+  const AU_EARTH_MEAN: Record<string, number> = {
+    moon: 0.00257, sun: 1, mercury: 1.039, venus: 1.138, mars: 1.688,
+    jupiter: 5.203, saturn: 9.555, uranus: 19.182, neptune: 30.058,
+  };
+  function mapAuRadius(au: number, outerAu = 40): number {
+    return Math.log(1 + Math.max(0, au)) / Math.log(1 + outerAu);
+  }
+  function auFromEarth(name: string, skyOut?: { au?: Record<string, number> }): number {
+    if (skyOut?.au && skyOut.au[name] != null) return skyOut.au[name];
+    return AU_EARTH_MEAN[name] != null ? AU_EARTH_MEAN[name] : 1;
   }
 
   function apart(p, q) {                                              // degrees between two places, measured at the core
@@ -366,6 +386,7 @@ let DEG = Math.PI / 180, DAY = 86400000;
   sky.look = look; sky.next = next; sky.moonFace = moonFace; sky.moonName = moonName; sky.apart = apart; sky.bearing = bearing;
   sky.collapse = collapse;
   sky.stars = stars; sky.turn = turn; sky.dome = dome; sky.round = round; sky.tint = tint; sky.wander = wander;
+  sky.AU_EARTH_MEAN = AU_EARTH_MEAN; sky.mapAuRadius = mapAuRadius; sky.auFromEarth = auFromEarth;
   sky.deltaT = deltaT; sky.of = of; sky.cal = cal; sky.stamp = stamp; sky.mark = mark; sky.read = read; sky.easter = easter;
   sky.FIRST = of(-2999, 1, 1, 0, 0); sky.LAST = of(2999, 12, 31, 0, 0);     // as far as the fit for the earth's turning is given
   root.gaiaSky = sky;

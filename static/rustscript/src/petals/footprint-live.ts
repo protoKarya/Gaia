@@ -172,7 +172,14 @@ function boot(): void {
       document.documentElement.dataset.hudCenter = "inverted";
       document.documentElement.classList.add("gaia-klein-inverted");
     }
+    document.body.classList.add("fp-cis-live");
+    document.body.classList.remove("sn-earth-focus");
     mount(box);
+    try {
+      (window as unknown as { GaiaSensesBoot?: { paint?: () => void } }).GaiaSensesBoot?.paint?.();
+    } catch {
+      /* ignore */
+    }
   }
 }
 

@@ -1,0 +1,266 @@
+{
+  "ok": true,
+  "stats": {
+    "id": "wan-totality-stats",
+    "ts": "2026-12-09T17:07:54Z",
+    "law": "WAN totality \u00b7 CF weather \u00b7 Willis/eastGate mouths \u00b7 LARVAL interphase",
+    "breadth": {
+      "zones": 3,
+      "zone_names": [
+        "nestgate.io",
+        "primal.eco",
+        "primals.eco"
+      ],
+      "dns_records": 131,
+      "dns_hosts": 28,
+      "dromedary_hosts": 72,
+      "probed_hosts": 72,
+      "live_hosts": 60
+    },
+    "width": {
+      "probe_paths_per_host": 14,
+      "total_probes": 814,
+      "ok_pages": 611,
+      "fail_or_non200": 203,
+      "content_kinds": {
+        "html": 207,
+        "json": 200,
+        "text": 104,
+        "bin": 50,
+        "js": 50
+      }
+    },
+    "depth": {
+      "note": "Sampled path lattice \u2014 not full spider. Depth = answered path diversity + titles.",
+      "avg_ok_paths_per_live_host": 10.18,
+      "max_ok_paths": 14,
+      "deepest_hosts": [
+        {
+          "host": "hud.primals.eco",
+          "ok_pages": 14,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/footprint/",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "agent.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "api.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "beacon.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "gaia.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "hud.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "mcp.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "primals.eco",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/footprint/",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "tower.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "www.nestgate.io",
+          "ok_pages": 12,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/play",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        },
+        {
+          "host": "cogen.primals.eco",
+          "ok_pages": 11,
+          "paths": [
+            "/",
+            "/api/pulse",
+            "/api/senses/capability",
+            "/atlas",
+            "/llms.txt",
+            "/manifest.webmanifest",
+            "/pulse",
+            "/robots.txt",
+            "/rss",
+            "/senses",
+            "/static/js/gaia-orrery.js"
+          ]
+        }
+      ]
+    },
+    "faces": {
+      "hud": "https://hud.primals.eco/senses",
+      "body": "https://nestgate.io/",
+      "land": "https://primals.eco/",
+      "water": "https://water.primals.eco/",
+      "outer": "https://outer.primals.eco/",
+      "gis": "https://footprint.primals.eco/footprint/",
+      "ai": "https://ai.primals.eco/v1"
+    }
+  },
+  "sites_n": 72
+}

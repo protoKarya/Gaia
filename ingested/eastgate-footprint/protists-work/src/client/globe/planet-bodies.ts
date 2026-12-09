@@ -11,7 +11,19 @@ import {
   type SolarMoon,
 } from './solar-moons.js';
 
-export type PlanetWalkId = 'sun' | 'mercury' | 'moon' | 'mars' | 'neptune';
+/** Classic 9 + Sol + Luna home moon. */
+export type PlanetWalkId =
+  | 'sun'
+  | 'mercury'
+  | 'venus'
+  | 'earth'
+  | 'moon'
+  | 'mars'
+  | 'jupiter'
+  | 'saturn'
+  | 'uranus'
+  | 'neptune'
+  | 'pluto';
 
 export type WalkBodyId = string; // planet walk ids + solar moon ids
 
@@ -28,9 +40,63 @@ export type PlanetBodyMeta = {
   alias?: string;
   parent?: string;
   kind: 'planet' | 'moon' | 'star';
+  /** Body has (or will have) its own globe sphere paint */
+  hasGlobe?: boolean;
 };
 
 const PLANET_CORE: readonly PlanetBodyMeta[] = [
+  {
+    id: 'sun',
+    name: 'Sun',
+    glyph: '☉',
+    color: '#f5c542',
+    crs: 'heliographic',
+    radiusKm: 695700,
+    walk: { lat: 0, lon: 0, zoom: 3 },
+    walkable: true,
+    note: 'Photosphere · Skellig sun-dancer',
+    kind: 'star',
+    hasGlobe: true,
+  },
+  {
+    id: 'mercury',
+    name: 'Mercury',
+    glyph: '☿',
+    color: '#b0b8c0',
+    crs: 'hermographic',
+    radiusKm: 2439.7,
+    walk: { lat: 30, lon: -170, zoom: 4 },
+    walkable: true,
+    note: 'Caloris · scarps',
+    kind: 'planet',
+    hasGlobe: true,
+  },
+  {
+    id: 'venus',
+    name: 'Venus',
+    glyph: '♀',
+    color: '#e8c87a',
+    crs: 'planetocentric',
+    radiusKm: 6051.8,
+    walk: { lat: 65, lon: -160, zoom: 4 },
+    walkable: true,
+    note: 'Maxwell · Aphrodite · Atla',
+    kind: 'planet',
+    hasGlobe: true,
+  },
+  {
+    id: 'earth',
+    name: 'Earth',
+    glyph: '♁',
+    color: '#4a9fd4',
+    crs: 'geodetic WGS84',
+    radiusKm: 6371,
+    walk: { lat: 42.73, lon: -84.48, zoom: 6 },
+    walkable: true,
+    note: 'TRUE local · land/hydro/biomes globe',
+    kind: 'planet',
+    hasGlobe: true,
+  },
   {
     id: 'moon',
     name: 'Luna',
@@ -44,6 +110,7 @@ const PLANET_CORE: readonly PlanetBodyMeta[] = [
     alias: 'The Moon',
     parent: 'earth',
     kind: 'moon',
+    hasGlobe: true,
   },
   {
     id: 'mars',
@@ -56,18 +123,46 @@ const PLANET_CORE: readonly PlanetBodyMeta[] = [
     walkable: true,
     note: 'Olympus · Valles · Jezero',
     kind: 'planet',
+    hasGlobe: true,
   },
   {
-    id: 'mercury',
-    name: 'Mercury',
-    glyph: '☿',
-    color: '#b0b8c0',
-    crs: 'hermographic',
-    radiusKm: 2439.7,
-    walk: { lat: 30, lon: -170, zoom: 4 },
+    id: 'jupiter',
+    name: 'Jupiter',
+    glyph: '♃',
+    color: '#c4a35a',
+    crs: 'jovigraphic (atm)',
+    radiusKm: 69911,
+    walk: { lat: 22, lon: -43, zoom: 3 },
     walkable: true,
-    note: 'Caloris · scarps',
+    note: 'Great Red Spot · parent of Kenshi',
     kind: 'planet',
+    hasGlobe: true,
+  },
+  {
+    id: 'saturn',
+    name: 'Saturn',
+    glyph: '♄',
+    color: '#e0d090',
+    crs: 'saturnographic',
+    radiusKm: 58232,
+    walk: { lat: 0, lon: 0, zoom: 3 },
+    walkable: true,
+    note: 'Rings · water ice glass',
+    kind: 'planet',
+    hasGlobe: true,
+  },
+  {
+    id: 'uranus',
+    name: 'Uranus',
+    glyph: '♅',
+    color: '#7ec8e3',
+    crs: 'uranographic',
+    radiusKm: 25362,
+    walk: { lat: 0, lon: 0, zoom: 3 },
+    walkable: true,
+    note: 'Ice giant · tipped pole',
+    kind: 'planet',
+    hasGlobe: true,
   },
   {
     id: 'neptune',
@@ -80,18 +175,20 @@ const PLANET_CORE: readonly PlanetBodyMeta[] = [
     walkable: true,
     note: 'Dark Spot · Triton brood',
     kind: 'planet',
+    hasGlobe: true,
   },
   {
-    id: 'sun',
-    name: 'Sun',
-    glyph: '☉',
-    color: '#f5c542',
-    crs: 'heliographic',
-    radiusKm: 695700,
-    walk: { lat: 0, lon: 0, zoom: 3 },
+    id: 'pluto',
+    name: 'Pluto',
+    glyph: '♇',
+    color: '#c8b8a8',
+    crs: 'plutocentric',
+    radiusKm: 1188.3,
+    walk: { lat: 0, lon: 180, zoom: 4 },
     walkable: true,
-    note: 'Photosphere · Skellig sun-dancer',
-    kind: 'star',
+    note: 'Sputnik Planitia · Charon lock',
+    kind: 'planet',
+    hasGlobe: true,
   },
 ];
 
@@ -99,7 +196,7 @@ function moonToMeta(m: SolarMoon): PlanetBodyMeta {
   return {
     id: m.id,
     name: m.alias ? `${m.name} · ${m.alias}` : m.name,
-    glyph: m.id === 'moon' ? '☾' : m.id === 'ganymede' ? '♁' : '◦',
+    glyph: m.id === 'moon' ? '☾' : m.id === 'ganymede' ? '♃Ⅲ' : m.id === 'callisto' ? '♃Ⅳ' : '◦',
     color: m.color,
     crs: m.crs,
     radiusKm: m.radiusKm,
@@ -109,6 +206,7 @@ function moonToMeta(m: SolarMoon): PlanetBodyMeta {
     alias: m.alias,
     parent: m.parent,
     kind: 'moon',
+    hasGlobe: m.walkable,
   };
 }
 

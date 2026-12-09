@@ -1,0 +1,82 @@
+{
+    "ok":  true,
+    "organ":  "node-atomic-facade",
+    "role":  "Rust COMPUTE backend for all local AI",
+    "law":  "NODE=compute · Ollama=tongue · Comfy=media · ATOMIC=:7780 tip",
+    "ts":  "2026-12-09T14:48:35.4583445Z",
+    "family":  "polaris",
+    "tip":  {
+                "openai":  "http://127.0.0.1:7780/v1",
+                "comfy":  "http://127.0.0.1:8188",
+                "fleet":  "http://127.0.0.1:11435",
+                "ollama":  "http://127.0.0.1:11434"
+            },
+    "compute":  {
+                    "toadstool":  "127.0.0.1:7792",
+                    "barracuda":  "127.0.0.1:7793",
+                    "coralreef":  "127.0.0.1:7794",
+                    "jsonrpc":  "newline-delimited JSON-RPC 2.0"
+                },
+    "env":  {
+                "BARRACUDA_GPU_ADAPTER":  "NVIDIA",
+                "BARRACUDA_DISPATCH_ADDR":  "127.0.0.1:7792",
+                "XDG_RUNTIME_DIR":  "N:\\Gaia\\runtime\\xdg",
+                "BARRACUDA_SHADER_COMPILER_ADDR":  "127.0.0.1:7794"
+            },
+    "discovery":  "N:\\Gaia\\runtime\\xdg\\ecoPrimals",
+    "nodes":  {
+                  "toadstool":  {
+                                    "port":  7792,
+                                    "pid_file":  true,
+                                    "listening":  true
+                                },
+                  "coralreef":  {
+                                    "port":  7794,
+                                    "pid_file":  true,
+                                    "listening":  true
+                                },
+                  "barracuda":  {
+                                    "port":  7793,
+                                    "pid_file":  true,
+                                    "listening":  true
+                                }
+              },
+    "mouths":  {
+                   "fleet_spine":  {
+                                       "ok":  true,
+                                       "status":  200
+                                   },
+                   "atomic_mouth":  {
+                                        "ok":  true,
+                                        "status":  200
+                                    },
+                   "comfy_media":  {
+                                       "ok":  true,
+                                       "status":  200
+                                   },
+                   "polaris_tongue":  {
+                                          "ok":  true,
+                                          "status":  200
+                                      }
+               },
+    "started":  [
+                    {
+                        "name":  "coralreef",
+                        "pid":  31332,
+                        "port":  7794,
+                        "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\coralreef.exe"
+                    },
+                    {
+                        "name":  "toadstool",
+                        "pid":  20520,
+                        "port":  7792,
+                        "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\toadstool.exe"
+                    },
+                    {
+                        "name":  "barracuda",
+                        "pid":  36884,
+                        "port":  7793,
+                        "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\barracuda.exe"
+                    }
+                ]
+}

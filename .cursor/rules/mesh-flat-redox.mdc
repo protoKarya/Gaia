@@ -1,0 +1,64 @@
+---
+description: FLAT mesh law — eastGate hold, biomeGate HPC, Rust+LARVAL stack (supersedes stale .244 maps)
+alwaysApply: true
+---
+
+# Mesh flatten · chair redox 2026-12-08
+
+**Law:** One flat hold map. Gate name ≠ permanent compute ownership. Stale `.244` loses.
+
+## Hold points (proven over Black Mesa Wi‑Fi)
+
+| Seat | IP | Role | Grab |
+|---|---|---|---|
+| **northGate / Polaris** | desk / `.147` | **CHAIR** — coordinate, authorize, pilot nest | local Ollama `:11434` · Fleet `:11435` loopback |
+| **eastGate** | `192.168.4.248` | **EXECUTION_SEAT** · LAN brain/forge/WAN · **Akida active** | `http://192.168.4.248:8443/pulse` · Forgejo `:3000` · Ollama `:11436` · SSH `id_ed25519_vps` · PTR `forge.primals.eco` |
+| **biomeGate** | `192.168.4.114` (confirm lease post-rebuild) | **HPC backend LAN+WAN** · Threadripper · 256GB · RTX 5060 · Akida | `http://192.168.4.114:11434` · SSH `biomegate` · link pending enroll |
+| **gateway (Wi‑Fi client)** | `192.168.4.3` | MikroTik / current default GW | RouterOS + `ROSSSH` |
+| **DEAD face** | `192.168.4.244` | old eastGate ethernet | Do not target. |
+
+`.244` is **retired**. Eastgate Akida is an **active development target** (supersedes “leave untouched”).
+
+## Roles (flat)
+
+1. **Northgate / Polaris** — **chair**. Coordinates capabilities; does not assume all execution is local.
+2. **eastGate (.248)** — execution seat + LAN organism brain (HUD, Forgejo, Tor/WAN, Ollama `:11436`, Akida `/dev/akida0`). May take biomeGate-compatible workloads.
+3. **biomeGate (.114)** — **reliable HPC backend for LAN + WAN** when link green (Threadripper · 256GB · RTX 5060 · Akida; 3090 retired for case fit). No hard dependency while link/enroll pending.
+4. **Remaining gates** — discoverable heterogeneous seats (capability/availability/auth).
+5. **WAN** — primals.eco + nestgate.io.
+
+## AI routing law (chair 2026-12-08)
+
+```text
+CHAIR PILOT / TEST → Polaris :11434 (N:\ollama\models)
+FLEET MOUTH        → 127.0.0.1:11435 ONLY (loopback; Origin/Host guard)
+EXECUTION FAILOVER → eastGate :11436 via Fleet roster (authorized)
+HPC / WAN BACKEND  → biomeGate :11434 when link green (LAN+WAN HPC)
+REMOTE PROVIDERS   → authorized mesh — do NOT open Fleet bind to LAN
+NO SILENT CLOUD    → explicit capability-unavailable when no local seat
+```
+
+Roster: `data/local-ai/fleet-gates.json`. Handoffs: `wateringHole/handoffs/HANDOFF_NORTHGATE_CHAIR_PROGRESS_004.md`.
+
+## Stack law
+
+| Layer | What | Where |
+|---|---|---|
+| **Bricks** | Our **Rust primals** | Nucleus — most work |
+| **Interphase** | **LARVAL** | Local + Willis VPS |
+| **Proxy / TLS** | dromedary | eastGate + Willis |
+| **Desk AI** | Polaris Ollama + Comfy (5090) | Pilot / daily when free |
+| **LAN backend** | biomeGate `:11434` → fleet / sites / HUD | Takeover + gaming offload |
+
+Ultra / cloud = over-agent only. Water = OUR inference (desk first, biomeGate for backend/offload).
+
+## Agent grab checklist
+
+```text
+curl http://192.168.4.248:8443/pulse
+curl http://127.0.0.1:11434/api/tags
+curl http://192.168.4.114:11434/api/tags
+```
+
+Sovereign desk law (tight): `gaia/sovereign-local/LAW.md` · boot `scripts/boot-sovereign.ps1`.  
+If `.244` appears in older docs, treat as fossil → `.248`.

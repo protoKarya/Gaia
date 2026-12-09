@@ -1,0 +1,60 @@
+{
+  "ts": "2026-12-09T15:54:53Z",
+  "wave": "A+B",
+  "moved": [
+    {
+      "from": "runtime/_fp_index_bundle.js",
+      "to": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\runtime\\_fp_index_bundle.js",
+      "bytes": 419263
+    },
+    {
+      "from": "runtime/_fp_client.tar",
+      "to": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\runtime\\_fp_client.tar",
+      "bytes": 1307136
+    },
+    {
+      "from": "runtime/_pack_detroit/js/kenshi-globe.js",
+      "to": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\runtime\\kenshi-globe.js",
+      "bytes": 4127
+    },
+    {
+      "from": "runtime/_pack_local/js/gis-hud.js",
+      "to": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\runtime\\gis-hud.js",
+      "bytes": 9507
+    }
+  ],
+  "shimmed": [
+    {
+      "url": "/static/js/redox/as-above-so-below.js",
+      "emitted": "/static/js/redox/emitted/as-above-so-below.js",
+      "fossil": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\shim-replaced\\as-above-so-below.js",
+      "old_md5": "eb2f0e939a7067369241f691e076e39b",
+      "emitted_md5": "92325f621e3e62eca774539eeca314ac",
+      "shim_bytes": 293
+    },
+    {
+      "url": "/static/js/redox/hud-body-origin.js",
+      "emitted": "/static/js/redox/emitted/hud-body-origin.js",
+      "fossil": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\shim-replaced\\hud-body-origin.js",
+      "old_md5": "4865aebdb41134b717554d510de065c4",
+      "emitted_md5": "1225df3ec9c1f771ff7f3bb23bad8fa5",
+      "shim_bytes": 289
+    },
+    {
+      "url": "/static/js/gis-hud.js",
+      "emitted": "/static/js/redox/emitted/gis-hud.js",
+      "fossil": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\shim-replaced\\gis-hud.js",
+      "old_md5": "a1d0c7026c22a98da7b2b1868d523dc9",
+      "emitted_md5": "6f83e3dd475745e9c9f3a3dfcd802d72",
+      "shim_bytes": 273
+    },
+    {
+      "url": "/static/js/kenshi-globe.js",
+      "emitted": "/static/js/redox/emitted/kenshi-globe.js",
+      "fossil": "wateringHole\\fossils\\js-fp-bundles-2026-12-09\\shim-replaced\\kenshi-globe.js",
+      "old_md5": "ff91294c14fc3c85a884f873e90baed5",
+      "emitted_md5": "ff91294c14fc3c85a884f873e90baed5",
+      "shim_bytes": 283
+    }
+  ]
+}
