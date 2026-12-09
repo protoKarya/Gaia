@@ -1,9 +1,9 @@
-﻿# Retarget squirrel + gaia MCP env → left foot Tower ATOMIC :7780
+# Retarget squirrel + gaia MCP env → left foot Tower ATOMIC :7780
 # Does not disable OpenRouter online lane file — only local endpoint.
 $ErrorActionPreference = 'Stop'
 $atomic = 'http://127.0.0.1:7780'
 $atomicV1 = 'http://127.0.0.1:7780/v1'
-$model = 'gaia-tissue-code:2026-12-05'
+$model = 'gaia-tissue-code:2026-12-07'
 $files = @(
   (Join-Path $env:USERPROFILE '.cursor\mcp.json'),
   (Join-Path $env:USERPROFILE 'Desktop\Gaia\.cursor\mcp.json')

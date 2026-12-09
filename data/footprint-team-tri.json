@@ -1,0 +1,91 @@
+{
+  "as_of": "2026-12-03T13:00:40.315261+00:00",
+  "mission": "local FootPrint team triangulation",
+  "law": "organism radiates; gates absorb; wire\u00d7radio\u00d7place = one map",
+  "brain": {
+    "gate": "eastGate",
+    "ip": "192.168.4.248",
+    "urls": {
+      "heart_pull": "http://192.168.4.248:8080/data/heart-pull.json",
+      "manifest": "http://192.168.4.248:8080/data/footprint-osint-manifest.json",
+      "team": "http://192.168.4.248:8080/data/footprint-team-tri.json",
+      "reality": "http://192.168.4.248:8080/data/reality/",
+      "see": "http://192.168.4.248:8080/data/footprint-see.json",
+      "perceive": "http://192.168.4.248:8080/data/footprint-perceive.json"
+    }
+  },
+  "team": [
+    {
+      "gate": "sporeGate",
+      "ip": "192.168.4.3",
+      "organ": "GOLGI",
+      "role": "absorb + forge + DNS feel"
+    },
+    {
+      "gate": "biomeGate",
+      "ip": "192.168.4.114",
+      "alt": "192.168.4.113",
+      "organ": "HEART",
+      "role": "absorb + compute/infer plates"
+    },
+    {
+      "gate": "northGate",
+      "ip": "192.168.4.147",
+      "organ": "HEART/Polaris",
+      "role": "git-absorb + GIS cross-inform"
+    }
+  ],
+  "absorb": [
+    "heart-pull.json",
+    "footprint-osint-manifest.json",
+    "footprint-team-tri.json",
+    "footprint-see.json",
+    "footprint-perceive.json",
+    "now.json",
+    "midbrain-copper-live.json",
+    "crs310-dhcp.json"
+  ],
+  "triangulate": {
+    "axes": [
+      "wire_rtt",
+      "radio_rssi",
+      "land_walk"
+    ],
+    "lobes": [
+      "FOREBRAIN",
+      "MIDBRAIN",
+      "HINDBRAIN"
+    ],
+    "private_stay_local": true,
+    "osint_publishes_up": true,
+    "desk_baseline_m": 1.5,
+    "world_exit": "lansing-privacy-triad"
+  },
+  "network_meantime": {
+    "wan": "ATT1 until stable",
+    "lan2_join": "fiber Omada\u2192milkGate later; ATT2 unplugged for join",
+    "copper_fore": "LIVE ether4"
+  },
+  "ack_path": "/opt/Gaia/data/footprint-team-ack.json",
+  "lan1_desk_cluster": {
+    "physical_m": "1-2",
+    "law": "wire RTT \u2248 crow on desk; midbrain copper longer",
+    "cad": "/data/reality/lan1-desk-cluster-tri.geojson",
+    "rtt_matrix": "/data/lan1-desk-rtt-matrix.json",
+    "peers_on": [
+      "eastGate",
+      "CRS310",
+      "sporeGate",
+      "biomeGate",
+      "northGate/POLARIS",
+      "Flint2",
+      "flint7",
+      "outdoorTik",
+      "milkGate"
+    ],
+    "peers_off": [
+      "graftGate",
+      "ironGate"
+    ]
+  }
+}

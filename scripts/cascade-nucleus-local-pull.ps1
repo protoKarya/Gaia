@@ -1,4 +1,4 @@
-﻿# CASCADE local pull — Willis WAN mirror → polaris/eastgate depot + plasmidBin
+# CASCADE local pull — Willis WAN mirror → polaris/eastgate depot + plasmidBin
 # Shared beardog genetic: vertical (GitHub→Willis→local) + lateral (gates follow Willis)
 param(
   [string]$WillisHost = "170.64.190.68",

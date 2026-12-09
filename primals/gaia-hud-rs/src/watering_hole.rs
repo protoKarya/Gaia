@@ -5,7 +5,12 @@ use crate::json_min::esc;
 use std::path::Path;
 
 fn redact(s: &str) -> String {
-    s.replace("192.168.", "lan.").replace("10.13.37.", "lan.")
+    // LAW: raw IP = data leak · water π IP only
+    s.replace("192.168.", "π.")
+        .replace("10.13.37.", "π.")
+        .replace("10.0.", "π.")
+        .replace("10.1.", "π.")
+        .replace("127.0.0.1", "o.69.0.96.O")
 }
 
 fn tail_jsonl(path: &Path, n: usize) -> Vec<String> {
@@ -53,8 +58,10 @@ pub fn build_watering_hole_json(repo: &Path) -> String {
         "{{\"ok\":true,\"thesis\":\"alone is harder than learning from others\",\
 \"equation\":\"#watering = northGate pool(/api/neutron) ∪ eastGate hole(/api/pony+/api/wateringhole) · GitHub=DEEP\",\
 \"faces\":{{\"shallow\":\"https://hud.primals.eco/senses#watering\",\"litho\":\"https://hud.primals.eco/ide\",\
-\"api\":\"/api/wateringhole\",\"neutron\":\"/api/neutron\",\"pony\":\"/api/pony\",\"mail\":\"/api/mail\",\"hugo\":\"/wateringhole\",\
-\"deep_pool\":\"https://github.com/ecoPrimals/wateringHole\"}},\
+\"api\":\"/api/wateringhole\",\"water\":\"/api/water\",\"tissue\":\"/api/tissue\",\"tideglass\":\"/api/tideglass\",\
+\"neutron\":\"/api/neutron\",\"pony\":\"/api/pony\",\"mail\":\"/api/mail\",\"hugo\":\"/wateringhole\",\
+\"cf\":\"/static/cf-water-down.json\",\"deep_pool\":\"https://github.com/ecoPrimals/wateringHole\",\
+\"protoKarya\":\"https://github.com/protoKarya\"}},\
 \"counts\":{{\"mail\":{},\"notes\":{},\"inbox\":{},\"mesh\":{},\"gut\":{},\"handoffs\":{},\"total\":{}}},\
 \"mail\":[{}],\"notes\":[{}],\"inbox\":[{}],\"mesh\":[{}],\"gut\":[{}],\"handoffs\":[{}]}}",
         mail.len(), notes.len(), inbox.len(), mesh.len(), gut.len(), hops.len(), n,

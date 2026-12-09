@@ -2,3 +2,7 @@
 *
 !.gitignore
 !README.md
+
+crates.env
+*.env
+credentials.toml

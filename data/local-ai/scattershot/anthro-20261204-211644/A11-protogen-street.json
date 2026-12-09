@@ -1,0 +1,18 @@
+﻿{
+    "id":  "A11-protogen-street",
+    "note":  "protogen night street thirst",
+    "seed":  1782993137,
+    "preset":  "none",
+    "strength":  0,
+    "detail":  "hud-chrome",
+    "sampler":  "Euler a",
+    "scheduler":  "Karras",
+    "steps":  26,
+    "cfg":  5.5,
+    "w":  768,
+    "h":  1024,
+    "seconds":  3.08,
+    "prompt":  "photorealistic anthro protogen, visor face with LED expression, dual-tone fur body, long coat open over sleek bodysuit, neon wet street night, flash photography, candid, adult furry sci-fi thirst, detailed paws",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\anthro-20261204-211644\\A11-protogen-street.png",
+    "lane":  "anthro-r34-furry"
+}

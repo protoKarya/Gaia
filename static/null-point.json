@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "law": "ALL HUD views share ONE NULL center · crust = SURFACE NULL · Gaia null = molten Terra core · plumb lon shared",
+  "id": "surface-null",
+  "label": "SURFACE NULL",
+  "addr": "4422 Southgate Ave",
+  "lat": 42.6890292,
+  "lon": -84.5431238,
+  "plumb": { "lat": 0.0, "lon": -84.5431238, "label": "nullPlumb · equator under crust" },
+  "gaia_null": { "id": "gaia-null", "label": "molten core of Terra", "role": "organism center · not a map pin" },
+  "tri": "///tuebor.northgate.hearth",
+  "inner": "hud.gaia · Gaia@home",
+  "upper": "https://hud.primals.eco/senses",
+  "views": ["senses", "ouroboros", "mercator", "dual-ide", "pi-ide", "membrane", "footprint", "globe"]
+}

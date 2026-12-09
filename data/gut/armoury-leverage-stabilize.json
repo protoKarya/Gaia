@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "ts": "2026-12-07T06:40:00-05:00",
+  "owner": "armoury",
+  "services": {
+    "ArmouryCrateService": "Running",
+    "AsusFanControlService": "Running",
+    "AsSysCtrlService": "Running",
+    "ROG Live Service": "Running"
+  },
+  "cpu_wmi": "DC/TURBO",
+  "set_fan_policy": "no_change_need_ui",
+  "fancontrol": "stopped_to_stop_fight",
+  "kevin": "Armoury → Fan Xpert → Silent"
+}

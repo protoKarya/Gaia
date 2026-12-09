@@ -1,6 +1,6 @@
 /**
  * campfire-skin — WIDE BARS CSS petal (rustScript).
- * MEITOU round. Protein twin: static/js/redox/campfire-skin.js
+ * MEITOU round. Protein twin: static/js/redox/emitted/campfire-skin.js
  */
 import { register } from '../amalgam-bus';
 

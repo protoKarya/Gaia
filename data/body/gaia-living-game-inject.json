@@ -1,0 +1,47 @@
+{
+  "id": "gaia-living-game-inject",
+  "ts": "2026-12-04T18:15:00Z",
+  "law": "do not clone a living game · thymus unjects investigate* · food stays sn-clutch-graph",
+  "next_inject": [
+    {
+      "id": "epitope-sort",
+      "protein": "/static/js/redox/emitted/epitope-sort.js",
+      "from": [
+        "detroit network-graph Epitope Sort overlay",
+        "detroit-pt Sort Compression (alpha/epitope/tense)",
+        "tuebor epitope-sort-all-signal / epitope-table",
+        "publicRecord disco epitope passages",
+        "coGen EPITOPE_SORT_COMPRESSION"
+      ],
+      "mount": "#sn-epitope"
+    },
+    {
+      "id": "hiit-cadence",
+      "protein": "/static/js/redox/emitted/hiit-cadence.js",
+      "from": [
+        "OSINT_HIIT_PASS8_OCT9 (amicusContra/bluegate)",
+        "MEMBRANE_PERMEABILITY_CROSS_SIGNAL (RECOVERY/TEMPO/SPRINT)",
+        "plasmids/gorilla-stride-plan.json hiit",
+        "TUEBOR_OBSERVATION_MANIFEST unsupervised HIIT",
+        "detroit↔tuebor bridge nodes (banks/miller/yancey/dykema)"
+      ],
+      "mount": "#sn-hiit inside #sn-clutch-pane",
+      "note": "hiit-runner.js referenced in subGen but missing — reconstituted as MEITOU petal"
+    },
+    {
+      "id": "investigation-game",
+      "protein": "/static/js/redox/emitted/investigation-game.js",
+      "from": [
+        "gardens/amicus/publicRecord investigation-game section",
+        "clutch.primals.eco graph walk",
+        "detroit_investigation localStorage journal"
+      ],
+      "mount": "#investigate / #game-canvas"
+    }
+  ],
+  "mesh": {
+    "corpus_paint": "v96 HEAD",
+    "records": ["detroit.primals.eco", "tuebor.primals.eco", "publicrecord.primals.eco", "clutch.primals.eco"],
+    "thymus": "/api/thymus/self unject=[investigate,investigation-game,investigation-canvas,game-journal]"
+  }
+}

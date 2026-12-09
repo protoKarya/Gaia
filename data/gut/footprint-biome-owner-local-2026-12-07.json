@@ -1,0 +1,43 @@
+{
+  "law": "biomegate+WAN live \u00b7 eastGate artifact only",
+  "js": {
+    "js": "/footprint/assets/index-BXcpT_cv.js",
+    "east_244": true,
+    "east_245": true,
+    "east_248": true,
+    "biomegate_gate": false,
+    "relative_litho": 2
+  },
+  "probes": {
+    "https://footprint.primals.eco/footprint/?view=globe": {
+      "status": 200,
+      "ct": "text/html",
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta na"
+    },
+    "https://footprint.primals.eco/footprint/?view=local": {
+      "status": 200,
+      "ct": "text/html",
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta na"
+    },
+    "https://footprint.primals.eco/footprint/data/reality/lithosphere.json": {
+      "status": 200,
+      "ct": "application/json",
+      "html": false,
+      "head": "{\n  \"id\": \"lithosphere\",\n  \"title\": \"Gaia lithosph"
+    },
+    "https://footprint.primals.eco/footprint/data/reality/site-atlas.geojson": {
+      "status": 200,
+      "ct": "application/geo+json",
+      "html": false,
+      "head": "{\n  \"type\": \"FeatureCollection\",\n  \"name\": \"gaia-s"
+    },
+    "http://192.168.4.114:8096/footprint/data/reality/lithosphere.json": {
+      "status": 200,
+      "ct": "application/json",
+      "html": false,
+      "head": "{\n  \"id\": \"lithosphere\",\n  \"title\": \"Gaia lithosph"
+    }
+  }
+}

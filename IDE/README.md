@@ -1,13 +1,23 @@
-# Gaia IDE pack · ready/bin · any-gate inject
+# Gaia IDE pack · GaiaIDE (VS Code) · ready/bin · any-gate inject
 
-**LOCAL cook** · Cursor Ultra = BIG BROTHER · left foot `:7780` · fleet `:11435` · heart `.114:11434` · desk `:3142`
+**LOCAL cook** · **GaiaIDE** = VS Code + Continue + MCP as Cursor-class shell  
+**Mouth** = biomegate **COLISEUM** `http://192.168.4.114:11434/v1` · model `gaia-tissue-code:2026-12-07`  
+Cursor Ultra = optional turbo only · dead `:7780` tip retired when coliseum is up
 
 ```
 IDE/
+  modules/   GaiaIDE modular mouth · continue · vscode workspace/settings
   ready/     mouths + Continue + Opilot + coding-agent card
-  bin/       gaia-ide.exe + inject/start scripts
+  bin/       redox-gaiaide.ps1 · gaia-ide.exe · inject/start scripts
   MANIFEST.json
   SOURCE.md  → primals/biomeOS/crates/gaia-ide (ingest)
+```
+
+## GaiaIDE redox (this chair)
+
+```powershell
+.\IDE\bin\redox-gaiaide.ps1 -Open
+# Reload VS Code · Continue → GaiaIDE Code (coliseum)
 ```
 
 ## Inject on any gate
@@ -54,7 +64,7 @@ gaia-hands mcp                  Cursor Ultra = BIG BROTHER
 
 1. **gaia-ide** — OUR desk (Monaco/xterm vendored · engine=fleet · roots=`Desktop\Gaia`)
 2. **VS Code + Continue** — outer OpenAI shell → left foot
-3. **VS Code + Opilot** — outer Copilot Chat → fleet native
+3. **VS Code / GaiaIDE** — Cline+Kilo agents · Continue FIM · Opilot CUT
 4. **squirrel MCP** — primal tools into VS Code *and* Cursor (`IDE/bin/wire-vscode-amalgam.ps1`)
 5. **Cursor** — BIG BROTHER only (do not fight Override)
 

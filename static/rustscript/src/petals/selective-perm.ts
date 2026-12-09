@@ -1,6 +1,6 @@
 /**
  * selective-perm — 1/π membrane permission zones (rustScript).
- * MEITOU catch-up. Protein twin: static/js/redox/selective-perm.js
+ * MEITOU catch-up. Protein twin: static/js/redox/emitted/selective-perm.js
  */
 import { register } from '../amalgam-bus';
 

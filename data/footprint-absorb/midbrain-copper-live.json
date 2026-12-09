@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-03T12:24:27.741036+00:00",
+  "state": "FORE copper LIVE \u00b7 Omada CLIPPED",
+  "crs_port": "ether4",
+  "peers": {
+    "flint7": {
+      "ip": "192.168.4.108",
+      "status": "UP bound"
+    },
+    "outdoorTik": {
+      "ip": "192.168.4.109",
+      "status": "UP bound"
+    },
+    "milkGate": {
+      "ip": "192.168.4.160",
+      "status": "UP static (lease waiting ok)"
+    },
+    "omada": {
+      "ip": "192.168.4.111",
+      "status": "DOWN clipped"
+    }
+  },
+  "eastGate_fiber": "UP enp3s0",
+  "sfp_sfpplus1_tik_omada": "INACTIVE keep dark",
+  "next": "When ready: Omada fiber onto milkGate SFP only after copper quiet; never light sfp-sfpplus1 in parallel"
+}

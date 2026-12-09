@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "organ": "sibling-takeover-akida-chair",
+  "ts": "2026-12-07T06:30:00-05:00",
+  "from": "adjacent_long_chat_paste",
+  "chair": {
+    "asus_services": "disabled",
+    "fancontrol": true,
+    "msi_afterburner": true,
+    "cha1_target_pct": 0,
+    "plane": "quiet",
+    "attenuate": "noop"
+  },
+  "akida": {
+    "host": "eastGate",
+    "driver": "akida-pcie",
+    "dev": "/dev/akida0",
+    "biomegate_transplant": "HOLD_until_user_moves_card"
+  },
+  "next": ["ear_check_cha1", "eastgate_kmod_play", "biomegate_npu_later"],
+  "handoff": "wateringHole/handoffs/SIBLING_TAKEOVER_AKIDA_CHAIR_2026-12-07.md"
+}

@@ -1,0 +1,23 @@
+{
+    "organ":  "local-only-audit",
+    "ts":  "2026-12-07T10:46:54-05:00",
+    "clean":  true,
+    "law":  "HOUSE = FREE only · paid subscriptions → DEPRECATED (optional turbo only, never default)",
+    "files_scanned":  [
+                          "GaiaIDE.code-workspace",
+                          ".vscode\\settings.json",
+                          ".vscode\\mcp.json",
+                          ".cursor\\mcp.json",
+                          "IDE\\bin\\gaia_lane_selector.ps1",
+                          "IDE\\bin\\start-squirrel-atomic.ps1",
+                          "IDE\\ready\\continue.atomic.json",
+                          "IDE\\ready\\opilot.settings.json",
+                          "IDE\\ready\\mouths.json"
+                      ],
+    "local_endpoints_ok":  38,
+    "lan_house_refs":  10,
+    "violations":  [
+
+                   ],
+    "verdict":  "HOUSE CLEAN · LOCAL ONLY"
+}

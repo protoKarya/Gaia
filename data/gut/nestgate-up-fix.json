@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "organ": "gut",
+  "wave": "nestgate-up-fix",
+  "ts": "2026-12-05T02:08:00Z",
+  "diagnosis": {
+    "apex": "was 200 (DYNAMIC) while hud/gaia/in hung with 0 bytes",
+    "origins_direct": "170.64 / 40.160 / 155.138 / 2.28 all 200 for Host hud",
+    "dead_dns": "*.nestgate.io A 108.160.128.29 (NRT) + AAAA 2401:c080… — pruned",
+    "tunnels": ["gaia-mesh down", "nestgate-api down", "golgi-membrane down", "nucleus-lab down"],
+    "root_cause": "zone http3=on · QUIC hang on nestgate wildcards/subdomains; HTTP/1.1 OK"
+  },
+  "fix": {
+    "deleted_dns": [
+      {"name": "*.nestgate.io", "content": "108.160.128.29"},
+      {"name": "nestgate.io", "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8"},
+      {"name": "www.nestgate.io", "content": "2401:c080:1000:37f4:5400:7ff:fe1c:69f8"}
+    ],
+    "cloudflare": {"zone": "nestgate.io", "setting": "http3", "from": "on", "to": "off"},
+    "purge_hosts": ["nestgate.io", "www.nestgate.io", "hud.nestgate.io", "gaia.nestgate.io", "in.nestgate.io"]
+  },
+  "verify": {
+    "https://nestgate.io/": 200,
+    "https://hud.nestgate.io/": 200,
+    "https://gaia.nestgate.io/": 200,
+    "https://in.nestgate.io/": 200,
+    "https://www.nestgate.io/": 200
+  },
+  "law": "TRANS mouths stay on live origins · no dead NRT · H3 off until QUIC proven",
+  "dogfood": true
+}

@@ -1,0 +1,32 @@
+{
+  "folders": [
+    {
+      "name": "Gaia",
+      "path": "../../.."
+    }
+  ],
+  "settings": {
+    "window.title": "GaiaIDE — ${dirty}${activeEditorShort}${separator}${rootName}",
+    "gaia.shellRole": "gaiaide",
+    "gaia.lane": "coliseum-biomegate",
+    "gaia.openaiBase": "http://192.168.4.114:11434/v1",
+    "gaia.preferredModel": "gaia-tissue-code:2026-12-07",
+    "gaia.coliseum": "http://192.168.4.114:11434/v1",
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/target": true,
+      "**/.git/objects": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "continue.continue",
+      "selfagency.opilot",
+      "saoudrizwan.claude-dev",
+      "kilocode.kilo-code",
+      "rust-lang.rust-analyzer",
+      "ms-python.python",
+      "eamodio.gitlens"
+    ]
+  }
+}

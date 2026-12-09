@@ -1,0 +1,26 @@
+{
+  "id": "trefoil-outer-sovereign",
+  "law": "OUTER Trefoil (persistent public face) → click INNER nestgate.io → pull ↑ HUD = SOVEREIGN browser window",
+  "outer": {
+    "face": "trefoil",
+    "host": "https://hud.primals.eco/",
+    "role": "persistent public chrome · GUT·BRAIN·BODY",
+    "script": "/static/js/redox/emitted/hud-trefoil-outer.js"
+  },
+  "inner": {
+    "face": "nestgate",
+    "host": "https://nestgate.io/",
+    "role": "cis IN · body areas · gossip tube · never iframe the HUD the other way"
+  },
+  "up": {
+    "face": "HUD",
+    "role": "SOVEREIGN browser window · owns the pore · pulls INNER back up",
+    "paths": [
+      "/senses?sovereign=1&up=1#desks",
+      "/static/dual-ide.htm?klein=up&at=home&sovereign=1"
+    ]
+  },
+  "organism_ip": "o.69.0.96.O",
+  "flow": ["OUTER trefoil", "INNER nestgate.io", "↑ HUD sovereign"],
+  "ts": "2026-12-04T13:55:00Z"
+}

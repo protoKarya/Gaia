@@ -1,0 +1,37 @@
+{
+  "loop": "biomegate \u2192 desk \u2192 Willis \u2192 GitHub \u2192 desk",
+  "stamp": "2026-12-06T13:53:29Z",
+  "status": "CLOSED",
+  "repo": "https://github.com/ecoPrimals/biomeGate",
+  "willis": "/opt/Gaia/gates/biomegate",
+  "willis_from_github": "/opt/Gaia/gates/biomegate-from-github",
+  "desk": "gates/biomegate",
+  "roundtrip": "gates/biomegate-roundtrip",
+  "metal_services": [
+    "beardog",
+    "songbird",
+    "nestgate",
+    "squirrel",
+    "toadstool",
+    "loamspine",
+    "rhizocrypt",
+    "sweetgrass",
+    "ollama"
+  ],
+  "all_active": true,
+  "nucleus": [
+    "beardog",
+    "songbird",
+    "nestgate",
+    "squirrel",
+    "toadstool",
+    "ollama"
+  ],
+  "foundation": [
+    "loamspine",
+    "rhizocrypt",
+    "sweetgrass"
+  ],
+  "primals_n": 16,
+  "publish": "https://github.com/ecoPrimals/biomeGate"
+}

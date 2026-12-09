@@ -1,0 +1,27 @@
+# GaiaIDE (VS Code) — LEAN keep list · 2026-12-07
+
+Law: AGENT=Cline/Kilo→ATOMIC · FIM=Continue · Aider/OpenCode=terminal · Copilot OFF
+
+KEEP
+  saoudrizwan.claude-dev     Cline
+  kilocode.kilo-code         Kilo
+  continue.continue          FIM only
+  rust-lang.rust-analyzer + vadimcn.vscode-lldb
+  ms-python.python + debugpy + pylance
+  ms-vscode.powershell
+  tamasfe.even-better-toml · redhat.vscode-yaml · editorconfig
+  ms-vscode-remote.remote-ssh (+edit +explorer)
+  esbenp.prettier-vscode · dbaeumer.vscode-eslint
+  mhutchie.git-graph
+  ms-azuretools.vscode-docker + containers
+
+CUT (gone)
+  Opilot · GitLens · GitLab · Office · spell/todo/errorlens/rainbow
+  mermaid · markdown-all-in-one · rest-client · cmake · hex · crates
+  project-manager · gitignore · dependi · github-issue-notebooks
+  git-extension-pack · githistory · open-in-github · python-envs
+  xgrok / gitlens / opilot / roo settings keys
+
+Re-cut:  IDE\bin\cut-vscode-unused.ps1
+Receipt: data\gut\vscode-cut-unused-2026-12-07.json
+Reload VS Code after cut.

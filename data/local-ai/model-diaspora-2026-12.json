@@ -1,0 +1,81 @@
+{
+  "organ": "model-diaspora",
+  "ts": "2026-12-07T08:05:00-05:00",
+  "law": "Wide local use-cases on N: · dogfood 5090 → inject biomegate winners → dedup · deprecate costly Cursor API over time",
+  "budget": {
+    "N_weight_pct": 20,
+    "N_weight_GB": 745.5,
+    "slice_ollama_GB": 450,
+    "slice_diffusion_GB": 250,
+    "slice_hf_gguf_GB": 45
+  },
+  "gpus": {
+    "polarisLocal": { "gpu": "RTX 5090", "vram_gb": 32, "role": "FORGE+pixels" },
+    "biomeGate": { "gpu": "RTX 3090", "vram_gb": 24, "role": "COLISEUM always-on" }
+  },
+  "hf": {
+    "status": "logged in ecoPrimal / gAIa write",
+    "hf_home": "N:\\huggingface",
+    "use": "gated + diffusion + GGUF extras"
+  },
+  "surfaces_northGate": {
+    "ollama": "127.0.0.1:11434",
+    "fleet": "127.0.0.1:11435",
+    "atomic_songBird": "127.0.0.1:7780/v1",
+    "comfy": "127.0.0.1:8188 (Desktop — asleep until opened)",
+    "forge": "127.0.0.1:7860 (webui_forge Downloads — asleep)",
+    "llama_cpp": "127.0.0.1:8741 (boot script; prefers N:\\huggingface GGUF)"
+  },
+  "waves": {
+    "1_ollama_coding": [
+      { "tag": "qwen3.8:27b", "role": "agent-king", "approx_gb": 18 },
+      { "tag": "laguna-xs-2.1", "role": "long-session", "approx_gb": 20 },
+      { "tag": "devstral-small-2", "role": "multi-file", "approx_gb": 15 },
+      { "tag": "qwen3.6:35b", "role": "speed-moe", "approx_gb": 24 },
+      { "tag": "gpt-oss:20b", "role": "lighter-agent", "approx_gb": 14 },
+      { "tag": "ornith-1.5:35b", "role": "fast-moe", "approx_gb": 23 },
+      { "tag": "qwen3-coder", "role": "moe-coder", "approx_gb": 19 },
+      { "tag": "qwen2.5-coder:14b", "role": "mid", "approx_gb": 9 },
+      { "tag": "qwen2.5-coder:32b", "role": "heavy", "approx_gb": 20 },
+      { "tag": "codestral:22b", "role": "fim", "approx_gb": 13 },
+      { "tag": "flint:40b", "role": "dense-alt", "approx_gb": 24 },
+      { "tag": "deepseek-coder-v2:16b", "role": "parity", "approx_gb": 9 }
+    ],
+    "2_ollama_vision_chat_embed": [
+      { "tag": "qwen3-vl:8b", "role": "vision-general", "approx_gb": 6 },
+      { "tag": "qwen3-vl:4b", "role": "vision-fast", "approx_gb": 3 },
+      { "tag": "minicpm-v", "role": "vision-compact", "approx_gb": 6 },
+      { "tag": "glm-ocr", "role": "ocr", "approx_gb": 2 },
+      { "tag": "qwen3:14b", "role": "chat", "approx_gb": 9 },
+      { "tag": "gemma3:12b", "role": "chat-alt", "approx_gb": 8 },
+      { "tag": "phi4", "role": "reason-small", "approx_gb": 9 },
+      { "tag": "llama3.2:3b", "role": "fast-chat", "approx_gb": 2 },
+      { "tag": "nomic-embed-text", "role": "embed", "approx_gb": 0.3 },
+      { "tag": "mxbai-embed-large", "role": "embed-hq", "approx_gb": 0.7 }
+    ],
+    "3_diffusion_hf_comfy_forge": [
+      { "file": "sd_xl_base_1.0.safetensors", "role": "SDXL base", "approx_gb": 7 },
+      { "file": "sd_xl_refiner_1.0.safetensors", "role": "SDXL refiner", "approx_gb": 6 },
+      { "file": "v1-5-pruned-emaonly.safetensors", "role": "SD1.5 ecosystem", "approx_gb": 4 },
+      { "file": "flux1-schnell.safetensors", "role": "Flux schnell Apache", "approx_gb": 24 },
+      { "file": "ae.safetensors", "role": "Flux VAE", "approx_gb": 0.3 },
+      { "file": "clip_l.safetensors", "role": "Flux CLIP", "approx_gb": 0.3 },
+      { "file": "t5xxl_fp8_e4m3fn.safetensors", "role": "Flux T5 fp8", "approx_gb": 5 },
+      { "note": "later: JuggernautXL / RealVis / Wan2.1 / LTX after dogfood" }
+    ],
+    "4_already_on_N_hf_hub": [
+      { "name": "gemma-4-E4B-it-Q8_0.gguf", "gb": 7.5 },
+      { "name": "gemma-4-E2B-it-Q8_0.gguf", "gb": 4.6 },
+      { "name": "LFM3-Omni-2B-Q8_0.gguf", "gb": 1.7 }
+    ]
+  },
+  "deprecate_cursor_api": {
+    "replace_chat": "ATOMIC :7780 or ollama :11434 + qwen3.8:27b / tissue-code",
+    "replace_agent": "Cline/Kilo → coliseum or local 5090",
+    "replace_fim": "Continue FIM-only → codestral / qwen coder",
+    "replace_vision": "qwen3-vl local (not cloud multimodal)",
+    "replace_pixels": "Comfy :8188 + Forge :7860 on N: weights",
+    "keep_cloud_for": "hard planning / Ultra only until local wins dogfood"
+  },
+  "skip": ["qwen3-coder-next until 64GB class", "duplicate :latest", "provider *Api Comfy nodes"]
+}

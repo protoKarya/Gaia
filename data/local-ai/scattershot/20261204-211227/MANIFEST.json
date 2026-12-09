@@ -1,0 +1,62 @@
+﻿[
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "01-baseline",
+        "note":  "plain Forge · no Gaia flavor"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "02-ectoderm-065",
+        "note":  "YOUR current desk mix"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "03-water-065",
+        "note":  "WATER preset caustics/tidal"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "04-hearth-065",
+        "note":  "forge hearth ember"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "05-libre-08",
+        "note":  "libre + photo-real"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "06-hud-chrome",
+        "note":  "HUD chrome seasoning"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "07-mythic",
+        "note":  "mythic portrait path"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "08-cfg5-soft",
+        "note":  "softer CFG=5"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "09-cfg9-hard",
+        "note":  "rigid CFG=9"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "10-blend-low",
+        "note":  "blend 0.25 hint only"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "11-blend-full",
+        "note":  "blend 1.0 full preset"
+    },
+    {
+        "error":  "The remote server returned an error: (422) Unprocessable Entity.",
+        "id":  "12-tall-hires",
+        "note":  "tall 9:16 water photo"
+    }
+]

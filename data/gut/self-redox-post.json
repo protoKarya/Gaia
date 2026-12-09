@@ -1,0 +1,26 @@
+﻿{
+    "biomeos_pid":  12792,
+    "primals":  {
+                    "beardog":  true,
+                    "coralreef":  true,
+                    "nestgate":  true,
+                    "swarmvine":  true,
+                    "biomeos":  true,
+                    "sweetgrass":  true,
+                    "songbird":  true,
+                    "skunkbat":  true,
+                    "rhizocrypt":  true,
+                    "loamspine":  true,
+                    "squirrel":  true,
+                    "petaltongue":  true,
+                    "toadstool":  true,
+                    "barracuda":  true
+                },
+    "ts":  "2026-12-03T14:56:47-05:00",
+    "boot_log":  "C:\\Users\\mokke\\Desktop\\Gaia\\runtime\\membrane\\logs\\self-redox-boot-20261203-145645.log",
+    "phase":  "post-self-redox",
+    "neural_31415":  true,
+    "biomeos_bin":  "C:\\Users\\mokke\\Desktop\\Gaia\\primals\\biomeOS\\target\\release\\biomeos.exe",
+    "steam_preserved":  true,
+    "primals_alive":  14
+}

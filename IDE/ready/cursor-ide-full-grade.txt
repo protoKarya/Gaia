@@ -1,0 +1,19 @@
+# FULL CURSOR IDE GRADE — 2026-12-07
+
+Preferred tissue: gaia-tissue-code:2026-12-07
+Act mouth:        qwen3.8:27b
+ATOMIC:           http://127.0.0.1:7780/v1  (atomic.gaia:7780/v1)
+Forge L0:         http://127.0.0.1:11434/v1 (ollama.gaia)
+WAN tip:          https://ai.primals.eco/v1  (no loca.lt ferry)
+ideGrade:         FULL
+
+Pinned:
+  %APPDATA%\Cursor\User\settings.json
+  %APPDATA%\Code\User\settings.json
+  data\local-ai\gaian-cursor-status.json → preferred
+  scripts\gaian\gaian_cursor_roll.ps1 / self_provider_boot / squirrel_dogfood
+  ~/.cline/data/globalState.json (Act/Plan + MCP)
+
+Reload Cursor window after grade.
+Re-run: IDE\bin\grade-cursor-ide-full.ps1
+Receipt: data\gut\cursor-ide-full-grade-2026-12-07.json

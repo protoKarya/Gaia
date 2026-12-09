@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
   Inject Gaia IDE pack on any gate (Windows).
@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Pack = Split-Path -Parent $Here
 $Ready = Join-Path $Pack 'ready'
-$Model = 'gaia-tissue-code:2026-12-05'
+$Model = 'gaia-tissue-code:2026-12-07'
 
 function Test-LocalPolaris {
   param([string]$Ip)

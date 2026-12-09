@@ -1,6 +1,6 @@
 /**
  * membrane-earth — GAIA@HOME @ bubble + periplasm mount (rustScript).
- * Protein twin: static/js/redox/membrane-earth.js
+ * Protein twin: static/js/redox/emitted/membrane-earth.js
  */
 import { fromNullable, isSome } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';

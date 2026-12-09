@@ -1,0 +1,19 @@
+{
+  "ts": "2026-12-07T08:11:06-05:00",
+  "symptom": "Cline fleet route failed HTTP 400 / trunc 2026-12-0",
+  "cause": [
+    "Cline Act sends tools",
+    "old gaia-tissue-code FROM qwen2.5-coder \u2192 ollama rejects tools",
+    "UI truncated model tag gaia-tissue-code:2026-12-0 \u2192 404"
+  ],
+  "not_the_fix": "MCP squirrel between ollama and Cline",
+  "fix": [
+    "rebase tissue FROM qwen3.8:27b (done)",
+    "fleet aliases trunc + tools rewrite to qwen3.8:27b (done)",
+    "Cline tip: OpenAI-compat :11434/v1 model qwen3.8:27b"
+  ],
+  "verify": {
+    "7780_trunc_tools": "OK \u2192 qwen3.8:27b",
+    "11434_tissue_tools": "OK after rebase"
+  }
+}

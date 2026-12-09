@@ -1,0 +1,41 @@
+{
+  "stamp": "2026-12-07T15:30:00Z",
+  "node": "willis",
+  "ip": "170.64.190.68",
+  "role": "WAN CPU edge — tiny residents only",
+  "github": {
+    "commit": "3dcfc238a",
+    "branch": "northgate/redox-living-mesh-2026-11-29",
+    "message": "Wire ai.primals.eco on Willis to local Ollama CPU edge."
+  },
+  "scp": [
+    "wateringHole/handoffs/*AI*2026-12-07.md",
+    "IDE/ready/cline-roo-atomic.txt",
+    "ollama-fleet-proxy.py",
+    "data/local-ai/*",
+    "data/gut/layered-ai-provider-law.json",
+    "runtime/dromedary.vps.toml"
+  ],
+  "ollama": {
+    "installed": true,
+    "listen": "127.0.0.1:11434",
+    "models": ["llama3.2:1b", "nomic-embed-text:latest"],
+    "sizes": { "llama3.2:1b": "1.3GB", "nomic-embed-text": "274MB" },
+    "generate_ok": true
+  },
+  "shim": {
+    "service": "gaia-ollama-shim",
+    "listen": "127.0.0.1:11435",
+    "why": "dromedary proxies Host: ai.primals.eco; ollama 403s non-local Host — shim rewrites"
+  },
+  "dromedary": {
+    "config": "/opt/Gaia/runtime/dromedary.vps.toml",
+    "face": "ai.primals.eco",
+    "upstream": "http://127.0.0.1:11435",
+    "routes": ["/v1", "/v1/*", "/api", "/api/*"],
+    "local_http_host_tip": "200 JSON /v1/models"
+  },
+  "law": "Heavy models stay biomegate/northGate. Willis 2vCPU/4GB = edge tip only.",
+  "tip": "https://ai.primals.eco/v1",
+  "public_note": "CF orange still fronts DNS; origin Host tip proven on Willis loopback"
+}

@@ -1,0 +1,33 @@
+# WHERE IS THE CHAT / AI SELECTOR IN ZED
+
+Zed hides chat until you OPEN the Agent Panel (not a permanent Copilot sidebar).
+
+## Open chat (Agent Panel) — pick one
+1. Bottom-right status bar: click the SPARKLE / ✨ icon
+2. Keyboard:  Ctrl+Shift+/
+3. Command Palette: Ctrl+Shift+P → type "agent: new thread" → Enter
+4. Command Palette → "agent: toggle focus"
+
+Chat docks on the RIGHT (we set agent.dock=right).
+
+## Model selector (inside the open Agent Panel)
+- Click the model name on the message editor bar
+- Or: Alt+Shift+/   (we also bound Ctrl+Alt+/)
+- Favorites pinned: Gaia tissue tip · qwen3.8:27b · qwen2.5-coder:14b
+- Pick provider logo "gaia_atomic" — NOT zed.dev (cloud 402)
+
+## First-time key
+If it asks for API key for gaia_atomic: type  ollama
+(Agent Settings → LLM Providers → gaia_atomic)
+
+## Inline AI (Cursor-like edit)
+Ctrl+Enter  → inline assistant at cursor
+
+## MCP tools
+Settings → AI → MCP Servers → squirrel + gaia should show green
+
+## If panel still empty
+1. Close red "Invalid settings" toast (already fixed)
+2. Fully quit Zed and reopen (or run .\IDE\bin\mise-zed.ps1 -Open)
+3. Ctrl+Shift+/ again
+4. Avoid Zed Pro / cloud models — house = gaia_atomic only

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "ts": "2026-12-07T06:43:00-05:00",
+  "need_all_three": false,
+  "keep": ["Armoury Crate", "MSI Afterburner"],
+  "shelve": ["FanControl"],
+  "why": "FanControl duels Armoury on same EC; MSI is GPU-only; awareness via WMI+nvidia-smi",
+  "awareness": "C:\\ProgramData\\Gaia\\chassis-awareness.json",
+  "owner": "armoury"
+}

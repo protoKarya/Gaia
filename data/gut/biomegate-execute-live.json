@@ -1,0 +1,14 @@
+{
+  "id": "biomegate-execute-live",
+  "stamp": "2026-12-05",
+  "host": "192.168.4.114",
+  "ssh": "root via id_ed25519_vps enrolled",
+  "gpu": "RTX 3090",
+  "ram_gib": 121,
+  "ollama": "0.0.0.0:11434",
+  "tissue": "qwen2.5:7b-instruct",
+  "primals_path": "/opt/biomeOS/primals",
+  "beardog": "READY",
+  "usb": "LITHOSPORE with full musl NUCLEUS",
+  "handoff": "wateringHole/handoffs/BIOMEGATE_EXECUTE_LIVE_2026-12-05.md"
+}

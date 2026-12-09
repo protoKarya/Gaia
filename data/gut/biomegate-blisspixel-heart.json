@@ -1,0 +1,39 @@
+{
+  "organ": "biomegate-heart",
+  "law": "biomeGate = mixing of ALL biomes \u00b7 heart pumps blood/air/fluid together \u00b7 SHARE WITH ALL",
+  "pattern": "pull local \u2192 LAN to biomeGate \u2192 play \u2192 when live connect WAN mesh (same for our own mesh)",
+  "upstream": "https://github.com/blisspixel",
+  "root": "/opt/Gaia/ingested/blisspixel",
+  "desk": "ingested/blisspixel",
+  "n": 19,
+  "ok": 19,
+  "fail": 0,
+  "repos": [
+    "AgentCiv",
+    "ModelPrepper",
+    "NephMesh",
+    "VibeSnake",
+    "deepr",
+    "fartapp",
+    "fitr",
+    "fragr",
+    "nemalo",
+    "noter",
+    "numinous",
+    "privr",
+    "quotabot",
+    "retonr",
+    "sealr",
+    "sealr-validation",
+    "sigy",
+    "unpackr",
+    "viewr"
+  ],
+  "when": "2026-12-06T13:42:40Z",
+  "wan": {
+    "status": "local-first",
+    "next": "enmesh outer/Willis/CF when playground section live"
+  },
+  "offer": "https://github.com/blisspixel/numinous/issues/504",
+  "note": "biomeGate has no GitHub egress; desk pulls \u2192 LAN rsync to heart"
+}

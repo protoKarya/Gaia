@@ -43,6 +43,8 @@ Willis deploy (next): rsync tree → `/opt/FORGE/ecoPrimals/outerMembrane`, syst
 ## Status
 
 - Local desk: http://127.0.0.1:8105 (dev serve)
-- Willis: systemd outer-membrane on 127.0.0.1:8105 � **live**
-- DNS outer.primals.eco grey A: **not stamped yet** (on purpose)
+- Willis: systemd outer-membrane on 127.0.0.1:8105 · **live**
+- dromedary: `outer.primals.eco` → `:8105` · **stamped 2026-12-04**
+- DNS outer.primals.eco grey A/AAAA → Willis · **GREY (proxied=false) 2026-12-04** — pushes CF off this mouth
+- See `OUTER_INTRA_PUSH_CF_AWAY_2026-12-04.md`
 

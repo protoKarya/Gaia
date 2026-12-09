@@ -1,7 +1,6 @@
-﻿# boot-ladder.ps1 — DRAFT. One ordered boot for northGate; each rung waits for the last to be healthy.
-# Replaces: biomeOS-AMALGAM-BOOT.bat (Startup), GaiaGate, GaiaTor, GaiaPostReboot, GaiaLeftEyeWake,
-#           Gaia-Startup-Watcher. Not registered yet — run by hand with -DryRun to see the plan.
-#   powershell -File boot-ladder.ps1 -DryRun
+# boot-ladder.ps1 — ROOT boot for polaris/northGate. Gaia owns the gate.
+# Rung 0 = biomeGate heart (.114). PCIe/GPU ACT + MACM follow. Chair defers Tor to heart.
+# Wired as GaiaGate scheduled task. DryRun: powershell -File boot-ladder.ps1 -DryRun
 param([switch]$DryRun)
 
 $ErrorActionPreference = "SilentlyContinue"
@@ -44,10 +43,52 @@ function Rung([string]$name, [scriptblock]$alreadyUp, [scriptblock]$launch, [scr
     return $false
 }
 
-# 1 — pores: Tor (one instance; the old .bat and GaiaTor both started it)
-Rung "tor" { Listening 9050 } {
-    Start-Process $tor -ArgumentList "-f", "$gaia\engine\tor\torrc" -WindowStyle Hidden
-} { Listening 9050 } 60 | Out-Null
+# 0 — HEART: biomeGate owns LAN FootPrint · spore-store · Svartalfheim. Probe before chair work.
+Rung "biomegate-heart" {
+    try {
+        $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 "http://192.168.4.114:8096/"
+        [bool]($r.StatusCode -eq 200)
+    } catch { $false }
+} {
+    Write-Host "  [HEART] waiting for biomeGate .114 FootPrint/spore…"
+    $env:GAIA_HEART = "http://192.168.4.114:8096"
+    $env:GAIA_GATE_HEART = "biomeGate"
+} {
+    try {
+        $fp = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 "http://192.168.4.114:8096/"
+        $sp = Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 "http://192.168.4.114:8096/spore-store/INDEX.json"
+        [bool](($fp.StatusCode -eq 200) -and ($sp.StatusCode -eq 200))
+    } catch { $false }
+} 90 | Out-Null
+
+# 0b — PCIe ACT mouth (SYSTEM task GaiaGpuEnvelope). Discover caps · soft 80% · CREATE_NO_WINDOW.
+Rung "pcie-gpu" {
+    [bool](Get-Process -Name "gaia-gpu-watch" -ErrorAction SilentlyContinue)
+} {
+    Write-Host "  [PCIE] ensuring GaiaGpuEnvelope…"
+    try { Start-ScheduledTask -TaskName "GaiaGpuEnvelope" -ErrorAction SilentlyContinue } catch {}
+    try { Start-ScheduledTask -TaskName "GaiaMacmFanBridge" -ErrorAction SilentlyContinue } catch {}
+} {
+    $p = Get-Process -Name "gaia-gpu-watch" -ErrorAction SilentlyContinue
+    $envOk = Test-Path "C:\ProgramData\Gaia\gpu-envelope.json"
+    [bool]($p -and $envOk)
+} 45 | Out-Null
+
+# 1 — pores: Svartalfheim Tor now BELONGS TO biomeGate (dedicated NUCLEUS).
+#     Chair DEFERS — drink socks from heart .114:9050; do not start local GaiaTor duplicate.
+Rung "tor" {
+    try { [bool](Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 "http://192.168.4.114:8096/data/svartalfheim.onion") } catch {
+        # fallback: local socks already up (legacy) OR heart socks reachable
+        (Listening 9050) -or [bool](Get-NetTCPConnection -RemoteAddress 192.168.4.114 -RemotePort 9050 -ErrorAction SilentlyContinue)
+    }
+} {
+    Write-Host "  [TOR] Svartalfheim gate owned by biomeGate (.114) — no duplicate start on chair."
+    # optional: point tools at heart socks via env for this session
+    $env:ALL_PROXY = "socks5://192.168.4.114:9050"
+    $env:GAIA_SVARTALFHEIM = (Invoke-RestMethod -TimeoutSec 3 "http://192.168.4.114:8096/data/svartalfheim.onion" -ErrorAction SilentlyContinue)
+} {
+    try { [bool](Invoke-WebRequest -UseBasicParsing -TimeoutSec 3 "http://192.168.4.114:8096/spore-store/INDEX.json") } catch { $false }
+} 60 | Out-Null
 
 # 2 — mind: Ollama (was in no boot path at all)
 Rung "ollama" { Listening 11434 } {

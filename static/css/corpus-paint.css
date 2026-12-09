@@ -1,57 +1,228 @@
-/* corpus-paint.css — FAMILY top · INDEX left · corpus · CLUTCH right · MINIMAP bottom (<100L) */
-html[data-paint] { height: 100%; }
+/* corpus-paint.css — LEFT rail (INDEX + CLUTCH thymus) · CORPUS paper · MINIMAP
+   v97: kill Zola body{display:flex}/--bg leak; clutch docks LEFT, not mid-float. */
+html[data-paint] { height: 100%; background: #0a0c0f; color-scheme: dark; }
 html[data-paint] body {
   display: grid !important;
-  grid-template-columns: 14rem minmax(0, 1fr) 16rem !important;
-  grid-template-rows: auto auto minmax(0, 1fr) 7.2rem !important;
+  flex-direction: unset !important;
+  grid-template-columns: 22rem minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) 6.4rem !important;
   height: 100dvh !important;
   max-height: 100dvh;
   overflow: hidden !important;
   margin: 0 !important;
   padding: 0 !important;
+  background: #0a0c0f !important;
+  color: #e4e4e7 !important;
 }
 html[data-paint] body > script { display: none !important; }
 html[data-paint] body > .gaia-nav { grid-column: 1 / -1; grid-row: 1; }
+
+/* family strip — one thin job */
 html[data-paint] body > #sn-self-sort {
-  grid-column: 1 / -1; grid-row: 2;
-  flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden;
-  max-height: 2.6rem; white-space: nowrap;
+  grid-column: 1 / -1; grid-row: 1;
+  display: flex !important; flex-wrap: nowrap !important;
+  align-items: center; gap: 6px;
+  overflow-x: auto; overflow-y: hidden;
+  max-height: 2.4rem; padding: 4px 10px;
+  border-bottom: 1px solid var(--border, #1e2228);
+  background: var(--bg-raised, #0f1114);
+  white-space: nowrap;
 }
-html[data-paint] body > #sn-index {
-  grid-column: 1; grid-row: 3;
-  overflow: auto; min-width: 0; min-height: 0; height: auto;
-  margin: 0; border-radius: 0; position: static; top: auto; max-height: none;
+html[data-paint] #sn-self-sort > b {
+  color: #f87171; letter-spacing: .08em; font-size: 10px; margin-right: 4px; flex: 0 0 auto;
 }
+html[data-paint] #sn-self-sort a,
+html[data-paint] #sn-self-sort .grx-vbtn {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; margin: 0;
+  border: 1px solid #2dd4bf44; border-radius: 999px;
+  background: transparent; color: #9bb7c9;
+  font: 10px/1.2 ui-monospace, monospace; text-decoration: none; flex: 0 0 auto;
+}
+html[data-paint] #sn-self-sort a.hot,
+html[data-paint] #sn-self-sort[data-triad='public'] a.hot {
+  border-color: #f8717188; color: #fca5a5;
+}
+
+/* LEFT rail — INDEX + CLUTCH thymus stacked */
+html[data-paint] body > #sn-left-rail {
+  grid-column: 1; grid-row: 2;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .55rem;
+  overflow: auto;
+  width: 22rem !important;
+  min-width: 22rem !important;
+  max-width: 22rem !important;
+  min-height: 0;
+  margin: 0; padding: .55rem .65rem .8rem;
+  border-right: 1px solid #1e2228;
+  background: #070b10 !important;
+  color: #e2e8f0;
+  font: 11px/1.35 ui-monospace, monospace;
+  z-index: 30 !important;
+  position: relative !important;
+}
+html[data-paint] #sn-left-rail > #sn-index,
+html[data-paint] #sn-left-rail > #sn-clutch-pane {
+  position: static !important;
+  top: auto !important;
+  max-height: none !important;
+  height: auto !important;
+  margin: 0; padding: 0;
+  border: 0; border-radius: 0;
+  background: transparent !important;
+  overflow: visible;
+}
+html[data-paint] #sn-left-rail > #sn-clutch-pane {
+  flex: 1 1 auto;
+  min-height: 11rem;
+  padding-top: .55rem;
+  border-top: 1px solid #1e293b;
+}
+html[data-paint] #sn-left-rail > b,
+html[data-paint] #sn-index > b,
+html[data-paint] #sn-clutch-pane > b {
+  display: block; margin: 0; padding: 0 0 .2rem;
+  color: #86efac; letter-spacing: .1em; font-size: 10px;
+  border-bottom: 1px solid #1e293b;
+}
+html[data-paint] #sn-index #ν-pass { order: 1; flex: 0 0 auto; }
+html[data-paint] #sn-index #sn-bard { order: 2; flex: 0 0 auto; }
+html[data-paint] #sn-index #sn-bard b {
+  display: block; color: #7dd3fc; letter-spacing: .08em; font-size: 10px; margin: 0 0 .25rem;
+}
+html[data-paint] #sn-index #sn-bard a,
+html[data-paint] #sn-index #sn-catalog a,
+html[data-paint] #sn-index #sn-nest a,
+html[data-paint] #sn-index a.grx-vbtn,
+html[data-paint] #sn-clutch-pane a.grx-vbtn {
+  display: block; padding: .28rem 0;
+  border-bottom: 1px solid #141a22; color: #c8d0d8;
+  text-decoration: none; background: transparent; border-radius: 0; margin: 0;
+}
+html[data-paint] #sn-index a:hover,
+html[data-paint] #sn-clutch-pane a:hover { color: #fde047; }
+html[data-paint] #sn-index #sn-catalog { order: 3; flex: 0 1 auto; min-height: 0; }
+html[data-paint] #sn-index #sn-catalog:empty { display: none; }
+html[data-paint] #sn-index #sn-bard:has(p.muted):not(:has(a)) { display: none; }
+html[data-paint] #sn-index #sn-nest { order: 4; flex: 1 1 auto; min-height: 0; }
+html[data-paint] #sn-index #sn-nest::before {
+  content: 'DOORS'; display: block; color: #94a3b8; letter-spacing: .08em;
+  font-size: 10px; margin: .4rem 0 .2rem;
+}
+/* collapse secondary facet dumps — one job for the rail */
+html[data-paint] #sn-index #sn-epitope,
+html[data-paint] #sn-index #sn-cogen-facets,
+html[data-paint] #sn-index #sn-family { display: none !important; }
+html[data-paint] body > #ν-pass,
+html[data-paint] body > #outer-heart,
+html[data-paint] body > #biome-heart { display: none !important; }
+/* orphans only when LEFT rail exists — keep legacy 3-col if no rail yet */
+html[data-paint] body:has(#sn-left-rail) > #sn-index,
+html[data-paint] body:has(#sn-left-rail) > #sn-clutch-pane { display: none !important; }
+html[data-paint] body:not(:has(#sn-left-rail)) > #sn-index {
+  grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: .55rem;
+  overflow: auto; min-width: 0; min-height: 0; margin: 0; padding: .55rem .65rem .8rem;
+  border: 0; border-right: 1px solid #1e2228; border-radius: 0; position: static; background: #070b10;
+}
+html[data-paint] body:not(:has(#sn-left-rail)) > #sn-clutch-pane {
+  grid-column: 1; grid-row: 2; align-self: end; max-height: 55%; overflow: auto;
+  margin: 0; padding: .55rem .65rem; border: 0; border-radius: 0; position: static; background: #070b10;
+}
+html[data-paint] body:not(:has(#sn-left-rail)) {
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr) !important;
+}
+html[data-paint] body:not(:has(#sn-left-rail)) > #sn-corpus { grid-column: 2; }
+/* stabilize INDEX: one DOORS list — no folder grid / desk dump */
+html[data-paint] #sn-index .phi-cluster,
+html[data-paint] #sn-index #sn-detroit-triad,
+html[data-paint] #sn-index #sn-detroit-lib,
+html[data-paint] #sn-index #sn-detroit-faces { display: none !important; }
+
+/* CORPUS — dark paper (no white blast). Zola cards still paint via --vars */
 html[data-paint] body > #sn-corpus {
-  grid-column: 2; grid-row: 3;
+  grid-column: 2; grid-row: 2;
   overflow: auto; min-width: 0; min-height: 0;
-  border-left: 1px solid var(--border, #1e2228);
-  border-right: 1px solid var(--border, #1e2228);
+  isolation: isolate;
+  contain: paint;
+  position: relative;
+  z-index: 1;
+  background: #181a20 !important;
+  color: #e4e4e7 !important;
+  --bg: #181a20;
+  --bg-alt: #1e2028;
+  --text: #e4e4e7;
+  --text-muted: #9ca3af;
+  --border: #374151;
+  --link: #60a5fa;
+  --link-hover: #93c5fd;
+  --accent: #e4e4e7;
+  --accent-light: #93c5fd;
+  --stat-bg: #1e293b;
+  --stat-text: #e4e4e7;
+  --highlight-bg: #422006;
+  --highlight-border: #a16207;
+}
+html[data-paint] #sn-corpus .site-nav,
+html[data-paint] #sn-corpus .nav-inner {
+  position: sticky !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  left: auto !important;
+  right: auto !important;
 }
 html[data-paint] body > main.gaia-shell {
-  grid-column: 1 / -1; grid-row: 3;
+  grid-column: 1 / -1; grid-row: 2;
   min-height: 0; overflow: hidden; height: 100%; margin: 0; padding: .382rem; border-radius: 0;
 }
-html[data-paint] body > #sn-clutch-pane {
-  grid-column: 3; grid-row: 3;
-  overflow: auto; min-width: 0; min-height: 0; height: auto;
-  margin: 0; border-radius: 0; position: static; top: auto; max-height: none;
-}
 html[data-paint] body > #sn-bottom {
-  grid-column: 1 / -1; grid-row: 4;
-  display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto;
-  gap: .5rem; align-items: stretch;
-  padding: .3rem .6rem; border-top: 1px solid var(--amber-dim, #7a5f3e);
+  grid-column: 1 / -1; grid-row: 3;
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: .45rem; align-items: stretch;
+  padding: .25rem .55rem; border-top: 1px solid #7a5f3e66;
   background: var(--bg-raised, #0f1114); min-height: 0; overflow: hidden;
 }
-html[data-paint] #sn-bottom b { color: var(--amber, #d4a574); letter-spacing: .08em; font-size: .72rem; align-self: center; }
-html[data-paint] #sn-bottom #sn-bring { width: 100%; height: 6.4rem; background: #02060e; border: 1px solid var(--amber-dim, #7a5f3e); border-radius: 6px; cursor: crosshair; display: block; }
-html[data-paint] #sn-index #sn-catalog a { display: block; padding: .32rem 0; border-bottom: 1px solid var(--border, #1e2228); }
+html[data-paint] #sn-bottom > b { color: #d4a574; letter-spacing: .08em; font-size: .7rem; align-self: center; }
+html[data-paint] #sn-bottom #sn-bring {
+  width: 100%; height: 5.5rem; background: #02060e;
+  border: 1px solid #7a5f3e66; border-radius: 6px; cursor: crosshair; display: block;
+}
+html[data-paint] #sn-bottom p { margin: 0; align-self: center; font-size: 10px; }
 html[data-paint] #sn-corpus[data-self] { outline: 0; }
 html[data-paint] #sn-clutch-pane[data-self='unject'] .investigation-game { font-size: .72rem; }
 html[data-paint] #sn-clutch-pane #investigation-canvas,
 html[data-paint] #sn-clutch-pane #game-canvas { width: 100% !important; max-height: 12rem; height: 12rem !important; }
+
+/* hide Zola chrome that leaks into the painted corpus */
+html[data-paint] #sn-corpus .skip-link,
+html[data-paint] #sn-corpus .bottom-tabs,
+html[data-paint] #sn-corpus .nav-toggle,
+html[data-paint] #sn-corpus .site-header,
+html[data-paint] #sn-corpus header.site-header,
+html[data-paint] #sn-corpus button[aria-label="Toggle dark/light mode"],
+html[data-paint] #sn-corpus button[aria-label*="dark/light"] {
+  display: none !important;
+}
+
 @media (max-width: 900px) {
-  html[data-paint] body { display: flex !important; flex-direction: column; height: auto !important; overflow: auto !important; }
-  html[data-paint] body > #sn-index, html[data-paint] body > #sn-clutch-pane { max-height: 28vh; }
+  html[data-paint] body {
+    display: flex !important;
+    flex-direction: column;
+    height: auto !important;
+    overflow: auto !important;
+    grid-template-columns: none !important;
+  }
+  html[data-paint] body > #sn-left-rail {
+    max-height: 42vh;
+    border-right: 0;
+    border-bottom: 1px solid #1e2228;
+    order: 1;
+  }
+  html[data-paint] body > #sn-corpus { order: 2; min-height: 50vh; }
+  html[data-paint] body > #sn-bottom { order: 3; }
+  html[data-paint] .detroit-rail, html[data-paint] .detroit-triad, html[data-paint] #sn-self-sort, html[data-paint] .sn-self-wide {
+    flex-wrap: wrap !important; white-space: normal; gap: 6px; max-height: none;
+  }
+  html[data-paint] #sn-bottom p, html[data-paint] .sn-pill { font-size: 12px; }
 }

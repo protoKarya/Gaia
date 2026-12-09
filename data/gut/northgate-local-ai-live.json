@@ -1,0 +1,16 @@
+{
+  "ts": "2026-12-07T08:07:15-05:00",
+  "organ": "northgate-local-ai-live",
+  "king_landed": "qwen3.8:27b",
+  "pulling_ollama": "devstral-small-2",
+  "pulling_diffusion": "sd_xl_base_1.0.safetensors",
+  "surfaces": {
+    "ollama": "UP :11434",
+    "fleet": "UP :11435",
+    "atomic": "UP :7780",
+    "comfy": "DOWN :8188 (junctioned checkpoints\u2192N:)",
+    "forge": "DOWN :7860 (junctioned Stable-diffusion\u2192N:)",
+    "llama_cpp": "DOWN :8741"
+  },
+  "path": "wide diaspora \u2192 dogfood \u2192 biomegate inject \u2192 starve Cursor API"
+}

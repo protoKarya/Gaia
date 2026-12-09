@@ -1,6 +1,6 @@
 /**
  * desks-eyes — LITHO desk eye mounts (rustScript algebra).
- * MEITOU catch-up. Protein twin: static/js/redox/desks-eyes.js
+ * MEITOU catch-up. Protein twin: static/js/redox/emitted/desks-eyes.js
  */
 import { Result, Ok, Err } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';

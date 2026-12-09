@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "organ": "local-only-then-big-brother",
+  "ts": "2026-12-05T12:09:00-05:00",
+  "law": "LOCAL dogfood = left foot :7780 + gaia-ide:3142 + HUD:8795 · Cursor Ultra = BIG BROTHER · no Override fight",
+  "feet": { "left": 7780, "right": 80 },
+  "atomic": "http://127.0.0.1:7780/v1",
+  "prove": "LOCAL_ONLY_OK",
+  "cursor": { "useOpenAIKey": false, "role": "BIG_BROTHER" },
+  "ide": { "ours": "http://127.0.0.1:3142", "vscode_already_installed": true, "no_new_fake_cursor_today": true },
+  "hud": "http://127.0.0.1:8795/senses"
+}

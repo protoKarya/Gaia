@@ -1,0 +1,37 @@
+{
+  "id": "footprint-ide-globe",
+  "ts": "2026-12-05T20:30:00Z",
+  "law": "FootPrint = IDE mouth · eastGate TS CAD + @protokarya/rustscript · full globe overlay · seed HUD evolution",
+  "face": "https://footprint.primals.eco/?view=globe&suppressGuide=1",
+  "eastgate": {
+    "role": "desk IDE · FootPrint CAD · reality seed southgate-samantha",
+    "lan": "192.168.4.248:3002",
+    "desk_manifest": "data/sourdough-ball/eastgate-data/eastgate-desk-manifest.json"
+  },
+  "packs": {
+    "local": "LOCAL→CITY→STATE continuum (key 1)",
+    "world": "Mercator + OSINT (key 2 / O)",
+    "globe": "full-stage Earth + plates · land/hydro/biomes/plates (key 3)"
+  },
+  "globe_sources": [
+    "globe-land",
+    "globe-plates",
+    "globe-biomes",
+    "globe-hydrosphere",
+    "hydrosphere-globe",
+    "lithosphere-plates"
+  ],
+  "hud_bridge": {
+    "petal": "/static/js/redox/emitted/footprint-live.js",
+    "ide_bridge": "/static/js/redox/emitted/footprint-ide-bridge.js",
+    "body_origin": "/static/js/redox/emitted/hud-body-origin.js",
+    "lithosphere": "/static/js/redox/emitted/globe-lithosphere.js",
+    "unify": "/senses?unify=fp#earth"
+  },
+  "rustscript": {
+    "in_footprint": "gardens/proto/footPrint · @protokarya/rustscript (Result/Option/Owned/…)",
+    "in_hud": "static/rustscript/src/petals · emit → static/js/redox/emitted",
+    "next": "port FootPrint view-packs + globe surfaces into HUD petals / dual-ide"
+  },
+  "not": ["replace gaia-hud with FootPrint alone", "drop globe pack", "LAN-only embeds on WAN"]
+}

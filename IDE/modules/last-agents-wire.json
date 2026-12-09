@@ -1,0 +1,22 @@
+﻿{
+    "law":  "OSINT steal executed · Cline agent · Continue FIM · Aider/OpenCode terminal",
+    "organ":  "gaiaide-agents-wire",
+    "ts":  "2026-12-07T11:05:41.3922655-05:00",
+    "agent":  {
+                  "compact":  true,
+                  "secondary":  "kilo",
+                  "primary":  "cline",
+                  "model":  "gaia-tissue-code:2026-12-07"
+              },
+    "terminal":  {
+                     "opencode":  "C:\\Users\\mokke\\.config\\opencode\\opencode.json",
+                     "aider":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\gaia-aider.cmd"
+                 },
+    "atomic":  "http://127.0.0.1:7780/v1",
+    "ok":  true,
+    "fim":  {
+                "model":  "qwen2.5-coder:1.5b",
+                "tool":  "continue"
+            },
+    "copilot":  "disabled"
+}

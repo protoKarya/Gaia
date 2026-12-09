@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "organ": "water-knob-guide",
+  "law": "LOCAL desk · learn knobs by scattershot · pick what you like · then lock",
+  "forge_ui": {
+    "Sampling method": "How noise becomes image. Euler/Euler a = fast classic. DDIM CFG++ = crisp control (your shot). DPM++ 2M = smooth detail. LCM = few steps.",
+    "Schedule type": "Noise timetable. Simple = default. Align Your Steps = fewer wasted steps. Karras = punchier contrast. Automatic = let Forge choose.",
+    "Sampling steps": "More = cleaner usually, slower. 15–25 sweet for SD1.5. Bias slider adds on top.",
+    "Width / Height": "Pixel canvas. SD1.5 likes ~512–768; 896×1152 is portrait-tall. Gaia aspect dropdown only stamps prompt words unless you move these.",
+    "Batch count / size": "How many images per Generate. Scattershot uses API instead so each file is labeled.",
+    "CFG Scale": "Prompt obedience. ~5 soft/creative · ~7 balanced · ~9–12 rigid (can burn). Gaia CFG bias adds/subtracts.",
+    "Seed (-1)": "Random each run. Lock a seed to A/B knobs fairly. Scattershot locks one seed across the grid."
+  },
+  "gaia_helper": {
+    "Enable": "Master switch. Off = Forge alone.",
+    "Tissue voice": "Which Ollama mouth expands the prompt when Expand is on. forge=pixels · dream=weird · reason=literal · gut=water · hands=craft.",
+    "Gaia preset": {
+      "none": "No flavor pack.",
+      "ectoderm": "Living skin / mycelial lace / sacred geo (your current).",
+      "water": "Caustics, tidal glass, liquid refraction — WATER desk.",
+      "forge-hearth": "Molten clay/silicon workshop ember.",
+      "organism-portrait": "Face-forward Gaia organism.",
+      "libre-raw": "Unrestricted local freedom stamp.",
+      "i2v-keyframe": "Sharp locked frame for later video."
+    },
+    "Expand with tissue": "Ollama rewrites prompt before sample. Slow but smart. Scattershot keeps OFF so knobs stay visible.",
+    "Stamp LOCAL libre tag": "Appends 'LOCAL desk · no provider veil'.",
+    "Preset blend (0–1)": "0=off · 0.35=hint · 0.65=strong (you) · 1.0=full append. This is the big taste knob.",
+    "CFG bias": "Adds to UI CFG without touching the slider.",
+    "Steps bias": "Adds to UI steps.",
+    "Remember seed / Merge negative / Paintings hint": "Meta + negative merge + PNG info path. Safe leave ON.",
+    "Forge mode intent": "txt2img default · i2v-keyframe stamps video-ready · libre-unrestricted stamps freedom · paintings path is intent (feed still manual).",
+    "Detail recipe": "balanced / sharp-faces / painterly / photo-real / mythic-symbol / hud-chrome — style seasoning.",
+    "HUD aspect": "Prompt words for 16:9 desk ↔ 9:16 mobile (90°). Still set Width/Height for real pixels."
+  },
+  "how_to_choose": [
+    "1. Look at scattershot grid — pick 1–3 favorites by eye.",
+    "2. Read each file's *_meta.json — those knobs become your house defaults.",
+    "3. Then turn Expand ON with tissue-forge or tissue-water for one polished pass.",
+    "4. Lock seed of a winner to refine only ONE knob at a time."
+  ],
+  "dogfood": true
+}

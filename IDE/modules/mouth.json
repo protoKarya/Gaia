@@ -1,0 +1,43 @@
+{
+    "organ":  "gaiaide-mouth",
+    "law":  "GaiaIDE = VS Code shell Â· AGENT=Cline until better Â· FIM=Continue Â· mouth=ATOMIC-\u003efleet-\u003ecoliseum Â· Cursor=turbo only",
+    "tower_atomic":  {
+                         "openai":  "http://127.0.0.1:7780/v1",
+                         "status":  "PRIMARY desk tip"
+                     },
+    "forge":  {
+                  "openai":  "http://127.0.0.1:11434/v1",
+                  "note":  "5090 L0 when ATOMIC down"
+              },
+    "coliseum":  {
+                     "openai":  "http://coliseum.gaia:11434/v1",
+                     "note":  "HEART always-on"
+                 },
+    "models":  {
+                   "fim":  "qwen2.5-coder:1.5b",
+                   "plan":  "gaia-tissue-code:2026-12-07",
+                   "tag_law":  "YYYY-MM-DD Â· never latest",
+                   "act":  "qwen3.8:27b"
+               },
+    "modules":  [
+                    "cline",
+                    "kilo",
+                    "continue-fim",
+                    "mcp-squirrel",
+                    "vscode-shell",
+                    "aider",
+                    "opencode"
+                ],
+    "cut":  [
+                "opilot",
+                "copilot",
+                "gitlens"
+            ],
+    "sovereign_watch":  [
+                            "Zed (GPL-3 Rust + Ollama) â€” best out-of-box Cursor-class; Windows OK; lose VS Code ext",
+                            "Unaligned IDE (GPL-3 Zed fork) â€” pre-release / experimental Win",
+                            "LocalCode (MIT Tauri+Rust) â€” local-only but not GPL",
+                            "Void â€” ARCHIVED Â· do not bet"
+                        ],
+    "ts":  "2026-12-07T11:05:41.4703326-05:00"
+}

@@ -18,7 +18,7 @@
     "opilot_gaia_ide": "atomic_api (native Ollama shape via tower)",
     "squirrel_mcp": "stdio · LOCAL_AI_ENDPOINT=atomic (no raw UDS/TCP pick)"
   },
-  "model": "gaia-tissue-code:2026-12-05",
+  "model": "gaia-tissue-code:2026-12-07",
   "api_key": "ollama",
   "gaia_ide": "http://127.0.0.1:3142",
   "hud_coding": "http://192.168.4.147:8795/api/coding-agent"

@@ -1,48 +1,53 @@
 ﻿{
-    "ts":  "2026-12-05T13:51:59-05:00",
+    "ts":  "2026-12-06T13:34:20-05:00",
     "wave":  "262+",
     "host":  "POLARIS",
-    "boot":  "2026-12-05T13:51:31",
+    "boot":  "2026-12-06T13:33:52",
     "tasks":  {
                   "GaiaLeftEyeWake":  {
-                                          "last":  "2026-12-05T13:51:50",
-                                          "result":  "0x1",
+                                          "last":  "2026-12-06T13:34:11",
+                                          "result":  "0x0",
                                           "state":  "Ready"
                                       },
                   "GaiaRedoxSense":  {
-                                         "last":  "2026-12-05T13:51:50",
+                                         "last":  "2026-12-06T13:34:11",
                                          "result":  "0x41301",
                                          "state":  "Running"
                                      },
                   "GaiaGpuEnvelope":  {
-                                          "last":  "2026-12-05T13:52:04",
+                                          "last":  "2026-12-06T13:34:24",
                                           "result":  "0x800710E0",
                                           "state":  "Running"
                                       },
                   "Gaia-Startup-Watcher":  {
-                                               "last":  "2026-12-05T13:51:50",
+                                               "last":  "2026-12-06T13:34:11",
                                                "result":  "0x41301",
                                                "state":  "Running"
                                            },
                   "GaiaTor":  {
-                                  "last":  "2026-12-05T13:51:50",
-                                  "result":  "0x41301",
-                                  "state":  "Running"
+                                  "last":  "2026-12-06T13:34:11",
+                                  "result":  "0x1",
+                                  "state":  "Ready"
                               },
+                  "GaiaMacmFanBridge":  {
+                                            "last":  "2026-12-06T13:34:11",
+                                            "result":  "0x41301",
+                                            "state":  "Running"
+                                        },
                   "GaiaGate":  {
-                                   "last":  "2026-12-05T13:51:50",
+                                   "last":  "2026-12-06T13:34:11",
                                    "result":  "0x0",
                                    "state":  "Ready"
                                },
                   "GaiaPostReboot":  {
-                                         "last":  "2026-12-05T13:51:50",
-                                         "result":  "0x0",
+                                         "last":  "2026-12-06T13:34:11",
+                                         "result":  "0x1",
                                          "state":  "Ready"
                                      }
               },
     "primals":  {
                     "beardog":  false,
-                    "tor":  true,
+                    "tor":  false,
                     "coralreef":  false,
                     "nestgate":  false,
                     "swarmvine":  false,
@@ -77,11 +82,12 @@
                             "petaltongue",
                             "gaia-hands",
                             "membrane-lens",
-                            "ollama"
+                            "ollama",
+                            "tor"
                         ],
     "listeners":  {
                       "11434":  false,
-                      "9050":  true,
+                      "9050":  false,
                       "9201":  false,
                       "8080":  true,
                       "7700":  false,
@@ -91,12 +97,12 @@
                   },
     "eyes":  {
                  "eastGate_wire":  {
-                                       "forge":  true,
-                                       "gate":  true,
+                                       "forge":  false,
+                                       "gate":  false,
                                        "ip":  "192.168.4.248",
-                                       "data":  true
+                                       "data":  false
                                    },
-                 "rj45_ipv4":  true,
+                 "rj45_ipv4":  false,
                  "northGate":  {
                                    "gate8443":  true,
                                    "data8080":  true,
@@ -110,13 +116,13 @@
              },
     "repo":  {
                  "eastgate":  "10ccff976",
-                 "ahead":  194,
-                 "head":  "0d305dee0",
-                 "uncommitted":  848
+                 "ahead":  207,
+                 "head":  "c03e9f694",
+                 "uncommitted":  1146
              },
     "new_seams":  {
                       "tasks":  [
-
+                                    "GaiaMacmFanBridge"
                                 ],
                       "startup":  [
 
@@ -132,6 +138,7 @@
                                     "GaiaGpuEnvelope",
                                     "Gaia-Startup-Watcher",
                                     "GaiaTor",
+                                    "GaiaMacmFanBridge",
                                     "GaiaGate",
                                     "GaiaPostReboot"
                                 ],

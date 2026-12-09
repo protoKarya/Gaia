@@ -1,0 +1,10 @@
+{
+    "organ":  "gaiaide-redox",
+    "ts":  "2026-12-07T11:05:41.5084423-05:00",
+    "mouth":  "http://127.0.0.1:7780/v1",
+    "plan":  "gaia-tissue-code:2026-12-07",
+    "act":  "qwen3.8:27b",
+    "fim":  "qwen2.5-coder:1.5b",
+    "agent":  "cline",
+    "law":  "Cline until better Â· Continue FIM Â· FREE local"
+}

@@ -27,7 +27,7 @@
     "petal": true,
     "mesh_crosstalk": "announced"
   },
-  "model": "gaia-tissue-code:2026-12-05",
+  "model": "gaia-tissue-code:2026-12-07",
   "api_key": "ollama",
   "shells": ["Continue.dev", "gaia-ide:3142", "aider CLI"],
   "mcp": ["squirrel", "gaia-hands"],

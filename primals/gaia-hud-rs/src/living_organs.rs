@@ -6,9 +6,9 @@ use crate::zola_hugo_live::try_render_zola_or_hugo;
 use std::path::Path;
 
 fn map_alias(host: &str, raw_slug: &str) -> String {
-    // singular hud.primals.eco = DISSOLVE page (not the workspace). Klein fold = hud.home.*
-    if host == "hud.primals.eco" { return "dissolve".into(); }
+    // hud.primals.eco ROOT only → dissolve. Paths pull science/GIS into SKIN (nest_unify).
     if raw_slug.is_empty() || raw_slug == "index" {
+        if host == "hud.primals.eco" { return "dissolve".into(); }
         if host.starts_with("hud.home.") || host.contains(".hud.home.") { return "senses".into(); }
         if host.starts_with("hud.") || host.starts_with("in.") || host.starts_with("gis.") || host.starts_with("metaverse.") { return "senses".into(); }
         if host == "primals.eco" { return "primals".into(); }
@@ -23,7 +23,11 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         };
     }
     if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") && !host.starts_with("gaia.") {
-        match raw_slug { "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" | "hire" | "me" | "cv" | "resume" | "watering" | "maze" | "membrane" | "paintings" | "anchor" | "signal" | "atlas" | "pi" | "body" | "gate" | "tube" | "nestgate" | "nest" => return "nestgate".into(), _ => {} }
+        match raw_slug {
+            "play" | "rooms" | "numinous" | "room" => return "play".into(),
+            "senses" | "hud" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face" | "neural" | "chipmunk" | "hire" | "me" | "cv" | "resume" | "watering" | "maze" | "membrane" | "paintings" | "anchor" | "signal" | "atlas" | "pi" | "body" | "gate" | "tube" | "nestgate" | "nest" => return "nestgate".into(),
+            _ => {}
+        }
     }
     match raw_slug {
         "senses" | "hud" | "gis" | "globe" | "sphere" | "earth" | "senses-globe" | "ide" | "code" | "gaia-ide" | "desk" | "desks" | "outer" | "klein-face" | "orrery" | "neural" | "maze" | "talos" | "minotaur" | "labyrinth" | "bingo-maze" | "chromatic" | "lan-map" | "wifi" | "wifi-radar" | "radar" | "nestgate" | "nest" | "pi" | "gate" | "pi-body" | "pibody" | "metaverse" | "verse" | "meta" => "senses".into(),
@@ -48,27 +52,76 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         "anderson-lab" => "anderson".into(),
         "lenski" => "ltee".into(),
         "gonzalez" => "gonzales".into(),
+        "experiments" | "live-labs" | "labs" | "experiment-runs" => "experiments".into(),
         "footprint" | "tideglass" | "sign" | "wlan" => "senses".into(),
         "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "stonehenge" | "anchors" => "history".into(),
+        "land" | "apex" | "home" | "ecoprimal" | "ecoprimals" => "primals".into(),
         other => other.to_string(),
     }
 }
 
 pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<String> {
+    let path = crate::nest_unify::clip_path(path);
+    // HUD SKIN: root DISSOLVEs; sporePrint badges + self-walker PULL UP INTO SELF.
     if host == "hud.primals.eco" {
+        let clean = path.trim_matches('/');
+        if clean.is_empty() || clean == "dissolve" {
+            return crate::living_shells::render_core_shell("dissolve");
+        }
+        let head = clean.split('/').next().unwrap_or(clean);
+        if crate::self_walk::is_face(head) {
+            return Some(crate::self_walk::page());
+        }
+        if let Some(webb) = crate::webb_walk::render(repo, &path) {
+            return Some(webb);
+        }
+        if let Some((as_host, as_path)) = crate::nest_unify::pull_into_skin(host, &path) {
+            if as_host != "hud.primals.eco" {
+                if let Some(zh) = try_render_zola_or_hugo(repo, &as_host, &as_path) {
+                    return Some(zh);
+                }
+            }
+        }
+        // GIS / organ shells on HUD (senses, paintings, …)
+        let slug = map_alias(host, head);
+        if let Some(shell) = render_core_shell(&slug) {
+            return Some(shell);
+        }
+        if let Some(zh) = try_render_zola_or_hugo(repo, host, &path) {
+            return Some(zh);
+        }
+        // last resort: dissolve with note — never silent empty
         return crate::living_shells::render_core_shell("dissolve");
     }
-    if let Some(face) = crate::host_faces::render(host, path) { return Some(face); }
-    if host.starts_with("reedit.") { return Some(crate::reedit::page(host, path)); }
-    if matches!(path.trim_matches('/'), "nest" | "composite" | "unify") { return Some(crate::nest_unify::page(host, path)); }
-    if host.starts_with("relay.") || host.starts_with("beacon.") { return Some(crate::desk_book::page(host, path)); }
-    if matches!(path.trim_matches('/'), "book" | "address-book" | "amoeba" | "desk-book" | "relay" | "beacon") { return Some(crate::desk_book::page(host, path)); }
+    if let Some(face) = crate::host_faces::render(host, &path) { return Some(face); }
+    if host.starts_with("reedit.") { return Some(crate::reedit::page(host, &path)); }
+    if matches!(path.trim_matches('/'), "nest" | "composite" | "unify") { return Some(crate::nest_unify::page(host, &path)); }
+    if host.starts_with("relay.") || host.starts_with("beacon.") { return Some(crate::desk_book::page(host, &path)); }
+    if matches!(path.trim_matches('/'), "book" | "address-book" | "amoeba" | "desk-book" | "relay" | "beacon") { return Some(crate::desk_book::page(host, &path)); }
     if host.starts_with("footprint.") {
         let p = repo.join("gardens/proto/footPrint/dist/client/index.html");
-        if let Ok(html) = std::fs::read_to_string(&p) { return Some(html); }
+        if let Ok(mut html) = std::fs::read_to_string(&p) {
+            // FootPrint = IDE mouth · inject HUD chrome + rustscript bridge · keep full globe pack
+            if !html.contains("hud-body-origin.js") {
+                let inject = concat!(
+                    "<script src='/static/js/redox/emitted/hud-body-origin.js?v=fp-ide'></script>",
+                    "<script src='/static/js/redox/emitted/chrome-wire.js?v=fp-ide'></script>",
+                    "<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=fp-ide'></script>",
+                    "<script src='/static/js/redox/emitted/footprint-ide-bridge.js?v=fp-ide'></script>",
+                    "</body>"
+                );
+                if html.contains("</body>") {
+                    html = html.replacen("</body>", inject, 1);
+                } else {
+                    html.push_str(inject);
+                }
+            }
+            return Some(html);
+        }
     }
     if host.ends_with("nestgate.io") && !host.starts_with("hud.") && !host.starts_with("in.") && !host.starts_with("gaia.") {
-        let clean = path.trim_matches('/').trim_end_matches(".html");
+        let clean0 = path.trim_matches('/').trim_end_matches(".html");
+        let clean = clean0.split('?').next().unwrap_or(clean0).split('#').next().unwrap_or(clean0);
         // Missing organ static pages must NOT fall back to nest shell — that duped BODY inside layers.
         if path.starts_with("/static/") && clean != "static/nestgate" {
             return None;
@@ -88,10 +141,14 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         }
         // BRAIN / BODY strands — live organs, not empty Trefoil TRANS stub
         if matches!(clean, "reedit" | "brain") {
-            return Some(crate::reedit::page(host, path));
+            return Some(crate::reedit::page(host, &path));
         }
         if matches!(clean, "atlas" | "body" | "geodesic") {
             return render_core_shell("atlas");
+        }
+        // PLAY · Numinous rooms THROUGH BODY (HUD buttons dive here)
+        if matches!(clean, "play" | "rooms" | "numinous" | "room") {
+            return render_core_shell("play");
         }
         // ↑ DESK / HUD pull-up must paint senses SKIN, not another empty nest shell.
         if matches!(clean, "senses" | "hud" | "ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face") {
@@ -108,7 +165,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
             }
         }
     }
-    if let Some(zh) = try_render_zola_or_hugo(repo, host, path) {
+    if let Some(zh) = try_render_zola_or_hugo(repo, host, &path) {
         return Some(zh);
     }
     let clean = path.trim_matches('/').trim_end_matches(".html");
@@ -122,6 +179,9 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     if matches!(slug.as_str(), "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "stonehenge" | "anchors") {
         return Some(crate::history_atlas::page(&slug));
     }
+    if slug == "experiments" {
+        return Some(crate::experiment_lab::page(repo));
+    }
     if let Some(shell) = render_core_shell(&slug) {
         return Some(shell);
     }
@@ -131,11 +191,11 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     let json_ld = str_field(&raw, "json_ld").unwrap_or_default();
     let styles = str_field(&raw, "styles").unwrap_or_default();
     let body_inner = str_field(&raw, "body_inner").unwrap_or_default();
-    let seo = crate::seo_protocol::lead(host, path, &title, &desc);
+    let seo = crate::seo_protocol::lead(host, &path, &title, &desc);
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>{}</title>{seo}{json_ld}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=73'><style>{styles}</style></head>\
-<body data-hud-ide='browser'>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/epitope-sort.js?v=73'></script><script src='/static/js/redox/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script><script src='/static/js/redox/tube-feet.js?v=73'></script><script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script></body></html>",
+<body data-hud-ide='browser' data-experiment-lab='{slug}'>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/emitted/epitope-sort.js?v=73'></script><script src='/static/js/redox/emitted/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script><script src='/static/js/redox/emitted/tube-feet.js?v=73'></script><script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script><script src='/static/js/redox/emitted/experiment-run-bridge.js?v=1'></script></body></html>",
         esc(&title)
     ))
 }

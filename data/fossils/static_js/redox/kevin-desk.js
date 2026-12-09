@@ -42,7 +42,7 @@ html[data-who=visitor] .sn-brand strong{color:#86efac}#sn-chiasm{margin:0 0 .8re
     const re = d.reedit || {};
     box('sn-reedit').innerHTML = '<b>ASK KEVIN · REEDIT</b><p>Human interface. Neutrino ledger. Not giscus.</p>' + a({ href: re.face || 'https://reedit.primals.eco/', card: 'reedit ↗' }) + a({ href: (d.watering || {}).hud, card: 'HUD pool' });
     if (!window.GaiaReedit && !document.querySelector('script[src*="reedit.js"]')) {
-      const s = document.createElement('script'); s.src = '/static/js/redox/reedit.js?v=1'; document.body.appendChild(s);
+      const s = document.createElement('script'); s.src = '/static/js/redox/emitted/reedit.js?v=1'; document.body.appendChild(s);
     }
   }
   function hpc(d) {

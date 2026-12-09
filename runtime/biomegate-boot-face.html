@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-face="boot" data-gate="biomeGate" data-spore="1">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>biomeGate · HEART · HUD boot</title>
+<style>
+  :root{--bg:#050302;--fg:#e8e6e3;--gold:#c9a84c;--dim:#6e7681;--line:#21262d}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);
+  font:14px/1.45 ui-monospace,Consolas,monospace}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;gap:16px;background:radial-gradient(ellipse at 50% 30%,#1a1208 0%,#050302 55%)}
+  h1{font-size:22px;letter-spacing:.14em;color:var(--gold);margin:0}
+  .pulse{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);
+  animation:lub 1.2s ease-in-out infinite}
+  @keyframes lub{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.35);opacity:1}}
+  .card{border:1px solid var(--line);border-radius:10px;padding:16px 20px;max-width:560px;width:100%;
+  background:#0b0d10cc}
+  .kv{color:var(--dim);font-size:12px} a{color:var(--gold);text-decoration:none}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{border:1px solid #c9a84c66;padding:8px 12px;border-radius:8px;color:var(--fg)}
+  .btn:hover{background:#c9a84c22}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="pulse" aria-hidden="true"></div>
+  <h1>BIOMEGATE · HEART</h1>
+  <p class="kv">seed / spore store · Svartalfheim Tor · NUCLEUS dedicated · lub-DUB</p>
+  <section class="card">
+    <div class="kv">loading face = HUD (not a black login)</div>
+    <div class="row">
+      <a class="btn" href="/boot-face/go-hud.html">OPEN HUD SENSES</a>
+      <a class="btn" href="/gardens/proto/footPrint/">FootPrint</a>
+      <a class="btn" href="/data/reality/solar-celestial-triad.json">Celestial</a>
+      <a class="btn" href="/spore-store/INDEX.json">Spore store</a>
+    </div>
+  </section>
+  <p class="kv">polaris chair drinks spores from here · eastGate enmeshed peer · dark-elf gate owned HERE</p>
+</main>
+<script>
+setTimeout(function(){ location.href='/boot-face/go-hud.html'; }, 2800);
+</script>
+</body>
+</html>

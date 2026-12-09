@@ -25,7 +25,29 @@
   "mesh": "wan",
   "mouths": ["primals.eco", "primal.eco", "nestgate.io"],
   "mesh_law": "FULLY hosted UP INTO WAN · ONLY these three apex mouths",
+  "larval": {
+    "stage": "LARVAL",
+    "shelf": "ecoPrimals/outerMembrane",
+    "host": "https://outer.primals.eco/",
+    "role": "Laravel Rust interface · primals CORE ↔ WAN / external amalgamation",
+    "dromedary": "outer.primals.eco → 127.0.0.1:8105",
+    "catalog": "/static/larval-stage.json"
+  },
+  "footprint_ide": {
+    "host": "https://footprint.primals.eco/?view=globe",
+    "role": "IDE · eastGate TS/rustscript CAD · full globe overlay · evolve HUD",
+    "catalog": "/static/footprint-ide-globe.json",
+    "packs": ["local", "world", "globe"]
+  },
   "domains": {
+    "outer.primals.eco": {
+      "status": "LIVE",
+      "role": "LARVAL · Laravel Rust membrane · primals↔WAN↔external"
+    },
+    "footprint.primals.eco": {
+      "status": "LIVE",
+      "role": "IDE · eastGate FootPrint · Local/World/Globe · TS/rustscript evolve HUD"
+    },
     "primals.eco": {
       "status": "LIVE",
       "role": "LANDING · just ABOVE water.primals.eco",

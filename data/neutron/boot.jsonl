@@ -123,3 +123,7 @@
 {"body":"reboot seams: primals 1/18, eastGate wire forge=True, repo ahead 193, uncommitted 848, new seams 0. lub-DUB.","channel":"boot","author":"boot-watcher","ts":"2026-12-05T13:44:11-05:00"}
 {"body":"OS login -\u003e Gaia wakes. lub-DUB.","author":"gaia-boot","ts":"2026-12-05T13:52:10-05:00"}
 {"body":"reboot seams: primals 1/18, eastGate wire forge=True, repo ahead 194, uncommitted 848, new seams 0. lub-DUB.","channel":"boot","author":"boot-watcher","ts":"2026-12-05T13:51:59-05:00"}
+{"body":"OS login -\u003e Gaia wakes. lub-DUB.","author":"gaia-boot","ts":"2026-12-06T08:57:11-05:00"}
+{"body":"reboot seams: primals 2/18, eastGate wire forge=True, repo ahead 206, uncommitted 938, new seams 0. lub-DUB.","channel":"boot","author":"boot-watcher","ts":"2026-12-06T08:56:59-05:00"}
+{"body":"OS login -\u003e Gaia wakes. lub-DUB.","author":"gaia-boot","ts":"2026-12-06T13:34:31-05:00"}
+{"body":"reboot seams: primals 0/18, eastGate wire forge=False, repo ahead 207, uncommitted 1146, new seams 1. lub-DUB.","channel":"boot","author":"boot-watcher","ts":"2026-12-06T13:34:20-05:00"}

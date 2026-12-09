@@ -1,12 +1,13 @@
 {
-  "_comment": "NATIVE fleet roster \u00b7 POST /fleet/join or edit \u00b7 proxy reloads ~30s",
+  "_comment": "NATIVE fleet roster · POST /fleet/join or edit · proxy reloads ~30s",
   "law": {
-    "chair": "northGate / Polaris desk \u2014 coordination",
-    "hpc_backend": "biomeGate \u2014 LAN+WAN HPC (wired via eastGate RJ45)",
-    "execution_seat": "eastGate \u2014 execution + Akida A1 validated",
-    "pilot": "polarisLocal priority 0 \u2014 N:\\ollama\\models",
-    "drives": "C=machine \u00b7 M=Kevin \u00b7 N=nest",
-    "link": "biomeGate .114 REACHABLE from Polaris + eastGate after RJ45"
+    "chair": "northGate / Polaris desk — coordination",
+    "hpc_backend": "biomeGate — LAN+WAN HPC (wired via eastGate RJ45)",
+    "execution_seat": "eastGate — execution + Akida A1 validated",
+    "pilot": "polarisLocal priority 0 — N:\\ollama\\models",
+    "drives": "C=machine · M=Kevin · N=nest",
+    "link": "biomeGate .114 REACHABLE from Polaris + eastGate after RJ45",
+    "fleet_bind": "127.0.0.1:11435 ONLY — do not open Fleet to LAN"
   },
   "intraphase": {
     "id": "GAIA@HOME",
@@ -14,7 +15,21 @@
     "listen": "0.0.0.0:11434",
     "fleet": "http://127.0.0.1:11435",
     "heart": "http://192.168.4.114:11434",
-    "desk": "http://127.0.0.1:11434"
+    "desk": "http://127.0.0.1:11434",
+    "pi": {
+      "host": "pi.gaia",
+      "ip": "192.168.4.147",
+      "gate": "northGate",
+      "ollama": "http://192.168.4.147:11434",
+      "role": "π BODY · forge"
+    },
+    "home": {
+      "hosts": ["gaia", "gaia.home", "gaia.local", "GAIA"],
+      "loopback": "127.0.0.1",
+      "fleet": "http://127.0.0.1:11435",
+      "heart": "http://192.168.4.114:11434"
+    },
+    "origin": "data/gut/gaia-pi-body-origin.json"
   },
   "gates": {
     "polarisLocal": {
@@ -22,7 +37,9 @@
       "gpu": "RTX 5090",
       "vram": 32,
       "priority": 0,
-      "role": "CHAIR_PILOT"
+      "role": "CHAIR_PILOT",
+      "mesh": "loopback",
+      "note": "GaiaIDE / chair pilot · nest N:\\ollama\\models"
     },
     "biomeGate": {
       "url": "http://192.168.4.114:11434",
@@ -36,7 +53,9 @@
       "priority": 1,
       "role": "HPC_BACKEND",
       "status": "LINK_GREEN_GPU",
-      "wired_via": "RJ45 to eastGate · enp67s0 .114"
+      "wired_via": "RJ45 to eastGate · enp67s0 .114",
+      "mesh": "lan",
+      "pi": "π.heart"
     },
     "eastGate": {
       "url": "http://192.168.4.248:11436",
@@ -51,7 +70,10 @@
       "gpu": "RTX 5090",
       "vram": 32,
       "priority": 3,
-      "role": "CHAIR_WIRED_FACE"
+      "role": "CHAIR_WIRED_FACE",
+      "mesh": "lan",
+      "hosts": ["pi.gaia", "hud.gaia"],
+      "note": "same silicon as polarisLocal when on chair — prefer loopback"
     },
     "ironGate": {
       "url": "http://192.168.4.237:11434",
@@ -71,6 +93,12 @@
   "join": {
     "talk_to_backend": "http://192.168.4.114:11434",
     "fleet_on_polaris": "http://127.0.0.1:11435",
-    "nest_models": "N:\\ollama\\models"
+    "nest_models": "N:\\ollama\\models",
+    "coding_agent_atomic": "http://127.0.0.1:7780/v1",
+    "intraphase": "o.69.0.96.O · GAIA@HOME · local",
+    "pi_body": "pi.gaia → 192.168.4.147:11434",
+    "feet": { "left": 7780, "right": 80 },
+    "nanowire": "Cursor Override ferry only — not a foot · NOT for gate-to-gate",
+    "mesh_law": "Fleet stays loopback :11435 · seats join via roster · Continue → :7780/v1 on polaris"
   }
 }

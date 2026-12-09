@@ -1,6 +1,5 @@
 /**
- * outer-heart — Willis OUTER heart · ask/ack DOWN render+mercy (rustScript).
- * MEITOU round. Protein twin: static/js/redox/outer-heart.js
+ * outer-heart — Willis OUTER heart · tower-atomic enmesh/unify ask/ack.
  */
 import { register } from '../amalgam-bus';
 
@@ -15,20 +14,32 @@ const CSS =
 
 type Ack = { ack?: { render?: boolean; mercy?: boolean; ternary?: string; from?: string } };
 type Heart = { ready?: boolean; role?: string };
-const st: { heart: Heart | null; ack: Ack | null; pulse?: unknown } = { heart: null, ack: null };
+type Tower = { quorum?: string; beardog?: boolean; songbird?: boolean; skunkbat?: boolean };
+const st: { heart: Heart | null; ack: Ack | null; tower: Tower | null; pulse?: unknown } = {
+  heart: null, ack: null, tower: null,
+};
 
 function paint(host: HTMLElement): void {
   const h = st.heart || {};
   const a = (st.ack && st.ack.ack) || {};
-  const ready = !!h.ready;
+  const tw = st.tower || {};
+  const q = String(tw.quorum || '0/3');
+  const full = q === '3/3' || (tw.beardog && tw.songbird && tw.skunkbat);
+  const ready = !!h.ready || full;
+  const ackUp = full && !!(a.render || a.mercy);
+  const mesh = full ? 'enmeshed · unified' : 'enmeshing…';
+  const ack = ackUp ? 'ask/ack UP' : (full ? 'ask/ack soft' : 'ask/ack DOWN');
   host.innerHTML =
-    '<div class="law"><b>Willis · OUTER HEART</b> · enmeshed · ask/ack DOWN</div>' +
+    `<div class="law"><b>Willis · OUTER HEART</b> · ${mesh} · ${ack} · tower ${q}</div>` +
     `<div class="row"><span class="pill ${ready ? 'on' : 'off'}">${ready ? 'READY' : 'probing'}</span>` +
+    `<span class="pill ${tw.beardog ? 'on' : 'off'}">beardog</span>` +
+    `<span class="pill ${tw.songbird ? 'on' : 'off'}">songbird</span>` +
+    `<span class="pill ${tw.skunkbat ? 'on' : 'off'}">skunkbat</span>` +
     `<span class="pill">render ${a.render ? '1' : '.000'}</span>` +
     `<span class="pill">mercy ${a.mercy ? '1' : '.000'}</span>` +
-    '<span class="pill">1 &gt; .000 &lt; 0</span>' +
+    `<span class="pill ${ackUp ? 'on' : 'off'}">${ackUp ? '1 > .000 < 0' : '1 > .000 < 0'}</span>` +
     '<a class="pill" href="/static/cf-outer-heart.json" target="_blank" rel="noopener">pulse ↗</a></div>' +
-    '<div class="flow">INNER biomeGate → UP GitHub → OUTER Willis → DOWN ask/ack → HUD render+mercy · becomes data backend</div>';
+    '<div class="flow">INNER biomeGate → UP GitHub → OUTER Willis → tower-atomic enmesh → ask/ack → HUD render+mercy · data backend</div>';
 }
 
 async function jget(url: string): Promise<unknown> {
@@ -42,22 +53,25 @@ async function jget(url: string): Promise<unknown> {
 }
 
 export async function refresh(): Promise<void> {
+  const senses = (await jget('/api/senses')) as { ok?: boolean; tower_atomic?: Tower } | null;
+  st.tower = (senses && senses.tower_atomic) || null;
   const pulse = await jget('/static/cf-outer-heart.json');
   let ack = (await jget('/api/outer/ask')) as Ack | null;
   if (!ack) ack = (await jget('/static/cf-outer-ack.json')) as Ack | null;
   if (!ack) {
-    const s = (await jget('/api/senses')) as { ok?: boolean } | null;
-    const ok = !!(s && s.ok);
-    ack = { ack: { render: ok, mercy: ok, ternary: ok ? '1' : '0', from: 'hud-echo' } };
+    const full = !!(st.tower && (st.tower.quorum === '3/3' || (st.tower.beardog && st.tower.songbird && st.tower.skunkbat)));
+    const ok = !!(senses && senses.ok) && full;
+    ack = { ack: { render: ok, mercy: ok, ternary: ok ? '1' : '0', from: full ? 'tower-atomic' : 'hud-echo' } };
   }
   let heart = (await jget('/api/outer/heart')) as Heart | null;
   if (!heart) heart = (await jget('/static/cf-outer-heart-live.json')) as Heart | null;
-  if (!heart) heart = { ready: !!(ack.ack && ack.ack.render), role: 'OUTER HEART (echo)' };
+  if (!heart) heart = { ready: !!(ack.ack && ack.ack.render), role: 'OUTER HEART (tower)' };
   st.heart = heart; st.ack = ack; if (pulse) st.pulse = pulse;
 }
 
 export async function mount(el?: HTMLElement | null): Promise<void> {
   let host = el || document.getElementById('outer-heart');
+  if (!host && document.documentElement.hasAttribute('data-paint')) return;
   if (!host) {
     host = document.createElement('div');
     host.id = 'outer-heart';
@@ -71,10 +85,11 @@ export async function mount(el?: HTMLElement | null): Promise<void> {
   paint(host); await refresh(); paint(host);
 }
 
-const api = { mount, refresh, state: st, legacyGlobal: 'GaiaOuterHeart', v: 2, rna: true };
+const api = { mount, refresh, state: st, legacyGlobal: 'GaiaOuterHeart', v: 3, rna: true };
 register('outer-heart', api);
 const w = window as unknown as Record<string, unknown>;
 if (!w.GaiaOuterHeart) w.GaiaOuterHeart = api;
+else Object.assign(w.GaiaOuterHeart as object, api);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { void mount(null); });
 else void mount(null);
 export { api as outerHeart };

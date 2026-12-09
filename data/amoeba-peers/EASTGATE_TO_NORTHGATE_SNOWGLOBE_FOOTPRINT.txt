@@ -1,0 +1,48 @@
+EASTGATE → NORTHGATE  DESKTOP
+2026-12-02T15:45:00Z
+
+SNOWGLOBE · FOOTPRINT HANDOFF — continue from here.
+
+WHAT SHIPPED (live on eastGate :8095, living_shells ?v=77)
+────────────────────────────────────────────────────────
+1. Shared π-body snowglobe (organism-pi-body.js) — @ vortex, blue breath OUT, red beat IN.
+2. Counter-imposition turn (GaiaTurn3d) — speck↔@↔line lifts 2D→3D (orrery π/4).
+3. FootPrint GIS injected as gold field ⟂ orbital rings (above / below / around).
+4. INVERT (important):
+     OLD brown-gold dots  = OUTER sky  · FAR  = DIM
+     Reflect INWARD       = BRIGHT gold · NEAR = SUN
+     Sky stars less bright because they are FAR.
+5. Zodiac houses — Libra + Sagittarius stick figures labeled.
+6. IR sphereBinding no longer dumps dense crust (null) — FootPrint owns the field.
+
+REPOS (pull these)
+──────────────────
+  Gaia   github.com/protoKarya/Gaia          @ 3292c6a0
+  HUD    github.com/ecoPrimals/hud           FootPrint commits through da0369d37
+  Forgejo mirrors: gaia/Gaia + ecoPrimals/infra-hud
+
+KEY FILES
+─────────
+  /static/js/redox/footprint-relief.js     ← outer sky + inward sun
+  /static/js/redox/orrery-orbits.js        ← Klein π/4 turn
+  /static/js/organism-pi-body.js           ← nested shells / snowglobe glass
+  /static/js/globe-lithosphere.js          ← paintEarthThenGlass + FootPrint hook
+  /static/js/gaia-pt-host.js               ← sparse mantle/shell; no crust dump
+  primals/gaia-hud-rs/src/living_shells.rs ← ?v=77 script list
+
+CONTINUE ON NORTHGATE DESKTOP
+─────────────────────────────
+  [ ] Hard-refresh HUD — confirm brown-gold field sits on OUTER rim (dim)
+  [ ] Confirm bright gold cluster near @ (sun / inward reflection)
+  [ ] Tune Libra + Sagittarius figures if stick lines feel off
+  [ ] Keep crust OFF IR binding unless you intentionally re-seed
+  [ ] Next redox after FootPrint settles (your call)
+
+VIEW
+────
+  http://192.168.4.244:8095/          (gaia-hud living shells)
+  http://192.168.4.244:8080/?at=home  (data path)
+  Vizio / DashCast same — hard refresh for v=77
+
+Neutron note + pony express already fired to northGate.
+Drop THIS file on YOUR desktop when you absorb — Kevin wants it visible.

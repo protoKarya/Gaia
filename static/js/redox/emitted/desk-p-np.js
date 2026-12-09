@@ -14,26 +14,31 @@
   }
 
   // src/petals/desk-p-np.ts
-  var LAW = "desk-up-top-p-np";
+  var LAW = "DESK = HUD EDGE = P \xB7 NP \xB7 \u2212i \xB7 +90";
+  var CORNERS = [
+    { sel: ".sn-angle", desk: "p", label: "P", title: "P \xB7 acute \xB7 DESK hangs here \xB7 HUD EDGE" },
+    { sel: ".sn-obtuse", desk: "np", label: "NP", title: "NP \xB7 obtuse \xB7 DESK EDGE \xB7 info corner" },
+    { sel: ".sn-sw", desk: "not", label: "\u2212i", title: "\u2212i \xB7 \u221290 \xB7 DESK EDGE south-west" },
+    { sel: ".sn-ne", desk: "np-hang", label: "+90", title: "+90 \xB7 +i \xB7 DESK EDGE north-east" }
+  ];
   function lockCorners() {
-    const p = document.querySelector(".sn-angle");
-    if (p) {
-      p.setAttribute("data-desk", "p");
-      p.setAttribute("title", "P \xB7 acute \xB7 --rad-p \xB7 DESK hangs here");
-      p.textContent = "P";
-    }
-    const np = document.querySelector(".sn-obtuse");
-    if (np) {
-      np.setAttribute("data-desk", "np");
-      np.setAttribute("title", "NP \xB7 obtuse \xB7 --rad-np \xB7 info corner");
-    }
-    const sw = document.querySelector(".sn-sw");
-    if (sw) {
-      sw.setAttribute("data-desk", "not");
-      sw.setAttribute("title", "\u221290 = \u2212i \xB7 NOT the desk");
+    for (const c of CORNERS) {
+      const el = document.querySelector(c.sel);
+      if (!el) continue;
+      el.setAttribute("data-desk", c.desk);
+      el.setAttribute("data-hud-edge", "1");
+      el.setAttribute("title", c.title);
+      el.textContent = c.label;
     }
   }
-  var api = { lockCorners, law: LAW, legacyGlobal: "GaiaDeskPNP", v: 2 };
+  function gotoDesk(from = "desk") {
+    document.documentElement.dataset.hudEdge = "1";
+    document.documentElement.dataset.hudEdgeFrom = from;
+    const cam = window.GaiaHudCam;
+    if (cam?.goto) cam.goto("desk");
+    else if (location.hash !== "#desks") location.hash = "desks";
+  }
+  var api = { lockCorners, gotoDesk, law: LAW, legacyGlobal: "GaiaDeskPNP", v: 3 };
   register("desk-p-np", api);
   var w = window;
   if (!w.GaiaDeskPNP) w.GaiaDeskPNP = api;

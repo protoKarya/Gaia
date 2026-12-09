@@ -1,0 +1,11 @@
+{
+  "stamp": "2026-12-05",
+  "note": "Cursor nanowire isolated from eastgate CF; enmesh no longer auto SSH -L 11436",
+  "eastgate": "human reboot · reconnecting CF — we only soft-poll LAN .248:11436",
+  "nanowire": "polaris localtunnel → :11435 only",
+  "scripts": [
+    "scripts/gaian/water_nanowire.ps1",
+    "scripts/gaian/water_fleet_enmesh.ps1"
+  ],
+  "handoff": "wateringHole/handoffs/WATER_NANOWIRE_EASTGATE_SAFE_2026-12-05.md"
+}

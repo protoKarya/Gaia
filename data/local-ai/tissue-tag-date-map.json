@@ -1,0 +1,54 @@
+﻿[
+    {
+        "from":  "gaia-tissue-hands:latest",
+        "to":  "gaia-tissue-hands:2026-11-16"
+    },
+    {
+        "from":  "gaia-tissue-forge:latest",
+        "to":  "gaia-tissue-forge:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-heart:latest",
+        "to":  "gaia-tissue-heart:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-math:latest",
+        "to":  "gaia-tissue-math:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-cortex:latest",
+        "to":  "gaia-tissue-cortex:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-code:latest",
+        "to":  "gaia-tissue-code:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-oracle:latest",
+        "to":  "gaia-tissue-oracle:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-general:latest",
+        "to":  "gaia-tissue-general:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-reason:latest",
+        "to":  "gaia-tissue-reason:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-gut:latest",
+        "to":  "gaia-tissue-gut:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-dream:latest",
+        "to":  "gaia-tissue-dream:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-triage:latest",
+        "to":  "gaia-tissue-triage:2026-11-13"
+    },
+    {
+        "from":  "gaia-tissue-fast:latest",
+        "to":  "gaia-tissue-fast:2026-11-13"
+    }
+]

@@ -1,4 +1,4 @@
-﻿# Dissolve the line between VS Code and Cursor · load VS Code as Cursor-class · then local water on Cursor
+# Dissolve the line between VS Code and Cursor · load VS Code as Cursor-class · then local water on Cursor
 param(
   [switch]$SkipExt,
   [switch]$SkipAider,
@@ -52,7 +52,7 @@ if (Test-Path $codeSettings) {
 $o | Add-Member -NotePropertyName 'cline.vsCodeLmModelSelector' -NotePropertyValue $null -Force
 $o | Add-Member -NotePropertyName 'gaia.clineOpenAiBase' -NotePropertyValue 'http://127.0.0.1:7780/v1' -Force
 $o | Add-Member -NotePropertyName 'gaia.clineApiKey' -NotePropertyValue 'ollama' -Force
-$o | Add-Member -NotePropertyName 'gaia.clineModel' -NotePropertyValue 'gaia-tissue-code:2026-12-05' -Force
+$o | Add-Member -NotePropertyName 'gaia.clineModel' -NotePropertyValue 'gaia-tissue-code:2026-12-07' -Force
 $o | Add-Member -NotePropertyName 'gaia.rooOpenAiBase' -NotePropertyValue 'http://127.0.0.1:7780/v1' -Force
 $o | Add-Member -NotePropertyName 'gaia.shellRole' -NotePropertyValue 'vscode-cursor-replacement' -Force
 $o | Add-Member -NotePropertyName 'gitlens.ai.experimental.provider' -NotePropertyValue 'openai' -Force
@@ -65,7 +65,7 @@ $utf8 = New-Object System.Text.UTF8Encoding $false
 API Provider: OpenAI Compatible
 Base URL: http://127.0.0.1:7780/v1
 API Key: ollama
-Model: gaia-tissue-code:2026-12-05
+Model: gaia-tissue-code:2026-12-07
 "@ | Set-Content (Join-Path $Repo 'IDE\ready\cline-roo-atomic.txt') -Encoding UTF8
 
 Write-Host '=== 4. Aider CLI (OSINT) on ATOMIC ==='
@@ -77,7 +77,7 @@ if (-not $SkipAider) {
 @echo off
 set OPENAI_API_BASE=http://127.0.0.1:7780/v1
 set OPENAI_API_KEY=ollama
-set OPENAI_MODEL=gaia-tissue-code:2026-12-05
+set OPENAI_MODEL=gaia-tissue-code:2026-12-07
 aider %*
 "@
     $bin = Join-Path $env:LOCALAPPDATA 'Gaia\bin'

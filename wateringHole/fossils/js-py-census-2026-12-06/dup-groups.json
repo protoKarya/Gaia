@@ -1,0 +1,364 @@
+[
+  {
+    "sha16": "719092dee0cf1aae",
+    "n": 4,
+    "paths": [
+      "static/js/redox/emitted/gaia-eyes.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/719092dee0cf1aae/gaia-eyes.719092dee0cf1aae.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/719092dee0cf1aae/gaia-eyes.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/hand-redox/gaia-eyes.js"
+    ]
+  },
+  {
+    "sha16": "dea94e53f060b57d",
+    "n": 4,
+    "paths": [
+      "static/js/redox/emitted/tuebor-search.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/dea94e53f060b57d/search.dea94e53f060b57d.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/dea94e53f060b57d/search.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/dea94e53f060b57d/tuebor-search.js"
+    ]
+  },
+  {
+    "sha16": "9ddbc8a58c4ae4a4",
+    "n": 3,
+    "paths": [
+      "data/pixel-harvest/gaia/biomeos-seed.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/9ddbc8a58c4ae4a4/biomeos-seed.9ddbc8a58c4ae4a4.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/9ddbc8a58c4ae4a4/biomeos-seed.py"
+    ]
+  },
+  {
+    "sha16": "af0438f5c822ebc3",
+    "n": 3,
+    "paths": [
+      "data/pixel-harvest/gaia/sensorium-staging/gaia-explorer.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/af0438f5c822ebc3/gaia-explorer.af0438f5c822ebc3.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/af0438f5c822ebc3/gaia-explorer.py"
+    ]
+  },
+  {
+    "sha16": "db186c156a9a63eb",
+    "n": 3,
+    "paths": [
+      "data/pixel-harvest/gaia/sensorium-staging/pixel-tour-server.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/db186c156a9a63eb/pixel-tour-server.db186c156a9a63eb.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/db186c156a9a63eb/pixel-tour-server.py"
+    ]
+  },
+  {
+    "sha16": "621fa3693838d4d3",
+    "n": 3,
+    "paths": [
+      "data/sourdough-ball/northgate-cloud/terra/clutch-flat/elasticlunr.min.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/621fa3693838d4d3/elasticlunr.min.621fa3693838d4d3.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/621fa3693838d4d3/elasticlunr.min.js"
+    ]
+  },
+  {
+    "sha16": "fde7e6521a22f549",
+    "n": 3,
+    "paths": [
+      "data/sourdough-ball/northgate-cloud/terra/pns-amoeba/pns-amoeba.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/fde7e6521a22f549/pns-amoeba.fde7e6521a22f549.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/fde7e6521a22f549/pns-amoeba.py"
+    ]
+  },
+  {
+    "sha16": "7d8366d4b6c8cd97",
+    "n": 3,
+    "paths": [
+      "ecoPrimals/hud/site/public/js/campfire.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/7d8366d4b6c8cd97/campfire.7d8366d4b6c8cd97.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/7d8366d4b6c8cd97/campfire.js"
+    ]
+  },
+  {
+    "sha16": "56caf5721693452c",
+    "n": 3,
+    "paths": [
+      "ecoPrimals/hud/site/public/js/chipmunk-commands.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/56caf5721693452c/chipmunk-commands.56caf5721693452c.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/56caf5721693452c/chipmunk-commands.js"
+    ]
+  },
+  {
+    "sha16": "dabd2de4339abd35",
+    "n": 3,
+    "paths": [
+      "ecoPrimals/hud/site/public/js/chipmunk-mind.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/dabd2de4339abd35/chipmunk-mind.dabd2de4339abd35.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/dabd2de4339abd35/chipmunk-mind.js"
+    ]
+  },
+  {
+    "sha16": "b53b85d2311f02ff",
+    "n": 3,
+    "paths": [
+      "ecoPrimals/hud/site/public/js/chipmunk-vis.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/b53b85d2311f02ff/chipmunk-vis.b53b85d2311f02ff.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/b53b85d2311f02ff/chipmunk-vis.js"
+    ]
+  },
+  {
+    "sha16": "0cd8e139e1ad6405",
+    "n": 3,
+    "paths": [
+      "gardens/amicus/tuebor/site/static/js/elasticlunr.min.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/0cd8e139e1ad6405/elasticlunr.min.0cd8e139e1ad6405.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/0cd8e139e1ad6405/elasticlunr.min.js"
+    ]
+  },
+  {
+    "sha16": "11d9c079ed3ac0d2",
+    "n": 3,
+    "paths": [
+      "gardens/proto/footPrint/dist/client/assets/vendor-leaflet-Dn9YrUTg.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/11d9c079ed3ac0d2/vendor-leaflet-Dn9YrUTg.11d9c079ed3ac0d2.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/11d9c079ed3ac0d2/vendor-leaflet-Dn9YrUTg.js"
+    ]
+  },
+  {
+    "sha16": "341b8366dfb94e29",
+    "n": 3,
+    "paths": [
+      "gardens/proto/footPrint/dist/client/assets/vendor-turf-BQZrV7xc.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/341b8366dfb94e29/vendor-turf-BQZrV7xc.341b8366dfb94e29.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/341b8366dfb94e29/vendor-turf-BQZrV7xc.js"
+    ]
+  },
+  {
+    "sha16": "1d0af2efeb98f234",
+    "n": 3,
+    "paths": [
+      "gardens/springs/groundSpring/control/__init__.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/1d0af2efeb98f234/__init__.1d0af2efeb98f234.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/1d0af2efeb98f234/__init__.py"
+    ]
+  },
+  {
+    "sha16": "528d90e65d999629",
+    "n": 3,
+    "paths": [
+      "gardens/springs/groundSpring/control/ltee_clonal_interference/__init__.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/528d90e65d999629/__init__.528d90e65d999629.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/528d90e65d999629/__init__.py"
+    ]
+  },
+  {
+    "sha16": "e3b0c44298fc1c14",
+    "n": 3,
+    "paths": [
+      "gardens/springs/groundSpring/control/ltee_fitness_dynamics/__init__.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/e3b0c44298fc1c14/_patch_healthcheck_default.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/e3b0c44298fc1c14/__init__.py"
+    ]
+  },
+  {
+    "sha16": "ac5f3bea986b334a",
+    "n": 3,
+    "paths": [
+      "gardens/springs/hotSpring/control/plumed_nest/target_02_chignolin_opes/archive/OPES_and_OPES-EXPLORE-main/Chignolin/analysis_scripts/FES_from_Reweighting.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/ac5f3bea986b334a/FES_from_Reweighting.ac5f3bea986b334a.py",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/ac5f3bea986b334a/FES_from_Reweighting.py"
+    ]
+  },
+  {
+    "sha16": "6ee5c14b8047ec70",
+    "n": 3,
+    "paths": [
+      "runtime/_pack_amoeba/js/cogen-facets.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/6ee5c14b8047ec70/cogen-facets.6ee5c14b8047ec70.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/6ee5c14b8047ec70/cogen-facets.js"
+    ]
+  },
+  {
+    "sha16": "c81762bf48cd4e86",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/alexandria-book.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/c81762bf48cd4e86/alexandria-book.c81762bf48cd4e86.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/c81762bf48cd4e86/alexandria-book.js"
+    ]
+  },
+  {
+    "sha16": "8d5cad71ec404feb",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/anderson-check.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/8d5cad71ec404feb/anderson-check.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/8d5cad71ec404feb/anderson_check.js"
+    ]
+  },
+  {
+    "sha16": "3012b6807689d505",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/book-network.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/3012b6807689d505/book-network.3012b6807689d505.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/3012b6807689d505/book-network.js"
+    ]
+  },
+  {
+    "sha16": "62b4bd596a08e99d",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/clutch-graph.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/62b4bd596a08e99d/clutch-graph.62b4bd596a08e99d.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/62b4bd596a08e99d/clutch-graph.js"
+    ]
+  },
+  {
+    "sha16": "796568e447f646ae",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/detroit-pt.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/796568e447f646ae/detroit-pt.796568e447f646ae.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/796568e447f646ae/detroit-pt.js"
+    ]
+  },
+  {
+    "sha16": "1069c09e2a650b57",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/disco.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/1069c09e2a650b57/disco.1069c09e2a650b57.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/1069c09e2a650b57/disco.js"
+    ]
+  },
+  {
+    "sha16": "57c14e0d57596439",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/discuss.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/57c14e0d57596439/discuss.57c14e0d57596439.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/57c14e0d57596439/discuss.js"
+    ]
+  },
+  {
+    "sha16": "3a6ed19beb76bd8a",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/graph-walker.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/3a6ed19beb76bd8a/graph-walker.3a6ed19beb76bd8a.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/3a6ed19beb76bd8a/graph-walker.js"
+    ]
+  },
+  {
+    "sha16": "cc4e1da15c37bbd2",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/history-atlas.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/cc4e1da15c37bbd2/history-atlas.cc4e1da15c37bbd2.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/cc4e1da15c37bbd2/history-atlas.js"
+    ]
+  },
+  {
+    "sha16": "f2259d45c5957afd",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/hud-core.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/f2259d45c5957afd/hud-core.f2259d45c5957afd.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/f2259d45c5957afd/hud-core.js"
+    ]
+  },
+  {
+    "sha16": "b98e16ba5a1bbaab",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/hud-pt.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/b98e16ba5a1bbaab/hud-pt.b98e16ba5a1bbaab.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/b98e16ba5a1bbaab/hud-pt.js"
+    ]
+  },
+  {
+    "sha16": "03906731e14f5d63",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/hud-worker.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/03906731e14f5d63/_worker.03906731e14f5d63.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/03906731e14f5d63/_worker.js"
+    ]
+  },
+  {
+    "sha16": "f4898f25217fb578",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/hypothesis-lab.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/f4898f25217fb578/hypothesis-lab.f4898f25217fb578.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/f4898f25217fb578/hypothesis-lab.js"
+    ]
+  },
+  {
+    "sha16": "bb8333670a1dbc20",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/investigation-game.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/bb8333670a1dbc20/investigation-game.bb8333670a1dbc20.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/bb8333670a1dbc20/investigation-game.js"
+    ]
+  },
+  {
+    "sha16": "d01602ff3f5de9fc",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/jelly.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/d01602ff3f5de9fc/jelly.d01602ff3f5de9fc.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/d01602ff3f5de9fc/jelly.js"
+    ]
+  },
+  {
+    "sha16": "92fd0a08ddd990fa",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/kenshi-globe.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/92fd0a08ddd990fa/kenshi-globe.92fd0a08ddd990fa.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/92fd0a08ddd990fa/kenshi-globe.js"
+    ]
+  },
+  {
+    "sha16": "841b52acd5ce24cf",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/lampoon.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/841b52acd5ce24cf/lampoon.841b52acd5ce24cf.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/841b52acd5ce24cf/lampoon.js"
+    ]
+  },
+  {
+    "sha16": "2b06d5f9d1f121ab",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/ltee-check.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/2b06d5f9d1f121ab/ltee-check.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/2b06d5f9d1f121ab/ltee_check.js"
+    ]
+  },
+  {
+    "sha16": "6f13d1aaef5c3834",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/museum-hall.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/6f13d1aaef5c3834/museum-hall.6f13d1aaef5c3834.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/6f13d1aaef5c3834/museum-hall.js"
+    ]
+  },
+  {
+    "sha16": "e7245f4355721385",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/nest-layers.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/e7245f4355721385/nest-layers.e7245f4355721385.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/e7245f4355721385/nest-layers.js"
+    ]
+  },
+  {
+    "sha16": "c0a9f5a64378a79d",
+    "n": 3,
+    "paths": [
+      "static/js/redox/emitted/network-data.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/c0a9f5a64378a79d/network-data.c0a9f5a64378a79d.js",
+      "wateringHole/fossils/js-py-crush-2026-12-06/dup/c0a9f5a64378a79d/network-data.js"
+    ]
+  }
+]

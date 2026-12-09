@@ -1,6 +1,6 @@
 /**
  * catch-release-drop — Multi-Drop Live HTTP Rain Flow boot (rustScript).
- * MEITOU round. Protein twin: static/js/redox/catch-release-drop.js
+ * MEITOU round. Protein twin: static/js/redox/emitted/catch-release-drop.js
  * Split: rain algebra → catch-release-rain.ts
  */
 import { register } from '../amalgam-bus';

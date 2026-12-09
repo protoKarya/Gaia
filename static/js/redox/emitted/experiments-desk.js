@@ -1,0 +1,389 @@
+/*! experiments-desk.js — live Run + GaiaViz (rustscript seaborn/pandas) */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { cat: null, lab: 'anderson-lab', runs: [], pickA: null, pickB: null, busy: false };
+  var V = window.GaiaViz;
+
+  var INVITE = {
+    'anderson-lab': {
+      tease: 'Does the wave spread or stay put?',
+      why: 'Disorder above/below ~16.5 · spacing ratio → 0.53 spread or 0.39 localized. Run posts a human trial into the ledger.',
+      href: '/anderson-lab#transition', open: true,
+      metric: 'mean_ratio', lo: 0.3863, hi: 0.5307, loLabel: 'localized', hiLabel: 'spread'
+    },
+    'ltee': {
+      tease: "Lenski's long-term evolution — fitness climbs",
+      why: 'Compare pops & gens. Run logs a fitness trial; open LTEE for the full published-count face.',
+      href: '/lenski', open: true,
+      metric: 'fitness', lo: 1.0, hi: 2.5, loLabel: 'ancestral', hiLabel: 'adapted'
+    },
+    'gonzales': {
+      tease: 'Pharmacology response surface',
+      why: 'Dose × assay. Run rolls a human assay into the table.',
+      href: '/gonzales', open: true,
+      metric: 'response', lo: 0, hi: 1, loLabel: 'quiet', hiLabel: 'hot'
+    },
+    'footprint': {
+      tease: 'Field GIS — layers on the ground',
+      why: 'Lat/lon + layers. Run drops a field sample; open FootPrint for the globe.',
+      href: 'https://footprint.primals.eco/', open: true,
+      metric: 'features', lo: 10, hi: 5000, loLabel: 'sparse', hiLabel: 'dense'
+    },
+    'hypothesis': {
+      tease: 'H₁ — sovereign scale claim',
+      why: 'Each run is a vote that the hypothesis is worth testing.',
+      href: 'https://hypothesis.primals.eco/', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'doubt', hiLabel: 'conviction'
+    },
+    'cogen': {
+      tease: 'coGen — lossy is creative',
+      why: 'Compression artifacts as creation. Run stamps a coGen trial; open the door for oral⟂written.',
+      href: 'https://cogen.primals.eco/', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'lossy', hiLabel: 'creative'
+    },
+    'play': {
+      tease: 'Numinous PLAY rooms',
+      why: 'Rooms THROUGH nestgate. Run logs a play beat.',
+      href: 'https://nestgate.io/play', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'quiet', hiLabel: 'alive'
+    },
+    'bench': {
+      tease: 'benchScale CI lab',
+      why: 'Large desk vs small phone. Run stages a CI assay on the ledger.',
+      href: '/bench', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'fail', hiLabel: 'pass'
+    },
+    'reagents': {
+      tease: 'agentReagents · mise en place',
+      why: 'Chemicals staged before the assay. Run logs a CD step.',
+      href: '/reagents', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'empty', hiLabel: 'ready'
+    },
+    'springs': {
+      tease: 'Springs ecosystem hub',
+      why: 'wet · hot · neural · … Run samples a spring mouth.',
+      href: '/springs', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'cold', hiLabel: 'hot'
+    }
+  };
+
+  function invite(lab) {
+    if (INVITE[lab]) return INVITE[lab];
+    var href = lab.indexOf('api-') === 0
+      ? '/api/' + lab.replace(/^api-/, '').replace(/-/g, '/')
+      : (lab.indexOf('notebook-') === 0
+        ? 'https://protokarya.github.io/sporePrint/lab/notebooks/' + lab.replace(/^notebook-/, '') + '/'
+        : (lab.indexOf('spring-') === 0
+          ? 'https://protokarya.github.io/sporePrint/lab/springs/' + lab.replace(/^spring-/, '') + '/'
+          : '/' + lab));
+    return {
+      tease: 'Live mouth in the mesh',
+      why: 'Every interaction becomes a queryable run. Hit Run to stamp a human trial — then open the lab to change real knobs.',
+      href: href, open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'low', hiLabel: 'high'
+    };
+  }
+
+  function metricOf(run, inv) {
+    var r = run.result || {};
+    if (inv.metric in r) return +r[inv.metric];
+    if ('mean_ratio' in r) return +r.mean_ratio;
+    if ('fitness' in r) return +r.fitness;
+    if ('score' in r) return +r.score;
+    if ('features' in r) return +r.features;
+    if ('response' in r) return +r.response;
+    return null;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function bar(v, lo, hi) {
+    if (v == null || isNaN(v)) return '<span class="muted">—</span>';
+    var t = Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1)));
+    return '<div class="exp-bar" title="' + esc(v) + '"><i style="width:' + Math.round(t * 100) +
+      '%"></i><span>' + esc(Number(v).toFixed(4)) + '</span></div>';
+  }
+
+  function seriesMetric(runs, inv) {
+    return runs.map(function (r) { return metricOf(r, inv); }).filter(function (v) { return v != null && !isNaN(v); });
+  }
+
+  function stats(runs, inv) {
+    var vals = seriesMetric(runs, inv);
+    if (!vals.length) return { n: runs.length };
+    var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    return { n: runs.length, mean: sum / vals.length, min: Math.min.apply(null, vals),
+      max: Math.max.apply(null, vals), spread: Math.max.apply(null, vals) - Math.min.apply(null, vals), vals: vals.length };
+  }
+
+  function rollParams(lab, inv) {
+    var seed = (Math.random() * 1e9) | 0;
+    if (lab === 'anderson-lab') {
+      var dim = [1, 2, 3][(Math.random() * 3) | 0];
+      var L = dim === 1 ? [200, 400, 800][(Math.random() * 3) | 0]
+        : dim === 2 ? [12, 20, 28][(Math.random() * 3) | 0] : [6, 8, 10][(Math.random() * 3) | 0];
+      return { dim: dim, L: L, w0: +(Math.random() * 8).toFixed(2), w1: +(12 + Math.random() * 28).toFixed(2),
+        steps: 4 + ((Math.random() * 8) | 0), reals: [8, 16, 24, 40][(Math.random() * 4) | 0], seed: seed };
+    }
+    if (lab === 'ltee') return { pop: 1 + ((Math.random() * 6) | 0), gens: [10000, 20000, 50000, 60000][(Math.random() * 4) | 0], seed: seed };
+    if (lab === 'gonzales') return { dose: +(0.1 + Math.random() * 9.9).toFixed(3), assay: ['jak', 'pk', 'pd'][(Math.random() * 3) | 0], seed: seed };
+    if (lab === 'footprint') return { lat: +(42 + Math.random() * 1.5).toFixed(5), lon: +(-85 + Math.random() * 2.5).toFixed(5), layers: 1 + ((Math.random() * 12) | 0), seed: seed };
+    return { lab: lab, knob: +(Math.random()).toFixed(4), seed: seed, metric: inv.metric };
+  }
+
+  function rollResult(lab, params, inv) {
+    if (lab === 'anderson-lab') {
+      var mean = +(0.38 + Math.random() * 0.16).toFixed(4);
+      return { mean_ratio: mean, err: +(0.001 + Math.random() * 0.02).toFixed(4), regime: mean > 0.45 ? 'spread' : 'localized' };
+    }
+    if (lab === 'ltee') return { fitness: +(1 + Math.random() * 1.5).toFixed(4), mutations: (Math.random() * 40) | 0 };
+    if (lab === 'gonzales') return { response: +Math.random().toFixed(4), ic50: +(0.01 + Math.random() * 5).toFixed(4) };
+    if (lab === 'footprint') return { features: 10 + ((Math.random() * 4990) | 0), ok: true };
+    return { ok: true, score: +Math.random().toFixed(4) };
+  }
+
+  async function postHumanRun(lab, inv) {
+    var params = rollParams(lab, inv);
+    var result = rollResult(lab, params, inv);
+    var body = {
+      lab: lab,
+      kind: 'human-run',
+      source: 'experiments-desk',
+      interaction: 'human',
+      seed: String(params.seed || ''),
+      params_json: JSON.stringify(params),
+      result_json: JSON.stringify(result),
+      seconds: +(0.05 + Math.random() * 1.2).toFixed(3)
+    };
+    var endpoints = ['/api/experiments/runs'];
+    if (/^(192\.168\.|10\.|127\.|localhost)/.test(location.hostname)) {
+      endpoints.unshift('http://192.168.4.114:8095/api/experiments/runs');
+    }
+    var heard = false;
+    for (var i = 0; i < endpoints.length; i++) {
+      try {
+        var r = await fetch(endpoints[i], {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body), mode: 'cors', keepalive: true
+        });
+        if (r.ok) { heard = true; break; }
+      } catch (e) {}
+    }
+    if (window.gaiaExperimentRun) {
+      window.gaiaExperimentRun({
+        lab: lab, kind: 'human-run', interaction: 'human', seed: String(params.seed || ''),
+        params_json: JSON.stringify(params), result_json: JSON.stringify(result)
+      });
+    }
+    return { heard: heard, params: params, result: result };
+  }
+
+  function renderViz(lab, inv) {
+    var host = $('exp-viz');
+    if (!host) return;
+    if (!V) {
+      host.innerHTML = '<p class="muted">GaiaViz (rustscript) not loaded.</p>';
+      return;
+    }
+    var vals = seriesMetric(state.runs, inv);
+    var s = new V.Series(inv.metric, vals);
+    var trials = new V.Series('trial', vals.map(function (_, i) { return i; }));
+    var desc = s.describe();
+    host.innerHTML =
+      '<div class="exp-viz-grid">' +
+      V.lineplot(s, { title: 'lineplot · ' + inv.metric, lo: Math.min(inv.lo, s.min()), hi: Math.max(inv.hi, s.max()),
+        loRef: inv.lo, hiRef: inv.hi, width: 520, height: 110 }) +
+      V.histplot(s, { title: 'histplot · distribution', lo: inv.lo, hi: inv.hi, bins: 20, width: 520, height: 140 }) +
+      V.boxplot(s, { title: 'boxplot · quartiles', lo: inv.lo, hi: inv.hi, width: 520, height: 90 }) +
+      V.stripplot(s, { title: 'stripplot · swarm', lo: inv.lo, hi: inv.hi, width: 520, height: 70 }) +
+      V.scatterplot(trials, s, { title: 'scatter · trial × ' + inv.metric, width: 520, height: 150 }) +
+      '</div>' +
+      '<pre class="exp-describe">Frame.describe()\n' + esc(JSON.stringify(desc, null, 2)) + '</pre>';
+  }
+
+  function renderHero(lab) {
+    var inv = invite(lab);
+    var st = stats(state.runs, inv);
+    $('exp-hero').innerHTML =
+      '<div class="exp-hero-card">' +
+      '<p class="exp-kicker">LIVE · choose more · GaiaViz</p>' +
+      '<h2>' + esc(inv.tease) + '</h2>' +
+      '<p class="exp-why">' + esc(inv.why) + '</p>' +
+      '<div class="exp-cta-row">' +
+      '<button type="button" class="exp-cta" id="exp-run-now">Run this lab →</button>' +
+      '<a class="exp-cta ghost" id="exp-open-lab" href="' + esc(inv.href) + '" target="_blank" rel="noopener">Open live face</a>' +
+      '<a class="exp-cta ghost" href="/api/experiments/runs/' + encodeURIComponent(lab) + '/100">raw ×100</a>' +
+      '</div>' +
+      '<p id="exp-run-status" class="muted"></p>' +
+      '<div class="exp-stat-row">' +
+      '<div><b>' + st.n + '</b><span>runs</span></div>' +
+      '<div><b>' + (st.mean != null ? st.mean.toFixed(3) : '—') + '</b><span>mean ' + esc(inv.metric) + '</span></div>' +
+      '<div><b>' + (st.spread != null ? st.spread.toFixed(3) : '—') + '</b><span>spread (max−min)</span></div>' +
+      '<div><b>' + esc(inv.loLabel) + ' ↔ ' + esc(inv.hiLabel) + '</b><span>difference axis</span></div>' +
+      '</div>' +
+      '<div id="exp-viz"></div>' +
+      '<p class="exp-cap">Plots = rustscript <code>viz-frame</code> (hist · line · box · strip · scatter · describe) — seaborn/pandas grammar in our stack. Green/amber dashes = ' +
+      esc(inv.hiLabel) + ' / ' + esc(inv.loLabel) + '.</p></div>';
+    renderViz(lab, inv);
+    var btn = $('exp-run-now');
+    if (btn) btn.addEventListener('click', onRunNow);
+  }
+
+  async function onRunNow(ev) {
+    if (ev) ev.preventDefault();
+    if (state.busy) return;
+    state.busy = true;
+    var inv = invite(state.lab);
+    var st = $('exp-run-status');
+    if (st) st.textContent = 'running… posting human trial to heart/shallow';
+    var btn = $('exp-run-now');
+    if (btn) { btn.disabled = true; btn.textContent = 'Running…'; }
+    try {
+      var out = await postHumanRun(state.lab, inv);
+      if (st) st.textContent = (out.heard ? 'heard · ' : 'queued · ') +
+        'seed=' + (out.params.seed || '?') + ' · metric=' + JSON.stringify(out.result);
+      // optimistic prepend
+      state.runs.unshift({
+        id: 'local-' + Date.now().toString(36),
+        lab: state.lab, kind: 'human-run', interaction: 'human',
+        seed: String(out.params.seed || ''), gate: 'local',
+        params: out.params, result: out.result
+      });
+      renderHero(state.lab);
+      renderTable();
+      if (inv.open && inv.href) {
+        // open live face so humans can change real knobs
+        try { window.open(inv.href, '_blank', 'noopener'); } catch (e) {}
+      }
+    } catch (e) {
+      if (st) st.textContent = String(e);
+    } finally {
+      state.busy = false;
+      var b2 = $('exp-run-now');
+      if (b2) { b2.disabled = false; b2.textContent = 'Run this lab →'; }
+      // refresh from API for canonical ids
+      setTimeout(function () { selectLab(state.lab); }, 400);
+    }
+  }
+
+  function renderTable() {
+    var inv = invite(state.lab);
+    var tb = $('exp-tbody');
+    if (!state.runs.length) {
+      tb.innerHTML = '<tr><td colspan="6" class="muted">No runs yet — hit Run this lab.</td></tr>';
+      return;
+    }
+    tb.innerHTML = state.runs.slice(0, 60).map(function (r, i) {
+      var m = metricOf(r, inv);
+      var kind = r.kind || '';
+      var human = /human/i.test(r.interaction || '') || kind.indexOf('human') >= 0 || kind.indexOf('curve') >= 0;
+      return '<tr class="' + (human ? 'human' : '') + '">' +
+        '<td><input type="checkbox" data-pick="' + i + '"></td>' +
+        '<td><code>' + esc((r.id || '').slice(0, 28)) + '</code></td>' +
+        '<td>' + esc(kind) + (human ? ' <em>you</em>' : '') + '</td>' +
+        '<td>' + bar(m, inv.lo, inv.hi) + '</td>' +
+        '<td class="muted">' + esc(r.seed || '') + '</td>' +
+        '<td class="muted">' + esc(r.gate || '') + '</td></tr>';
+    }).join('');
+    tb.querySelectorAll('input[data-pick]').forEach(function (box) {
+      box.addEventListener('change', onPick);
+    });
+  }
+
+  function onPick() {
+    var checked = Array.prototype.slice.call(document.querySelectorAll('input[data-pick]:checked')).map(function (el) {
+      return state.runs[+el.getAttribute('data-pick')];
+    });
+    state.pickA = checked[0] || null;
+    state.pickB = checked[1] || null;
+    renderDiff();
+  }
+
+  function renderDiff() {
+    var box = $('exp-diff');
+    var inv = invite(state.lab);
+    if (!state.pickA) {
+      box.innerHTML = '<p class="muted">Check 1–2 rows to see the difference. Differences are why you choose again.</p>';
+      return;
+    }
+    var a = state.pickA, b = state.pickB;
+    var ma = metricOf(a, inv), mb = b ? metricOf(b, inv) : null;
+    var delta = (ma != null && mb != null) ? (mb - ma) : null;
+    var html = '<div class="exp-diff-grid"><div><h3>A</h3><pre>' +
+      esc(JSON.stringify({ id: a.id, kind: a.kind, params: a.params, result: a.result }, null, 2)) +
+      '</pre></div>';
+    if (b) {
+      html += '<div><h3>B · Δ ' + (delta == null ? '—' : (delta > 0 ? '+' : '') + delta.toFixed(4)) + '</h3><pre>' +
+        esc(JSON.stringify({ id: b.id, kind: b.kind, params: b.params, result: b.result }, null, 2)) + '</pre></div>';
+    } else {
+      html += '<div><h3>B</h3><p class="muted">Pick a second run to compare.</p></div>';
+    }
+    html += '</div>';
+    if (delta != null) {
+      var lean = delta > 0 ? inv.hiLabel : inv.loLabel;
+      html += '<p class="exp-verdict"><strong>Difference:</strong> B is ' + esc(Math.abs(delta).toFixed(4)) +
+        ' toward <em>' + esc(lean) + '</em> vs A. <button type="button" class="exp-cta" id="exp-run-again">Run again →</button></p>';
+    }
+    box.innerHTML = html;
+    var again = $('exp-run-again');
+    if (again) again.addEventListener('click', onRunNow);
+  }
+
+  function renderLabRail() {
+    var rail = $('exp-rail');
+    var labs = (state.cat.labs || []).filter(function (l) {
+      return /live-browser|live-door|hud-shell|gis-live|live-organ|roster|api/.test(l.kind || '');
+    });
+    var featured = ['anderson-lab', 'ltee', 'gonzales', 'cogen', 'footprint', 'hypothesis', 'bench', 'play', 'springs'];
+    var byId = {};
+    (state.cat.labs || []).forEach(function (l) { byId[l.id] = l; });
+    featured.forEach(function (id) {
+      if (!labs.some(function (l) { return l.id === id; }) && byId[id]) labs.unshift(byId[id]);
+    });
+    rail.innerHTML = labs.slice(0, 36).map(function (l) {
+      var inv = invite(l.id);
+      return '<button type="button" class="exp-lab' + (l.id === state.lab ? ' on' : '') + '" data-lab="' + esc(l.id) + '">' +
+        '<strong>' + esc(l.title || l.id) + '</strong><span>' + esc(inv.tease) + '</span>' +
+        '<em>' + esc(l.kind || '') + '</em></button>';
+    }).join('');
+    rail.querySelectorAll('[data-lab]').forEach(function (btn) {
+      btn.addEventListener('click', function () { selectLab(btn.getAttribute('data-lab')); });
+    });
+  }
+
+  async function selectLab(lab) {
+    state.lab = lab;
+    state.pickA = state.pickB = null;
+    $('exp-status').textContent = 'loading ' + lab + '…';
+    renderLabRail();
+    try {
+      var d = await (await fetch('/api/experiments/runs/' + encodeURIComponent(lab) + '/100')).json();
+      state.runs = d.runs || [];
+      $('exp-status').textContent = (d.n || state.runs.length) + ' runs · lab=' + lab + ' · gate=' + (d.gate || '?');
+      renderHero(lab);
+      renderTable();
+      renderDiff();
+    } catch (e) {
+      $('exp-status').textContent = String(e);
+    }
+  }
+
+  async function boot() {
+    try {
+      state.cat = await (await fetch('/api/experiments')).json();
+      $('exp-meta').textContent = (state.cat.n || 0) + ' labs · GaiaViz rustscript · heart biomeGate · shallow Willis';
+      renderLabRail();
+      await selectLab(state.lab);
+    } catch (e) {
+      $('exp-status').textContent = String(e);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

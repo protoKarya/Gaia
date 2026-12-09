@@ -1,0 +1,10 @@
+﻿{
+  "stamp": "2026-12-07T15:40:00Z",
+  "organ": "play",
+  "was": "1 LIVE room (times-tables)",
+  "now": 8,
+  "live": ["times-tables","cellular-automata","chaos-game","golden-angle","galton-board","lissajous","chladni","ripple"],
+  "file": "static/js/redox/emitted/numinous-play.js",
+  "face": "https://nestgate.io/play",
+  "mesh": "IN open on LIVE stubs"
+}

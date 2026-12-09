@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "ts": "2026-12-05T11:32:00-05:00",
+  "path": "Cursor→loca→drawbridge:7780→fleet→biomeGate",
+  "nanowire": "https://silly-grapes-move.loca.lt/v1",
+  "drawbridge": "http://127.0.0.1:7780/v1",
+  "prove": "TOWER_OK",
+  "override": {
+    "base_url": "https://silly-grapes-move.loca.lt/v1",
+    "api_key": "ollama",
+    "model": "gaia-tissue-code:2026-12-05"
+  }
+}

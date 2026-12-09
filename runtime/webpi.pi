@@ -1558,10 +1558,34 @@ li{{padding:0.3em 0}}h2{{color:#88ccff;margin-bottom:1em}}
         self.wfile.write(data)
 
     def do_POST(self):
-        """Handle POST requests — banana ceremony, etc."""
+        """Handle POST requests — banana ceremony, Neural/biomeOS HUD RPC, etc."""
         path = urllib.parse.unquote(self.path.split("?")[0])
         if path == "/banana":
             return self._banana_ceremony()
+        # FULL Neural API + biomeOS INTO the HUD — proxy POST to gate :8443
+        if path.startswith("/api/neural") or path.startswith("/api/biomeos"):
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                body = self.rfile.read(length) if length > 0 else b"{}"
+                req = urllib.request.Request(
+                    f"http://127.0.0.1:8443{path}",
+                    data=body,
+                    method="POST",
+                )
+                req.add_header("Content-Type", self.headers.get("Content-Type", "application/json"))
+                req.add_header("Accept", "application/json")
+                ua = self.headers.get("User-Agent", "")
+                if ua:
+                    req.add_header("User-Agent", ua)
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    data = resp.read()
+                    ct = resp.headers.get("Content-Type", "application/json")
+                    return self._text(data, ct.split(";")[0])
+            except Exception as e:
+                return self._text(
+                    json.dumps({"ok": False, "error": f"neural proxy: {e}"}),
+                    "application/json",
+                )
         # Default: 404
         self.send_response(404)
         self.end_headers()

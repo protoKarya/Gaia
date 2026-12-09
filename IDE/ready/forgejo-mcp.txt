@@ -1,0 +1,31 @@
+# Forgejo MCP tip · desk agents talk to our forge
+
+Package: https://github.com/jerdog/forgejo-mcp  (Gitea/Forgejo /api/v1)
+
+## Mouth (not the forge)
+ATOMIC http://127.0.0.1:7780/v1 · tip gaia-tissue-code:2026-12-07
+Forge is TOOLS (issues/PRs), not the LLM.
+
+## Point at
+LAN:  http://192.168.4.248:3000   (eastgate remote)
+WAN:  https://forge.primals.eco
+Token: personal store only (never commit) · Forgejo Settings → Applications
+
+## Wire into Cline / .vscode/mcp.json (shape)
+  "forgejo": {
+    "command": "npx",
+    "args": ["-y", "@jerdog/forgejo-mcp"],   # or local binary once pinned
+    "env": {
+      "FORGEJO_URL": "http://192.168.4.248:3000",
+      "FORGEJO_TOKEN": "(from store)",
+      "FORGEJO_REPO": "gaia/Gaia"
+    },
+    "disabled": false
+  }
+
+## Law
+- Desk: read+write issues/PRs OK with Kevin present
+- CI: read-only forgejo tools + no write MCP
+- GitHub: use `gh` for origin PRs; Forgejo for eastgate absorb PRs
+
+See: wateringHole/handoffs/FORGE_GITHUB_WIDE_AI_TOOLS_2026-12-07.md

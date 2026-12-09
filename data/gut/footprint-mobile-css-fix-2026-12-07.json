@@ -1,0 +1,65 @@
+{
+  "organ": "footprint-mobile-css-fix",
+  "report": {
+    "desk": {
+      "https://footprint.primals.eco/footprint/": {
+        "status": 200,
+        "ct": "text/html",
+        "cf": "DYNAMIC",
+        "html": true,
+        "head": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\n  <meta http-equiv=\"Cache-Co"
+      },
+      "https://footprint.primals.eco/footprint/css/app.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "MISS",
+        "html": false,
+        "head": "/* FootPrint \u2014 CSS entrypoint */\n@import url('base.css');\n@import url("
+      },
+      "https://footprint.primals.eco/footprint/css/app.live.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "MISS",
+        "html": false,
+        "head": "/* FootPrint \u2014 CSS entrypoint */\n@import url('base.css');\n@import url("
+      },
+      "https://footprint.primals.eco/footprint/assets/index-B3xQqc6L.js": {
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": "MISS",
+        "html": false,
+        "head": "const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[\"assets/nucle"
+      }
+    },
+    "mob": {
+      "https://footprint.primals.eco/footprint/": {
+        "status": 200,
+        "ct": "text/html",
+        "cf": "DYNAMIC",
+        "html": true,
+        "head": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\n  <meta http-equiv=\"Cache-Co"
+      },
+      "https://footprint.primals.eco/footprint/css/app.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "MISS",
+        "html": false,
+        "head": "/* FootPrint \u2014 CSS entrypoint */\n@import url('base.css');\n@import url("
+      },
+      "https://footprint.primals.eco/footprint/css/app.live.css": {
+        "status": 200,
+        "ct": "text/css",
+        "cf": "HIT",
+        "html": false,
+        "head": "/* FootPrint \u2014 CSS entrypoint */\n@import url('base.css');\n@import url("
+      },
+      "https://footprint.primals.eco/footprint/assets/index-B3xQqc6L.js": {
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": "MISS",
+        "html": false,
+        "head": "const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[\"assets/nucle"
+      }
+    }
+  }
+}

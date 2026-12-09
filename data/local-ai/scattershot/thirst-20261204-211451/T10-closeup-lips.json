@@ -1,0 +1,19 @@
+﻿{
+    "id":  "T10-closeup-lips",
+    "note":  "extreme face closeup · kill the valley",
+    "seed":  1782993137,
+    "preset":  "none",
+    "strength":  0,
+    "detail":  "sharp-faces",
+    "sampler":  "DPM++ 2M",
+    "scheduler":  "Karras",
+    "steps":  30,
+    "cfg":  4.5,
+    "w":  1024,
+    "h":  1024,
+    "seconds":  4.84,
+    "prompt":  "extreme close-up photorealistic face, beautiful human, glossy lips slightly parted, real iris detail, catchlights, peach fuzz, skin pores, subtle freckles, makeup natural, thirsty expression, 100mm macro, editorial beauty, no plastic sheen",
+    "negative":  "uncanny valley, plastic skin, doll face, dead eyes, wax figure, CGI, 3d render, oversmoothed, deformed, bad anatomy, extra limbs, fused fingers, watermark, text, logo, lowres, blurry, oversharpen, harsh HDR",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\thirst-20261204-211451\\T10-closeup-lips.png",
+    "lane":  "thirst-r34-local"
+}

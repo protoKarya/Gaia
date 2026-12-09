@@ -36,7 +36,7 @@ pub fn build_geodesic_json(ahead_hours: f64) -> String {
         ("hetzner-fsn", "Hetzner FSN1", 50.48, 12.37, "#c084fc"),
         ("vultr-nrt", "Vultr Tokyo", 35.68, 139.65, "#fb7185"),
         ("greenwich", "Greenwich 0°", 51.48, 0.00, "#60a5fa"),
-        ("alexandria", "Alexandria Eratosthenes", 31.20, 29.92, "#fde047"),
+        ("alexandria", "library.primals.eco ABOVE ancient Library", 31.2008, 29.9100, "#fde047"),
     ];
     let tri = [pins[0], pins[1], pins[2]];
     let mut legs_json = Vec::new();

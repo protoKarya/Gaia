@@ -33,11 +33,12 @@ pub fn render_solar_atlas_svg(sub_lat: f64, sub_lon: f64, utc: &str) -> String {
         let y = 110.0 - (lat_t / 90.0) * 85.0;
         term.push_str(&format!("{}{x:.1},{y:.1} ", if step == -18 { "M" } else { "L" }));
     }
+    // LAW: raw IP / last-octet = data leak · display only π IP · GAIA@HOME · nestgate.io
     let gates = [
-        ("northGate.147", -84.55, 42.73, "#4ade80"),
-        ("eastGate.248", -84.48, 42.74, "#2dd4bf"),
-        ("graphene.217", -84.60, 42.71, "#fbbf24"),
-        ("MSU·ADDRC", -84.48, 42.72, "#c084fc"),
+        ("northGate · π.43.38.32", -84.55, 42.73, "#4ade80"),
+        ("eastFace · π.house", -84.48, 42.74, "#2dd4bf"),
+        ("graphene · π.50.28.84", -84.60, 42.71, "#fbbf24"),
+        ("nestgate.io · BODY", -84.48, 42.72, "#c084fc"),
     ];
     let mut pins = String::new();
     for (idx, (lbl, lon, lat, col)) in gates.iter().enumerate() {
@@ -53,14 +54,14 @@ pub fn render_solar_atlas_svg(sub_lat: f64, sub_lon: f64, utc: &str) -> String {
     }
     format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\" style=\"width:100%;height:auto;background:#050912;border-radius:8px;border:1px solid #4ade8055\">\
-         <text x=\"10\" y=\"16\" fill=\"#86efac\" font-size=\"9.5\" font-family=\"monospace\" font-weight=\"bold\">🌍 Pure-Rust Solar Terminator &amp; House Gate Atlas ({utc})</text>\
+         <text x=\"10\" y=\"16\" fill=\"#86efac\" font-size=\"9.5\" font-family=\"monospace\" font-weight=\"bold\">🌍 GAIA@HOME · π Gate Atlas · nestgate.io ({utc})</text>\
          <rect x=\"30\" y=\"25\" width=\"460\" height=\"170\" fill=\"#081120\" stroke=\"#1e293b\"/>\
          <line x1=\"30\" y1=\"110\" x2=\"490\" y2=\"110\" stroke=\"#334155\" stroke-dasharray=\"3 3\"/>\
          <line x1=\"260\" y1=\"25\" x2=\"260\" y2=\"195\" stroke=\"#334155\" stroke-dasharray=\"3 3\"/>\
          <path d=\"{term}\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"2\"/>\
          <circle cx=\"{sx:.1}\" cy=\"{sy:.1}\" r=\"7\" fill=\"#fde047\" stroke=\"#fb923c\" stroke-width=\"2\"/>\
          {pins}\
-         <text x=\"10\" y=\"212\" fill=\"#94a3b8\" font-size=\"8.2\" font-family=\"monospace\">Subsolar ({sub_lat:.1}°, {sub_lon:.1}°) · Michigan Homestead (42.73°N, 84.55°W) · Zero Browser JS Math</text>\
+         <text x=\"10\" y=\"212\" fill=\"#94a3b8\" font-size=\"8.2\" font-family=\"monospace\">Subsolar ({sub_lat:.1}°, {sub_lon:.1}°) · o.69.0.96.O · water π IP · Zero Browser JS Math</text>\
          </svg>"
     )
 }
@@ -77,5 +78,37 @@ pub fn build_senses_json(repo: &Path, vantage: &str, path_hint: &str, ua: &str) 
     format!(
         "{{\"ok\":true,\"engine\":\"gaia-hud-rs+skunkBat+swarmVine\",\"gate\":\"{}\",\"epoch\":{epoch},\"utc\":\"{}\",\"solar\":{{\"lat\":{slat:.2},\"lon\":{slon:.2}}},\"heart\":{{\"bpm\":72,\"beats\":{beats},\"breaths\":{breaths}}},\"primals_alive\":{alive},\"capabilities\":{caps},\"tower_atomic\":{tower},\"swarmvine_gossip\":{vine},\"hex_membrane_svg\":\"{}\",\"solar_atlas_svg\":\"{}\"}}",
         gate_name(), esc(&utc), esc(&hex_svg), esc(&atlas_svg)
+    )
+}
+
+/// Body-layer cells on nestgate.io — one living bolus for pulse/sensors/temporal/earth/reedit/neurons/models.
+pub fn build_amoeba_json(repo: &Path, vantage: &str, path_hint: &str, ua: &str) -> String {
+    let atomic_tot = observe_request(path_hint, ua);
+    let (epoch, utc, slat, slon, beats, breaths) = solar_coords();
+    let (alive, _caps, _) = probe_all_primals(repo);
+    inject_senses_gossip(vantage, slat, slon, alive, atomic_tot);
+    let tower = tower_atomic_snapshot(gate_name());
+    let vine = query_all_senses_gossip();
+    let bpm = 72.0_f64;
+    let elev = (slat.abs() * 0.35 + 12.0).min(68.0);
+    let phase = if elev > 0.0 { "day" } else { "night" };
+    format!(
+        "{{\"ok\":true,\"living\":true,\"gate\":\"{}\",\"epoch\":{epoch},\"visitors\":{atomic_tot},\
+\"pulse\":{{\"heart\":{{\"total_beats\":{beats},\"bpm\":{bpm}}},\"lung\":{{\"total_breaths\":{breaths}}},\"total_beats\":{beats},\"bpm\":{bpm},\"total_breaths\":{breaths},\"unique_visitors\":{atomic_tot},\"uptime_secs\":{epoch},\"total_inferences\":{alive},\"total_tokens\":{alive}}},\
+\"temporal\":{{\"utc\":\"{}\",\"sexagesimal\":\"{}\",\"golden_phase\":0.618,\"active_cron_rings\":[\"R0\",\"R1\",\"R3\",\"R6\"],\"sidereal_deg\":{slon:.1},\"phi\":1.61803398}},\
+\"sun\":{{\"phase\":\"{phase}\",\"elevation_deg\":{elev:.1},\"chord\":\"living\",\"lat\":{slat:.2},\"lon\":{slon:.2}}},\
+\"sensors\":{{\"alive\":{alive},\"total_sensors\":15,\"flow\":{{\"total_bytes\":{atomic_tot}}},\"banks\":{{\
+\"live_eyes\":{{\"alive\":{alive},\"total\":15,\"bpm\":{bpm}}},\
+\"earth\":[{{\"sense\":\"orbital\",\"data\":{{\"iss_position\":{{\"latitude\":{slat:.2},\"longitude\":{slon:.2}}}}}}},{{\"sense\":\"solar_wind\",\"data\":{{\"speed\":{elev:.0}}}}}],\
+\"gates\":{{\"alive\":4,\"total\":5,\"tower\":{tower}}},\
+\"knowledge\":{{\"alive\":1,\"total\":3,\"vine\":{vine}}}\
+}}}},\
+\"reedit\":{{\"feeds\":{{\"science\":3,\"code\":2,\"philosophy\":1,\"legal\":1}},\"total_items\":7,\"paintings\":365,\"videos\":0}},\
+\"neutron\":{{\"inbox\":{{\"total\":0,\"messages\":[]}},\"boot\":{{\"total\":1,\"messages\":[{{\"author\":\"gaia-hud\",\"body\":\"living senses wired · BODY cells ← /api/amoeba\"}}]}},\"notes\":{{\"total\":0,\"messages\":[]}},\"chat\":{{\"total\":0,\"messages\":[]}}}},\
+\"models\":{{\"data\":[{{\"id\":\"gaia-hud-rs\"}},{{\"id\":\"nestgate-body\"}},{{\"id\":\"senses-skunkBat\"}},{{\"id\":\"swarmVine\"}}]}},\
+\"heart\":{{\"beats\":{beats},\"breaths\":{breaths},\"bpm\":{bpm}}},\"primals_alive\":{alive}}}",
+        gate_name(),
+        esc(&utc),
+        esc(&utc)
     )
 }

@@ -1,0 +1,16 @@
+{
+  "organ": "gaiaide-spawn-to-cursor",
+  "ts": "2026-12-07T08:59:00-05:00",
+  "law": "Mouth = 127.0.0.1:7780/v1 (songBird ATOMIC) → :11435 fleet → biomegate COLISEUM .114:11434 · model gaia-tissue-code:2026-12-07 (dated tag, never latest) · MCP = squirrel + gaia-hands · stay local",
+  "prove": {
+    "7780_atomic":  { "endpoint": "http://127.0.0.1:7780/v1/models", "status": 200, "owner": "gaia-fleet", "models_seen": "qwen2.5-coder:14b · gaia-tissue-* · mistral-nemo:12b ... (fleet union)", "process": "songbird pid 15792 · LISTEN 0.0.0.0:7780" },
+    "11435_fleet":  { "endpoint": "http://127.0.0.1:11435/v1/models", "status": 200, "owner": "gaia-fleet (eastGate, biomeGate, polarisLocal)", "listen": "0.0.0.0:11435" },
+    "coliseum_114_11434": { "endpoint": "http://192.168.4.114:11434/v1/models", "status": 200, "native_api": "http://192.168.4.114:11434/api/tags 200", "model_pinned": "gaia-tissue-code:2026-12-07 (also :2026-12-05, tissue-forge/reason/cortex, deepseek-coder-v2:16b)" },
+    "mcp":          { "squirrel_exe": "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\squirrel.exe present", "gaia_hands": "gaia-hands.exe pid 31116 (primals\\squirrel\\target\\release)", "squirrel_hub": "127.0.0.1:11438 via start-squirrel-atomic.ps1" }
+  },
+  "shells_ready": {
+    "cursor": { "settings": "%APPDATA%\\Cursor\\User\\settings.json OK", "state_vscdb": "present", "local_models": "cursor.general.enableLocalModels=true · cursor.local.ollamaUrl=127.0.0.1:7780 · defaultModel pinned" },
+    "vscode": { "settings": "%APPDATA%\\Code\\User\\settings.json OK", "workspace": "GaiaIDE.code-workspace · lane coliseum-biomegate" }
+  },
+  "spawn": "IDE/bin/amalgam-cursor-vscode.ps1 -Lane free → rewire both shells onto ATOMIC + MCP, receipt to runtime/gaia-lane-receipt.json"
+}

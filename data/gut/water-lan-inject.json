@@ -1,0 +1,13 @@
+﻿{
+    "wave":  "forge-water-scatter",
+    "organ":  "water-lan-inject",
+    "guide":  "data/local-ai/water-knob-guide.json",
+    "shots":  12,
+    "index":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\index.html",
+    "seed":  1782993137,
+    "ok":  true,
+    "law":  "scattershot teaches bars · pick with eyes · lock winners",
+    "tips":  "data/local-ai/water-chooser-tips.txt",
+    "dogfood":  true,
+    "scatter":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305"
+}

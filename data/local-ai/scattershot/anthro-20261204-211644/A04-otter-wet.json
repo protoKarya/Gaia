@@ -1,0 +1,18 @@
+﻿{
+    "id":  "A04-otter-wet",
+    "note":  "otter wet water preset",
+    "seed":  1782993137,
+    "preset":  "water",
+    "strength":  0.45,
+    "detail":  "photo-real",
+    "sampler":  "DPM++ 2M SDE",
+    "scheduler":  "Karras",
+    "steps":  30,
+    "cfg":  5,
+    "w":  768,
+    "h":  1024,
+    "seconds":  3.46,
+    "prompt":  "photorealistic anthro otter, wet brown fur, water droplets, steamy shower, towel low on hips, looking over shoulder, detailed whiskers and ottery snout, sensual adult furry, soft steam light, Rule34 anthro",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\anthro-20261204-211644\\A04-otter-wet.png",
+    "lane":  "anthro-r34-furry"
+}

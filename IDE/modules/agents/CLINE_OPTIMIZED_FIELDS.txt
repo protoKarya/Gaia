@@ -1,0 +1,22 @@
+Cline · optimized for local Gaia (desk) · 2026-12-07
+
+Applied under:  %USERPROFILE%\.cline\data\
+
+## MODEL CONFIGURATION (paste if UI still shows old)
+Supports Images:     ON
+Context Window Size: 65536          (was 128000 — too fat for local KV)
+Max Output Tokens:   8192           (was EMPTY — caused tool-call failures)
+Input/Output Price:  0 / 0
+Temperature:         0 (Act) · 0.2 (Plan)
+Reasoning Effort:    Low            (was Medium — burns tokens before tools)
+
+## Plan vs Act
+Use different models: ON
+  Plan → gaia-tissue-code:2026-12-07 @ http://127.0.0.1:11434/v1
+  Act  → qwen3.8:27b               @ http://127.0.0.1:11434/v1
+
+API Key: ollama
+Compact Prompt: ON
+After change: Start New Task (don't reuse the failed thread)
+
+Squirrel MCP = optional membrane senses. Not required for Cline tools.

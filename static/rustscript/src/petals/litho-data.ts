@@ -1,6 +1,6 @@
 /**
  * litho-data — LITHO DESK bands · primals · seats · gaze (rustScript).
- * Protein twin: static/js/redox/litho-data.js
+ * Protein twin: static/js/redox/emitted/litho-data.js
  */
 import { register } from '../amalgam-bus';
 

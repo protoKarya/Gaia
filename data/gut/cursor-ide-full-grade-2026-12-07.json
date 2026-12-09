@@ -1,0 +1,24 @@
+{
+    "organ":  "cursor-ide-full-grade",
+    "ts":  "2026-12-07T10:58:44.2129376-05:00",
+    "preferred":  "gaia-tissue-code:2026-12-07",
+    "act":  "qwen3.8:27b",
+    "ideGrade":  "FULL",
+    "ferry":  "REMOVED → https://ai.primals.eco/v1",
+    "pins":  {
+                 "membrane_lens_dogfood":  "gaia-tissue-code:2026-12-07",
+                 "cursor_settings":  "gaia-tissue-code:2026-12-07 · ideGrade FULL",
+                 "wire_db_hybrid":  "house=gaia-tissue-code:2026-12-07 · openai=127.0.0.1:7780/v1",
+                 "cline_act":  "qwen3.8:27b",
+                 "code_settings":  "same",
+                 "cline_plan":  "gaia-tissue-code:2026-12-07",
+                 "squirrel_toml":  "gaia-tissue-code:2026-12-07",
+                 "gaian_status_preferred":  "gaia-tissue-code:2026-12-07"
+             },
+    "verify":  [
+                   "Developer: Reload Window",
+                   "Restart MCP squirrel (so membrane_counts dogfood preferred flips)",
+                   "Cline Act = qwen3.8:27b · Plan = gaia-tissue-code:2026-12-07",
+                   "squirrel.membrane_counts → preferred 2026-12-07"
+               ]
+}

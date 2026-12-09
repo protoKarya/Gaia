@@ -1,4 +1,4 @@
-﻿# Install the full Gaia LOCAL VS Code extension set (PATH2 outer shell)
+# Install the full Gaia LOCAL VS Code extension set (PATH2 outer shell)
 param(
   [switch]$Optional,
   [switch]$ListOnly
@@ -58,7 +58,7 @@ if (Test-Path $settingsPath) {
   try { $o = Get-Content $settingsPath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $o = [pscustomobject]@{} }
 }
 $o | Add-Member -NotePropertyName 'opilot.host' -NotePropertyValue 'http://127.0.0.1:7780' -Force
-$o | Add-Member -NotePropertyName 'opilot.completionModel' -NotePropertyValue 'gaia-tissue-code:2026-12-05' -Force
+$o | Add-Member -NotePropertyName 'opilot.completionModel' -NotePropertyValue 'gaia-tissue-code:2026-12-07' -Force
 $o | Add-Member -NotePropertyName 'opilot.enableInlineCompletions' -NotePropertyValue $true -Force
 $o | Add-Member -NotePropertyName 'github.copilot.enable' -NotePropertyValue (@{ '*' = $true }) -Force
 $o | Add-Member -NotePropertyName 'chat.mcp.enabled' -NotePropertyValue $true -Force

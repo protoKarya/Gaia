@@ -1,0 +1,131 @@
+{
+  "organ": "benchScale.footprint-mobile-states",
+  "ts": "2026-12-07T17:28:01Z",
+  "base": "https://footprint.primals.eco/footprint",
+  "required_states": [
+    "index_200",
+    "index_links_mobile_css",
+    "css_text_css_not_html",
+    "js_text_javascript_not_html",
+    "leaflet_vendor_js_ok"
+  ],
+  "results": {
+    "iphone_safari": {
+      "ua": "iphone_safari",
+      "states": {
+        "index_200": true,
+        "index_links_mobile_css": true,
+        "css_text_css_not_html": true,
+        "js_text_javascript_not_html": true,
+        "leaflet_vendor_js_ok": true
+      },
+      "errors": [],
+      "index": {
+        "status": 200,
+        "ct": "text/html; charset=utf-8",
+        "cf": null
+      },
+      "css_links": [
+        "/footprint/css/app.css",
+        "/footprint/assets/index-CQQ23Eme.css"
+      ],
+      "js_links": [
+        "/footprint/assets/index-BXcpT_cv.js"
+      ],
+      "mobile_css_tries": [
+        {
+          "url": "https://footprint.primals.eco/footprint/css/app.css",
+          "status": 200,
+          "ct": "text/css",
+          "cf": null,
+          "html": false,
+          "len": 193
+        }
+      ],
+      "mobile_css": {
+        "url": "https://footprint.primals.eco/footprint/css/app.css",
+        "status": 200,
+        "ct": "text/css",
+        "cf": null,
+        "html": false,
+        "len": 193
+      },
+      "main_js": {
+        "url": "https://footprint.primals.eco/footprint/assets/index-BXcpT_cv.js",
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": null,
+        "html": false,
+        "len": 457844
+      },
+      "leaflet": {
+        "url": "https://footprint.primals.eco/footprint/assets/vendor-leaflet-Dn9YrUTg.js",
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": null,
+        "html": false,
+        "len": 427058
+      },
+      "pass": true
+    },
+    "iphone_chrome": {
+      "ua": "iphone_chrome",
+      "states": {
+        "index_200": true,
+        "index_links_mobile_css": true,
+        "css_text_css_not_html": true,
+        "js_text_javascript_not_html": true,
+        "leaflet_vendor_js_ok": true
+      },
+      "errors": [],
+      "index": {
+        "status": 200,
+        "ct": "text/html; charset=utf-8",
+        "cf": null
+      },
+      "css_links": [
+        "/footprint/css/app.css",
+        "/footprint/assets/index-CQQ23Eme.css"
+      ],
+      "js_links": [
+        "/footprint/assets/index-BXcpT_cv.js"
+      ],
+      "mobile_css_tries": [
+        {
+          "url": "https://footprint.primals.eco/footprint/css/app.css",
+          "status": 200,
+          "ct": "text/css",
+          "cf": null,
+          "html": false,
+          "len": 193
+        }
+      ],
+      "mobile_css": {
+        "url": "https://footprint.primals.eco/footprint/css/app.css",
+        "status": 200,
+        "ct": "text/css",
+        "cf": null,
+        "html": false,
+        "len": 193
+      },
+      "main_js": {
+        "url": "https://footprint.primals.eco/footprint/assets/index-BXcpT_cv.js",
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": null,
+        "html": false,
+        "len": 457844
+      },
+      "leaflet": {
+        "url": "https://footprint.primals.eco/footprint/assets/vendor-leaflet-Dn9YrUTg.js",
+        "status": 200,
+        "ct": "text/javascript",
+        "cf": null,
+        "html": false,
+        "len": 427058
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

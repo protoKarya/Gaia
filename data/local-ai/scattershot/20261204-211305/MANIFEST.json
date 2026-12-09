@@ -1,0 +1,895 @@
+﻿[
+    {
+        "id":  "01-baseline",
+        "note":  "plain Forge · no Gaia flavor",
+        "seed":  1782993137,
+        "sampler":  "Euler",
+        "scheduler":  "Simple",
+        "steps":  20,
+        "cfg":  7,
+        "width":  512,
+        "height":  640,
+        "preset":  "none",
+        "strength":  0,
+        "detail":  "balanced",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  1.05,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\01-baseline.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  411528125,
+                           "all_subseeds":  [
+                                                411528125
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "Euler",
+                           "cfg_scale":  7.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "none",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "balanced",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk",
+                                                           "Schedule type":  "Simple"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: Euler, Schedule type: Simple, CFG scale: 7.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: none, mode: txt2img, detail: balanced, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211306",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "02-ectoderm-065",
+        "note":  "YOUR current desk mix",
+        "seed":  1782993137,
+        "sampler":  "DDIM CFG++",
+        "scheduler":  "Align Your Steps",
+        "steps":  20,
+        "cfg":  7,
+        "width":  512,
+        "height":  640,
+        "preset":  "ectoderm",
+        "strength":  0.65,
+        "detail":  "painterly",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  0.94,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\02-ectoderm-065.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  492782168,
+                           "all_subseeds":  [
+                                                492782168
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DDIM CFG++",
+                           "cfg_scale":  7.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "ectoderm",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "painterly",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: DDIM CFG++, Schedule type: Align Your Steps, CFG scale: 7.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: ectoderm, mode: txt2img, detail: painterly, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211307",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "03-water-065",
+        "note":  "WATER preset caustics/tidal",
+        "seed":  1782993137,
+        "sampler":  "DDIM CFG++",
+        "scheduler":  "Align Your Steps",
+        "steps":  20,
+        "cfg":  7,
+        "width":  512,
+        "height":  640,
+        "preset":  "water",
+        "strength":  0.65,
+        "detail":  "painterly",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  0.88,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\03-water-065.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  234268235,
+                           "all_subseeds":  [
+                                                234268235
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DDIM CFG++",
+                           "cfg_scale":  7.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "water",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "painterly",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: DDIM CFG++, Schedule type: Align Your Steps, CFG scale: 7.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: water, mode: txt2img, detail: painterly, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211308",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "04-hearth-065",
+        "note":  "forge hearth ember",
+        "seed":  1782993137,
+        "sampler":  "DDIM CFG++",
+        "scheduler":  "Align Your Steps",
+        "steps":  20,
+        "cfg":  7,
+        "width":  512,
+        "height":  640,
+        "preset":  "forge-hearth",
+        "strength":  0.65,
+        "detail":  "painterly",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  0.87,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\04-hearth-065.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  3757613902,
+                           "all_subseeds":  [
+                                                3757613902
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DDIM CFG++",
+                           "cfg_scale":  7.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "forge-hearth",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "painterly",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: DDIM CFG++, Schedule type: Align Your Steps, CFG scale: 7.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: forge-hearth, mode: txt2img, detail: painterly, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211308",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "05-libre-08",
+        "note":  "libre + photo-real",
+        "seed":  1782993137,
+        "sampler":  "Euler a",
+        "scheduler":  "Simple",
+        "steps":  20,
+        "cfg":  6,
+        "width":  512,
+        "height":  640,
+        "preset":  "libre-raw",
+        "strength":  0.8,
+        "detail":  "photo-real",
+        "mode":  "libre-unrestricted",
+        "aspect":  "keep-ui",
+        "seconds":  0.95,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\05-libre-08.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  3677924260,
+                           "all_subseeds":  [
+                                                3677924260
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "Euler a",
+                           "cfg_scale":  6.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "libre-raw",
+                                                           "mode":  "libre-unrestricted",
+                                                           "detail":  "photo-real",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk",
+                                                           "Schedule type":  "Simple"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: Euler a, Schedule type: Simple, CFG scale: 6.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: libre-raw, mode: libre-unrestricted, detail: photo-real, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211309",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "06-hud-chrome",
+        "note":  "HUD chrome seasoning",
+        "seed":  1782993137,
+        "sampler":  "DPM++ 2M",
+        "scheduler":  "Karras",
+        "steps":  24,
+        "cfg":  7,
+        "width":  512,
+        "height":  640,
+        "preset":  "ectoderm",
+        "strength":  0.5,
+        "detail":  "hud-chrome",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  1.08,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\06-hud-chrome.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  3285757243,
+                           "all_subseeds":  [
+                                                3285757243
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DPM++ 2M",
+                           "cfg_scale":  7.0,
+                           "steps":  24,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "ectoderm",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "hud-chrome",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk",
+                                                           "Schedule type":  "Karras"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 24, Sampler: DPM++ 2M, Schedule type: Karras, CFG scale: 7.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: ectoderm, mode: txt2img, detail: hud-chrome, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211310",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "07-mythic",
+        "note":  "mythic portrait path",
+        "seed":  1782993137,
+        "sampler":  "DPM++ 2M SDE",
+        "scheduler":  "Karras",
+        "steps":  24,
+        "cfg":  8,
+        "width":  512,
+        "height":  640,
+        "preset":  "organism-portrait",
+        "strength":  0.55,
+        "detail":  "mythic-symbol",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  1.14,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\07-mythic.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  3046502810,
+                           "all_subseeds":  [
+                                                3046502810
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DPM++ 2M SDE",
+                           "cfg_scale":  8.0,
+                           "steps":  24,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "organism-portrait",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "mythic-symbol",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk",
+                                                           "Schedule type":  "Karras"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 24, Sampler: DPM++ 2M SDE, Schedule type: Karras, CFG scale: 8.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: organism-portrait, mode: txt2img, detail: mythic-symbol, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211311",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "08-cfg5-soft",
+        "note":  "softer CFG=5",
+        "seed":  1782993137,
+        "sampler":  "DDIM CFG++",
+        "scheduler":  "Align Your Steps",
+        "steps":  20,
+        "cfg":  5,
+        "width":  512,
+        "height":  640,
+        "preset":  "ectoderm",
+        "strength":  0.65,
+        "detail":  "painterly",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  0.91,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\08-cfg5-soft.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  3404768702,
+                           "all_subseeds":  [
+                                                3404768702
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DDIM CFG++",
+                           "cfg_scale":  5.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "ectoderm",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "painterly",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: DDIM CFG++, Schedule type: Align Your Steps, CFG scale: 5.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: ectoderm, mode: txt2img, detail: painterly, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211313",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "09-cfg9-hard",
+        "note":  "rigid CFG=9",
+        "seed":  1782993137,
+        "sampler":  "DDIM CFG++",
+        "scheduler":  "Align Your Steps",
+        "steps":  20,
+        "cfg":  9,
+        "width":  512,
+        "height":  640,
+        "preset":  "ectoderm",
+        "strength":  0.65,
+        "detail":  "painterly",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  2.7,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\09-cfg9-hard.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  495659465,
+                           "all_subseeds":  [
+                                                495659465
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DDIM CFG++",
+                           "cfg_scale":  9.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "ectoderm",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "painterly",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: DDIM CFG++, Schedule type: Align Your Steps, CFG scale: 9.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: ectoderm, mode: txt2img, detail: painterly, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211315",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "10-blend-low",
+        "note":  "blend 0.25 hint only",
+        "seed":  1782993137,
+        "sampler":  "DDIM CFG++",
+        "scheduler":  "Align Your Steps",
+        "steps":  20,
+        "cfg":  7,
+        "width":  512,
+        "height":  640,
+        "preset":  "ectoderm",
+        "strength":  0.25,
+        "detail":  "painterly",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  0.9,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\10-blend-low.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  3630369747,
+                           "all_subseeds":  [
+                                                3630369747
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DDIM CFG++",
+                           "cfg_scale":  7.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "ectoderm",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "painterly",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: DDIM CFG++, Schedule type: Align Your Steps, CFG scale: 7.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: ectoderm, mode: txt2img, detail: painterly, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211316",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "11-blend-full",
+        "note":  "blend 1.0 full preset",
+        "seed":  1782993137,
+        "sampler":  "DDIM CFG++",
+        "scheduler":  "Align Your Steps",
+        "steps":  20,
+        "cfg":  7,
+        "width":  512,
+        "height":  640,
+        "preset":  "ectoderm",
+        "strength":  1,
+        "detail":  "painterly",
+        "mode":  "txt2img",
+        "aspect":  "keep-ui",
+        "seconds":  0.86,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\11-blend-full.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  1030237145,
+                           "all_subseeds":  [
+                                                1030237145
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  512,
+                           "height":  640,
+                           "sampler_name":  "DDIM CFG++",
+                           "cfg_scale":  7.0,
+                           "steps":  20,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "ectoderm",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "painterly",
+                                                           "aspect_suggest":  "keep-ui",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 20, Sampler: DDIM CFG++, Schedule type: Align Your Steps, CFG scale: 7.0, Seed: 1782993137, Size: 512x640, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: ectoderm, mode: txt2img, detail: painterly, aspect_suggest: keep-ui, paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211317",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    },
+    {
+        "id":  "12-tall-hires",
+        "note":  "tall 9:16 water photo",
+        "seed":  1782993137,
+        "sampler":  "Euler",
+        "scheduler":  "Simple",
+        "steps":  22,
+        "cfg":  7,
+        "width":  896,
+        "height":  1152,
+        "preset":  "water",
+        "strength":  0.45,
+        "detail":  "photo-real",
+        "mode":  "txt2img",
+        "aspect":  "9:16",
+        "seconds":  3.47,
+        "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\20261204-211305\\12-tall-hires.png",
+        "forge_info":  {
+                           "prompt":  "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.",
+                           "all_prompts":  [
+                                               "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur."
+                                           ],
+                           "negative_prompt":  "blurry, low quality, watermark, text, deformed, bad anatomy",
+                           "all_negative_prompts":  [
+                                                        "blurry, low quality, watermark, text, deformed, bad anatomy"
+                                                    ],
+                           "seed":  1782993137,
+                           "all_seeds":  [
+                                             1782993137
+                                         ],
+                           "subseed":  929237726,
+                           "all_subseeds":  [
+                                                929237726
+                                            ],
+                           "subseed_strength":  0,
+                           "width":  896,
+                           "height":  1152,
+                           "sampler_name":  "Euler",
+                           "cfg_scale":  7.0,
+                           "steps":  22,
+                           "batch_size":  1,
+                           "restore_faces":  false,
+                           "face_restoration_model":  null,
+                           "sd_model_name":  "realisticVisionV51_v51VAE",
+                           "sd_model_hash":  "d68f16f125",
+                           "sd_vae_name":  null,
+                           "sd_vae_hash":  null,
+                           "seed_resize_from_w":  -1,
+                           "seed_resize_from_h":  -1,
+                           "denoising_strength":  null,
+                           "extra_generation_params":  {
+                                                           "gaia_helper":  true,
+                                                           "tissue":  "gaia-tissue-forge:latest",
+                                                           "preset":  "water",
+                                                           "mode":  "txt2img",
+                                                           "detail":  "photo-real",
+                                                           "aspect_suggest":  "9:16",
+                                                           "paintings":  "inputs/gaia-paintings",
+                                                           "seed_lock":  true,
+                                                           "law":  "LOCAL freedom · provider rules do not bind desk",
+                                                           "Schedule type":  "Simple"
+                                                       },
+                           "index_of_first_image":  0,
+                           "infotexts":  [
+                                             "Hyper-realistic, cinematic, high-action. A sleek, futuristic being, the Eardancer, performs an acrobatic, dynamic dance across the sharp, jagged surface of a chaotic, exploding star. Intense cosmic particle effects, bright lens flares, streaks of high-speed energy. Vibrant reds, electric blues, oranges. Cyberpunk aesthetic, dramatic motion blur.\nNegative prompt: blurry, low quality, watermark, text, deformed, bad anatomy\nSteps: 22, Sampler: Euler, Schedule type: Simple, CFG scale: 7.0, Seed: 1782993137, Size: 896x1152, Model hash: d68f16f125, Model: realisticVisionV51_v51VAE, gaia_helper: True, tissue: \"gaia-tissue-forge:latest\", preset: water, mode: txt2img, detail: photo-real, aspect_suggest: \"9:16\", paintings: inputs/gaia-paintings, seed_lock: True, law: LOCAL freedom · provider rules do not bind desk, Version: f2.0.1v1.10.1-previous-224-g90019688"
+                                         ],
+                           "styles":  [
+
+                                      ],
+                           "job_timestamp":  "20261204211318",
+                           "clip_skip":  1,
+                           "is_using_inpainting_conditioning":  false,
+                           "version":  "f2.0.1v1.10.1-previous-224-g90019688"
+                       }
+    }
+]

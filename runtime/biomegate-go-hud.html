@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>→ HUD</title>
+<meta http-equiv="refresh" content="0;url=http://192.168.4.114:8096/boot-face/"/>
+<script>
+// Prefer live HUD if polaris/east serves it on LAN; else stay on heart boot face assets.
+const candidates = [
+  'http://192.168.4.114:8096/static/js/gaia-orrery.js',
+];
+// Local senses via heart-hosted static until gaia-hud lands on heart:
+location.replace('http://192.168.4.114:8096/gardens/proto/footPrint/');
+</script>
+</head><body style="background:#050302;color:#c9a84c;font-family:monospace;padding:2rem">
+opening HUD / FootPrint from biomeGate heart…
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "organ": "cathedral",
+  "law": "NUCLEUS primals = bricks · sporePrint/web/philosophy = foundation · public summits = mortar/glue · credit when live",
+  "stamp": "2026-12-06",
+  "layers": {
+    "foundation": {
+      "what": "sporePrint · coGen · hypothesis · web mouths · philosophy",
+      "homes": [
+        "https://sporeprint.primals.eco/",
+        "https://cogen.primals.eco/",
+        "https://hypothesis.primals.eco/",
+        "https://protokarya.github.io/sporePrint/"
+      ],
+      "coGen46": "whitePaper/coGen/TRUST_IS_COOPERATIVE_GENERATION.md"
+    },
+    "bricks": {
+      "what": "Rust primals of the NUCLEUS — do not birth more to re-climb public summits",
+      "nucleus": [
+        "beardog", "songbird", "skunkbat", "swarmvine", "rhizocrypt", "loamspine",
+        "sweetgrass", "bingocube", "squirrel", "coralreef", "barracuda", "nestgate",
+        "petaltongue", "toadstool", "biomeos"
+      ],
+      "faces": ["gaia-hud", "LARVAL", "dromedary"]
+    },
+    "mortar": {
+      "what": "Outer public work — glue between bricks",
+      "protocol": "wateringHole/protocols/MORTAR_COOPERATIVE_INGEST.md",
+      "summits": [
+        {
+          "who": "blisspixel/numinous",
+          "glue": "PLAY rooms",
+          "binds": ["petaltongue", "gaia-hud", "nestgate"],
+          "credit_when": "https://nestgate.io/play live"
+        },
+        {
+          "who": "dhh → 37signals/Rails",
+          "glue": "monolith · Kamal/ONCE convention",
+          "binds": ["LARVAL", "dromedary", "Willis"],
+          "credit_when": "LARVAL/docs name lineage"
+        },
+        {
+          "who": "jesseduffield",
+          "glue": "lazygit · lazydocker · horcrux · ai-battlegrounds (GUT ENGINE colosseum)",
+          "binds": ["ops desk", "cascade", "rhizocrypt", "hippodrome", "gaia-hud local arena"],
+          "credit_when": "ops runbook + nestgate/local arena footer"
+        }
+      ]
+    }
+  },
+  "mouths": ["https://primals.eco/", "https://primal.eco/", "https://nestgate.io/"],
+  "cut": "more living face or more new binary — binary wins → cut"
+}

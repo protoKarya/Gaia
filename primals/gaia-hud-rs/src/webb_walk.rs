@@ -32,7 +32,7 @@ fn hub(atlas: &str) -> String {
 <body class='sn-pane'><aside class='sn-left'><a href='/senses'>HUD</a><a href='/me'>me</a><a href='/hire'>hire</a></aside>\
 <header class='sn-top'><div class='sn-brand'><strong>🕸 esotericWebb</strong></div><span class='sn-pill'>gaia_homestead · worn paths</span></header>\
 <main class='sn-wrap'><section class='phi-card'><h1>Walk the remaining mesh</h1><p>Crushed HTML trails become webb rooms. Living rust doors, never restored fossils.</p>\
-<div class='phi-hire'>{doors}</div></section></main><script src='/static/js/redox/tube-feet.js?v=1'></script></body></html>"
+<div class='phi-hire'>{doors}</div></section></main><script src='/static/js/redox/emitted/tube-feet.js?v=1'></script></body></html>"
     )
 }
 
@@ -42,7 +42,11 @@ pub fn render(repo: &Path, path: &str) -> Option<String> {
         return None;
     }
     let atlas = std::fs::read_to_string(repo.join("data/organs/webb-worn.json")).ok()?;
-    if matches!(slug, "walk" | "webb" | "esotericwebb" | "esoteric-webb") {
+    // Full-site prove-trio self walker (AI + human) — supersedes worn-only hub for these faces.
+    if crate::self_walk::is_face(slug) {
+        return Some(crate::self_walk::page());
+    }
+    if matches!(slug, "walk-worn" | "webb-worn" | "worn") {
         return Some(hub(&atlas));
     }
     if matches!(slug, "browse" | "sovereign-browse" | "sovereignbrowse" | "membrane-browser") {
@@ -53,7 +57,7 @@ pub fn render(repo: &Path, path: &str) -> Option<String> {
 <nav class='sn-links'><a href='/senses'>HUD</a><a href='/api/browse'>mirrors</a><a href='/browse/compare'>compare pods</a><a href='/as/footprint.primal.eco/'>footPrint</a>\
 <a href='https://hud.primals.eco/browse'>WAN ↗</a></nav></div><span class='sn-pill'>membrane browser · not Blink day-one</span></header>\
 <main class='sn-wrap'><div id='sn-sovereign-browse'></div></main>\
-<script src='/static/js/redox/sovereign-browse.js?v=2'></script></body></html>".into(),
+<script src='/static/js/redox/emitted/sovereign-browse.js?v=2'></script></body></html>".into(),
         );
     }
     if matches!(slug, "browse/compare" | "compare" | "pods" | "render-pods") {
@@ -71,7 +75,7 @@ pub fn render(repo: &Path, path: &str) -> Option<String> {
 <li>Mozilla pod: open same URL in Firefox</li></ol>\
 <p>Handoff: <code>wateringHole/handoffs/SOVEREIGN_RENDER_PODS_CHROMIUM_MOZILLA_2026-12-03.md</code></p>\
 <div id='sn-sovereign-browse'></div></article></main>\
-<script src='/static/js/redox/sovereign-browse.js?v=2'></script></body></html>".into(),
+<script src='/static/js/redox/emitted/sovereign-browse.js?v=2'></script></body></html>".into(),
         );
     }
     let live = field(&atlas, slug, "live");
@@ -89,7 +93,7 @@ pub fn render(repo: &Path, path: &str) -> Option<String> {
 <p>Room <b>{r}</b> · {l}</p>\
 <div class='phi-hire'><a class='grx-vbtn active' href='{h}'>Walk living door</a>\
 <a class='grx-vbtn' href='/me'>artisan ME</a><a class='grx-vbtn' href='/senses#yellowstone'>Yellowstone</a>\
-<a class='grx-vbtn' href='/encounter?from=/{s}'>catch &amp; release</a></div></section></main><script src='/static/js/redox/tube-feet.js?v=1'></script></body></html>",
+<a class='grx-vbtn' href='/encounter?from=/{s}'>catch &amp; release</a></div></section></main><script src='/static/js/redox/emitted/tube-feet.js?v=1'></script></body></html>",
         s = esc(slug), l = esc(if label.is_empty() { slug } else { label }), r = esc(if room.is_empty() { "worn_mesh" } else { room }), h = esc(live)
     ))
 }

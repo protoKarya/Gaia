@@ -1,0 +1,49 @@
+{
+  "safari": {
+    "https://footprint.primals.eco/footprint/?m=20261207": {
+      "status": 200,
+      "ct": "text/html",
+      "cf": "DYNAMIC",
+      "cache": null,
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta name=\"footprint-api\" content=\"ht"
+    },
+    "https://footprint.primals.eco/footprint/css/app.mobile-20261207.css": {
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "cf": "MISS",
+      "cache": "max-age=14400",
+      "html": true,
+      "head": "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0;url=/footprint/\"><a href=\"/"
+    },
+    "https://footprint.primals.eco/footprint/assets/index-B3xQqc6L.js?m=20261207": {
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "cf": "MISS",
+      "cache": "max-age=14400",
+      "html": true,
+      "head": "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0;url=/footprint/\"><a href=\"/"
+    }
+  },
+  "chrome": {
+    "https://footprint.primals.eco/footprint/?m=20261207": {
+      "status": 200,
+      "ct": "text/html",
+      "cf": "DYNAMIC",
+      "cache": null,
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta name=\"footprint-api\" content=\"ht"
+    },
+    "https://footprint.primals.eco/footprint/css/app.mobile-20261207.css": {
+      "error": "<urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    },
+    "https://footprint.primals.eco/footprint/assets/index-B3xQqc6L.js?m=20261207": {
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "cf": "MISS",
+      "cache": "max-age=14400",
+      "html": true,
+      "head": "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0;url=/footprint/\"><a href=\"/"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "organ": "parent-ack-tower-ab",
+  "ts": "2026-12-05T11:42:00-05:00",
+  "path": "Cursor→loca.lt→songBird:7780→fleet:11435→biomeGate",
+  "tip": "https://silly-grapes-move.loca.lt/v1",
+  "drawbridge": "http://127.0.0.1:7780/v1",
+  "fleet": "http://127.0.0.1:11435",
+  "ai_primals_eco": "dromedary→7780",
+  "prove": ["drawbridge_models_200", "nw_models_59", "fleet_4_59"],
+  "ball": "Kevin_Reload_Override",
+  "hold": "FootPrint_mesh_JSON"
+}

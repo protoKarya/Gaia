@@ -1,0 +1,21 @@
+{
+  "organ": "footprint-willis-reinject",
+  "ts": "2026-12-07T16:30:21Z",
+  "sha": "4ed4e54",
+  "exit": 1,
+  "wan_probes": {
+    "https://footprint.primals.eco/footprint/": {
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "https://footprint.primals.eco/footprint/css/app.css": {
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "https://footprint.primals.eco/footprint/.sporegarden-sha": {
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "https://footprint.primals.eco/footprint/assets/index-B3xQqc6L.js": {
+      "error": "HTTP Error 403: Forbidden"
+    }
+  },
+  "law": "biomegate owns \u00b7 Willis mirrors \u00b7 eastGate artifact"
+}

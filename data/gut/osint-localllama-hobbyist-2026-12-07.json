@@ -1,0 +1,27 @@
+{
+  "ts": "2026-12-07T07:49:32-05:00",
+  "cline_rank": [
+    "qwen3.8:27b",
+    "laguna-xs:2.1",
+    "qwen3.6:35b",
+    "devstral-small-2",
+    "gpt-oss:20b",
+    "qwen3-coder-next",
+    "qwen3:8b"
+  ],
+  "vram_24gb_king": "qwen3.8:27b",
+  "vram_32gb_5090": [
+    "qwen3.8:27b",
+    "laguna-xs:2.1",
+    "devstral-small-2",
+    "ornith-1.5:35b",
+    "qwen2.5-coder:32b"
+  ],
+  "vram_24gb_3090_biomegate": [
+    "qwen3.8:27b",
+    "devstral-small-2",
+    "gpt-oss:20b",
+    "qwen2.5-coder:14b"
+  ],
+  "pipeline": "local dogfood \u2192 inject winners biomegate \u2192 dedup"
+}

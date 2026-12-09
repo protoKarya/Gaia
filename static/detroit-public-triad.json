@@ -1,40 +1,66 @@
 {
-  "ts": "2026-12-02T21:30:00Z",
+  "ts": "2026-12-04T20:30:00Z",
   "type": "DETROIT-PUBLIC-TRIAD",
-  "law": "detroit is public-record SEO landing · publicRecord is evidence organ · defendDetroit is defense org · supporting ≤3 hops from detroit · sibling to kevin outer triad",
+  "law": "Gaia WIDE BODY = detroit+publicRecord readable surface · TAIL = tuebor+paths+clutch · SKIN=HUD · BODY=nestgate · sibling to kevin outer triad · ≤3 hops",
   "seo_door": "https://detroit.primals.eco/",
+  "surface_walk": "https://hud.primals.eco/senses#detroit",
   "triad": {
     "detroit": {
       "href": "https://detroit.primals.eco/",
-      "role": "SEO door · Cash for Kids 2 live face",
+      "role": "SEO door · Cash for Kids 2 · wide body",
       "hop": 0
     },
     "publicRecord": {
       "href": "https://github.com/defendDetroit/publicRecord",
       "clone": "https://git.primals.eco/publicRecord/detroit",
-      "role": "evidence library · clone/verify",
+      "role": "evidence library · readable surface · clone/verify",
       "hop": 1
     },
     "defendDetroit": {
       "href": "https://github.com/defendDetroit",
-      "role": "defense org umbrella",
+      "role": "defense org umbrella · tuebor buckler",
       "hop": 1
     }
   },
+  "body_tail": {
+    "wide_body": [
+      "https://detroit.primals.eco/",
+      "https://detroit.primals.eco/analysis/under-threat/",
+      "https://detroit.primals.eco/analysis/the-enterprise/",
+      "https://detroit.primals.eco/network/",
+      "https://detroit.primals.eco/evidence/",
+      "https://detroit.primals.eco/timeline/",
+      "https://github.com/defendDetroit/publicRecord"
+    ],
+    "tail": [
+      "https://tuebor.primals.eco/",
+      "https://detroit.primals.eco/path/parents/",
+      "https://detroit.primals.eco/path/voters/",
+      "https://detroit.primals.eco/path/journalists/",
+      "https://detroit.primals.eco/path/attorneys/",
+      "https://clutch.primals.eco/"
+    ],
+    "spine": [
+      "https://nestgate.io/",
+      "https://hud.primals.eco/senses#detroit"
+    ]
+  },
   "hops": {
-    "0": ["https://detroit.primals.eco/", "#record", "#defend", "#threat", "#clone"],
+    "0": ["https://detroit.primals.eco/", "#record", "#defend", "#threat", "#clone", "#walk"],
     "1": [
       "https://github.com/defendDetroit/publicRecord",
       "https://github.com/defendDetroit",
       "https://tuebor.primals.eco/",
       "https://clutch.primals.eco/",
-      "https://gorilla.primals.eco/"
+      "https://gorilla.primals.eco/",
+      "https://hud.primals.eco/senses#detroit"
     ],
     "2": [
       "https://detroit.primals.eco/analysis/under-threat/",
       "https://detroit.primals.eco/analysis/the-enterprise/",
       "https://github.com/defendDetroit/cash4kids",
-      "https://github.com/defendDetroit/blackbook"
+      "https://github.com/defendDetroit/blackbook",
+      "https://detroit.primals.eco/path/parents/"
     ],
     "3": [
       "https://tuebor.primals.eco/investigate/",
@@ -48,7 +74,10 @@
     "detroit": "https://detroit.primals.eco/",
     "publicRecord": "https://github.com/defendDetroit/publicRecord",
     "defendDetroit": "https://github.com/defendDetroit",
+    "tuebor": "https://tuebor.primals.eco/",
+    "surface_walk": "https://hud.primals.eco/senses#detroit",
     "llms": "https://detroit.primals.eco/llms.txt",
-    "kevin_sibling": "https://kevin.primals.eco/"
+    "kevin_sibling": "https://kevin.primals.eco/",
+    "nestgate": "https://nestgate.io/"
   }
 }

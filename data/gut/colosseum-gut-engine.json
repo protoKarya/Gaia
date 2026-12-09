@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "organ": "colosseum",
+  "law": "GUT ENGINE · LAN trains · local browser mirrors WAN mesh offline · stabilize · radiate UP via LARVAL/Willis/CF · each VPS = archetype injector",
+  "stamp": "2026-12-06",
+  "mortar": {
+    "who": "jesseduffield/ai-battlegrounds",
+    "why": "Actual spatial arena — agents explore/fight/cooperate/deceive under iron constraints",
+    "license": "check repo (island)",
+    "island": "ingested/jesseduffield/ai-battlegrounds"
+  },
+  "bricks": {
+    "hippodrome": "primals/biomeOS/.../handlers/hippodrome.rs — verdict / checkable tasks / MoE chain",
+    "model_arena": "whitePaper/scripts/model-arena.py — sovereign ELO gauntlet on LAN GPUs",
+    "papers": ["sporePrint/content/science/97_the_taste_of_blood.md", "sporePrint/content/science/115_the_arena_taxonomy.md", "sporePrint/content/science/129_the_arena.md"],
+    "observatory": "sporePrint/content/observatory/live-arena.md",
+    "gut_mouth": "nestgate.io THROUGH · water / play strands"
+  },
+  "phases": {
+    "1_local": {
+      "goal": "True offline — full WAN mesh mirrored into LAN browser",
+      "surfaces": ["hud.gaia / localhost gaia-hud", "biomeGate tissues", "northGate GPUs", "Hippodrome IPC", "ai-battlegrounds vite local"],
+      "not": "no Willis required"
+    },
+    "2_stabilize": {
+      "goal": "Same arena rules offline and on-mouth",
+      "tests": ["hippodrome tasks", "ELO gauntlet", "battlegrounds level replay"]
+    },
+    "3_wan_up": {
+      "goal": "Mirror UP through LARVAL + dromedary + CF",
+      "mouths": ["nestgate.io", "hud.primals.eco", "primals.eco"],
+      "willis": "each face = archetype generator injecting competitors into live arena"
+    }
+  },
+  "archetypes": {
+    "golgiSydney": "pending injector role",
+    "golgiHetzner": "pending",
+    "golgiVultrAtl": "pending",
+    "golgiVultr": "pending",
+    "note": "WAN-up only — LAN owns training GPUs"
+  },
+  "credit_when_live": "arena footer + NOTICE · jesseduffield/ai-battlegrounds + Gaia hippodrome"
+}

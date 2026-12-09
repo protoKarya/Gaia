@@ -46,9 +46,9 @@ pub fn json() -> String {
 {\"id\":\"benchScale\",\"how\":\"lab CI\"},{\"id\":\"agentReagents\",\"how\":\"mise CD\"},{\"id\":\"rustChip\",\"how\":\"Akida · silicon\"}\
 ]";
     const ZK: &str = "[\
-{\"id\":\"p79\",\"href\":\"https://sporeprint.primals.eco/science/79_zk_np_solved/\",\"what\":\"ZK-SNARK · the membrane is the proof · come and see\"},\
-{\"id\":\"p96\",\"href\":\"https://sporeprint.primals.eco/science/96_shant_is_the_zk/\",\"what\":\"SHAN'T is the ZK · receptors that decline to fire\"},\
-{\"id\":\"p61\",\"href\":\"https://sporeprint.primals.eco/science/61_membrane_shares_all_zk_gaia/\",\"what\":\"membrane shares all · zkProof · Gaia is the boundary\"},\
+{\"id\":\"p79\",\"href\":\"https://hud.primals.eco/sporeprint/science/79_zk_np_solved/\",\"what\":\"ZK-SNARK · the membrane is the proof · come and see\"},\
+{\"id\":\"p96\",\"href\":\"https://hud.primals.eco/sporeprint/science/96_shant_is_the_zk/\",\"what\":\"SHAN'T is the ZK · receptors that decline to fire\"},\
+{\"id\":\"p61\",\"href\":\"https://hud.primals.eco/sporeprint/science/61_membrane_shares_all_zk_gaia/\",\"what\":\"membrane shares all · zkProof · Gaia is the boundary\"},\
 {\"id\":\"bay\",\"href\":\"https://kevin.primals.eco/#bay\",\"what\":\"live bay · mitoBeacon ZK holding thesis + kantheosis\"}\
 ]";
     format!(

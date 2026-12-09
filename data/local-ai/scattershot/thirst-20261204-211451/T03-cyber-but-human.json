@@ -1,0 +1,19 @@
+﻿{
+    "id":  "T03-cyber-but-human",
+    "note":  "cyber aesthetic but HUMAN skin · valley escape",
+    "seed":  1782993137,
+    "preset":  "libre-raw",
+    "strength":  0.35,
+    "detail":  "photo-real",
+    "sampler":  "DDIM CFG++",
+    "scheduler":  "Align Your Steps",
+    "steps":  26,
+    "cfg":  6,
+    "w":  768,
+    "h":  1024,
+    "seconds":  2.71,
+    "prompt":  "photorealistic, human model wearing sleek black cyberwear with orange LED accents, real skin texture not plastic, sharp human eyes, slight smile, neon bedroom, lens flare restrained, cinematic thirst, fashion editorial, Eardancer persona but fully human",
+    "negative":  "uncanny valley, plastic skin, doll face, dead eyes, wax figure, CGI, 3d render, oversmoothed, deformed, bad anatomy, extra limbs, fused fingers, watermark, text, logo, lowres, blurry, oversharpen, harsh HDR",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\thirst-20261204-211451\\T03-cyber-but-human.png",
+    "lane":  "thirst-r34-local"
+}

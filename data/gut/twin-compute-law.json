@@ -1,0 +1,37 @@
+{
+  "ts": "2026-12-07T08:23:28-05:00",
+  "law": "northGate flagship \u2194 biomegate Threadripper mirror; use RAM/CPU and GDDR/GPU; Akida later on heart",
+  "northGate": {
+    "role": "flagship forge",
+    "cpu": "9950X3D",
+    "ram": "DDR5",
+    "gpu": "RTX 5090 32GB"
+  },
+  "biomegate": {
+    "role": "heart mirror / WAN AI provider",
+    "cpu": "Threadripper TRX40",
+    "gpu_now": "RTX 3090 24GB",
+    "growth": [
+      "double slotted RAM",
+      "add/upgrade GPU",
+      "Akida transplant from eastGate"
+    ]
+  },
+  "split": {
+    "cpu_ram": [
+      "embed",
+      "rerank",
+      "many small residents",
+      "orchestration"
+    ],
+    "gpu_gddr": [
+      "long-ctx coding",
+      "vision",
+      "diffusion"
+    ],
+    "akida": [
+      "spiking sense",
+      "edge events"
+    ]
+  }
+}

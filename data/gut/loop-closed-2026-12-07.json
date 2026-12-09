@@ -1,0 +1,16 @@
+{
+  "stamp": "2026-12-07T15:35:00Z",
+  "loop": "local -> Willis(/opt/Gaia-genome) -> GitHub -> Forgejo(.248) -> eastGate absorb + biomegate absorb",
+  "tip": "4664e6c41",
+  "branch": "northgate/redox-living-mesh-2026-11-29",
+  "github": "protoKarya/Gaia",
+  "nodes": {
+    "local_northGate": "pushed",
+    "willis": "genome clone + overlay",
+    "forgejo_eastgate": "branch pushed 4664e6c41",
+    "eastGate_/opt/Gaia": "path-checkout tip files",
+    "biomegate_/opt/Gaia": "genome clone + overlay HEART_LAW_OK"
+  },
+  "public_mouth": "https://ai.primals.eco/v1/models",
+  "closed": true
+}

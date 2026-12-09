@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "organ": "r34-anthro-lane",
+  "law": "Rule34 on this desk = anthropomorphic furries / anthro / protogen / sergal / etc · adult · LOCAL libre",
+  "not": ["human-only thirst was the previous lane", "minors / cub / loli banned in negatives"],
+  "prompt_keys": [
+    "anthropomorphic / anthro / furry",
+    "species head + humanoid body",
+    "fur texture, muzzle, whiskers, paws, digitigrade",
+    "explicit: Rule34 anthro + adult",
+    "negative: human only, cub, child, bad muzzle/paws"
+  ],
+  "model_note": "realisticVision leans human — anthro may hybridize; if too human, push species words + 'not human face' or later swap to furry checkpoint",
+  "dogfood": true
+}

@@ -1,0 +1,18 @@
+﻿{
+    "id":  "A10-muzzle-close",
+    "note":  "extreme muzzle closeup · fur detail",
+    "seed":  1782993137,
+    "preset":  "none",
+    "strength":  0,
+    "detail":  "sharp-faces",
+    "sampler":  "DPM++ 2M",
+    "scheduler":  "Karras",
+    "steps":  30,
+    "cfg":  4.5,
+    "w":  1024,
+    "h":  1024,
+    "seconds":  4.6,
+    "prompt":  "extreme close-up photorealistic anthro fox muzzle, wet nose, whiskers, fur pores, catchlights in animal eyes, soft tongue tip, thirsty expression, 100mm macro, detailed fur strands, adult furry beauty shot, not human face",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\anthro-20261204-211644\\A10-muzzle-close.png",
+    "lane":  "anthro-r34-furry"
+}

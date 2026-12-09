@@ -1,0 +1,16 @@
+{
+  "id": "biomegate-mise-en-place",
+  "stamp": "2026-12-05",
+  "wateringHole": "wateringHole/handoffs/BIOMEGATE_MISE_EN_PLACE_2026-12-05.md",
+  "script": "scripts/gaian/livespore_mise_en_place.ps1",
+  "stage": "runtime/livespore-stage/",
+  "ready_for_create_livespore": false,
+  "flash_authorized": false,
+  "board": {
+    "genome_graphs_scripts": true,
+    "core_musl_elf": false,
+    "elf_scraps": ["loamspine", "skunkbat"],
+    "docker_start_requested": true,
+    "genome_http_api": "html-spa-not-binaries"
+  }
+}

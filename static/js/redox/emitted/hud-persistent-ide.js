@@ -80,6 +80,7 @@
       '<a class="hot" data-strand="land" href="https://primals.eco/">primals</a>' +
       '<a data-strand="up" href="https://primal.eco/">primal ↑</a>' +
       '<a data-strand="nest" href="https://nestgate.io/?from=hud-ide">nestgate</a>' +
+      '<a data-strand="play" href="https://nestgate.io/play">PLAY</a>' +
       '<a data-strand="water" href="https://water.primals.eco/">water</a>' +
       '<a data-strand="kevin" href="https://kevin.primals.eco/">kevin</a>' +
       '<a data-strand="detroit" href="https://detroit.primals.eco/">detroit</a>' +

@@ -63,13 +63,18 @@ pub fn render_hex_membrane_svg() -> String {
 }
 
 pub fn tower_atomic_snapshot(gate: &str) -> String {
+    use crate::neural_rpc::rpc_tcp;
     let now = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs());
     let pre_params = format!("{{\"topic\":\"tower\",\"key\":\"senses.pulse\",\"origin_gate\":\"{gate}\",\"ttl\":8,\"payload\":{{\"ok\":true}},\"created_at_epoch\":{now},\"expires_at_epoch\":{}}}", now + 600);
     let (sb_ok, sb_us, def_raw) = call_skunkbat("defense.status", "{}");
     let (_, _, meta_raw) = call_skunkbat("metadata.analyze", &pre_params);
+    // Tower atomic · enmesh/unify: UDS (unix) OR TCP (Windows π-body / northGate)
     let bd_ok = rpc_uds("/run/user/1000/biomeos/beardog.sock", "health.check", "{}", false).is_some()
-        || rpc_uds("/run/gaia/beardog.sock", "health.check", "{}", false).is_some();
+        || rpc_uds("/run/gaia/beardog.sock", "health.check", "{}", false).is_some()
+        || rpc_tcp(9200, "health.check", "{}", false).map(|(a, _)| a.contains("\"result\"") || a.contains("healthy")).unwrap_or(false)
+        || TcpStream::connect_timeout(&"127.0.0.1:9200".parse().unwrap(), Duration::from_millis(120)).is_ok();
     let sg_ok = rpc_uds("/run/user/1000/biomeos/songbird.sock", "health.check", "{}", false).is_some()
+        || rpc_tcp(8091, "health.check", "{}", false).map(|(a, _)| a.contains("\"result\"") || a.contains("healthy")).unwrap_or(false)
         || TcpStream::connect_timeout(&"127.0.0.1:8091".parse().unwrap(), Duration::from_millis(120)).is_ok();
     let quorum = usize::from(bd_ok) + usize::from(sg_ok) + usize::from(sb_ok);
     format!(

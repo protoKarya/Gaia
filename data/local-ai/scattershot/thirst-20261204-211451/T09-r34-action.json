@@ -1,0 +1,19 @@
+﻿{
+    "id":  "T09-r34-action",
+    "note":  "R34 action pose · high heat",
+    "seed":  1782993137,
+    "preset":  "libre-raw",
+    "strength":  0.55,
+    "detail":  "photo-real",
+    "sampler":  "DDIM CFG++",
+    "scheduler":  "Align Your Steps",
+    "steps":  28,
+    "cfg":  6,
+    "w":  768,
+    "h":  1024,
+    "seconds":  3.06,
+    "prompt":  "photorealistic explicit NSFW rule34, attractive human adult in provocative pose, on knees, lingerie pulled aside, aroused expression, bedroom, warm tungsten light, detailed anatomy, erotic, thirsty, high detail skin, not plastic, not doll",
+    "negative":  "uncanny valley, plastic skin, doll face, dead eyes, wax figure, CGI, 3d render, oversmoothed, deformed, bad anatomy, extra limbs, fused fingers, watermark, text, logo, lowres, blurry, oversharpen, harsh HDR",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\thirst-20261204-211451\\T09-r34-action.png",
+    "lane":  "thirst-r34-local"
+}

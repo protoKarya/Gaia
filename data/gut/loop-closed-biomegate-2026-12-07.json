@@ -1,0 +1,9 @@
+{
+  "stamp": "2026-12-07T15:35:00Z",
+  "node": "biomegate",
+  "tip": "4664e6c41",
+  "genome": "/opt/Gaia-genome",
+  "overlay": "AI law + gut + shim + local-ai into /opt/Gaia",
+  "coliseum": "http://127.0.0.1:11434",
+  "ok": true
+}

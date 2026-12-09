@@ -1,6 +1,6 @@
 /**
  * io-bus — One HUD, many I/O (touch · scan · accel · mouse · key).
- * Wave 5 body / STEEL. Protein twin: static/js/redox/io-bus.js
+ * Wave 5 body / STEEL. Protein twin: static/js/redox/emitted/io-bus.js
  */
 import { register } from '../amalgam-bus';
 

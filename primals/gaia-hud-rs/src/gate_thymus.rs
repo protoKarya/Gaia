@@ -45,6 +45,11 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         let payload = if method == "POST" { crate::mail_prism::post(repo, body) } else { crate::mail_prism::get(repo) };
         return Some((JSON, payload));
     }
+    // REEDIT POST must beat living HTML — same early lane as neutron/pony/mail
+    if matches!(path, "/api/reedit" | "/api/discuss" | "/reedit.json") {
+        let payload = if method == "POST" { crate::reedit::post(repo, body) } else { crate::reedit::json(repo) };
+        return Some((JSON, payload));
+    }
     if matches!(path, "/api/bench" | "/api/stack" | "/api/reagents") {
         return Some((JSON, crate::stack_bench::handle(method, body)));
     }
@@ -66,8 +71,9 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
     match path {
         "/healthz" | "/ready" | "/status" => Some((JSON, "{\"ok\":true,\"gate\":\"gaia-hud\",\"stack\":\"biomeOS\"}".into())),
         "/pulse" | "/api/pulse" | "/clock" | "/cron" | "/rings" | "/temporal" => Some((JSON, pulse())),
-        "/api/gpu" | "/api/thermal" | "/gpu.json" => Some((JSON, crate::gpu_thermal::envelope())),
+        "/api/gpu" | "/api/thermal" | "/gpu.json" => Some((JSON, crate::gpu_thermal::envelope_for_api())),
         "/api/fossils/py" | "/api/py-fossils" => Some((JSON, crate::py_fossils::list(repo))),
+        "/api/fossils/js" | "/api/js-fossils" | "/api/js-crush" => Some((JSON, std::fs::read_to_string(repo.join("data/organs/js-redox-crush.json")).unwrap_or_else(|_| "{\"ok\":true,\"organ\":\"js-redox-crush\",\"n\":0}".into()))),
         "/api/redox" | "/api/redox-hunt" | "/api/hunt" | "/redox.json" => Some((JSON, crate::redox_hunt::json(repo))),
         "/api/pi-ports" | "/api/pi/ports" | "/api/ports/pi" | "/pi-ports.json" => Some((JSON, crate::pi_ports::json())),
         "/api/pi-pulse" | "/api/pulse/pi" | "/pi-pulse.json" => Some((JSON, crate::pi_pulse::json(repo))),
@@ -83,6 +89,7 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         "/api/cortex" | "/api/pi-cortex" | "/cortex.json" => Some((JSON, crate::pi_cortex::json())),
         "/api/fossils/pi" | "/api/pi-fossils" => Some((JSON, std::fs::read_to_string(repo.join("data/organs/pi-fossils-eaten.json")).unwrap_or_else(|_| "{\"ok\":true,\"eaten\":true,\"n\":0}".into()))),
         "/api/webb" | "/api/walk" => Some((JSON, crate::webb_walk::json(repo, path.trim_start_matches('/')))),
+        "/api/self-walk" | "/api/selfwalk" | "/api/walker" | "/self-walk.json" | "/webb.json" => Some((JSON, crate::self_walk::json())),
         "/api/wateringhole" | "/api/watering-hole" => Some((JSON, crate::watering_hole::build_watering_hole_json(repo))),
         "/api/water" | "/water.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/water-lan-inject.json")).unwrap_or_else(|_| std::fs::read_to_string(repo.join("static/cf-water-down.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"water\"}".into())))),
         "/api/tissue" | "/tissue.json" | "/api/ollama" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/tissue-live.json")).unwrap_or_else(|_| std::fs::read_to_string(repo.join("data/body/ollama-fleet.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"tissue\"}".into())))),
@@ -115,11 +122,22 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         "/robots.txt" => Some(("text/plain; charset=utf-8", ROBOTS.into())),
         "/heart" | "/home" | "/cascade" | "/barriers" | "/golgi" | "/thymus" => Some((JSON, organ(repo, path))),
         "/api/hpc" | "/api/hardware" | "/hardware.json" => Some((JSON, crate::kevin_hpc::json())),
+        "/api/rooms" | "/api/play" | "/api/numinous" | "/rooms.json" => Some((JSON, crate::numinous_play::json(repo))),
+        "/api/cathedral" | "/cathedral.json" | "/api/mortar" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/cathedral-mortar.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"cathedral\"}".into()))),
+        "/api/colosseum" | "/api/arena" | "/api/gut-engine" | "/colosseum.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/colosseum-gut-engine.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"colosseum\"}".into()))),
         "/api/nest" | "/api/composite" | "/nest.json" => Some((JSON, crate::nest_unify::json())),
         "/api/book" | "/api/address-book" | "/book.json" | "/api/relay" | "/relay.json" => Some((JSON, crate::desk_book::json())),
-        "/api/reedit" | "/api/discuss" | "/reedit.json" => Some((JSON, if method == "POST" { crate::reedit::post(repo, body) } else { crate::reedit::json(repo) })),
+        // /api/reedit handled above early-return (POST+GET)
         "/api/bill" | "/api/faces" | "/bill.json" => Some((JSON, crate::kevin_bill::json())),
         "/api/detroit" | "/api/publicrecord" | "/api/tuebor" | "/api/surface-walk" | "/detroit.json" => Some((JSON, crate::detroit_bill::json())),
+        "/api/experiments" | "/api/labs" | "/experiments.json" | "/live-labs.json" => Some((JSON, crate::experiment_lab::catalog(repo))),
+        "/api/experiments/runs" | "/api/experiment-runs" | "/experiment-runs.json" => Some((JSON, if method == "POST" {
+            crate::experiment_lab::post_run(repo, body)
+        } else {
+            let lim = query.split('&').find_map(|p| p.strip_prefix("limit=")).and_then(|s| s.parse().ok()).unwrap_or(100usize);
+            let lab = query.split('&').find_map(|p| p.strip_prefix("lab=")).map(|s| s.to_string()).unwrap_or_default();
+            crate::experiment_lab::list_runs(repo, lim, &lab)
+        })),
         "/api/primals" | "/api/nucleus" | "/primals.json" => Some((JSON, crate::neural_rpc::primals_roster(repo))),
         "/api/university" | "/api/gaiau" | "/api/forehead" | "/university.json" => Some((JSON, crate::gaia_university::json(repo))),
         "/api/willis" | "/api/willis-circle" | "/willis.json" => Some((JSON, crate::willis_circle::json(repo, ""))),

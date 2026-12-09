@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "organ": "pi-fossils-eaten",
+  "law": "FULL NUCLEUS · eat .pi → Rust primals · dogfood",
+  "eaten": true,
+  "n": 21,
+  "items": [
+    {"id": "pi_ports.pi", "status": "redoxed", "api": "/api/pi-ports"},
+    {"id": "_pulse.pi", "status": "redoxed", "api": "/api/pi-pulse"},
+    {"id": "_body.pi", "status": "redoxed", "api": "/api/pi-body"},
+    {"id": "_routes.pi", "status": "redoxed", "api": "/api/pi-routes"},
+    {"id": "organ_data.pi", "status": "redoxed", "api": "/api/organ-data"},
+    {"id": "_sun.pi", "status": "redoxed", "api": "/api/sun"},
+    {"id": "_temporal.pi", "status": "redoxed", "api": "/api/temporal"},
+    {"id": "_veil.pi", "status": "redoxed", "api": "/api/veil"},
+    {"id": "_anderson.pi", "status": "redoxed", "api": "/api/pi-anderson"},
+    {"id": "_gate_get.pi", "status": "redoxed", "api": "/api/gate-get"},
+    {"id": "neutrino_smtp.pi", "status": "redoxed", "api": "/api/neutrino-smtp"},
+    {"id": "_compiler.pi", "status": "redoxed", "api": "/api/compiler"},
+    {"id": "cortex.pi", "status": "redoxed", "api": "/api/cortex"},
+    {"id": "_neural_hud.pi", "status": "redoxed", "api": "/api/neural"},
+    {"id": "webpi.pi", "status": "redoxed", "api": "/api/webpi", "to": "host_faces"},
+    {"id": "ollama-fleet-proxy.py", "status": "redoxed", "api": "/api/fleet"},
+    {"id": "hairpin-server.py", "status": "eaten"},
+    {"id": "paramiko-fossils", "status": "quarantine"},
+    {"id": "gaia_gate.pi", "status": "partial", "to": "gate_thymus + gate_get"},
+    {"id": "python-http-5926", "status": "retired"}
+  ],
+  "queued": ["gaia_gate remaining organs", "fleet chat proxy optional PY :11435"],
+  "depend": "gaia-hud-rs · membrane-nucleus@* · FULL NUCLEUS",
+  "wave": "redox-again",
+  "dogfood": true
+}

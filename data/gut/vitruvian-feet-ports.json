@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "organ": "vitruvian-feet-ports",
+  "ts": "2026-12-05T12:08:00-05:00",
+  "law": "Vitruvian body feet = port pair · left/right · not floating ferries",
+  "feet": {
+    "left": {
+      "port": 7780,
+      "shorthand": "77",
+      "service": "songBird drawbridge",
+      "role": "LEFT FOOT · Tower ATOMIC AI mouth",
+      "url": "http://127.0.0.1:7780/v1",
+      "behind": ["fleet:11435", "biomeGate:11434"]
+    },
+    "right": {
+      "port": 80,
+      "shorthand": "80",
+      "service": "dromedary HTTP",
+      "role": "RIGHT FOOT · public Trefoil / named faces",
+      "url": "http://127.0.0.1:80",
+      "note": "TLS twin :443 · ai.primals.eco should land here → proxy left foot :7780 for /v1"
+    }
+  },
+  "map": "left AI · right web · body stands on both",
+  "ferry_not_foot": "loca.lt is not a foot — temporary Override ferry only"
+}

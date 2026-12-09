@@ -1,0 +1,14 @@
+﻿WATER chooser tips · same seed scattershot · pick with your eyes
+
+- Same seed = fair A/B; change one family of knobs per look.
+- 01-baseline first (preset none, blend 0) = pure Forge voice.
+- Blend 0.25 = hint · 0.65 = house mix (your ectoderm shot) · 1.0 = preset takes over.
+- Presets: water=caustics/tidal glass · ectoderm=membrane lace · hearth=ember workshop · libre=raw freedom · i2v=sharp keyframe.
+- Detail: painterly soft brush · photo-real pores · hud-chrome UI glow · mythic=symbol weight · sharp-faces=eyes.
+- CFG 5 soft/dreamy · 7 balanced · 9+ rigid (watch burnt highlights).
+- Sampler: DDIM CFG++ crisp control · Euler a playful · DPM++ 2M smooth finish · Euler classic fast.
+- Schedule: Simple default · Align Your Steps fewer wasted steps · Karras punchier contrast.
+- Steps ~20 for SD1.5; raise only if muddy, not by habit.
+- Size: 512x640 learn-fast · 896x1152 tall portrait · set Width/Height for real pixels (aspect dropdown is prompt words).
+- Keep Tissue Expand OFF while learning bars; turn ON once for a polish pass with tissue-forge or tissue-gut.
+- Merge negative ON · leave seed meta ON · then lock the winner knobs as desk defaults.

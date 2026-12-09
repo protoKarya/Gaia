@@ -1,0 +1,11 @@
+﻿{
+    "law":  "GaiaIDE → ATOMIC :7780 → fleet → COLISEUM · squirrel/gaia MCP = rust primals",
+    "organ":  "nucleus-atomic",
+    "model":  "gaia-tissue-code:2026-12-07",
+    "ts":  "2026-12-07T07:21:32.9759701-05:00",
+    "fleet":  "http://127.0.0.1:11435",
+    "atomic":  "http://127.0.0.1:7780/v1",
+    "ok":  true,
+    "squirrel":  "tcp:127.0.0.1:11438",
+    "heart":  "http://192.168.4.114:11434"
+}

@@ -1,0 +1,36 @@
+{
+  "updated": "2026-12-03T12:39:38.455500+00:00",
+  "hearts": [
+    {
+      "gate": "northGate",
+      "ip": "192.168.4.147",
+      "kind": "Polaris git-absorb",
+      "footprint": "team-tri"
+    },
+    {
+      "gate": "biomeGate",
+      "ips": [
+        "192.168.4.114",
+        "192.168.4.113"
+      ],
+      "kind": "compute/inference HEART",
+      "rustdesk": "1744569415",
+      "footprint": "team-tri"
+    }
+  ],
+  "golgi": {
+    "gate": "sporeGate",
+    "ip": "192.168.4.3",
+    "note": "local golgi \u2014 VPS dead",
+    "footprint": "team-tri"
+  },
+  "pull": "organism radiates; hearts+golgi absorb",
+  "footprint_gis": {
+    "mission": "local FootPrint team triangulation \u2014 spore + biome + north",
+    "manifest": "/data/footprint-osint-manifest.json",
+    "team": "/data/footprint-team-tri.json",
+    "reality": "/data/reality/",
+    "notes": "protists/footPrint/NOTES_FOR_NORTHGATE_GIS.md",
+    "every": "2m absorb; ack \u2192 footprint-team-ack.json"
+  }
+}

@@ -37,7 +37,9 @@ pub fn record_drop(veil: &str, hdr_kind: &str, host: &str, path: &str, ua: &str,
         format!("π.{:08x}", (h & 0xffff_ffff) as u32)
     } else if veil.starts_with("192.168.") || veil == "127.0.0.1" { String::from("π.house") }
     else { veil.replacen("pi.", "π.", 1) };
-    let drop = RainDrop { seq, ts_ms: now_ms(), veil: v, kind: classify_kind(hdr_kind, ua, path), host: host.to_string(), path: path.to_string(), loc: loc.to_ascii_uppercase(), tier, thymic };
+    let mut kind = classify_kind(hdr_kind, ua, path);
+    if host.starts_with("relay.") || host.starts_with("beacon.") { kind = "commensal"; }
+    let drop = RainDrop { seq, ts_ms: now_ms(), veil: v, kind, host: host.to_string(), path: path.to_string(), loc: loc.to_ascii_uppercase(), tier, thymic };
     if drop.kind == "human" && drop.loc != "LAN" { crate::campfire_travel::remember(&drop); }
     if let Ok(mut q) = ring().lock() { if q.len() >= 180 { q.pop_front(); } q.push_back(drop); }
 }
@@ -65,7 +67,7 @@ pub fn build_rain_json(since_seq: u64) -> String {
         if !d.host.is_empty() { *hosts.entry(d.host.clone()).or_insert(0) += 1; }
         *locs.entry(if d.loc.is_empty() { "WAN".into() } else { d.loc.clone() }).or_insert(0) += 1;
         match d.kind {
-            "human" => { c_hum += 1; e.1 += 1; v_hum.insert(d.veil.clone()); }
+            "human" | "commensal" => { c_hum += 1; e.1 += 1; v_hum.insert(d.veil.clone()); }
             "agent" => { c_agt += 1; v_agt.insert(d.veil.clone()); }
             "crawler" => { c_crw += 1; v_crw.insert(d.veil.clone()); }
             _ => { c_hse += 1; }
@@ -78,4 +80,12 @@ pub fn build_rain_json(since_seq: u64) -> String {
         .map(|d| format!("{{\"seq\":{},\"age_ms\":{},\"veil\":\"{}\",\"kind\":\"{}\",\"who\":\"{}\",\"where\":\"{}\",\"why\":\"{}\",\"host\":\"{}\",\"path\":\"{}\",\"tier\":{},\"thymic\":{:.3}}}", d.seq, now.saturating_sub(d.ts_ms), esc(&d.veil), d.kind, d.kind, esc(&d.loc), esc(&d.path), esc(&d.host), esc(&d.path), d.tier, d.thymic)).collect();
     let head = SEQ.load(Ordering::Relaxed);
     format!("{{\"ok\":true,\"sense\":\"thymus\",\"seq_head\":{head},\"buffer_size\":{},\"drops_last_60s\":{last_60s},\"who\":{{\"human\":{c_hum},\"agent\":{c_agt},\"crawler\":{c_crw},\"house\":{c_hse}}},\"counts\":{{\"human\":{c_hum},\"agent\":{c_agt},\"crawler\":{c_crw},\"house\":{c_hse}}},\"where\":[{}],\"why\":[{}],\"unique_veils\":{{\"total\":{},\"human\":{},\"agent\":{},\"crawler\":{}}},\"top_paths\":[{}],\"top_hosts\":[{}],\"drops\":[{}]}}", snaps.len(), tally(locs, 8), top_p.join(","), v_all.len(), v_hum.len(), v_agt.len(), v_crw.len(), top_p.join(","), tally(hosts, 6), recent.join(","))
+}
+
+pub fn membrane_json() -> String {
+    let snaps = snapshot();
+    let now = now_ms();
+    let rps = snaps.iter().filter(|d| now.saturating_sub(d.ts_ms) <= 60_000).count();
+    let humans: HashSet<_> = snaps.iter().filter(|d| d.kind == "human").map(|d| d.veil.as_str()).collect();
+    format!("{{\"ok\":true,\"live\":true,\"membrane\":{{\"wave\":\"willis\",\"tempo\":15}},\"humans\":{{\"genuine\":{}}},\"fleet\":{{\"total_requests\":{},\"rps\":{rps}}}}}", humans.len(), snaps.len())
 }

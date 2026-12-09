@@ -1,0 +1,13 @@
+{
+  "gate": "biomegate",
+  "ip": "192.168.4.114",
+  "login": "biomegate",
+  "mouth": "http://192.168.4.114:8096/footprint/",
+  "sha": "4ed4e54",
+  "bind": "0.0.0.0:8096",
+  "ufw": "8096/tcp ALLOW Anywhere + 11434/tcp ALLOW Anywhere",
+  "ollama": "0.0.0.0:11434 OLLAMA_ORIGINS=*",
+  "role": "FootPrint GIS / WAN backend owner",
+  "redox": "2026-12-07 open LAN any for WAN backend",
+  "unit": "biomegate-footprint-static.service enabled active"
+}

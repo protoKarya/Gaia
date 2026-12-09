@@ -1,0 +1,32 @@
+{
+  "organ": "biomegate-full-redox",
+  "ts": "2026-12-07T16:35:00Z",
+  "sha": "4ed4e54",
+  "ssh_user": "biomegate",
+  "ip": "192.168.4.114",
+  "law": "biomegate owns FootPrint · 0.0.0.0 open LAN · WAN backend via Willis",
+  "unit": "biomegate-footprint-static.service enabled active",
+  "bind": {
+    "8096": "0.0.0.0",
+    "11434": "*",
+    "8095": "0.0.0.0"
+  },
+  "ufw": [
+    "8096/tcp ALLOW Anywhere",
+    "11434/tcp ALLOW Anywhere",
+    "3002/tcp ALLOW Anywhere",
+    "8095/tcp ALLOW Anywhere"
+  ],
+  "ollama": {
+    "OLLAMA_HOST": "0.0.0.0:11434",
+    "OLLAMA_ORIGINS": "*"
+  },
+  "probes_desk": {
+    "http://192.168.4.114:8096/footprint/": 200,
+    "http://192.168.4.114:8096/footprint/.sporegarden-sha": "4ed4e54",
+    "http://192.168.4.114:8096/footprint/css/app.css": "200 text/css",
+    "http://192.168.4.114:8096/footprint/assets/index-B3xQqc6L.js": 200,
+    "http://192.168.4.114:11434/api/tags": 200
+  },
+  "fix": "sudo -S ate unit heredoc → wrote /tmp then cp; mouth restored"
+}

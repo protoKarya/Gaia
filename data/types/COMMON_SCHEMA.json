@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://primals.eco/schemas/common-living.json",
+  "title": "Gaia common living schemas",
+  "description": "Normalize HTML/JSON/API readability. DNA=Rust builds these; RNA=TS consumes with rustscript Result/Brand.",
+  "definitions": {
+    "FaceHost": {
+      "type": "string",
+      "enum": [
+        "hud.primals.eco",
+        "nestgate.io",
+        "primals.eco",
+        "primal.eco",
+        "kevin.primals.eco",
+        "water.primals.eco",
+        "detroit.primals.eco",
+        "sporeprint.primals.eco",
+        "protokarya.github.io"
+      ]
+    },
+    "OrganId": {
+      "type": "string",
+      "enum": ["skin", "head", "brain", "heart", "guts", "metabolism", "muscle", "ground", "body", "desk"]
+    },
+    "StackLaw": {
+      "type": "string",
+      "const": "github>hud-skin>nest-body~primals"
+    },
+    "Heart": {
+      "type": "object",
+      "required": ["beats", "bpm"],
+      "properties": {
+        "beats": { "type": "number" },
+        "breaths": { "type": "number" },
+        "bpm": { "type": "number" },
+        "total_beats": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "Temporal": {
+      "type": "object",
+      "required": ["utc"],
+      "properties": {
+        "utc": { "type": "string" },
+        "sexagesimal": { "type": "string" },
+        "golden_phase": { "type": "number" },
+        "active_cron_rings": { "type": "array", "items": { "type": "string" } },
+        "sidereal_deg": { "type": "number" },
+        "phi": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "SensorBanks": {
+      "type": "object",
+      "properties": {
+        "alive": { "type": "number" },
+        "total_sensors": { "type": "number" },
+        "flow": { "type": "object" },
+        "banks": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "Amoeba": {
+      "type": "object",
+      "required": ["ok", "living", "pulse", "temporal", "sensors"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "living": { "type": "boolean" },
+        "gate": { "type": "string" },
+        "epoch": { "type": "number" },
+        "visitors": { "type": "number" },
+        "pulse": { "type": "object" },
+        "temporal": { "$ref": "#/definitions/Temporal" },
+        "sun": { "type": "object" },
+        "sensors": { "$ref": "#/definitions/SensorBanks" },
+        "reedit": { "type": "object" },
+        "neutron": { "type": "object" },
+        "models": { "type": "object" },
+        "heart": { "$ref": "#/definitions/Heart" },
+        "primals_alive": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "Senses": {
+      "type": "object",
+      "required": ["ok", "utc", "heart"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "engine": { "type": "string" },
+        "gate": { "type": "string" },
+        "epoch": { "type": "number" },
+        "utc": { "type": "string" },
+        "solar": { "type": "object" },
+        "heart": { "$ref": "#/definitions/Heart" },
+        "primals_alive": { "type": "number" },
+        "capabilities": {},
+        "tower_atomic": {},
+        "swarmvine_gossip": {}
+      },
+      "additionalProperties": true
+    },
+    "HtmlFaceMeta": {
+      "type": "object",
+      "description": "Common data-* attributes on living HTML faces",
+      "properties": {
+        "data-stack": { "$ref": "#/definitions/StackLaw" },
+        "data-organ": { "$ref": "#/definitions/OrganId" },
+        "data-organ-skin": { "const": "hud" },
+        "data-organ-body": { "const": "nestgate" },
+        "data-face": { "type": "string" },
+        "data-strand": { "enum": ["gut", "brain", "body"] },
+        "data-tf-dive": { "enum": ["nest", "up"] },
+        "data-living": { "enum": ["0", "1"] }
+      }
+    }
+  }
+}

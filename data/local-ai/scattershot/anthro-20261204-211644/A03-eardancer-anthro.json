@@ -1,0 +1,18 @@
+﻿{
+    "id":  "A03-eardancer-anthro",
+    "note":  "Eardancer as anthro · cyber fur",
+    "seed":  1782993137,
+    "preset":  "libre-raw",
+    "strength":  0.4,
+    "detail":  "photo-real",
+    "sampler":  "DDIM CFG++",
+    "scheduler":  "Align Your Steps",
+    "steps":  26,
+    "cfg":  6,
+    "w":  768,
+    "h":  1024,
+    "seconds":  2.82,
+    "prompt":  "photorealistic anthropomorphic Eardancer, sleek feline-canine hybrid anthro, black fur with orange neon circuit markings, humanoid body animal head, dancing pose, cyberpunk stage, detailed fur not plastic, thirsty performance, adult, sharp muzzle, expressive eyes",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\anthro-20261204-211644\\A03-eardancer-anthro.png",
+    "lane":  "anthro-r34-furry"
+}

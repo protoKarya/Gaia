@@ -1,0 +1,126 @@
+{
+  "id": "gaia-pi-body-origin",
+  "law": "ALL localhost / 127.0.0.1 / sphere IPs → GAIA@HOME = o.69.0.96.O · sockets ride π LAN · identity is organism",
+  "family_id": "gaia-pi",
+  "organism_ip": "o.69.0.96.O",
+  "organism_glyph": "o . 6 9 . 0 . 9 6 . O",
+  "localhost_for_all": "o.69.0.96.O",
+  "athome": {
+    "name": "GAIA@HOME",
+    "operator": "@",
+    "ip": "o.69.0.96.O",
+    "law": "the @ overlays the blue circle — EVERY sphere IP + localhost collapses here",
+    "collapse": "http://192.168.4.248:8080/?at=home",
+    "body_hud": "http://192.168.4.147:8080/static/dual-ide.htm?klein=up&at=home"
+  },
+  "pi": {
+    "veil": "3.14~~~~~~~",
+    "digits": "314159265358979323846264338327950288419716939937510",
+    "house": "π.house",
+    "body": "π.43.38.32",
+    "brain": "π.82.9.74",
+    "desk": "π.69.39.93"
+  },
+  "body": {
+    "role": "northGate · polaris · heart · gaia-pi nucleus",
+    "gate": "northGate",
+    "ip": "192.168.4.147",
+    "pi": "π.43.38.32",
+    "http": "http://192.168.4.147:8080",
+    "https": "https://192.168.4.147:8443",
+    "hud": "http://192.168.4.147:8080/static/dual-ide.htm",
+    "nestgate": "http://192.168.4.147:8080/static/nestgate.html"
+  },
+  "brain": {
+    "role": "eastGate · thymus · null body",
+    "gate": "eastGate",
+    "ip": "192.168.4.244",
+    "pi": "π.82.9.74",
+    "http": "http://192.168.4.244:8080",
+    "https": "http://192.168.4.244:8443"
+  },
+  "desk": {
+    "role": "blueGate · Cursor IDE · Sovereign API :3141",
+    "gate": "blueGate",
+    "ip": "192.168.4.100",
+    "pi": "π.69.39.93"
+  },
+  "footprint": {
+    "role": "FootPrint TRUE LOCAL",
+    "ip": "192.168.4.248",
+    "url": "http://192.168.4.248:3002/",
+    "embed": "http://192.168.4.248:3002/?eye=center&pane=1&suppressGuide=1&trueLocal=1&agent=1&embed=1",
+    "athome": "http://192.168.4.248:8080/?at=home",
+    "api_home": "http://192.168.4.248:3002/api/projects/southgate-samantha"
+  },
+  "piLan": {
+    "self_ip": "o.69.0.96.O",
+    "self_gate": "GAIA@HOME",
+    "organism_ip": "o.69.0.96.O",
+    "northGate": "192.168.4.147",
+    "eastGate": "192.168.4.248",
+    "brain": "192.168.4.244",
+    "blueGate": "192.168.4.100",
+    "grapheneGate": "192.168.9.217",
+    "grapheneLan": "192.168.4.249",
+    "pi_gate_port": 4197,
+    "gate_port": 8443
+  },
+  "spheres": {
+    "organism": { "id": "GAIA@HOME", "ip": "o.69.0.96.O", "pi": "3.14~~~~~~~", "role": "localhost for ALL" },
+    "northGate": { "ip": "192.168.4.147", "pi": "π.43.38.32", "role": "BODY · polaris" },
+    "eastGate": { "ip": "192.168.4.244", "pi": "π.82.9.74", "role": "brain · gut" },
+    "eastFace": { "ip": "192.168.4.248", "pi": "π.house", "role": "FootPrint · athome collapse" },
+    "blueGate": { "ip": "192.168.4.100", "pi": "π.69.39.93", "role": "desk · Cursor" },
+    "sporeGate": { "ip": "192.168.4.3", "pi": "π.86.20.89", "role": "DNS · heart-pull" },
+    "grapheneGate": { "ip": "192.168.4.104", "pi": "π.50.28.84", "role": "AMOEBA phone" },
+    "grapheneAlt": { "ip": "192.168.9.217", "pi": "π.50.28.84", "role": "AMOEBA alt net" },
+    "graftGate": { "ip": "192.168.4.107", "pi": "π.10.58.20", "role": "Mac Mini" },
+    "southGate": { "ip": "192.168.4.148", "pi": "π.62.86.20", "role": "NUC" },
+    "ironGate": { "ip": "192.168.4.237", "pi": "π.89.79.32", "role": "NUC" },
+    "router": { "ip": "192.168.4.1", "pi": "π.house", "role": "gateway" },
+    "mikrotik": { "ip": "192.168.4.2", "pi": "π.house", "role": "L2 backbone" },
+    "jetstream": { "ip": "192.168.4.111", "pi": "π.house", "role": "House 2 switch" },
+    "router_sec": { "ip": "192.168.4.250", "pi": "π.house", "role": "secondary" },
+    "vizio": { "ip": "192.168.4.169", "pi": "π.house", "role": "Basement cast" },
+    "fire_tv": { "ip": "192.168.4.197", "pi": "π.house", "role": "Fire TV Cube" },
+    "iphone": { "ip": "192.168.4.160", "pi": "π.house", "role": "phone" },
+    "printer": { "ip": "192.168.4.110", "pi": "π.house", "role": "EPSON" },
+    "wan": { "ip": "162.226.225.148", "pi": "π.wan", "role": "superposition shell" },
+    "loopback": { "ip": "127.0.0.1", "pi": "π.null", "role": "EVOLVE → o.69.0.96.O", "evolves_to": "o.69.0.96.O" },
+    "localhost": { "ip": "localhost", "pi": "π.null", "role": "EVOLVE → o.69.0.96.O", "evolves_to": "o.69.0.96.O" }
+  },
+  "pi_gates": {
+    "northGate": "π.43.38.32",
+    "eastGate": "π.82.9.74",
+    "blueGate": "π.69.39.93",
+    "sporeGate": "π.86.20.89",
+    "grapheneGate": "π.50.28.84",
+    "graftGate": "π.10.58.20",
+    "southGate": "π.62.86.20",
+    "ironGate": "π.89.79.32"
+  },
+  "wan": {
+    "public": "162.226.225.148",
+    "hud": "https://hud.primals.eco",
+    "role": "superposition until @ collapses to GAIA@HOME"
+  },
+  "faces": {
+    "in": "https://nestgate.io",
+    "out": ["https://primals.eco", "https://primal.eco", "https://hud.primals.eco"]
+  },
+  "evolved_from": ["127.0.0.1", "localhost", "::1"],
+  "search_wider": [
+    "o.69.0.96.O",
+    "π.43.38.32",
+    "π.69.39.93",
+    "π.82.9.74",
+    "3.14~~~~~~~",
+    "192.168.4.147",
+    "192.168.4.248",
+    "192.168.4.244",
+    "192.168.4.100",
+    "162.226.225.148"
+  ],
+  "ts": "2026-12-04T13:45:00Z"
+}

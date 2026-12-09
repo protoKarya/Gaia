@@ -1,6 +1,6 @@
 /**
  * mobile-anchor — Pixel/iPhone Outer-Web-IN progressive PWA walk (rustScript).
- * Wave 5 body / STEEL. Protein twin: static/js/redox/mobile-anchor.js
+ * Wave 5 body / STEEL. Protein twin: static/js/redox/emitted/mobile-anchor.js
  */
 import { Result, Ok, Err } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';

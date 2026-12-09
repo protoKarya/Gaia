@@ -1,0 +1,19 @@
+﻿{
+    "id":  "T11-street-night",
+    "note":  "night street coat flash · candid thirst",
+    "seed":  1782993137,
+    "preset":  "none",
+    "strength":  0,
+    "detail":  "photo-real",
+    "sampler":  "Euler a",
+    "scheduler":  "Karras",
+    "steps":  26,
+    "cfg":  5.5,
+    "w":  768,
+    "h":  1024,
+    "seconds":  2.93,
+    "prompt":  "photorealistic night street photo, attractive human in long coat open over lingerie hint, neon reflections wet pavement, flash photography, candid, slight grain, real face, thirsty night-out energy, social media viral",
+    "negative":  "uncanny valley, plastic skin, doll face, dead eyes, wax figure, CGI, 3d render, oversmoothed, deformed, bad anatomy, extra limbs, fused fingers, watermark, text, logo, lowres, blurry, oversharpen, harsh HDR",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\thirst-20261204-211451\\T11-street-night.png",
+    "lane":  "thirst-r34-local"
+}

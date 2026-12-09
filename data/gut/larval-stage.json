@@ -1,0 +1,42 @@
+{
+  "id": "larval-stage",
+  "stage": "LARVAL",
+  "ts": "2026-12-05T20:20:00Z",
+  "law": "Laravel Rust outerMembrane = LARVAL stage · interface between primals CORE and WAN/external systems · amalgamate HERE · never replace hud/dromedary",
+  "amalgamate": {
+    "from": ["primals.eco land", "hud shadow/IDE", "nestgate BODY", "primal.eco telescope"],
+    "through": "outerMembrane LARVAL · Laravel Rust :8105",
+    "to": ["Cloudflare weather", "GitHub Pages visit", "external APIs", "Willis origin probes"]
+  },
+  "stack": {
+    "CORE": "gaia-hud · dromedary · o.69.0.96.O · GAIA@HOME",
+    "LARVAL": "ecoPrimals/outerMembrane · outer.primals.eco · Laravel Rust",
+    "WEATHER": "Cloudflare Flexible/orange for triad mouths · grey for outer freshness"
+  },
+  "faces": {
+    "human": "https://outer.primals.eco/",
+    "law": "https://outer.primals.eco/api/outer/law",
+    "layers": "https://outer.primals.eco/api/outer/layers",
+    "chiasm": "https://outer.primals.eco/api/outer/chiasm",
+    "willis": "https://outer.primals.eco/api/outer/willis",
+    "cf": "https://outer.primals.eco/api/outer/cf",
+    "up": "https://outer.primals.eco/up"
+  },
+  "dromedary": {
+    "vps": "runtime/dromedary.vps.toml · outer → 127.0.0.1:8105 BEFORE catch-all",
+    "local_parity": "runtime/dromedary.toml · same outer site stamped",
+    "hud_origin": "gaia-hud :8095 (VPS) · :8795 (GAIA@HOME LAN desk)"
+  },
+  "dns": {
+    "outer.primals.eco": "ORANGE A/AAAA → Willis · SSL Full(strict) · LE certs staged for multi-SNI grey",
+    "primals.eco": "ORANGE → Willis (+ peers) · CF weather",
+    "hud.primals.eco": "ORANGE → Willis · DISSOLVE",
+    "nestgate.io": "ORANGE → Willis (+ peers) · BODY"
+  },
+  "not": [
+    "hud.primals.eco origin",
+    "Laravel Cloud as HUD home",
+    "CF Pages orange CNAME loop",
+    "replace dromedary"
+  ]
+}

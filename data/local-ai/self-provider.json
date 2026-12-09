@@ -1,7 +1,8 @@
 {
   "ok": true,
   "organ": "self-provider",
-  "law": "LOCAL ONLY first · left foot :7780 ATOMIC · Cursor Ultra = BIG BROTHER optional",
+  "ts": "2026-12-09T08:05:00-05:00",
+  "law": "LOCAL ONLY first · left foot :7780 ATOMIC · Fleet loopback :11435 · Cursor Ultra = BIG BROTHER optional",
   "identity": {
     "who": "GAIA@HOME / o.69.0.96.O",
     "backend": "biomeGate",
@@ -13,8 +14,10 @@
       "base_url": "http://127.0.0.1:7780/v1",
       "fleet": "http://127.0.0.1:11435/v1",
       "heart": "http://192.168.4.114:11434",
+      "desk": "http://127.0.0.1:11434",
       "api_key": "ollama",
       "preferred": "gaia-tissue-code:2026-12-05",
+      "flavors": ["hermes4:14b", "qwen3.6:35b-a3b", "qwen4:35b-a3b"],
       "tag_law": "YYYY-MM-DD · never :latest"
     },
     "ide": {
@@ -25,6 +28,29 @@
       "where": "Cursor Ultra cloud",
       "when": "optional turbo · useOpenAIKey false so native models work"
     }
+  },
+  "coliseum": {
+    "host": "biomegate",
+    "ip": "192.168.4.114",
+    "openai": "http://192.168.4.114:11434/v1",
+    "native": "http://192.168.4.114:11434",
+    "role": "HPC_BACKEND · LAN+WAN"
+  },
+  "forge": {
+    "host": "polaris-chair",
+    "ip": "192.168.4.147",
+    "gpu": "RTX 5090",
+    "openai": "http://127.0.0.1:11434/v1",
+    "role": "CHAIR_PILOT · nest N:\\ollama\\models"
+  },
+  "gut_brain": {
+    "host": "eastGate",
+    "ollama": "http://192.168.4.248:11436",
+    "role": "EXECUTION_SEAT · tissue zoo"
+  },
+  "kitchen": {
+    "path": "N:\\unsloth-kitchen",
+    "role": "Unsloth mixing bowl · GGUF → tongue"
   },
   "feet": { "left": 7780, "right": 80 },
   "dogfood": true

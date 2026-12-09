@@ -1,7 +1,7 @@
-﻿# Redox + inject squirrel MCP into Continue + VS Code (Tower ATOMIC mouths)
+# Redox + inject squirrel MCP into Continue + VS Code (Tower ATOMIC mouths)
 $ErrorActionPreference = 'Stop'
 $Repo = Join-Path $env:USERPROFILE 'Desktop\Gaia'
-$Model = 'gaia-tissue-code:2026-12-05'
+$Model = 'gaia-tissue-code:2026-12-07'
 $Atomic = 'http://127.0.0.1:7780'
 $AtomicV1 = 'http://127.0.0.1:7780/v1'
 $SqLens = Join-Path $Repo 'primals\squirrel\membrane-lens.py'

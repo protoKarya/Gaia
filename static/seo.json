@@ -1,39 +1,121 @@
 {
   "type": "seo",
-  "ts": "2026-12-02T21:00:00Z",
-  "landing": "https://kevin.primals.eco/",
+  "ts": "2026-12-05T20:05:00Z",
+  "landing": "https://primals.eco/",
+  "stack": {
+    "land": "https://primals.eco/",
+    "water_below": "https://water.primals.eco/",
+    "law": "primals.eco landing sits just ABOVE water.primals.eco"
+  },
   "outer_triad": {
     "kevin": "https://kevin.primals.eco/",
-    "hud": "https://hud.primals.eco/senses",
-    "water": "https://water.primals.eco/"
+    "primals": "https://primals.eco/",
+    "water": "https://water.primals.eco/",
+    "hud_fold": "https://hud.home.primals.eco/senses",
+    "hud_dissolve": "https://hud.primals.eco/"
   },
-  "law": "kevin = ME SEO door · hud + water = outer triad hop-1 · philosophy/thesis ≤3 hops from kevin",
+  "detroit_public_triad": {
+    "detroit": "https://detroit.primals.eco/",
+    "publicRecord": "https://github.com/defendDetroit/publicRecord",
+    "defendDetroit": "https://github.com/defendDetroit"
+  },
+  "law": "Gaia IP o.69.0.96.O = GAIA@HOME = localhost for ALL pages · local/WAN → SHARED mesh · NO 127. · primals.eco land ABOVE water · HUD IDE persistent · hud.primals.eco=DISSOLVE",
+  "organism": "o.69.0.96.O",
+  "gaia_home": "GAIA@HOME",
+  "mesh": "wan",
+  "mouths": ["primals.eco", "primal.eco", "nestgate.io"],
+  "mesh_law": "FULLY hosted UP INTO WAN · ONLY these three apex mouths",
+  "larval": {
+    "stage": "LARVAL",
+    "shelf": "ecoPrimals/outerMembrane",
+    "host": "https://outer.primals.eco/",
+    "role": "Laravel Rust interface · primals CORE ↔ WAN / external amalgamation",
+    "dromedary": "outer.primals.eco → 127.0.0.1:8105",
+    "catalog": "/static/larval-stage.json"
+  },
+  "footprint_ide": {
+    "host": "https://footprint.primals.eco/?view=globe",
+    "role": "IDE · eastGate TS/rustscript CAD · full globe overlay · evolve HUD",
+    "catalog": "/static/footprint-ide-globe.json",
+    "packs": ["local", "world", "globe"]
+  },
   "domains": {
-    "kevin.primals.eco": {
+    "outer.primals.eco": {
       "status": "LIVE",
-      "role": "ME landing · SEO door"
+      "role": "LARVAL · Laravel Rust membrane · primals↔WAN↔external"
     },
-    "hud.primals.eco": {
+    "footprint.primals.eco": {
       "status": "LIVE",
-      "role": "Earth instrument"
-    },
-    "water.primals.eco": {
-      "status": "LIVE",
-      "role": "Old Faithful GUT"
+      "role": "IDE · eastGate FootPrint · Local/World/Globe · TS/rustscript evolve HUD"
     },
     "primals.eco": {
       "status": "LIVE",
+      "role": "LANDING · just ABOVE water.primals.eco",
       "port_80": "→ :8443",
       "port_443": "→ :8443"
     },
+    "kevin.primals.eco": {
+      "status": "LIVE",
+      "role": "ME SEO door"
+    },
+    "hud.primals.eco": {
+      "status": "DISSOLVE",
+      "role": "DISSOLVE page · not the workspace · points to primals.eco land"
+    },
+    "water.primals.eco": {
+      "status": "LIVE",
+      "role": "Old Faithful GUT · just BELOW primals.eco landing"
+    },
+    "detroit.primals.eco": {
+      "status": "LIVE",
+      "role": "public-record SEO door · Cash for Kids 2"
+    },
+    "publicRecord": {
+      "status": "LIVE",
+      "role": "evidence organ · clone/verify"
+    },
+    "defendDetroit": {
+      "status": "LIVE",
+      "role": "defense org umbrella"
+    },
     "nestgate.io": {
       "status": "LIVE",
-      "role": "visit-only TRANS · not amalgam"
+      "role": "BODY THROUGH · near primals · MCP feel ≠ apex down"
+    },
+    "hud.home.primals.eco": {
+      "status": "LAW",
+      "role": "Klein-fold HUD browser · GAIA@HOME · persistent IDE skin"
+    },
+    "home.primals.eco": {
+      "status": "LAW",
+      "role": "GAIA@HOME fold apex (DNS-safe)"
+    },
+    "detroit.hud.home.primals.eco": {
+      "status": "LAW",
+      "role": "detroit locality inside fold"
     }
   },
-  "robots": "User-agent: *\nAllow: /\nSitemap: https://kevin.primals.eco/sitemap.xml\n",
+  "hud_ide": {
+    "role": "SHADOW layer · screen EDGES on ALL *.primals.eco · middle = display",
+    "law": "HUD = shadow between LAN↔WAN mirror · edges enable cross-nav · browser AND IDE AND desk · display is the middle pane",
+    "script": "/static/js/redox/emitted/hud-persistent-ide.js",
+    "catalog": "/api/hud-shadow",
+    "dissolve": "https://hud.primals.eco/",
+    "geometry": { "edges": "shadow chrome", "middle": "display" }
+  },
+  "robots": "User-agent: *\nAllow: /\nSitemap: https://primals.eco/sitemap.xml\nSitemap: https://kevin.primals.eco/sitemap.xml\nSitemap: https://detroit.primals.eco/sitemap.xml\n",
   "sitemap": "/sitemap.xml",
   "llms": "/llms.txt",
-  "pulse": "https://hud.primals.eco/pulse",
-  "catalog": "/static/outer-triad-landing.json"
+  "pulse": "https://primals.eco/pulse",
+  "catalog": "/static/outer-triad-landing.json",
+  "detroit_catalog": "/static/detroit-public-triad.json",
+  "klein_fold": {
+    "symbolic": "GAIA@HOME",
+    "dns_fold": "https://hud.home.primals.eco/senses",
+    "pattern": "https://{locality}.hud.home.primals.eco/",
+    "law": "hud.primals.eco = DISSOLVE · HUD chrome persists as human-browser IDE on ALL primals.eco · fold browser for localities",
+    "catalog": "/static/klein-fold-localities.json",
+    "detroit_in_fold": true,
+    "footprint": "touch detroit · spawn tubes for other localities as needed"
+  }
 }

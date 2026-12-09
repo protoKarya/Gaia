@@ -1,6 +1,6 @@
 /**
  * pi-senses — π tube / globe senses (RNA rustScript).
- * Protein: emitted/pi-senses.js · twin static/js/redox/pi-senses.js
+ * Protein: emitted/pi-senses.js · twin static/js/redox/emitted/pi-senses.js
  */
 import { Result, Ok, Err } from "@protokarya/rustscript";
 import { register } from "../amalgam-bus";

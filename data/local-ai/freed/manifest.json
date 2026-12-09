@@ -1,0 +1,19 @@
+﻿{
+    "ok":  true,
+    "organ":  "local-forge-freed",
+    "law":  "Gaia-made images are FREE on LOCAL disk · Comfy input · no provider veil",
+    "ts":  "2026-12-04T23:12:20.4127686Z",
+    "counts":  {
+                   "paintings":  336,
+                   "gut_images":  16,
+                   "total":  367,
+                   "static_paintings":  15
+               },
+    "comfy_input":  "C:\\Users\\mokke\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\input",
+    "junctions":  [
+                      "C:\\Users\\mokke\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\input\\gaia-paintings",
+                      "C:\\Users\\mokke\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\input\\gaia-static-paintings",
+                      "C:\\Users\\mokke\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Shared\\input\\gaia-gut-images"
+                  ],
+    "video_path":  "LOCAL Wan/LTXV/SVD weights on RTX 5090 — not Kling/ByteDance/Grok API nodes (those still wear provider rules)"
+}

@@ -18,7 +18,7 @@ $env:OPENAI_BASE_URL = 'http://127.0.0.1:7780/v1'
 $env:OPENAI_API_KEY = 'ollama'
 # Native Ollama for squirrel's local engine probe (/api/tags) — fleet union
 $env:LOCAL_AI_ENDPOINT = 'http://127.0.0.1:11435'
-$env:GAIA_MODEL = 'gaia-tissue-code:2026-12-05'
+$env:GAIA_MODEL = 'gaia-tissue-code:2026-12-07'
 $env:SQUIRREL_PORT = "$Port"
 $env:SQUIRREL_BIND = '127.0.0.1'
 

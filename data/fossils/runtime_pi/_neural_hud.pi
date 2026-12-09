@@ -1,0 +1,158 @@
+# _neural_hud.pi — FULL Neural API + biomeOS into the HUD (HTTP ↔ JSON-RPC :31415)
+# Organ for gaia_gate. Law: polaris NUCLEUS · Coordinated · gates follow.
+
+import json
+import os
+import socket
+from datetime import datetime, timezone
+
+NEURAL_HOST = "127.0.0.1"
+NEURAL_PORT = int(os.environ.get("NEURAL_API_PORT", "31415"))
+MEMBRANE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "runtime",
+    "membrane",
+)
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def rpc(method, params=None, timeout=4.0):
+    """Line-delimited JSON-RPC to Neural API TCP."""
+    body = json.dumps(
+        {"jsonrpc": "2.0", "id": 1, "method": method, "params": params if params is not None else {}}
+    )
+    try:
+        s = socket.create_connection((NEURAL_HOST, NEURAL_PORT), timeout=min(2.0, timeout))
+        s.settimeout(timeout)
+        s.sendall((body + "\n").encode("utf-8"))
+        chunks = []
+        while True:
+            try:
+                b = s.recv(65536)
+            except socket.timeout:
+                break
+            if not b:
+                break
+            chunks.append(b)
+            if b.find(b"\n") >= 0:
+                break
+        s.close()
+        raw = b"".join(chunks).decode("utf-8", errors="replace").strip()
+        if not raw:
+            return {"ok": False, "error": "empty response", "method": method}
+        line = raw.split("\n", 1)[0]
+        msg = json.loads(line)
+        if "error" in msg:
+            return {"ok": False, "method": method, "error": msg["error"], "raw": msg}
+        return {"ok": True, "method": method, "result": msg.get("result", msg)}
+    except Exception as e:
+        return {"ok": False, "method": method, "error": str(e)}
+
+
+def _pid_alive(pid):
+    if not pid:
+        return False
+    try:
+        import ctypes
+
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, 0, int(pid))
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ok = k.GetExitCodeProcess(h, ctypes.byref(code))
+        k.CloseHandle(h)
+        return bool(ok) and code.value == 259
+    except Exception:
+        return False
+
+
+def probe_pids():
+    out = []
+    if not os.path.isdir(MEMBRANE):
+        return out
+    for name in os.listdir(MEMBRANE):
+        if not name.endswith("-gaia-pi.pid"):
+            continue
+        primal = name[: -len("-gaia-pi.pid")]
+        path = os.path.join(MEMBRANE, name)
+        try:
+            pid = int(open(path, encoding="utf-8").read().strip())
+        except Exception:
+            pid = 0
+        out.append({"primal": primal, "pid": pid, "alive": _pid_alive(pid)})
+    return sorted(out, key=lambda x: x["primal"])
+
+
+def status():
+    """FULL NUCLEUS snapshot for HUD — health + lifecycle + caps + pids."""
+    health = rpc("health")
+    life = rpc("lifecycle.status")
+    caps = rpc("capabilities.list")
+    pids = probe_pids()
+    alive_pids = sum(1 for p in pids if p.get("alive"))
+    result = {
+        "ok": bool(health.get("ok")),
+        "ts": _now(),
+        "engine": "neural-hud",
+        "family_id": "gaia-pi",
+        "node": "polaris",
+        "neural": {"host": NEURAL_HOST, "port": NEURAL_PORT},
+        "health": health.get("result") if health.get("ok") else None,
+        "health_error": None if health.get("ok") else health.get("error"),
+        "lifecycle": life.get("result") if life.get("ok") else None,
+        "capabilities": caps.get("result") if caps.get("ok") else None,
+        "pids": pids,
+        "pids_alive": alive_pids,
+        "pids_total": len(pids),
+        "law": "FULL Neural API + biomeOS INTO the HUD · lub-DUB",
+    }
+    # Flatten quick HUD fields
+    if isinstance(result["health"], dict):
+        h = result["health"]
+        result["mode"] = h.get("mode")
+        routing = h.get("routing") or {}
+        result["providers"] = routing.get("providers")
+        result["registered_capabilities"] = routing.get("registered_capabilities")
+    if isinstance(result["lifecycle"], dict):
+        result["primals_healthy"] = result["lifecycle"].get("healthy")
+        result["primals_count"] = result["lifecycle"].get("count")
+    return result
+
+
+def handle_get(path, qs=None):
+    """Route GET /api/neural/* and /api/biomeos/*."""
+    p = path.split("?", 1)[0].rstrip("/")
+    if p in ("/api/neural", "/api/neural/status", "/api/biomeos", "/api/biomeos/status"):
+        return status()
+    if p in ("/api/neural/health", "/api/biomeos/health"):
+        return rpc("health")
+    if p in ("/api/neural/lifecycle", "/api/biomeos/lifecycle"):
+        return rpc("lifecycle.status")
+    if p in ("/api/neural/capabilities", "/api/biomeos/capabilities"):
+        return rpc("capabilities.list")
+    if p in ("/api/neural/graphs", "/api/biomeos/graphs"):
+        return rpc("graph.list")
+    if p in ("/api/neural/topology", "/api/biomeos/topology"):
+        return rpc("topology.rescan")
+    if p.startswith("/api/neural/rpc/") or p.startswith("/api/biomeos/rpc/"):
+        method = p.rsplit("/", 1)[-1]
+        return rpc(method)
+    return {"ok": False, "error": f"unknown neural route: {p}"}
+
+
+def handle_post(path, body):
+    """POST /api/neural/rpc  body: {method, params}"""
+    p = path.split("?", 1)[0].rstrip("/")
+    if p not in ("/api/neural/rpc", "/api/biomeos/rpc", "/api/neural/call", "/api/biomeos/call"):
+        return {"ok": False, "error": f"POST not supported: {p}"}
+    try:
+        data = json.loads(body) if isinstance(body, str) else (body or {})
+    except Exception:
+        data = {}
+    method = data.get("method") or data.get("m") or "health"
+    params = data.get("params") if "params" in data else {}
+    return rpc(method, params)

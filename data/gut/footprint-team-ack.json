@@ -1,0 +1,17 @@
+﻿{
+    "gate":  "northGate",
+    "host":  "POLARIS",
+    "ts":  "2026-12-03T16:39:17.9978236Z",
+    "absorbed":  "footprint-team-tri",
+    "status":  "ACK",
+    "east":  "http://192.168.4.248:8080",
+    "hud":  "http://192.168.4.147:8795/as/footprint.primal.eco/",
+    "files":  [
+                  "footprint-absorb",
+                  "footprint-osint-manifest.json",
+                  "footprint-perceive.json",
+                  "footprint-see.json",
+                  "footprint-team-ack.json",
+                  "footprint-team-tri.json"
+              ]
+}

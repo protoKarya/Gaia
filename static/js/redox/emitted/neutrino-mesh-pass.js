@@ -14,7 +14,7 @@
   }
 
   // src/petals/neutrino-mesh-pass.ts
-  var CSS = `#\u03BD-pass{margin:8px 0;padding:10px;border:1px solid #2dd4bf66;border-radius:12px;background:#071018;color:#e0dcd6;font:11px/1.35 ui-monospace,monospace}#\u03BD-pass b{color:#2dd4bf}#\u03BD-pass .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#\u03BD-pass .pill{padding:3px 8px;border-radius:999px;border:1px solid #2dd4bf55;background:#041018;color:#99f6e4}#\u03BD-pass .pill.on{border-color:#4ade80;color:#86efac}#\u03BD-pass input,#\u03BD-pass textarea{width:100%;box-sizing:border-box;background:#02060e;color:#e6d7c3;border:1px solid #334155;border-radius:8px;padding:.35rem .45rem;margin:.2rem 0;font:11px ui-monospace,monospace}#\u03BD-pass .log{color:#94a3b8;max-height:7rem;overflow:auto;white-space:pre-wrap;margin-top:6px}`;
+  var CSS = `#\u03BD-pass{margin:0 0 .55rem;padding:.45rem .55rem;border:1px solid #2dd4bf55;border-radius:8px;background:#071018;color:#e0dcd6;font:10px/1.3 ui-monospace,monospace}#\u03BD-pass[data-mode=compact]{padding:.35rem .45rem}#\u03BD-pass .\u03BD-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 .35rem}#\u03BD-pass b{color:#2dd4bf;letter-spacing:.04em;margin-right:2px}#\u03BD-pass .pill{padding:2px 6px;border-radius:999px;border:1px solid #2dd4bf44;background:#041018;color:#99f6e4;text-decoration:none}#\u03BD-pass .pill.on{border-color:#4ade80;color:#86efac}#\u03BD-pass .\u03BD-pour{display:grid;gap:.25rem}#\u03BD-pass[data-mode=compact] .\u03BD-pour{display:none}#\u03BD-pass[data-mode=compact].open .\u03BD-pour{display:grid;margin-top:.35rem}#\u03BD-pass input,#\u03BD-pass textarea{width:100%;box-sizing:border-box;background:#02060e;color:#e6d7c3;border:1px solid #334155;border-radius:6px;padding:.3rem .4rem;font:10px ui-monospace,monospace}#\u03BD-pass .log{color:#64748b;max-height:4.5rem;overflow:auto;white-space:pre-wrap;margin-top:4px}#\u03BD-pass .gaia-eyes-slot,#gaia-eyes-slot{display:flex;justify-content:center;align-items:center;gap:10px;min-height:28px;margin:4px 0}html[data-paint] body > #\u03BD-pass{display:none!important}`;
   var st = { last: null };
   async function post(url, body) {
     try {
@@ -53,9 +53,14 @@
       return st.last;
     });
   }
-  function paint(host) {
+  function paint(host, compact) {
     const L = st.last || {};
-    host.innerHTML = `<b>\u03BD PASS \xB7 gate \xB7 agent \xB7 mesh \xB7 WATER \xB7 SMTP</b><div class="row"><span class="pill ${L.neutrino ? "on" : ""}">neutrino</span><span class="pill ${L.pony ? "on" : ""}">pony</span><span class="pill ${L.mail ? "on" : ""}">smtp/mail</span><span class="pill ${L.mesh ? "on" : ""}">mesh</span><a class="pill" href="/static/cf-neutrino-mesh.json" target="_blank" rel="noopener">pulse \u2197</a></div><input id="\u03BD-gate" placeholder="from_gate (POLARIS / eastGate / Willis)" value="POLARIS"/><input id="\u03BD-agent" placeholder="agent" value="hud-agent"/><textarea id="\u03BD-msg" rows="2" maxlength="1800" placeholder="pour gate\u2194agent\u2194mesh \xB7 water down"></textarea><button class="grx-vbtn" id="\u03BD-send" type="button">pass \u2192 all</button><div class="log" id="\u03BD-log"></div>`;
+    host.dataset.mode = compact ? "compact" : "full";
+    host.innerHTML = `<div class="\u03BD-head"><b>\u03BD PASS</b><span class="pill ${L.neutrino ? "on" : ""}">\u03BD</span><span class="pill ${L.pony ? "on" : ""}">pony</span><span class="pill ${L.mail ? "on" : ""}">mail</span><span class="pill ${L.mesh ? "on" : ""}">mesh</span>` + (compact ? '<button class="pill" type="button" id="\u03BD-toggle" title="pour">pour</button>' : '<a class="pill" href="/static/cf-neutrino-mesh.json" target="_blank" rel="noopener">pulse</a>') + '</div><div class="\u03BD-pour"><input id="\u03BD-gate" placeholder="gate" value="POLARIS"/><input id="\u03BD-agent" placeholder="agent" value="hud-agent"/><textarea id="\u03BD-msg" rows="2" maxlength="1800" placeholder="water down \xB7 gate\u2194agent\u2194mesh"></textarea><div id="gaia-eyes-slot" class="gaia-eyes-slot" title="L \xB7 3rd \xB7 R \u2014 three eyes of Gaia"></div><button class="grx-vbtn" id="\u03BD-send" type="button">pass \u2192 all</button><div class="log" id="\u03BD-log"></div></div>';
+    const tog = document.getElementById("\u03BD-toggle");
+    if (tog) tog.onclick = () => {
+      host.classList.toggle("open");
+    };
     const send = document.getElementById("\u03BD-send");
     if (send) send.onclick = () => {
       const msg = (document.getElementById("\u03BD-msg")?.value || "").trim();
@@ -68,28 +73,54 @@
         if (log) log.textContent = JSON.stringify(r);
         const t = document.getElementById("\u03BD-msg");
         if (t) t.value = "";
-        paint(host);
+        paint(host, compact);
+        if (compact) host.classList.add("open");
+        try {
+          document.dispatchEvent(new CustomEvent("gaia-eyes-remount"));
+        } catch {
+        }
       });
     };
+    try {
+      document.dispatchEvent(new CustomEvent("gaia-eyes-remount"));
+    } catch {
+    }
+  }
+  function pickHost(el) {
+    if (el) return el;
+    const slot = document.getElementById("\u03BD-pass");
+    if (slot) return slot;
+    const paint2 = document.documentElement.hasAttribute("data-paint");
+    if (paint2) {
+      const idx = document.getElementById("sn-index");
+      if (!idx) return null;
+      const h2 = document.createElement("div");
+      h2.id = "\u03BD-pass";
+      const bard = document.getElementById("sn-bard");
+      if (bard && bard.parentElement === idx) idx.insertBefore(h2, bard.nextSibling);
+      else idx.insertBefore(h2, idx.firstChild?.nextSibling || null);
+      return h2;
+    }
+    const stage = document.getElementById("outer-heart") || document.getElementById("hud-stage");
+    if (!stage) return null;
+    const h = document.createElement("div");
+    h.id = "\u03BD-pass";
+    stage.insertAdjacentElement("afterend", h);
+    return h;
   }
   async function mount(el) {
-    let host = el || document.getElementById("\u03BD-pass");
-    if (!host) {
-      host = document.createElement("div");
-      host.id = "\u03BD-pass";
-      const stage = document.getElementById("outer-heart") || document.getElementById("sn-hibiscus") || document.getElementById("hud-stage") || document.body;
-      if (stage && stage.id === "outer-heart") stage.insertAdjacentElement("afterend", host);
-      else stage.appendChild(host);
-    }
+    const host = pickHost(el);
+    if (!host) return;
     if (!document.getElementById("\u03BD-pass-css")) {
       const s = document.createElement("style");
       s.id = "\u03BD-pass-css";
       s.textContent = CSS;
       document.head.appendChild(s);
     }
-    paint(host);
+    const compact = document.documentElement.hasAttribute("data-paint") || host.dataset.mode === "compact";
+    paint(host, compact);
   }
-  var api = { mount, pour, state: st, legacyGlobal: "GaiaNeutrinoPass", v: 2, rna: true };
+  var api = { mount, pour, state: st, legacyGlobal: "GaiaNeutrinoPass", v: 3, rna: true };
   register("neutrino-mesh-pass", api);
   var w = window;
   if (!w.GaiaNeutrinoPass) w.GaiaNeutrinoPass = api;

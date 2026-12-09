@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "organ": "vitruvian-self",
+  "law": "Sort the website as a body · Vitruvian zones are the index · Numinous = lines/rooms · CANS = nodes/assemblies under task credit · HEAD stays hud+footprint+numinous atop nestgate",
+  "peer": {
+    "numinous": "lines / rooms · instrument per math object",
+    "cans": "nodes / assemblies · S · H · R rings · topology self-assembles under task credit",
+    "stance": "complement · do not merge · credit assignment shapes structure"
+  },
+  "stack": "CROWN:github.io > HEAD:hud+footprint+numinous > BODY:nestgate > LAND:primals|primal",
+  "zones": [
+    {
+      "id": "head",
+      "label": "HEAD · FOREHEAD",
+      "strand": "brain",
+      "y": 11,
+      "site": [
+        { "id": "university", "home": "https://hud.primals.eco/senses#university" },
+        { "id": "thesis", "home": "https://protokarya.github.io/sporePrint/thesis/" },
+        { "id": "lab", "home": "https://hypothesis.primals.eco/" }
+      ],
+      "numinous_families": ["number", "compute"],
+      "cans_ring": "H",
+      "role": "measure · curriculum · UPPER science"
+    },
+    {
+      "id": "brain",
+      "label": "BRAIN · DESK",
+      "strand": "brain",
+      "y": 22,
+      "site": [
+        { "id": "desk", "home": "https://hud.primals.eco/senses#desks" },
+        { "id": "ide", "home": "https://hud.primals.eco/ide" },
+        { "id": "neural", "home": "https://hud.primals.eco/neural" }
+      ],
+      "numinous_families": ["chaos", "automata"],
+      "cans_ring": "H",
+      "role": "work surface · dials · cortical cohorts"
+    },
+    {
+      "id": "heart",
+      "label": "HEART · 3rd EYE",
+      "strand": "body",
+      "y": 34,
+      "site": [
+        { "id": "mesh", "home": "https://hud.primals.eco/senses#mesh" },
+        { "id": "willis", "home": "https://hud.primals.eco/senses#willis" },
+        { "id": "primals", "home": "https://hud.primals.eco/senses#primals" }
+      ],
+      "numinous_families": ["wave", "specialized"],
+      "cans_ring": "S",
+      "role": "pulse · chorus · specialized LIVE★ rooms"
+    },
+    {
+      "id": "torso",
+      "label": "TORSO · BODY",
+      "strand": "body",
+      "y": 46,
+      "site": [
+        { "id": "nest", "home": "https://nestgate.io/" },
+        { "id": "play", "home": "https://nestgate.io/play" },
+        { "id": "atlas", "home": "https://nestgate.io/atlas" }
+      ],
+      "numinous_families": ["geometry", "other"],
+      "cans_ring": "S",
+      "role": "THROUGH seat · many-rooms mount · assemblies gather here"
+    },
+    {
+      "id": "arms",
+      "label": "ARMS · REACH",
+      "strand": "body",
+      "y": 40,
+      "site": [
+        { "id": "detroit", "home": "https://detroit.primals.eco/" },
+        { "id": "tuebor", "home": "https://tuebor.primals.eco/" },
+        { "id": "library", "home": "https://library.primals.eco/" }
+      ],
+      "numinous_families": ["fractal"],
+      "cans_ring": "R",
+      "role": "reach outward · public record · defend · shelves"
+    },
+    {
+      "id": "gut",
+      "label": "GUT · DIGEST",
+      "strand": "gut",
+      "y": 58,
+      "site": [
+        { "id": "water", "home": "https://water.primals.eco/" },
+        { "id": "rss", "home": "https://nestgate.io/rss" },
+        { "id": "membrane", "home": "https://hud.primals.eco/senses#membrane" }
+      ],
+      "numinous_families": ["chance"],
+      "cans_ring": "R",
+      "role": "intake · masticate · epitope sort · publish"
+    },
+    {
+      "id": "legs",
+      "label": "LEGS · PATH",
+      "strand": "body",
+      "y": 74,
+      "site": [
+        { "id": "earth", "home": "https://hud.primals.eco/senses#earth" },
+        { "id": "footprint", "home": "https://footprint.primals.eco/" },
+        { "id": "walk", "home": "https://hud.primals.eco/senses#detroit" }
+      ],
+      "numinous_families": ["physics"],
+      "cans_ring": "S",
+      "role": "Earth walk · Local↔Globe continuum · locomotion"
+    },
+    {
+      "id": "feet",
+      "label": "FEET · GROUND",
+      "strand": "skin",
+      "y": 90,
+      "site": [
+        { "id": "paintings", "home": "https://hud.primals.eco/paintings" },
+        { "id": "kevin", "home": "https://kevin.primals.eco/" },
+        { "id": "crown", "home": "https://protokarya.github.io/sporePrint/" }
+      ],
+      "numinous_families": [],
+      "cans_ring": "R",
+      "role": "ground contact · art skin · ME · crown/mask birth"
+    }
+  ],
+  "sort_keys": {
+    "primary": "vitruvian_zone",
+    "secondary": "cans_ring",
+    "tertiary": "numinous_family",
+    "nav_views": ["body", "list", "table", "cloud"]
+  },
+  "wire": {
+    "rna": [
+      "static/rustscript/src/petals/hud-vitruvian-live.ts",
+      "static/rustscript/src/petals/numinous-play.ts",
+      "static/rustscript/src/petals/chrome-wire.ts"
+    ],
+    "protein": [
+      "static/js/redox/emitted/hud-vitruvian-live.js",
+      "static/js/redox/emitted/numinous-play.js",
+      "static/js/redox/emitted/epitope-sort.js"
+    ],
+    "api": [
+      "/data/gut/vitruvian-site-sort.json",
+      "/data/gut/head-totality.json",
+      "/api/rooms"
+    ],
+    "dirt_catalog": "/data/gut/dirt-catalog.json",
+    "next": [
+      "PLAY sort+=vitruvian · family→zone from this SoT",
+      "HUD default #vitruvian as site index (not another face)",
+      "chrome-wire trefoil dive by zone",
+      "land/primals epitope aperture reads zone as subdomain intent",
+      "CANS credit: dwell/hot-swap increments assembly score per zone",
+      "dirt seats redox into class homes using dirt-catalog sort"
+    ]
+  },
+  "stamp": "2026-12-07"
+}

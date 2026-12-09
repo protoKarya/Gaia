@@ -2,16 +2,31 @@
     "nvme_controllers":  [
                              {
                                  "status":  "OK",
+                                 "instance":  "PCI\\VEN_1022\u0026DEV_B000\u0026SUBSYS_A801144D\u0026REV_00\\4\u00262EC11BF\u00260\u0026000A",
+                                 "name":  "Standard NVM Express Controller"
+                             },
+                             {
+                                 "status":  "OK",
+                                 "instance":  "PCI\\VEN_1022\u0026DEV_B000\u0026SUBSYS_A801144D\u0026REV_00\\4\u002615A5C264\u00260\u0026000B",
+                                 "name":  "Standard NVM Express Controller"
+                             },
+                             {
+                                 "status":  "Unknown",
                                  "instance":  "PCI\\VEN_144D\u0026DEV_A80C\u0026SUBSYS_A801144D\u0026REV_00\\4\u00262EC11BF\u00260\u0026000A",
                                  "name":  "Standard NVM Express Controller"
                              },
                              {
                                  "status":  "OK",
+                                 "instance":  "PCI\\VEN_1022\u0026DEV_B000\u0026SUBSYS_503015B7\u0026REV_01\\4\u0026285F7309\u00260\u0026000C",
+                                 "name":  "Standard NVM Express Controller"
+                             },
+                             {
+                                 "status":  "Unknown",
                                  "instance":  "PCI\\VEN_15B7\u0026DEV_5030\u0026SUBSYS_503015B7\u0026REV_01\\4\u0026285F7309\u00260\u0026000C",
                                  "name":  "Standard NVM Express Controller"
                              },
                              {
-                                 "status":  "OK",
+                                 "status":  "Unknown",
                                  "instance":  "PCI\\VEN_144D\u0026DEV_A80C\u0026SUBSYS_A801144D\u0026REV_00\\4\u002615A5C264\u00260\u0026000B",
                                  "name":  "Standard NVM Express Controller"
                              }
@@ -20,21 +35,16 @@
     "gpus":  [
                  {
                      "status":  "OK",
-                     "instance":  "ROOT\\DISPLAY\\0000",
-                     "name":  "USB Mobile Monitor Virtual Display"
-                 },
-                 {
-                     "status":  "OK",
                      "instance":  "PCI\\VEN_10DE\u0026DEV_2B85\u0026SUBSYS_1446196E\u0026REV_A1\\2E6615A7EF2DB04800",
                      "name":  "NVIDIA GeForce RTX 5090"
                  },
                  {
-                     "status":  "Unknown",
+                     "status":  "OK",
                      "instance":  "PCI\\VEN_1002\u0026DEV_13C0\u0026SUBSYS_88771043\u0026REV_C9\\4\u00261EBE6A9C\u00260\u00260041",
                      "name":  "AMD Radeon(TM) Graphics"
                  }
              ],
-    "ts":  "2026-11-22T17:55:59-05:00",
+    "ts":  "2026-12-06T13:34:31-05:00",
     "root_ports":  [
                        {
                            "status":  "OK",
@@ -79,15 +89,17 @@
                    ],
     "diff":  {
                  "changes":  [
-                                 "NVMe Standard NVM Express Controller: Unknown -\u003e OK",
-                                 "NVMe Standard NVM Express Controller: Unknown -\u003e OK",
-                                 "GPUs: 2 -\u003e 3",
+                                 "NVMe controllers: 3 -\u003e 6",
+                                 "NVMe Standard NVM Express Controller: OK -\u003e Unknown",
                                  "Root Port: Unknown -\u003e OK [PCI\\VEN_1022\u0026DEV_14DB\u0026SUBSYS_88771043\u0026REV_00\\3\u002611583659\u00260\u00260B]",
                                  "Root Port: Unknown -\u003e OK [PCI\\VEN_1022\u0026DEV_14DB\u0026SUBSYS_88771043\u0026REV_00\\3\u002611583659\u00260\u00260C]",
-                                 "Physical disks: 1 -\u003e 3"
+                                 "Physical disks: 1 -\u003e 4"
                              ],
                  "new_devices":  [
-                                     "NEW GPU: AMD Radeon(TM) Graphics [Unknown]"
+                                     "NEW NVMe: Standard NVM Express Controller [OK]",
+                                     "NEW NVMe: Standard NVM Express Controller [OK]",
+                                     "NEW NVMe: Standard NVM Express Controller [OK]",
+                                     "NEW GPU: AMD Radeon(TM) Graphics [OK]"
                                  ],
                  "lost_devices":  [
 
@@ -107,16 +119,22 @@
                       "health":  "Healthy"
                   },
                   {
+                      "size_gb":  57.8,
+                      "status":  "OK",
+                      "name":  "USB DISK 3.0",
+                      "health":  "Healthy"
+                  },
+                  {
                       "size_gb":  931.5,
                       "status":  "OK",
                       "name":  "Samsung SSD 990 PRO 1TB",
                       "health":  "Healthy"
                   }
               ],
-    "hostname":  "GAIA",
-    "last_boot":  "2026-11-22T17:55:23.5000000-05:00",
+    "hostname":  "POLARIS",
+    "last_boot":  "2026-12-06T13:33:52.5000000-05:00",
     "wave":  233,
-    "uptime_seconds":  41,
+    "uptime_seconds":  42,
     "cpu":  {
                 "threads":  8,
                 "max_mhz":  4300,
@@ -130,16 +148,12 @@
                         "ip":  "169.254.185.100"
                     },
                     {
-                        "iface":  "Ethernet 2",
-                        "ip":  "192.168.4.147"
-                    },
-                    {
                         "iface":  "Bluetooth Network Connection",
                         "ip":  "169.254.87.137"
                     },
                     {
                         "iface":  "Wi-Fi 3",
-                        "ip":  "192.168.1.231"
+                        "ip":  "169.254.215.39"
                     }
                 ]
 }

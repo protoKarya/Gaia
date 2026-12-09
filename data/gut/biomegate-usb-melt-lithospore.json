@@ -1,0 +1,15 @@
+{
+  "id": "biomegate-usb-melt-lithospore",
+  "stamp": "2026-12-05",
+  "action": "melted Ubuntu 26_0 installer USB → LITHOSPORE deployment seed",
+  "disk": 3,
+  "letter": "D",
+  "model": "USB DISK 3.0",
+  "label_now": "LITHOSPORE",
+  "fs": "exFAT",
+  "spore_id": "lithospore-biomegate-deploy",
+  "bootable_livespore": false,
+  "elf_primals": ["loamspine", "skunkbat"],
+  "handoff": "wateringHole/handoffs/BIOMEGATE_UBUNTU_USB_MELT_LITHOSPORE_2026-12-05.md",
+  "receipt": "wateringHole/handoffs/BIOMEGATE_USB_MELT_RECEIPT_2026-12-05.md"
+}

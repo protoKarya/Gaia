@@ -101,7 +101,7 @@ Reply **A / B / C / D** (or blend). Redox only after that.
 
 ## EXECUTED 2026-12-02 (Dual IDE / ANCHOR_TRIAD)
 
-- Chose **A+B** under ANCHOR_TRIAD (D in · ABC in · HUD out).
+- Chose **A+B** under ANCHOR_TRIAD (D in ï¿½ ABC in ï¿½ HUD out).
 - ecoprimals.github.io/hud ? **visit** + Dual IDE doors (gh-pages 4e32cfe, Pages built).
 - Live instrument: hud.primals.eco/static/dual-ide.htm (litho ? chipmunk).
 - See DUAL_IDE_ANCHOR_TRIAD_2026-12-02.md.

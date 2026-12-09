@@ -3,7 +3,7 @@
  * LAW: red|blue bars = magnets · NOT dipole · bidirectional TRI-POLE.
  * When 2 magnets meet on the planet, TERA is the THIRD.
  * i0 = SHE = TERA · i1 = ME · i2 = OTHERS
- * Protein twin: static/js/redox/ide-tri.js
+ * Protein twin: static/js/redox/emitted/ide-tri.js
  */
 import { fromNullable, isSome } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';

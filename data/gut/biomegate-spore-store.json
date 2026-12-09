@@ -1,0 +1,33 @@
+{
+  "organ": "spore-store",
+  "gate": "biomeGate",
+  "role": "SEED pickup for polaris/eastGate - dedicated NUCLEUS",
+  "svartalfheim": {
+    "owner": "biomeGate",
+    "onion": "vcwegm2ywkhbj5dvehjhn7f3afziaknsoxn7tbc3ik7lla2j5uvodpid.onion",
+    "socks": "192.168.4.114:9050"
+  },
+  "host": "http://192.168.4.114:8096/spore-store/",
+  "boot_face": "http://192.168.4.114:8096/boot-face/",
+  "primals_n": 16,
+  "primals": [
+    "barracuda",
+    "beardog",
+    "bingocube",
+    "biomeos",
+    "coralreef",
+    "loamspine",
+    "nestgate",
+    "petaltongue",
+    "rhizocrypt",
+    "skunkbat",
+    "songbird",
+    "sourdough",
+    "squirrel",
+    "swarmvine",
+    "sweetgrass",
+    "toadstool"
+  ],
+  "when": "2026-12-06T14:05:06Z",
+  "law": "chair drinks spores from heart - dark-elf gate belongs HERE - loading face=HUD"
+}

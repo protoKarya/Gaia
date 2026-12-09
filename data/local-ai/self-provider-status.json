@@ -1,0 +1,70 @@
+﻿{
+    "ok":  true,
+    "organ":  "self-provider-boot",
+    "ts":  "2026-12-05T06:42:56.5435267-05:00",
+    "mouths":  {
+                   "comfy":  {
+                                 "url":  "http://127.0.0.1:8188/system_stats",
+                                 "alive":  false,
+                                 "err":  "Unable to connect to the remote server",
+                                 "ms":  2048
+                             },
+                   "forge_ping":  {
+                                      "status":  200,
+                                      "url":  "http://127.0.0.1:7860/internal/ping",
+                                      "alive":  true,
+                                      "ms":  10
+                                  },
+                   "polaris_ollama":  {
+                                          "status":  200,
+                                          "url":  "http://192.168.4.147:11434/api/tags",
+                                          "alive":  true,
+                                          "ms":  29
+                                      },
+                   "ollama_tags":  {
+                                       "status":  200,
+                                       "url":  "http://127.0.0.1:11434/api/tags",
+                                       "alive":  true,
+                                       "ms":  42
+                                   },
+                   "ollama_v1":  {
+                                     "status":  200,
+                                     "url":  "http://127.0.0.1:11434/v1/models",
+                                     "alive":  true,
+                                     "ms":  26
+                                 },
+                   "hud_fleet":  {
+                                     "status":  200,
+                                     "url":  "http://127.0.0.1:8795/api/fleet",
+                                     "alive":  true,
+                                     "ms":  3152
+                                 }
+               },
+    "smokes":  [
+                   {
+                       "chat":  true,
+                       "model":  "gaia-tissue-code:latest",
+                       "text":  "\nLOCAL_SELF_PROVIDER_OK"
+                   }
+               ],
+    "models":  [
+                   "gaia-tissue-hands:latest",
+                   "qwen3:8b",
+                   "gaia-tissue-forge:latest",
+                   "gaia-tissue-heart:latest",
+                   "gaia-tissue-math:latest",
+                   "gaia-tissue-cortex:latest",
+                   "gaia-tissue-code:latest",
+                   "gaia-tissue-oracle:latest",
+                   "gaia-tissue-general:latest",
+                   "gaia-tissue-reason:latest",
+                   "gaia-tissue-gut:latest",
+                   "gaia-tissue-dream:latest",
+                   "gaia-tissue-triage:latest",
+                   "gaia-tissue-fast:latest"
+               ],
+    "tissue_n":  13,
+    "cursor_settings":  "C:\\Users\\mokke\\AppData\\Roaming\\Cursor\\User\\settings.json",
+    "law":  "Restrictions = API providers · LOCAL = full freedom · SELF is the provider",
+    "ready":  true
+}

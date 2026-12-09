@@ -1,4 +1,4 @@
-﻿# Wire VS Code outer shell → same squirrel/gaia MCP as Cursor (primals ∪ outer)
+# Wire VS Code outer shell → same squirrel/gaia MCP as Cursor (primals ∪ outer)
 $ErrorActionPreference = 'Stop'
 $Repo = Join-Path $env:USERPROFILE 'Desktop\Gaia'
 $src = Join-Path $env:USERPROFILE '.cursor\mcp.json'
@@ -24,7 +24,7 @@ if ((Test-Path $sqExe) -and -not $j.mcpServers.'squirrel-hub') {
       LOCAL_AI_ENDPOINT = 'http://127.0.0.1:7780'
       OPENAI_BASE_URL = 'http://127.0.0.1:7780/v1'
       OPENAI_API_KEY = 'ollama'
-      GAIA_MODEL = 'gaia-tissue-code:2026-12-05'
+      GAIA_MODEL = 'gaia-tissue-code:2026-12-07'
       GAIA_ROOT = $Repo
     }
     disabled = $false
@@ -41,7 +41,7 @@ foreach ($name in @('gaia','squirrel','squirrel-hub')) {
   $e | Add-Member -NotePropertyName LOCAL_AI_ENDPOINT -NotePropertyValue 'http://127.0.0.1:7780' -Force
   $e | Add-Member -NotePropertyName OPENAI_BASE_URL -NotePropertyValue 'http://127.0.0.1:7780/v1' -Force
   $e | Add-Member -NotePropertyName OPENAI_API_KEY -NotePropertyValue 'ollama' -Force
-  $e | Add-Member -NotePropertyName GAIA_MODEL -NotePropertyValue 'gaia-tissue-code:2026-12-05' -Force
+  $e | Add-Member -NotePropertyName GAIA_MODEL -NotePropertyValue 'gaia-tissue-code:2026-12-07' -Force
 }
 $utf8 = New-Object System.Text.UTF8Encoding $false
 [IO.File]::WriteAllText($dest, ($j | ConvertTo-Json -Depth 16), $utf8)

@@ -68,7 +68,13 @@ html, body {
 .sn-tri.body { border-color: color-mix(in srgb, var(--body) 55%, transparent); }
 .sn-tri.body b { color: var(--body); }
 .sn-tri:hover { box-shadow: 0 0 0 1px var(--gold); }
-@media (max-width: 720px) { .sn-triptych { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .sn-triptych { grid-template-columns: 1fr; }
+  .sn-tri span, #hud-tabs[data-hud-cam] .sn-tab { font-size: 12px; }
+  .sn-links, .sn-left, .sn-bottom { flex-wrap: wrap; gap: 6px; }
+  .sn-wrap, .grx-shell { padding: 8px; }
+  .sn-top .sn-brand strong { font-size: 13px; }
+}
 .sn-tab[data-strand="gut"] { border-color: var(--gut); color: var(--gut); }
 .sn-tab[data-strand="brain"] { border-color: var(--brain); color: var(--brain); }
 .sn-tab[data-strand="body"] { border-color: var(--body); color: var(--body); }
@@ -119,3 +125,34 @@ html[data-perm=hard] [data-zone=forge]{display:none}
 html[data-perm=hard] [data-zone=flux]:not(.active){opacity:.4}
 html[data-boom="1"] .sn-wrap{filter:saturate(1.4) contrast(1.15)}
 #sn-perm{position:fixed;left:50%;bottom:calc(var(--rail-b) + 8px);transform:translateX(-50%);z-index:130;display:flex;gap:5px}
+/* PUBLIC HUD ABOVE EARTH — mercator / projects / stellar underlay */
+body.sn-earth-public #hud-ouroboros.sn-earth-under,
+#hud-ouroboros.sn-earth-under {
+  display: block !important;
+  position: fixed;
+  top: var(--rail-t); right: var(--rail-r); bottom: var(--rail-b); left: var(--rail-l);
+  z-index: 1; overflow: auto; margin: 0; border-radius: 0; border: none;
+  box-shadow: none; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 18%, rgba(12,22,40,.92), rgba(3,5,10,.98));
+}
+body.sn-earth-focus #hud-ouroboros.sn-earth-under { pointer-events: auto; z-index: 4; }
+#hud-stage.sn-hud-over-earth { position: relative; z-index: 12; }
+#hud-stage.sn-hud-over-earth .sn-box,
+#hud-stage.sn-hud-over-earth iframe {
+  background: rgba(5,8,15,.78) !important;
+  backdrop-filter: blur(7px);
+  box-shadow: 0 10px 36px rgba(0,0,0,.45);
+}
+body.sn-earth-public .sn-wrap { background: transparent; }
+body.sn-earth-public .sn-wrap::before { opacity: .35; }
+body.sn-earth-focus #hud-stage.sn-hud-over-earth { opacity: .08; pointer-events: none; }
+/* nest → resolve/disclose → always layer null (no window-in-window) */
+html[data-nest="null"] iframe#sn-litho-frame { display: none !important; }
+html[data-nest="open"] { }
+/* 1=1 spots · HUD camera layers 1-2-3 — no interlayer desks */
+body.hud-cam-3d #hud-stage iframe { display: none !important; }
+body.hud-cam-3d #hud-cam { min-height: 58vh; }
+#hud-tabs[data-hud-cam] .sn-tab { font-size: 10px; letter-spacing: .02em; }
+html[data-hud-layer="1"] #hud-tabs .sn-tab[data-layer="1"],
+html[data-hud-layer="2"] #hud-tabs .sn-tab[data-layer="2"],
+html[data-hud-layer="3"] #hud-tabs .sn-tab[data-layer="3"] { box-shadow: 0 0 0 1px var(--hud-layer-tint, #2dd4bf); }

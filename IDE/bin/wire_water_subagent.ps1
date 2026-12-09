@@ -1,8 +1,8 @@
-﻿# Water = SUBAGENT · Cursor cloud = OVER-agent
+# Water = SUBAGENT · Cursor cloud = OVER-agent
 # Local Tower for subtasts via MCP gaia_agent; do not make Gaia the main chat model.
 $ErrorActionPreference = 'Stop'
 $Repo = Join-Path $env:USERPROFILE 'Desktop\Gaia'
-$Model = 'gaia-tissue-code:2026-12-05'
+$Model = 'gaia-tissue-code:2026-12-07'
 $Atomic = 'http://127.0.0.1:7780'
 $AtomicV1 = 'http://127.0.0.1:7780/v1'
 $utf8 = New-Object System.Text.UTF8Encoding $false
@@ -67,7 +67,7 @@ python -c @"
 import json, os, sqlite3, datetime as dt
 db = os.path.expandvars(r'%APPDATA%\Cursor\User\globalStorage\state.vscdb')
 KEY = 'src.vs.platform.reactivestorage.browser.reactiveStorageServiceImpl.persistentStorage.applicationUser'
-PREF = 'gaia-tissue-code:2026-12-05'
+PREF = 'gaia-tissue-code:2026-12-07'
 con = sqlite3.connect(db)
 v = json.loads(con.execute('select value from ItemTable where key=?', (KEY,)).fetchone()[0])
 v['useOpenAIKey'] = False
@@ -128,7 +128,7 @@ $receipt = @{
   ts = (Get-Date -Format 'yyyy-MM-ddTHH:mm:ssK')
   law = 'OVER=Cursor cloud · WATER=subagent'
   over = 'composer / Auto / Ultra (picker)'
-  water = 'MCP gaia_agent · gaia-tissue-code:2026-12-05 · :7780'
+  water = 'MCP gaia_agent · gaia-tissue-code:2026-12-07 · :7780'
   how = @(
     'Keep main chat on Cursor cloud/Auto',
     'Ask over-agent to delegate subtasts via gaia_agent',

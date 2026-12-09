@@ -8,7 +8,27 @@ use std::time::{SystemTime, UNIX_EPOCH};
 static LAST_INJECT_EPOCH: AtomicU64 = AtomicU64::new(0);
 
 pub fn gate_name() -> &'static str {
-    if cfg!(windows) { "northGate" } else { "eastGate" }
+    use std::sync::OnceLock;
+    static G: OnceLock<&'static str> = OnceLock::new();
+    G.get_or_init(|| {
+        if let Ok(v) = std::env::var("GAIA_GATE") {
+            let t = v.trim();
+            if !t.is_empty() {
+                return Box::leak(t.to_string().into_boxed_str());
+            }
+        }
+        if cfg!(windows) {
+            return "northGate";
+        }
+        // Willis VPS hosts nestgate.io BODY — do not mislabel as eastGate.
+        let host = std::fs::read_to_string("/etc/hostname").unwrap_or_default();
+        let host = host.trim().to_ascii_lowercase();
+        if host.contains("syd") || host.contains("willis") || std::path::Path::new("/opt/Gaia/runtime/willis.stamp").exists() {
+            "Willis"
+        } else {
+            "eastGate"
+        }
+    })
 }
 
 pub fn inject_senses_gossip(vantage: &str, subsolar_lat: f64, subsolar_lon: f64, primals_alive: usize, atomic_total: u64) {

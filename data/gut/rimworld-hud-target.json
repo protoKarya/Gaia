@@ -1,0 +1,69 @@
+{
+  "id": "rimworld-hud-target",
+  "game": "RimWorld",
+  "steam_appid": "294100",
+  "run": "steam://rungameid/294100",
+  "install": "M:\\SteamLibrary\\steamapps\\common\\RimWorld",
+  "exe": "RimWorldWin64.exe",
+  "status": "PLAYING_NOW",
+  "role": "colony-sim teacher for ONE NUCLEUS HUD",
+  "law": "RimWorld chrome → Gaia membrane · pawns=primals · alerts=WARNs · resources=caps · work=modes",
+  "map": [
+    {
+      "rim": "resource bar (wood/steel/food/meds/silver)",
+      "gaia": "NUCLEUS capability meters + membrane free/load",
+      "hud": "top strip · compact counts"
+    },
+    {
+      "rim": "colonist bar (bottom pawns)",
+      "gaia": "primals ACTIVE strip (PID + health)",
+      "hud": "bottom colonist/primal rail"
+    },
+    {
+      "rim": "alert stack (top-right)",
+      "gaia": "BTSP / Tower / Neural / gate WARNs",
+      "hud": "stacked amber→red chips · click = inspect"
+    },
+    {
+      "rim": "Architect / Work / Assign / Research / Quests tabs",
+      "gaia": "UNIFY views · Neural methods · graphs",
+      "hud": "tab row = EARTH/FP/FEEL/STEAM/NUCLEUS/COLONY"
+    },
+    {
+      "rim": "Needs + Mood",
+      "gaia": "feel / chipmunk membrane",
+      "hud": "inset FEEL panel"
+    },
+    {
+      "rim": "time controls pause/1×/2×/3×",
+      "gaia": "redox tempo · bootstrap watcher interval",
+      "hud": "tempo chips"
+    },
+    {
+      "rim": "inspect pane (selected pawn/thing)",
+      "gaia": "Neural RPC detail for selected primal/cap",
+      "hud": "right inspect"
+    },
+    {
+      "rim": "threat big/small",
+      "gaia": "mesh gate health · spore inject status",
+      "hud": "threat pulse on alerts"
+    },
+    {
+      "rim": "learning helper",
+      "gaia": "play→HUD coach notes (this atom)",
+      "hud": "COLONY desk tips"
+    }
+  ],
+  "play_session": {
+    "started_utc": "2026-12-03T20:10:00Z",
+    "host": "polaris",
+    "note": "live play feeds HUD grammar — colony sim is the mirror"
+  },
+  "deliverables": [
+    "hud-rimworld-colony.js COLONY unify view",
+    "rimworld-colony.html design board",
+    "rimworld-desk petal",
+    "steam pin 294100"
+  ]
+}

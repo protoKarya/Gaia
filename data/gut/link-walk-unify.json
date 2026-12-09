@@ -1,0 +1,496 @@
+{
+  "ok": true,
+  "stamp": "2026-12-07",
+  "law": "one home per view \u00b7 walk ALL links \u00b7 unify/dedup \u00b7 HEAD atop nestgate \u00b7 crown=github.io",
+  "seeds_n": 24,
+  "pages_walked": 57,
+  "links_found": 695,
+  "ours_n": 667,
+  "external_n": 19,
+  "leaks_n": 9,
+  "dead_n": 31,
+  "dup_groups_n": 5,
+  "canon": {
+    "land": "https://primals.eco/",
+    "up": "https://primal.eco/",
+    "through": "https://nestgate.io/",
+    "play": "https://nestgate.io/play",
+    "hud": "https://hud.primals.eco/senses",
+    "dissolve": "https://hud.primals.eco/",
+    "footprint": "https://footprint.primals.eco/",
+    "crown": "https://protokarya.github.io/sporePrint/",
+    "kevin": "https://kevin.primals.eco/",
+    "water": "https://water.primals.eco/",
+    "detroit": "https://detroit.primals.eco/",
+    "tuebor": "https://tuebor.primals.eco/",
+    "gaia": "https://gaia.primals.eco/",
+    "spore": "https://sporeprint.primals.eco/",
+    "hypothesis": "https://hypothesis.primals.eco/",
+    "cogen": "https://cogen.primals.eco/",
+    "webb": "https://hud.primals.eco/webb",
+    "head": "https://nestgate.io/data/gut/head-totality.json",
+    "rooms": "https://nestgate.io/api/rooms"
+  },
+  "alias": {
+    "https://footprint.primal.eco/": "https://footprint.primals.eco/",
+    "https://footprint.primal.eco": "https://footprint.primals.eco/",
+    "https://www.footprint.primals.eco/": "https://footprint.primals.eco/",
+    "https://primals.eco/footprint/": "https://footprint.primals.eco/",
+    "https://primals.eco/footprint": "https://footprint.primals.eco/",
+    "https://hud.primals.eco/senses#mesh": "https://hud.primals.eco/senses#mesh",
+    "https://hud.home.primals.eco/senses": "https://hud.primals.eco/senses",
+    "https://www.hud.primals.eco/senses": "https://hud.primals.eco/senses",
+    "https://www.nestgate.io/": "https://nestgate.io/",
+    "https://www.nestgate.io/play": "https://nestgate.io/play",
+    "https://www.primals.eco/": "https://primals.eco/",
+    "https://protokarya.github.io/thesis/": "https://protokarya.github.io/sporePrint/thesis/",
+    "http://nestgate.io/": "https://nestgate.io/",
+    "http://hud.primals.eco/senses": "https://hud.primals.eco/senses",
+    "http://primals.eco/": "https://primals.eco/"
+  },
+  "pages": [
+    "https://detroit.primals.eco/",
+    "https://footprint.primals.eco/",
+    "https://gaia.primals.eco/",
+    "https://hud.home.primals.eco/senses#detroit",
+    "https://hud.home.primals.eco/senses#university",
+    "https://hud.primals.eco/",
+    "https://hud.primals.eco/paintings",
+    "https://hud.primals.eco/senses",
+    "https://hud.primals.eco/senses#watering",
+    "https://hud.primals.eco/webb",
+    "https://kenshi.primals.eco/",
+    "https://kevin.primals.eco/",
+    "https://nestgate.io/",
+    "https://nestgate.io/?from=hud-trefoil",
+    "https://nestgate.io/?from=play",
+    "https://nestgate.io/api/feet",
+    "https://nestgate.io/api/nest",
+    "https://nestgate.io/api/rooms",
+    "https://nestgate.io/api/self-walk",
+    "https://nestgate.io/atlas",
+    "https://nestgate.io/atlas?from=hud-trefoil",
+    "https://nestgate.io/data/gut/head-totality.json",
+    "https://nestgate.io/play",
+    "https://nestgate.io/play?from=hud-trefoil",
+    "https://nestgate.io/play?room=times-tables",
+    "https://nestgate.io/reedit",
+    "https://nestgate.io/rss",
+    "https://primal.eco/",
+    "https://primals.eco/",
+    "https://primals.eco/anderson-lab",
+    "https://primals.eco/api",
+    "https://primals.eco/campfire",
+    "https://primals.eco/cast",
+    "https://primals.eco/gis",
+    "https://primals.eco/gonzales",
+    "https://primals.eco/hire",
+    "https://primals.eco/hud",
+    "https://primals.eco/ide",
+    "https://primals.eco/membrane",
+    "https://primals.eco/organism",
+    "https://primals.eco/pulse",
+    "https://primals.eco/resume",
+    "https://primals.eco/resume-short",
+    "https://primals.eco/rss",
+    "https://primals.eco/senses",
+    "https://primals.eco/senses#membrane",
+    "https://primals.eco/senses#mesh",
+    "https://primals.eco/sporeprint",
+    "https://primals.eco/sporeprint/science/01-anderson-qs",
+    "https://primals.eco/sporeprint/science/12-immunological-anderson",
+    "https://primals.eco/static/resume.html",
+    "https://primals.eco/stories",
+    "https://protokarya.github.io/sporePrint",
+    "https://reedit.primals.eco/",
+    "https://sporeprint.primals.eco/",
+    "https://tuebor.primals.eco/",
+    "https://water.primals.eco/"
+  ],
+  "leaks": [
+    "http://170.64.190.68:8097/thin/experiments",
+    "http://192.168.4.114:8095/api/experiments",
+    "http://192.168.4.114:8096/data/reality/globe-land.json",
+    "http://192.168.4.114:8096/data/reality/solar-celestial-triad.json",
+    "http://192.168.4.114:8096/gardens/proto/footPrint",
+    "http://192.168.4.114:8096/static/js/gaia-orrery.js",
+    "http://hud.gaia:8795/api/tideglass",
+    "http://hud.gaia:8795/api/tissue",
+    "http://hud.gaia:8795/water"
+  ],
+  "dead": [
+    {
+      "url": "https://primal.eco/",
+      "status": 0
+    },
+    {
+      "url": "https://hud.home.primals.eco/senses#university",
+      "status": 0
+    },
+    {
+      "url": "https://hud.home.primals.eco/senses#detroit",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/senses#mesh",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/resume",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/hud",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/senses",
+      "status": 502
+    },
+    {
+      "url": "https://primals.eco/gis",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/senses#membrane",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/hire",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/sporeprint/science/01-anderson-qs",
+      "status": 0
+    },
+    {
+      "url": "https://primals.eco/sporeprint/science/12-immunological-anderson",
+      "status": 0
+    },
+    {
+      "url": "http://192.168.4.114:8096/data/reality/globe-land.json",
+      "status": 404
+    },
+    {
+      "url": "http://192.168.4.114:8096/data/reality/solar-celestial-triad.json",
+      "status": 404
+    },
+    {
+      "url": "http://192.168.4.114:8096/gardens/proto/footPrint",
+      "status": 404
+    },
+    {
+      "url": "http://192.168.4.114:8096/static/js/gaia-orrery.js",
+      "status": 404
+    },
+    {
+      "url": "http://hud.gaia:8795/api/tideglass",
+      "status": 0
+    },
+    {
+      "url": "http://hud.gaia:8795/api/tissue",
+      "status": 0
+    },
+    {
+      "url": "http://hud.gaia:8795/water",
+      "status": 0
+    },
+    {
+      "url": "https://detroit.hud.home.primals.eco/",
+      "status": 0
+    },
+    {
+      "url": "https://detroit.primals.eco/senses#mesh",
+      "status": 0
+    },
+    {
+      "url": "https://footprint.primal.eco/",
+      "status": 0
+    },
+    {
+      "url": "https://git.primals.eco/publicRecord/detroit",
+      "status": 404
+    },
+    {
+      "url": "https://git.primals.eco/publicRecord/detroit/src/branch/main/CITATION.cff",
+      "status": 404
+    },
+    {
+      "url": "https://git.primals.eco/publicRecord/detroit/src/branch/main/content-manifest.toml",
+      "status": 404
+    },
+    {
+      "url": "https://hud.home.primals.eco/senses",
+      "status": 0
+    },
+    {
+      "url": "https://hud.home.primals.eco/senses#klein-fold",
+      "status": 0
+    },
+    {
+      "url": "https://kevin.primals.eco/cdn-cgi/l/email-protection",
+      "status": 404
+    },
+    {
+      "url": "https://kevin.primals.eco/paintings",
+      "status": 0
+    },
+    {
+      "url": "https://kevin.primals.eco/senses#yellowstone",
+      "status": 0
+    },
+    {
+      "url": "https://nestgate.io/cdn-cgi/l/email-protection",
+      "status": 404
+    }
+  ],
+  "dups": [
+    {
+      "semantic": "play",
+      "n": 359,
+      "home": "https://nestgate.io/play",
+      "urls": [
+        "https://nestgate.io/play",
+        "https://nestgate.io/play?from=hud-trefoil",
+        "https://nestgate.io/play?room=agm-mean",
+        "https://nestgate.io/play?room=airy",
+        "https://nestgate.io/play?room=aizawa",
+        "https://nestgate.io/play?room=am-modulation",
+        "https://nestgate.io/play?room=apollonian",
+        "https://nestgate.io/play?room=archimedean",
+        "https://nestgate.io/play?room=arecibo",
+        "https://nestgate.io/play?room=astroid",
+        "https://nestgate.io/play?room=attention",
+        "https://nestgate.io/play?room=audioactive",
+        "https://nestgate.io/play?room=baker",
+        "https://nestgate.io/play?room=barnsley-fern",
+        "https://nestgate.io/play?room=basel",
+        "https://nestgate.io/play?room=bayes-update",
+        "https://nestgate.io/play?room=beats",
+        "https://nestgate.io/play?room=beatty",
+        "https://nestgate.io/play?room=bedhead",
+        "https://nestgate.io/play?room=benford"
+      ]
+    },
+    {
+      "semantic": "crown",
+      "n": 30,
+      "home": "https://protokarya.github.io/sporePrint/",
+      "urls": [
+        "https://protokarya.github.io/sporePrint",
+        "https://protokarya.github.io/sporePrint/architecture",
+        "https://protokarya.github.io/sporePrint/architecture/mesh-topology",
+        "https://protokarya.github.io/sporePrint/architecture/nucleus-architecture",
+        "https://protokarya.github.io/sporePrint/backstory",
+        "https://protokarya.github.io/sporePrint/cogen",
+        "https://protokarya.github.io/sporePrint/contact",
+        "https://protokarya.github.io/sporePrint/data",
+        "https://protokarya.github.io/sporePrint/foundation",
+        "https://protokarya.github.io/sporePrint/getting-started",
+        "https://protokarya.github.io/sporePrint/guidestone",
+        "https://protokarya.github.io/sporePrint/hypothesis",
+        "https://protokarya.github.io/sporePrint/kantheosis",
+        "https://protokarya.github.io/sporePrint/lab",
+        "https://protokarya.github.io/sporePrint/lab/getting-started-plasmidbin",
+        "https://protokarya.github.io/sporePrint/lab/living-systems",
+        "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-python-vs-rust",
+        "https://protokarya.github.io/sporePrint/lab/wetspring-validation",
+        "https://protokarya.github.io/sporePrint/methodology",
+        "https://protokarya.github.io/sporePrint/methodology/k-nome-programming"
+      ]
+    },
+    {
+      "semantic": "hud",
+      "n": 13,
+      "home": "https://hud.primals.eco/senses",
+      "urls": [
+        "https://hud.home.primals.eco/senses",
+        "https://hud.home.primals.eco/senses#detroit",
+        "https://hud.home.primals.eco/senses#klein-fold",
+        "https://hud.home.primals.eco/senses#university",
+        "https://hud.primals.eco/senses",
+        "https://hud.primals.eco/senses#anderson",
+        "https://hud.primals.eco/senses#earth",
+        "https://hud.primals.eco/senses#hypothesis",
+        "https://hud.primals.eco/senses#mesh",
+        "https://hud.primals.eco/senses#skunky",
+        "https://hud.primals.eco/senses#university",
+        "https://hud.primals.eco/senses#watering",
+        "https://hud.primals.eco/senses#yellowstone"
+      ]
+    },
+    {
+      "semantic": "footprint",
+      "n": 4,
+      "home": "https://footprint.primals.eco/",
+      "urls": [
+        "https://footprint.primal.eco/",
+        "https://footprint.primals.eco/",
+        "https://footprint.primals.eco/footprint?m=20261207",
+        "https://primals.eco/footprint"
+      ]
+    },
+    {
+      "semantic": "through",
+      "n": 3,
+      "home": "https://nestgate.io/",
+      "urls": [
+        "https://nestgate.io/",
+        "https://nestgate.io/?from=hud-trefoil",
+        "https://nestgate.io/?from=play"
+      ]
+    }
+  ],
+  "alias_hits": [
+    {
+      "from": "https://footprint.primal.eco/",
+      "to": "https://footprint.primals.eco/",
+      "status": 0
+    },
+    {
+      "from": "https://hud.home.primals.eco/senses",
+      "to": "https://hud.primals.eco/senses",
+      "status": 0
+    },
+    {
+      "from": "https://primals.eco/footprint",
+      "to": "https://footprint.primals.eco/",
+      "status": -1
+    },
+    {
+      "from": "https://protokarya.github.io/thesis",
+      "to": "https://protokarya.github.io/sporePrint/thesis/",
+      "status": -1
+    }
+  ],
+  "actions": [
+    {
+      "op": "redirect_or_rewrite",
+      "from": "https://footprint.primal.eco/",
+      "to": "https://footprint.primals.eco/",
+      "status": 0
+    },
+    {
+      "op": "redirect_or_rewrite",
+      "from": "https://hud.home.primals.eco/senses",
+      "to": "https://hud.primals.eco/senses",
+      "status": 0
+    },
+    {
+      "op": "redirect_or_rewrite",
+      "from": "https://primals.eco/footprint",
+      "to": "https://footprint.primals.eco/",
+      "status": -1
+    },
+    {
+      "op": "redirect_or_rewrite",
+      "from": "https://protokarya.github.io/thesis",
+      "to": "https://protokarya.github.io/sporePrint/thesis/",
+      "status": -1
+    },
+    {
+      "op": "unify_footprint",
+      "home": "https://footprint.primals.eco/",
+      "collapse": [
+        "https://footprint.primal.eco/",
+        "https://footprint.primals.eco/",
+        "https://footprint.primals.eco/footprint?m=20261207",
+        "https://primals.eco/footprint"
+      ],
+      "note": "self_walk + nest homes + chrome-wire must use footprint.primals.eco"
+    },
+    {
+      "op": "update_self_walk_nodes",
+      "add": [
+        "crown",
+        "footprint.primals.eco",
+        "head-totality"
+      ],
+      "fix": {
+        "foot": "https://footprint.primals.eco/"
+      }
+    }
+  ],
+  "status_sample": {
+    "http://170.64.190.68:8097/thin/experiments": 200,
+    "http://192.168.4.114:8095/api/experiments": 200,
+    "http://192.168.4.114:8096/data/reality/globe-land.json": 404,
+    "http://192.168.4.114:8096/data/reality/solar-celestial-triad.json": 404,
+    "http://192.168.4.114:8096/gardens/proto/footPrint": 404,
+    "http://192.168.4.114:8096/static/js/gaia-orrery.js": 404,
+    "http://hud.gaia:8795/api/tideglass": 0,
+    "http://hud.gaia:8795/api/tissue": 0,
+    "http://hud.gaia:8795/water": 0,
+    "https://academy.primals.eco/": 200,
+    "https://art.primals.eco/": 200,
+    "https://clutch.primals.eco/": 200,
+    "https://cogen.primals.eco/": 200,
+    "https://detroit.hud.home.primals.eco/": 0,
+    "https://detroit.primals.eco/": 200,
+    "https://detroit.primals.eco/about": 200,
+    "https://detroit.primals.eco/analysis": 200,
+    "https://detroit.primals.eco/analysis/anderson-localization": 200,
+    "https://detroit.primals.eco/analysis/funding-flow": 200,
+    "https://detroit.primals.eco/analysis/institutional-capture-graph": 200,
+    "https://detroit.primals.eco/analysis/rico-pattern": 200,
+    "https://detroit.primals.eco/books": 200,
+    "https://detroit.primals.eco/contact": 200,
+    "https://detroit.primals.eco/coverage": 200,
+    "https://detroit.primals.eco/evidence": 200,
+    "https://detroit.primals.eco/legal": 200,
+    "https://detroit.primals.eco/llms.txt": 200,
+    "https://detroit.primals.eco/network": 200,
+    "https://detroit.primals.eco/network/actors/brian-banks": 200,
+    "https://detroit.primals.eco/network/judges/cylenthia-miller": 200,
+    "https://detroit.primals.eco/open-letters": 200,
+    "https://detroit.primals.eco/path": 200,
+    "https://detroit.primals.eco/path/attorneys": 200,
+    "https://detroit.primals.eco/path/journalists": 200,
+    "https://detroit.primals.eco/path/parents": 200,
+    "https://detroit.primals.eco/path/voters": 200,
+    "https://detroit.primals.eco/senses#mesh": 0,
+    "https://detroit.primals.eco/signal": 200,
+    "https://detroit.primals.eco/site-index": 200,
+    "https://detroit.primals.eco/sources": 200,
+    "https://detroit.primals.eco/sporeprint/cogen/EPITOPE_SORT_COMPRESSION": 200,
+    "https://detroit.primals.eco/sporeprint/science/61_membrane_shares_all_zk_gaia": 200,
+    "https://detroit.primals.eco/timeline": 200,
+    "https://detroit.primals.eco/validate": 200,
+    "https://footprint.primal.eco/": 0,
+    "https://footprint.primals.eco/": 200,
+    "https://footprint.primals.eco/footprint?m=20261207": 200,
+    "https://fossil.primals.eco/": 200,
+    "https://gaia.primals.eco/": 200,
+    "https://gaia.primals.eco/api/university": 200,
+    "https://game.primals.eco/": 200,
+    "https://gis.primals.eco/": 200,
+    "https://git.primals.eco/": 200,
+    "https://git.primals.eco/publicRecord/detroit": 404,
+    "https://git.primals.eco/publicRecord/detroit/src/branch/main/CITATION.cff": 404,
+    "https://git.primals.eco/publicRecord/detroit/src/branch/main/content-manifest.toml": 404,
+    "https://gorilla.primals.eco/": 200,
+    "https://home.primals.eco/": 200,
+    "https://hud.home.primals.eco/senses": 0,
+    "https://hud.home.primals.eco/senses#detroit": 0,
+    "https://hud.home.primals.eco/senses#klein-fold": 0,
+    "https://hud.home.primals.eco/senses#university": 0,
+    "https://hud.primals.eco/": 200,
+    "https://hud.primals.eco/api/experiments/runs": 200,
+    "https://hud.primals.eco/api/rooms": 200,
+    "https://hud.primals.eco/api/self-walk": 200,
+    "https://hud.primals.eco/book": 200,
+    "https://hud.primals.eco/nest": 200,
+    "https://hud.primals.eco/paintings": 200,
+    "https://hud.primals.eco/senses": 200,
+    "https://hud.primals.eco/senses#anderson": 200,
+    "https://hud.primals.eco/senses#earth": 200,
+    "https://hud.primals.eco/senses#hypothesis": 200,
+    "https://hud.primals.eco/senses#mesh": 200,
+    "https://hud.primals.eco/senses#skunky": 200,
+    "https://hud.primals.eco/senses#university": 200,
+    "https://hud.primals.eco/senses#watering": 200,
+    "https://hud.primals.eco/senses#yellowstone": 200,
+    "https://hud.primals.eco/sporeprint/hypothesis": 200,
+    "https://hud.primals.eco/sporeprint/science/61_membrane_shares_all_zk_gaia": 200
+  }
+}

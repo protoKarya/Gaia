@@ -51,8 +51,8 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
         let fill = if gold { "#fde047" } else { *col };
         svg.push_str(&format!("<circle cx='{px:.1}' cy='{py:.1}' r='{}' fill='{fill}'/><text x='{px:.1}' y='{:.1}' text-anchor='middle' fill='{fill}' font-size='8' font-family='monospace'>{lbl} {lat:.1},{lon:.1}</text>", if gold { 7 } else { 5 }, py - 8.0));
     }
-    let (sx, sy) = proj(42.6890, -84.5431);
-    svg.push_str(&format!("<rect x='{:.1}' y='{:.1}' width='8' height='8' fill='#000' stroke='#fde047' transform='rotate(45 {sx:.1} {sy:.1})'/><text x='{sx:.1}' y='{:.1}' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>SURFACE NULL 42.6890N 84.5431W</text>", sx - 4.0, sy - 4.0, sy - 12.0));
+    let (sx, sy) = proj(42.7226, -84.4748);
+    svg.push_str(&format!("<rect x='{:.1}' y='{:.1}' width='8' height='8' fill='#000' stroke='#fde047' transform='rotate(45 {sx:.1} {sy:.1})'/><text x='{sx:.1}' y='{:.1}' text-anchor='middle' fill='#fde047' font-size='8' font-family='monospace'>PUBLIC CRUST · MSU ADDRC</text>", sx - 4.0, sy - 4.0, sy - 12.0));
     svg.push_str("<text x='14' y='170' fill='#94a3b8' font-size='8' font-family='monospace'>crust null ≠ core null · moon+sun shadow overlay the same lat/lon · SYD is the Australia option</text></svg>");
     let mut kml = String::from("<?xml version='1.0'?><kml xmlns='http://www.opengis.net/kml/2.2'><Document><name>Gaia public VPS GIS</name>");
     for (lbl, lat, lon, _) in live {
@@ -60,7 +60,7 @@ pub fn build_gis_anchor_json(repo: &Path) -> String {
     }
     kml.push_str("</Document></kml>");
     format!(
-        "{{\"ok\":true,\"visibility\":\"public\",\"lan\":\"ips-private\",\"live\":5,\"ssh_22\":\"all-open\",\"surface_null\":{{\"lat\":42.6890292,\"lon\":-84.5431238,\"addr\":\"4422 Southgate Ave, Lansing MI 48910\"}},\"gaia_null\":\"molten core of Terra\",\"coverage\":{{\"sphere_pct\":8.2,\"lon_span_deg\":228.0,\"hemisphere\":\"north+syd\",\"south\":\"SYD live\",\"place_next\":\"GRU\",\"why\":\"Sydney is on. Open GRU/JNB as needed.\"}},\"next\":[\"GRU\",\"JNB\"],\"evening\":{{\"cloudflare\":\"backend · admit real cf.dns then tunnel\",\"google_earth\":\"external · public KML only\"}},\"legs\":[{}],\"kml\":\"{}\",\"svg\":\"{}\",\"earth\":\"https://earth.google.com/web/@-33.8688,151.2093,4000000a,0d,35y,0h,0t,0r\",\"cloud\":{cloud}}}",
+        "{{\"ok\":true,\"visibility\":\"public\",\"lan\":\"ips-private\",\"live\":5,\"ssh_22\":\"all-open\",\"surface_null\":{{\"lat\":42.6890292,\"lon\":-84.5431238,\"label\":\"SURFACE NULL · 4422 Southgate\",\"law\":\"ALL HUD views share this ONE null\"}},\"gaia_null\":\"molten core of Terra\",\"coverage\":{{\"sphere_pct\":8.2,\"lon_span_deg\":228.0,\"hemisphere\":\"north+syd\",\"south\":\"SYD live\",\"place_next\":\"GRU\",\"why\":\"Sydney is on. Open GRU/JNB as needed.\"}},\"next\":[\"GRU\",\"JNB\"],\"evening\":{{\"cloudflare\":\"backend · admit real cf.dns then tunnel\",\"google_earth\":\"external · public KML only\"}},\"legs\":[{}],\"kml\":\"{}\",\"svg\":\"{}\",\"earth\":\"https://earth.google.com/web/@42.6890292,-84.5431238,4000000a,0d,35y,0h,0t,0r\",\"cloud\":{cloud}}}",
         legs.join(","),
         esc(&kml),
         esc(&svg)

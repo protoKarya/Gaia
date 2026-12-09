@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "organ": "sibling-ingest-longform",
+  "ts": "2026-12-05T09:56:00-05:00",
+  "commit": "5b90db290",
+  "branch": "northgate/redox-living-mesh-2026-11-29",
+  "role": "sibling_execute",
+  "parent": "guidance",
+  "backend": "biomeGate",
+  "preferred": "gaia-tissue-code:2026-12-05",
+  "composer_dogfood": "PENDING_HUMAN_OVERRIDE",
+  "hold": "footprint_eastgate_mesh_json",
+  "prove": {
+    "heart": 200,
+    "fleet": "4/59",
+    "hud_ai": 200,
+    "nanowire": 200
+  },
+  "nanowire": "https://soft-cobras-prove.loca.lt/v1",
+  "nanowire_tip_file": "runtime/gaia-openai-base.txt",
+  "override": {
+    "base_url": "https://soft-cobras-prove.loca.lt/v1",
+    "api_key": "ollama",
+    "model": "gaia-tissue-code:2026-12-05",
+    "action": "Reload Window"
+  },
+  "handoff": "wateringHole/handoffs/SIBLING_INGEST_LONGFORM_2026-12-05.md",
+  "law": "eastgate CF sacred · no IDE browser MCP · no part swaps until green"
+}

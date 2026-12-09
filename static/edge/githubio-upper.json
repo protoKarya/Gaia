@@ -1,0 +1,45 @@
+{
+  "ts": "2026-12-02T22:00:00Z",
+  "type": "GITHUBIO-UPPER",
+  "law": "protokarya.github.io/sporePrint is UPPER written host · sporeprint.primals.eco redirects into it · feet CATCH failed gateways back into hud.primals.eco mesh",
+  "upper_door": "https://protokarya.github.io/sporePrint/",
+  "primals_door": "https://sporeprint.primals.eco/",
+  "hud_mesh": "https://hud.primals.eco/senses#mesh",
+  "pages": {
+    "home": "https://protokarya.github.io/sporePrint/",
+    "living_systems": "https://protokarya.github.io/sporePrint/lab/living-systems/",
+    "pseudospore": "https://protokarya.github.io/sporePrint/pseudospore/",
+    "thesis": "https://protokarya.github.io/sporePrint/thesis/"
+  },
+  "catch": [
+    {
+      "fail": "https://protokarya.github.io/thesis/",
+      "why": "wrong path · thesis lives under /sporePrint/thesis/",
+      "live": "https://protokarya.github.io/sporePrint/thesis/",
+      "hud": "https://hud.primals.eco/senses#hypothesis"
+    },
+    {
+      "fail": "https://protokarya.github.io/",
+      "why": "org root has no Pages site",
+      "live": "https://protokarya.github.io/sporePrint/",
+      "hud": "https://hud.primals.eco/senses#mesh"
+    },
+    {
+      "fail": "thesis.primals.eco 502",
+      "live": "https://protokarya.github.io/sporePrint/thesis/",
+      "hud": "https://hud.primals.eco/senses"
+    },
+    {
+      "fail": "detroit.primals.eco 521",
+      "live": "https://detroit.primals.eco/",
+      "hud": "https://hud.primals.eco/senses"
+    }
+  ],
+  "back_into_hud": [
+    "https://hud.primals.eco/",
+    "https://hud.primals.eco/senses",
+    "https://hud.primals.eco/senses#mesh",
+    "https://hud.primals.eco/js/hud-widget.js",
+    "https://hud.primals.eco/js/footer-ring.js"
+  ]
+}

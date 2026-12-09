@@ -1,0 +1,15 @@
+﻿{
+    "ts":  "2026-12-03T20:09:11.2539443Z",
+    "phase":  2,
+    "crushed_clones_gb":  9.392,
+    "c_free_gb":  170.891,
+    "temp_remain_gb":  1.2,
+    "fossil_dir":  "C:\\Users\\mokke\\Desktop\\Gaia\\fossilRecord\\crush-2026-12-03",
+    "kept":  [
+                 "ubuntu ISO",
+                 "bak biomeos stamps",
+                 "archaeology",
+                 "FOSSIL_CLONE_INDEX.json"
+             ],
+    "law":  "Steam/NUCLEUS/Ollama untouched · clone mirrors crushed after index"
+}

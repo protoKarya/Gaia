@@ -1,0 +1,29 @@
+{
+  "index_len": 432549,
+  "deps": [
+    {
+      "dep": "assets/nucleus-dogfood-D3GPzSn-.js",
+      "status": 200,
+      "ct": "text/javascript",
+      "len": 2582,
+      "html": false
+    },
+    {
+      "dep": "assets/vendor-leaflet-Dn9YrUTg.js",
+      "status": 200,
+      "ct": "text/javascript",
+      "len": 427058,
+      "html": false
+    },
+    {
+      "dep": "assets/vendor-turf-BQZrV7xc.js",
+      "status": 200,
+      "ct": "text/javascript",
+      "len": 314654,
+      "html": false
+    }
+  ],
+  "dynamic_imports": [
+    "./nucleus-dogfood-D3GPzSn-.js"
+  ]
+}

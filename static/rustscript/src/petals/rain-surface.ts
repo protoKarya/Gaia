@@ -1,6 +1,6 @@
 /**
  * rain-surface — thymus/rain drop surface algebra (rustScript).
- * MEITOU catch-up. Protein twin: static/js/redox/rain-surface.js
+ * MEITOU catch-up. Protein twin: static/js/redox/emitted/rain-surface.js
  */
 import { Result, Ok, Err } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';

@@ -1,6 +1,6 @@
 /**
  * pi-windows — NULL/SOFT/HARD π window chirality (rustScript).
- * MEITOU catch-up. Protein twin: static/js/redox/pi-windows.js
+ * MEITOU catch-up. Protein twin: static/js/redox/emitted/pi-windows.js
  */
 import { register } from '../amalgam-bus';
 

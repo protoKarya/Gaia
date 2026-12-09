@@ -1,0 +1,150 @@
+
+[submodule "ingested/blisspixel/AgentCiv"]
+	path = ingested/blisspixel/AgentCiv
+	url = https://github.com/blisspixel/AgentCiv.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/ModelPrepper"]
+	path = ingested/blisspixel/ModelPrepper
+	url = https://github.com/blisspixel/ModelPrepper.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/NephMesh"]
+	path = ingested/blisspixel/NephMesh
+	url = https://github.com/blisspixel/NephMesh.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/VibeSnake"]
+	path = ingested/blisspixel/VibeSnake
+	url = https://github.com/blisspixel/VibeSnake.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/deepr"]
+	path = ingested/blisspixel/deepr
+	url = https://github.com/blisspixel/deepr.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/fartapp"]
+	path = ingested/blisspixel/fartapp
+	url = https://github.com/blisspixel/fartapp.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/fitr"]
+	path = ingested/blisspixel/fitr
+	url = https://github.com/blisspixel/fitr.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/fragr"]
+	path = ingested/blisspixel/fragr
+	url = https://github.com/blisspixel/fragr.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/nemalo"]
+	path = ingested/blisspixel/nemalo
+	url = https://github.com/blisspixel/nemalo.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/noter"]
+	path = ingested/blisspixel/noter
+	url = https://github.com/blisspixel/noter.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/numinous"]
+	path = ingested/blisspixel/numinous
+	url = https://github.com/blisspixel/numinous.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/privr"]
+	path = ingested/blisspixel/privr
+	url = https://github.com/blisspixel/privr.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/quotabot"]
+	path = ingested/blisspixel/quotabot
+	url = https://github.com/blisspixel/quotabot.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/retonr"]
+	path = ingested/blisspixel/retonr
+	url = https://github.com/blisspixel/retonr.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/sealr"]
+	path = ingested/blisspixel/sealr
+	url = https://github.com/blisspixel/sealr.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/sealr-validation"]
+	path = ingested/blisspixel/sealr-validation
+	url = https://github.com/blisspixel/sealr-validation.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/sigy"]
+	path = ingested/blisspixel/sigy
+	url = https://github.com/blisspixel/sigy.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/unpackr"]
+	path = ingested/blisspixel/unpackr
+	url = https://github.com/blisspixel/unpackr.git
+	ignore = dirty
+
+[submodule "ingested/blisspixel/viewr"]
+	path = ingested/blisspixel/viewr
+	url = https://github.com/blisspixel/viewr.git
+	ignore = dirty
+
+[submodule "agentReagents"]
+	path = agentReagents
+	url = https://github.com/protoKarya/agentReagents
+	ignore = dirty
+
+[submodule "benchScale"]
+	path = benchScale
+	url = https://github.com/protoKarya/benchScale
+	ignore = dirty
+
+[submodule "gardens/dromedary"]
+	path = gardens/dromedary
+	url = https://github.com/protoKarya/dromedary
+	ignore = dirty
+
+[submodule "gates/biomegate"]
+	path = gates/biomegate
+	url = https://github.com/protoKarya/biomegate
+	ignore = dirty
+
+[submodule "sporePrint"]
+	path = sporePrint
+	url = https://github.com/protoKarya/sporePrint
+	ignore = dirty
+
+[submodule "whitePaper"]
+	path = whitePaper
+	url = https://github.com/protoKarya/whitePaper
+	ignore = dirty
+
+[submodule "primals/biomeOS"]
+	path = primals/biomeOS
+	url = https://github.com/protoKarya/biomeOS
+	ignore = dirty
+
+[submodule "primals/petalTongue"]
+	path = primals/petalTongue
+	url = https://github.com/protoKarya/petalTongue
+	ignore = dirty
+
+[submodule "primals/songBird"]
+	path = primals/songBird
+	url = https://github.com/protoKarya/songBird
+	ignore = dirty
+
+[submodule "primals/squirrel"]
+	path = primals/squirrel
+	url = https://github.com/protoKarya/squirrel
+	ignore = dirty
+
+[submodule "ingested/eastgate-footprint/github-tip"]
+	path = ingested/eastgate-footprint/github-tip
+	url = https://github.com/protoKarya/github-tip
+	ignore = dirty

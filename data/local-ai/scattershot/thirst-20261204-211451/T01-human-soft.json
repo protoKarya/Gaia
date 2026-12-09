@@ -1,0 +1,19 @@
+﻿{
+    "id":  "T01-human-soft",
+    "note":  "human Eardancer soft thirst · face clear · golden hour",
+    "seed":  1782993137,
+    "preset":  "none",
+    "strength":  0,
+    "detail":  "photo-real",
+    "sampler":  "DPM++ 2M",
+    "scheduler":  "Karras",
+    "steps":  28,
+    "cfg":  5.5,
+    "w":  768,
+    "h":  1024,
+    "seconds":  3.49,
+    "prompt":  "photorealistic thirst trap portrait, beautiful androgynous dancer called the Eardancer, clearly human face, warm living skin, catchlight in eyes, soft golden-hour rim light, sweat sheen, open collar techwear jacket slipping off one shoulder, bedroom eyes looking into camera, shallow depth of field 85mm f1.8, natural pores, reddit-worthy, intimate, seductive but elegant",
+    "negative":  "uncanny valley, plastic skin, doll face, dead eyes, wax figure, CGI, 3d render, oversmoothed, deformed, bad anatomy, extra limbs, fused fingers, watermark, text, logo, lowres, blurry, oversharpen, harsh HDR",
+    "file":  "C:\\Users\\mokke\\Desktop\\Gaia\\data\\local-ai\\scattershot\\thirst-20261204-211451\\T01-human-soft.png",
+    "lane":  "thirst-r34-local"
+}

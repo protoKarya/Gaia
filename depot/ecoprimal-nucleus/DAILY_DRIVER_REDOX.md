@@ -17,11 +17,12 @@
 
 | WARN in log | Meaning / redox |
 |-------------|-----------------|
-| `socket did not appear within timeout` | Was expected on TCP/Windows. **Now skipped**: pid-first readiness, no 10s×13 UDS wait. |
-| `tarpc Unix transport unavailable on Windows` | **Wired**: TCP sidecar binds `127.0.0.1:0`, writes `.tarpc.port` for clients. |
-| `BTSP tunnel … within 30s` | Bootstrap race · capabilities still register after wait |
-| `Neural API rescan … unix:// timed out` | **Prefer TCP `:31415`** on Windows for topology.rescan |
-| `Discovery provider socket not found` | Same TCP mode · songbird ACTIVE anyway |
+| `socket did not appear within timeout` | **Fixed**: pid-first (`tcp/windows — UDS wait skipped`) |
+| `tarpc Unix transport unavailable on Windows` | **Fixed**: TCP sidecar + `.tarpc.port` |
+| `BTSP tunnel … within 30s` | **Fixed**: Tower wait = sock **OR** pid → Connected gen1 |
+| `Neural API rescan … timed out` | **Fixed**: TCP `:31415` + retry/backoff |
+| `Discovery provider socket not found` | **Fixed**: INFO skip on pid/tcp (Neural covers) |
+| `tower_join.py SyntaxWarning` | **Fixed**: raw docstring |
 
 Do **not** treat legacy sock WARNs as “NUCLEUS dead.” Check ACTIVE transitions + `:31415` + `:11434`.
 

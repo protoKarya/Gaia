@@ -1,6 +1,6 @@
 /**
  * earth-amalgam — One Earth pin merge (rustScript core).
- * Full drag/boot protein twin: static/js/redox/earth-amalgam.js
+ * Full drag/boot protein twin: static/js/redox/emitted/earth-amalgam.js
  */
 import { Option, Some, None, fromNullable, isSome } from '@protokarya/rustscript';
 import { register } from '../amalgam-bus';

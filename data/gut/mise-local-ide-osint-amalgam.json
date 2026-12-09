@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "organ": "mise-local-ide-osint-amalgam",
+  "ts": "2026-12-05T12:10:00-05:00",
+  "osint_winners": ["Continue.dev", "Aider", "Cline/Roo", "Tabby", "Void(watch)", "Gaia PATH2 fossil"],
+  "pattern": "editor_shell + OpenAI_/v1 + optional_MCP",
+  "amalgam": {
+    "shell": ["gaia-ide:3142", "VS Code + Continue"],
+    "atomic": "http://127.0.0.1:7780/v1",
+    "mcp": ["squirrel", "gaia-hands"],
+    "big_brother": "Cursor Ultra"
+  },
+  "next": ["mcp_retarget_tower_atomic.ps1", "install Continue", "copy continue-gaia-atomic.config.json"],
+  "handoff": "wateringHole/handoffs/MISE_LOCAL_ONLY_IDE_OSINT_AMALGAM_2026-12-05.md"
+}

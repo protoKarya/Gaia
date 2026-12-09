@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "organ": "ai-coliseum",
+  "ts": "2026-12-07T06:54:22-05:00",
+  "coliseum": "http://192.168.4.114:11434/v1",
+  "forge_lan": "http://192.168.4.106:11434",
+  "gut": "http://192.168.4.248:11436",
+  "dogfood": "COLISEUM_CODE_14B  \nfn lan_pulse() -> Result<(), std::io::Error> { /* ... */ }",
+  "tissues_live": [
+    "gaia-tissue-code:2026-12-07",
+    "gaia-tissue-cortex:2026-12-07",
+    "gaia-tissue-reason:2026-12-07",
+    "gaia-tissue-heart:2026-12-05",
+    "qwen2.5-coder:14b",
+    "phi3:latest"
+  ]
+}

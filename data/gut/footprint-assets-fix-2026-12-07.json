@@ -1,0 +1,41 @@
+{
+  "tip_js": "index-CVVXHG9p.js",
+  "tip_css": "index-CQQ23Eme.css",
+  "wan": {
+    "https://footprint.primals.eco/footprint/?m=20261207": {
+      "status": 200,
+      "ct": "text/html",
+      "cf": "DYNAMIC",
+      "html": true,
+      "head": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta name=\"footprint-api\" c"
+    },
+    "https://footprint.primals.eco/footprint/css/app.mobile-20261207.css": {
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "cf": "MISS",
+      "html": true,
+      "head": "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0;url=/footprint/\">"
+    },
+    "https://footprint.primals.eco/footprint/assets/index-CVVXHG9p.js": {
+      "status": 200,
+      "ct": "text/javascript",
+      "cf": "MISS",
+      "html": false,
+      "head": "const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[\"assets/nucle"
+    },
+    "https://footprint.primals.eco/footprint/assets/index-CQQ23Eme.css": {
+      "status": 200,
+      "ct": "text/css",
+      "cf": "MISS",
+      "html": false,
+      "head": ".leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shado"
+    },
+    "https://footprint.primals.eco/footprint/assets/vendor-leaflet-Dn9YrUTg.js": {
+      "status": 200,
+      "ct": "text/javascript",
+      "cf": "MISS",
+      "html": false,
+      "head": "var wa=Object.defineProperty;var Ea=(Ye,ue,H)=>ue in Ye?wa(Ye,ue,{enum"
+    }
+  }
+}

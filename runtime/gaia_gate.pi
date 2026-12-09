@@ -62,6 +62,16 @@ try:
 except Exception as _ce:
     COMPILER_ACTIVE = False; print(f"  ⚠️ Compiler organ: {_ce}")
 
+# FULL Neural API + biomeOS → HUD bridge (:31415 JSON-RPC)
+try:
+    _neural_hud = _load("_neural_hud", "_neural_hud.pi")
+    NEURAL_HUD_ACTIVE = True
+    print("  🧠 Neural HUD organ — /api/neural/* ↔ NUCLEUS :31415")
+except Exception as _ne:
+    NEURAL_HUD_ACTIVE = False
+    _neural_hud = None
+    print(f"  ⚠️ Neural HUD organ: {_ne}")
+
 def _cascade_with_compiler():
     """Weave cascade + compiler: the full genetic loop. DNA→mRNA→protein→cell→DNA."""
     cascade=organ_data._load_cascade()
@@ -1002,6 +1012,15 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         if self.path in ("/ptolemy","/geocentric","/ancient","/stars"): self._serve_static("spacedock.html"); return
         if self.path in ("/chromatic","/gis","/chromatic-gis","/map","/lan-map"): self._serve_static("chromatic-gis.html"); return
         if self.path in ("/bingo","/trust","/bingo-trust","/routes","/auth"): self._serve_static("bingo-trust.html"); return
+        # FULL Neural API + biomeOS INTO the HUD (:31415)
+        if NEURAL_HUD_ACTIVE and (
+            self.path.startswith("/api/neural") or self.path.startswith("/api/biomeos")
+        ):
+            try:
+                self._json(_neural_hud.handle_get(self.path))
+            except Exception as e:
+                self._json({"ok": False, "error": str(e)})
+            return
         if self.path in ("/api/mesh","/api/mesh/self"):
             try: self._json(_mesh(self.path=="/api/mesh"))
             except Exception as e: self._json({"error":str(e)})
@@ -1628,6 +1647,16 @@ li{{padding:1px 0;border-left:1px solid #1a2a3a;padding-left:8px;margin:1px 0}}
         self._cut_query()
         length=int(self.headers.get("Content-Length",0))
         body=self.rfile.read(length) if length else None
+        # FULL Neural API RPC from HUD
+        if NEURAL_HUD_ACTIVE and (
+            self.path.startswith("/api/neural") or self.path.startswith("/api/biomeos")
+        ):
+            try:
+                raw = body.decode("utf-8") if body else "{}"
+                self._json(_neural_hud.handle_post(self.path, raw))
+            except Exception as e:
+                self._json({"ok": False, "error": str(e)})
+            return
         # THYMUS POST — inject/clear/promote/redirect
         if self.path in ("/api/thymus","/api/thymus/inject","/api/thymus/clear"):
             # A visitor's standing is changed only by a hand inside the house (_proximate: a device on the home

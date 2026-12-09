@@ -1,0 +1,17 @@
+{
+    "organ":  "zed-parity-fix",
+    "ts":  "2026-12-07T11:23:29.9439552-05:00",
+    "fixed":  "capabilities.parallel_tool_calls on all models",
+    "parity":  [
+                   "base_keymap=VSCode",
+                   "project_panel left",
+                   "context_servers squirrel+gaia",
+                   "ATOMIC tip",
+                   "telemetry off"
+               ],
+    "next":  [
+                 "Agent key ollama if asked",
+                 "dogfood vs Cline",
+                 "optional rust/python extensions in Zed"
+             ]
+}

@@ -1,0 +1,183 @@
+/* Member boundaries — UNIFIED central sphere: GLOBE · ORRERY · GALAXY
+   Mini-map + flat FOV dock dissolved. Mercator remains desk escape (Local). */
+
+/* ── mercator (Local CAD only): map center · tiny globe corner ─ */
+body.fp-member-mercator #globe-trackball {
+  /* corner — left (see globe-trackball.css) */
+}
+
+/* FOV dock dissolved — never a second stage */
+#mercator-fov-dock,
+body.fp-member-mercator #mercator-fov-dock.is-live,
+body.fp-member-solar #mercator-fov-dock.is-live,
+body.fp-member-galaxy #mercator-fov-dock.is-live {
+  display: none !important;
+}
+
+/* ── globe / orrery / galaxy: Leaflet map fully dissolved (data sync only) ─ */
+body.fp-member-globe #map,
+body.fp-member-solar #map,
+body.fp-member-galaxy #map {
+  position: fixed !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 2px !important;
+  height: 2px !important;
+  max-width: 2px;
+  max-height: 2px;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  z-index: 0 !important;
+  margin: 0 !important;
+}
+body.fp-member-globe #map .leaflet-control-container,
+body.fp-member-solar #map .leaflet-control-container,
+body.fp-member-galaxy #map .leaflet-control-container {
+  display: none;
+}
+
+/* Canvas fills the stage — stars edge-to-edge; chrome floats above */
+body.fp-member-globe #globe-trackball,
+body.fp-member-solar #globe-trackball,
+body.fp-member-galaxy #globe-trackball {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  transform: none;
+  z-index: 50;
+  filter: none;
+  pointer-events: none;
+  display: block;
+}
+body.fp-member-globe #globe-trackball canvas,
+body.fp-member-solar #globe-trackball canvas,
+body.fp-member-galaxy #globe-trackball canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  pointer-events: auto;
+  z-index: 1;
+}
+body.fp-member-globe .globe-trackball-badge,
+body.fp-member-solar .globe-trackball-badge,
+body.fp-member-galaxy .globe-trackball-badge,
+body.fp-member-globe .globe-trackball-hint,
+body.fp-member-solar .globe-trackball-hint,
+body.fp-member-galaxy .globe-trackball-hint,
+body.fp-member-globe .globe-trackball-time,
+body.fp-member-solar .globe-trackball-time,
+body.fp-member-galaxy .globe-trackball-time {
+  position: relative;
+  z-index: 1300;
+  pointer-events: auto;
+}
+body.fp-member-globe .globe-trackball-badge,
+body.fp-member-solar .globe-trackball-badge,
+body.fp-member-galaxy .globe-trackball-badge {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #f2c85a;
+  background: rgba(6, 10, 16, 0.88);
+  border: 1px solid #2a3340;
+  padding: 4px 12px;
+}
+body.fp-member-globe .globe-trackball-hint,
+body.fp-member-solar .globe-trackball-hint,
+body.fp-member-galaxy .globe-trackball-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 54px;
+  transform: translateX(-50%);
+  background: rgba(6, 10, 16, 0.75);
+  padding: 2px 8px;
+}
+body.fp-member-globe .globe-trackball-when,
+body.fp-member-solar .globe-trackball-when,
+body.fp-member-galaxy .globe-trackball-when {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  max-width: min(420px, 70vw);
+  width: min(420px, 70vw);
+  background: rgba(6, 10, 16, 0.88);
+  border: 1px solid #2a3340;
+  padding: 4px 10px;
+}
+body.fp-member-globe .globe-trackball-time:not(.globe-trackball-when),
+body.fp-member-solar .globe-trackball-time:not(.globe-trackball-when),
+body.fp-member-galaxy .globe-trackball-time:not(.globe-trackball-when) {
+  position: fixed;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  max-width: min(420px, 70vw);
+  width: min(420px, 70vw);
+  background: rgba(6, 10, 16, 0.88);
+  border: 1px solid #2a3340;
+  padding: 4px 10px;
+}
+body.fp-member-solar #globe-trackball,
+body.fp-member-galaxy #globe-trackball {
+  box-shadow: none;
+}
+
+/* Reality lock — above LEFT trackball on mercator; low-left on globe/solar stage */
+#fp-reality-lock {
+  position: fixed;
+  left: 14px;
+  bottom: 248px; /* clear LEFT globe trackball */
+  z-index: 1500;
+  font-family: ui-monospace, 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #e8e0d4;
+  background: rgba(6, 10, 16, 0.92);
+  border: 1px solid #2a3340;
+  padding: 8px 12px;
+  line-height: 1.45;
+  pointer-events: none;
+  max-width: min(420px, 70vw);
+}
+#fp-reality-lock .sun { color: #f5c542; }
+#fp-reality-lock .moon { color: #c0c8d4; }
+#fp-reality-lock .phase { color: #7fdbff; }
+#fp-reality-lock .wx { color: #5dade2; }
+#fp-reality-lock .au { color: #f2c85a; letter-spacing: 0.08em; }
+#fp-reality-lock .member { color: #2ecc71; text-transform: uppercase; }
+#fp-reality-lock .sky { color: #a8c8ff; }
+#fp-reality-lock .band { color: #e0a86a; }
+
+/* Sphere stage: reality HUD lower-LEFT (unified central globe/orrery/galaxy) */
+body.fp-member-globe #fp-reality-lock,
+body.fp-member-solar #fp-reality-lock,
+body.fp-member-galaxy #fp-reality-lock {
+  bottom: 16px;
+  left: 16px;
+  max-width: min(360px, 42vw);
+}
+
+body.fp-member-globe #toolbar,
+body.fp-member-solar #toolbar,
+body.fp-member-galaxy #toolbar,
+body.fp-member-globe #status-bar,
+body.fp-member-solar #status-bar,
+body.fp-member-galaxy #status-bar {
+  z-index: 3000;
+  position: relative;
+}
+
+/* map already dissolved off-stage — no mini corner on mobile */

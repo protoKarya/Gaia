@@ -1,6 +1,6 @@
 /**
  * layers-data — 8 Torus Tissue Layers + windows + cron (rustScript).
- * MEITOU catch-up. Protein twin: static/js/redox/layers-data.js
+ * MEITOU catch-up. Protein twin: static/js/redox/emitted/layers-data.js
  */
 import { register } from '../amalgam-bus';
 

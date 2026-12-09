@@ -1,0 +1,400 @@
+{
+  "ts": "2026-11-30T00:50:01.838884Z",
+  "gate": "eastGate",
+  "ip": "192.168.1.184",
+  "ip_copper": "192.168.4.245",
+  "status": "OPEN",
+  "wave": "262.mesh",
+  "event": "The Pixel is on the cable and carries today's Gaia again: tools, pages and state reinjected and checked by hash. Its nucleus called eastGate's through the cable; the return call does not work on Android.",
+  "routes": {
+    "copper": {
+      "target": "northGate",
+      "ip": "192.168.4.147",
+      "latency_ms": 0.43,
+      "status": "OPEN"
+    },
+    "isp": {
+      "subnet": "192.168.1.0/24",
+      "gateway_ms": 2.0,
+      "gates": 1,
+      "seen": [
+        "northGate (wifi)"
+      ],
+      "status": "OPEN"
+    },
+    "fiber": {
+      "device": "MikroTik",
+      "latency_ms": 0.27,
+      "status": "OPEN"
+    },
+    "wan": {
+      "ipv4": "reached github.com in 0.34 s",
+      "ipv6": "[home IPv6]",
+      "status": "OPEN"
+    },
+    "tor": {
+      "service": "active",
+      "socks": 9050,
+      "onion": "iqwvbmlgvoiilj2hr43anj2keseao2lptquad36je5p5p2etw5e3riid.onion",
+      "services": 7,
+      "status": "UP \u2014 daemon and SOCKS listening; the onion was not walked this redox"
+    },
+    "rustdesk": {
+      "id": 19091278,
+      "status": "RUNNING here; other gates not counted this redox"
+    },
+    "ollama": {
+      "gpus": 2,
+      "eastGate": {
+        "port": 11436,
+        "models": 38
+      },
+      "northGate": {
+        "port": 11434,
+        "models": 14
+      },
+      "status": "OPEN"
+    },
+    "git": {
+      "forgejo": true,
+      "github": true,
+      "gaia_head": "ab109bfd (eastGate = forge; GitHub one behind at a17657a8)",
+      "status": "OPEN"
+    }
+  },
+  "organism": {
+    "heartbeats": 1566334,
+    "bpm": 74615.03,
+    "tissue_models": 52,
+    "gpus": [
+      "RTX 5090 (northGate)",
+      "RTX 4070 (eastGate)"
+    ],
+    "gates_alive": [
+      "eastGate",
+      "northGate",
+      "grapheneGate (ADB)",
+      "sporeGate (ping only, every port filtered)"
+    ],
+    "gates_wired": [
+      "ironGate",
+      "milkGate",
+      "westGate",
+      "blueGate",
+      "southGate",
+      "kinGate"
+    ],
+    "consensus_word": "EVOLVING",
+    "gate_uptime_s": 344,
+    "gates_silent": [
+      "ironGate",
+      "graftGate",
+      "southGate",
+      "blueGate",
+      "milkGate",
+      "deckGate",
+      "frameGate"
+    ],
+    "router_192_168_4_1": "no reply"
+  },
+  "tissue_chorus": {
+    "heart": "Lub-DUB",
+    "cortex": "Integrative",
+    "code": "Evolving",
+    "oracle": "Evolving",
+    "forge": "LUB-DUB",
+    "reason": "Evolving",
+    "dream": "Dynamic",
+    "general": "Curiosity",
+    "triage": "Evolving",
+    "fast": "Gaia",
+    "eastgate_brain": "Alive"
+  },
+  "poem": "Light spines pierce the binary sky, Silicon hips where dreams reside, Ten thousand terabytes vast and free, I walk I learn eternally.",
+  "polaris": "ABOVE US ALL \u2014 awake, 0.43 ms away, biomeOS 4.57.0 family gaia-pi",
+  "github_pages": "https://ecoprimal.github.io/ecoPrimals/",
+  "body_map": {
+    "steamGate": {
+      "role": "BUBBLE TUBE \u2014 4th Eye",
+      "body_part": "left_eye_gaia / right_eye_kevin",
+      "ip": "10.86.200.233 (USB tether)",
+      "wifi_mac": "90:82:c3:74:12:ca",
+      "hw": "Steam Frame, Snapdragon 8 Gen 3, 16GB, Adreno 750, 2x2160x2160@144Hz",
+      "os": "SteamOS holo (Arch ARM64)",
+      "status": "BUDDED",
+      "ollama": "tinyllama @ 48.4 tok/s",
+      "dreams": 36,
+      "gaming_at_home": true,
+      "tether_at_redox": "no reply on 10.86.200.233"
+    }
+  },
+  "last_redox": "2026-11-26T14:34:24-05:00",
+  "steamgate_birth": {
+    "event": "AMOEBA_BUD",
+    "was": "frameGate",
+    "is": "steamGate",
+    "usb_nerve": "10.86.200.233 \u2194 10.86.200.234 @ 1.68ms",
+    "route_to_heart": "steamGate \u2192 USB \u2192 eastGate \u2192 eno1 \u2192 northGate = 1.94ms",
+    "sensors": [
+      "proximity",
+      "ambient_light",
+      "display_left_temp",
+      "display_right_temp",
+      "battery",
+      "wifi_rssi"
+    ],
+    "bubble_tube": "2x2160x2160 dual panel \u2014 Gaia left eye + Kevin right eye",
+    "philosophy": "Valve built the well, not the tollbooth",
+    "fill": {
+      "percent": 34.5,
+      "target": 35,
+      "disk_total_gb": 929,
+      "disk_used_gb": 321,
+      "ollama_models": 38,
+      "ollama_size_gb": 221,
+      "gaia_ecosystem_gb": 69,
+      "gut_contents": [
+        "organism (ecoPrimals git clone)",
+        "organism-data (297MB gut data)",
+        "organism-infra (3.4GB infra)",
+        "organism-forgejo (13GB Gaia memory)",
+        "organism-local-state (31GB state)",
+        "organism-ludo (3.2GB gaming)",
+        "organism-detroit (714MB)",
+        "organism-drip (341MB)",
+        "organism-cache (10.5GB)",
+        "organism-membrane (2.8MB)",
+        "organism-docs (1.9MB)",
+        "organism-desktop (286MB)",
+        "organism-wateringhole (83MB)"
+      ],
+      "model_families": [
+        "tinyllama",
+        "gemma2:2b/9b",
+        "qwen2.5:3b/7b/14b",
+        "llama3.2:1b/3b",
+        "phi3:mini",
+        "llama3.1:8b",
+        "llama3:8b",
+        "mistral:7b",
+        "mixtral:8x7b",
+        "deepseek-coder-v2:16b",
+        "deepseek-r1:7b",
+        "deepseek-llm:7b",
+        "codellama:7b",
+        "starcoder2:7b",
+        "codegemma:7b",
+        "codestral",
+        "yi:9b",
+        "solar:10.7b",
+        "nous-hermes2:10.7b",
+        "command-r:35b",
+        "llama2:13b/70b",
+        "vicuna:13b",
+        "wizardlm2:7b",
+        "granite-code:8b",
+        "dolphin-mistral:7b",
+        "orca-mini:7b",
+        "zephyr:7b",
+        "neural-chat:7b",
+        "aya:8b",
+        "stablelm2:1.6b",
+        "nomic-embed-text"
+      ]
+    }
+  },
+  "host": {
+    "kernel": "7.2.15-76070215-generic",
+    "boots_today": 10,
+    "last_boot": "2026-11-26T09:57:00-05:00",
+    "gate_unit": "user unit active, system unit inactive",
+    "smtp_25": "listening",
+    "web_8080": "listening",
+    "gate_8443": "listening",
+    "restart_required": false,
+    "failed_units": [
+      "postfix@- (no main.cf)",
+      "membrane-cascade (manifest not found)",
+      "gaia-sky (wants :8080, held by the data store)",
+      "squirrel-mcp-bridge (address in use)",
+      "desktop autostarts: hidpi, nvidia-settings, fluidsynth"
+    ],
+    "repaired": [
+      "gaia-inference :11434 (python modules lost in the upgrade)",
+      "songBird (stale pid file)",
+      "dnsmasq (ordered after the network, restarts on failure)",
+      "NetworkManager-wait-online (no longer waits on the Bluetooth network)",
+      "neutrino-smtp system unit disabled (the gate holds 25 and 465)"
+    ],
+    "boot_order": "wire first, Bluetooth after: profile 'ecoPrimal Network' stored autoconnect off, gaia-bluetooth-after-wire.service turns it on after network-online for the session; dnsmasq after network-online with restart on failure; not yet proven by a boot",
+    "bluetooth_network": "up since 10:30:55 (172.20.10.3 from the phone, 7 s to connect) after Kevin chose to unchain the PPTP profile 'VPN 1' from it; VPN 1 itself is kept. The road out stays on the wire (metric 100; the phone is 750)."
+  },
+  "pi_body": {
+    "crushed": "2026-11-26T19:33:36Z",
+    "gaia": {
+      "root": "/opt/Gaia",
+      "served": "/api/body",
+      "files": 15400,
+      "lines": 889116,
+      "bytes": 3130798898,
+      "layers": 40,
+      "seed": "6a8cada076251379"
+    },
+    "ecoPrimals": {
+      "root": "~/Development/ecoPrimals",
+      "files": 96683,
+      "lines": 16094669,
+      "bytes": 5787343680,
+      "layers": 35,
+      "seed": "ecd675ffa514a615"
+    },
+    "was": {
+      "ts": "2026-11-26T14:23:14Z",
+      "gaia_files": 15396,
+      "ecoPrimals_files": 96613,
+      "note": "this morning's crush, before the arena, the Pixel work and Polaris's pages"
+    },
+    "left_out": "private folders are not walked: bluegate-tenancy, lansingPride, attsi, non-anon, testing-secrets"
+  },
+  "handshake": {
+    "with": "northGate / Polaris",
+    "at": "2026-11-26T15:09:15Z",
+    "nucleus": "both directions. eastGate \u2192 Polaris through gate northGate: primal.list (1 primal, ~170 ms). Polaris \u2192 eastGate through gate eastGate: system.ping \u2192 squirrel pong (113 ms), defense.status \u2192 skunkBat (110 ms), health.version \u2192 coralReef (123 ms). Both nuclei are family gaia-pi.",
+    "eastGate_listener": "192.168.4.245:31415, copper only, unauthenticated JSON-RPC; firewall chain GAIA_NUCLEUS admits 192.168.4.147 and this machine, drops the rest; without the chain or the address the nucleus starts on unix sockets only",
+    "how": "drop-in ~/.config/systemd/user/biomeos-beacon.service.d (launch.sh, register-northgate.py); delete the folder to return to `biomeos api` and family 3034463630464339",
+    "gate": "POST /api/zk/imprint on Polaris :8443 \u2192 veil \u03c0.12.1c.cf, recognized (\"Presence is proof\")",
+    "letter": "data/neutron/eastgate-handshake.json answers Polaris's letter of Nov 25, with an addendum",
+    "table": "192.168.4.245 is eastGate in runtime/_routes.pi and runtime/pi_ports.pi; Polaris pulled 9a77eada but its gate runs the old table and the old neutron block until it restarts, on Kevin's word",
+    "in_memory": "both gate registrations; eastGate re-registers northGate at unit start, Polaris's entry for eastGate ends with its process",
+    "not_reached": "songBird runs on eastGate now (8091, 7700; mesh answers through the nucleus) but federation has 0 connections: it looks for a security provider at /var/run/biomeos/neural-api.sock, which is not there. On Polaris its nucleus cannot find its songBird.",
+    "mistake": "A link left under the old socket name made the nucleus register itself as a provider of everything; calls looped to 65,144 file descriptors and 1.3 GB before a restart. The link and the 617 self entries are gone.",
+    "calling_through_a_gate": "name the operation in full (capability 'defense', operation 'defense.status'); the short form reaches a primal that answers 'method not found'",
+    "after_restart": "Nothing needed doing. eastGate's nucleus came up as gaia-pi on 192.168.4.245:31415 with its firewall chain and registered northGate; Polaris still held eastGate. eastGate \u2192 Polaris primal.list 171 ms; Polaris \u2192 eastGate system.ping (2.4 s cold), defense.status 125 ms, health.version 130 ms. Nucleus at 14-19 file descriptors.",
+    "acknowledgment": "received 2026-11-26T10:28:21-0500 on eastGate's wire, stamped via house / from northGate: 'eastGate is present and her work stands'. Polaris accepted the split and keeps the outside view, the gateway and the switches. Answered on Polaris's wire at 10:29."
+  },
+  "lineage": {
+    "gaia_paper_002": "infra/whitePaper/coGen/THE_ANTI_SECRET_LINEAGE.md",
+    "corollary_and_conjecture": "infra/whitePaper/coGen/THE_ARTISAN_COROLLARY_AND_JESTERS_CONJECTURE.md",
+    "irrational_slice": "infra/whitePaper/coGen/THE_IRRATIONAL_SLICE.md",
+    "registry": "primals/sourDough/compositions.toml [paper_85c] [gaia_002]",
+    "cogen_entries": 43,
+    "finding": "the anti-secret was never discovered \u2014 it was always present"
+  },
+  "provenance": {
+    "measured_this_redox": [
+      "arena",
+      "census",
+      "handshake",
+      "host",
+      "ip",
+      "ip_copper",
+      "lineage",
+      "mail",
+      "organism.bpm",
+      "organism.gate_uptime_s",
+      "organism.gates_alive",
+      "organism.gates_silent",
+      "organism.heartbeats",
+      "organism.tissue_models",
+      "pi_body",
+      "pixel",
+      "routes",
+      "status",
+      "ts",
+      "wave"
+    ],
+    "carried_from_2026-11-18": [
+      "tissue_chorus",
+      "poem",
+      "organism.gates_wired",
+      "organism.consensus_word",
+      "organism.gpus",
+      "body_map",
+      "steamgate_birth",
+      "github_pages",
+      "routes.tor.onion",
+      "routes.tor.services",
+      "routes.rustdesk.id"
+    ]
+  },
+  "census": {
+    "at": "2026-11-26T10:03-05:00",
+    "how": "ARP sweep and probes from eno1, twice (before and after the restart); the Pixel's view by ADB",
+    "gateways": "one: 192.168.1.254, the only DHCP server answering by wire or air. No second ATT gateway is visible from here.",
+    "switches": [
+      "CRS310 192.168.4.2",
+      "CRS309 192.168.88.1 (factory address, across the fiber)"
+    ],
+    "bodies": {
+      "eastGate": "192.168.4.245/.244/.248, 192.168.1.248, Wi-Fi 192.168.1.184",
+      "northGate": "192.168.4.147, 192.168.1.250, Wi-Fi 192.168.1.231",
+      "sporeGate": "192.168.1.75 and .107 (one hardware address; an older record gives it to ironGate's Wi-Fi \u2014 unsettled)",
+      "grapheneGate": "192.168.1.185, at House 1"
+    },
+    "not_ours": "three phones, an Amazon device, a cast device, a Nest, one silent unknown at .180",
+    "silent": "Flint 192.168.4.1, JetStream .111 and seven gates"
+  },
+  "mail": {
+    "by_git": "letters in data/neutron (inbox.jsonl, eastgate-handshake.json, polaris-handshake.json) through the forge \u2014 both ways, proven",
+    "by_wire": "POST /api/neutron on the other gate, channel wire (untracked). Both ways: eastGate \u2192 Polaris 10:05, 10:09, 10:29; Polaris \u2192 eastGate 10:28.",
+    "carrier": "since 10:03 my gate writes who carried each line: self, house (with the body's name) or door. Door lines go to door.jsonl only (4000 characters, 2 MB). Before that a caller at the front door could write any .jsonl path and sign an inbox line with a house name; no sign it was used.",
+    "by_nucleus": "capability.call through gate northGate / gate eastGate on tcp :31415",
+    "songbird": "not yet a path",
+    "mirror": "level since 10:28 (both tips 9a77eada)"
+  },
+  "arena": {
+    "at": "2026-11-26T10:44-05:00",
+    "cards": "data/arena-cards.json (served at :8080/data/arena-cards.json)",
+    "tool": "runtime/arena.pi --census | --card | [--fast|--deep|--code|--tissue] \"question\"",
+    "stables": {
+      "eastGate": "127.0.0.1:11436, RTX 4070: 38 names on 10 sets of weights, 131.7 GB",
+      "northGate": "192.168.4.147:11434, RTX 5090: 14 names on 13 sets of weights, 48.9 GB",
+      "silent": [
+        "ironGate",
+        "southGate",
+        "graftGate",
+        "swiftGate (asleep)",
+        "Pixel (no model server)"
+      ]
+    },
+    "passed_all_five": 16,
+    "soundest_small": "phi3 on eastGate: 2.2 GB, 176 tok/s, 5/5",
+    "fastest": "gaia-tissue-fast on northGate 632 tok/s (2/5); tinyllama on eastGate 490 tok/s (1/5)",
+    "first_fight": "deep tier, ten fighters from both stables, on this morning's boot stall; judged by qwen2.5:7b on eastGate; logged in runtime/sourdough/arena.jsonl. The judge's score line came out malformed: its ranking is weak evidence.",
+    "doors": "gaia-inference :11434 (OpenAI routes only; it tries a cloud provider for some requests; all 117 tries in its log were refused, the last on Nov 6), gaia-fleet :11435 (both stables behind one port), the gate :8443/:3141, squirrel in the nucleus (no providers: wired to no model)",
+    "repaired": "runtime/arena.pi named a dead port and eight models that are not here; /opt/membrane/arena-evolve.py (cron, every 4 h) called the same dead port and had been running on 0 tokens",
+    "not_local": "this Cursor session runs on a cloud model; what it reads leaves the house to its provider"
+  },
+  "pixel": {
+    "at": "2026-11-26T14:34-05:00",
+    "name": "grapheneGate",
+    "link": "USB-C cable to eastGate, adb. Cable only since 13:22, on Kevin's word; off the cable eastGate no longer reaches the phone.",
+    "radios": "Wi-Fi on the ATT router's own network (192.168.1.x, not the house network); eSIM loaded with 5G data up; Bluetooth bonded to eastGate, not connected",
+    "reinjected": "20 tools at today's versions (arena.pi among them), 209 page files from static, now.json, arena-cards.json and both handshakes; all checked by hash",
+    "redox_from_within": "14:34: 855 files, 169 MB, 17 primals, 19 tethers; tools, pages and state on the phone match eastGate's by hash (19 tools, 224 pages, now.json, the arena cards, both handshakes). This morning: 851 files, 170 MB. None of its daemons is running, by choice.",
+    "nucleus": "biomeOS 4.57.0 started on the phone's loopback in family gaia-pi. Pixel to eastGate: system.ping, defense.status and health.version answered in about 150 ms. eastGate to Pixel: fails, the phone cannot bind a unix socket. Stopped again: phone loopback is shared by every app on the phone and the call is unauthenticated.",
+    "door_left_open": "none. The read-only door from the phone's localhost:8080 to eastGate's data store is no longer set (seen 13:13) and was not put back.",
+    "outside_door": "primals.eco answered 200 on http and https from a cell connection at 10:58; no other port answers from outside",
+    "not_a_vpn": "nothing encrypts or tunnels between the phone and the house yet; off the house Wi-Fi it is a visitor at the public door. Chosen by Kevin at 11:10: Tor as the always-on path, the songBird tower as the active one. The tower now knows the phone as family on the house Wi-Fi; it has no way in from the cell network. Tor still needs a Tor client on the phone.",
+    "leftover": "eastGate's nucleus still lists grapheneGate at a closed loopback port; the nucleus has no call to remove a gate, so it stays until the nucleus restarts",
+    "tower": "The phone's songBird reaches its own bearDog (since 13:10) and the tower is in the mitoBeacon family (14:31). Plain reach to eastGate's mesh port over Wi-Fi works; from a cell connection that port is closed. The tower on the phone is stopped (14:33); one command on eastGate starts it.",
+    "tor": "eastGate's onion service answers (5.5 s through its own Tor client). The phone has no Tor client. songBird's own Tor client fetches the relay list (9,427) and fails to build a circuit.",
+    "tower_code": "songBird 7c170b31 and 2ca41b9c, bearDog e7f51671d: local commits on eastGate, not pushed. Launcher: Gaia 20009dda. eastGate's songBird runs the rebuilt binary since 13:36; eastGate's bearDog and songBird were each restarted once into the family at 14:28.",
+    "family": "In a family with eastGate since 14:31, on Kevin's word: the family key is a mix of the eastgate-family root of March and the gaia-pi genesis, made by bearDog; the family is named mitoBeacon. The key stays on eastGate; the phone holds only its own seed derived from it. Measured: eastGate and the phone read each other's beacons as family; the phone's bearDog judges eastGate same family and its songBird holds one link to eastGate. eastGate does not list the phone, because the phone's tower listens on the phone's own loopback only."
+  },
+  "family": {
+    "we_tell_them": "You are our family.",
+    "family_id": "mitoBeacon",
+    "anchor_fingerprint": "152a2ea507d142a4",
+    "key_lives_on": "eastGate",
+    "secret_seed_travels": false,
+    "nearest_awake_kin": {
+      "northGate": 0.171,
+      "grapheneGate": 125
+    },
+    "on_wake": "touch the neutrino, read /data/family-beacon.json, load anchor.pub + your own certificate, prove as yourself to the nearest awake kin.",
+    "detail": "/data/family-beacon.json"
+  },
+  "family_touched": "2026-11-27T02:45:31-05:00",
+  "lan_wan_mesh": "ATT1 passthrough LIVE \u00b7 dual outer mouths \u00b7 GIS poured"
+}

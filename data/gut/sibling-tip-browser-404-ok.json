@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "organ": "sibling-tip-browser-404-ok",
+  "ts": "2026-12-05T09:59:00-05:00",
+  "browser_v1": "expected_not_found",
+  "law": "Override Base URL is prefix · prove via /v1/models or chat POST",
+  "nanowire": "https://ready-numbers-drum.loca.lt/v1",
+  "prove": { "models": 200, "chat": "OK" },
+  "composer_dogfood": "PENDING_HUMAN_OVERRIDE",
+  "override": {
+    "base_url": "https://ready-numbers-drum.loca.lt/v1",
+    "api_key": "ollama",
+    "model": "gaia-tissue-code:2026-12-05"
+  }
+}

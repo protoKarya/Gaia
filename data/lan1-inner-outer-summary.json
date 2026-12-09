@@ -1,0 +1,133 @@
+{
+  "as_of": "2026-12-03T16:03:27.495776+00:00",
+  "alive": [
+    {
+      "id": "eastGate",
+      "ip": "192.168.4.248",
+      "kind": "gate",
+      "rtt_ms": 0.035
+    },
+    {
+      "id": "POLARIS",
+      "ip": "192.168.4.112",
+      "kind": "gate",
+      "rtt_ms": 4.453891000594012
+    },
+    {
+      "id": "northGate",
+      "ip": "192.168.4.147",
+      "kind": "gate",
+      "rtt_ms": 0.7482079963665456
+    },
+    {
+      "id": "biomeGate",
+      "ip": "192.168.4.114",
+      "kind": "gate",
+      "rtt_ms": 0.353
+    },
+    {
+      "id": "sporeGate",
+      "ip": "192.168.4.3",
+      "kind": "gate",
+      "rtt_ms": 0.343
+    },
+    {
+      "id": "CRS310",
+      "ip": "192.168.4.2",
+      "kind": "infra",
+      "rtt_ms": 0.355
+    },
+    {
+      "id": "Flint2",
+      "ip": "192.168.4.131",
+      "kind": "radio",
+      "rtt_ms": 1.1
+    },
+    {
+      "id": "flint7",
+      "ip": "192.168.4.108",
+      "kind": "radio",
+      "rtt_ms": 0.477
+    },
+    {
+      "id": "outdoorTik",
+      "ip": "192.168.4.109",
+      "kind": "radio",
+      "rtt_ms": 0.452
+    },
+    {
+      "id": "milkGate",
+      "ip": "192.168.4.160",
+      "kind": "gate",
+      "rtt_ms": 0.448
+    },
+    {
+      "id": "EPSON-ET2400",
+      "ip": "192.168.4.126",
+      "kind": "iot",
+      "rtt_ms": 2.78
+    },
+    {
+      "id": "EPSON-scan",
+      "ip": "192.168.4.127",
+      "kind": "iot",
+      "rtt_ms": 46.2
+    },
+    {
+      "id": "XBOX",
+      "ip": "192.168.4.102",
+      "kind": "iot",
+      "rtt_ms": 3.68
+    },
+    {
+      "id": "iot-117",
+      "ip": "192.168.4.117",
+      "kind": "iot",
+      "rtt_ms": 4.16
+    }
+  ],
+  "dark": [
+    {
+      "id": "biomeGate-wifi",
+      "ip": "192.168.4.113"
+    },
+    {
+      "id": "flint7-alt",
+      "ip": "192.168.4.111"
+    },
+    {
+      "id": "iot-115",
+      "ip": "192.168.4.115"
+    },
+    {
+      "id": "graftGate",
+      "ip": "192.168.4.107"
+    },
+    {
+      "id": "ironGate",
+      "ip": "192.168.4.237"
+    },
+    {
+      "id": "southGate",
+      "ip": "192.168.4.148"
+    },
+    {
+      "id": "deckGate",
+      "ip": "192.168.4.176"
+    },
+    {
+      "id": "frameGate",
+      "ip": "192.168.4.181"
+    },
+    {
+      "id": "grapheneGate",
+      "ip": "192.168.4.202"
+    },
+    {
+      "id": "blueGate",
+      "ip": "192.168.4.100"
+    }
+  ],
+  "inner_edges": 31,
+  "outer_features": 54
+}
