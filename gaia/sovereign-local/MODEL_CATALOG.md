@@ -28,6 +28,22 @@ Prefer **qwen3.6** for high tok/s coding; **qwen4** fine for Aider/agent wall-cl
 | Model routing | Fleet `:11435` polarisLocal → biomeGate / eastGate |
 | Agent delegation | Squirrel → Fleet (`LOCAL_AI_ENDPOINT`) |
 
+## Variance / dedup (2026-12-08)
+
+Polaris Ollama: **25 tags** · ~189 GB blobs. Soft wrappers: tissues ↔ `qwen2.5-coder:14b` / `deepseek-coder-v2` / `phi4` / `qwen3.8:27b`.  
+Comfy nest `N:\comfy\models` (Desktop Shared junctioned): SDXL · RV · LTX-2.3 · **Sulphur-3 Q4 kit** (DiT GGUF + H3 TE/VAEs/turbo LoRA) · z-image turbo.  
+Nano Banana = Partner API nodes (`GeminiNanoBanana2*`) — no local weights.  
+Maps: `HANDOFF_MODEL_VARIANCE_DEDUP_008.md` · `HANDOFF_SULPHUR_BANANA_COMFY_008.md`.  
+Body law: `VITRUVIAN_LOCAL_AI_BODY.md` · execute sealed: `HANDOFF_VITRUVIAN_EXECUTE_009.md`.
+
+### Tongue flavors (2026-12-09)
+| Tag | Role |
+|---|---|
+| `hermes4:14b` | Hermes-4 Q4_K_M · tools/thinking · ~144 tok/s smoke |
+| `kitchen-tinyllama:q4km` | Unsloth kitchen proof · HF→GGUF→Ollama |
+
+Kitchen venv: `N:\unsloth-kitchen` (CUDA 12.8).
+
 ## Large-RAM class (biomeGate · catalog only)
 
 Investigate before pull: Qwen3-Coder-Next · Qwen3-235B-A22B · gpt-oss-120b · sparse Nemotron/DeepSeek.  

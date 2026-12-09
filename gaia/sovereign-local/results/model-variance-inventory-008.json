@@ -1,0 +1,77 @@
+{
+  "ollama_count": 25,
+  "ollama_blob_gb": 188.93,
+  "ollama_nominal_gb": 265.5,
+  "digest_shared": [],
+  "comfy": {
+    "roots": {
+      "N:\\comfy": {
+        "checkpoints": {
+          "count": 2,
+          "gb": 9.07,
+          "top": [
+            {
+              "name": "sd_xl_base_1.0.safetensors",
+              "gb": 6.938
+            },
+            {
+              "name": "realisticVisionV51_v51VAE.safetensors",
+              "gb": 2.133
+            }
+          ]
+        },
+        "diffusion_models": {
+          "count": 0,
+          "gb": 0,
+          "top": []
+        },
+        "loras": {
+          "count": 0,
+          "gb": 0,
+          "top": []
+        },
+        "text_encoders": {
+          "count": 0,
+          "gb": 0,
+          "top": []
+        },
+        "unet": {
+          "count": 0,
+          "gb": 0,
+          "top": []
+        },
+        "vae": {
+          "count": 0,
+          "gb": 0,
+          "top": []
+        }
+      },
+      "N:\\forge": {
+        "Lora": {
+          "count": 0,
+          "gb": 0,
+          "top": []
+        },
+        "Stable-diffusion": {
+          "count": 1,
+          "gb": 2.13,
+          "top": [
+            {
+              "name": "realisticVisionV51_v51VAE.safetensors",
+              "gb": 2.133
+            }
+          ]
+        },
+        "VAE": {
+          "count": 0,
+          "gb": 0,
+          "top": []
+        }
+      }
+    },
+    "totals": {
+      "N:\\comfy": 9.07,
+      "N:\\forge": 2.13
+    }
+  }
+}

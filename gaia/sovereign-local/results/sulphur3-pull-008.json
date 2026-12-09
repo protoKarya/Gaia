@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "file": "Sulphur-3-Q4_K_M.gguf",
+      "status": "ok",
+      "path": "N:\\comfy\\models\\diffusion_models\\Sulphur-3-Q4_K_M.gguf",
+      "bytes": 11564180576
+    },
+    {
+      "file": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "status": "ok",
+      "path": "N:\\comfy\\models\\text_encoders\\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "bytes": 15687142551
+    },
+    {
+      "file": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "status": "ok",
+      "path": "N:\\comfy\\models\\vae\\minimax_h3_video_vae_int8_convrot.safetensors",
+      "bytes": 2811065184
+    },
+    {
+      "file": "minimax_h3_audio_vae_fp32.safetensors",
+      "status": "ok",
+      "path": "N:\\comfy\\models\\vae\\minimax_h3_audio_vae_fp32.safetensors",
+      "bytes": 605254808
+    },
+    {
+      "file": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "status": "ok",
+      "path": "N:\\comfy\\models\\loras\\minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "bytes": 1956193000
+    }
+  ]
+}

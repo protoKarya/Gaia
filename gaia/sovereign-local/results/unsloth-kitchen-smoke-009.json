@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "cuda": "NVIDIA GeForce RTX 5090",
+  "kitchen_venv": "N:\\unsloth-kitchen",
+  "ggufs": [
+    {
+      "path": "N:\\unsloth-kitchen\\out\\tinyllama-q4km-009_gguf\\tinyllama-chat.Q4_K_M.gguf",
+      "bytes": 667815584
+    }
+  ],
+  "ollama_tag": "kitchen-tinyllama:q4km",
+  "law": "Unsloth kitchen remixed HF \u2192 Q4_K_M GGUF \u2192 Ollama tongue",
+  "note": "load_in_4bit=False required for GGUF export"
+}

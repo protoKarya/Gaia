@@ -23,3 +23,6 @@ WAN `hud.primals.eco` → CF → **Willis** lacked files → HUD HTML catch-all 
 
 ### Ops rule
 New `paintings/remakes/*` → sync **Willis** (and eastGate) → purge `primals.eco` files if CF HIT shows wrong type/size.
+
+### Follow-on (008)
+LARVAL self-heal door live: `HANDOFF_CF_SELF_HEAL_LARVAL_008.md` · `GET|POST https://outer.primals.eco/api/outer/cf/heal`

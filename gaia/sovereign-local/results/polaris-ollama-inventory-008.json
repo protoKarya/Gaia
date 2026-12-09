@@ -1,0 +1,321 @@
+{
+  "count": 25,
+  "total_gb": 265.5,
+  "models": [
+    {
+      "name": "qwen4:35b-a3b",
+      "gb": 36.98,
+      "family": "qwen4exp",
+      "params": "56.4B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "parent": "qwen4-35b-a3b-q4_K_M.gguf"
+    },
+    {
+      "name": "flint:40b",
+      "gb": 22.86,
+      "family": "flint",
+      "params": "39.8B",
+      "quant": "NVFP4",
+      "caps": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "parent": "flint-nvfp4.gguf"
+    },
+    {
+      "name": "qwen3.6:35b-a3b",
+      "gb": 22.62,
+      "family": "qwen35moe",
+      "params": "35.5B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "parent": "qwen3.6-source:35b-a3b-mtp-q4_K_M-20260824"
+    },
+    {
+      "name": "qwen2.5-coder:32b",
+      "gb": 19.85,
+      "family": "qwen2",
+      "params": "32.8B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools",
+        "insert"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "gaia-tissue-code:2026-12-07",
+      "gb": 17.74,
+      "family": "qwen35",
+      "params": "27.3B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "parent": "qwen3.8:27b"
+    },
+    {
+      "name": "qwen3.8:27b",
+      "gb": 17.74,
+      "family": "qwen35",
+      "params": "27.3B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "parent": "qwen3.8:27b-q4_K_M"
+    },
+    {
+      "name": "codestral:22b",
+      "gb": 12.57,
+      "family": "llama",
+      "params": "22.2B",
+      "quant": "Q4_0",
+      "caps": [
+        "completion",
+        "insert"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "qwen3:14b",
+      "gb": 9.28,
+      "family": "qwen3",
+      "params": "14.8B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "gaia-tissue-reason:2026-12-07",
+      "gb": 9.05,
+      "family": "phi3",
+      "params": "14.7B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion"
+      ],
+      "parent": "phi4:latest"
+    },
+    {
+      "name": "phi4:latest",
+      "gb": 9.05,
+      "family": "phi3",
+      "params": "14.7B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "gaia-tissue-code:2026-12-05",
+      "gb": 8.99,
+      "family": "qwen2",
+      "params": "14.8B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools",
+        "insert"
+      ],
+      "parent": "qwen2.5-coder:14b"
+    },
+    {
+      "name": "gaia-tissue-cortex:2026-12-07",
+      "gb": 8.99,
+      "family": "qwen2",
+      "params": "14.8B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools"
+      ],
+      "parent": "qwen2.5-coder:14b"
+    },
+    {
+      "name": "gaia-tissue-heart:2026-12-05",
+      "gb": 8.99,
+      "family": "qwen2",
+      "params": "14.8B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools"
+      ],
+      "parent": "qwen2.5-coder:14b"
+    },
+    {
+      "name": "qwen2.5-coder:14b",
+      "gb": 8.99,
+      "family": "qwen2",
+      "params": "14.8B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools",
+        "insert"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "deepseek-coder-v2:16b",
+      "gb": 8.91,
+      "family": "deepseek2",
+      "params": "15.7B",
+      "quant": "Q4_0",
+      "caps": [
+        "completion",
+        "insert"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "gaia-tissue-forge:2026-12-07",
+      "gb": 8.91,
+      "family": "deepseek2",
+      "params": "15.7B",
+      "quant": "Q4_0",
+      "caps": [
+        "completion",
+        "insert"
+      ],
+      "parent": "deepseek-coder-v2:16b"
+    },
+    {
+      "name": "gemma3:12b",
+      "gb": 8.16,
+      "family": "gemma3",
+      "params": "11.8B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "vision"
+      ],
+      "parent": "dhiltgen/gemma3:12b-it-q4_K_M-llamacpp"
+    },
+    {
+      "name": "qwen3-vl:8b",
+      "gb": 6.19,
+      "family": "qwen3vl",
+      "params": "8.2B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "parent": "dhiltgen/qwen3-vl:8b-thinking-q4_K_M-llamacpp"
+    },
+    {
+      "name": "minicpm-v:latest",
+      "gb": 5.47,
+      "family": "qwen2",
+      "params": "7.6B",
+      "quant": "Q4_0",
+      "caps": [
+        "completion",
+        "vision"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "qwen3:8b",
+      "gb": 5.23,
+      "family": "qwen3",
+      "params": "8.2B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "qwen3-vl:4b",
+      "gb": 3.34,
+      "family": "qwen3vl",
+      "params": "4.0B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "parent": "dhiltgen/qwen3-vl:4b-thinking-q4_K_M-llamacpp"
+    },
+    {
+      "name": "glm-ocr:latest",
+      "gb": 2.66,
+      "family": "glm4",
+      "params": "891.14M",
+      "quant": "F16",
+      "caps": [
+        "completion",
+        "vision",
+        "tools"
+      ],
+      "parent": "dhiltgen/glm-ocr:bf16-llamacpp"
+    },
+    {
+      "name": "llama3.2:3b",
+      "gb": 2.02,
+      "family": "llama",
+      "params": "3.2B",
+      "quant": "Q4_K_M",
+      "caps": [
+        "completion",
+        "tools"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "mxbai-embed-large:latest",
+      "gb": 0.67,
+      "family": "bert",
+      "params": "334M",
+      "quant": "F16",
+      "caps": [
+        "embedding"
+      ],
+      "parent": ""
+    },
+    {
+      "name": "nomic-embed-text:latest",
+      "gb": 0.27,
+      "family": "nomic-bert",
+      "params": "137M",
+      "quant": "F16",
+      "caps": [
+        "embedding"
+      ],
+      "parent": ""
+    }
+  ]
+}

@@ -32,3 +32,7 @@ Roster: `data/local-ai/fleet-gates.json`
 Stand-up (any gate): `gaia/sovereign-local/STANDUP.md` · `scripts/standup-local-ai.*`  
 Ship: `github.com/protoKarya/Gaia` (pull → boot → pull tags)  
 Handoffs: `wateringHole/handoffs/HANDOFF_*CHAIR*` · `HANDOFF_LOCAL_AI_STANDUP_001.md`
+
+## Vitruvian local-AI body (nestgate.io)
+nestgate.io = **BODY** Klein face. Ollama = tongue · Hermes-4 = flavor · Hermes Agent = optional limb · Unsloth = kitchen · OpenClaw = claws · Comfy = media hand · nestGate = memory hands.  
+Sheet: `VITRUVIAN_LOCAL_AI_BODY.md` · gut: `data/gut/vitruvian-local-ai-body.json` · execute queue: `HANDOFF_VITRUVIAN_HERMES_UNSLOTH_009.md`

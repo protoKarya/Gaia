@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "organ": "vitruvian-local-ai-body",
+  "ts": "2026-12-09T07:27:00-05:00",
+  "face": "https://nestgate.io/",
+  "law": "nestgate.io=BODY Klein · local AI organs on N: nest · exploration variance before redox",
+  "regions": {
+    "head": { "role": "chair / over-agent", "seats": ["Cursor cloud picker"] },
+    "eyes": { "role": "senses", "seats": ["squirrel", "Fleet", "Comfy vision/OCR"] },
+    "claws": { "role": "tool grip", "seats": ["OpenClaw local-only"] },
+    "tongue": {
+      "role": "speech mouth",
+      "path": "N:\\ollama\\models",
+      "runtime": "Ollama :11434",
+      "flavors": ["qwen3.6", "qwen4", "flint", "gaia-tissue-*", "hermes-4 (planned)"]
+    },
+    "kitchen": {
+      "role": "metabolism / remix",
+      "tool": "Unsloth",
+      "moves": ["requant_harder_bigger_fit", "requant_gentler_more_context", "finetune", "merge", "export_gguf"]
+    },
+    "optional_limb": {
+      "role": "persistent agent shell",
+      "tool": "Hermes Agent",
+      "memory": "adapter_only_never_canonical",
+      "gate": "after nestGate MemoryProvider"
+    },
+    "gut_memory": {
+      "canonical": ["nestGate CAS", "rhizoCrypt", "loamSpine", "sweetGrass"],
+      "derived": ["Qdrant"],
+      "forbidden_canonical": ["Hermes DB", "Open WebUI memory", "MEMORY.md as authority"]
+    },
+    "hands": { "role": "identity + CAS", "seats": ["bearDog", "nestGate"] },
+    "heart": {
+      "role": "inference circulation",
+      "seats": {
+        "polarisLocal": "127.0.0.1:11434",
+        "fleet": "127.0.0.1:11435",
+        "biomeGate": "192.168.4.114:11434",
+        "eastGate": "192.168.4.248:11436"
+      }
+    },
+    "feet": { "ref": "data/gut/vitruvian-feet-ports.json", "left": 7780, "right": 80 },
+    "media_hand": {
+      "path": "N:\\comfy\\models",
+      "local": ["Sulphur-3", "LTX-2.3", "SDXL", "RealisticVision"],
+      "outer_weather_api": ["Nano Banana Partner"]
+    },
+    "skin_face": { "role": "Klein BODY surface", "url": "https://nestgate.io/" }
+  },
+  "hermes": {
+    "weights": { "useful": true, "slot": "tongue_flavor", "execute": "pull_hermes4_14b_ollama" },
+    "agent": { "useful": true, "slot": "optional_limb", "execute": "hold_until_memory_adapter" }
+  },
+  "unsloth": {
+    "useful": true,
+    "slot": "kitchen_mixing_bowl",
+    "execute": ["install_or_path_unsloth", "one_requant_experiment"]
+  },
+  "docs": [
+    "gaia/sovereign-local/VITRUVIAN_LOCAL_AI_BODY.md",
+    "wateringHole/handoffs/HANDOFF_VITRUVIAN_HERMES_UNSLOTH_009.md"
+  ]
+}

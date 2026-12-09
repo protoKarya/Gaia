@@ -1,6 +1,8 @@
 # Hermes MemoryProvider — ITERATION_003 status
 
 **Stamp:** 2026-12-08  
+**Vitruvian slot (2026-12-09):** Hermes Agent = **optional limb** on nestgate.io BODY — not tongue. Tongue flavor = Hermes-4 weights in Ollama. See `VITRUVIAN_LOCAL_AI_BODY.md`.
+
 **Decision:** Hermes remains a **replaceable agent runtime**. Native memory = NestGate / rhizoCrypt / loamSpine / sweetGrass. Qdrant = derived.
 
 ## Desk probe

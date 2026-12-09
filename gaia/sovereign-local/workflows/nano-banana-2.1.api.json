@@ -1,0 +1,21 @@
+{
+  "1": {
+    "class_type": "GeminiNanoBanana2V2",
+    "inputs": {
+      "prompt": "A moss-covered stone gate under bioluminescent fungi, dusk, cinematic, Gaian",
+      "model": "Gemini Nano Banana 2.1",
+      "seed": 42,
+      "response_modalities": "IMAGE"
+    }
+  },
+  "2": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "filename_prefix": "nano-banana"
+    }
+  }
+}
