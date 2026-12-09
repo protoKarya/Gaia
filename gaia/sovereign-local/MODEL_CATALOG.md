@@ -37,12 +37,14 @@ Maps: `HANDOFF_MODEL_VARIANCE_DEDUP_008.md` · `HANDOFF_SULPHUR_BANANA_COMFY_008
 Body law: `VITRUVIAN_LOCAL_AI_BODY.md` · execute sealed: `HANDOFF_VITRUVIAN_EXECUTE_009.md`.
 
 ### Tongue flavors (2026-12-09)
-| Tag | Role |
-|---|---|
-| `hermes4:14b` | Hermes-4 Q4_K_M · tools/thinking · ~144 tok/s smoke |
-| `kitchen-tinyllama:q4km` | Unsloth kitchen proof · HF→GGUF→Ollama |
+| Tag | Role | Smoke |
+|---|---|---|
+| `hermes4:14b` | Hermes-4 Q4 · tools/thinking | ~144 tok/s |
+| `moonlight-dusk:26b-a4b` | Creative/RP MoE 26B-A4B | ~30 tok/s · `MOONLIGHT_OK` |
+| `rpmax:12b` | ArliAI RPMax creative | ~22 tok/s · `RPMAX_OK` |
+| `kitchen-tinyllama:q4km` | Unsloth kitchen proof | HF→GGUF→Ollama |
 
-Kitchen venv: `N:\unsloth-kitchen` (CUDA 12.8).
+Kitchen venv: `N:\unsloth-kitchen` (CUDA 12.8). OpenClaw lists hermes/moonlight/rpmax.
 
 ## Large-RAM class (biomeGate · catalog only)
 

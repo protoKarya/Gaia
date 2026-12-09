@@ -12,7 +12,7 @@
       "role": "speech mouth",
       "path": "N:\\ollama\\models",
       "runtime": "Ollama :11434",
-      "flavors": ["qwen3.6", "qwen4", "flint", "gaia-tissue-*", "hermes-4 (planned)"]
+      "flavors": ["qwen3.6", "qwen4", "flint", "gaia-tissue-*", "hermes4:14b", "moonlight-dusk:26b-a4b", "rpmax:12b", "kitchen-tinyllama:q4km"]
     },
     "kitchen": {
       "role": "metabolism / remix",

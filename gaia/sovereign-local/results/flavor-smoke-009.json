@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "model": "moonlight-dusk:26b-a4b",
+      "response": "MOONLIGHT_OK",
+      "thinking": "",
+      "eval_count": 6,
+      "tok_s": 30.4,
+      "ok": true
+    },
+    {
+      "model": "rpmax:12b",
+      "response": " RPMAX_OK",
+      "thinking": "",
+      "eval_count": 4,
+      "tok_s": 22.2,
+      "ok": true
+    }
+  ]
+}
