@@ -1,0 +1,27 @@
+{
+  "stamp": "wan-remake-origin-fix-007",
+  "ok": true,
+  "when": "2026-12-09T01:06:00Z",
+  "law": "CF = weather only · origin truth = Willis dromedary → gaia-hud :8095 · LARVAL outerMembrane = interphase",
+  "willis": "root@170.64.190.68",
+  "remote_dir": "/opt/Gaia/paintings/remakes",
+  "origin_loopback": {
+    "url": "http://127.0.0.1:8095/paintings/remakes/124-…png",
+    "content_type": "image/png",
+    "bytes": 1405636,
+    "cache_control": "no-store"
+  },
+  "cf_purge": {
+    "zone": "primals.eco",
+    "success": true,
+    "evidence": "cf-purge-remakes-007.json"
+  },
+  "wan_after": {
+    "124": {"code": 200, "bytes": 1405636, "type": "image/png"},
+    "125": {"code": 200, "bytes": 1531205, "type": "image/png"},
+    "126": {"code": 200, "bytes": 1849144, "type": "image/png"},
+    "127": {"code": 200, "bytes": 2112257, "type": "image/png"}
+  },
+  "root_cause": "Remakes lived on eastGate LAN only; CF HIT cached HTML 5812B for missing WAN path. Sync to Willis + purge primals.eco zone fixed.",
+  "note": "portal-keys cloudflare.zone_id was stale; discover zones then purge primals.eco"
+}

@@ -1,0 +1,30 @@
+{
+  "stamp": "cf-purge-remakes-007",
+  "token_present": true,
+  "zone_configured": "d5b2f9\u2026",
+  "verify_status": 401,
+  "verify_ok": false,
+  "zones_status": 200,
+  "zones": [
+    {
+      "id": "5b5785792e964bcc723bd3a945629632",
+      "name": "nestgate.io",
+      "status": "active"
+    },
+    {
+      "id": "829f2cc9dd60499824ee1c574fd40358",
+      "name": "primal.eco",
+      "status": "active"
+    },
+    {
+      "id": "f0618326fb878d7e719fd2269f8c190c",
+      "name": "primals.eco",
+      "status": "active"
+    }
+  ],
+  "purge_zone": "f06183\u2026",
+  "purge_status": 200,
+  "purge_success": true,
+  "purge_errors": [],
+  "ok": true
+}

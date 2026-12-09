@@ -21,7 +21,10 @@
 - Synced to eastGate `/opt/Gaia/paintings/remakes/`
 - Serve: **`http://192.168.4.248:8443/paintings/remakes/…` = 200** · `:8080` still 404 (different root)
 
-**Not yet:** full 336 batch · WAN CF cache of new remakes · WebUI↔Comfy · video ladder
+### WAN / CF lag — FIXED
+See `HANDOFF_CF_ORIGIN_REMAKE_FIX_007.md` · Willis origin + CF purge · remakes full PNG on `hud.primals.eco`.
+
+**Not yet:** full 336 batch · WebUI↔Comfy · video ladder
 
 ### primal.eco
 - DNS → Cloudflare (A + AAAA)
