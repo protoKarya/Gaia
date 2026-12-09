@@ -19,6 +19,7 @@
 |---|---|
 | 1 Text-to-image | **API sealed** · Realistic Vision 512² · seed 42 · ~22s · `gaia_t2i_002_00001_.png` |
 | 2 Image-to-image | **API sealed** · denoise 0.45 · ~2.0s · `gaia_i2i_002_00001_.png` · `workflows/i2i-realisticvision-512.json` |
+| 2b Gallery remake | **API sealed** · `paintings/124-…` → `paintings/remakes/124-…remake-007.png` · ~22s · `gallery-remake-007.json` |
 | 3 Inpainting | pending |
 | 4 LoRA load | pending |
 | 5 Wan 5B short | pending |

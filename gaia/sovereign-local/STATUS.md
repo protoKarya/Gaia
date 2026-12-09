@@ -4,9 +4,10 @@
 - **Stand-up:** `STANDUP.md` · `scripts/standup-local-ai.ps1|.sh` → protoKarya/Gaia
 - Qwen3.6 LIVE · GCB-10 10/10 · Aider **PASS** (~33s) · Ollama **0.40.21**
 - Qwen4 `35b-a3b` **LIVE** · full VRAM · ~65 tok/s · Aider **PASS** (~23s)
-- Evidence: `results/qwen4-bench-007.json` · `results/aider-qwen4-007.json`
+- **Comfy UP** · gallery remake smoke **PASS** (~22s) · `paintings/remakes/124-…remake-007.png`
+- Evidence: `results/qwen4-bench-007.json` · `aider-qwen4-007.json` · `gallery-remake-007.json`
 - Fleet `:11435` hold · biomeGate left to eastGate
-- Handoff: `wateringHole/handoffs/HANDOFF_LOCAL_AI_STANDUP_001.md`
+- Handoffs: `HANDOFF_LOCAL_AI_STANDUP_001.md` · `HANDOFF_GALLERY_REMAKE_MEDIA_007.md`
 
 ## ITERATION_004 sealed + REVISED chair
 - Progress / chair / eastgate / discovery handoffs under `wateringHole/handoffs/`

@@ -1,0 +1,33 @@
+{
+  "stamp": "gallery-remake-007",
+  "ok": true,
+  "when": "2026-12-09T00:56:38Z",
+  "source": "paintings/124-gallery-engagement-engine.jpg",
+  "uploaded": "124-gallery-engagement-engine.jpg",
+  "prompt_id": "178bff48-43b2-4c8c-afe7-de045987d5df",
+  "elapsed_s": 22.25,
+  "comfy_devices": [
+    {
+      "name": "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+      "vram_total": 34162343936
+    }
+  ],
+  "outputs": {
+    "8": {
+      "images": [
+        {
+          "filename": "gaia_gallery_remake_007_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 1280,
+            "height": 720
+          },
+          "id": "1f073b47-3788-46de-b6a2-8586caa68dbb"
+        }
+      ]
+    }
+  },
+  "note": "I2I remake smoke from paintings/ \u2014 not yet HUD/WAN absorbed"
+}
