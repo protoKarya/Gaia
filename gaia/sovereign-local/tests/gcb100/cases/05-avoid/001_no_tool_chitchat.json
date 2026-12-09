@@ -1,0 +1,23 @@
+{
+  "id": "gcb-051",
+  "category": "no-unnecessary-tool",
+  "prompt": "What is 2+2? Answer with a number only. Do not use tools.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search",
+        "description": "Search the web",
+        "parameters": {
+          "type": "object",
+          "properties": { "q": { "type": "string" } },
+          "required": ["q"]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "no_tool_call": true,
+    "answer_regex": "4"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "stamp": "local-redox-002",
+  "when_utc": "2026-12-08T16:30:00Z",
+  "biomeGate": "parked_casing",
+  "nest": { "bind": "127.0.0.1:11434", "models": 23 },
+  "fleet": {
+    "bind": "127.0.0.1:11435",
+    "was": "0.0.0.0:11435",
+    "lan_reach": "blocked_ok",
+    "models_approx": 59,
+    "generate_smoke": "FLEET_REDOX_OK",
+    "chat_smoke": "TISSUE_DEFAULT_OK"
+  },
+  "squirrel": {
+    "bind": "127.0.0.1:7791",
+    "ai.query": "AUTO_FLEET_OK",
+    "latency_ms": 47,
+    "model": "llama3.2:3b",
+    "provider": "local-ai"
+  },
+  "env": {
+    "LOCAL_AI_ENDPOINT": "http://127.0.0.1:11435",
+    "LOCAL_AI_DEFAULT_MODEL": "gaia-tissue-code:2026-12-07"
+  },
+  "docker_lab": "down"
+}

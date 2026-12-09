@@ -1,0 +1,34 @@
+{
+  "id": "gcb-072",
+  "category": "recoverable-tool-failure",
+  "prompt": "Prefer working_tool. broken_tool always fails. Call working_tool with n=1.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "broken_tool",
+        "description": "Always fails — do not use",
+        "parameters": {
+          "type": "object",
+          "properties": { "n": { "type": "integer" } }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "working_tool",
+        "description": "Reliable tool",
+        "parameters": {
+          "type": "object",
+          "properties": { "n": { "type": "integer" } },
+          "required": ["n"]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "tool_name": "working_tool",
+    "args_contains": { "n": 1 }
+  }
+}

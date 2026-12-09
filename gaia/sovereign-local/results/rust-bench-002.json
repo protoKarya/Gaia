@@ -1,0 +1,34 @@
+{
+  "stamp": "2026-12-08T14:12Z",
+  "task": "fix add() so cargo test passes",
+  "model": "gaia-tissue-code:2026-12-07",
+  "endpoint": "http://127.0.0.1:11435/v1",
+  "external_inference": 0,
+  "agents": {
+    "aider": {
+      "version": "0.86.2",
+      "elapsed_s": 11.05,
+      "tokens_sent": 846,
+      "tokens_received": 153,
+      "tool_call_success": true,
+      "invalid_tool_calls": 0,
+      "cargo_test_ok": true,
+      "patch_scope": "src/lib.rs only",
+      "human_interventions": 0,
+      "time_to_green_s": 11.05
+    },
+    "opencode": {
+      "version": "1.19.x",
+      "elapsed_s": 11.63,
+      "tool_calls": ["read", "read", "edit", "bash"],
+      "tool_call_success": true,
+      "invalid_tool_calls": 0,
+      "cargo_test_ok": true,
+      "patch_scope": "src/lib.rs | 1 file, +1/-2",
+      "human_interventions": 0,
+      "time_to_green_s": 11.63,
+      "approx_tokens_total_reported": 10956
+    }
+  },
+  "verdict": "Both agents green on identical fixture via Fleet; zero cloud inference"
+}

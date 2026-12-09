@@ -1,0 +1,27 @@
+{
+    "ok":  true,
+    "prompt_id":  "f318dbf5-5a16-4912-b98a-e967d8d4996f",
+    "elapsed_s":  22.18,
+    "checkpoint":  "realisticVisionV51_v51VAE.safetensors",
+    "seed":  42,
+    "size":  "512x512",
+    "steps":  12,
+    "outputs":  {
+                    "9":  {
+                              "images":  [
+                                             {
+                                                 "filename":  "gaia_t2i_002_00001_.png",
+                                                 "subfolder":  "",
+                                                 "type":  "output",
+                                                 "metadata":  {
+                                                                  "kind":  "image",
+                                                                  "width":  512,
+                                                                  "height":  512
+                                                              },
+                                                 "id":  "958c701a-9f3c-40ad-aec9-62bfb2180897"
+                                             }
+                                         ]
+                          }
+                },
+    "note":  "API T2I only — not WebUI conversation path"
+}

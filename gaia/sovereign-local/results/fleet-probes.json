@@ -1,0 +1,57 @@
+{
+    "enumerate":  {
+                      "count":  62,
+                      "ok":  true
+                  },
+    "stream":  {
+                   "ok":  true,
+                   "sample":  "{\"model\":\"gaia-tissue-code:2026-12-07\",\"created_at\":\"2026-12-08T14:00:29.264786Z\",\"message\":{\"role\":\"assistant\",\"content"
+               },
+    "chat":  {
+                 "content":  "FLEET_PROBE_OK",
+                 "ok":  true
+             },
+    "openai_models":  {
+                          "count":  62,
+                          "ok":  true
+                      },
+    "embeddings":  {
+                       "ok":  true,
+                       "dim":  768
+                   },
+    "bad_model":  {
+                      "err":  "failed as expected",
+                      "ok":  true
+                  },
+    "concurrent":  {
+                       "ok":  3,
+                       "results":  [
+                                       {
+                                           "value":  "OK",
+                                           "PSComputerName":  "localhost",
+                                           "RunspaceId":  "72b4aaed-2500-4f8c-8203-05200450dc09",
+                                           "PSShowComputerName":  false,
+                                           "PSSourceJobInstanceId":  "ea95886a-5b2f-43ce-94c6-8a20a917b16d"
+                                       },
+                                       {
+                                           "value":  "OK",
+                                           "PSComputerName":  "localhost",
+                                           "RunspaceId":  "4d552e6e-8fc4-49de-92cd-7bfa9076cf00",
+                                           "PSShowComputerName":  false,
+                                           "PSSourceJobInstanceId":  "c410ba03-f83b-43ef-bd9c-49c7165433ef"
+                                       },
+                                       {
+                                           "value":  "OK",
+                                           "PSComputerName":  "localhost",
+                                           "RunspaceId":  "fed59329-a91e-49bb-a4f0-f0a9055e4d0d",
+                                           "PSShowComputerName":  false,
+                                           "PSSourceJobInstanceId":  "7feb07c4-af41-4323-82e9-b5a2b3a0965f"
+                                       }
+                                   ]
+                   },
+    "comfy":  {
+                  "ok":  true,
+                  "version":  "0.47.2",
+                  "device":  "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync"
+              }
+}

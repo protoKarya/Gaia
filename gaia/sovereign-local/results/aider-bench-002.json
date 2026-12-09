@@ -1,0 +1,15 @@
+{
+    "agent":  "aider",
+    "model":  "gaia-tissue-code:2026-12-07",
+    "base":  "http://127.0.0.1:11435/v1",
+    "elapsed_s":  11.05,
+    "aider_exit":  0,
+    "cargo_test_exit":  0,
+    "cargo_test_ok":  true,
+    "diff_stat":  {
+
+                  },
+    "human_interventions":  0,
+    "external_inference":  0,
+    "note":  "OPENROUTER unset; fleet only"
+}

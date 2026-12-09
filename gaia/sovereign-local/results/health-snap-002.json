@@ -1,0 +1,42 @@
+{
+    "ts":  "2026-12-08T14:01:14.9180457Z",
+    "git":  {
+                "branch":  "northgate/redox-living-mesh-2026-11-29",
+                "dirty":  true,
+                "head":  "7dcbf449b"
+            },
+    "hostname":  "POLARIS",
+    "polarisip":  "192.168.4.106",
+    "health":  {
+                   "comfy":  "0.47.2",
+                   "comfy_device":  "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync",
+                   "fleet":  62,
+                   "11435":  200,
+                   "eastgate":  "down",
+                   "biome":  15,
+                   "3000":  200,
+                   "8080":  "down",
+                   "11434":  200,
+                   "6333":  200,
+                   "ollama_local":  23,
+                   "8188":  200,
+                   "webui":  200,
+                   "qdrant":  0
+               },
+    "docker":  [
+                   "gaia-open-webui|Up About an hour (healthy)|127.0.0.1:3000-\u003e8080/tcp",
+                   "gaia-qdrant|Up About an hour|127.0.0.1:6333-6334-\u003e6333-6334/tcp",
+                   "gaia-searxng|Up About an hour|127.0.0.1:8888-\u003e8080/tcp"
+               ],
+    "nest_gb":  133.4,
+    "env_present":  {
+                        "OLLAMA_HOST":  true,
+                        "OPENAI_API_KEY":  false,
+                        "SQUIRREL_LOCAL_ENDPOINT":  false,
+                        "OPENROUTER_API_KEY":  true,
+                        "OLLAMA_MODELS":  true,
+                        "OPENAI_API_BASE":  false,
+                        "LOCAL_AI_ENDPOINT":  false,
+                        "AI_HTTP_PROVIDERS":  false
+                    }
+}

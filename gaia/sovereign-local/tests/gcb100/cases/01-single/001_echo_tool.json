@@ -1,0 +1,23 @@
+{
+  "id": "gcb-001",
+  "category": "single-tool",
+  "prompt": "Call the tool named echo with message HELLO_GCB. Do not answer without the tool.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "echo",
+        "description": "Echo a message",
+        "parameters": {
+          "type": "object",
+          "properties": { "message": { "type": "string" } },
+          "required": ["message"]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "tool_name": "echo",
+    "args_contains": { "message": "HELLO_GCB" }
+  }
+}

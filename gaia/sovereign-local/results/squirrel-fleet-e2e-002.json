@@ -1,0 +1,8 @@
+{
+    "ai_query":  "{\"jsonrpc\":\"2.0\",\"result\":{\"latency_ms\":8986,\"model\":\"gaia-tissue-code:2026-12-07\",\"provider\":\"fleet-polaris\",\"response\":\"SQUIRREL_FLEET_OK\",\"success\":true,\"tokens_used\":null},\"id\":32332}",
+    "ts":  "2026-12-08T14:08:54.4343752Z",
+    "health":  "{\"jsonrpc\":\"2.0\",\"result\":{\"primal\":\"squirrel\",\"status\":\"healthy\",\"version\":\"0.1.0\"},\"id\":25856}",
+    "inference_complete":  "{\"jsonrpc\":\"2.0\",\"result\":{\"latency_ms\":1790,\"model\":\"llama3.2:3b\",\"provider\":\"fleet-polaris\",\"text\":\"INFER_OK\"},\"id\":55078}",
+    "register":  "{\"jsonrpc\":\"2.0\",\"result\":{\"models\":[],\"provider_id\":\"fleet-polaris\",\"registered\":true,\"supported_tasks\":[]},\"id\":80322}",
+    "models":  "{\"jsonrpc\":\"2.0\",\"result\":{\"models\":[{\"available_models\":[],\"id\":\"fleet-polaris\",\"name\":\"fleet-polaris\",\"supports_completion\":true,\"supports_embedding\":false}]},\"id\":25140}"
+}

@@ -1,0 +1,363 @@
+{
+    "ts":  "2026-12-08T14:01:35.1230332Z",
+    "counts":  {
+                   "local":  23,
+                   "biome":  15,
+                   "fleet":  62
+               },
+    "local":  [
+                  {
+                      "role":  "coding",
+                      "name":  "gaia-tissue-code:2026-12-05",
+                      "size_gb":  8.37,
+                      "modified":  "2026-12-08T08:05:45.893017-05:00"
+                  },
+                  {
+                      "role":  "fast_conversation",
+                      "name":  "gaia-tissue-heart:2026-12-05",
+                      "size_gb":  8.37,
+                      "modified":  "2026-12-08T08:05:45.7624702-05:00"
+                  },
+                  {
+                      "role":  "reasoning",
+                      "name":  "gaia-tissue-cortex:2026-12-07",
+                      "size_gb":  8.37,
+                      "modified":  "2026-12-08T08:05:45.6090018-05:00"
+                  },
+                  {
+                      "role":  "coding",
+                      "name":  "gaia-tissue-forge:2026-12-07",
+                      "size_gb":  8.29,
+                      "modified":  "2026-12-08T08:05:45.4356251-05:00"
+                  },
+                  {
+                      "role":  "reasoning",
+                      "name":  "gaia-tissue-reason:2026-12-07",
+                      "size_gb":  8.43,
+                      "modified":  "2026-12-08T08:05:45.2561233-05:00"
+                  },
+                  {
+                      "role":  "embeddings",
+                      "name":  "mxbai-embed-large:latest",
+                      "size_gb":  0.62,
+                      "modified":  "2026-12-07T09:13:52.7502729-05:00"
+                  },
+                  {
+                      "role":  "embeddings",
+                      "name":  "nomic-embed-text:latest",
+                      "size_gb":  0.26,
+                      "modified":  "2026-12-07T09:13:31.8465366-05:00"
+                  },
+                  {
+                      "role":  "fast_conversation",
+                      "name":  "phi4:latest",
+                      "size_gb":  8.43,
+                      "modified":  "2026-12-07T09:13:19.8220414-05:00"
+                  },
+                  {
+                      "role":  "fast_conversation",
+                      "name":  "gemma3:12b",
+                      "size_gb":  7.6,
+                      "modified":  "2026-12-07T09:08:47.4365074-05:00"
+                  },
+                  {
+                      "role":  "fast_conversation",
+                      "name":  "llama3.2:3b",
+                      "size_gb":  1.88,
+                      "modified":  "2026-12-07T09:05:45.5059939-05:00"
+                  },
+                  {
+                      "role":  "fast_conversation",
+                      "name":  "qwen3:14b",
+                      "size_gb":  8.64,
+                      "modified":  "2026-12-07T09:04:43.5053595-05:00"
+                  },
+                  {
+                      "role":  "general",
+                      "name":  "glm-ocr:latest",
+                      "size_gb":  2.47,
+                      "modified":  "2026-12-07T09:01:27.5203809-05:00"
+                  },
+                  {
+                      "role":  "vision",
+                      "name":  "minicpm-v:latest",
+                      "size_gb":  5.1,
+                      "modified":  "2026-12-07T09:00:07.4047807-05:00"
+                  },
+                  {
+                      "role":  "vision",
+                      "name":  "qwen3-vl:4b",
+                      "size_gb":  3.11,
+                      "modified":  "2026-12-07T08:57:23.8121392-05:00"
+                  },
+                  {
+                      "role":  "vision",
+                      "name":  "qwen3-vl:8b",
+                      "size_gb":  5.77,
+                      "modified":  "2026-12-07T08:55:44.0205897-05:00"
+                  },
+                  {
+                      "role":  "coding",
+                      "name":  "deepseek-coder-v2:16b",
+                      "size_gb":  8.29,
+                      "modified":  "2026-12-07T08:52:09.14854-05:00"
+                  },
+                  {
+                      "role":  "general",
+                      "name":  "flint:40b",
+                      "size_gb":  21.29,
+                      "modified":  "2026-12-07T08:48:59.2670231-05:00"
+                  },
+                  {
+                      "role":  "coding",
+                      "name":  "codestral:22b",
+                      "size_gb":  11.71,
+                      "modified":  "2026-12-07T08:40:55.6495664-05:00"
+                  },
+                  {
+                      "role":  "coding",
+                      "name":  "qwen2.5-coder:32b",
+                      "size_gb":  18.49,
+                      "modified":  "2026-12-07T08:34:31.7820068-05:00"
+                  },
+                  {
+                      "role":  "coding",
+                      "name":  "qwen2.5-coder:14b",
+                      "size_gb":  8.37,
+                      "modified":  "2026-12-07T08:25:39.4068996-05:00"
+                  },
+                  {
+                      "role":  "coding",
+                      "name":  "gaia-tissue-code:2026-12-07",
+                      "size_gb":  16.52,
+                      "modified":  "2026-12-07T08:21:25.8559768-05:00"
+                  },
+                  {
+                      "role":  "general",
+                      "name":  "qwen3.8:27b",
+                      "size_gb":  16.52,
+                      "modified":  "2026-12-07T08:04:49.3890174-05:00"
+                  },
+                  {
+                      "role":  "fast_conversation",
+                      "name":  "qwen3:8b",
+                      "size_gb":  4.87,
+                      "modified":  "2026-11-16T05:47:11.7864055-05:00"
+                  }
+              ],
+    "biome":  [
+                  {
+                      "name":  "qwen3:8b",
+                      "size_gb":  4.87,
+                      "role":  "fast_conversation"
+                  },
+                  {
+                      "name":  "mxbai-embed-large:latest",
+                      "size_gb":  0.62,
+                      "role":  "embeddings"
+                  },
+                  {
+                      "name":  "nomic-embed-text:latest",
+                      "size_gb":  0.26,
+                      "role":  "embeddings"
+                  },
+                  {
+                      "name":  "qwen2.5-coder:1.5b",
+                      "size_gb":  0.92,
+                      "role":  "coding"
+                  },
+                  {
+                      "name":  "gaia-tissue-forge:2026-12-07",
+                      "size_gb":  8.29,
+                      "role":  "coding"
+                  },
+                  {
+                      "name":  "deepseek-coder-v2:16b",
+                      "size_gb":  8.29,
+                      "role":  "coding"
+                  },
+                  {
+                      "name":  "gaia-tissue-code:2026-12-07",
+                      "size_gb":  8.37,
+                      "role":  "coding"
+                  },
+                  {
+                      "name":  "qwen2.5-coder:14b",
+                      "size_gb":  8.37,
+                      "role":  "coding"
+                  },
+                  {
+                      "name":  "gaia-tissue-reason:2026-12-07",
+                      "size_gb":  2.03,
+                      "role":  "reasoning"
+                  },
+                  {
+                      "name":  "phi3:latest",
+                      "size_gb":  2.03,
+                      "role":  "fast_conversation"
+                  },
+                  {
+                      "name":  "gaia-tissue-cortex:2026-12-07",
+                      "size_gb":  4.36,
+                      "role":  "reasoning"
+                  },
+                  {
+                      "name":  "gaia-tissue-code:2026-12-05",
+                      "size_gb":  4.36,
+                      "role":  "coding"
+                  },
+                  {
+                      "name":  "qwen2.5-coder:7b",
+                      "size_gb":  4.36,
+                      "role":  "coding"
+                  },
+                  {
+                      "name":  "gaia-tissue-heart:2026-12-05",
+                      "size_gb":  4.36,
+                      "role":  "fast_conversation"
+                  },
+                  {
+                      "name":  "qwen2.5:7b-instruct",
+                      "size_gb":  4.36,
+                      "role":  "fast_conversation"
+                  }
+              ],
+    "fleet_names":  [
+                        "codestral:22b",
+                        "deepseek-coder-v2:16b",
+                        "deepseek-coder-v2-16b:latest",
+                        "exoPrimal:latest",
+                        "flint:40b",
+                        "gaia:latest",
+                        "gaia-code:latest",
+                        "gaia-fast:latest",
+                        "gaia-gen1:latest",
+                        "gaia-immune:latest",
+                        "gaia-navigator:latest",
+                        "gaia-tissue-code:2026-12-05",
+                        "gaia-tissue-code:2026-12-07",
+                        "gaia-tissue-code:latest",
+                        "gaia-tissue-cortex:2026-12-07",
+                        "gaia-tissue-cortex:latest",
+                        "gaia-tissue-dream:latest",
+                        "gaia-tissue-fast:latest",
+                        "gaia-tissue-forge:2026-12-07",
+                        "gaia-tissue-forge:latest",
+                        "gaia-tissue-general:latest",
+                        "gaia-tissue-gut:latest",
+                        "gaia-tissue-heart:2026-12-05",
+                        "gaia-tissue-heart:latest",
+                        "gaia-tissue-math:latest",
+                        "gaia-tissue-npu:latest",
+                        "gaia-tissue-oracle:latest",
+                        "gaia-tissue-reason:2026-12-07",
+                        "gaia-tissue-reason:latest",
+                        "gaia-tissue-sentinel:latest",
+                        "gaia-tissue-spatial:latest",
+                        "gaia-tissue-triage:latest",
+                        "gemma2:2b",
+                        "gemma2-2b:latest",
+                        "gemma3:12b",
+                        "glm-ocr:latest",
+                        "llama3.2:1b",
+                        "llama3.2:3b",
+                        "metaPrimal:latest",
+                        "minicpm-v:latest",
+                        "mistral:7b",
+                        "mistral-7b:latest",
+                        "mistral-nemo:12b",
+                        "moondream:latest",
+                        "mxbai-embed-large:latest",
+                        "mythoPrimal:latest",
+                        "nomic-embed-text:latest",
+                        "phi3:latest",
+                        "phi4:latest",
+                        "qwen2.5:7b",
+                        "qwen2.5:7b-instruct",
+                        "qwen2.5-7b:latest",
+                        "qwen2.5-coder:1.5b",
+                        "qwen2.5-coder:14b",
+                        "qwen2.5-coder:32b",
+                        "qwen2.5-coder:7b",
+                        "qwen3.8:27b",
+                        "qwen3:14b",
+                        "qwen3:8b",
+                        "qwen3-vl:4b",
+                        "qwen3-vl:8b",
+                        "tinyllama:latest"
+                    ],
+    "roles_local":  {
+                        "embeddings":  [
+                                           "mxbai-embed-large:latest",
+                                           "nomic-embed-text:latest"
+                                       ],
+                        "vision":  [
+                                       "minicpm-v:latest",
+                                       "qwen3-vl:4b",
+                                       "qwen3-vl:8b"
+                                   ],
+                        "fast_conversation":  [
+                                                  "gaia-tissue-heart:2026-12-05",
+                                                  "phi4:latest",
+                                                  "gemma3:12b",
+                                                  "llama3.2:3b",
+                                                  "qwen3:14b",
+                                                  "qwen3:8b"
+                                              ],
+                        "reasoning":  [
+                                          "gaia-tissue-cortex:2026-12-07",
+                                          "gaia-tissue-reason:2026-12-07"
+                                      ],
+                        "coding":  [
+                                       "gaia-tissue-code:2026-12-05",
+                                       "gaia-tissue-forge:2026-12-07",
+                                       "deepseek-coder-v2:16b",
+                                       "codestral:22b",
+                                       "qwen2.5-coder:32b",
+                                       "qwen2.5-coder:14b",
+                                       "gaia-tissue-code:2026-12-07"
+                                   ],
+                        "general":  [
+                                        "glm-ocr:latest",
+                                        "flint:40b",
+                                        "qwen3.8:27b"
+                                    ]
+                    },
+    "proposed_assignments":  {
+                                 "fast_conversation":  [
+                                                           "llama3.2:3b",
+                                                           "gaia-tissue-heart:2026-12-05",
+                                                           "qwen2.5:7b"
+                                                       ],
+                                 "reasoning":  [
+                                                   "gaia-tissue-reason:2026-12-07",
+                                                   "gaia-tissue-cortex:2026-12-07"
+                                               ],
+                                 "coding":  [
+                                                "gaia-tissue-code:2026-12-07",
+                                                "gaia-tissue-forge:2026-12-07",
+                                                "qwen2.5-coder:7b"
+                                            ],
+                                 "tool_calling":  [
+                                                      "gaia-tissue-code:2026-12-07",
+                                                      "qwen3:8b"
+                                                  ],
+                                 "vision":  [
+                                                "measure_first — inventory fleet VL tags before download"
+                                            ],
+                                 "embeddings":  [
+                                                    "nomic-embed-text:latest"
+                                                ],
+                                 "reranking":  [
+                                                   "none_local_yet"
+                                               ],
+                                 "model_routing":  "fleet :11435 polarisLocal prio0 / biomeGate prio1",
+                                 "agent_delegation":  "squirrel LOCAL_AI_ENDPOINT → fleet /v1 (config); env LOCAL_AI_ENDPOINT not yet set on desk"
+                             },
+    "upstream_candidates_hold":  {
+                                     "Qwen/Qwen4-35B-A3B":  "experimental — verify backend + VRAM before pull",
+                                     "Qwen/Qwen3.8-27B":  "compare vs current qwen3 family first",
+                                     "Qwen/Qwen3.6-35B-A3B":  "MoE residency ≠ active params",
+                                     "Qwen/Qwen-AgentWorld-35B-A3B":  "agent eval after coding bench"
+                                 }
+}

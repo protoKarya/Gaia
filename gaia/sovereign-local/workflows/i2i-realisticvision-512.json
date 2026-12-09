@@ -1,0 +1,97 @@
+{
+    "5":  {
+              "inputs":  {
+                             "vae":  [
+                                         "2",
+                                         2
+                                     ],
+                             "pixels":  [
+                                            "1",
+                                            0
+                                        ]
+                         },
+              "class_type":  "VAEEncode"
+          },
+    "1":  {
+              "inputs":  {
+                             "image":  "gaia_t2i_002_00001_.png"
+                         },
+              "class_type":  "LoadImage"
+          },
+    "7":  {
+              "inputs":  {
+                             "samples":  [
+                                             "6",
+                                             0
+                                         ],
+                             "vae":  [
+                                         "2",
+                                         2
+                                     ]
+                         },
+              "class_type":  "VAEDecode"
+          },
+    "2":  {
+              "inputs":  {
+                             "ckpt_name":  "realisticVisionV51_v51VAE.safetensors"
+                         },
+              "class_type":  "CheckpointLoaderSimple"
+          },
+    "8":  {
+              "inputs":  {
+                             "images":  [
+                                            "7",
+                                            0
+                                        ],
+                             "filename_prefix":  "gaia_i2i_002"
+                         },
+              "class_type":  "SaveImage"
+          },
+    "4":  {
+              "inputs":  {
+                             "text":  "blurry, text, watermark",
+                             "clip":  [
+                                          "2",
+                                          1
+                                      ]
+                         },
+              "class_type":  "CLIPTextEncode"
+          },
+    "3":  {
+              "inputs":  {
+                             "text":  "gaia mycelium, richer green light, detailed",
+                             "clip":  [
+                                          "2",
+                                          1
+                                      ]
+                         },
+              "class_type":  "CLIPTextEncode"
+          },
+    "6":  {
+              "inputs":  {
+                             "denoise":  0.45,
+                             "seed":  99,
+                             "negative":  [
+                                              "4",
+                                              0
+                                          ],
+                             "sampler_name":  "euler",
+                             "latent_image":  [
+                                                  "5",
+                                                  0
+                                              ],
+                             "positive":  [
+                                              "3",
+                                              0
+                                          ],
+                             "cfg":  6,
+                             "model":  [
+                                           "2",
+                                           0
+                                       ],
+                             "steps":  10,
+                             "scheduler":  "normal"
+                         },
+              "class_type":  "KSampler"
+          }
+}

@@ -1,0 +1,8 @@
+{
+    "stamp":  "fleet-origin-host-003",
+    "when_utc":  "2026-12-08T16:35:12.0047199Z",
+    "no_origin":  "OK 200",
+    "good_origin":  "OK 200",
+    "bad_origin":  "ERR 403 ",
+    "bad_host":  "ERR 403 "
+}

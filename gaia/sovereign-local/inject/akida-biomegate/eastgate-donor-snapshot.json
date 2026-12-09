@@ -1,0 +1,34 @@
+{
+  "ts": 1796740732.118413,
+  "donor": "192.168.4.248",
+  "snap": {
+    "uname": {
+      "out": "Linux eastgate 7.2.15-76070215-generic #202611011338~1794956660~24.04~3bf1542 SMP PREEMPT_DYNAMIC Tue N x86_64 x86_64 x86_64 GNU/Linux\n",
+      "err": ""
+    },
+    "lspci": {
+      "out": "0000:07:00.0 Co-processor [0b40]: Brainchip Inc AKD1000 Neural Network Coprocessor [Akida] [1e7c:bca1] (rev 01)\n",
+      "err": ""
+    },
+    "lspci_vvv": {
+      "out": "0000:07:00.0 Co-processor: Brainchip Inc AKD1000 Neural Network Coprocessor [Akida] (rev 01)\n\tPhysical Slot: 12\n\tControl: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+\n\tStatus: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-\n\tLatency: 0, Cache Line Size: 64 bytes\n\tInterrupt: pin A routed to IRQ 270\n\tIOMMU group: 22\n\tRegion 0: Memory at 4002c00000 (64-bit, prefetchable) [size=4M]\n\tRegion 2: Memory at 4002800000 (64-bit, prefetchable) [size=4M]\n\tRegion 4: Memory at 4002400000 (64-bit, prefetchable) [size=4M]\n\tCapabilities: <access denied>\n\tKernel driver in use: akida-pcie\n\tKernel modules: akida_pcie\n\n",
+      "err": ""
+    },
+    "enumerate": {
+      "out": "Akida devices: 1\n\n[0] AKD1000 @ 0000:07:00.0\n     PCIe  Gen2 x1  (0.5 GB/s theoretical)\n     NPUs  80   SRAM  10 MB\n     WeightMut Full\n\n",
+      "err": ""
+    },
+    "verify": {
+      "out": "Akida NPU Verification\n======================\n\nPCIe discovery ... OK (1 device(s))\n  [Akd1000] 0000:07:00.0 \u2014 80 NPs, 10 MB SRAM\n  IOMMU group 22 \u2014 NOT accessible (run: sudo chown $USER /dev/vfio/<group>)\nKernel module   ... loaded\nDevice nodes    ... present (/dev/akida0)\nVFIO container  ... present\n\nAll checks passed. Hardware is ready.\n",
+      "err": ""
+    },
+    "modinfo": {
+      "out": "filename:       /lib/modules/7.2.15-76070215-generic/kernel/drivers/akida-pcie.ko\nauthor:         Gustavo Pimentel <gustavo.pimentel@synopsys.com>\ndescription:    Synopsys DesignWare eDMA controller core driver\nlicense:        GPL v2\nlicense:        GPL\ndescription:    Brainchip Akida PCIe\nsrcversion:     9FDEAD4C27859A175F5C033\nalias:          pci:v00001E7Cd0000A500sv*sd*bc*sc*i*\nalias:          pci:v00001E7Cd0000BCA1sv*sd*bc*sc*i*\ndepends:        \nname:           akida_pcie\nretpoline:      Y\nvermagic:       7.2.15-76070215-generic SMP preempt mod_unload modversions \n",
+      "err": ""
+    },
+    "dmesg": {
+      "out": "",
+      "err": "dmesg: read kernel buffer failed: Operation not permitted\n"
+    }
+  }
+}

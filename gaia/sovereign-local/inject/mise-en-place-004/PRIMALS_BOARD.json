@@ -1,0 +1,41 @@
+{
+  "stamp": "mise-en-place-004",
+  "when_utc": "2026-12-08T18:16:00Z",
+  "canonical_count": 17,
+  "github_org_brick_repos": [
+    "barraCuda", "bearDog", "bingoCube", "biomeOS", "coralReef",
+    "loamSpine", "nestGate", "petalTongue", "rhizoCrypt", "skunkBat",
+    "songBird", "squirrel", "swarmVine", "sweetGrass", "toadStool"
+  ],
+  "github_org_note": "15 brick repos (+ wateringHole/hud/etc). sourDough + dromedary live on metal but not separate org repos.",
+  "polaris_pack": {
+    "tarball": "gaia/sovereign-local/inject/mise-en-place-004/mise-en-place-004.tgz",
+    "linux_bins_staged": 17,
+    "missing_before_pull": ["toadstool", "dromedary"],
+    "filled_from_eastgate": true
+  },
+  "eastGate": {
+    "ip": "192.168.4.248",
+    "live_count": 16,
+    "membrane_sockets": "/run/user/1000/biomeos/*.sock (~51)",
+    "process_live": {
+      "biomeos": true, "songbird": true, "beardog": true, "nestgate": true,
+      "petaltongue": true, "sweetgrass": true, "rhizocrypt": true, "toadstool": true,
+      "barracuda": true, "coralreef": true, "loamspine": true, "squirrel": true,
+      "skunkbat": true, "sourdough": "attempted_start", "swarmvine": true,
+      "bingocube": true, "dromedary": true
+    },
+    "tcp_mouths": {
+      "3000_forgejo": "UP", "8080_data": "UP", "8443_gate": "UP",
+      "11436_ollama": "UP", "9474_drip": "UP", "8092_nestgate_http": "UP",
+      "7791_squirrel_tcp": "DN_uds_instead", "9500_nestgate_desk_style": "DN_uds_instead"
+    },
+    "inject_path": "/home/eastgate/gaia-inject/",
+    "akida": "LEAVE_ALONE_LIVE"
+  },
+  "biomeGate": { "ip": "192.168.4.114", "state": "PARKED_CASING", "pack_ready": true },
+  "polaris_desk_mouths": {
+    "11434": "nest", "11435": "fleet", "7791": "squirrel", "9500": "nestgate",
+    "6333": "qdrant", "8188": "comfy"
+  }
+}

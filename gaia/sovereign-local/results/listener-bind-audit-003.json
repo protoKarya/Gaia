@@ -1,0 +1,19 @@
+{
+    "stamp":  "fleet-bind-audit-003",
+    "when_utc":  "2026-12-08T16:29:50.8977075Z",
+    "iteration":  "003",
+    "code":  {
+                 "file":  "ollama-fleet-proxy.py",
+                 "FLEET_BIND_default":  "127.0.0.1"
+             },
+    "listener":  [
+                     "127.0.0.1:11435 pid=30784"
+                 ],
+    "localhost_tags":  59,
+    "localhost_access":  "SUCCESS",
+    "desk_lan":  "192.168.4.106",
+    "lan_raw_fleet":  "CONNECTION_DENIED_OK",
+    "origin_host_reject":  "NOT_YET",
+    "mesh_authz":  "NOT_YET",
+    "silent_cloud_fallback":  "OPENROUTER unset in this shell; squirrel may still list cloud providers"
+}

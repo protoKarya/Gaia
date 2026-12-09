@@ -1,0 +1,32 @@
+{
+  "stamp": "akida-a1-eastgate",
+  "akida_version": "2.19.3",
+  "sim_vs_hw": "hardware",
+  "n_devices": 1,
+  "device": {
+    "repr": "<akida.core.HardwareDevice object at 0x7e2292b670f0>",
+    "version": "BC.00.000.002",
+    "ip_version": "IpVersion.v1",
+    "desc": "PCIe/NSoC_v2/0"
+  },
+  "model_path": "/home/eastgate/akida-reference/models/akidanet_imagenet_224_alpha_50_iq8_wq4_aq4.fbz",
+  "model_sha256": "a82d102e529750f11fe3c033646b70dd3bc1fcc6a9b8204ff11addff423fa1f8",
+  "model_bytes": 1651812,
+  "map_s": 0.1408,
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "infer_s": 0.0997,
+  "output_type": "ndarray",
+  "output_shape": [
+    1,
+    1,
+    1,
+    1000
+  ],
+  "output_digest": "18f592f82124d023cf381e9903162062",
+  "repeatable": true,
+  "ok": true
+}

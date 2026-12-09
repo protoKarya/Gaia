@@ -1,0 +1,11 @@
+{
+  "akida_version": "2.19.3",
+  "n_devices": 1,
+  "devices": [
+    {
+      "repr": "<akida.core.HardwareDevice object at 0x7073ec90bbf0>",
+      "version": "BC.00.000.002",
+      "ip_version": "IpVersion.v1"
+    }
+  ]
+}

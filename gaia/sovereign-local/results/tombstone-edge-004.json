@@ -1,0 +1,11 @@
+{
+  "stamp": "tombstone-edge-004",
+  "when": "2026-12-08T18:17:33Z",
+  "active_returns": true,
+  "revoked_excluded": true,
+  "missing_active_excluded": true,
+  "bad_namespace_excluded": true,
+  "same_cas_other_ref_still_visible": true,
+  "rebuild_no_resurrect_revoked": true,
+  "ok": true
+}

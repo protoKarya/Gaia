@@ -1,0 +1,50 @@
+# Gaia sovereign-local — localhost binds only
+# Usage: docker compose -f gaia/sovereign-local/configs/docker-compose.sovereign.yml up -d
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: gaia-open-webui
+    ports:
+      - "127.0.0.1:3000:8080"
+    environment:
+      # Prefer fleet (heart=biomeGate). Fallback: host Ollama.
+      - OLLAMA_BASE_URL=http://host.docker.internal:11435
+      - OPENAI_API_BASE_URL=http://host.docker.internal:11435/v1
+      - OPENAI_API_KEY=ollama
+      - WEBUI_AUTH=true
+      - ENABLE_OLLAMA_API=true
+      - ENABLE_OPENAI_API=true
+      - ENABLE_IMAGE_GENERATION=true
+      - COMFYUI_BASE_URL=http://host.docker.internal:8188/
+      - RAG_EMBEDDING_ENGINE=ollama
+      - ANONYMIZED_TELEMETRY=false
+      - DO_NOT_TRACK=true
+      - SCARF_NO_ANALYTICS=true
+    volumes:
+      - gaia-open-webui-data:/app/backend/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    container_name: gaia-searxng
+    ports:
+      - "127.0.0.1:8888:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: gaia-qdrant
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - gaia-qdrant-data:/qdrant/storage
+    restart: unless-stopped
+
+volumes:
+  gaia-open-webui-data:
+  gaia-qdrant-data:

@@ -1,0 +1,46 @@
+{
+  "stamp": "retrieve-cas-003",
+  "when": "2026-12-08T16:35:26Z",
+  "query": "Gaia durable knowledge ITERATION_003",
+  "hits": [
+    {
+      "id": "b20e0545-72ba-5312-9220-461e6e148f2c",
+      "version": 9,
+      "score": 0.8555009,
+      "payload": {
+        "source": "nest://d07c2d25dbb47bb10d267603355a45171dd830d05d112444ed8bcd82b47fa92d",
+        "chunk_index": 0,
+        "chunk_hash": "c727fa030b23581b496fae5bcd5bf13e14e63a3317ca59b873b96cc0007cec32",
+        "embedding_model": "nomic-embed-text",
+        "embedding_revision": "nomic-embed-text",
+        "chunker_version": "v1",
+        "visibility": "private",
+        "namespace": "gaia",
+        "active": true
+      }
+    }
+  ],
+  "resolved": [
+    {
+      "point_id": "b20e0545-72ba-5312-9220-461e6e148f2c",
+      "score": 0.8555009,
+      "content_id": "d07c2d25dbb47bb10d267603355a45171dd830d05d112444ed8bcd82b47fa92d",
+      "get_ok": true,
+      "size": 52,
+      "source": "sovereign-local/p1-003"
+    }
+  ],
+  "squirrel": {
+    "jsonrpc": "2.0",
+    "result": {
+      "latency_ms": 45,
+      "model": "llama3.2:3b",
+      "provider": "local-ai",
+      "response": "RETRIEVE_ORCH_OK",
+      "success": true,
+      "tokens_used": null
+    },
+    "id": 1
+  },
+  "ok": true
+}

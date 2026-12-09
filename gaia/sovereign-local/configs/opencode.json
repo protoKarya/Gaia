@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "gaia-fleet": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Gaia Fleet (biomeGate heart)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11435/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "gaia-tissue-code:2026-12-05": { "name": "gaia-tissue-code:2026-12-05" },
+        "gaia-tissue-code:2026-12-07": { "name": "gaia-tissue-code:2026-12-07" },
+        "gaia-tissue-reason:2026-12-07": { "name": "gaia-tissue-reason:2026-12-07" }
+      }
+    }
+  },
+  "model": "gaia-fleet/gaia-tissue-code:2026-12-05"
+}

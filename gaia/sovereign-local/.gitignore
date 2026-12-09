@@ -1,0 +1,24 @@
+# Heavy / machine-local — stand-up pulls law+scripts; weights stay on nest
+inject/mise-en-place-004/*.tgz
+inject/mise-en-place-004/staging/
+inject/akida-biomegate/ko/
+inject/akida-biomegate/**/*.ko*
+inject/akida-biomegate/**/*.tgz
+inject/akida-biomegate/zoo/
+voices/*.onnx
+voices/*.bin
+
+# Build / agent scratch
+**/target/
+**/.aider.chat.history.md
+**/.aider.input.history
+**/Cargo.lock
+
+# Noisy pull/run logs (keep *.json evidence stamps)
+results/*.err
+results/*.log
+results/pull-*
+results/net-topo-*.txt
+results/**/*.png
+results/**/*.wav
+results/recovery-smoke-002/

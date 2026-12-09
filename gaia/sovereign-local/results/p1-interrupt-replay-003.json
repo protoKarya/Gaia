@@ -1,0 +1,18 @@
+{
+  "stamp": "p1-interrupt-replay-003",
+  "when": "2026-12-08T16:35:12Z",
+  "cas_hash": "5c60d4f3a92b6bfbf0249777130706bbb06367fb650a0c9459194396fd863d68",
+  "cas_after_interrupt": "written_no_index",
+  "content_get_ok": true,
+  "content_get_source": "p1-interrupt",
+  "point_before_replay_present": false,
+  "cas_replay_dedup": true,
+  "replay_point_id": "2f4f65be-d942-5cda-a891-8e02717a32d0",
+  "active_hits": [
+    "2f4f65be-d942-5cda-a891-8e02717a32d0"
+  ],
+  "active_filter_ok": true,
+  "after_tombstone_hits": [],
+  "tombstone_filtered": true,
+  "ok": true
+}

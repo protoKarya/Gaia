@@ -1,0 +1,32 @@
+{
+  "stamp": "memory-loop-004",
+  "when": "2026-12-08T18:18:51Z",
+  "fact_marker": "Lumina-Theta-004-Mosswing",
+  "memory_ref_id": "memref://gaia/46f550e1-943f-4391-aa62-8eae5277f634",
+  "baseline": "EXACTLY: UNKNOWN FACT",
+  "baseline_lacks_secret": true,
+  "event_intent": "event://fd188ddd-d322-4610-af77-8c94569488f7",
+  "content_id": "f31728d5b7e5276c789b770536d6e4ae1fac2dd613685320aa2e326f4a986c23",
+  "event_cas": "event://759aa2de-f916-4255-abe6-3ea9f6f6254d",
+  "point_id": "cd755ab3-6127-51e6-b551-4708eb6678d9",
+  "hits_after_ingest": [
+    {
+      "id": "cd755ab3-6127-51e6-b551-4708eb6678d9",
+      "score": 0.8631458,
+      "active": true
+    }
+  ],
+  "assembled_context_has_secret": true,
+  "answer_with_context": "Lumina-Theta-004-Mosswing.",
+  "answer_has_secret": true,
+  "answer_via": "fleet_v1_chat",
+  "hits_after_rebuild": [
+    "cd755ab3-6127-51e6-b551-4708eb6678d9"
+  ],
+  "rebuild_ok": true,
+  "hits_after_revoke": [],
+  "revoked_excluded": true,
+  "cas_survives_revoke": true,
+  "context_after_revoke_has_secret": false,
+  "ok": true
+}

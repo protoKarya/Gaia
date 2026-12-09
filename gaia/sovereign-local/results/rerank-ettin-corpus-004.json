@@ -1,0 +1,92 @@
+{
+  "stamp": "rerank-ettin-corpus-004",
+  "when": "2026-12-08T18:18:08Z",
+  "offline_weights": true,
+  "queries": [
+    {
+      "q": "What stores canonical Gaia content?",
+      "gold": [
+        "c1"
+      ],
+      "keyword_top3": [
+        "c1",
+        "c8",
+        "c7"
+      ],
+      "embed_top5": [
+        "c1",
+        "c5",
+        "c4",
+        "c7",
+        "c8"
+      ],
+      "rerank_top3": [
+        "c1",
+        "c5",
+        "c8"
+      ],
+      "rerank_ms": 94.6,
+      "recall_keyword": 1.0,
+      "recall_embed": 1.0,
+      "recall_rerank": 1.0
+    },
+    {
+      "q": "Which service is only a derived vector index?",
+      "gold": [
+        "c2"
+      ],
+      "keyword_top3": [
+        "c3",
+        "c8",
+        "c7"
+      ],
+      "embed_top5": [
+        "c5",
+        "c2",
+        "c8",
+        "c3",
+        "c6"
+      ],
+      "rerank_top3": [
+        "c2",
+        "c5",
+        "c6"
+      ],
+      "rerank_ms": 50.7,
+      "recall_keyword": 0.0,
+      "recall_embed": 1.0,
+      "recall_rerank": 1.0
+    },
+    {
+      "q": "What must not own Gaia memory among chat UIs?",
+      "gold": [
+        "c3"
+      ],
+      "keyword_top3": [
+        "c3",
+        "c5",
+        "c8"
+      ],
+      "embed_top5": [
+        "c3",
+        "c1",
+        "c7",
+        "c5",
+        "c4"
+      ],
+      "rerank_top3": [
+        "c3",
+        "c1",
+        "c4"
+      ],
+      "rerank_ms": 69.0,
+      "recall_keyword": 1.0,
+      "recall_embed": 1.0,
+      "recall_rerank": 1.0
+    }
+  ],
+  "mean_recall_keyword": 0.6666666666666666,
+  "mean_recall_embed": 1.0,
+  "mean_recall_rerank": 1.0,
+  "ok": true
+}

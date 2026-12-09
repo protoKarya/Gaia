@@ -1,0 +1,38 @@
+{
+    "ts":  "2026-12-08T14:01:43.0730478Z",
+    "boot_idempotent":  {
+                            "mouths_ok":  true,
+                            "ran":  true
+                        },
+    "searx_restart":  {
+                          "ok":  true,
+                          "elapsed_s":  2.0612314
+                      },
+    "backup_restore_smoke":  {
+                                 "ok":  true,
+                                 "path":  "N:\\Gaia\\gaia\\sovereign-local\\results\\recovery-smoke-002"
+                             },
+    "after_boot":  [
+                       {
+                           "ok":  true,
+                           "code":  200,
+                           "name":  "fleet"
+                       },
+                       {
+                           "ok":  true,
+                           "code":  200,
+                           "name":  "webui"
+                       },
+                       {
+                           "ok":  true,
+                           "code":  200,
+                           "name":  "searx"
+                       },
+                       {
+                           "ok":  true,
+                           "code":  200,
+                           "name":  "qdrant"
+                       }
+                   ],
+    "notes":  "SearXNG chosen as noncritical; fleet/ollama/comfy left running"
+}

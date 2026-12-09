@@ -1,0 +1,31 @@
+{
+  "stamp": "rerank-ettin-68m-003",
+  "when": "2026-12-08T16:39:34Z",
+  "model": "cross-encoder/ettin-reranker-68m-v1",
+  "load_s": 0.769,
+  "predict_s": 0.068,
+  "ranked": [
+    {
+      "doc": "NestGate is the authoritative content-addressed store.",
+      "score": 4.797079563140869
+    },
+    {
+      "doc": "Qdrant is only a derived vector index.",
+      "score": 1.7215933799743652
+    },
+    {
+      "doc": "Open WebUI is a lab mouth and not memory.",
+      "score": 0.9807144403457642
+    },
+    {
+      "doc": "Fleet routes inference across local gates.",
+      "score": -0.5918123126029968
+    },
+    {
+      "doc": "The weather in Detroit is unrelated.",
+      "score": -3.9198875427246094
+    }
+  ],
+  "top1": "NestGate is the authoritative content-addressed store.",
+  "ok": true
+}

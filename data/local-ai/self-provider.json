@@ -1,62 +1,31 @@
 {
   "ok": true,
   "organ": "self-provider",
-  "law": "HUD + Cursor AI backend = biomeGate HEART · fleet :11435 · cloud APIs = optional guests",
+  "law": "LOCAL ONLY first · left foot :7780 ATOMIC · Cursor Ultra = BIG BROTHER optional",
   "identity": {
     "who": "GAIA@HOME / o.69.0.96.O",
-    "role": "first-party inference for Kevin · Cursor · HUD · Forge · water",
     "backend": "biomeGate",
-    "not": "OpenAI / Anthropic / vendor veil"
+    "mouth": "songBird drawbridge :7780",
+    "not": "floating loca.lt identity · not fighting Cursor Override for house"
   },
   "mouths": {
-    "text": {
-      "name": "biomeGate HEART via water fleet",
-      "backend": "biomeGate",
-      "base_url": "http://127.0.0.1:11435/v1",
+    "text_local": {
+      "base_url": "http://127.0.0.1:7780/v1",
+      "fleet": "http://127.0.0.1:11435/v1",
       "heart": "http://192.168.4.114:11434",
-      "heart_openai": "http://192.168.4.114:11434/v1",
-      "native": "http://192.168.4.114:11434",
-      "desk_fallback": "http://127.0.0.1:11434",
       "api_key": "ollama",
       "preferred": "gaia-tissue-code:2026-12-05",
-      "tag_law": "YYYY-MM-DD · never :latest",
-      "mix": [
-        "gaia-tissue-code:2026-12-05",
-        "gaia-tissue-heart:2026-12-05",
-        "gaia-tissue-cortex:2026-11-13",
-        "gaia-tissue-reason:2026-11-13"
-      ],
-      "cursor": {
-        "settings": {
-          "cursor.general.enableLocalModels": true,
-          "cursor.local.ollamaUrl": "http://192.168.4.114:11434",
-          "cursor.local.defaultModel": "gaia-tissue-code:2026-12-05",
-          "gaia.backend": "biomeGate",
-          "gaia.beatingHeart": "http://192.168.4.114:11434"
-        },
-        "models_ui": "Override → http://127.0.0.1:11435/v1 (or nanowire) · key ollama · gaia-tissue-code:2026-12-05"
-      }
+      "tag_law": "YYYY-MM-DD · never :latest"
     },
-    "hud": {
-      "local_ai": "http://127.0.0.1:8795/api/local-ai",
-      "fleet": "http://127.0.0.1:8795/api/fleet",
-      "tissue": "http://127.0.0.1:8795/api/tissue",
-      "ai_backend": "biomeGate"
+    "ide": {
+      "gaia_ide": "http://127.0.0.1:3142",
+      "hud": "http://127.0.0.1:8795/senses"
     },
-    "pixels_forge": {
-      "url": "http://127.0.0.1:7860",
-      "role": "txt2img LOCAL"
-    },
-    "pixels_comfy": {
-      "url": "http://127.0.0.1:8188",
-      "role": "workflows · video"
+    "big_brother": {
+      "where": "Cursor Ultra cloud",
+      "when": "optional turbo · useOpenAIKey false so native models work"
     }
   },
-  "prove_local": [
-    "curl http://192.168.4.114:11434/api/tags",
-    "curl http://127.0.0.1:11435/v1/models",
-    "curl http://127.0.0.1:8795/api/local-ai",
-    "chat/completions with gaia-tissue-code:2026-12-05"
-  ],
+  "feet": { "left": 7780, "right": 80 },
   "dogfood": true
 }

@@ -1,0 +1,26 @@
+{
+  "stamp": "LOCAL_AI_LIVE_004",
+  "when": "2026-12-08T19:10:00Z",
+  "ok": true,
+  "mouths": {
+    "ollama": "127.0.0.1:11434",
+    "fleet": "127.0.0.1:11435",
+    "squirrel_rpc": "127.0.0.1:7791",
+    "nestgate": "127.0.0.1:9500",
+    "qdrant": "127.0.0.1:6333",
+    "open_webui": "127.0.0.1:3000",
+    "searxng": "127.0.0.1:8888"
+  },
+  "model": "qwen3.6:35b-a3b",
+  "nest": "N:\\ollama\\models",
+  "gpu_peak_approx_mib": 25181,
+  "smokes": {
+    "fleet_generate": "FLEET_LIVE",
+    "squirrel_ai_query": "SQUIRREL_LIVE",
+    "provider": "local-ai",
+    "gcb10": "10/10",
+    "gcb_evidence": "gcb100-qwen3.6_35b-a3b-1796756963.json"
+  },
+  "caveat": "Default thinking can empty OpenAI content until think:false or higher max_tokens; /api/generate with think:false is clean.",
+  "next": ["qwen4:35b-a3b pull", "coding variant", "eastGate Akida", "mesh-auth provider"]
+}

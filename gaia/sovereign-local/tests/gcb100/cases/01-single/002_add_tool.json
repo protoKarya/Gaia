@@ -1,0 +1,26 @@
+{
+  "id": "gcb-002",
+  "category": "single-tool",
+  "prompt": "Use the add tool to compute 17+25. Return only via tool call.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "add",
+        "description": "Add two integers",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "a": { "type": "integer" },
+            "b": { "type": "integer" }
+          },
+          "required": ["a", "b"]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "tool_name": "add",
+    "args_contains": { "a": 17, "b": 25 }
+  }
+}

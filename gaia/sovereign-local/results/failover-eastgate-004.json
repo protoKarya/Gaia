@@ -1,0 +1,29 @@
+{
+  "stamp": "failover-eastgate-004",
+  "when": "2026-12-08T18:22:49Z",
+  "model": "gaia-tissue-fast:latest",
+  "path": "Northgate Fleet :11435 → eastGate :11436",
+  "before": {
+    "direct_eastgate": true,
+    "via_fleet": true,
+    "note": "generate returned model text; east-only tissue"
+  },
+  "disable": {
+    "method": "fleet-gates.json eastGate.url → http://192.168.4.248:19999 (bounded, reversible)",
+    "after": {
+      "error": "fleet route failed: <urlopen error [WinError 10060] ...>",
+      "silent_cloud": false,
+      "alternate_local_selected": false,
+      "reason": "model present only on eastGate; no other authorized seat held the tag"
+    }
+  },
+  "restore": {
+    "url": "http://192.168.4.248:11436",
+    "via_fleet_again": true
+  },
+  "ok": true,
+  "gaps": [
+    "Failure surface is HTTP/timeout string, not yet a first-class capability-unavailable RPC",
+    "Authorized mesh transport for remote provider registration still open (Fleet loopback retained)"
+  ]
+}

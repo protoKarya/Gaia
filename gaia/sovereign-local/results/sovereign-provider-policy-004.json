@@ -1,0 +1,42 @@
+{
+  "stamp": "sovereign-provider-policy-004",
+  "when": "2026-12-08T18:18:16Z",
+  "concepts": {
+    "discovered": [
+      "local-ai/Fleet",
+      "OpenRouter (may be in process config)"
+    ],
+    "available": [],
+    "authorized_for_sovereign": [
+      "local-ai/Fleet only"
+    ]
+  },
+  "openrouter_env_present_before": false,
+  "openrouter_env_in_test_process": false,
+  "fleet_before": true,
+  "fleet_killed_pid": "29560",
+  "fleet_after_kill": false,
+  "squirrel_response": {
+    "jsonrpc": "2.0",
+    "error": {
+      "code": -32603,
+      "message": "AI router error: Operation failed: Provider selection failed: All providers are currently unavailable"
+    },
+    "id": 1
+  },
+  "provider": "",
+  "success": false,
+  "ok_no_cloud": true,
+  "expected_failure": true,
+  "fleet_restored": true,
+  "restore_query": {
+    "jsonrpc": "2.0",
+    "error": {
+      "code": -32603,
+      "message": "AI router error: Internal error: HTTP inference to http://127.0.0.1:11435 failed: Internal error: HTTP 502: fleet route failed: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>"
+    },
+    "id": 1
+  },
+  "restore_ok": false,
+  "ok": true
+}

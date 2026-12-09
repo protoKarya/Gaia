@@ -1,0 +1,13 @@
+{
+  "stamp": "aider-qwen4-007",
+  "when": "2026-12-08T19:45:00Z",
+  "model": "qwen4:35b-a3b",
+  "agent": "aider-0.86.2",
+  "fixture": "gaia/sovereign-local/tests/rust-bench/work-aider/fixture",
+  "wall_s": 22.9,
+  "cargo_test": "ok",
+  "human_interventions": 0,
+  "external_inference": 0,
+  "ok": true,
+  "note": "Via Fleet :11435. Faster wall than qwen3.6 aider (~33s). Warm tok/s lower than 3.6 (~65 vs ~150) but task latency fine."
+}

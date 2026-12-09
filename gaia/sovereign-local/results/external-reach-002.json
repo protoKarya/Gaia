@@ -1,0 +1,7 @@
+{
+    "http://192.168.4.248:3000":  200,
+    "http://nestgate.io":  200,
+    "http://primals.eco":  200,
+    "http://192.168.4.248:8443/pulse":  200,
+    "http://192.168.4.248:8080/data/now.json":  "fail:The remote server returned an error: (404) Not Found."
+}

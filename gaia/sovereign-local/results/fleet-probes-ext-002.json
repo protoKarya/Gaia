@@ -1,0 +1,34 @@
+{
+    "openai_chat":  {
+                        "ok":  true,
+                        "content":  "{\"status\":\"ok\"}",
+                        "has_json":  true
+                    },
+    "tool_calling":  {
+                         "ok":  true,
+                         "tool_calls":  [
+                                            {
+                                                "id":  "call_1l38pwl8",
+                                                "index":  0,
+                                                "type":  "function",
+                                                "function":  {
+                                                                 "name":  "echo_ping",
+                                                                 "arguments":  "{\"msg\":\"hi\"}"
+                                                             }
+                                            }
+                                        ],
+                         "content":  ""
+                     },
+    "comfy":  {
+                  "ok":  true,
+                  "object_info_nodes":  1102,
+                  "queue_pending":  0,
+                  "queue_running":  0
+              },
+    "webui":  {
+                  "body":  {
+                               "status":  true
+                           },
+                  "ok":  true
+              }
+}

@@ -1,0 +1,13 @@
+{
+  "stamp": "aider-qwen36-005",
+  "when": "2026-12-08T19:32:21Z",
+  "model": "qwen3.6:35b-a3b",
+  "agent": "aider-0.86.2",
+  "fixture": "gaia/sovereign-local/tests/rust-bench/work-aider/fixture",
+  "wall_s": 32.9,
+  "cargo_test": "ok",
+  "human_interventions": 0,
+  "external_inference": 0,
+  "ok": true,
+  "note": "Prior failures were Fleet/biome hang + nest OLLAMA_MODELS loss after Ollama upgrade — not model capability."
+}

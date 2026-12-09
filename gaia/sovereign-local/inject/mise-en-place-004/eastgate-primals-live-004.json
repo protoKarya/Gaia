@@ -1,0 +1,104 @@
+{
+  "stamp": "eastgate-primals-live-004",
+  "when": "2026-12-08T18:16:02Z",
+  "gate": "eastGate",
+  "primals": [
+    {
+      "name": "biomeos",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "songbird",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "beardog",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "nestgate",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "petaltongue",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "sweetgrass",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "rhizocrypt",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "toadstool",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "barracuda",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "coralreef",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "loamspine",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "squirrel",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "skunkbat",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "sourdough",
+      "process_live": false,
+      "musl_bin": true
+    },
+    {
+      "name": "swarmvine",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "bingocube",
+      "process_live": true,
+      "musl_bin": true
+    },
+    {
+      "name": "dromedary",
+      "process_live": true,
+      "musl_bin": true
+    }
+  ],
+  "ports": {
+    "3000": "UP",
+    "8080": "UP",
+    "8443": "UP",
+    "11436": "UP",
+    "9474": "UP",
+    "8092": "UP",
+    "8097": "DN",
+    "7791": "DN",
+    "9500": "DN"
+  },
+  "live_count": 16
+}

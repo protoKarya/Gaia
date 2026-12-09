@@ -1,140 +1,76 @@
 {
-  "_comment": "NATIVE fleet roster · edit here OR POST /fleet/join · proxy reloads each refresh · heart priority 0",
+  "_comment": "NATIVE fleet roster \u00b7 POST /fleet/join or edit \u00b7 proxy reloads ~30s",
+  "law": {
+    "chair": "northGate / Polaris desk \u2014 coordination",
+    "hpc_backend": "biomeGate \u2014 LAN+WAN HPC (wired via eastGate RJ45)",
+    "execution_seat": "eastGate \u2014 execution + Akida A1 validated",
+    "pilot": "polarisLocal priority 0 \u2014 N:\\ollama\\models",
+    "drives": "C=machine \u00b7 M=Kevin \u00b7 N=nest",
+    "link": "biomeGate .114 REACHABLE from Polaris + eastGate after RJ45"
+  },
   "intraphase": {
     "id": "GAIA@HOME",
     "glyph": "o.69.0.96.O",
-    "law": "localhost for ALL · local WAN · mesh + pi collapse here · NOT homestead public WAN",
-    "layer": "intraphase",
     "listen": "0.0.0.0:11434",
-    "pi": {
-      "host": "pi.gaia",
-      "ip": "192.168.4.147",
-      "gate": "northGate",
-      "ollama": "http://192.168.4.147:11434",
-      "role": "π BODY · forge"
-    },
-    "home": {
-      "hosts": ["gaia", "gaia.home", "gaia.local", "GAIA"],
-      "loopback": "127.0.0.1",
-      "fleet": "http://127.0.0.1:11435",
-      "heart": "http://192.168.4.114:11434"
-    },
-    "origin": "data/gut/gaia-pi-body-origin.json"
+    "fleet": "http://127.0.0.1:11435",
+    "heart": "http://192.168.4.114:11434",
+    "desk": "http://127.0.0.1:11434"
   },
   "gates": {
-    "biomeGate": {
-      "url": "http://192.168.4.114:11434",
-      "gpu": "RTX 3090",
-      "vram": 24,
-      "priority": 0,
-      "role": "HEART",
-      "mesh": "lan",
-      "pi": "π.heart"
-    },
     "polarisLocal": {
       "url": "http://127.0.0.1:11434",
-      "gpu": "local",
+      "gpu": "RTX 5090",
       "vram": 32,
+      "priority": 0,
+      "role": "CHAIR_PILOT"
+    },
+    "biomeGate": {
+      "url": "http://192.168.4.114:11434",
+      "gpu": "RTX 5060",
+      "vram": 8,
+      "ram_gb": 247,
+      "cpu": "64-thread (Threadripper-class)",
+      "akida": false,
+      "akida_note": "not in lspci/dev yet — reseat + cold boot",
+      "nvidia_smi": "VALIDATE — RTX 5060 via nvidia-driver-580-open",
       "priority": 1,
-      "role": "desk",
-      "mesh": "loopback→GAIA@HOME",
-      "pi": "π.null→o.69.0.96.O"
+      "role": "HPC_BACKEND",
+      "status": "LINK_GREEN_GPU",
+      "wired_via": "RJ45 to eastGate · enp67s0 .114"
     },
     "eastGate": {
       "url": "http://192.168.4.248:11436",
       "gpu": "RTX 4070",
       "vram": 12,
       "priority": 2,
-      "role": "overwatch",
-      "mesh": "lan",
-      "pi": "π.house"
+      "role": "EXECUTION_SEAT",
+      "akida_a1": "VALIDATE"
     },
     "northGate": {
       "url": "http://192.168.4.147:11434",
       "gpu": "RTX 5090",
       "vram": 32,
       "priority": 3,
-      "role": "forge·pi.gaia",
-      "mesh": "lan",
-      "pi": "π.43.38.32",
-      "hosts": ["pi.gaia", "hud.gaia"]
+      "role": "CHAIR_WIRED_FACE"
     },
     "ironGate": {
       "url": "http://192.168.4.237:11434",
       "gpu": "RTX 5070",
       "vram": 12,
       "priority": 4,
-      "role": "compute",
-      "mesh": "lan",
-      "pi": "π.89.79.32"
-    },
-    "southGate": {
-      "url": "http://192.168.4.148:11434",
-      "gpu": "RTX 4060",
-      "vram": 8,
-      "priority": 5,
-      "role": "edge",
-      "mesh": "lan",
-      "pi": "π.62.86.20"
+      "role": "compute"
     },
     "graftGate": {
       "url": "http://192.168.4.107:11434",
       "gpu": "M4",
       "vram": 16,
       "priority": 6,
-      "role": "darwin",
-      "mesh": "lan",
-      "pi": "π.10.58.20"
-    },
-    "blueGate": {
-      "url": "http://192.168.4.100:11434",
-      "gpu": "desk",
-      "vram": 0,
-      "priority": 7,
-      "role": "mesh·Cursor desk",
-      "mesh": "lan",
-      "pi": "π.69.39.93"
-    },
-    "sporeGate": {
-      "url": "http://192.168.4.132:11434",
-      "gpu": "edge",
-      "vram": 0,
-      "priority": 8,
-      "role": "mesh·spore",
-      "mesh": "lan",
-      "pi": "π.86.20.89"
-    },
-    "deckGate": {
-      "url": "http://192.168.4.176:11434",
-      "gpu": "SteamDeck",
-      "vram": 16,
-      "priority": 9,
-      "role": "mesh·deck",
-      "mesh": "lan",
-      "pi": "π.deck"
-    },
-    "grapheneGate": {
-      "url": "http://192.168.4.249:11434",
-      "gpu": "mobile",
-      "vram": 0,
-      "priority": 10,
-      "role": "mesh·AMOEBA",
-      "mesh": "lan",
-      "pi": "π.50.28.84",
-      "alt": "http://192.168.9.217:11434"
+      "role": "darwin"
     }
   },
   "join": {
-    "ollama_listen": "0.0.0.0:11434",
-    "talk_to_heart": "http://192.168.4.114:11434",
+    "talk_to_backend": "http://192.168.4.114:11434",
     "fleet_on_polaris": "http://127.0.0.1:11435",
-    "fleet_lan": "http://192.168.4.147:11435",
-    "coding_agent_atomic": "http://192.168.4.147:7780/v1",
-    "coding_agent_hud": "http://192.168.4.147:8795/api/coding-agent",
-    "intraphase": "o.69.0.96.O · GAIA@HOME · local WAN",
-    "pi_body": "pi.gaia → 192.168.4.147:11434",
-    "feet": { "left": 7780, "right": 80 },
-    "nanowire": "Cursor Override ferry only — not a foot · NOT for gate-to-gate",
-    "mesh_law": "Any gate: OLLAMA_HOST=0.0.0.0:11434 → POST /fleet/join · Continue → :7780/v1 on polaris"
+    "nest_models": "N:\\ollama\\models"
   }
 }

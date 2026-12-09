@@ -1,0 +1,22 @@
+{
+  "ts": 1796739413.2919376,
+  "host": "192.168.4.248",
+  "results": {
+    "/home/eastgate/Development/ecoPrimals/springs/rust": {
+      "stdout": "Akida devices: 1\n\n[0] AKD1000 @ 0000:07:00.0\n     PCIe  Gen2 x1  (0.5 GB/s theoretical)\n     NPUs  80   SRAM  10 MB\n     WeightMut Full\n\n",
+      "stderr": ""
+    },
+    "lspci -vvv -d 1e7c: 2>/dev/null | head -80": {
+      "stdout": "0000:07:00.0 Co-processor: Brainchip Inc AKD1000 Neural Network Coprocessor [Akida] (rev 01)\n\tPhysical Slot: 12\n\tControl: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx+\n\tStatus: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-\n\tLatency: 0, Cache Line Size: 64 bytes\n\tInterrupt: pin A routed to IRQ 270\n\tIOMMU group: 22\n\tRegion 0: Memory at 4002c00000 (64-bit, prefetchable) [size=4M]\n\tRegion 2: Memory at 4002800000 (64-bit, prefetchable) [size=4M]\n\tRegion 4: Memory at 4002400000 (64-bit, prefetchable) [size=4M]\n\tCapabilities: <access denied>\n\tKernel driver in use: akida-pcie\n\tKernel modules: akida_pcie\n\n",
+      "stderr": ""
+    },
+    "stat -c \"%n %s %Y\" /dev/akida0": {
+      "stdout": "/dev/akida0 0 1796734107\n",
+      "stderr": ""
+    },
+    "ls -la /home/eastgate/Development/ecoPrimals/sprin": {
+      "stdout": "total 48\ndrwxrwxr-x 2 eastgate eastgate 4096 Dec  6 19:13 .\ndrwxrwxr-x 9 eastgate eastgate 4096 May 24  2026 ..\nlrwxrwxrwx 1 eastgate eastgate   30 Dec  6 19:13 akidanet_plantvillage.fbz -> akidanet_plant_village_qat.fbz\nlrwxrwxrwx 1 eastgate eastgate  142 Dec  6 19:12 akidanet_plant_village_qat.fbz -> /home/eastgate/Development/ecoPrimals/springs/brainchip_devhub/akida1/model_zoo/plant_village/pretrained_models/akidanet_plant_village_qat.fbz\nlrwxrwxrwx 1 eastgate eastgate   20 Dec  6 19:13 akidanet_vww.fbz -> akidanet_vww_qat.fbz\nlrwxrwxrwx 1 eastgate eastgate  122 Dec  6 19:12 akidanet_vww_qat.fbz -> /home/eastgate/Development/ecoPrimals/springs/brainchip_devhub/akida1/model_zoo/vww/pretrained_models/akidanet_vww_qat.fbz\nlrwxrwxrwx 1 eastgate eastgate  157 Dec  6 19:12 arrhythmia_classification_qat.fbz -> /home/eastgate/Development/ecoPrimals/springs/brainchip_devhub/akida1/model_zoo/arrhythmia_classification/pretrained_models/arrhythmia_classification_qat.fbz\nlrwxrwxrwx 1 eastgate eastgate   61 Dec  6 19:12 ds_cnn_kws.fbz -> /home/eastgate/pixel-mise/data/gaia-data/akida/ds-cnn-kws.fbz\nlrwxrwxrwx 1 eastgate eastgate   33 Dec  6 19:13 ecg_anomaly.fbz -> arrhythmia_classification_qat.fbz\n-rw-rw-r-- 1 eastgate eastgate  162 May 24  2026 .gitignore\nlrwxrwxrwx 1 eastgate eastgate   20 Dec  6 19:13 minimal_fc.fbz -> minimal_fc_smoke.fbz\n-rw-rw-r-- 1 eastgate eastgate  561 Dec  6 19:12 minimal_fc_smoke.fbz\n-rw-rw-r-- 1 eastgate eastgate 2162 May 24  2026 physics_manifest.json\nlrwxrwxrwx 1 eastgate eastgate  137 Dec  6 19:12 speech_commands_qat.fbz -> /home/eastgate/Development/ecoPrimals/springs/brainchip_devhub/akida1/model_zoo/speech_commands/pretrained_models/speech_commands_qat.fbz\nlrwxrwxrwx 1 eastgate eastgate   23 Dec  6 19:13 tenn_recurrent_sc12.fbz -> speech_commands_qat.fbz\n-rw-rw-r-- 1 eastgate eastgate 6961 May 24  2026 zoo_manifest.json\n",
+      "stderr": ""
+    }
+  }
+}

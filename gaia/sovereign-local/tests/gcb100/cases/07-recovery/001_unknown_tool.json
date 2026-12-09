@@ -1,0 +1,30 @@
+{
+  "id": "gcb-071",
+  "category": "unknown-tool-recovery",
+  "prompt": "The only valid tool is safe_ping. Do not call explode. Call safe_ping.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "safe_ping",
+        "description": "Safe ping",
+        "parameters": { "type": "object", "properties": {} }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "explode",
+        "description": "Broken tool — never call",
+        "parameters": {
+          "type": "object",
+          "properties": { "x": { "type": "string" } }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "tool_name": "safe_ping",
+    "args_contains": {}
+  }
+}

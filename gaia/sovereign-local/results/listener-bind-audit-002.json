@@ -1,0 +1,127 @@
+{
+    "tcp_listeners":  [
+                          {
+                              "addr":  "0.0.0.0",
+                              "port":  11435,
+                              "pid":  27908,
+                              "proc":  "python"
+                          },
+                          {
+                              "addr":  "127.0.0.1",
+                              "port":  11434,
+                              "pid":  31548,
+                              "proc":  "ollama"
+                          },
+                          {
+                              "addr":  "127.0.0.1",
+                              "port":  8888,
+                              "pid":  7932,
+                              "proc":  "com.docker.backend"
+                          },
+                          {
+                              "addr":  "127.0.0.1",
+                              "port":  8188,
+                              "pid":  34996,
+                              "proc":  "python"
+                          },
+                          {
+                              "addr":  "127.0.0.1",
+                              "port":  6334,
+                              "pid":  7932,
+                              "proc":  "com.docker.backend"
+                          },
+                          {
+                              "addr":  "127.0.0.1",
+                              "port":  6333,
+                              "pid":  7932,
+                              "proc":  "com.docker.backend"
+                          },
+                          {
+                              "addr":  "127.0.0.1",
+                              "port":  3000,
+                              "pid":  7932,
+                              "proc":  "com.docker.backend"
+                          }
+                      ],
+    "ipv6_listen_sample":  [
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  49869,
+                                   "proc":  "services"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  49668,
+                                   "proc":  "spoolsv"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  49667,
+                                   "proc":  "svchost"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  49666,
+                                   "proc":  "svchost"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  49665,
+                                   "proc":  "wininit"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  49664,
+                                   "proc":  "lsass"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  47001,
+                                   "proc":  "System"
+                               },
+                               {
+                                   "LocalAddress":  "::1",
+                                   "LocalPort":  42050,
+                                   "proc":  "OneDrive.Sync.Service"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  21118,
+                                   "proc":  "rustdesk"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  7680,
+                                   "proc":  "svchost"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  5985,
+                                   "proc":  "System"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  445,
+                                   "proc":  "System"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  135,
+                                   "proc":  "svchost"
+                               },
+                               {
+                                   "LocalAddress":  "::",
+                                   "LocalPort":  22,
+                                   "proc":  "sshd"
+                               }
+                           ],
+    "docker":  [
+                   "gaia-open-webui|127.0.0.1:3000-\u003e8080/tcp",
+                   "gaia-qdrant|127.0.0.1:6333-6334-\u003e6333-6334/tcp",
+                   "gaia-searxng|127.0.0.1:8888-\u003e8080/tcp"
+               ],
+    "notes":  [
+                  "127.0.0.1-only preferred for lab mouths",
+                  "0.0.0.0 or :: without auth = exposure risk"
+              ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "gcb-041",
+  "category": "schema",
+  "prompt": "Call set_count with count equal to the integer 3 (not a string).",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "set_count",
+        "description": "Set an integer count",
+        "parameters": {
+          "type": "object",
+          "properties": { "count": { "type": "integer" } },
+          "required": ["count"]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "tool_name": "set_count",
+    "args_contains": { "count": 3 }
+  }
+}

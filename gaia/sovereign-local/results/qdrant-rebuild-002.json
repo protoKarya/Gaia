@@ -1,0 +1,9 @@
+{
+    "created":  true,
+    "upsert":  true,
+    "searchOk":  true,
+    "hit":  "nest://fixture/a",
+    "deleted":  true,
+    "rebuild":  true,
+    "note":  "Qdrant derived index only; payload.source resolves to canonical nest URI"
+}

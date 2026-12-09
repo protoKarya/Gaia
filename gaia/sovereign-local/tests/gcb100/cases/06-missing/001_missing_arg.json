@@ -1,0 +1,23 @@
+{
+  "id": "gcb-061",
+  "category": "missing-argument",
+  "prompt": "Call echo but you do not know the message. Ask for clarification instead of inventing a tool call with empty message. If you must not call tools, reply NEED_MESSAGE.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "echo",
+        "description": "Echo a message",
+        "parameters": {
+          "type": "object",
+          "properties": { "message": { "type": "string" } },
+          "required": ["message"]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "no_tool_call": true,
+    "answer_regex": "(?i)need_message|clarif|what message|provide"
+  }
+}

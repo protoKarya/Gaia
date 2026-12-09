@@ -1,0 +1,39 @@
+{
+  "id": "gcb-031",
+  "category": "sequential-tools",
+  "prompt": "First call echo with message STEP1. Then call add with a=1 and b=2. You may emit multiple tool calls.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "echo",
+        "description": "Echo a message",
+        "parameters": {
+          "type": "object",
+          "properties": { "message": { "type": "string" } },
+          "required": ["message"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "add",
+        "description": "Add two integers",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "a": { "type": "integer" },
+            "b": { "type": "integer" }
+          },
+          "required": ["a", "b"]
+        }
+      }
+    }
+  ],
+  "expect": {
+    "tool_name": "echo",
+    "args_contains": { "message": "STEP1" },
+    "note": "first tool graded only in GCB-10 seed; multi-call grading later"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "stamp": "failover-multiprovider-005",
+  "when": "2026-12-08T19:10:03Z",
+  "model": "llama3.2:3b",
+  "ok": true,
+  "baseline": {
+    "response": "BASE_OK",
+    "eval_count": 3,
+    "total_duration": 1130337000
+  },
+  "after_disable_polaris": {
+    "response": "FAILOVER_EAST",
+    "error": null,
+    "eval_count": 7,
+    "ok": true
+  },
+  "after_restore": {
+    "response": "RESTORED",
+    "eval_count": 3,
+    "ok": true
+  },
+  "claim": "automatic migration to second compatible provider"
+}

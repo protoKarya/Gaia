@@ -1,0 +1,63 @@
+{
+  "stamp": "ingest-nest-qdrant-003",
+  "when": "2026-12-08T16:35:25Z",
+  "nest_put": {
+    "jsonrpc": "2.0",
+    "id": "1",
+    "result": {
+      "deduplicated": true,
+      "family_id": "gaia",
+      "hash": "d07c2d25dbb47bb10d267603355a45171dd830d05d112444ed8bcd82b47fa92d",
+      "size": 52,
+      "stored": true
+    }
+  },
+  "content_id": "d07c2d25dbb47bb10d267603355a45171dd830d05d112444ed8bcd82b47fa92d",
+  "point_id": "b20e0545-72ba-5312-9220-461e6e148f2c",
+  "embed_dim": 768,
+  "collection": {
+    "name": "gaia_cas_003",
+    "state": "exists"
+  },
+  "upsert_id": "b20e0545-72ba-5312-9220-461e6e148f2c",
+  "idempotent": true,
+  "search": {
+    "result": [
+      {
+        "id": "b20e0545-72ba-5312-9220-461e6e148f2c",
+        "version": 9,
+        "score": 0.9999999,
+        "payload": {
+          "source": "nest://d07c2d25dbb47bb10d267603355a45171dd830d05d112444ed8bcd82b47fa92d",
+          "chunk_index": 0,
+          "chunk_hash": "c727fa030b23581b496fae5bcd5bf13e14e63a3317ca59b873b96cc0007cec32",
+          "embedding_model": "nomic-embed-text",
+          "embedding_revision": "nomic-embed-text",
+          "chunker_version": "v1",
+          "visibility": "private",
+          "namespace": "gaia",
+          "active": true
+        }
+      },
+      {
+        "id": "2f4f65be-d942-5cda-a891-8e02717a32d0",
+        "version": 7,
+        "score": 0.7155821,
+        "payload": {
+          "source": "nest://5c60d4f3a92b6bfbf0249777130706bbb06367fb650a0c9459194396fd863d68",
+          "chunk_index": 0,
+          "chunk_hash": "21de6fb7ce59b7803c4e0d1e8508f85b406787545aa0d34eba0bc001553b54e2",
+          "embedding_model": "nomic-embed-text",
+          "embedding_revision": "nomic-embed-text",
+          "chunker_version": "v1",
+          "visibility": "private",
+          "namespace": "gaia",
+          "active": false
+        }
+      }
+    ],
+    "status": "ok",
+    "time": 0.000904455
+  },
+  "ok": true
+}
