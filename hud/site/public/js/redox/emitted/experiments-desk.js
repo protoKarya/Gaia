@@ -30,6 +30,12 @@
       href: '/gps', open: true,
       metric: 'score', lo: 0, hi: 1, loLabel: 'glance', hiLabel: 'dwell'
     },
+    'barracuda-zenodo': {
+      tease: 'barraCuda · Zenodo 23600720',
+      why: '859 WGSL shaders · vendor-agnostic GPU science. Mesh face now; tensors→shaders next.',
+      href: '/barracuda', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'idle', hiLabel: 'dwell'
+    },
     'gps-rcl': {
       tease: 'RCL · clean LINCS profiles',
       why: 'Robust collaborative learning component of GPS. Open Zenodo face then stamp a run.',
@@ -137,6 +143,15 @@
       href: href, open: true,
       metric: 'score', lo: 0, hi: 1, loLabel: 'low', hiLabel: 'high'
     };
+  }
+
+  function isSignalRun(r) {
+    if (!r) return false;
+    var lab = String(r.lab || '').trim();
+    var kind = String(r.kind || '');
+    if (!lab || lab === 'unknown' || lab === 'primals') return false;
+    if (/^(page-open|surface-open|science-footprint-open|gis-surface-open|ui-click|interaction)$/i.test(kind)) return false;
+    return true;
   }
 
   function metricOf(run, inv) {
@@ -417,8 +432,9 @@
     renderLabRail();
     try {
       var d = await (await fetch('/api/experiments/runs/' + encodeURIComponent(lab) + '/100')).json();
-      state.runs = d.runs || [];
-      $('exp-status').textContent = (d.n || state.runs.length) + ' runs · lab=' + lab + ' · gate=' + (d.gate || '?');
+      var raw = d.runs || [];
+      state.runs = raw.filter(isSignalRun);
+      $('exp-status').textContent = state.runs.length + ' signal / ' + (d.n || raw.length) + ' raw · lab=' + lab + ' · gate=' + (d.gate || '?');
       renderHero(lab);
       renderTable();
       renderDiff();

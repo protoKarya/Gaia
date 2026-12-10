@@ -142,14 +142,22 @@ Avoid PowerShell mangling `?` ternaries / SSH heredocs — prefer scp files + si
 
 ---
 
+## Landed this turn (over-agent 2026-12-09 late)
+
+1. **Tissue GIS v3** — compartments (immune/skin/neural/…) + cell zoom + listen polish + hard sync via `gaia:tideglass-focus` ↔ kingdom desk. Petal `tideglass-gis.js?v=3`.
+2. **Ledger noise** — bridge skips tideglass/experiments click spam; API refuses empty/`unknown` lab; charts/desk filter open/ui-click noise. Kingdom no longer stamps `surface-open` on boot. Earth FootPrint CTA removed from kingdom desk (science footprint link instead).
+3. **Crown 404s** — `entity.html` uses `get_url(entry.page)`; footer cert uses `get_url`; hub markdown `@/` for audience/story/glossary/vision/guidestone. Pushed `protokarya/sporePrint` `b978d06` (Pages deploy).
+4. **Deploy** — eastgate build+restart · Willis binary+assets live (`tideglass-gis.js?v=3` = 26123B). Gaia nest **not** committed.
+5. **Redox v2** — filter chips · science GIS vs Earth organ separated · listens to `gaia:tideglass-focus` · `#redox` anchor · FALLBACK no longer confuses GPS/geo. Live `tideglass-redox.js?v=2`.
+6. **More crown md** — pseudospore/vision/antidote/data `@/` · push `4072862`.
+7. **Ledger courier** — `runtime/courier_experiments_cross.ps1` now merges biome+eastgate+Willis+nest (noise filter) · ran **13455** rows OK.
+
 ## What to work on next (suggested)
 
-1. **Deepen science footprint** — richer tissue GIS (compartment layers immune/skin/neural, zoom into cell panels, listen UX polish, sync selection hard with kingdom desk state).
-2. **Clean run ledger noise** — filter/normalize lab names so charts aren’t flooded by `unknown` / meta labs.
-3. **sporePrint dual-home** — more root-relative links may still 404 on github.io (e.g. `/guidestone/`, `/certification/`); same `get_url` / base_url pattern.
-4. **WAN ↔ LAN ledger cross-pull** — seeds often land on one gate; `live-labs.json` courier path.
-5. **Keep Earth FootPrint out of GPS face** unless Kevin asks for a *separate* pin door — science GIS ≠ geo GIS.
-6. Optional: expand kingdom species further; wire more Numinous rooms that rhyme with tissue (gray-scott already linked).
+1. More crown content root-relatives (pseudospore cross-links, vision, tools/) still use `/path` in some md — same `@/` / `get_url` pattern.
+2. **WAN ↔ LAN ledger cross-pull** — seeds often land on one gate; `live-labs.json` courier path.
+3. **Keep Earth FootPrint out of GPS face** unless Kevin asks for a *separate* pin door — science GIS ≠ geo GIS.
+4. Optional: expand kingdom species further; wire more Numinous rooms that rhyme with tissue (gray-scott already linked).
 
 ---
 
@@ -167,7 +175,10 @@ Avoid PowerShell mangling `?` ternaries / SSH heredocs — prefer scp files + si
 ## Quick prove checklist
 
 ```bash
-curl -sS https://hud.primals.eco/gps | findstr "tideglass-gis science footprint null-center"
+curl -sS https://hud.primals.eco/gps | findstr "tideglass-live live experiment renders"
+
+## Live-first flip (2026-12-09)
+`/gps` now leads with `tideglass-live.js` — Numinous iframe renders (Gray–Scott · menagerie · CA · murmuration · Wireworld) + GaiaViz ledger labs. Kingdom/redox stay open under details. Science GIS + GPS preprint collapsed under secondary `<details>`. Earth FootPrint still out.
 curl -sS https://hud.primals.eco/api/tideglass/kingdom | findstr "human dog cat redox gis"
 curl -sS https://hud.primals.eco/api/self-walk | findstr "NULL CENTER kevin"
 curl -sS -o NUL -w "%{http_code}\n" https://protokarya.github.io/sporePrint/primals

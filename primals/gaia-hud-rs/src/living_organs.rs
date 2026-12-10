@@ -20,6 +20,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
             "spore" | "print" | "footprint" => "sporeprint".into(),
             "evidence" | "cashforkids" => "detroit".into(),
             "tideglass" | "gps" => "gps".into(),
+            "barracuda" | "shaders" | "wgsl" => "barracuda".into(),
             lab => lab.to_string(),
         };
     }
@@ -55,6 +56,8 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         "gonzalez" => "gonzales".into(),
         "experiments" | "live-labs" | "labs" | "experiment-runs" => "experiments".into(),
         "gps" | "gps4drug" | "gps-zenodo" | "tideglass" | "zenodo-gps" | "molsearch" | "gps-rcl" => "gps".into(),
+        "barracuda" | "barra-cuda" | "shaders" | "wgsl" | "webgpu" | "zenodo-barracuda" | "tensors-as-shaders" => "barracuda".into(),
+        "enzyme" | "pnp" | "p-np" | "p-np-enzyme" | "enzyme-thesis" | "pnp-enzyme" | "generation-verification" => "enzyme".into(),
         "footprint" | "sign" | "wlan" => "senses".into(),
         "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "stonehenge" | "anchors" => "history".into(),
         "land" | "apex" | "home" | "ecoprimal" | "ecoprimals" => "primals".into(),
@@ -93,6 +96,12 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         if slug == "gps" {
             return Some(crate::experiment_lab::gps_page(repo));
         }
+        if slug == "barracuda" {
+            return Some(crate::experiment_lab::barracuda_page(repo));
+        }
+        if slug == "enzyme" {
+            return Some(crate::experiment_lab::enzyme_page(repo));
+        }
         if let Some(shell) = render_core_shell(&slug) {
             return Some(shell);
         }
@@ -112,6 +121,26 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
             return Some(crate::experiment_lab::gps_page(repo));
         }
     }
+    // barraCuda mouth · Zenodo WGSL engine (tensors→shaders next)
+    if host.starts_with("barracuda.") || host == "barracuda.primals.eco" || host == "shaders.primals.eco" || host == "wgsl.primals.eco" {
+        let clean = path.trim_matches('/');
+        if clean == "experiments" || clean.starts_with("experiments/") {
+            return Some(crate::experiment_lab::page(repo));
+        }
+        if clean.is_empty() || matches!(clean, "index" | "barracuda" | "shaders" | "wgsl" | "lab" | "tensors-as-shaders") {
+            return Some(crate::experiment_lab::barracuda_page(repo));
+        }
+    }
+    // enzyme / P≠NP mouth · generation≠verification thesis
+    if host.starts_with("enzyme.") || host == "enzyme.primals.eco" || host == "pnp.primals.eco" || host == "p-np.primals.eco" {
+        let clean = path.trim_matches('/');
+        if clean == "experiments" || clean.starts_with("experiments/") {
+            return Some(crate::experiment_lab::page(repo));
+        }
+        if clean.is_empty() || matches!(clean, "index" | "enzyme" | "pnp" | "p-np" | "lab" | "dogfood") {
+            return Some(crate::experiment_lab::enzyme_page(repo));
+        }
+    }
     if let Some(face) = crate::host_faces::render(host, &path) { return Some(face); }
     if host.starts_with("reedit.") { return Some(crate::reedit::page(host, &path)); }
     if matches!(path.trim_matches('/'), "nest" | "composite" | "unify") { return Some(crate::nest_unify::page(host, &path)); }
@@ -123,10 +152,11 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
             // FootPrint = IDE mouth · inject HUD chrome + rustscript bridge · keep full globe pack
             if !html.contains("hud-body-origin.js") {
                 let inject = concat!(
-                    "<script src='/static/js/redox/emitted/hud-body-origin.js?v=fp-ide'></script>",
-                    "<script src='/static/js/redox/emitted/chrome-wire.js?v=fp-ide'></script>",
-                    "<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=fp-ide'></script>",
-                    "<script src='/static/js/redox/emitted/footprint-ide-bridge.js?v=fp-ide'></script>",
+                    "<script src='https://hud.primals.eco/static/js/redox/emitted/hud-body-origin.js?v=fp-ide'></script>",
+                    "<script src='https://hud.primals.eco/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>",
+                    "<script src='https://hud.primals.eco/static/js/redox/emitted/chrome-wire.js?v=fp-ide6'></script>",
+                    "<script src='https://hud.primals.eco/static/js/redox/emitted/hud-persistent-ide.js?v=fp-ide'></script>",
+                    "<script src='https://hud.primals.eco/static/js/redox/emitted/footprint-ide-bridge.js?v=fp-ide'></script>",
                     "</body>"
                 );
                 if html.contains("</body>") {
@@ -152,10 +182,17 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
             if let Ok(html) = std::fs::read_to_string(&p) {
                 let mut html = html;
                 // inject chrome-wire so ↑ HUD IDE / LAN /as/ rewrite works on BODY
+                if !html.contains("aspect-stabilize.js") {
+                    html = html.replacen(
+                        "</body>",
+                        "<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script></body>",
+                        1,
+                    );
+                }
                 if !html.contains("chrome-wire.js") {
                     html = html.replacen(
                         "</body>",
-                        "<script src='/static/js/redox/emitted/chrome-wire.js?v=50'></script></body>",
+                        "<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script></body>",
                         1,
                     );
                 }
@@ -216,6 +253,12 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     if slug == "gps" {
         return Some(crate::experiment_lab::gps_page(repo));
     }
+    if slug == "barracuda" {
+        return Some(crate::experiment_lab::barracuda_page(repo));
+    }
+    if slug == "enzyme" {
+        return Some(crate::experiment_lab::enzyme_page(repo));
+    }
     if let Some(shell) = render_core_shell(&slug) {
         return Some(shell);
     }
@@ -229,7 +272,7 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>{}</title>{seo}{json_ld}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=73'><style>{styles}</style></head>\
-<body data-hud-ide='browser' data-experiment-lab='{slug}'>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/emitted/epitope-sort.js?v=73'></script><script src='/static/js/redox/emitted/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script><script src='/static/js/redox/emitted/tube-feet.js?v=73'></script><script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script><script src='/static/js/redox/emitted/experiment-run-bridge.js?v=1'></script></body></html>",
+<body data-hud-ide='browser' data-experiment-lab='{slug}'>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script><script src='/static/js/redox/emitted/epitope-sort.js?v=73'></script><script src='/static/js/redox/emitted/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script><script src='/static/js/redox/emitted/tube-feet.js?v=73'></script><script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script><script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script><script src='/static/js/redox/emitted/experiment-run-bridge.js?v=1'></script></body></html>",
         esc(&title)
     ))
 }

@@ -1,0 +1,189 @@
+{
+  "ok": true,
+  "organ": "pnp-enzyme-dogfood",
+  "law": "eat our own thesis \u00b7 nest must instantiate generation\u2260verification \u00b7 crown orbits the living face",
+  "scanned_at": "2026-12-09T21:48:48Z",
+  "crown": {
+    "href": "https://protokarya.github.io/sporePrint/methodology/p-np-enzyme-thesis/",
+    "title": "The Generation-Verification Asymmetry",
+    "slug": "p-np-enzyme-thesis"
+  },
+  "counts": {
+    "thesis_sources": 4,
+    "thesis_sources_claimed": 4,
+    "related": 4,
+    "related_claimed": 4,
+    "generators": 3,
+    "verifiers": 4,
+    "thesis_words_max": 5189,
+    "claims": 5
+  },
+  "delta": {
+    "sources_missing": [],
+    "related_missing": []
+  },
+  "sources": [
+    {
+      "path": "sporePrint/content/methodology/P_NP_ENZYME_THESIS.md",
+      "present": true,
+      "words": 5189,
+      "role": "thesis-source"
+    },
+    {
+      "path": "sporePrint/content/thesis/04_pnp_enzyme.md",
+      "present": true,
+      "words": 2676,
+      "role": "thesis-source"
+    },
+    {
+      "path": "whitePaper/gen3/P_NP_ENZYME_THESIS.md",
+      "present": true,
+      "words": 5126,
+      "role": "thesis-source"
+    },
+    {
+      "path": "whitePaper/gen3/thesis/04_pnp_enzyme.md",
+      "present": true,
+      "words": 2557,
+      "role": "thesis-source"
+    }
+  ],
+  "related": [
+    {
+      "path": "sporePrint/content/science/42_pnp_physical_law.md",
+      "present": true,
+      "words": 4585,
+      "role": "related-cite"
+    },
+    {
+      "path": "sporePrint/content/science/01_anderson_qs.md",
+      "present": true,
+      "words": 2346,
+      "role": "related-cite"
+    },
+    {
+      "path": "sporePrint/content/science/STRUCTURE_PREDICTION_ROADMAP.md",
+      "present": true,
+      "words": 1411,
+      "role": "related-cite"
+    },
+    {
+      "path": "sporePrint/content/cogen/NULL_IS_BANG.md",
+      "present": true,
+      "words": 1220,
+      "role": "related-cite"
+    }
+  ],
+  "generators": [
+    {
+      "id": "barracuda_shaders",
+      "path": "primals/barraCuda",
+      "n": 861,
+      "present": true,
+      "role": "generation",
+      "lab": "pnp-gen-barracuda-shaders"
+    },
+    {
+      "id": "local_ai_diaspora",
+      "path": "data/local-ai/model-diaspora-2026-12.json",
+      "n": 1,
+      "present": true,
+      "role": "generation",
+      "lab": "pnp-gen-local-ai-diaspora"
+    },
+    {
+      "id": "hermes_catalog",
+      "path": "gaia/sovereign-local/MODEL_CATALOG.md",
+      "n": 1,
+      "present": true,
+      "role": "generation",
+      "lab": "pnp-gen-hermes-catalog"
+    }
+  ],
+  "verifiers": [
+    {
+      "id": "experiment_runs_db",
+      "path": "data/gut/experiment-runs.jsonl",
+      "n": 1,
+      "present": true,
+      "role": "verification",
+      "lab": "pnp-verify-experiment-runs-db"
+    },
+    {
+      "id": "barracuda_dogfood",
+      "path": "data/gut/barracuda-dogfood.json",
+      "n": 1,
+      "present": true,
+      "role": "verification",
+      "lab": "pnp-verify-barracuda-dogfood"
+    },
+    {
+      "id": "gps_zenodo",
+      "path": "data/gut/gps-zenodo-17653393.json",
+      "n": 1,
+      "present": true,
+      "role": "verification",
+      "lab": "pnp-verify-gps-zenodo"
+    },
+    {
+      "id": "gaia_hud_rs",
+      "path": "primals/gaia-hud-rs/src",
+      "n": 102,
+      "present": true,
+      "role": "verification",
+      "lab": "pnp-verify-gaia-hud-rs"
+    }
+  ],
+  "claims": [
+    {
+      "id": "generation-verification-asymmetry",
+      "say": "generation is harder than verification \u00b7 physical law candidate",
+      "status": "dogfood",
+      "lab": "pnp-enzyme-asymmetry"
+    },
+    {
+      "id": "genome-as-library",
+      "say": "DNA stores generative solutions \u00b7 not computed on demand",
+      "status": "dogfood",
+      "lab": "pnp-enzyme-genome"
+    },
+    {
+      "id": "ai-enzyme-compiler-verify",
+      "say": "AI generates \u00b7 compiler/tests verify \u00b7 constrained evolution on nest",
+      "status": "living",
+      "lab": "pnp-enzyme-ai-compiler"
+    },
+    {
+      "id": "alphafold-is-memoization",
+      "say": "learned models compress evolutionary libraries \u00b7 do not collapse P\u2260NP",
+      "status": "cite",
+      "lab": "pnp-enzyme-alphafold"
+    },
+    {
+      "id": "landauer-not-heisenberg",
+      "say": "thermodynamic / combinatorial bound \u00b7 not Heisenberg misuse",
+      "status": "cite",
+      "lab": "pnp-enzyme-landauer"
+    }
+  ],
+  "asymmetry": {
+    "generators_present": 3,
+    "verifiers_present": 4,
+    "ratio_note": "generation organs invent \u00b7 verification organs check \u00b7 both required on nest",
+    "collapsed": false,
+    "law": "if generation collapsed into verification, genome + AI libraries would be unnecessary"
+  },
+  "springs": [
+    "wetspring",
+    "hotspring",
+    "groundspring"
+  ],
+  "mesh": {
+    "live": "https://hud.primals.eco/enzyme",
+    "api": "/api/enzyme/dogfood",
+    "stamp": "/data/gut/pnp-enzyme-dogfood.json",
+    "thesis": "/api/enzyme",
+    "sibling_barracuda": "https://hud.primals.eco/barracuda",
+    "sibling_gps": "https://hud.primals.eco/gps"
+  }
+}

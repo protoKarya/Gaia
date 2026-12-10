@@ -1,4 +1,4 @@
-/* MEITOU protein · tideglass-redox · cross-system doors · Numinous + labs · 2026-12-09 */
+/* MEITOU protein · tideglass-redox · cross-system doors v2 · 2026-12-09 */
 "use strict";
 (() => {
   function register(id, api) {
@@ -9,30 +9,49 @@
     return w.GaiaAmalgam.register(id, api);
   }
 
-  const LAW = "redox · NULL CENTER kevin · tideGlass ↔ Numinous ↔ sporePrint ↔ coGen ↔ GIS";
+  const LAW = "redox · NULL CENTER kevin · tideGlass ↔ Numinous ↔ sporePrint ↔ coGen ↔ science footprint (not Earth GIS)";
   const STAMP = "/data/gut/tideglass-kingdom.json";
   const FALLBACK = [
-    { id: "kevin", label: "I AM MY OWN NULL CENTER", href: "https://kevin.primals.eco/", kind: "null", say: "kevin · ME" },
-    { id: "webb", label: "self walk", href: "https://hud.primals.eco/webb", kind: "walker", say: "≤3° graph" },
-    { id: "numinous", label: "Numinous PLAY", href: "https://nestgate.io/play", kind: "play", say: "rooms THROUGH nestgate" },
-    { id: "menagerie", label: "menagerie", href: "https://nestgate.io/play?room=menagerie", kind: "play-room", say: "animal form play" },
-    { id: "cellular-automata", label: "cellular automata", href: "https://nestgate.io/play?room=cellular-automata", kind: "play-room", say: "cell lattice" },
-    { id: "gray-scott", label: "Gray–Scott", href: "https://nestgate.io/play?room=gray-scott", kind: "play-room", say: "reaction–diffusion" },
+    { id: "kevin", label: "I AM MY OWN NULL CENTER", href: "https://kevin.primals.eco/", kind: "null", say: "kevin · ME · everything orbits here" },
+    { id: "webb", label: "self walk", href: "https://hud.primals.eco/webb", kind: "walker", say: "esotericWebb · ≤3°" },
+    { id: "cogen-null", label: "NULL IS BANG", href: "https://cogen.primals.eco/NULL_IS_BANG/", kind: "paper", say: "own null paper" },
+    { id: "cogen-lossy", label: "LOSSY IS CREATIVE", href: "https://cogen.primals.eco/LOSSY_IS_CREATIVE/", kind: "paper", say: "coGen #12" },
+    { id: "cogen-epitope", label: "epitope sort", href: "https://protokarya.github.io/sporePrint/cogen/epitope-sort-compression/", kind: "paper", say: "coGen #14" },
+    { id: "numinous", label: "Numinous PLAY", href: "https://nestgate.io/play", kind: "play", say: "rooms THROUGH nestgate BODY" },
+    { id: "menagerie", label: "menagerie", href: "https://nestgate.io/play?room=menagerie", kind: "play-room", say: "animal form · kingdom rhyme" },
+    { id: "cellular-automata", label: "cellular automata", href: "https://nestgate.io/play?room=cellular-automata", kind: "play-room", say: "cell lattice · tissue" },
+    { id: "gray-scott", label: "Gray–Scott", href: "https://nestgate.io/play?room=gray-scott", kind: "play-room", say: "reaction–diffusion · skin" },
+    { id: "murmuration", label: "murmuration", href: "https://nestgate.io/play?room=murmuration", kind: "play-room", say: "flock · organism swarm" },
+    { id: "wireworld", label: "Wireworld", href: "https://nestgate.io/play?room=wireworld", kind: "play-room", say: "signal on tissue grid" },
     { id: "gonzales", label: "Gonzales", href: "https://primals.eco/gonzales", kind: "lab", say: "immune · skin · neural" },
-    { id: "gps", label: "GPS / kingdom", href: "https://hud.primals.eco/gps", kind: "preprint", say: "cell/skin surface" },
-    { id: "experiments", label: "live labs", href: "https://hud.primals.eco/experiments", kind: "desk", say: "ledger desk" },
-    { id: "cogen", label: "coGen", href: "https://cogen.primals.eco/", kind: "paper", say: "lossy creative" },
-    { id: "cogen-null", label: "NULL IS BANG", href: "https://cogen.primals.eco/NULL_IS_BANG/", kind: "paper", say: "own null" },
-    { id: "sporeprint", label: "sporePrint", href: "https://sporeprint.primals.eco/", kind: "science", say: "birth" },
-    { id: "footprint", label: "FootPrint GIS", href: "https://footprint.primals.eco/footprint/?lat=42.7226&lon=-84.4748&zoom=15&anchor=addrc&goggles=1", kind: "gis", say: "GPS gene-sign on crust" },
-    { id: "tideglass-gis", label: "GPS ⟂ GIS viz", href: "https://hud.primals.eco/gps#tideglass-gis", kind: "gis", say: "campus map + run charts" },
+    { id: "gps", label: "GPS preprint", href: "https://hud.primals.eco/gps", kind: "preprint", say: "gene-sign · Zenodo 17653393" },
+    { id: "barracuda", label: "barraCuda WGSL", href: "https://hud.primals.eco/barracuda", kind: "preprint", say: "Zenodo 23600720 · tensors→shaders" },
+    { id: "tideglass-gis", label: "science footprint", href: "https://hud.primals.eco/gps#tideglass-gis", kind: "gis", say: "tissue GIS · skin·cells·species" },
+    { id: "experiments", label: "live labs", href: "https://hud.primals.eco/experiments", kind: "desk", say: "queryable ledger" },
     { id: "anderson", label: "Anderson", href: "https://primals.eco/anderson-lab#transition", kind: "lab", say: "localization" },
-    { id: "ltee", label: "LTEE", href: "https://primals.eco/lenski", kind: "lab", say: "evolution" },
+    { id: "ltee", label: "LTEE", href: "https://primals.eco/lenski", kind: "lab", say: "Lenski evolution" },
+    { id: "hypothesis", label: "hypothesis", href: "https://hypothesis.primals.eco/", kind: "door", say: "sovereign scale claim" },
+    { id: "cogen", label: "coGen", href: "https://cogen.primals.eco/", kind: "door", say: "lossy is creative" },
+    { id: "sporeprint", label: "sporePrint", href: "https://sporeprint.primals.eco/", kind: "science", say: "birth · written" },
+    { id: "spore-science", label: "sporePrint science", href: "https://sporeprint.primals.eco/science/", kind: "science", say: "science door" },
+    { id: "crown", label: "CROWN sporePrint", href: "https://protokarya.github.io/sporePrint/", kind: "science", say: "github.io UPPER" },
+    { id: "earth-footprint", label: "Earth FootPrint (other organ)", href: "https://footprint.primals.eco/", kind: "gis-earth", say: "geo crust · not tissue GIS" },
     { id: "senses", label: "HUD senses", href: "https://hud.primals.eco/senses", kind: "skin", say: "Klein SKIN" },
-    { id: "nestgate", label: "nestgate", href: "https://nestgate.io/", kind: "body", say: "BODY" }
+    { id: "nestgate", label: "nestgate BODY", href: "https://nestgate.io/", kind: "body", say: "oral · THROUGH" },
+    { id: "tideglass-mouth", label: "tideGlass mouth", href: "https://tideglass.primals.eco/", kind: "mouth", say: "WAN kingdom door" }
   ];
 
-  const state = { doors: FALLBACK, law: LAW };
+  const FILTERS = [
+    { id: "all", label: "all" },
+    { id: "null", label: "NULL · papers" },
+    { id: "play", label: "PLAY" },
+    { id: "labs", label: "labs · science" },
+    { id: "gis", label: "science GIS" },
+    { id: "body", label: "BODY · mouth" },
+    { id: "earth", label: "Earth (other)" }
+  ];
+
+  const state = { doors: FALLBACK, law: LAW, filter: "all", focus: null };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
@@ -56,6 +75,23 @@
     return el;
   }
 
+  function bucket(d) {
+    const k = String(d.kind || "");
+    if (k === "null" || k === "walker" || k === "paper") return "null";
+    if (k.indexOf("play") === 0) return "play";
+    if (k === "gis") return "gis";
+    if (k === "gis-earth") return "earth";
+    if (k === "skin" || k === "body" || k === "mouth") return "body";
+    if (["lab", "preprint", "desk", "door", "science"].indexOf(k) >= 0) return "labs";
+    return "labs";
+  }
+
+  function visibleDoors() {
+    const doors = state.doors || FALLBACK;
+    if (state.filter === "all") return doors;
+    return doors.filter((d) => bucket(d) === state.filter);
+  }
+
   async function stampDoor(d) {
     try {
       await fetch("/api/experiments/runs", {
@@ -66,8 +102,15 @@
           kind: "redox-door",
           source: "tideglass-redox",
           interaction: "human",
-          params_json: JSON.stringify({ door: d.id, kind: d.kind, href: d.href }),
-          result_json: JSON.stringify({ score: 0.85, door: d.id, opened: true })
+          params_json: JSON.stringify({
+            door: d.id,
+            kind: d.kind,
+            href: d.href,
+            species: state.focus && state.focus.species,
+            skin: state.focus && state.focus.skin,
+            cell: state.focus && state.focus.cell
+          }),
+          result_json: JSON.stringify({ score: 0.85, door: d.id, opened: true, bucket: bucket(d) })
         })
       });
     } catch (_) {}
@@ -75,39 +118,70 @@
 
   function paint() {
     const el = host();
-    const doors = state.doors || FALLBACK;
-    const play = doors.filter((d) => String(d.kind || "").indexOf("play") === 0);
-    const nulls = doors.filter((d) => ["null", "walker", "paper"].indexOf(d.kind) >= 0);
-    const labs = doors.filter((d) => ["lab", "preprint", "desk", "gis", "door", "science"].indexOf(d.kind) >= 0);
-    const body = doors.filter((d) => ["skin", "body", "mouth"].indexOf(d.kind) >= 0);
-    const block = (title, rows) =>
+    const doors = visibleDoors();
+    const nulls = doors.filter((d) => bucket(d) === "null");
+    const play = doors.filter((d) => bucket(d) === "play");
+    const labs = doors.filter((d) => bucket(d) === "labs");
+    const gis = doors.filter((d) => bucket(d) === "gis");
+    const earth = doors.filter((d) => bucket(d) === "earth");
+    const body = doors.filter((d) => bucket(d) === "body");
+    const focusLine = state.focus
+      ? `focus · ${state.focus.species || "—"} · ${state.focus.skin || "—"} · ${state.focus.cell || "—"}`
+      : "focus · synced from kingdom / science footprint when you pick";
+
+    const block = (title, rows, note) =>
       !rows.length
         ? ""
-        : `<div class="tgx-row"><h3>${esc(title)}</h3><div class="tgx-doors">${rows
-            .map(
-              (d) =>
-                `<a class="tgx-door" data-door="${esc(d.id)}" href="${esc(d.href)}" title="${esc(d.say || "")}"${/^https?:\/\//.test(d.href) && d.href.indexOf(location.host) < 0 ? ' rel="noopener"' : ""}><b>${esc(d.label)}</b><em>${esc(d.say || d.kind || "")}</em></a>`
-            )
+        : `<div class="tgx-row"><h3>${esc(title)}${note ? ` <span class="tgx-note">${esc(note)}</span>` : ""}</h3><div class="tgx-doors">${rows
+            .map((d) => {
+              const ext = /^https?:\/\//.test(d.href) && d.href.indexOf(location.host) < 0;
+              return `<a class="tgx-door tgx-${esc(bucket(d))}" data-door="${esc(d.id)}" href="${esc(d.href)}" title="${esc(d.say || "")}"${ext ? ' rel="noopener"' : ""}><b>${esc(d.label)}</b><em>${esc(d.say || d.kind || "")}</em></a>`;
+            })
             .join("")}</div></div>`;
 
     el.innerHTML = `
-      <section class="tgx-card" data-law="${esc(state.law)}">
-        <p class="tgx-kicker">REDOX · CROSS-SYSTEM</p>
+      <section class="tgx-card" id="redox" data-law="${esc(state.law)}">
+        <p class="tgx-kicker">REDOX · CROSS-SYSTEM · NULL CENTER</p>
         <h2>Numinous · labs · mesh doors</h2>
-        <p class="tgx-lead">${esc(state.law)}. Walk from kingdom cell/skin into PLAY rooms and living labs — each door stamps the ledger.</p>
+        <p class="tgx-lead">${esc(state.law)}. Walk from kingdom cell/skin into PLAY rooms and living labs. Science footprint = tissue GIS. Earth FootPrint stays a separate organ.</p>
+        <div class="tgx-filters">
+          ${FILTERS.map((f) => `<button type="button" class="tgx-chip${state.filter === f.id ? " on" : ""}" data-filter="${esc(f.id)}">${esc(f.label)}</button>`).join("")}
+        </div>
+        <p class="tgx-focus" id="tgx-focus">${esc(focusLine)}</p>
         ${block("NULL CENTER · papers", nulls)}
-        ${block("Numinous PLAY", play)}
+        ${block("Numinous PLAY", play, "tissue rhyme rooms")}
+        ${block("Science footprint", gis, "not Earth")}
         ${block("Living labs & science", labs)}
         ${block("BODY · SKIN · mouth", body)}
+        ${block("Earth FootPrint", earth, "other organ · geo")}
       </section>`;
 
+    el.querySelectorAll("[data-filter]").forEach((b) =>
+      b.addEventListener("click", () => {
+        state.filter = b.getAttribute("data-filter") || "all";
+        paint();
+      })
+    );
     el.querySelectorAll("[data-door]").forEach((a) => {
       a.addEventListener("click", () => {
         const id = a.getAttribute("data-door");
-        const d = doors.find((x) => x.id === id) || { id, href: a.getAttribute("href"), kind: "door" };
+        const d = (state.doors || FALLBACK).find((x) => x.id === id) || { id, href: a.getAttribute("href"), kind: "door" };
         void stampDoor(d);
       });
     });
+  }
+
+  function onFocus(ev) {
+    const d = ev && ev.detail;
+    if (!d || d.source === "redox") return;
+    state.focus = {
+      species: d.species || null,
+      skin: d.skin || null,
+      cell: d.cell || null,
+      tier: d.tier || null
+    };
+    const el = document.getElementById("tgx-focus");
+    if (el) el.textContent = "focus · " + (state.focus.species || "—") + " · " + (state.focus.skin || "—") + " · " + (state.focus.cell || "—");
   }
 
   async function load() {
@@ -126,6 +200,7 @@
   async function boot() {
     if (document.documentElement.dataset.tgRedoxBound === "1") return;
     document.documentElement.dataset.tgRedoxBound = "1";
+    window.addEventListener("gaia:tideglass-focus", onFocus);
     await load();
     paint();
   }
@@ -138,16 +213,25 @@
 .tgx-kicker{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7dd3a0}
 .tgx-card h2{margin:0 0 6px;color:#f5f0e8;font-size:1.2rem}
 .tgx-lead{margin:0 0 12px;color:#9a958d;max-width:56em}
+.tgx-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tgx-chip{appearance:none;border:1px solid #334155;background:#07100c;color:#7ea6dc;border-radius:8px;padding:7px 11px;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.tgx-chip.on{border-color:#5aad72;color:#86efac;box-shadow:0 0 0 1px #5aad72 inset}
+.tgx-focus{margin:0 0 12px;color:#9a958d;font-size:.85rem}
 .tgx-row{margin:0 0 12px}
 .tgx-row h3{margin:0 0 8px;color:#d4a574;font-size:.9rem;font-weight:600}
+.tgx-note{color:#9a958d;font-weight:500;font-size:.8rem}
 .tgx-doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .tgx-door{display:block;text-decoration:none;background:#07100c;border:1px solid #24352c;border-radius:10px;padding:10px 12px;color:#e0dcd6}
 .tgx-door:hover{border-color:#7dd3a0;color:#86efac}
 .tgx-door b{display:block;color:#f5f0e8;font-size:.95rem}
-.tgx-door em{display:block;font-style:normal;font-size:11px;color:#9a958d;margin-top:4px}`;
+.tgx-door em{display:block;font-style:normal;font-size:11px;color:#9a958d;margin-top:4px}
+.tgx-gis{border-left:3px solid #5aad72}
+.tgx-earth{border-left:3px solid #7ea6dc;opacity:.92}
+.tgx-null{border-left:3px solid #c4a0e8}
+.tgx-play{border-left:3px solid #d4a574}`;
   if (!document.getElementById("tideglass-redox-css")) document.head.appendChild(css);
 
-  const api = { v: 1, rna: true, boot, paint, law: LAW, legacyGlobal: "GaiaTideglassRedox" };
+  const api = { v: 2, rna: true, boot, paint, state, law: LAW, legacyGlobal: "GaiaTideglassRedox" };
   register("tideglass-redox", api);
   window.GaiaTideglassRedox = api;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => void boot());

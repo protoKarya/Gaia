@@ -95,6 +95,6 @@ pub fn render_room(rid: &str, rm: &ChiasmRoom) -> String {
         None => "null".into(),
     };
     format!("{{\"ok\":true,\"engine\":\"gaia-hud-rs\",\"chiasm\":\"{}\",\"ts\":{:.3},\"locked\":true,\"same_eye_90deg\":true,\
-\"aspect_law\":{{\"desktop\":\"16:9\",\"mobile\":\"9:16\",\"shift_deg\":90,\"say\":\"mobile vs desktop HUD = 90° frame chiasm · cinematic ↔ vertical\"}},\
+\"aspect_law\":{{\"L\":\"9:16\",\"R\":\"16:9\",\"Gaia\":\"1:1\",\"Gaia_aliases\":[\"9:9\",\"16:16\"],\"desktop\":\"16:9\",\"mobile\":\"9:16\",\"shift_deg\":90,\"say\":\"L mobile 9:16 · R desk 16:9 · Gaia square 9:9≡16:16\"}},\
 \"trinocular\":{},\"third_eye_open\":true,\"eyes_open\":{},\"eyes_total\":3,\"left_paired\":{},\"right_paired\":{},\"left_open\":{},\"right_open\":{},\"blink_left\":{},\"blink_right\":{},\"disparity\":{:.4},\"vergence\":{:.1},\"left\":{},\"right\":{},\"focus\":{{\"x\":{:.4},\"y\":{:.4},\"organ\":\"{}\",\"klein\":{},\"vantage\":\"{}\",\"hook\":\"{}\",\"hook_by\":\"{}\",\"hook_seq\":{}}},\"pi_lan\":{{\"painted\":false,\"law\":\"WLAN private · never dump homestead IPs\"}}}}", esc(rid), now, lo && ro, 1 + usize::from(lo) + usize::from(ro), lp, rp, lo, ro, bl, br, disp, verg, eye_json(l), eye_json(r), fx, fy, esc(if rm.organ.is_empty() { "chipmunk" } else { &rm.organ }), rm.klein, esc(vant), esc(&rm.hook), esc(&rm.hook_by), rm.hook_seq)
 }

@@ -9,12 +9,21 @@
     "gps": "https://hud.primals.eco/gps",
     "note": "GPS = gene perturbation signature · not geographic positioning"
   },
+  "live": {
+    "law": "tideGlass first face = live experiment renders + GaiaViz · GIS/preprint secondary",
+    "face": "https://hud.primals.eco/gps",
+    "petal": "tideglass-live",
+    "renders": ["gray-scott", "menagerie", "cellular-automata", "murmuration", "wireworld"],
+    "labs": ["gonzales", "anderson-lab", "ltee", "tideglass", "pnp-enzyme", "barracuda-zenodo"]
+  },
   "gis": {
-    "law": "science footprint · GIS of skin · cells · species — explore + listen (not Earth FootPrint)",
+    "law": "science footprint · GIS of skin · cells · species — secondary on /gps (not first face; not Earth FootPrint)",
     "kind": "tissue-gis",
-    "face": "https://hud.primals.eco/gps#tideglass-gis",
-    "layers": ["species", "skin-depth", "cell-features"],
-    "listen": ["speech", "tone-by-role"],
+    "face": "https://hud.primals.eco/gps#tideglass-gis-wrap",
+    "layers": ["species", "skin-depth", "compartments", "cell-features"],
+    "compartments": ["skin", "immune", "neural", "metabolic", "stroma", "vascular", "model"],
+    "sync": "gaia:tideglass-focus ↔ kingdom desk",
+    "listen": ["speech", "tone-by-role", "depth-detune"],
     "earth_footprint_note": "FootPrint Earth is a separate organ — not this science GIS"
   },
   "gonzales": {
@@ -23,7 +32,7 @@
     "note": "IL-31 · JAK · canine AD → cross-species human bridge"
   },
   "redox": {
-    "law": "tideGlass ↔ Numinous ↔ Gonzales ↔ FootPrint ↔ GPS ↔ living labs — one mesh, many mouths",
+    "law": "tideGlass ↔ Numinous ↔ Gonzales ↔ science footprint ↔ GPS ↔ living labs — Earth FootPrint is a separate organ",
     "doors": [
       { "id": "numinous", "label": "Numinous PLAY", "href": "https://nestgate.io/play", "kind": "play", "say": "rooms THROUGH nestgate BODY" },
       { "id": "menagerie", "label": "menagerie room", "href": "https://nestgate.io/play?room=menagerie", "kind": "play-room", "say": "animal form play · kingdom rhyme" },
@@ -33,6 +42,7 @@
       { "id": "wireworld", "label": "Wireworld", "href": "https://nestgate.io/play?room=wireworld", "kind": "play-room", "say": "signal on tissue grid" },
       { "id": "gonzales", "label": "Gonzales", "href": "https://primals.eco/gonzales", "kind": "lab", "say": "immune · skin · neural pharmacology" },
       { "id": "gps", "label": "GPS preprint", "href": "https://hud.primals.eco/gps", "kind": "preprint", "say": "Zenodo 17653393 living face" },
+      { "id": "barracuda", "label": "barraCuda WGSL", "href": "https://hud.primals.eco/barracuda", "kind": "preprint", "say": "Zenodo 23600720 · tensors→shaders next" },
       { "id": "experiments", "label": "all live labs", "href": "https://hud.primals.eco/experiments", "kind": "desk", "say": "queryable experiment ledger" },
       { "id": "tideglass-gis", "label": "science footprint", "href": "https://hud.primals.eco/gps#tideglass-gis", "kind": "gis", "say": "GIS of skin · cells · species · listen" },
       { "id": "earth-footprint", "label": "Earth FootPrint (other organ)", "href": "https://footprint.primals.eco/", "kind": "gis-earth", "say": "geo crust · not tissue GIS" },

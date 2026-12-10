@@ -13,6 +13,16 @@
     host === "nestgate.io" ||
     host.endsWith(".nestgate.io");
   if (!onWan) return;
+  // FootPrint mobile: π-budget owns chrome — skip SHADOW bar over the globe
+  try {
+    const fp =
+      host.startsWith("footprint.") ||
+      (location.pathname || "").includes("/footprint");
+    const mobile =
+      window.innerHeight > window.innerWidth ||
+      (window.matchMedia && window.matchMedia("(max-width:900px), (orientation: portrait)").matches);
+    if (fp && mobile) return;
+  } catch {}
   if (document.documentElement.dataset.hudIde === "1" && document.getElementById("hud-ide-chrome")) return;
 
   const root = document.documentElement;

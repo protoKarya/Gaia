@@ -1,12 +1,38 @@
 {
   "ok": true,
   "organ": "hud-aspect-90",
-  "law": "mobile vs desktop HUD shift = 90° · same eye · orthogonal frame",
-  "desktop": { "aspect": "16:9", "mode": "landscape", "role": "cinematic · right eye · browser" },
-  "mobile": { "aspect": "9:16", "mode": "portrait", "role": "vertical social · left eye · phone" },
+  "law": "L mobile 9:16 · R desk 16:9 · Gaia square 9:9 ≡ 16:16 · 90° chiasm between L↔R",
+  "L": {
+    "eye": "left",
+    "aspect": "9:16",
+    "mode": "portrait",
+    "role": "mobile browser · phone · CIS · vertical social",
+    "interact": "primary on phone — finger owns the L frame"
+  },
+  "R": {
+    "eye": "right",
+    "aspect": "16:9",
+    "mode": "landscape",
+    "role": "desktop browser · monitor · TRANS · cinematic",
+    "interact": "primary on desk — mouse owns the R frame"
+  },
+  "Gaia": {
+    "eye": "third",
+    "aspect": "1:1",
+    "aliases": ["9:9", "16:16"],
+    "say": "square identity · same ratio whether counted in ninths or sixteenths",
+    "role": "organism middle · optic chiasm · HUD fuse of L+R",
+    "why_both": "9:9 = square in mobile units · 16:16 = square in desk units · both are Gaia"
+  },
+  "desktop": { "aspect": "16:9", "mode": "landscape", "role": "cinematic · right eye · browser", "alias_of": "R" },
+  "mobile": { "aspect": "9:16", "mode": "portrait", "role": "vertical social · left eye · phone", "alias_of": "L" },
   "shift_deg": 90,
-  "chiasm": "optic chiasm fuses hemifields · aspect chiasm fuses frames",
-  "forge": "prompt tags: `16:9 aspect ratio` · `9:16 aspect ratio`",
-  "apis": ["/api/chiasm", "StereoChiasm.aspectLaw()"],
-  "dogfood": true
+  "chiasm": "optic chiasm fuses hemifields · aspect chiasm fuses frames · Gaia square is the fuse seat",
+  "forge": "prompt tags: `9:16 aspect ratio` · `16:9 aspect ratio` · `1:1 square` / `9:9` / `16:16`",
+  "apis": ["/api/aspect", "/api/chiasm", "StereoChiasm.aspectLaw()"],
+  "dogfood": true,
+  "phone_ux": {
+    "need": "mobile browsers interact via L 9:16 while seeing R 16:9 desk twin + Gaia square center",
+    "dock": "#hud-aspect-triad · L | Gaia | R"
+  }
 }

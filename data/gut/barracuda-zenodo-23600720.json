@@ -1,0 +1,75 @@
+{
+  "ok": true,
+  "organ": "barracuda-zenodo",
+  "law": "preprint is a snapshot · living mesh keeps barraCuda runnable · tensors→shaders is the next ingest arc",
+  "stack": "github>hud-skin>nest-body~primals",
+  "zenodo": {
+    "record": 23600720,
+    "doi": "10.5281/zenodo.23600720",
+    "url": "https://zenodo.org/records/23600720",
+    "doi_url": "https://doi.org/10.5281/zenodo.23600720",
+    "badge": "https://zenodo.org/badge/DOI/10.5281/zenodo.23600720.svg",
+    "version_seen": "v1.0.0",
+    "published": "2026-10-23",
+    "resource_type": "software",
+    "access_right": "open",
+    "license": "AGPL-3.0-or-later",
+    "creators": ["ecoPrimal"],
+    "title": "barraCuda: Vendor-Agnostic GPU Science Engine",
+    "description": "859 WGSL compute shaders for scientific computing. Cross-vendor GPU (NVIDIA, AMD, Intel) via WebGPU/WGSL. DF64 emulated double precision. NagaExecutor CPU fallback. Domains: lattice QCD, bioinformatics, molecular dynamics, pharmacometrics, spectral analysis.",
+    "keywords": ["GPU computing", "WGSL", "WebGPU", "scientific computing", "Rust", "vendor-agnostic", "compute shaders"],
+    "artifact": "barraCuda-v1.0.0.zip",
+    "bytes": 4335113,
+    "md5": "14f896456bd07d37be7cd190c9063a34",
+    "download": "https://zenodo.org/records/23600720/files/barraCuda-v1.0.0.zip/content"
+  },
+  "engine": {
+    "name": "barraCuda",
+    "expand": "BARrier-free Rust Abstracted Cross-platform Unified Dimensional Algebra",
+    "shaders_claimed": 859,
+    "shaders_measured_nest": 861,
+    "precision": "DF64 emulated double",
+    "fallback": "NagaExecutor CPU",
+    "vendors": ["NVIDIA", "AMD", "Intel"],
+    "api": ["WebGPU", "WGSL", "wgpu"],
+    "crate": "primal-barracuda",
+    "github": "https://github.com/ecoPrimals/barraCuda",
+    "crates_io": "https://crates.io/crates/primal-barracuda",
+    "nest_path": "primals/barraCuda"
+  },
+  "domains": [
+    { "id": "lQCD", "label": "lattice QCD", "say": "gauge · fermion · HMC-class kernels", "lab": "barracuda-lqcd" },
+    { "id": "bio", "label": "bioinformatics", "say": "16S / sequence / wetSpring rhyme", "lab": "barracuda-bio" },
+    { "id": "md", "label": "molecular dynamics", "say": "force · integrate · neighbor", "lab": "barracuda-md" },
+    { "id": "pkpd", "label": "pharmacometrics", "say": "PK/PD · healthSpring bridge", "lab": "barracuda-pkpd" },
+    { "id": "spectral", "label": "spectral analysis", "say": "FFT · modes · uncertainty", "lab": "barracuda-spectral" }
+  ],
+  "next_arc": {
+    "id": "tensors-as-shaders",
+    "law": "ingest + remake ALL tensors in model Ds and AI as shaders",
+    "say": "Surfaces 100% family-covered on nest · remake MoE/KV/DiT/GGUF dequant next · dogfood SDPA parity",
+    "face": "https://hud.primals.eco/barracuda#tensors-as-shaders",
+    "stamp": "/data/gut/barracuda-tensors-as-shaders.json",
+    "api": "/api/barracuda/tensors"
+  },
+  "dogfood": {
+    "stamp": "/data/gut/barracuda-dogfood.json",
+    "api": "/api/barracuda/dogfood",
+    "scan": "scripts/barracuda_dogfood_scan.py",
+    "law": "eat our own work · measured nest beats claimed zip"
+  },
+  "mesh": {
+    "live_lab": "https://hud.primals.eco/barracuda",
+    "experiments": "https://hud.primals.eco/experiments",
+    "gps_sibling": "https://hud.primals.eco/gps",
+    "redox": "https://hud.primals.eco/gps#redox",
+    "hotspring": "https://sporeprint.primals.eco/lab/springs/hotspring/",
+    "crown": "https://protokarya.github.io/sporePrint/primals/barracuda/",
+    "cite": "https://primals.eco/cite",
+    "api_stamp": "/data/gut/barracuda-zenodo-23600720.json",
+    "api_json": "/api/barracuda",
+    "api_dogfood": "/api/barracuda/dogfood",
+    "api_tensors": "/api/barracuda/tensors",
+    "api_runs": "/api/experiments/runs?lab=barracuda-zenodo"
+  }
+}

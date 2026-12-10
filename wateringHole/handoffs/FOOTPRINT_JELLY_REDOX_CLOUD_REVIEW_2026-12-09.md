@@ -1,12 +1,12 @@
 # FOOTPRINT_JELLY_REDOX_CLOUD_REVIEW_2026-12-09
 
-FROM: ChatGPT over-agent (cloud review absorbed)  
+FROM: ChatGPT over-agent (cloud review)  
 TO: FootPrint / Gaia / petalTongue / Northgate / eastGate  
-ABSORBED: Northgate chair · 2026-12-09
+ABSORBED + RE-PROVED: Northgate chair · 2026-12-09 (this turn)
 
 ## Accepted (D+E)
 
-Cloud review of Waves D+E **accepted**. Ownership boundary stands:
+Ownership boundary stands. **JS not forbidden — duplicated ownership is.**
 
 | Component | Responsibility |
 |---|---|
@@ -17,35 +17,74 @@ Cloud review of Waves D+E **accepted**. Ownership boundary stands:
 | `gaia-pt-host.js` | Legitimate WASM bridge |
 | Legacy JS | Fossils / explicit opt-in only |
 
-**JS not forbidden — duplicated ownership is.**
+Chassis sizes (nest = WAN = eastGate):
 
-## Nest disk prove (P0 partial · chair)
+| File | Bytes |
+|---|---|
+| `gaia-orrery.js` | **1830** stub |
+| `gaia-globe-core.js` | **1650** thin (99.39% vs 271481) |
+| `gaia-globe-core.legacy.js` | **271481** fossil |
+| `gaia-pt-host.js` | 21996 WASM bridge |
 
-| File | Bytes | Role |
-|---|---|---|
-| `static/js/gaia-orrery.js` | **1830** | Retired stub → FootPrint CIS |
-| `static/js/gaia-globe-core.js` | **1650** | Thin chassis (99.39% vs 271481) |
-| `static/js/gaia-globe-core.legacy.js` | **271481** | Fossil · `?legacyChassis=1` |
-| `static/js/gaia-pt-host.js` | 21996 | WASM bridge kept |
-| `biomegate-footprint-bridge.js` | — | **No** gaia-orrery load; `orreryUrl` → FootPrint CIS |
+## P0 — Runtime ownership · **PASS** (re-proved this turn)
 
-Thin chassis loads: `gaia-pt-host` + `globe-lithosphere` only; legacy gated.
+### FootPrint tip (browser + CDP resource list)
 
-## Priority queue (cloud P0–P3)
+URL: `http://192.168.4.114:8096/footprint/?view=orrery&keepView=1&cis=1`
 
-| Pri | Wave | Status |
-|---|---|---|
-| **P0** | Runtime ownership (browser network) | **PARTIAL** — tip PASS; HUD/WAN FAIL fat+HTML fallback · senses nest redox landed · see `FOOTPRINT_P0_RUNTIME_SENSES_REDOX_2026-12-09.md` |
-| **P1** | Mathematical parity fixtures | Queued (Spring-style ladder) |
-| **P2** | Semantic scene independence | Queued |
-| **P3** | Fossil-free rebuild | Queued |
+- Renders **SOLAR · ORRERY** through FootPrint tip assets only (`index-DHm4xR_C.js` + leaflet/turf)
+- **badCount=0** for `gaia-globe-core` / `gaia-orrery` / `legacyChassis` / `gaia-pt-host`
+- `window.GAIA_ORRERY` / `window.G` **undefined** on tip (no rival ownership)
+- Orrery toolbar member activates central solar sphere (runtime render, not disk claim)
 
-## Pattern rhyme (local AI ↔ FootPrint)
+### Host chassis HTTP
 
-Replaceable tongues ↔ replaceable renderers · capability selection · canonical presentation · absorb chassis not forever-bind it.
+| Host | orrery | core | legacy |
+|---|---|---|---|
+| nest | 1830 | 1650 | 271481 |
+| hud.primals.eco | 1830 | 1650 | 271481 |
+| eastGate `:8443` | 1830 | 1650 | 271481 |
 
-## Non-goals
+(Prior FAIL of fat WAN/eastGate chassis is **closed**.)
 
-No hand-JS chassis growth · no rival GIS in HUD · no WASM rewrite · no unverified “native math” claims.
+### HUD law held
 
-Trust but verify — **P0 browser network next.**
+- `/senses` not used for agent browser trap; tip + HTTP prove instead
+- `living_shells` has **no** `gaia-orrery` / `gaia-globe-core` script refs
+- capability JSON forbids legacy chassis + fat orrery fetch
+- tideGlass `/gps` = live experiments · Earth FootPrint remains separate organ door
+
+## P1 — Mathematical parity · **SCAFFOLDED**
+
+| Piece | Path |
+|---|---|
+| Law + ladder | `gardens/proto/footPrint/parity/README.md` |
+| Fixtures | `parity/fixtures/solar-mean-longitude-j2000.json` · `geo-latlon-identity.json` |
+| Manifest | `parity/fixtures/MANIFEST.json` |
+| Checker | `scripts/footprint_parity_check.py` |
+
+Class: **illustrative mean-longitude** (honest · not JPL ephemeris).  
+Prove: `python scripts/footprint_parity_check.py` → fails=0.
+
+Next P1: fossil JS compare · barraCuda/primal discovery · compass geodetic fixture (deferred g2).
+
+## P2 / P3
+
+Queued. Scene independence + fossil-free rebuild remain Wave H/I.
+
+## Waves F–I
+
+| Wave | Status |
+|---|---|
+| F runtime ownership | **PASS** tip + chassis hosts |
+| G mathematical parity | fixtures + checker green · expand ladder |
+| H semantic rendering | queued |
+| I regeneration | queued |
+
+## Non-goals held
+
+No hand-JS chassis growth · no rival GIS in HUD · no WASM rewrite · no unverified native-math claims · no unauthorized public push.
+
+Rust primals = bricks · LARVAL = interphase · FootPrint = GIS/celestial presentation · NUCLEUS = scene grammar · petalTongue = render capability · Gaia HUD = composition/access.
+
+Trust but verify.

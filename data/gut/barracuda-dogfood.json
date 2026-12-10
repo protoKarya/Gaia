@@ -1,0 +1,345 @@
+{
+  "ok": true,
+  "organ": "barracuda-dogfood",
+  "law": "eat our own work \u00b7 nest scan is the proof \u00b7 crown + Zenodo orbit the measured tree",
+  "scanned_at": "2026-12-09T21:43:08Z",
+  "nest_path": "primals/barraCuda",
+  "counts": {
+    "wgsl": 861,
+    "rs": 1222,
+    "shader_families": 55
+  },
+  "crown": {
+    "href": "https://protokarya.github.io/sporePrint/primals/barracuda/",
+    "entity": "barracuda",
+    "registry_loc": 239984,
+    "registry_tests": 5030,
+    "registry_files": 1208
+  },
+  "zenodo": {
+    "doi": "10.5281/zenodo.23600720",
+    "record": 23600720,
+    "claimed_shaders": 859,
+    "measured_wgsl": 861,
+    "delta": 2
+  },
+  "families": [
+    {
+      "id": "math",
+      "n": 107,
+      "lab": "barracuda-math"
+    },
+    {
+      "id": "misc",
+      "n": 73,
+      "lab": "barracuda-misc"
+    },
+    {
+      "id": "lattice",
+      "n": 50,
+      "lab": "barracuda-lattice"
+    },
+    {
+      "id": "tensor",
+      "n": 43,
+      "lab": "barracuda-tensor"
+    },
+    {
+      "id": "bio",
+      "n": 42,
+      "lab": "barracuda-bio"
+    },
+    {
+      "id": "special",
+      "n": 42,
+      "lab": "barracuda-special"
+    },
+    {
+      "id": "activation",
+      "n": 40,
+      "lab": "barracuda-activation"
+    },
+    {
+      "id": "reduce",
+      "n": 38,
+      "lab": "barracuda-reduce"
+    },
+    {
+      "id": "loss",
+      "n": 34,
+      "lab": "barracuda-loss"
+    },
+    {
+      "id": "linalg",
+      "n": 32,
+      "lab": "barracuda-linalg"
+    },
+    {
+      "id": "norm",
+      "n": 28,
+      "lab": "barracuda-norm"
+    },
+    {
+      "id": "md",
+      "n": 24,
+      "lab": "barracuda-md"
+    },
+    {
+      "id": "science",
+      "n": 22,
+      "lab": "barracuda-science"
+    },
+    {
+      "id": "attention",
+      "n": 19,
+      "lab": "barracuda-attention"
+    },
+    {
+      "id": "forces",
+      "n": 18,
+      "lab": "barracuda-forces"
+    },
+    {
+      "id": "optimizer",
+      "n": 18,
+      "lab": "barracuda-optimizer"
+    },
+    {
+      "id": "pooling",
+      "n": 17,
+      "lab": "barracuda-pooling"
+    },
+    {
+      "id": "ops",
+      "n": 15,
+      "lab": "barracuda-ops"
+    },
+    {
+      "id": "folding",
+      "n": 15,
+      "lab": "barracuda-folding"
+    },
+    {
+      "id": "conv",
+      "n": 11,
+      "lab": "barracuda-conv"
+    },
+    {
+      "id": "complex",
+      "n": 10,
+      "lab": "barracuda-complex"
+    },
+    {
+      "id": "augmentation",
+      "n": 10,
+      "lab": "barracuda-augmentation"
+    },
+    {
+      "id": "observables",
+      "n": 9,
+      "lab": "barracuda-observables"
+    },
+    {
+      "id": "audio",
+      "n": 9,
+      "lab": "barracuda-audio"
+    },
+    {
+      "id": "grid",
+      "n": 9,
+      "lab": "barracuda-grid"
+    },
+    {
+      "id": "electrostatics",
+      "n": 8,
+      "lab": "barracuda-electrostatics"
+    },
+    {
+      "id": "health",
+      "n": 8,
+      "lab": "barracuda-health"
+    },
+    {
+      "id": "ml",
+      "n": 8,
+      "lab": "barracuda-ml"
+    },
+    {
+      "id": "numerical",
+      "n": 8,
+      "lab": "barracuda-numerical"
+    },
+    {
+      "id": "stats",
+      "n": 8,
+      "lab": "barracuda-stats"
+    },
+    {
+      "id": "integrators",
+      "n": 7,
+      "lab": "barracuda-integrators"
+    },
+    {
+      "id": "nuclear",
+      "n": 7,
+      "lab": "barracuda-nuclear"
+    },
+    {
+      "id": "physics",
+      "n": 7,
+      "lab": "barracuda-physics"
+    },
+    {
+      "id": "gnn",
+      "n": 6,
+      "lab": "barracuda-gnn"
+    },
+    {
+      "id": "detection",
+      "n": 5,
+      "lab": "barracuda-detection"
+    },
+    {
+      "id": "sparse",
+      "n": 5,
+      "lab": "barracuda-sparse"
+    },
+    {
+      "id": "spectral",
+      "n": 5,
+      "lab": "barracuda-spectral"
+    },
+    {
+      "id": "fft",
+      "n": 4,
+      "lab": "barracuda-fft"
+    },
+    {
+      "id": "quantized",
+      "n": 4,
+      "lab": "barracuda-quantized"
+    },
+    {
+      "id": "rnn",
+      "n": 4,
+      "lab": "barracuda-rnn"
+    },
+    {
+      "id": "sample",
+      "n": 4,
+      "lab": "barracuda-sample"
+    },
+    {
+      "id": "spatial",
+      "n": 4,
+      "lab": "barracuda-spatial"
+    },
+    {
+      "id": "thermostats",
+      "n": 3,
+      "lab": "barracuda-thermostats"
+    },
+    {
+      "id": "nn",
+      "n": 3,
+      "lab": "barracuda-nn"
+    },
+    {
+      "id": "interpolation",
+      "n": 3,
+      "lab": "barracuda-interpolation"
+    },
+    {
+      "id": "procedural",
+      "n": 3,
+      "lab": "barracuda-procedural"
+    },
+    {
+      "id": "dropout",
+      "n": 2,
+      "lab": "barracuda-dropout"
+    },
+    {
+      "id": "pde",
+      "n": 2,
+      "lab": "barracuda-pde"
+    },
+    {
+      "id": "pharma",
+      "n": 2,
+      "lab": "barracuda-pharma"
+    },
+    {
+      "id": "coulomb_f64",
+      "n": 1,
+      "lab": "barracuda-coulomb-f64"
+    }
+  ],
+  "tensor_ai_families": [
+    {
+      "id": "tensor",
+      "n": 43,
+      "lab": "barracuda-tensor"
+    },
+    {
+      "id": "activation",
+      "n": 40,
+      "lab": "barracuda-activation"
+    },
+    {
+      "id": "reduce",
+      "n": 38,
+      "lab": "barracuda-reduce"
+    },
+    {
+      "id": "loss",
+      "n": 34,
+      "lab": "barracuda-loss"
+    },
+    {
+      "id": "linalg",
+      "n": 32,
+      "lab": "barracuda-linalg"
+    },
+    {
+      "id": "norm",
+      "n": 28,
+      "lab": "barracuda-norm"
+    },
+    {
+      "id": "attention",
+      "n": 19,
+      "lab": "barracuda-attention"
+    },
+    {
+      "id": "optimizer",
+      "n": 18,
+      "lab": "barracuda-optimizer"
+    },
+    {
+      "id": "pooling",
+      "n": 17,
+      "lab": "barracuda-pooling"
+    },
+    {
+      "id": "conv",
+      "n": 11,
+      "lab": "barracuda-conv"
+    },
+    {
+      "id": "ml",
+      "n": 8,
+      "lab": "barracuda-ml"
+    },
+    {
+      "id": "gnn",
+      "n": 6,
+      "lab": "barracuda-gnn"
+    }
+  ],
+  "mesh": {
+    "live": "https://hud.primals.eco/barracuda",
+    "api": "/api/barracuda/dogfood",
+    "stamp": "/data/gut/barracuda-dogfood.json"
+  }
+}

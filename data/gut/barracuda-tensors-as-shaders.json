@@ -1,0 +1,1001 @@
+{
+  "ok": true,
+  "organ": "barracuda-tensors-as-shaders",
+  "law": "ingest model Ds + AI tensors \u00b7 remake as barraCuda WGSL \u00b7 dogfood nest first",
+  "scanned_at": "2026-12-09T21:45:33Z",
+  "nest_path": "primals/barraCuda/crates/barracuda/src/shaders",
+  "dogfood": {
+    "wgsl": 861,
+    "tensor_ai_families": 12,
+    "stamp": "/api/barracuda/dogfood"
+  },
+  "diaspora": {
+    "source": "data/local-ai/model-diaspora-2026-12.json",
+    "model_tags": 32,
+    "budget_gb": 745.5
+  },
+  "inventory": {
+    "activation": {
+      "n": 40,
+      "ops": [
+        "atanh_f64",
+        "attention_softmax_f64",
+        "causal_attention_softmax_f64",
+        "celu_f64",
+        "cross_attention_softmax_f64",
+        "elu_f64",
+        "elu_simple_f64",
+        "gelu_approximate_f64",
+        "gelu_df64",
+        "gelu_f64",
+        "glu_f64",
+        "gqa_softmax_f64",
+        "hardshrink_f64",
+        "hardsigmoid_f64",
+        "hardswish_f64",
+        "hardtanh_f64",
+        "leaky_relu_f64",
+        "leaky_relu_simple_f64",
+        "local_attention_softmax_f64",
+        "log_softmax_f64",
+        "logsigmoid_f64",
+        "mish_f64",
+        "prelu_f64",
+        "relu_f64",
+        "rrelu_f64",
+        "selu_f64",
+        "selu_simple_f64",
+        "sigmoid_df64",
+        "silu_f64",
+        "softmax_df64",
+        "softmax_f64",
+        "softmax_simple_f64",
+        "softplus_f64",
+        "softshrink_f64",
+        "softsign_f64",
+        "sparse_attention_softmax_f64",
+        "swish_f64",
+        "tanh_f64",
+        "tanhshrink_f64",
+        "threshold_f64"
+      ],
+      "lab": "barracuda-activation",
+      "present": true
+    },
+    "attention": {
+      "n": 19,
+      "ops": [
+        "alibi_position_f64",
+        "attention_apply_f64",
+        "cross_attention_apply_f64",
+        "flash_attention_f64",
+        "gqa_apply_f64",
+        "ipa_scores_f64",
+        "mha_projection_f64",
+        "msa_col_attention_scores_f64",
+        "msa_row_attention_scores_f64",
+        "outer_product_mean_f64",
+        "pair_transition_f64",
+        "rotary_embedding_f64",
+        "scaled_dot_product_attention_f64",
+        "sdpa_df64",
+        "sdpa_scores_f64",
+        "template_embedding_f64",
+        "triangle_attention_f64",
+        "triangle_mul_incoming_f64",
+        "triangle_mul_outgoing_f64"
+      ],
+      "lab": "barracuda-attention",
+      "present": true
+    },
+    "conv": {
+      "n": 11,
+      "ops": [
+        "conv1d_f64",
+        "conv2d_f64",
+        "conv3d_f64",
+        "deformable_conv2d_f64",
+        "depthwise_conv2d_f64",
+        "dilated_conv2d_f64",
+        "gated_conv2d_f64",
+        "grouped_conv2d_f64",
+        "octave_conv2d_f64",
+        "separable_conv2d_f64",
+        "transposed_conv2d_f64"
+      ],
+      "lab": "barracuda-conv",
+      "present": true
+    },
+    "dropout": {
+      "n": 2,
+      "ops": [
+        "dropout_f64",
+        "spatial_dropout_f64"
+      ],
+      "lab": "barracuda-dropout",
+      "present": true
+    },
+    "gnn": {
+      "n": 6,
+      "ops": [
+        "edge_conv_f64",
+        "gat_conv_f64",
+        "gcn_conv_f64",
+        "gin_conv_f64",
+        "graph_conv_f64",
+        "sage_conv_f64"
+      ],
+      "lab": "barracuda-gnn",
+      "present": true
+    },
+    "linalg": {
+      "n": 32,
+      "ops": [
+        "batched_eigh_f64",
+        "batched_eigh_nak_optimized_f64",
+        "batched_eigh_single_dispatch_f64",
+        "cholesky",
+        "cholesky_f64",
+        "clip_grad_value_f64",
+        "cyclic_reduction",
+        "cyclic_reduction_f64",
+        "diag_f64",
+        "eigh",
+        "eigh_f64",
+        "gemm_df64",
+        "gemm_f64",
+        "grid_quadrature_gemm_f64",
+        "inverse",
+        "inverse_f64",
+        "laplacian_f64",
+        "linsolve",
+        "linsolve_f64",
+        "lu_decomp",
+        "lu_decomp_f64",
+        "matrix_rank_f64",
+        "qr_decomp",
+        "qr_decomp_f64",
+        "svd",
+        "svd_f64",
+        "symmetrize_f64",
+        "trace_f64",
+        "triangular_solve",
+        "triangular_solve_f64",
+        "tril_f64",
+        "triu_f64"
+      ],
+      "lab": "barracuda-linalg",
+      "present": true
+    },
+    "loss": {
+      "n": 34,
+      "ops": [
+        "bce_loss_f64",
+        "binary_cross_entropy_f64",
+        "center_loss_f64",
+        "chamfer_distance_f64",
+        "contrastive_loss_f64",
+        "cosine_embedding_loss_f64",
+        "cross_entropy_f64",
+        "dice_loss_f64",
+        "earth_mover_distance_f64",
+        "focal_loss_alpha_f64",
+        "focal_loss_f64",
+        "focal_loss_v2_f64",
+        "giou_loss_f64",
+        "hinge_loss_f64",
+        "huber_loss_f64",
+        "iou_loss_f64",
+        "kl_divergence",
+        "kl_divergence_f64",
+        "kldiv_loss_f64",
+        "l1_loss_f64",
+        "label_smoothing_f64",
+        "lovasz_loss_f64",
+        "mae_loss",
+        "mae_loss_f64",
+        "margin_ranking_loss_f64",
+        "mse_loss",
+        "mse_loss_f64",
+        "nll_loss_f64",
+        "perceptual_loss_f64",
+        "poisson_nll_loss_f64",
+        "smooth_l1_loss_f64",
+        "triplet_loss_f64",
+        "tversky_loss_f64",
+        "wasserstein_loss_f64"
+      ],
+      "lab": "barracuda-loss",
+      "present": true
+    },
+    "math": {
+      "n": 107,
+      "ops": [
+        "abs_f64",
+        "acos_f64",
+        "acosh_f64",
+        "add_f64",
+        "argmax_f64",
+        "argmax_reduce_f64",
+        "argmin_f64",
+        "argmin_reduce_f64",
+        "asin_f64",
+        "asinh_f64",
+        "atan_f64",
+        "attention_matmul_f64",
+        "batch_matmul_f64",
+        "batch_pair_reduce_f64",
+        "bray_curtis_f64",
+        "ceil_f64",
+        "clamp_f64",
+        "clamp_simple_f64",
+        "complex_f64",
+        "cos_f64",
+        "cosh_f64",
+        "cosine_similarity",
+        "cosine_similarity_f64",
+        "cross_attention_matmul_f64",
+        "cubic_spline_eval_f64",
+        "determinant_f64",
+        "df64_core",
+        "df64_transcendentals",
+        "elementwise_add_df64",
+        "elementwise_add_f64",
+        "elementwise_add_optimized",
+        "elementwise_add_wg128",
+        "elementwise_add_wg64",
+        "elementwise_div_f64",
+        "elementwise_fma",
+        "elementwise_fma_df64",
+        "elementwise_mul_df64",
+        "elementwise_mul_f64",
+        "elementwise_mul_optimized",
+        "elementwise_mul_wg128",
+        "elementwise_mul_wg64",
+        "elementwise_sub_df64",
+        "elementwise_sub_f64",
+        "erf_f64",
+        "erfc_f64",
+        "exp_f64",
+        "expand_f64",
+        "floor_f64",
+        "fma_f64",
+        "fma_wg128",
+        "fma_wg64",
+        "frac_f64",
+        "gqa_matmul_f64",
+        "hill_f64",
+        "index_add_f64",
+        "laguerre_generalized_f64",
+        "lcg_f64",
+        "lgamma_f64",
+        "log_f64",
+        "logsumexp",
+        "logsumexp_f64",
+        "math_f64",
+        "math_f64_fossils",
+        "math_f64_special",
+        "matmul_cpu_tiled_f64",
+        "matmul_f64",
+        "matmul_fp64",
+        "matmul_gpu_evolved_f64",
+        "matmul_tiled_f64",
+        "matrix_power_f64",
+        "max_dim_f64",
+        "max_f64",
+        "max_reduce_f64",
+        "max_simple_f64",
+        "message_passing_f64",
+        "min_dim_f64",
+        "min_f64",
+        "min_reduce_f64",
+        "min_simple_f64",
+        "multi_margin_loss_f64",
+        "multilabel_margin_loss_f64",
+        "neg_f64",
+        "pairwise_distance_f64",
+        "pairwise_hamming_f64",
+        "pairwise_jaccard_f64",
+        "pairwise_l2_f64",
+        "pow_f64",
+        "pow_simple_f64",
+        "random_erasing_f64",
+        "reciprocal_f64",
+        "rk45_f64",
+        "round_f64",
+        "rsqrt_f64",
+        "sign_f64",
+        "sin_f64",
+        "sinh_f64",
+        "sinkhorn_distance_f64",
+        "slice_assign_f64",
+        "spatial_payoff_f64",
+        "sqrt_f64",
+        "su3",
+        "su3_df64",
+        "su3_extended_f64",
+        "tan_f64",
+        "trapz_f64",
+        "trunc_f64",
+        "vectoradd_f64"
+      ],
+      "lab": "barracuda-math",
+      "present": true
+    },
+    "ml": {
+      "n": 8,
+      "ops": [
+        "batch_fitness_eval",
+        "batch_fitness_eval_f64",
+        "esn_readout",
+        "esn_readout_f64",
+        "esn_reservoir_update_f64",
+        "hmm_forward_log",
+        "hmm_forward_log_f64",
+        "rf_batch_inference"
+      ],
+      "lab": "barracuda-ml",
+      "present": true
+    },
+    "norm": {
+      "n": 28,
+      "ops": [
+        "adaptive_instance_norm_f64",
+        "batch_norm2d_f64",
+        "batch_norm_f64",
+        "batchnorm_f64",
+        "filter_response_norm_f64",
+        "graph_batch_norm_f64",
+        "graph_norm_f64",
+        "group_norm_f64",
+        "groupnorm_f64",
+        "instance_norm_f64",
+        "instancenorm_f64",
+        "layer_norm_df64",
+        "layer_norm_f64",
+        "layernorm_f64",
+        "layernorm_fused_f64",
+        "layernorm_fused_v2_f64",
+        "layernorm_meanvar_f64",
+        "layernorm_normalize_f64",
+        "layernorm_opt_f64",
+        "layernorm_optimized",
+        "layernorm_stats_f64",
+        "local_response_norm_f64",
+        "normalize_f64",
+        "renorm_f64",
+        "rmsnorm_f64",
+        "spectral_norm_1d_f64",
+        "spectral_norm_f64",
+        "weight_norm_f64"
+      ],
+      "lab": "barracuda-norm",
+      "present": true
+    },
+    "optimizer": {
+      "n": 18,
+      "ops": [
+        "adabound_f64",
+        "adadelta_f64",
+        "adafactor_f64",
+        "adagrad_f64",
+        "adam_f64",
+        "adamw_f64",
+        "batch_gradient_f64",
+        "batched_bisection_f64",
+        "bfgs_update_f64",
+        "cyclical_lr_f64",
+        "lamb_f64",
+        "lbfgs_two_loop_f64",
+        "nadam_f64",
+        "radam_f64",
+        "rmsprop_f64",
+        "sgd_f64",
+        "sgdw_f64",
+        "simplex_ops_f64"
+      ],
+      "lab": "barracuda-optimizer",
+      "present": true
+    },
+    "pooling": {
+      "n": 17,
+      "ops": [
+        "adaptive_avg_pool1d_f64",
+        "adaptive_avgpool2d_f64",
+        "adaptive_max_pool1d_f64",
+        "adaptive_maxpool2d_f64",
+        "avg_pool1d_f64",
+        "avgpool2d_f64",
+        "avgpool3d_f64",
+        "fractional_max_pool2d_f64",
+        "global_avgpool_f64",
+        "global_maxpool_f64",
+        "global_pooling_f64",
+        "lp_pool2d_f64",
+        "max_pool1d_f64",
+        "maxpool2d_f64",
+        "maxpool3d_f64",
+        "roi_align_f64",
+        "roi_pool_f64"
+      ],
+      "lab": "barracuda-pooling",
+      "present": true
+    },
+    "quantized": {
+      "n": 4,
+      "ops": [
+        "dequant_q4_f64",
+        "dequant_q8_f64",
+        "gemv_q4_f64",
+        "gemv_q8_f64"
+      ],
+      "lab": "barracuda-quantized",
+      "present": true
+    },
+    "reduce": {
+      "n": 38,
+      "ops": [
+        "cumprod",
+        "cumprod_f64",
+        "cumsum",
+        "cumsum_f64",
+        "fused_map_reduce_df64",
+        "fused_map_reduce_f64",
+        "logsumexp_reduce_f32",
+        "logsumexp_reduce_f64",
+        "max_abs_diff_f64",
+        "mean_dim_f64",
+        "mean_reduce",
+        "mean_reduce_df64",
+        "mean_reduce_f64",
+        "mean_variance_df64",
+        "mean_variance_f64",
+        "norm_dim_f64",
+        "norm_reduce",
+        "norm_reduce_df64",
+        "norm_reduce_f64",
+        "prod_dim_f64",
+        "prod_reduce",
+        "prod_reduce_df64",
+        "prod_reduce_f64",
+        "std_dim_f64",
+        "std_reduce",
+        "std_reduce_f64",
+        "sum_dim_f64",
+        "sum_reduce",
+        "sum_reduce_df64",
+        "sum_reduce_f64",
+        "sum_reduce_scalar_f64",
+        "sum_reduce_subgroup_f64",
+        "variance_dim_f64",
+        "variance_reduce",
+        "variance_reduce_df64",
+        "variance_reduce_f64",
+        "weighted_dot_df64",
+        "weighted_dot_f64"
+      ],
+      "lab": "barracuda-reduce",
+      "present": true
+    },
+    "tensor": {
+      "n": 43,
+      "ops": [
+        "broadcast_f64",
+        "channel_shuffle_f64",
+        "chunk_f64",
+        "circular_pad2d_f64",
+        "circular_pad_f64",
+        "concat_f64",
+        "flatten_f64",
+        "flip_f64",
+        "fold_f64",
+        "gather_f64",
+        "gather_nd_f64",
+        "head_concat_f64",
+        "head_split_f64",
+        "index_select_f64",
+        "masked_fill_f64",
+        "masked_select_f64",
+        "mha_output_f64",
+        "movedim_f64",
+        "narrow_f64",
+        "pad_f64",
+        "permute_f64",
+        "put_f64",
+        "reflection_pad_f64",
+        "repeat_f64",
+        "repeat_interleave_f64",
+        "replication_pad_f64",
+        "reshape_f64",
+        "roll_f64",
+        "scatter_f64",
+        "scatter_nd_f64",
+        "slice_f64",
+        "split_f64",
+        "squeeze_f64",
+        "stack_f64",
+        "take_f64",
+        "tensor_split_f64",
+        "tile_f64",
+        "transpose_f64",
+        "unfold_f64",
+        "unsqueeze_f64",
+        "view_f64",
+        "where_op_f64",
+        "where_select_f64"
+      ],
+      "lab": "barracuda-tensor",
+      "present": true
+    }
+  },
+  "surfaces": [
+    {
+      "id": "ollama_transformer",
+      "label": "Ollama / decoder transformers (coding \u00b7 chat \u00b7 MoE)",
+      "covered": [
+        {
+          "id": "attention",
+          "n": 19
+        },
+        {
+          "id": "tensor",
+          "n": 43
+        },
+        {
+          "id": "linalg",
+          "n": 32
+        },
+        {
+          "id": "math",
+          "n": 107
+        },
+        {
+          "id": "norm",
+          "n": 28
+        },
+        {
+          "id": "activation",
+          "n": 40
+        },
+        {
+          "id": "reduce",
+          "n": 38
+        },
+        {
+          "id": "optimizer",
+          "n": 18
+        },
+        {
+          "id": "loss",
+          "n": 34
+        },
+        {
+          "id": "dropout",
+          "n": 2
+        },
+        {
+          "id": "quantized",
+          "n": 4
+        }
+      ],
+      "thin": [
+        {
+          "id": "dropout",
+          "n": 2
+        },
+        {
+          "id": "quantized",
+          "n": 4
+        }
+      ],
+      "missing": [],
+      "coverage_pct": 100.0
+    },
+    {
+      "id": "vision_vlm",
+      "label": "Vision / VLM (qwen3-vl \u00b7 minicpm-v \u00b7 ocr)",
+      "covered": [
+        {
+          "id": "conv",
+          "n": 11
+        },
+        {
+          "id": "attention",
+          "n": 19
+        },
+        {
+          "id": "tensor",
+          "n": 43
+        },
+        {
+          "id": "norm",
+          "n": 28
+        },
+        {
+          "id": "activation",
+          "n": 40
+        },
+        {
+          "id": "pooling",
+          "n": 17
+        },
+        {
+          "id": "linalg",
+          "n": 32
+        },
+        {
+          "id": "math",
+          "n": 107
+        }
+      ],
+      "thin": [],
+      "missing": [],
+      "coverage_pct": 100.0
+    },
+    {
+      "id": "diffusion_unet_dit",
+      "label": "Diffusion / UNet / DiT (SDXL \u00b7 Flux \u00b7 Comfy on N:)",
+      "covered": [
+        {
+          "id": "conv",
+          "n": 11
+        },
+        {
+          "id": "attention",
+          "n": 19
+        },
+        {
+          "id": "tensor",
+          "n": 43
+        },
+        {
+          "id": "norm",
+          "n": 28
+        },
+        {
+          "id": "activation",
+          "n": 40
+        },
+        {
+          "id": "linalg",
+          "n": 32
+        },
+        {
+          "id": "math",
+          "n": 107
+        },
+        {
+          "id": "reduce",
+          "n": 38
+        },
+        {
+          "id": "pooling",
+          "n": 17
+        }
+      ],
+      "thin": [],
+      "missing": [],
+      "coverage_pct": 100.0
+    },
+    {
+      "id": "embed_gguf",
+      "label": "Embedding + GGUF extras (nomic \u00b7 mxbai \u00b7 gemma-gguf)",
+      "covered": [
+        {
+          "id": "tensor",
+          "n": 43
+        },
+        {
+          "id": "linalg",
+          "n": 32
+        },
+        {
+          "id": "math",
+          "n": 107
+        },
+        {
+          "id": "norm",
+          "n": 28
+        },
+        {
+          "id": "reduce",
+          "n": 38
+        },
+        {
+          "id": "quantized",
+          "n": 4
+        }
+      ],
+      "thin": [
+        {
+          "id": "quantized",
+          "n": 4
+        }
+      ],
+      "missing": [],
+      "coverage_pct": 100.0
+    }
+  ],
+  "models": [
+    {
+      "tag": "qwen3.8:27b",
+      "role": "agent-king",
+      "approx_gb": 18,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "laguna-xs-2.1",
+      "role": "long-session",
+      "approx_gb": 20,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "devstral-small-2",
+      "role": "multi-file",
+      "approx_gb": 15,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "qwen3.6:35b",
+      "role": "speed-moe",
+      "approx_gb": 24,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "gpt-oss:20b",
+      "role": "lighter-agent",
+      "approx_gb": 14,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "ornith-1.5:35b",
+      "role": "fast-moe",
+      "approx_gb": 23,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "qwen3-coder",
+      "role": "moe-coder",
+      "approx_gb": 19,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "qwen2.5-coder:14b",
+      "role": "mid",
+      "approx_gb": 9,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "qwen2.5-coder:32b",
+      "role": "heavy",
+      "approx_gb": 20,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "codestral:22b",
+      "role": "fim",
+      "approx_gb": 13,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "flint:40b",
+      "role": "dense-alt",
+      "approx_gb": 24,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "deepseek-coder-v2:16b",
+      "role": "parity",
+      "approx_gb": 9,
+      "surface": "ollama_transformer",
+      "wave": "1_ollama_coding"
+    },
+    {
+      "tag": "qwen3-vl:8b",
+      "role": "vision-general",
+      "approx_gb": 6,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "qwen3-vl:4b",
+      "role": "vision-fast",
+      "approx_gb": 3,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "minicpm-v",
+      "role": "vision-compact",
+      "approx_gb": 6,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "glm-ocr",
+      "role": "ocr",
+      "approx_gb": 2,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "qwen3:14b",
+      "role": "chat",
+      "approx_gb": 9,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "gemma3:12b",
+      "role": "chat-alt",
+      "approx_gb": 8,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "phi4",
+      "role": "reason-small",
+      "approx_gb": 9,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "llama3.2:3b",
+      "role": "fast-chat",
+      "approx_gb": 2,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "nomic-embed-text",
+      "role": "embed",
+      "approx_gb": 0.3,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "mxbai-embed-large",
+      "role": "embed-hq",
+      "approx_gb": 0.7,
+      "surface": "vision_vlm",
+      "wave": "2_ollama_vision_chat_embed"
+    },
+    {
+      "tag": "sd_xl_base_1.0.safetensors",
+      "role": "SDXL base",
+      "approx_gb": 7,
+      "surface": "diffusion_unet_dit",
+      "wave": "3_diffusion_hf_comfy_forge"
+    },
+    {
+      "tag": "sd_xl_refiner_1.0.safetensors",
+      "role": "SDXL refiner",
+      "approx_gb": 6,
+      "surface": "diffusion_unet_dit",
+      "wave": "3_diffusion_hf_comfy_forge"
+    },
+    {
+      "tag": "v1-5-pruned-emaonly.safetensors",
+      "role": "SD1.5 ecosystem",
+      "approx_gb": 4,
+      "surface": "diffusion_unet_dit",
+      "wave": "3_diffusion_hf_comfy_forge"
+    },
+    {
+      "tag": "flux1-schnell.safetensors",
+      "role": "Flux schnell Apache",
+      "approx_gb": 24,
+      "surface": "diffusion_unet_dit",
+      "wave": "3_diffusion_hf_comfy_forge"
+    },
+    {
+      "tag": "ae.safetensors",
+      "role": "Flux VAE",
+      "approx_gb": 0.3,
+      "surface": "diffusion_unet_dit",
+      "wave": "3_diffusion_hf_comfy_forge"
+    },
+    {
+      "tag": "clip_l.safetensors",
+      "role": "Flux CLIP",
+      "approx_gb": 0.3,
+      "surface": "diffusion_unet_dit",
+      "wave": "3_diffusion_hf_comfy_forge"
+    },
+    {
+      "tag": "t5xxl_fp8_e4m3fn.safetensors",
+      "role": "Flux T5 fp8",
+      "approx_gb": 5,
+      "surface": "diffusion_unet_dit",
+      "wave": "3_diffusion_hf_comfy_forge"
+    },
+    {
+      "tag": "gemma-4-E4B-it-Q8_0.gguf",
+      "role": "4_already_on_N_hf_hub",
+      "approx_gb": 7.5,
+      "surface": "embed_gguf",
+      "wave": "4_already_on_N_hf_hub"
+    },
+    {
+      "tag": "gemma-4-E2B-it-Q8_0.gguf",
+      "role": "4_already_on_N_hf_hub",
+      "approx_gb": 4.6,
+      "surface": "embed_gguf",
+      "wave": "4_already_on_N_hf_hub"
+    },
+    {
+      "tag": "LFM3-Omni-2B-Q8_0.gguf",
+      "role": "4_already_on_N_hf_hub",
+      "approx_gb": 1.7,
+      "surface": "embed_gguf",
+      "wave": "4_already_on_N_hf_hub"
+    }
+  ],
+  "remake_targets": [
+    {
+      "id": "moe_router",
+      "say": "MoE expert routing + gather/scatter for qwen MoE tags",
+      "needs": [
+        "tensor",
+        "reduce",
+        "linalg"
+      ],
+      "status": "partial-ready"
+    },
+    {
+      "id": "kv_cache",
+      "say": "KV-cache write/read + rotary apply for long-session decode",
+      "needs": [
+        "attention",
+        "tensor"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "dit_blocks",
+      "say": "DiT / Flux block stack as named WGSL (not only generic attention+conv)",
+      "needs": [
+        "attention",
+        "conv",
+        "norm",
+        "activation"
+      ],
+      "status": "partial-ready"
+    },
+    {
+      "id": "gguf_dequant",
+      "say": "GGUF Q4/Q8 dequant \u2192 DF64/f32 compute path",
+      "needs": [
+        "quantized",
+        "tensor"
+      ],
+      "status": "thin"
+    },
+    {
+      "id": "sdpa_parity",
+      "say": "Dogfood flash/GQA/SDPA nest shaders against NagaExecutor CPU parity",
+      "needs": [
+        "attention"
+      ],
+      "status": "dogfood"
+    }
+  ],
+  "mesh": {
+    "live": "https://hud.primals.eco/barracuda#tensors-as-shaders",
+    "api": "/api/barracuda/tensors",
+    "stamp": "/data/gut/barracuda-tensors-as-shaders.json",
+    "crown": "https://protokarya.github.io/sporePrint/primals/barracuda/",
+    "dogfood": "https://hud.primals.eco/api/barracuda/dogfood"
+  }
+}

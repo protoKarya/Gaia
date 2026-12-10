@@ -18,12 +18,17 @@
   }
 
   function postRun(payload) {
+    payload = payload || {};
+    var lab = String(payload.lab || '').trim();
+    if (!lab || lab === 'unknown') return false;
+    // Meta shells own their own stamping — avoid unknown/ui-click flood
+    if (lab === 'experiments' && payload.kind === 'ui-click') return false;
     var body = JSON.stringify(Object.assign({
       id: uid(),
       source: 'browser',
       interaction: 'human',
       gate_hint: location.hostname
-    }, payload || {}));
+    }, payload));
     var ok = false;
     ENDPOINTS.forEach(function (url) {
       try {
@@ -63,7 +68,9 @@
       '/chipmunk-song-live': 'chipmunk-song-live',
       '/corpus': 'corpus', '/luna': 'luna', '/wiki': 'wiki',
       '/primals': 'primals', '/experiments': 'experiments',
-      '/footprint': 'footprint'
+      '/footprint': 'footprint', '/gps': 'tideglass', '/tideglass': 'tideglass',
+      '/enzyme': 'pnp-enzyme', '/pnp': 'pnp-enzyme', '/p-np': 'pnp-enzyme',
+      '/enzyme-thesis': 'pnp-enzyme', '/barracuda': 'barracuda-zenodo'
     };
     if (map[p]) return map[p];
     for (var k in map) {
@@ -72,6 +79,7 @@
     if (location.hostname.indexOf('hypothesis') >= 0) return 'hypothesis';
     if (location.hostname.indexOf('cogen') >= 0) return 'cogen';
     if (location.hostname.indexOf('footprint') >= 0) return 'footprint';
+    if (location.hostname.indexOf('tideglass') >= 0) return 'tideglass';
     if (location.hostname.indexOf('nestgate') >= 0 && p.indexOf('play') >= 0) return 'play';
     var h = document.querySelector('h1');
     if (h && /Anderson/i.test(h.textContent || '')) return 'anderson-lab';
@@ -182,7 +190,22 @@
 
   function boot() {
     var lab = detectLab();
+    // petals that stamp their own runs — skip bridge page-open/ui-click spam
     if (lab === 'anderson-lab') hookAnderson();
+    else if (
+      lab === 'tideglass' ||
+      lab === 'experiments' ||
+      lab === 'tideglass-redox' ||
+      lab === 'tideglass-gis' ||
+      lab === 'tideglass-live' ||
+      /^tideglass-/.test(lab) ||
+      lab === 'barracuda-zenodo' ||
+      /^barracuda-/.test(lab) ||
+      lab === 'pnp-enzyme' ||
+      /^pnp-enzyme/.test(lab) ||
+      /^pnp-gen-/.test(lab) ||
+      /^pnp-verify-/.test(lab)
+    ) return;
     else if (lab) hookGeneric(lab);
   }
 

@@ -22,14 +22,16 @@ Two **PIDs same StartTime** = one window (main+helper). Dual **popups** = winget
 - **Zero** `gaia-globe-core` / `gaia-orrery` / legacy chassis
 - No `window.G` / `GAIA_ORRERY` rival ownership
 
-### FAIL — HUD / WAN / eastGate still pre-jelly
+### CLOSED — HUD / WAN / eastGate chassis (re-proved 2026-12-09 evening)
 
 | Host | `gaia-orrery.js` | `gaia-globe-core.js` | Notes |
 |---|---|---|---|
 | nest `N:\Gaia\static\js` | **1830 stub** | **1650 thin** | + legacy 271481 opt-in |
 | biomegate `/opt/Gaia/static/js` | **1830** | **1650** | disk correct |
-| eastGate `:8443` | **14046 fat** | **19787 old WAVE18** | no `.legacy.js` |
-| hud.primals.eco | **14046 fat** | **HTML fallback 7462** | many `/static/js/*` return SPA HTML |
+| eastGate `:8443` | **1830** | **1650** | jelly synced |
+| hud.primals.eco | **1830** | **1650** | legacy 271481 opt-in only |
+
+See `FOOTPRINT_JELLY_REDOX_CLOUD_REVIEW_2026-12-09.md` P0 PASS (browser tip + CDP).
 
 ### Root cause of blank `/senses` (Kevin screenshot)
 

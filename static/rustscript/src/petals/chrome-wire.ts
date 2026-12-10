@@ -118,6 +118,17 @@ function strandOf(a: HTMLAnchorElement): string | null {
   return null;
 }
 
+function ensureAspectStabilize(): void {
+  if (typeof window === "undefined") return;
+  if (window.GaiaAspectStabilize) return;
+  if (document.querySelector('script[src*="aspect-stabilize.js"]')) return;
+  const s = document.createElement("script");
+  s.src = "/static/js/redox/emitted/aspect-stabilize.js?v=1";
+  s.async = false;
+  s.dataset.aspectStabilize = "1";
+  (document.head || document.documentElement).appendChild(s);
+}
+
 function stampRoot(): void {
   const root = document.documentElement;
   root.dataset.organism = ORGANISM;
@@ -131,6 +142,7 @@ function stampRoot(): void {
     document.body.dataset.mesh = "wan";
     document.body.dataset.headTotality = HEAD_TOTALITY;
   }
+  ensureAspectStabilize();
 }
 
 function rewriteAlias(href: string): string {
@@ -246,7 +258,8 @@ const api = {
   headTotality: HEAD_TOTALITY,
   mouths: ["primals.eco", "primal.eco", "nestgate.io"] as const,
   legacyGlobal: "GaiaChromeWire",
-  v: 5,
+  v: 6,
+  aspect: "L:9:16|Gaia:1:1|R:16:9",
 };
 
 register("chrome-wire", api);

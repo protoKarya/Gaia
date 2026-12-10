@@ -117,6 +117,13 @@
     lastHookSeq: 0,
     keepTerraOpen: false,
     twinOpen: false,
+    /** Human face: mobile L + desktop R = partial hemifields; 3rd eye = optic chiasm at nose tip. */
+    faceMirror: false,
+    /** HUD law: L 9:16 mobile · R 16:9 desk · Gaia square 9:9≡16:16 · 90° L↔R chiasm. */
+    aspect: "16:9",
+    aspectMode: "landscape",
+    aspectShiftDeg: 0,
+    aspectSeat: "R",
     pairModalOpen: false,
     pairRoute: "pi-self",
     // routes are limbs; identity is shared organism
@@ -135,6 +142,108 @@
     }
   };
   state.device = detectDeviceLabel(state.eye);
+  state.faceMirror = params.get("face") === "1" || params.get("twin") === "1" || !isSubframe && state.eye === "right";
+    function applyAspectDom() {
+    try {
+      let root = D.documentElement;
+      if (root) {
+        root.dataset.hudAspect = state.aspectMode;
+        root.dataset.aspect = state.aspect;
+        root.dataset.aspectShift = String(state.aspectShiftDeg);
+        root.dataset.aspectSeat = state.aspectSeat || "";
+        root.style.setProperty("--hud-aspect", state.aspect);
+        root.style.setProperty("--hud-aspect-shift", state.aspectShiftDeg + "deg");
+        root.style.setProperty("--hud-gaia-square", "1/1");
+      }
+      if (D.body) {
+        D.body.dataset.hudAspect = state.aspectMode;
+        D.body.dataset.aspect = state.aspect;
+        D.body.dataset.aspectSeat = state.aspectSeat || "";
+      }
+    } catch (e) {
+    }
+  }
+  function paintAspectTriad() {
+    let dock = D.getElementById("hud-aspect-triad");
+    if (!dock) return;
+    dock.querySelectorAll("[data-seat]").forEach((btn) => {
+      btn.classList.toggle("on", btn.getAttribute("data-seat") === state.aspectSeat);
+    });
+  }
+  function ensureAspectTriad() {
+    if (isSubframe) return;
+    let dock = D.getElementById("hud-aspect-triad");
+    if (!dock) {
+      dock = D.createElement("div");
+      dock.id = "hud-aspect-triad";
+      dock.setAttribute("role", "group");
+      dock.setAttribute("aria-label", "L mobile 9:16 · Gaia square · R desk 16:9");
+      dock.innerHTML =
+        '<button type="button" class="hat-pane hat-L" data-seat="L" title="L · mobile 9:16">L<br><em>9:16</em></button>' +
+        '<button type="button" class="hat-pane hat-G" data-seat="Gaia" title="Gaia · square 9:9 ≡ 16:16">Gaia<br><em>9:9 · 16:16</em></button>' +
+        '<button type="button" class="hat-pane hat-R" data-seat="R" title="R · desk 16:9">R<br><em>16:9</em></button>';
+      let host = D.getElementById("optic-chiasm") || D.getElementById("hud-stage") || D.body;
+      if (host && host.parentNode) host.parentNode.insertBefore(dock, host.nextSibling);
+      else D.body.appendChild(dock);
+      dock.querySelectorAll("[data-seat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          let seat = btn.getAttribute("data-seat") || "Gaia";
+          let map = { L: "9:16", R: "16:9", Gaia: "1:1" };
+          let u = new URL(W.location.href);
+          u.searchParams.set("aspect", map[seat] || "1:1");
+          if (seat === "L") u.searchParams.set("eye", "left");
+          else if (seat === "R") u.searchParams.set("eye", "right");
+          else u.searchParams.delete("eye");
+          W.history.replaceState(null, "", u.toString());
+          params = new URLSearchParams(u.search);
+          detectAspectChiasm();
+          paintAspectTriad();
+        });
+      });
+    }
+    paintAspectTriad();
+  }
+  function detectAspectChiasm() {
+    let w = W.innerWidth || 1024;
+    let h = W.innerHeight || 768;
+    let portrait = h > w;
+    let q = (params.get("aspect") || "").trim().toLowerCase();
+    if (q === "16:9" || q === "r" || q === "desk" || q === "desktop") portrait = false;
+    else if (q === "9:16" || q === "l" || q === "mobile" || q === "phone") portrait = true;
+    else if (q === "1:1" || q === "9:9" || q === "16:16" || q === "gaia" || q === "square") {
+      state.aspectMode = "square";
+      state.aspect = "1:1";
+      state.aspectShiftDeg = 0;
+      state.aspectSeat = "Gaia";
+      applyAspectDom();
+      ensureAspectTriad();
+      return state;
+    }
+    state.aspectMode = portrait ? "portrait" : "landscape";
+    state.aspect = portrait ? "9:16" : "16:9";
+    state.aspectShiftDeg = portrait ? 90 : 0;
+    state.aspectSeat = portrait ? "L" : "R";
+    applyAspectDom();
+    ensureAspectTriad();
+    return state;
+  }
+  detectAspectChiasm();
+  W.addEventListener("resize", function() {
+    detectAspectChiasm();
+    try {
+      if (state.faceMirror && typeof applyFaceMirror === "function") applyFaceMirror();
+    } catch (e) {
+    }
+  });
+  W.addEventListener("orientationchange", function() {
+    setTimeout(function() {
+      detectAspectChiasm();
+      try {
+        if (state.faceMirror && typeof applyFaceMirror === "function") applyFaceMirror();
+      } catch (e) {
+      }
+    }, 120);
+  });
   var QR_V_SPEC = [
     null,
     { size: 21, total: 26, data: 19, ecPerBlock: 7, blocks: 1, align: [] },
@@ -585,6 +694,80 @@
       "  font: 700 10px ui-monospace, monospace; color: #d2a8ff;",
       "}",
       "#sc-left-twin iframe { flex: 1; width: 100%; border: 0; background: #05070b; }",
+      /* FACE MIRROR — L/R partial hemifields · nose tip = optic chiasm */
+      'html[data-face-mirror="1"] { --sc-hemi: 42%; --sc-nose-x: 50%; --sc-gaze-l: 0.35; --sc-gaze-r: 0.65; --sc-disp: 0.3; }',
+      'html[data-face-mirror="1"] body { perspective: 1400px; }',
+      'html[data-face-mirror="1"] #sc-left-twin.open {',
+      "  left: max(8px, 2vw); bottom: 64px; width: min(36vw, 380px); height: min(62vh, 560px);",
+      "  border-radius: 28px 18px 22px 28px; border-color: rgba(163,113,247,.85);",
+      "  box-shadow: -8px 12px 40px rgba(88,40,160,.35), 0 0 0 1px rgba(250,204,21,.15);",
+      "  transform: perspective(900px) rotateY(8deg) rotateZ(-1.2deg); transform-origin: right center;",
+      "}",
+      'html[data-face-mirror="1"] #sc-left-twin iframe {',
+      "  clip-path: inset(0 var(--sc-hemi) 0 0);",
+      "  filter: saturate(1.05) contrast(1.04);",
+      "  transform: translateX(calc((0.5 - var(--sc-gaze-l)) * -18px));",
+      "}",
+      'html[data-face-mirror="1"][data-eye-hemi="right"] #hud-one,',
+      'html[data-face-mirror="1"][data-eye-hemi="right"] #hud-stage,',
+      'html[data-face-mirror="1"][data-eye-hemi="right"] #hud-trefoil-sovereign {',
+      "  transform: perspective(1400px) rotateY(-5deg); transform-origin: left center;",
+      "  clip-path: inset(0 0 0 calc(var(--sc-hemi) - 18%));",
+      "}",
+      'html[data-face-mirror="1"][data-eye-hemi="left"] body {',
+      "  clip-path: inset(0 calc(var(--sc-hemi) - 12%) 0 0);",
+      "}",
+      'html[data-face-mirror="1"] #optic-chiasm.stereo-chiasm-bar {',
+      "  position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: min(720px, 92vw);",
+      "  border-radius: 999px; border: 1.5px solid rgba(250,204,21,.55);",
+      "  box-shadow: 0 0 24px rgba(250,204,21,.22), 0 8px 28px rgba(0,0,0,.55);",
+      "  background: linear-gradient(90deg, rgba(88,40,160,.35), rgba(20,16,8,.92) 38%, rgba(20,16,8,.92) 62%, rgba(30,80,160,.35));",
+      "}",
+      'html[data-face-mirror="1"] #optic-chiasm.stereo-chiasm-bar::before {',
+      '  content: ""; position: absolute; left: 18%; right: 18%; top: 50%; height: 2px;',
+      "  background: linear-gradient(90deg, transparent, #a371f7 20%, #facc15 50%, #58a6ff 80%, transparent);",
+      "  transform: translateY(-50%) rotate(-7deg); opacity: .85; pointer-events: none;",
+      "}",
+      'html[data-face-mirror="1"] #optic-chiasm.stereo-chiasm-bar::after {',
+      '  content: ""; position: absolute; left: 18%; right: 18%; top: 50%; height: 2px;',
+      "  background: linear-gradient(90deg, transparent, #58a6ff 20%, #facc15 50%, #a371f7 80%, transparent);",
+      "  transform: translateY(-50%) rotate(7deg); opacity: .85; pointer-events: none;",
+      "}",
+      'html[data-face-mirror="1"] #sc-focus-btn {',
+      "  z-index: 2; border-color: #facc15; box-shadow: 0 0 16px rgba(250,204,21,.45);",
+      "}",
+      'html[data-face-mirror="1"] #chiasm-focus-reticle {',
+      "  left: calc(var(--sc-nose-x) * 1%); top: 48%;",
+      "}",
+      'html[data-face-mirror="1"] .sc-btn.face-on { border-color: #facc15; color: #fde68a; background: rgba(250,204,21,.12); }',
+      /* 90° ASPECT CHIASM — L 9:16 · R 16:9 · Gaia square 9:9≡16:16 */
+      'html[data-hud-aspect="landscape"] { --hud-frame: 16/9; --hud-aspect-label: "16:9"; }',
+      'html[data-hud-aspect="portrait"] { --hud-frame: 9/16; --hud-aspect-label: "9:16"; }',
+      'html[data-hud-aspect="square"] { --hud-frame: 1/1; --hud-aspect-label: "1:1"; }',
+      "#hud-aspect-triad{display:flex;gap:6px;justify-content:center;align-items:stretch;padding:6px 8px;position:sticky;top:0;z-index:998;background:rgba(8,10,14,.92);border-bottom:1px solid #243040}",
+      '#hud-aspect-triad .hat-pane{flex:1;min-height:52px;border:1px solid #334155;border-radius:10px;background:#0a0c0f;color:#9a958d;font:600 11px/1.2 ui-monospace,monospace;cursor:pointer;padding:8px 6px}',
+      "#hud-aspect-triad .hat-pane em{display:block;font-style:normal;font-weight:500;color:#64748b;margin-top:4px;font-size:10px}",
+      "#hud-aspect-triad .hat-L{aspect-ratio:9/16;max-width:72px}",
+      "#hud-aspect-triad .hat-R{aspect-ratio:16/9;max-width:120px}",
+      "#hud-aspect-triad .hat-G{aspect-ratio:1/1;max-width:72px;border-color:#fde04755;color:#fde68a}",
+      "#hud-aspect-triad .hat-pane.on{border-color:#7ea6dc;color:#e0dcd6;box-shadow:0 0 0 1px #7ea6dc inset}",
+      "#hud-aspect-triad .hat-G.on{border-color:#fde047;box-shadow:0 0 0 1px #fde047 inset}",
+      "@media (min-width:900px){#hud-aspect-triad{justify-content:flex-end}#hud-aspect-triad .hat-pane{flex:0 0 auto}}",
+      'html[data-aspect-shift="90"] #hud-stage,',
+      'html[data-aspect-shift="90"] #hud-trefoil-sovereign,',
+      'html[data-aspect-shift="90"] #hud-one {',
+      "  --sc-aspect-rot: 0deg;",
+      /* content stays upright; the *frame* is the 90° law */
+      "}",
+      'html[data-hud-aspect="portrait"] #optic-chiasm.stereo-chiasm-bar::after {',
+      '  content: " \xB7 9:16 \xB7 90\xB0";',
+      "}",
+      "@media (orientation: portrait) {",
+      '  html:not([data-aspect="16:9"]) { --hud-aspect-shift: 90deg; }',
+      "}",
+      "@media (orientation: landscape) {",
+      '  html:not([data-aspect="9:16"]) { --hud-aspect-shift: 0deg; }',
+      "}",
       /* Mobile Left-Eye Banner when viewing on phone */
       "#sc-mobile-lens-bar {",
       "  position: sticky; top: 0; z-index: 999; display: flex; align-items: center; justify-content: space-between;",
@@ -594,6 +777,7 @@
       "@media (max-width: 820px) {",
       "  #optic-chiasm.stereo-chiasm-bar { gap: 4px !important; padding: 4px 8px !important; font-size: 9.5px !important; }",
       "  .sc-hide-sm { display: none !important; }",
+      '  html[data-face-mirror="1"] #sc-left-twin.open { width: min(92vw, 360px); transform: none; }',
       "}"
     ].join("\n");
     D.head.appendChild(st);
@@ -679,6 +863,49 @@
     updateChiasmUI();
     updateTriangulationOverlay();
     updateFocalReticle();
+    applyFaceMirror();
+  }
+  function applyFaceMirror() {
+    let root = D.documentElement;
+    if (!root) return;
+    let on = !!state.faceMirror;
+    root.dataset.faceMirror = on ? "1" : "0";
+    root.dataset.eyeHemi = state.eye === "left" ? "left" : "right";
+    if (D.body) D.body.dataset.faceMirror = on ? "1" : "0";
+    let lx = state.leftPeer && state.leftPeer.gx != null ? state.leftPeer.gx : state.eye === "left" ? state.gx : 0.35;
+    let rx = state.rightPeer && state.rightPeer.gx != null ? state.rightPeer.gx : state.eye === "right" ? state.gx : 0.65;
+    if (on && state.eye === "right" && state.leftPeer) {
+      rx = Math.max(0.05, Math.min(0.95, rx * 0.72 + (1 - lx) * 0.28));
+    }
+    if (on && state.eye === "left" && state.rightPeer) {
+      lx = Math.max(0.05, Math.min(0.95, lx * 0.72 + (1 - rx) * 0.28));
+    }
+    root.style.setProperty("--sc-gaze-l", String(+lx.toFixed(3)));
+    root.style.setProperty("--sc-gaze-r", String(+rx.toFixed(3)));
+    root.style.setProperty("--sc-disp", String(state.disparity));
+    root.style.setProperty("--sc-nose-x", String(+(state.focus.x * 100).toFixed(1)));
+    let hemi = state.trinocular ? Math.max(28, 48 - state.vergence * 0.12) : 42;
+    root.style.setProperty("--sc-hemi", hemi.toFixed(1) + "%");
+    let fbtn = D.getElementById("sc-face-btn");
+    if (fbtn) fbtn.classList.toggle("face-on", on);
+    let ftxt = D.getElementById("sc-face-txt");
+    if (ftxt) ftxt.textContent = on ? "FACE \xB7 L\u27F7R chiasm" : "FACE mirror";
+    if (on && !isSubframe && state.eye === "right" && !state.twinOpen && !state._faceOpening) {
+      state._faceOpening = true;
+      try {
+        toggleLeftTwin(true);
+      } catch (e) {
+      }
+      state._faceOpening = false;
+    }
+  }
+  function toggleFaceMirror(force) {
+    state.faceMirror = force !== void 0 ? !!force : !state.faceMirror;
+    if (!state.faceMirror && state.twinOpen && params.get("twin") !== "1") {
+    }
+    applyFaceMirror();
+    applyStereoState();
+    pulseLocal();
   }
   var localPeerCache = { left: null, right: null };
   function recomputeFromLocalAndServer(srv) {
@@ -753,12 +980,13 @@
     if (W.NestGateHooks && typeof W.NestGateHooks.pull === "function") {
       W.NestGateHooks.pull(hook, organ || "chipmunk", { foldKlein: organ === "klein" });
     }
-    if (state.eye === "right" && W.hudOne && typeof W.hudOne.show === "function" && peerView) {
+    if (W.hudOne && typeof W.hudOne.show === "function" && peerView) {
       let views = W.hudOne.views ? W.hudOne.views() : [];
       if (views.indexOf(peerView) >= 0 && peerView !== "more") {
-        W.hudOne.show(peerView);
+        if (state.faceMirror || state.eye === "right") W.hudOne.show(peerView);
       }
     }
+    if (state.faceMirror) applyFaceMirror();
   }
   function setAttr(id, k, v) {
     let el = D.getElementById(id);
@@ -1033,11 +1261,11 @@
       ch.id = "optic-chiasm";
       D.body.appendChild(ch);
     }
-    if (ch && !ch.dataset.stereoWired) {
-      ch.dataset.stereoWired = "1";
+    if (ch && ch.dataset.stereoWired !== "face2") {
+      ch.dataset.stereoWired = "face2";
       ch.className = "stereo-chiasm-bar";
       ch.removeAttribute("style");
-      ch.innerHTML = '<button type="button" class="sc-eye-chip left" id="sc-chip-left" title="Click to wink/blink Left Eye ([ key) \xB7 CIS \xB7 grapheneGate Pixel 8a">' + lateralEyeSvg("left") + '<span id="sc-chip-left-txt">\u{1F48E}L grapheneGate</span></button><button type="button" class="sc-focus-core" id="sc-focus-btn" title="THE HUD IS ALWAYS THE 3RD EYE (never blinks!) \xB7 Click for Sensing Triangle, Shift+Click for Pineal 3rd-Eye">' + thirdEyeSvg(19) + '<span id="sc-focus-txt">3RD EYE \xB7 HUD AWAKE</span></button><button type="button" class="sc-eye-chip right" id="sc-chip-right" title="Click to wink/blink Right Eye (] key) \xB7 TRANS \xB7 \u03C0-Body Browser">' + lateralEyeSvg("right") + '<span id="sc-chip-right-txt">R \u03C0-body</span></button><button type="button" class="sc-btn" id="sc-blink-btn" title="Stereo Blink Comparator (\\ key): alternate Left \u21C4 Right blink around the unblinking 3rd Eye!">\u{1F609} L\u21C4R Blink</button><button type="button" class="sc-btn sc-hide-sm" id="sc-pure3rd-btn" title="Close both Left & Right eyelids (| key) \u2192 Pure 3rd Eye in the HUD">\u{1F9FF} Pure 3rd</button><button type="button" class="sc-btn" id="sc-pair-btn" title="Open scannable bingoCube QR Code for Pixel 8a on grapheneGate">\u{1F3B2} QR \xB7 Pair</button><button type="button" class="sc-btn sc-hide-sm" id="sc-twin-btn" title="Open live grapheneGate Left-Eye Twin beside/inside this browser">\u{1F441}L+R Twin</button><button type="button" class="sc-btn sc-hide-sm" id="sc-terra-btn" title="Toggle local 38.2% polar NestGate pane" style="display:none">\u25D0 Polar</button>';
+      ch.innerHTML = '<button type="button" class="sc-eye-chip left" id="sc-chip-left" title="Click to wink/blink Left Eye ([ key) \xB7 CIS \xB7 grapheneGate Pixel 8a">' + lateralEyeSvg("left") + '<span id="sc-chip-left-txt">\u{1F48E}L grapheneGate</span></button><button type="button" class="sc-focus-core" id="sc-focus-btn" title="THE HUD IS ALWAYS THE 3RD EYE (never blinks!) \xB7 Click for Sensing Triangle, Shift+Click for Pineal 3rd-Eye \xB7 optic chiasm at nose tip">' + thirdEyeSvg(19) + '<span id="sc-focus-txt">3RD EYE \xB7 optic chiasm</span></button><button type="button" class="sc-eye-chip right" id="sc-chip-right" title="Click to wink/blink Right Eye (] key) \xB7 TRANS \xB7 \u03C0-Body Browser">' + lateralEyeSvg("right") + '<span id="sc-chip-right-txt">R \u03C0-body</span></button><button type="button" class="sc-btn" id="sc-blink-btn" title="Stereo Blink Comparator (\\ key): alternate Left \u21C4 Right blink around the unblinking 3rd Eye!">\u{1F609} L\u21C4R Blink</button><button type="button" class="sc-btn sc-hide-sm" id="sc-pure3rd-btn" title="Close both Left & Right eyelids (| key) \u2192 Pure 3rd Eye in the HUD">\u{1F9FF} Pure 3rd</button><button type="button" class="sc-btn" id="sc-pair-btn" title="Open scannable bingoCube QR Code for Pixel 8a on grapheneGate">\u{1F3B2} QR \xB7 Pair</button><button type="button" class="sc-btn sc-hide-sm" id="sc-twin-btn" title="Open live grapheneGate Left-Eye Twin beside/inside this browser">\u{1F441}L+R Twin</button><button type="button" class="sc-btn sc-hide-sm" id="sc-face-btn" title="Mirror mobile L + desktop R like a human face \xB7 3rd eye = optic chiasm at nose tip"><span id="sc-face-txt">FACE mirror</span></button><button type="button" class="sc-btn sc-hide-sm" id="sc-terra-btn" title="Toggle local 38.2% polar NestGate pane" style="display:none">\u25D0 Polar</button>';
       D.getElementById("sc-chip-left").onclick = function() {
         toggleWink("left");
       };
@@ -1062,6 +1290,10 @@
       D.getElementById("sc-twin-btn").onclick = function() {
         toggleLeftTwin();
       };
+      let fbtn = D.getElementById("sc-face-btn");
+      if (fbtn) fbtn.onclick = function() {
+        toggleFaceMirror();
+      };
       let tbtn = D.getElementById("sc-terra-btn");
       if (tbtn) {
         if (D.getElementById("hud-terra")) tbtn.style.display = "inline-block";
@@ -1075,7 +1307,7 @@
     if (!D.getElementById("sc-pair-modal")) {
       let pm = D.createElement("div");
       pm.id = "sc-pair-modal";
-      pm.innerHTML = '<h4><span>\u{1F3B2} bingoCube QR \xB7 \u{1F48E} grapheneGate (Left) + \u{1F9FF} 3rd Eye (HUD) + \u{1F441}R (\u03C0-Body)</span><button type="button" class="sc-btn" id="sc-pair-close">\u2715</button></h4><div class="sc-bingo-grid">  <div class="sc-bingo-card">    <canvas id="sc-bingocube-qr" width="180" height="180" aria-label="Scannable bingoCube QR Code for grapheneGate Pixel 8a"></canvas>    <div class="sc-bingo-meta" id="sc-bingo-coords">bingoCube [5,5,5] \xB7 \u03C0[50]</div>  </div>  <div>    <div style="color:#9ca3af;font-size:10.5px;margin-bottom:5px">Left &amp; Right eyes blink for CIS \u21C4 TRANS parallax while <strong>\u{1F9FF} 3rd Eye in the HUD</strong> never sleeps. Pair <strong>Pixel 8a \xB7 grapheneGate</strong> (<code>.9.217</code> / <code>\u03C0[50]</code>) on \u03C0-Body LAN IP:</div>    <div class="sc-route-pills">      <button type="button" class="sc-route-btn active" data-pi-route="pi-self">\u{1F48E} GAIA@HOME \xB7 o.69.0.96.O \xB7 \u03C0.43.38.32</button>      <button type="button" class="sc-route-btn" data-pi-route="pi-east">\u{1F9E0} eastFace \xB7 192.168.4.248 \xB7 \u03C0.house</button>      <button type="button" class="sc-route-btn" data-pi-route="wan">\u{1F310} hud.primals.eco</button>    </div>    <div class="sc-url-box"><input id="sc-pair-url" type="text" readonly><button type="button" class="sc-btn" id="sc-copy-url">Copy</button></div>    <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px">      <label style="font-size:10px;color:#8b949e">Chiasm: <input id="sc-room-input" type="text" maxlength="20" placeholder="house" style="width:86px;background:#06080c;border:1px solid #30363d;border-radius:6px;padding:3px 6px;color:#79c0ff;font:10.5px monospace"></label>      <div style="display:flex;gap:5px">        <button type="button" class="sc-btn" id="sc-role-swap" title="Switch eye role">Role: ' + state.eye.toUpperCase() + '</button>        <button type="button" class="sc-btn active" id="sc-modal-twin">Open grapheneGate Twin</button>      </div>    </div>  </div></div>';
+      pm.innerHTML = '<h4><span>\u{1F3B2} bingoCube QR \xB7 \u{1F48E} grapheneGate (Left) + \u{1F9FF} 3rd Eye (HUD) + \u{1F441}R (\u03C0-Body)</span><button type="button" class="sc-btn" id="sc-pair-close">\u2715</button></h4><div class="sc-bingo-grid">  <div class="sc-bingo-card">    <canvas id="sc-bingocube-qr" width="180" height="180" aria-label="Scannable bingoCube QR Code for grapheneGate Pixel 8a"></canvas>    <div class="sc-bingo-meta" id="sc-bingo-coords">bingoCube [5,5,5] \xB7 \u03C0[50]</div>  </div>  <div>    <div style="color:#9ca3af;font-size:10.5px;margin-bottom:5px">Left &amp; Right eyes blink for CIS \u21C4 TRANS parallax while <strong>\u{1F9FF} 3rd Eye in the HUD</strong> never sleeps. Pair <strong>Pixel 8a \xB7 grapheneGate \xB7 \u03C0.50.28.84</strong> \xB7 water \u03C0 IP \xB7 nestgate.io BODY:</div>    <div class="sc-route-pills">      <button type="button" class="sc-route-btn active" data-pi-route="pi-self">\u{1F48E} GAIA@HOME \xB7 o.69.0.96.O \xB7 \u03C0.43.38.32</button>      <button type="button" class="sc-route-btn" data-pi-route="pi-east">\u{1F9E0} eastFace \xB7 \u03C0.house \xB7 nestgate.io</button>      <button type="button" class="sc-route-btn" data-pi-route="wan">\u{1F310} hud.primals.eco \xB7 water</button>    </div>    <div class="sc-url-box"><input id="sc-pair-url" type="text" readonly><button type="button" class="sc-btn" id="sc-copy-url">Copy</button></div>    <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px">      <label style="font-size:10px;color:#8b949e">Chiasm: <input id="sc-room-input" type="text" maxlength="20" placeholder="house" style="width:86px;background:#06080c;border:1px solid #30363d;border-radius:6px;padding:3px 6px;color:#79c0ff;font:10.5px monospace"></label>      <div style="display:flex;gap:5px">        <button type="button" class="sc-btn" id="sc-role-swap" title="Switch eye role">Role: ' + state.eye.toUpperCase() + '</button>        <button type="button" class="sc-btn active" id="sc-modal-twin">Open grapheneGate Twin</button>      </div>    </div>  </div></div>';
       D.body.appendChild(pm);
       D.getElementById("sc-pair-close").onclick = function() {
         togglePairModal(false);
@@ -1131,10 +1363,11 @@
     if (state.eye === "right" && params.get("twin") !== "1" && !D.getElementById("sc-left-twin")) {
       let tw = D.createElement("aside");
       tw.id = "sc-left-twin";
-      tw.innerHTML = '<div class="sc-twin-bar"><span>\u{1F48E}\u{1F441}L MOBILE LEFT EYE \xB7 POLAR LENS</span><button type="button" class="sc-btn" id="sc-twin-close">\u2715</button></div><iframe id="sc-twin-frame" title="Mobile Left Eye Lens"></iframe>';
+      tw.innerHTML = '<div class="sc-twin-bar"><span>\u{1F48E}\u{1F441}L MOBILE LEFT EYE \xB7 face socket</span><button type="button" class="sc-btn" id="sc-twin-close">\u2715</button></div><iframe id="sc-twin-frame" title="Mobile Left Eye \xB7 partial hemifield"></iframe>';
       D.body.appendChild(tw);
       D.getElementById("sc-twin-close").onclick = function() {
         toggleLeftTwin(false);
+        if (state.faceMirror) toggleFaceMirror(false);
       };
     }
   }
@@ -1204,8 +1437,10 @@
     if (btn) btn.classList.toggle("active", state.twinOpen);
     if (state.twinOpen) {
       let code = state.chiasm || state.serverChiasm || "house";
-      let target = W.location.origin + hudEntryPath() + "?eye=left&twin=1&chiasm=" + encodeURIComponent(code) + "#layers";
+      let face = state.faceMirror ? "&face=1" : "";
+      let target = W.location.origin + hudEntryPath() + "?eye=left&twin=1" + face + "&chiasm=" + encodeURIComponent(code) + "#layers";
       if (f.getAttribute("src") !== target) f.setAttribute("src", target);
+      if (state.faceMirror) applyFaceMirror();
     } else {
       f.removeAttribute("src");
       localPeerCache.left = null;
@@ -1478,6 +1713,21 @@
     openThirdEye: () => launchThirdEyeTriangle(),
     openTwin: () => toggleLeftTwin(true),
     closeTwin: () => toggleLeftTwin(false),
+    faceMirror: (force) => toggleFaceMirror(force),
+    aspectChiasm: () => detectAspectChiasm(),
+    aspectLaw: () => ({
+      L: "9:16",
+      R: "16:9",
+      Gaia: "1:1",
+      Gaia_aliases: ["9:9", "16:16"],
+      desktop: "16:9",
+      mobile: "9:16",
+      shift_deg: 90,
+      current: state.aspect,
+      mode: state.aspectMode,
+      seat: state.aspectSeat,
+      say: "L mobile 9:16 · R desk 16:9 · Gaia square 9:9≡16:16"
+    }),
     openPair: () => togglePairModal(true),
     pulse: (hook, organ) => {
       pulseLocal(hook, organ);

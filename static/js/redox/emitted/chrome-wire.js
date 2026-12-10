@@ -1,4 +1,4 @@
-/* chrome-wire — HEAD totality · link unify/dedup · v5
+/* chrome-wire — HEAD totality · link unify/dedup · v6 · aspect triad on ALL sites
  * RNA: static/rustscript/src/petals/chrome-wire.ts · MEITOU protein — prefer petal edits */
 "use strict";
 (() => {
@@ -15,6 +15,30 @@
     document.body.dataset.mesh = "wan";
     document.body.dataset.headTotality = "hud|footprint|numinous";
   }
+
+  // Stabilize L·Gaia·R aspect on every face that drinks chrome-wire
+  (function ensureAspectStabilize() {
+    if (window.GaiaAspectStabilize) return;
+    if (document.querySelector('script[src*="aspect-stabilize.js"]')) return;
+    const s = document.createElement("script");
+    s.src = "/static/js/redox/emitted/aspect-stabilize.js?v=1";
+    s.async = false;
+    s.dataset.aspectStabilize = "1";
+    (document.head || document.documentElement).appendChild(s);
+  })();
+  // π budget — chrome ≤ 1/π so mobile FootPrint globe stays touchable
+  (function ensurePiBudget() {
+    if (window.GaiaPiBudget) return;
+    if (document.querySelector('script[src*="pi-budget.js"]')) return;
+    const s = document.createElement("script");
+    const abs = /footprint\./i.test(location.hostname || "")
+      ? "https://hud.primals.eco/static/js/redox/emitted/pi-budget.js?v=3"
+      : "/static/js/redox/emitted/pi-budget.js?v=3";
+    s.src = abs;
+    s.async = false;
+    s.dataset.piBudget = "1";
+    (document.head || document.documentElement).appendChild(s);
+  })();
 
   const MAP = {
     gut: "https://nestgate.io/?from=hud-trefoil",
@@ -227,6 +251,7 @@
     home: HOME,
     mesh: "wan",
     mouths: ["primals.eco", "primal.eco", "nestgate.io"],
-    v: 5
+    v: 6,
+    aspect: "L:9:16|Gaia:1:1|R:16:9"
   };
 })();

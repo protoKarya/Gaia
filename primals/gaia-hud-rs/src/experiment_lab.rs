@@ -52,11 +52,22 @@ pub fn list_runs(repo: &Path, limit: usize, lab: &str) -> String {
 /// Append one run. Body JSON: lab, kind, params, result, seed, source, interaction.
 pub fn post_run(repo: &Path, body: &str) -> String {
     let clipped: String = body.chars().take(MAX_BODY).collect();
-    let lab = str_field(&clipped, "lab").unwrap_or_else(|| "unknown".into());
+    let lab_raw = str_field(&clipped, "lab").unwrap_or_default();
+    let lab = {
+        let t = lab_raw.trim();
+        if t.is_empty() || t == "—" {
+            return "{\"ok\":false,\"why\":\"lab-required\",\"law\":\"refuse unknown/empty lab noise\"}".into();
+        }
+        t.to_string()
+    };
     let kind = str_field(&clipped, "kind").unwrap_or_else(|| "interaction".into());
     let source = str_field(&clipped, "source").unwrap_or_else(|| "browser".into());
     let interaction = str_field(&clipped, "interaction").unwrap_or_else(|| "human".into());
     let seed = str_field(&clipped, "seed").unwrap_or_default();
+    // Drop pure meta noise at the heart (page-open spam without params still allowed for real labs)
+    if lab == "unknown" {
+        return "{\"ok\":false,\"why\":\"lab-unknown\",\"law\":\"refuse unknown lab noise\"}".into();
+    }
     let run_id = str_field(&clipped, "id").unwrap_or_else(|| format!("run-{}-{}", now(), lab.chars().take(12).collect::<String>()));
     let params = str_field(&clipped, "params_json").unwrap_or_else(|| "{}".into());
     let result = str_field(&clipped, "result_json").unwrap_or_else(|| "{}".into());
@@ -126,44 +137,109 @@ pub fn page(repo: &Path) -> String {
 </tr></thead><tbody id='exp-tbody'></tbody></table></div>\
 <div id='exp-diff' class='exp-diff'></div>\
 </section></div></div>\
+<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
+<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
-<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=4'></script>\
-<script src='/static/js/redox/emitted/tideglass-kingdom.js?v=2'></script>\
-<script src='/static/js/redox/emitted/tideglass-redox.js?v=1'></script>\
-<script src='/static/js/redox/emitted/tideglass-gis.js?v=2'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=5'></script>\
+<script src='/static/js/redox/emitted/tideglass-kingdom.js?v=3'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-gis.js?v=3'></script>\
 <script src='/static/js/redox/emitted/null-center-walk.js?v=1'></script>\
 <script src='/static/js/redox/emitted/gps-preprint-lab.js?v=2'></script>\
-<script src='/static/js/redox/emitted/experiments-desk.js?v=6'></script>\
+<script src='/static/js/redox/emitted/experiments-desk.js?v=8'></script>\
 </body></html>"
     )
 }
 
-/// Dedicated GPS / tideGlass face — preprint + One Health kingdom cell/skin surface.
+/// Dedicated GPS / tideGlass face — LIVE experiment renders first · GIS/preprint secondary.
 pub fn gps_page(_repo: &Path) -> String {
     "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
-<title>tideGlass · One Health · GPS living experiments</title>\
-<meta name='description' content='tideGlass One Health experiment surface — human dog cat then animal kingdom cell/skin types. GPS Zenodo 10.5281/zenodo.17653393'>\
+<title>tideGlass · live experiment renders</title>\
+<meta name='description' content='tideGlass living experiments — Numinous renders + GaiaViz ledger first. GPS gene-sign · science GIS secondary. Zenodo 10.5281/zenodo.17653393'>\
 <link rel='canonical' href='https://hud.primals.eco/gps'>\
 <link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp5'>\
-<link rel='stylesheet' href='/static/css/experiments-desk.css?v=5'></head>\
-<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='tideglass' data-preprint='gps-zenodo' data-kingdom='1'>\
+<link rel='stylesheet' href='/static/css/experiments-desk.css?v=6'></head>\
+<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='tideglass' data-preprint='gps-zenodo' data-kingdom='1' data-live-first='1'>\
 <div class='exp-shell'>\
-<p class='exp-kicker'>TIDEGLASS · ONE HEALTH · GPS · ADDRC · GONZALES</p>\
+<p class='exp-kicker'>TIDEGLASS · LIVE RENDERS · EXPERIMENTS</p>\
 <h1>tideGlass living experiments</h1>\
-<p class='exp-lead'>Full surface: <b>human · dog · cat</b> first, then the animal kingdom. <b>GPS</b> = gene-sign · <b>GIS</b> = science footprint of skin·cells·species — explore + listen.</p>\
+<p class='exp-lead'><b>Now</b> = live Numinous renders + GaiaViz from the experiment ledger. Kingdom / redox still here. <b>GIS footprint + GPS preprint</b> are secondary (not the first face). Earth FootPrint stays a separate organ.</p>\
+<div id='tideglass-live' data-petal='tideglass-live'></div>\
+<details class='tg-secondary' open>\
+<summary>kingdom · redox · NULL CENTER</summary>\
 <div id='tideglass-kingdom' data-petal='tideglass-kingdom'></div>\
 <div id='tideglass-redox' data-petal='tideglass-redox'></div>\
-<div id='tideglass-gis' data-petal='tideglass-gis'></div>\
 <div id='null-center-walk' data-petal='null-center-walk'></div>\
+</details>\
+<details class='tg-secondary' id='tideglass-gis-wrap'>\
+<summary>science GIS footprint · GPS preprint (secondary)</summary>\
+<div id='tideglass-gis' data-petal='tideglass-gis'></div>\
 <div id='gps-preprint-lab' data-petal='gps-preprint-lab'></div>\
-<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='#tideglass-gis'>science footprint</a> · <a href='https://kevin.primals.eco/'><b>I AM MY OWN NULL CENTER</b></a> · <a href='https://sporeprint.primals.eco/science/'>sporePrint science</a> · <a href='https://cogen.primals.eco/'>coGen</a> · <a href='https://hud.primals.eco/webb'>self walk</a></p>\
+</details>\
+<p class='muted'><a href='/experiments'>all live labs desk</a> · <a href='/enzyme'>enzyme</a> · <a href='/barracuda'>barraCuda</a> · <a href='#tideglass-gis-wrap'>science GIS</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a> · <a href='https://nestgate.io/play'>Numinous PLAY</a></p>\
 </div>\
+<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
+<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
-<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=4'></script>\
-<script src='/static/js/redox/emitted/tideglass-kingdom.js?v=2'></script>\
-<script src='/static/js/redox/emitted/tideglass-redox.js?v=1'></script>\
-<script src='/static/js/redox/emitted/tideglass-gis.js?v=2'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=7'></script>\
+<script src='/static/js/redox/emitted/tideglass-live.js?v=1'></script>\
+<script src='/static/js/redox/emitted/tideglass-kingdom.js?v=3'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-gis.js?v=3'></script>\
 <script src='/static/js/redox/emitted/null-center-walk.js?v=1'></script>\
 <script src='/static/js/redox/emitted/gps-preprint-lab.js?v=2'></script>\
+<style>.tg-secondary{margin:14px 0;background:#0b1218;border:1px solid #243040;border-radius:12px;padding:10px 14px;color:#9a958d}.tg-secondary>summary{cursor:pointer;color:#d4a574;font-weight:600;letter-spacing:.04em}.tg-secondary[open]>summary{margin-bottom:10px}</style>\
+</body></html>".into()
+}
+
+/// Dedicated barraCuda Zenodo face — WGSL GPU engine living on mesh · tensors→shaders next.
+pub fn barracuda_page(_repo: &Path) -> String {
+    "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<title>barraCuda · Zenodo · WGSL living</title>\
+<meta name='description' content='barraCuda vendor-agnostic GPU science engine — Zenodo 10.5281/zenodo.23600720 · 859 WGSL shaders · tensors as shaders next'>\
+<link rel='canonical' href='https://hud.primals.eco/barracuda'>\
+<link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp5'>\
+<link rel='stylesheet' href='/static/css/experiments-desk.css?v=5'></head>\
+<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='barracuda-zenodo' data-preprint='barracuda-zenodo'>\
+<div class='exp-shell'>\
+<p class='exp-kicker'>BARRACUDA · WGSL · ZENODO · MESH</p>\
+<h1>barraCuda living preprint</h1>\
+<p class='exp-lead'>Vendor-agnostic GPU science engine on the mesh. <b>Now</b> = Zenodo face dwellable on WAN. <b>Next</b> = ingest + remake ALL tensors in model Ds and AI as shaders.</p>\
+<div id='barracuda-preprint-lab' data-petal='barracuda-preprint-lab'></div>\
+<div id='tideglass-redox' data-petal='tideglass-redox'></div>\
+<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='/gps'>GPS sibling</a> · <a href='#tensors-as-shaders'>tensors→shaders</a> · <a href='https://doi.org/10.5281/zenodo.23600720'>DOI</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a></p>\
+</div>\
+<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
+<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
+<script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=6'></script>\
+<script src='/static/js/redox/emitted/barracuda-preprint-lab.js?v=4'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
+</body></html>".into()
+}
+
+/// Dedicated P≠NP enzyme thesis face — generation≠verification living on mesh.
+pub fn enzyme_page(_repo: &Path) -> String {
+    "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<title>P≠NP enzyme · generation≠verification living</title>\
+<meta name='description' content='Generation-verification asymmetry · enzymes as physical evidence for P != NP · nest dogfood'>\
+<link rel='canonical' href='https://hud.primals.eco/enzyme'>\
+<link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp5'>\
+<link rel='stylesheet' href='/static/css/experiments-desk.css?v=5'></head>\
+<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='pnp-enzyme' data-preprint='pnp-enzyme'>\
+<div class='exp-shell'>\
+<p class='exp-kicker'>P≠NP · ENZYME · METHODOLOGY · MESH</p>\
+<h1>Enzyme thesis living</h1>\
+<p class='exp-lead'>Generation is harder than verification — enzymes + genome as physical evidence. <b>Now</b> = crown thesis dwellable on WAN. <b>Dogfood</b> = nest must keep AI-generate + compiler-verify asymmetry intact.</p>\
+<div id='pnp-enzyme-lab' data-petal='pnp-enzyme-lab'></div>\
+<div id='tideglass-redox' data-petal='tideglass-redox'></div>\
+<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='/barracuda'>barraCuda</a> · <a href='/gps'>GPS</a> · <a href='https://protokarya.github.io/sporePrint/methodology/p-np-enzyme-thesis/'>crown</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a></p>\
+</div>\
+<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
+<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
+<script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=7'></script>\
+<script src='/static/js/redox/emitted/pnp-enzyme-lab.js?v=1'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
 </body></html>".into()
 }

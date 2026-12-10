@@ -32,6 +32,14 @@
   }
 
   function stampChrome() {
+    // Mobile / L seat: π-budget owns chrome — no bottom stamp over the globe
+    try {
+      const tall = window.innerHeight > window.innerWidth;
+      const seat = (document.documentElement.dataset.aspectSeat || "").toLowerCase();
+      if (tall || seat === "l" || (window.matchMedia && window.matchMedia("(max-width:900px)").matches)) {
+        return;
+      }
+    } catch {}
     if (document.getElementById("fp-ide-stamp")) return;
     const bar = document.createElement("div");
     bar.id = "fp-ide-stamp";

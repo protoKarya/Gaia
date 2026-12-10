@@ -11,7 +11,8 @@
 
   const LAW = "One Health · human·dog·cat first · then the animal kingdom · every pick is a run";
   const STAMP = "/data/gut/tideglass-kingdom.json";
-  const state = { cat: null, tier: "core", species: "human", skin: "epidermis", cell: null, runs: [] };
+  const NOISE_KIND = /^(page-open|surface-open|science-footprint-open|gis-surface-open|ui-click|interaction)$/i;
+  const state = { cat: null, tier: "core", species: "human", skin: "epidermis", cell: null, runs: [], syncing: false };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
@@ -94,10 +95,67 @@
     }
   }
 
+  function signalRuns() {
+    return (state.runs || []).filter((r) => {
+      const kind = String(r.kind || "");
+      const lab = String(r.lab || "");
+      if (!lab || lab === "unknown") return false;
+      if (NOISE_KIND.test(kind)) return false;
+      return true;
+    });
+  }
+
+  function emitFocus() {
+    if (state.syncing) return;
+    try {
+      window.dispatchEvent(
+        new CustomEvent("gaia:tideglass-focus", {
+          detail: {
+            species: state.species,
+            skin: state.skin,
+            cell: state.cell,
+            tier: state.tier,
+            source: "kingdom"
+          }
+        })
+      );
+    } catch (_) {}
+  }
+
+  function syncGis() {
+    const G = window.GaiaTideglassGis;
+    if (!G || !G.state) return;
+    try {
+      G.state.species = state.species;
+      G.state.skin = state.skin;
+      G.state.cell = state.cell;
+      G.state.tier = state.tier;
+      if (typeof G.paint === "function" && !state.syncing) {
+        state.syncing = true;
+        G.paint();
+        state.syncing = false;
+      }
+    } catch (_) {
+      state.syncing = false;
+    }
+    emitFocus();
+  }
+
+  function applyFocus(d) {
+    if (!d || d.source === "kingdom") return;
+    state.syncing = true;
+    if (d.tier) state.tier = d.tier;
+    if (d.species) state.species = d.species;
+    if (d.skin) state.skin = d.skin;
+    if (d.cell != null) state.cell = d.cell;
+    state.syncing = false;
+    paint();
+  }
+
   function paintRuns() {
     const tb = document.getElementById("tg-runs");
     if (!tb) return;
-    const rows = state.runs.slice(0, 24);
+    const rows = signalRuns().slice(0, 24);
     tb.innerHTML = rows
       .map(
         (r) =>
@@ -174,11 +232,11 @@
           <button type="button" class="tg-btn" data-act="screen">screen signature</button>
           <button type="button" class="tg-btn" data-act="cross">cross-species bridge</button>
           <a class="tg-btn" href="/gps">GPS preprint</a>
+          <a class="tg-btn" href="#tideglass-gis">science footprint</a>
           <a class="tg-btn" href="https://nestgate.io/play">Numinous PLAY</a>
           <a class="tg-btn" href="https://nestgate.io/play?room=menagerie">menagerie</a>
           <a class="tg-btn" href="https://primals.eco/gonzales">Gonzales</a>
           <a class="tg-btn" href="/experiments">all labs</a>
-          <a class="tg-btn" href="https://footprint.primals.eco/">FootPrint</a>
         </div>
         <p class="tg-status" id="tg-status">selected · ${esc(state.species)} · ${esc(state.skin)} · ${esc(state.cell || "—")}</p>
         <div class="exp-table-wrap"><table class="exp-table"><thead><tr>
@@ -189,6 +247,7 @@
     el.querySelectorAll("[data-tier]").forEach((b) =>
       b.addEventListener("click", () => {
         state.tier = b.getAttribute("data-tier") || "core";
+        syncGis();
         paint();
       })
     );
@@ -196,6 +255,7 @@
       b.addEventListener("click", () => {
         state.species = b.getAttribute("data-species") || "human";
         state.cell = null;
+        syncGis();
         void postRun("species-focus", { score: 0.6 });
         paint();
       })
@@ -203,6 +263,7 @@
     el.querySelectorAll("[data-skin]").forEach((b) =>
       b.addEventListener("click", () => {
         state.skin = b.getAttribute("data-skin") || "epidermis";
+        syncGis();
         void postRun("skin-pick", { score: 0.7 });
         paint();
       })
@@ -210,6 +271,7 @@
     el.querySelectorAll("[data-cell]").forEach((b) =>
       b.addEventListener("click", () => {
         state.cell = b.getAttribute("data-cell");
+        syncGis();
         void postRun("cell-pick", { score: 0.8 });
         paint();
       })
@@ -261,10 +323,10 @@
   async function boot() {
     if (document.documentElement.dataset.tgKingdomBound === "1") return;
     document.documentElement.dataset.tgKingdomBound = "1";
+    window.addEventListener("gaia:tideglass-focus", (ev) => applyFocus(ev && ev.detail));
     await load();
     await loadRuns();
     paint();
-    void postRun("surface-open", { score: 0.4, opened: true });
   }
 
   const css = document.createElement("style");
@@ -295,7 +357,7 @@
 .tg-status{margin:0 0 10px;color:#9a958d;font-size:.85rem}`;
   if (!document.getElementById("tideglass-kingdom-css")) document.head.appendChild(css);
 
-  const api = { v: 1, rna: true, boot, paint, law: LAW, legacyGlobal: "GaiaTideglassKingdom" };
+  const api = { v: 2, rna: true, boot, paint, state, law: LAW, legacyGlobal: "GaiaTideglassKingdom" };
   register("tideglass-kingdom", api);
   window.GaiaTideglassKingdom = api;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => void boot());

@@ -119,6 +119,11 @@
     twinOpen: false,
     /** Human face: mobile L + desktop R = partial hemifields; 3rd eye = optic chiasm at nose tip. */
     faceMirror: false,
+    /** HUD law: L 9:16 mobile · R 16:9 desk · Gaia square 9:9≡16:16 · 90° L↔R chiasm. */
+    aspect: "16:9",
+    aspectMode: "landscape",
+    aspectShiftDeg: 0,
+    aspectSeat: "R",
     pairModalOpen: false,
     pairRoute: "pi-self",
     // routes are limbs; identity is shared organism
@@ -138,6 +143,107 @@
   };
   state.device = detectDeviceLabel(state.eye);
   state.faceMirror = params.get("face") === "1" || params.get("twin") === "1" || !isSubframe && state.eye === "right";
+    function applyAspectDom() {
+    try {
+      let root = D.documentElement;
+      if (root) {
+        root.dataset.hudAspect = state.aspectMode;
+        root.dataset.aspect = state.aspect;
+        root.dataset.aspectShift = String(state.aspectShiftDeg);
+        root.dataset.aspectSeat = state.aspectSeat || "";
+        root.style.setProperty("--hud-aspect", state.aspect);
+        root.style.setProperty("--hud-aspect-shift", state.aspectShiftDeg + "deg");
+        root.style.setProperty("--hud-gaia-square", "1/1");
+      }
+      if (D.body) {
+        D.body.dataset.hudAspect = state.aspectMode;
+        D.body.dataset.aspect = state.aspect;
+        D.body.dataset.aspectSeat = state.aspectSeat || "";
+      }
+    } catch (e) {
+    }
+  }
+  function paintAspectTriad() {
+    let dock = D.getElementById("hud-aspect-triad");
+    if (!dock) return;
+    dock.querySelectorAll("[data-seat]").forEach((btn) => {
+      btn.classList.toggle("on", btn.getAttribute("data-seat") === state.aspectSeat);
+    });
+  }
+  function ensureAspectTriad() {
+    if (isSubframe) return;
+    let dock = D.getElementById("hud-aspect-triad");
+    if (!dock) {
+      dock = D.createElement("div");
+      dock.id = "hud-aspect-triad";
+      dock.setAttribute("role", "group");
+      dock.setAttribute("aria-label", "L mobile 9:16 · Gaia square · R desk 16:9");
+      dock.innerHTML =
+        '<button type="button" class="hat-pane hat-L" data-seat="L" title="L · mobile 9:16">L<br><em>9:16</em></button>' +
+        '<button type="button" class="hat-pane hat-G" data-seat="Gaia" title="Gaia · square 9:9 ≡ 16:16">Gaia<br><em>9:9 · 16:16</em></button>' +
+        '<button type="button" class="hat-pane hat-R" data-seat="R" title="R · desk 16:9">R<br><em>16:9</em></button>';
+      let host = D.getElementById("optic-chiasm") || D.getElementById("hud-stage") || D.body;
+      if (host && host.parentNode) host.parentNode.insertBefore(dock, host.nextSibling);
+      else D.body.appendChild(dock);
+      dock.querySelectorAll("[data-seat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          let seat = btn.getAttribute("data-seat") || "Gaia";
+          let map = { L: "9:16", R: "16:9", Gaia: "1:1" };
+          let u = new URL(W.location.href);
+          u.searchParams.set("aspect", map[seat] || "1:1");
+          if (seat === "L") u.searchParams.set("eye", "left");
+          else if (seat === "R") u.searchParams.set("eye", "right");
+          else u.searchParams.delete("eye");
+          W.history.replaceState(null, "", u.toString());
+          params = new URLSearchParams(u.search);
+          detectAspectChiasm();
+          paintAspectTriad();
+        });
+      });
+    }
+    paintAspectTriad();
+  }
+  function detectAspectChiasm() {
+    let w = W.innerWidth || 1024;
+    let h = W.innerHeight || 768;
+    let portrait = h > w;
+    let q = (params.get("aspect") || "").trim().toLowerCase();
+    if (q === "16:9" || q === "r" || q === "desk" || q === "desktop") portrait = false;
+    else if (q === "9:16" || q === "l" || q === "mobile" || q === "phone") portrait = true;
+    else if (q === "1:1" || q === "9:9" || q === "16:16" || q === "gaia" || q === "square") {
+      state.aspectMode = "square";
+      state.aspect = "1:1";
+      state.aspectShiftDeg = 0;
+      state.aspectSeat = "Gaia";
+      applyAspectDom();
+      ensureAspectTriad();
+      return state;
+    }
+    state.aspectMode = portrait ? "portrait" : "landscape";
+    state.aspect = portrait ? "9:16" : "16:9";
+    state.aspectShiftDeg = portrait ? 90 : 0;
+    state.aspectSeat = portrait ? "L" : "R";
+    applyAspectDom();
+    ensureAspectTriad();
+    return state;
+  }
+  detectAspectChiasm();
+  W.addEventListener("resize", function() {
+    detectAspectChiasm();
+    try {
+      if (state.faceMirror && typeof applyFaceMirror === "function") applyFaceMirror();
+    } catch (e) {
+    }
+  });
+  W.addEventListener("orientationchange", function() {
+    setTimeout(function() {
+      detectAspectChiasm();
+      try {
+        if (state.faceMirror && typeof applyFaceMirror === "function") applyFaceMirror();
+      } catch (e) {
+      }
+    }, 120);
+  });
   var QR_V_SPEC = [
     null,
     { size: 21, total: 26, data: 19, ecPerBlock: 7, blocks: 1, align: [] },
@@ -634,6 +740,34 @@
       "  left: calc(var(--sc-nose-x) * 1%); top: 48%;",
       "}",
       'html[data-face-mirror="1"] .sc-btn.face-on { border-color: #facc15; color: #fde68a; background: rgba(250,204,21,.12); }',
+      /* 90° ASPECT CHIASM — L 9:16 · R 16:9 · Gaia square 9:9≡16:16 */
+      'html[data-hud-aspect="landscape"] { --hud-frame: 16/9; --hud-aspect-label: "16:9"; }',
+      'html[data-hud-aspect="portrait"] { --hud-frame: 9/16; --hud-aspect-label: "9:16"; }',
+      'html[data-hud-aspect="square"] { --hud-frame: 1/1; --hud-aspect-label: "1:1"; }',
+      "#hud-aspect-triad{display:flex;gap:6px;justify-content:center;align-items:stretch;padding:6px 8px;position:sticky;top:0;z-index:998;background:rgba(8,10,14,.92);border-bottom:1px solid #243040}",
+      '#hud-aspect-triad .hat-pane{flex:1;min-height:52px;border:1px solid #334155;border-radius:10px;background:#0a0c0f;color:#9a958d;font:600 11px/1.2 ui-monospace,monospace;cursor:pointer;padding:8px 6px}',
+      "#hud-aspect-triad .hat-pane em{display:block;font-style:normal;font-weight:500;color:#64748b;margin-top:4px;font-size:10px}",
+      "#hud-aspect-triad .hat-L{aspect-ratio:9/16;max-width:72px}",
+      "#hud-aspect-triad .hat-R{aspect-ratio:16/9;max-width:120px}",
+      "#hud-aspect-triad .hat-G{aspect-ratio:1/1;max-width:72px;border-color:#fde04755;color:#fde68a}",
+      "#hud-aspect-triad .hat-pane.on{border-color:#7ea6dc;color:#e0dcd6;box-shadow:0 0 0 1px #7ea6dc inset}",
+      "#hud-aspect-triad .hat-G.on{border-color:#fde047;box-shadow:0 0 0 1px #fde047 inset}",
+      "@media (min-width:900px){#hud-aspect-triad{justify-content:flex-end}#hud-aspect-triad .hat-pane{flex:0 0 auto}}",
+      'html[data-aspect-shift="90"] #hud-stage,',
+      'html[data-aspect-shift="90"] #hud-trefoil-sovereign,',
+      'html[data-aspect-shift="90"] #hud-one {',
+      "  --sc-aspect-rot: 0deg;",
+      /* content stays upright; the *frame* is the 90° law */
+      "}",
+      'html[data-hud-aspect="portrait"] #optic-chiasm.stereo-chiasm-bar::after {',
+      '  content: " \xB7 9:16 \xB7 90\xB0";',
+      "}",
+      "@media (orientation: portrait) {",
+      '  html:not([data-aspect="16:9"]) { --hud-aspect-shift: 90deg; }',
+      "}",
+      "@media (orientation: landscape) {",
+      '  html:not([data-aspect="9:16"]) { --hud-aspect-shift: 0deg; }',
+      "}",
       /* Mobile Left-Eye Banner when viewing on phone */
       "#sc-mobile-lens-bar {",
       "  position: sticky; top: 0; z-index: 999; display: flex; align-items: center; justify-content: space-between;",
@@ -1580,6 +1714,20 @@
     openTwin: () => toggleLeftTwin(true),
     closeTwin: () => toggleLeftTwin(false),
     faceMirror: (force) => toggleFaceMirror(force),
+    aspectChiasm: () => detectAspectChiasm(),
+    aspectLaw: () => ({
+      L: "9:16",
+      R: "16:9",
+      Gaia: "1:1",
+      Gaia_aliases: ["9:9", "16:16"],
+      desktop: "16:9",
+      mobile: "9:16",
+      shift_deg: 90,
+      current: state.aspect,
+      mode: state.aspectMode,
+      seat: state.aspectSeat,
+      say: "L mobile 9:16 · R desk 16:9 · Gaia square 9:9≡16:16"
+    }),
     openPair: () => togglePairModal(true),
     pulse: (hook, organ) => {
       pulseLocal(hook, organ);

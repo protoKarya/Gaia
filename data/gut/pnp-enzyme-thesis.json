@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "organ": "pnp-enzyme-thesis",
+  "law": "generation \u2260 verification \u00b7 enzymes + genome are physical evidence \u00b7 AI+compiler dogfood the same asymmetry on nest",
+  "stack": "crown>hud-skin>nest-body",
+  "thesis": {
+    "title": "The Generation-Verification Asymmetry: Biological Evidence for a Physical Law of Computation",
+    "slug": "p-np-enzyme-thesis",
+    "date": "2026-03-17",
+    "status": "working thesis",
+    "maturity": "architectural",
+    "crown": "https://protokarya.github.io/sporePrint/methodology/p-np-enzyme-thesis/",
+    "nest_primary": "sporePrint/content/methodology/P_NP_ENZYME_THESIS.md",
+    "lineage": "CONSTRAINED_EVOLUTION_FORMAL.md",
+    "claim": "P != NP as empirical physical law \u00b7 genome as primary evidence"
+  },
+  "domains": [
+    {
+      "id": "asymmetry",
+      "label": "generation\u2260verification",
+      "say": "stamp the core law",
+      "lab": "pnp-enzyme-asymmetry"
+    },
+    {
+      "id": "genome",
+      "label": "genome as library",
+      "say": "DNA stores solutions",
+      "lab": "pnp-enzyme-genome"
+    },
+    {
+      "id": "ai-compiler",
+      "label": "AI enzyme \u00b7 compiler verify",
+      "say": "constrained evolution on nest",
+      "lab": "pnp-enzyme-ai-compiler"
+    },
+    {
+      "id": "alphafold",
+      "label": "AlphaFold memoization",
+      "say": "library compression \u2260 collapse",
+      "lab": "pnp-enzyme-alphafold"
+    },
+    {
+      "id": "landauer",
+      "label": "Landauer bound",
+      "say": "thermodynamic not Heisenberg",
+      "lab": "pnp-enzyme-landauer"
+    }
+  ],
+  "dogfood": {
+    "stamp": "/data/gut/pnp-enzyme-dogfood.json",
+    "api": "/api/enzyme/dogfood",
+    "scan": "scripts/pnp_enzyme_dogfood_scan.py",
+    "law": "eat our own thesis \u00b7 measured nest asymmetry"
+  },
+  "next_arc": {
+    "id": "enzyme-ledger-runs",
+    "law": "every generative AI act + compiler verify pair stamps a pnp-enzyme run",
+    "face": "https://hud.primals.eco/enzyme#dogfood"
+  },
+  "mesh": {
+    "live": "https://hud.primals.eco/enzyme",
+    "aliases": [
+      "/pnp",
+      "/p-np",
+      "/enzyme-thesis"
+    ],
+    "crown": "https://protokarya.github.io/sporePrint/methodology/p-np-enzyme-thesis/",
+    "api": "/api/enzyme",
+    "api_dogfood": "/api/enzyme/dogfood",
+    "barracuda": "https://hud.primals.eco/barracuda",
+    "gps": "https://hud.primals.eco/gps"
+  }
+}

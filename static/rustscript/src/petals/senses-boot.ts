@@ -444,7 +444,7 @@ function boot(): void {
   ensure("/static/js/redox/emitted/hud-vitruvian-live.js?v=1");
   ensure("/static/js/redox/emitted/sovereign-browse.js?v=3");
   ensure("/static/js/redox/emitted/amalgam-bus.js?v=14");
-  ensure("/static/js/redox/emitted/stereo-chiasm.js?v=5");
+  ensure("/static/js/redox/emitted/stereo-chiasm.js?v=6");
   ensure("/static/js/redox/emitted/gaia-eyes.js?v=3");
   const Am = (window as unknown as {
     GaiaAmalgam?: { loadEmitted?: () => void; absorb?: () => void; cutover?: (m: string) => void };
