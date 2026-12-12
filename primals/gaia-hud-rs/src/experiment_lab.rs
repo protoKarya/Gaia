@@ -140,13 +140,13 @@ pub fn page(repo: &Path) -> String {
 <script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
 <script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
-<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=5'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
 <script src='/static/js/redox/emitted/tideglass-kingdom.js?v=3'></script>\
 <script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
 <script src='/static/js/redox/emitted/tideglass-gis.js?v=3'></script>\
 <script src='/static/js/redox/emitted/null-center-walk.js?v=1'></script>\
 <script src='/static/js/redox/emitted/gps-preprint-lab.js?v=2'></script>\
-<script src='/static/js/redox/emitted/experiments-desk.js?v=8'></script>\
+<script src='/static/js/redox/emitted/experiments-desk.js?v=9'></script>\
 </body></html>"
     )
 }
@@ -181,7 +181,7 @@ pub fn gps_page(_repo: &Path) -> String {
 <script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
 <script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
-<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=7'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
 <script src='/static/js/redox/emitted/tideglass-live.js?v=1'></script>\
 <script src='/static/js/redox/emitted/tideglass-kingdom.js?v=3'></script>\
 <script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
@@ -212,7 +212,7 @@ pub fn barracuda_page(_repo: &Path) -> String {
 <script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
 <script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
-<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=6'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
 <script src='/static/js/redox/emitted/barracuda-preprint-lab.js?v=4'></script>\
 <script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
 </body></html>".into()
@@ -238,7 +238,7 @@ pub fn enzyme_page(_repo: &Path) -> String {
 <script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
 <script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
-<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=7'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
 <script src='/static/js/redox/emitted/pnp-enzyme-lab.js?v=1'></script>\
 <script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
 </body></html>".into()

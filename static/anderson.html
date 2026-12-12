@@ -92,7 +92,7 @@ code { font-family: var(--mono); font-size: 0.9em; color: var(--bright); }
     <button id="clear">Clear results</button>
     <span class="est" id="est"></span>
   </div>
-  <div class="row">
+  <div class="row" id="transition">
     <span class="est">Or a ready-made experiment:</span>
     <button id="p1">Three block sizes across the transition</button>
     <button id="p2">Chain, sheet and block compared</button>
@@ -257,7 +257,15 @@ code { font-family: var(--mono); font-size: 0.9em; color: var(--bright); }
       : (m.results.length - ok) + ' of ' + m.results.length + ' checks FAILED on your machine: do not trust the numbers below. See the list at the foot of the page.';
     $('status').style.color = ok === m.results.length ? '' : 'var(--red)';
     setBusy(false); estimate();
-    if (ok === m.results.length && location.hash === '#transition') $('p1').click();     /* a link can start a ready-made experiment */
+    if (ok === m.results.length && location.hash === '#transition') {
+      $('status').textContent = 'Starting ready-made experiment: three block sizes across the transition\u2026';
+      try { $('p1').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      setTimeout(function () {
+        $('p1').click();
+        var plots = document.querySelector('.plots');
+        if (plots) try { plots.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }, 60);
+    }
     if (ok === m.results.length && location.hash === '#shapes') $('p2').click();
   }
 
