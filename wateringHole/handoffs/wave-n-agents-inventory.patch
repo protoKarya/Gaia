@@ -1,0 +1,32 @@
+﻿diff --git a/src/lib.rs b/src/lib.rs
+index 3a1cfb7..d0268f0 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -2,8 +2,25 @@
+ /// A name matches `name.exe`, `name.cmd`, or `name.ps1` in any PATH entry.
+ /// `path_env` uses `;` separators. Absent names stay out.
+ pub fn discover(path_env: &str, names: &[&str]) -> Vec<String> {
+-    let _ = (path_env, names);
+-    Vec::new()
++    const EXTS: [&str; 3] = ["exe", "cmd", "ps1"];
++    let mut found = Vec::new();
++    for name in names {
++        if name.is_empty() {
++            continue;
++        }
++        let hit = path_env
++            .split(';')
++            .filter(|dir| !dir.is_empty())
++            .any(|dir| {
++                let dir = std::path::Path::new(dir);
++                EXTS.iter()
++                    .any(|ext| dir.join(format!("{}.{}", name, ext)).is_file())
++            });
++        if hit {
++            found.push((*name).to_string());
++        }
++    }
++    found
+ }
+ 
+ #[cfg(test)]
