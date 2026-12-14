@@ -1,0 +1,41 @@
+{
+  "kind": "footprint-members",
+  "updated": "2026-12-04",
+  "rule": "Every member boundary inverts in↔out: who is FootPrint vs corner icon.",
+  "members": [
+    {
+      "id": "mercator",
+      "footprint": "Leaflet Mercator map",
+      "corner": "globe trackball",
+      "enter": "scroll in from globe · dbl-click home",
+      "exit": "scroll out at zoom ≤ 3 → globe"
+    },
+    {
+      "id": "globe",
+      "footprint": "sphere trackball",
+      "corner": "Mercator (round icon)",
+      "enter": "scroll out past Mercator floor",
+      "exit_out": "2× scroll-out → solar",
+      "exit_in": "scroll in → mercator"
+    },
+    {
+      "id": "solar",
+      "footprint": "heliocentric AU stage — ☉ · Earth · ☾ · Mars",
+      "corner": "Mercator icon (lower-left)",
+      "scale": {
+        "orbits": "true AU (Earth 1.00 · Mars 1.524 · Moon 0.00257 AU from Earth)",
+        "bodies": "exaggerated (true radii invisible on AU scale)",
+        "moon_inset": "true 60.3 R⊕ / 384e3 km"
+      },
+      "lock": "Lansing BR 42.68860425,-84.5432722",
+      "reality": ["sun alt/az", "moon alt/az", "moon phase"],
+      "note": "Globe member = Earth sphere. Solar member = Sun-centered; Earth is a planet.",
+      "exit_in": "scroll in → Earth globe"
+    }
+  ],
+  "reality_lock": {
+    "name": "HOUSE1_BR · Lansing",
+    "lat": 42.68860425,
+    "lon": -84.5432722
+  }
+}

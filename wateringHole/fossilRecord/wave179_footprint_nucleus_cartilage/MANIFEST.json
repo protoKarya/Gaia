@@ -1,0 +1,44 @@
+{
+  "wave": 179,
+  "title": "footprint_nucleus_cartilage",
+  "ts": "2026-12-04T20:29:00Z",
+  "bee": "scan_sweep_sort",
+  "living": "protists/footPrint",
+  "crushed": {
+    "bins": {
+      "archive": "bins/plasmidBin-before-bak-x86_64.tar.xz",
+      "checksums": "bins/CHECKSUMS.txt",
+      "freed_from_plasmidBin": [
+        "beardog.before-identity-20261126",
+        "songbird.before-20261126",
+        "songbird.before-chain-20261127",
+        "songbird.before-lineage-20261126",
+        "squirrel.before-brain-20261127",
+        "squirrel.before-catchup-20261128",
+        "squirrel.before-chat-20261127",
+        "squirrel.before-cross-20261128",
+        "squirrel.before-weighing-20261128",
+        "petaltongue.bak.202612041526"
+      ]
+    },
+    "pins": [
+      "pins/pin-ecoPrimals-footPrint.tar.xz",
+      "pins/pin-protoKarya-footPrint.tar.xz"
+    ],
+    "plates": [
+      "plates/FOOTPRINT_NUCLEUS_REDOX.md",
+      "plates/footprint-nucleus-dogfood.json",
+      "plates/primal-bins.ts"
+    ],
+    "tmp_probes": "tmp-probes/fp-dogfood-probes.tgz",
+    "compost": [
+      "protists/footPrint/cache emptied"
+    ]
+  },
+  "law": "bones we grew FROM \u2014 compressed, not deleted",
+  "relaunch": {
+    "at": "2026-12-04T20:57:57Z",
+    "fossilized_old_local_mesh": "local-mesh/",
+    "living": "petalTongue SPA :8096 + Express :3002 + songBird drawbridge"
+  }
+}

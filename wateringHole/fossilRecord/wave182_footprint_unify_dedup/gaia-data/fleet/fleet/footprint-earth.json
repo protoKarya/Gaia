@@ -1,0 +1,12 @@
+{
+  "kind": "footprint-earth",
+  "updated": "2026-12-04",
+  "mode": "global",
+  "formula": "rgb→1",
+  "lang": "fp-lang",
+  "ingest": ["R", "G", "B"],
+  "start": { "hash": "seven-seas", "zoom": 2, "basemap": "satellite" },
+  "shell": "protists/footPrint/desktop/shell.html",
+  "tri": "protists/footPrint/desktop/shell-tri.html",
+  "note": "Tri invert panes fuse into one Google-Earth-style global stage."
+}

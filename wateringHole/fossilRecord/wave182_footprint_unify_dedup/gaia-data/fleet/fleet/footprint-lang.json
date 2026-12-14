@@ -1,0 +1,9 @@
+{
+  "kind": "footprint-lang",
+  "updated": "2026-12-04",
+  "mode": "delocal",
+  "formula": "1·rgb−χ",
+  "source": "protists/footPrint/desktop/fp-lang.json",
+  "rule": "Speak rgb only. Local nicknames (OUR/pluto/WAN/gates/houses) are addresses, not tongue.",
+  "absorb": ["OUR", "pluto", "WAN"]
+}

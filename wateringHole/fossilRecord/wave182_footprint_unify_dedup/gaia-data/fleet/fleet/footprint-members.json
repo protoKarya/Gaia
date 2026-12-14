@@ -1,0 +1,35 @@
+{
+  "kind": "footprint-members",
+  "updated": "2026-12-04",
+  "rule": "Every member boundary inverts in↔out: who is FootPrint vs corner icon.",
+  "members": [
+    {
+      "id": "mercator",
+      "footprint": "Leaflet Mercator map",
+      "corner": "globe trackball",
+      "enter": "scroll in from globe · dbl-click home",
+      "exit": "scroll out at zoom ≤ 3 → globe"
+    },
+    {
+      "id": "globe",
+      "footprint": "sphere trackball",
+      "corner": "Mercator (round icon)",
+      "enter": "scroll out past Mercator floor",
+      "exit_out": "2× scroll-out → solar",
+      "exit_in": "scroll in → mercator"
+    },
+    {
+      "id": "solar",
+      "footprint": "sun · earth · moon stage",
+      "corner": "Mercator icon",
+      "lock": "Lansing BR 42.68860425,-84.5432722",
+      "reality": ["sun alt/az", "moon alt/az", "moon phase"],
+      "exit_in": "scroll in → globe"
+    }
+  ],
+  "reality_lock": {
+    "name": "HOUSE1_BR · Lansing",
+    "lat": 42.68860425,
+    "lon": -84.5432722
+  }
+}

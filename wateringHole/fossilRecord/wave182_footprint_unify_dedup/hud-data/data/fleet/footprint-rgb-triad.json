@@ -1,0 +1,20 @@
+{
+  "kind": "footprint-rgb-triad",
+  "mode": "delocal-invert",
+  "lang": "fp-lang",
+  "formula": "1·rgb−χ",
+  "updated": "2026-12-04",
+  "rule": "Speech is rgb. Addresses are hubs. No local nicknames on the face.",
+  "hubs": {
+    "R": "http://192.168.4.248:3002",
+    "B": "http://192.168.4.123:3002",
+    "G": "http://primals.eco:3002"
+  },
+  "invert": {
+    "R": ["B", "G"],
+    "G": ["R", "B"],
+    "B": ["R", "G"]
+  },
+  "shell": "protists/footPrint/desktop/shell.html",
+  "lexicon": "protists/footPrint/desktop/fp-lang.json"
+}

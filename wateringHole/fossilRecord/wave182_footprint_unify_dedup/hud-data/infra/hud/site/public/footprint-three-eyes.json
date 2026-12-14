@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "app": "FootPrint",
+  "title": "One Earth \u00b7 Three Pi-eyes",
+  "gate": "eastGate",
+  "ts": "2026-12-03T16:39:32.204404+00:00",
+  "eyes": [
+    {
+      "id": "R",
+      "pane": "LEFT",
+      "name": "PI-EYE \u00b7 LEFT",
+      "host": "Polaris",
+      "gate": "northGate",
+      "ip": "192.168.4.147",
+      "color": "red",
+      "bearing": "S"
+    },
+    {
+      "id": "G",
+      "pane": "CENTER",
+      "name": "PI-EYE \u00b7 CENTER",
+      "host": "eastGate",
+      "gate": "eastGate",
+      "ip": "192.168.4.248",
+      "color": "green",
+      "bearing": "E"
+    },
+    {
+      "id": "B",
+      "pane": "RIGHT",
+      "name": "PI-EYE \u00b7 RIGHT",
+      "host": "biomeGate",
+      "gate": "biomeGate",
+      "ip": "192.168.4.114",
+      "color": "blue",
+      "bearing": "W"
+    }
+  ],
+  "mouths": {
+    "exe": "footprint",
+    "brain": "http://192.168.4.248:8080/",
+    "hud_mirror": "http://192.168.4.147:8795/as/footprint.primal.eco/"
+  },
+  "law": "ONE Earth body \u00b7 THREE Pi-eyes \u00b7 browser is NOT the app"
+}

@@ -775,6 +775,64 @@
       probeMembraneDistance();
       setInterval(probeMembraneDistance, 3e4);
       window.GAIA_MEMBRANE_PROBES = membraneProbes;
+      var akidaScore = {
+        present: false,
+        className: null,
+        classId: null,
+        conf: null,
+        hz: null,
+        p50us: null,
+        ts: null
+      };
+      function absorbAkidaPulse() {
+        var urls = [
+          "/data/akida-footprint-pulse.json",
+          "/footprint/data/akida-footprint-pulse.json"
+        ];
+        var i = 0;
+        function tryNext() {
+          if (i >= urls.length) return;
+          var url = urls[i++];
+          fetch(url, { cache: "no-store" }).then(function(r) {
+            return r.ok ? r.json() : Promise.reject();
+          }).then(function(j) {
+            var live = j && j.live ? j.live : null;
+            var hw = j && j.hw ? j.hw : {};
+            if (live && live.present) {
+              akidaScore.present = true;
+              akidaScore.className = live.sw_class_name || null;
+              akidaScore.classId = live.sw_class;
+              akidaScore.conf = live.sw_score;
+              akidaScore.hz = hw.throughput_hz || null;
+              akidaScore.p50us = hw.p50_us || null;
+              akidaScore.ts = j.stamped_at_unix || null;
+              window.GAIA_AKIDA_SCORE = akidaScore;
+              if (!IS_LOCAL2 && akidaScore.className) {
+                var map = {
+                  "hyper-local": 0.05,
+                  "sub-local": 0.25,
+                  "local": 0.45,
+                  "remote/null": 0.85
+                };
+                if (map[akidaScore.className] != null) {
+                  LOCALITY_DEPTH2 = LOCALITY_DEPTH2 * 0.5 + map[akidaScore.className] * 0.5;
+                  LOCALITY_TIER2 = akidaScore.className === "remote/null" ? "remote" : akidaScore.className;
+                  locality2.depth = LOCALITY_DEPTH2;
+                  locality2.tier = LOCALITY_TIER2;
+                  syncDepth();
+                }
+              }
+              if (typeof console !== "undefined" && console.debug) {
+                console.debug("[akida] absorb", akidaScore.className, "hz=", akidaScore.hz);
+              }
+            }
+          }).catch(tryNext);
+        }
+        tryNext();
+      }
+      absorbAkidaPulse();
+      setInterval(absorbAkidaPulse, 2e4);
+      window.GAIA_AKIDA_SCORE = akidaScore;
       var zkAnchors = [];
       var knownLatencies = {};
       function registerZKAnchor(name, rtt, ok) {
@@ -2614,6 +2672,40 @@
             ctx2.fillStyle = "rgba(201,168,76," + Math.min(1, bAlpha * 1.1).toFixed(3) + ")";
             ctx2.fillText(bd.organs.gut.extraction, bx, countsY + 56);
           }
+        }
+        ctx2.restore();
+      }
+      if (window.GAIA_AKIDA_SCORE && window.GAIA_AKIDA_SCORE.present) {
+        var ak = window.GAIA_AKIDA_SCORE;
+        var akX = 14;
+        var akY = H2 - 78;
+        var akPulse = 0.55 + Math.sin(breathT2 * 0.45) * 0.2;
+        var akColors = {
+          "hyper-local": "231,76,60",
+          "sub-local": "243,156,18",
+          "local": "52,152,219",
+          "remote/null": "155,89,182"
+        };
+        var akRgb = akColors[ak.className] || "201,168,76";
+        ctx2.save();
+        ctx2.textAlign = "left";
+        ctx2.font = '11px "JetBrains Mono", monospace';
+        ctx2.fillStyle = "rgba(" + akRgb + "," + Math.min(1, akPulse + 0.25).toFixed(3) + ")";
+        ctx2.fillText("AKIDA", akX, akY);
+        ctx2.beginPath();
+        ctx2.arc(akX + 52, akY - 4, 3.5, 0, TAU2);
+        ctx2.fillStyle = "rgba(" + akRgb + "," + Math.min(1, akPulse * 1.4).toFixed(3) + ")";
+        ctx2.fill();
+        ctx2.font = '10px "JetBrains Mono", monospace';
+        ctx2.fillStyle = "#c9d1d9";
+        ctx2.fillText(String(ak.className || "?"), akX, akY + 14);
+        if (ak.conf != null) {
+          ctx2.fillStyle = "rgba(110,118,129,0.9)";
+          ctx2.fillText("conf " + Number(ak.conf).toFixed(2), akX + 88, akY + 14);
+        }
+        if (ak.hz != null) {
+          ctx2.fillStyle = "rgba(" + akRgb + ",0.75)";
+          ctx2.fillText(Math.round(Number(ak.hz)) + " Hz \xB7 p50 " + (ak.p50us || "?") + "\xB5s", akX, akY + 28);
         }
         ctx2.restore();
       }

@@ -1,0 +1,91 @@
+{
+  "note": "14 alive · 2 no-sock · 0 sock-error",
+  "alive": 14,
+  "missing": 2,
+  "errors": 0,
+  "primals": [
+    {
+      "n": "nestgate",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "songbird",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "petaltongue",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "sweetgrass",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "loamspine",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "rhizocrypt",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "barracuda",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "coralreef",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "bingocube",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "beardog",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "skunkbat",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "squirrel",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "toadstool",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "swarmvine",
+      "a": true,
+      "sock": true
+    },
+    {
+      "n": "sourdough",
+      "a": false,
+      "sock": false
+    },
+    {
+      "n": "dromedary",
+      "a": false,
+      "sock": false
+    }
+  ],
+  "footprint_count": 2,
+  "drawbridge_note": "drawbridge http.get OK on plain HTTP · HTTPS TLS still peeling",
+  "probedAt": "2026-12-04T20:27:26.023Z"
+}
