@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "organ": "incomplete-track-execution",
+  "ts": "2026-12-13T21:19:36Z",
+  "basalt_plan": "day1-truth-cut + B roster + C scope (peer/Syd deferred next window)",
+  "A": {
+    "local_version": "http://127.0.0.1:8095/api/version",
+    "willis_version": "http://127.0.0.1:8095/api/version on Syd (loopback)",
+    "git_sha": "730054099",
+    "fossil_8795": "killed",
+    "wan_hud_stamped": true,
+    "peer_reduce": "deferred_next_window",
+    "syd_thin_mouth": "deferred_next_window"
+  },
+  "B": {
+    "production_pin": "qwen3:8b",
+    "hermes_demoted": true,
+    "gaia_tissue_demoted_from_roles": true,
+    "catalog": "data/local-ai/model-capability-catalog.json"
+  },
+  "C": {
+    "scope_note": "wateringHole/commercial/EVIDENCE_SCOPE_MERCOR_STANDING_2026-12-13.md",
+    "target_opp": "mercor-swe-standing-2026-12",
+    "kevin_apply": "required_manual",
+    "auto_submit": false
+  }
+}

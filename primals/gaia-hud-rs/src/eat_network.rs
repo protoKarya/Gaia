@@ -18,6 +18,23 @@ fn title_of(raw: &str, stem: &str) -> String {
     stem.replace('-', " ")
 }
 
+/// DET-03: separate investigation entities from commons / science-reference bleed.
+fn namespace_of(raw: &str) -> &'static str {
+    let low = raw.to_ascii_lowercase();
+    if low.contains("namespace = \"science-reference\"")
+        || low.contains("namespace = 'science-reference'")
+        || low.contains("commons")
+        || low.contains("public knowledge")
+        || low.contains("public education")
+    {
+        "science-reference"
+    } else if low.contains("namespace = \"conceptual\"") || low.contains("namespace = 'conceptual'") {
+        "conceptual"
+    } else {
+        "investigation"
+    }
+}
+
 fn resolve(id: &str, stems: &[String]) -> String {
     let k = id.to_ascii_lowercase().replace('_', "-");
     if stems.iter().any(|s| s == &k) { return k; }
@@ -66,8 +83,12 @@ pub fn eat(repo: &Path) -> (Vec<String>, Vec<String>) {
             if stem.starts_with('_') || p.extension().and_then(|x| x.to_str()) != Some("md") { continue; }
             let raw = std::fs::read_to_string(&p).unwrap_or_default();
             let label = title_of(&raw, stem);
+            let ns = namespace_of(&raw);
             let href = format!("https://detroit.primals.eco/network/{folder}/{stem}");
-            nodes.push(format!("{{\"id\":\"{stem}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"detroit\",\"href\":\"{href}\"}}", esc(&label)));
+            nodes.push(format!(
+                "{{\"id\":\"{stem}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"detroit\",\"namespace\":\"{ns}\",\"href\":\"{href}\"}}",
+                esc(&label)
+            ));
             stems.push(stem.to_string());
         }
     }

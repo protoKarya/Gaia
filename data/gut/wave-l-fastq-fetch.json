@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "organ": "wave-l-fastq-fetch",
+  "ts": "2026-12-14T14:40:08Z",
+  "law": "no auto-download \u00b7 human sets GAIA_FETCH_FASTQ=1",
+  "dest": "protoKarya\\LiTHIUM\\client-workspaces\\_public_refs\\fastq",
+  "existing_files": [
+    "SRR5452557_1.fastq.gz",
+    "SRR7760408_1.fastq.gz"
+  ],
+  "manifest": [
+    {
+      "id": "SRR7760408_1",
+      "bioproject": "PRJNA488170",
+      "use_case": "UC14_algae_pond_profile",
+      "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR776/008/SRR7760408/SRR7760408_1.fastq.gz",
+      "note": "Nannochloropsis outdoor 16S \u2014 wetSpring python baseline dataset",
+      "approx_size_hint": "large \u2014 confirm disk before fetch"
+    },
+    {
+      "id": "SRR5452557_1",
+      "bioproject": "PRJNA382322",
+      "use_case": "UC14_algae_pond_profile",
+      "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR545/007/SRR5452557/SRR5452557_1.fastq.gz",
+      "note": "AlgaeParc 2013 bacterial community \u2014 wetSpring python baseline",
+      "approx_size_hint": "large \u2014 confirm disk before fetch"
+    }
+  ],
+  "fetched": [
+    {
+      "id": "SRR7760408_1",
+      "bioproject": "PRJNA488170",
+      "path": "protoKarya\\LiTHIUM\\client-workspaces\\_public_refs\\fastq\\SRR7760408_1.fastq.gz",
+      "bytes": 2152841856,
+      "expected_bytes": 2152841856,
+      "reads_sampled": 32,
+      "status": "downloaded"
+    },
+    {
+      "id": "SRR5452557_1",
+      "bioproject": "PRJNA382322",
+      "path": "protoKarya\\LiTHIUM\\client-workspaces\\_public_refs\\fastq\\SRR5452557_1.fastq.gz",
+      "bytes": 1524389320,
+      "expected_bytes": 1524389320,
+      "reads_sampled": 32,
+      "status": "downloaded"
+    }
+  ],
+  "skipped": [],
+  "status": "fetched"
+}

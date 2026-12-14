@@ -1,0 +1,31 @@
+{
+  "organ": "fly-organism-page-redox",
+  "ts": "2026-12-11T15:50:00Z",
+  "law": "OLD hud/pages → flyBrain · compound eye · GAIA@HOME atomic o.69.0.96.O · bingoCube gaze",
+  "identity": {
+    "brain": "Gaia = flyBrain",
+    "eye": "HUD = compound eye",
+    "body": "nestgate.io",
+    "gaze": "bingoCube + bag of holding",
+    "atomic": "o.69.0.96.O · GAIA@HOME"
+  },
+  "petal": "/static/js/redox/emitted/fly-organism-chrome.js",
+  "rna": "static/rustscript/src/petals/fly-organism-chrome.ts",
+  "wire": "chrome-wire ensureFlyOrganismChrome · doc_wrap FLY_SCRIPTS · senses-boot",
+  "shells_redoxed": [
+    "doc_wrap (all)",
+    "university",
+    "detroit",
+    "browse",
+    "nestgate",
+    "signal",
+    "atlas",
+    "tube",
+    "paintings",
+    "bingo",
+    "flybrain",
+    "anchor"
+  ],
+  "ux": "#fly-organism-ribbon · BRAIN · EYE · BODY · bingoCube · GAIA@HOME · o.69.0.96.O",
+  "handoff": "wateringHole/handoffs/HANDOFF_FLY_PAGE_REDOX_028.md"
+}

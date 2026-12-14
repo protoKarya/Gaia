@@ -1,0 +1,13 @@
+{
+  "name": "json",
+  "wall_ms": 122.2,
+  "status": 200,
+  "gpu_before": "25010 MiB, 2 %, 100.51 W, 32.16",
+  "gpu_after": "25006 MiB, 40 %, 122.45 W, 32.84",
+  "prompt_tokens": 28,
+  "completion_tokens": 16,
+  "finish": "stop",
+  "content": "{\"name\": \"Gaia\", \"version\": \"1.0\"}",
+  "tool_calls": null,
+  "gen_tok_s": 130.89
+}

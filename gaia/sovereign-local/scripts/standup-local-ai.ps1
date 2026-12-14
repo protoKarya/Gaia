@@ -94,7 +94,27 @@ try {
   Write-Host ("  fleet :11435 models={0}" -f @($ft.models).Count)
 } catch { Write-Host "  fleet :11435 FAIL $_" }
 
+# Capability truth for discovery consumers (toadStool/squirrel) — no silent cloud
+$probe = Join-Path $Root 'gaia\sovereign-local\scripts\probe-capability-surface.ps1'
+if (Test-Path $probe) {
+  Write-Host ''
+  Write-Host 'capability-surface:'
+  & $probe
+} else {
+  foreach ($pair in @(
+    @{ n = 'qdrant'; u = 'http://127.0.0.1:6333/readyz' },
+    @{ n = 'comfyui'; u = 'http://127.0.0.1:8188/system_stats' }
+  )) {
+    try {
+      $null = Invoke-WebRequest -Uri $pair.u -UseBasicParsing -TimeoutSec 3
+      Write-Host ("  {0} OK" -f $pair.n)
+    } catch {
+      Write-Host ("  {0} capability_unavailable" -f $pair.n)
+    }
+  }
+}
+
 Write-Host ''
 Write-Host 'OpenAI  http://127.0.0.1:11435/v1'
 Write-Host 'Local   http://127.0.0.1:11434'
-Write-Host 'Next    pull-core-models.ps1 · see STANDUP.md'
+Write-Host 'Next    pull-core-models.ps1 · see STANDUP.md · capability-surface.json'

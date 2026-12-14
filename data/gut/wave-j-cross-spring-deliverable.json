@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "organ": "wave-j-cross-spring-deliverable",
+  "workload": "wetSpring.bioinformatics \u00d7 groundSpring.uncertainty \u00d7 Gaia.report",
+  "initiated_via": "HUD/capability-place + local spring math",
+  "placement": {
+    "ok": true,
+    "organ": "capability-place",
+    "workload": "literature",
+    "capability": "inference.ollama",
+    "provider_gate": "polaris_desk",
+    "law": "discover\u00b7compose\u00b7no permanent bind\u00b7no silent cloud",
+    "authorize": "human",
+    "execute": "not_implied_by_discovery"
+  },
+  "inputs": {
+    "format": "OTU count table (site \u00d7 features)",
+    "dataset": "synthetic_public_style_rehearsal",
+    "not_patient_data": true
+  },
+  "wetSpring": {
+    "methods": [
+      "science.diversity"
+    ],
+    "metrics": {
+      "site_A_control": {
+        "shannon": 1.558785625267583,
+        "simpson": 0.7383154156999858,
+        "observed_features": 9.0,
+        "chao1": 10.0,
+        "n_reads": 303
+      },
+      "site_B_treated": {
+        "shannon": 1.024489440144968,
+        "simpson": 0.49964472504047797,
+        "observed_features": 7.0,
+        "chao1": 7.5,
+        "n_reads": 293
+      },
+      "site_C_reference": {
+        "shannon": 1.8559194513695358,
+        "simpson": 0.8204757264722233,
+        "observed_features": 11.0,
+        "chao1": 13.0,
+        "n_reads": 409
+      }
+    },
+    "reference": "barracuda::stats::diversity / wetSpring bio::diversity",
+    "validation": {
+      "uniform_shannon_ln4": true
+    }
+  },
+  "groundSpring": {
+    "methods": [
+      "measurement.bootstrap"
+    ],
+    "uncertainty": {
+      "site_A_control": {
+        "estimate": 1.558785625267583,
+        "bootstrap_mean": 1.5454637710658006,
+        "ci_lower": 1.4511853462048383,
+        "ci_upper": 1.639286284659046,
+        "std_error": 0.04801702566359774,
+        "n_bootstrap": 2000,
+        "confidence": 0.95,
+        "method": "measurement.bootstrap \u00b7 groundSpring pattern"
+      },
+      "site_B_treated": {
+        "estimate": 1.024489440144968,
+        "bootstrap_mean": 1.0144298826512037,
+        "ci_lower": 0.8913180550534241,
+        "ci_upper": 1.131963624378414,
+        "std_error": 0.06159575799492641,
+        "n_bootstrap": 2000,
+        "confidence": 0.95,
+        "method": "measurement.bootstrap \u00b7 groundSpring pattern"
+      },
+      "site_C_reference": {
+        "estimate": 1.8559194513695358,
+        "bootstrap_mean": 1.8427573661504746,
+        "ci_lower": 1.7753857556218011,
+        "ci_upper": 1.9096569315507848,
+        "std_error": 0.03452910454747649,
+        "n_bootstrap": 2000,
+        "confidence": 0.95,
+        "method": "measurement.bootstrap \u00b7 groundSpring pattern"
+      }
+    },
+    "reference": "groundSpring measurement.uncertainty_budget pattern"
+  },
+  "artifacts": {
+    "client_report": "**What was measured**  \nWe assessed biodiversity in three distinct sites using groundSpring data, focusing on microbial community diversity. The metrics included Shannon and Simpson diversity indices, observed features, and Chao1 estimates. These metrics provide insights into the richness and evenness of species within each site. The number of reads (n_reads) was also recorded to reflect the depth of sequencing coverage for each sample.\n\n**Diversity results**  \nSite_C_reference showed the highest biodiversity, with a Shannon index of 1.86, indicating a more even distribution of species. In contrast, Site_B_treated had the lowest Shannon index of 1.02, suggesting reduced diversity. Site_A_control had moderate diversity, with a Shannon index of 1.56. The Chao1 estimator further suggests that Site_C_reference has the highest potential species richness, while Site_B_treated has the lowest.\n\n**Uncertainty**  \nThe results for each site include confidence intervals derived from bootstrap resampling, reflecting the uncertainty in our diversity estimates. For example, the Shannon index for Site_A_control has a 95% confidence interval of 1.45 to 1.64, indicating the range within which the true diversity likely falls. These intervals help quantify the reliability of our observed diversity metrics.\n\n**Limits**  \nOur analysis is based on the data collected from the groundSpring samples and does not include external validation or comparison with other datasets. The Shannon index and other diversity metrics are sensitive to sampling depth and may not fully capture the complexity of microbial communities. Additionally, the Chao1 estimator provides an estimate of unseen species but does not account for all factors influencing biodiversity.",
+    "machine_readable": "this JSON"
+  },
+  "reproducibility": {
+    "seed": 42,
+    "n_bootstrap": 2000,
+    "shannon_log_base": "e (skbio default)",
+    "commands": [
+      "python gaia/sovereign-local/scripts/harvest-spring-capabilities.py",
+      "python gaia/sovereign-local/scripts/wave-j-wetspring-groundspring.py"
+    ]
+  },
+  "limitations": [
+    "Not accredited laboratory testing",
+    "Synthetic OTU table for rehearsal \u2014 replace with authorized client FASTQ/OTU under contract workspace",
+    "Full DADA2/UniFrac Rust pipeline not invoked this wave (math harvest + uncertainty)",
+    "AGPL-3.0-or-later spring license constraints apply to derivative distribution"
+  ],
+  "commercial": {
+    "customer_problem": "Need reproducible microbial diversity summary with confidence intervals",
+    "deliverable": "diversity table + bootstrap CIs + plain-language report",
+    "not_revenue": true,
+    "not_customer_acceptance": true
+  },
+  "resources": {
+    "elapsed_s": 5.97,
+    "gpu_note": "CPU math this path; GPU diversity available in wetSpring validate_diversity_gpu when stamped"
+  },
+  "license": "AGPL-3.0-or-later (spring lineage)"
+}

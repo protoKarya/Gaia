@@ -118,9 +118,10 @@ pub fn page(repo: &Path) -> String {
 <link rel='stylesheet' href='/static/css/experiments-desk.css?v=4'></head>\
 <body class='exp-desk' data-hud-ide='browser' data-experiment-lab='experiments' data-preprint='gps-zenodo'>\
 <div class='exp-shell'>\
-<p class='exp-kicker'>MESH · HEART biomeGate · SHALLOW Willis · PREPRINT LIVE</p>\
+<p class='exp-kicker'>MESH · LiTHIUM SUITE · sporePrint THESIS · PREPRINT LIVE</p>\
 <h1>Live experiments</h1>\
-<p class='exp-lead'>tideGlass One Health + GPS Zenodo <a href='https://doi.org/10.5281/zenodo.17653393'>10.5281/zenodo.17653393</a> — human·dog·cat then the kingdom. Every cell/skin pick is a run.</p>\
+<p class='exp-lead'><a href='/lithium'><b>LiTHIUM</b></a> is the full applied suite on this desk — packages, Springs, and living sporePrint thesis. tideGlass + GPS Zenodo <a href='https://doi.org/10.5281/zenodo.17653393'>10.5281/zenodo.17653393</a> still dwell here.</p>\
+<div id='lithium-lab' data-petal='lithium-lab'></div>\
 <div id='tideglass-kingdom' data-petal='tideglass-kingdom'></div>\
 <div id='tideglass-redox' data-petal='tideglass-redox'></div>\
 <div id='tideglass-gis' data-petal='tideglass-gis'></div>\
@@ -141,14 +142,41 @@ pub fn page(repo: &Path) -> String {
 <script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
 <script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
+<script src='/static/js/redox/emitted/lithium-lab.js?v=3'></script>\
 <script src='/static/js/redox/emitted/tideglass-kingdom.js?v=3'></script>\
-<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=3'></script>\
 <script src='/static/js/redox/emitted/tideglass-gis.js?v=3'></script>\
 <script src='/static/js/redox/emitted/null-center-walk.js?v=1'></script>\
 <script src='/static/js/redox/emitted/gps-preprint-lab.js?v=2'></script>\
-<script src='/static/js/redox/emitted/experiments-desk.js?v=9'></script>\
+<script src='/static/js/redox/emitted/experiments-desk.js?v=11'></script>\
 </body></html>"
     )
+}
+
+/// LiTHIUM full suite living face — packages + spring probe + sporePrint thesis.
+pub fn lithium_page(_repo: &Path) -> String {
+    "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
+<title>LiTHIUM · living suite · sporePrint thesis</title>\
+<meta name='description' content='LiTHIUM applied scientific suite on HUD — packages, Springs, sporePrint thesis chapters live'>\
+<link rel='canonical' href='https://hud.primals.eco/lithium'>\
+<link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp6'>\
+<link rel='stylesheet' href='/static/css/experiments-desk.css?v=8'></head>\
+<body class='exp-desk' data-hud-ide='browser' data-experiment-lab='lithium-suite' data-preprint='lithium-suite' data-lithium='1'>\
+<div class='exp-shell'>\
+<p class='exp-kicker'>LiTHIUM · FULL SUITE · sporePrint THESIS · MESH</p>\
+<h1>LiTHIUM living</h1>\
+<p class='exp-lead'>Applied composition of Springs + primals — not a new science layer. Bring sporePrint pages and thesis chapters to life; stamp runs into the experiment ledger. <kbd>n</kbd>/<kbd>p</kbd> steps thesis chapters.</p>\
+<div id='lithium-lab' data-petal='lithium-lab'></div>\
+<div id='tideglass-redox' data-petal='tideglass-redox'></div>\
+<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='/enzyme'>enzyme</a> · <a href='/barracuda'>barraCuda</a> · <a href='/gps'>GPS</a> · <a href='/lithium#page-science-CROSS_SPRING_EVIDENCE_MAP'>science map</a> · <a href='/sporeprint/'>sporePrint</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a></p>\
+</div>\
+<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
+<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
+<script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
+<script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
+<script src='/static/js/redox/emitted/lithium-lab.js?v=3'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=3'></script>\
+</body></html>".into()
 }
 
 /// Dedicated GPS / tideGlass face — LIVE experiment renders first · GIS/preprint secondary.
@@ -176,15 +204,15 @@ pub fn gps_page(_repo: &Path) -> String {
 <div id='tideglass-gis' data-petal='tideglass-gis'></div>\
 <div id='gps-preprint-lab' data-petal='gps-preprint-lab'></div>\
 </details>\
-<p class='muted'><a href='/experiments'>all live labs desk</a> · <a href='/enzyme'>enzyme</a> · <a href='/barracuda'>barraCuda</a> · <a href='#tideglass-gis-wrap'>science GIS</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a> · <a href='https://nestgate.io/play'>Numinous PLAY</a></p>\
+<p class='muted'><a href='/experiments'>desk</a> · <a href='/lithium'>LiTHIUM</a> · <a href='/enzyme'>enzyme</a> · <a href='/barracuda'>barraCuda</a> · <a href='#tideglass-gis-wrap'>science GIS</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a> · <a href='https://nestgate.io/play'>Numinous PLAY</a></p>\
 </div>\
 <script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
-<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
+<script src='/static/js/redox/emitted/chrome-wire.js?v=112'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
 <script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
-<script src='/static/js/redox/emitted/tideglass-live.js?v=1'></script>\
+<script src='/static/js/redox/emitted/tideglass-live.js?v=2'></script>\
 <script src='/static/js/redox/emitted/tideglass-kingdom.js?v=3'></script>\
-<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=3'></script>\
 <script src='/static/js/redox/emitted/tideglass-gis.js?v=3'></script>\
 <script src='/static/js/redox/emitted/null-center-walk.js?v=1'></script>\
 <script src='/static/js/redox/emitted/gps-preprint-lab.js?v=2'></script>\
@@ -207,14 +235,14 @@ pub fn barracuda_page(_repo: &Path) -> String {
 <p class='exp-lead'>Vendor-agnostic GPU science engine on the mesh. <b>Now</b> = Zenodo face dwellable on WAN. <b>Next</b> = ingest + remake ALL tensors in model Ds and AI as shaders.</p>\
 <div id='barracuda-preprint-lab' data-petal='barracuda-preprint-lab'></div>\
 <div id='tideglass-redox' data-petal='tideglass-redox'></div>\
-<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='/gps'>GPS sibling</a> · <a href='#tensors-as-shaders'>tensors→shaders</a> · <a href='https://doi.org/10.5281/zenodo.23600720'>DOI</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a></p>\
+<p class='muted'><a href='/experiments'>← desk</a> · <a href='/lithium'>LiTHIUM</a> · <a href='/gps'>GPS</a> · <a href='#tensors-as-shaders'>tensors→shaders</a> · <a href='https://doi.org/10.5281/zenodo.23600720'>DOI</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a></p>\
 </div>\
 <script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
 <script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
 <script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
 <script src='/static/js/redox/emitted/barracuda-preprint-lab.js?v=4'></script>\
-<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=3'></script>\
 </body></html>".into()
 }
 
@@ -225,21 +253,21 @@ pub fn enzyme_page(_repo: &Path) -> String {
 <meta name='description' content='Generation-verification asymmetry · enzymes as physical evidence for P != NP · nest dogfood'>\
 <link rel='canonical' href='https://hud.primals.eco/enzyme'>\
 <link rel='stylesheet' href='/static/css/gaia-unify.css?v=exp5'>\
-<link rel='stylesheet' href='/static/css/experiments-desk.css?v=5'></head>\
+<link rel='stylesheet' href='/static/css/experiments-desk.css?v=8'></head>\
 <body class='exp-desk' data-hud-ide='browser' data-experiment-lab='pnp-enzyme' data-preprint='pnp-enzyme'>\
 <div class='exp-shell'>\
-<p class='exp-kicker'>P≠NP · ENZYME · METHODOLOGY · MESH</p>\
+<p class='exp-kicker'>P≠NP · ENZYME · METHODOLOGY · MESH · LiTHIUM</p>\
 <h1>Enzyme thesis living</h1>\
-<p class='exp-lead'>Generation is harder than verification — enzymes + genome as physical evidence. <b>Now</b> = crown thesis dwellable on WAN. <b>Dogfood</b> = nest must keep AI-generate + compiler-verify asymmetry intact.</p>\
+<p class='exp-lead'>Generation is harder than verification — enzymes + genome as physical evidence. <b>Now</b> = crown thesis dwellable on WAN. <b>Suite</b> = open in <a href='/lithium#thesis-enzyme'>LiTHIUM</a>. <b>Dogfood</b> = nest keeps AI-generate + compiler-verify asymmetry intact.</p>\
 <div id='pnp-enzyme-lab' data-petal='pnp-enzyme-lab'></div>\
 <div id='tideglass-redox' data-petal='tideglass-redox'></div>\
-<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='/barracuda'>barraCuda</a> · <a href='/gps'>GPS</a> · <a href='https://protokarya.github.io/sporePrint/methodology/p-np-enzyme-thesis/'>crown</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a></p>\
+<p class='muted'><a href='/experiments'>← all live experiments</a> · <a href='/lithium'>LiTHIUM</a> · <a href='/barracuda'>barraCuda</a> · <a href='/gps'>GPS</a> · <a href='https://protokarya.github.io/sporePrint/methodology/p-np-enzyme-thesis/'>crown</a> · <a href='https://kevin.primals.eco/'><b>NULL CENTER</b></a></p>\
 </div>\
 <script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>\
 <script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script>\
 <script src='/static/js/redox/emitted/viz-frame.js?v=1'></script>\
 <script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script>\
 <script src='/static/js/redox/emitted/pnp-enzyme-lab.js?v=1'></script>\
-<script src='/static/js/redox/emitted/tideglass-redox.js?v=2'></script>\
+<script src='/static/js/redox/emitted/tideglass-redox.js?v=3'></script>\
 </body></html>".into()
 }

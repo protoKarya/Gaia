@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "organ": "wave-l-fastq-capped-e2e",
+  "ts": "2026-12-13T22:07:24Z",
+  "law": "capped synth FASTQ \u00b7 exercise wetSpring parsers \u00b7 not full DADA2 \u00b7 not client data",
+  "wetSpring_tree": true,
+  "wetSpring_release_bins": 0,
+  "fixture": "protoKarya\\LiTHIUM\\validation\\fixtures\\synth_16s.fastq",
+  "parser": "wetSpring.validate_public_16s_python.parse_fastq_gz+quality_filter+shannon",
+  "scipy_import": true,
+  "reads_parsed": 5,
+  "reads_after_qc": 5,
+  "unique_sequences": 3,
+  "shannon": 0.950271,
+  "elapsed_s": 1.735,
+  "dada2": {
+    "state": "blocked",
+    "reason": "no validate_* release binaries \u00b7 public BioProject FASTQ not on disk",
+    "next_action": "cargo build -p wetSpring validate_16s_pipeline \u00b7 fetch MiSeq_SOP under contract workspace"
+  },
+  "lithium_composition": "LiTHIUM may cite this as harvested wetSpring surface evidence \u00b7 must not claim DADA2"
+}

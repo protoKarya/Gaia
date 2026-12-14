@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "demo": "scientific_ai_evaluation",
+  "item": "Compute 17*19. Reply with the integer only.",
+  "expected": 323,
+  "response": "323",
+  "thinking_present": false,
+  "numerical_correct": true,
+  "elapsed_s": 0.06,
+  "portfolio": "experimental",
+  "notes": "think left enabled at Ollama; HUD chat preserves thinking field. Demo generate uses think=false only to obtain a scoreable integer."
+}

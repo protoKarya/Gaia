@@ -1,22 +1,29 @@
-{
+﻿{
     "ok":  true,
     "organ":  "node-atomic-facade",
     "role":  "Rust COMPUTE backend for all local AI",
     "law":  "NODE=compute · Ollama=tongue · Comfy=media · ATOMIC=:7780 tip",
-    "ts":  "2026-12-09T14:48:35.4583445Z",
+    "ts":  "2026-12-12T23:08:44.2459524Z",
     "family":  "polaris",
     "tip":  {
                 "openai":  "http://127.0.0.1:7780/v1",
                 "comfy":  "http://127.0.0.1:8188",
                 "fleet":  "http://127.0.0.1:11435",
-                "ollama":  "http://127.0.0.1:11434"
+                "ollama":  "http://127.0.0.1:11434",
+                "basalt":  "http://127.0.0.1:18080/v1"
             },
     "compute":  {
                     "toadstool":  "127.0.0.1:7792",
                     "barracuda":  "127.0.0.1:7793",
                     "coralreef":  "127.0.0.1:7794",
+                    "basalt_gpu":  "http://127.0.0.1:18080/v1",
                     "jsonrpc":  "newline-delimited JSON-RPC 2.0"
                 },
+    "pcie":  {
+                 "lease":  "data/gut/gpu-lease.json",
+                 "discovery":  "runtime/xdg/ecoPrimals/basalt-polaris.json",
+                 "law":  "Basalt MoE · hot experts on 5090 · cold in system RAM · PCIe beats full-weight Ollama for heavy act"
+             },
     "env":  {
                 "BARRACUDA_GPU_ADAPTER":  "NVIDIA",
                 "BARRACUDA_DISPATCH_ADDR":  "127.0.0.1:7792",
@@ -42,6 +49,10 @@
                                 }
               },
     "mouths":  {
+                   "basalt_gpu":  {
+                                      "ok":  true,
+                                      "status":  200
+                                  },
                    "fleet_spine":  {
                                        "ok":  true,
                                        "status":  200
@@ -51,8 +62,8 @@
                                         "status":  200
                                     },
                    "comfy_media":  {
-                                       "ok":  true,
-                                       "status":  200
+                                       "error":  "Unable to connect to the remote server",
+                                       "ok":  false
                                    },
                    "polaris_tongue":  {
                                           "ok":  true,
@@ -62,19 +73,19 @@
     "started":  [
                     {
                         "name":  "coralreef",
-                        "pid":  31332,
+                        "pid":  14244,
                         "port":  7794,
                         "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\coralreef.exe"
                     },
                     {
                         "name":  "toadstool",
-                        "pid":  20520,
+                        "pid":  32556,
                         "port":  7792,
                         "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\toadstool.exe"
                     },
                     {
                         "name":  "barracuda",
-                        "pid":  36884,
+                        "pid":  29468,
                         "port":  7793,
                         "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\barracuda.exe"
                     }

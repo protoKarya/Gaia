@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gaia · NPU · three-body</title>
+  <style>
+    :root { --ink:#e8e4dc; --muted:#8a857e; --gold:#f5c542; --bg:#0e0d0b; --card:#1a1814; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.45 "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink); padding:24px; }
+    h1 { font-size:1.25rem; color:var(--gold); margin:0 0 4px; font-weight:600; letter-spacing:.04em; }
+    .law { color:var(--muted); margin-bottom:20px; font-size:12px; }
+    .card { background:var(--card); border:1px solid #2a2620; border-radius:8px; padding:14px 16px; margin-bottom:12px; max-width:42rem; }
+    .k { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+    .v { margin-top:4px; word-break:break-word; }
+    a { color:#4a9fd4; }
+    code { font-size:12px; color:#c4a35a; }
+    #seats { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .seat { border:1px solid #3a342c; padding:6px 10px; border-radius:6px; font-size:12px; }
+  </style>
+</head>
+<body>
+  <h1>NPU · THREE-BODY</h1>
+  <p class="law">borrowed · never stolen · Drosophila connectome reservoir → CR3BP · FootPrint + HUD</p>
+  <div class="card" id="stamp">loading gut…</div>
+  <div class="card">
+    <div class="k">FootPrint</div>
+    <div class="v">Sol orrery → <b>CR3BP · NPU</b> · source <code>cr3bp-connectome</code></div>
+  </div>
+  <script>
+    (async () => {
+      const el = document.getElementById('stamp');
+      try {
+        const r = await fetch('/data/gut/npu-threebody-connectome-pivot.json', { cache: 'no-store' });
+        const j = await r.json();
+        const seats = (j.npu_seats || []).map(s => `<span class="seat">${s}</span>`).join('');
+        el.innerHTML = `
+          <div class="k">organ</div><div class="v">${j.organ || ''}</div>
+          <div class="k" style="margin-top:10px">paper</div><div class="v">${j.paper || ''}</div>
+          <div class="k" style="margin-top:10px">task</div><div class="v"><b>${j.task || ''}</b></div>
+          <div class="k" style="margin-top:10px">absorb</div><div class="v"><code>${j.absorb || ''}</code></div>
+          <div class="k" style="margin-top:10px">NPU seats</div><div id="seats">${seats}</div>
+          <div class="k" style="margin-top:10px">ethic</div><div class="v">${j.ethic || ''}</div>
+          <div class="v" style="margin-top:12px"><a href="/data/reality/cr3bp-connectome.geojson">reality geojson</a>
+          · <a href="/data/gut/npu-threebody-connectome-pivot.json">raw gut</a></div>`;
+      } catch (e) {
+        el.textContent = 'gut stamp unreachable · ' + e;
+      }
+    })();
+  </script>
+</body>
+</html>

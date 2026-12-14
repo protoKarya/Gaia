@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hud.primals.eco/static/site/sitemap.xml

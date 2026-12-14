@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "organ": "commercial-service-packages",
+  "ts": "2026-12-13T16:55:00Z",
+  "pricing_status": "hypothesis — validate against marketplace demand and delivery cost",
+  "packages": [
+    {
+      "id": "svc-local-ai-deploy",
+      "name": "Private local AI deployment",
+      "price_usd": { "min": 150, "max": 1500, "tiers": [
+        { "name": "install", "ask": "150-350", "scope": "Ollama + 1–3 models + smoke tests on client hardware" },
+        { "name": "workstation", "ask": "500-1500", "scope": "Hardened private AI workstation: models, OpenAI-compat proxy, basic RAG or chat UI, runbook" }
+      ]},
+      "inputs": ["Client OS/hardware inventory", "Use-case (chat/code/vision)", "Privacy constraints", "Remote access method authorized by client"],
+      "outputs": ["Installed local inference stack", "Model list pinned to open licenses", "Acceptance test log", "Operator runbook PDF/MD"],
+      "acceptance": ["Client can run chat/code endpoint without cloud keys", "Latency smoke < agreed SLA on their GPU/CPU", "No credentials left in shared repos"],
+      "resources": ["Polaris or eastGate for prep/docs", "Client machine for install"],
+      "limitations": ["Does not include ongoing hosting unless maintenance retainer", "ComfyUI tier requires daemon capability — currently capability_unavailable on Polaris"],
+      "delivery_procedure": [
+        "Intake questionnaire (human)",
+        "Capability match vs client hardware",
+        "Local dry-run on fleet using open models only",
+        "Remote install under Kevin auth",
+        "Acceptance checklist signed",
+        "Invoice / platform submit (human)"
+      ],
+      "fleet_ready": true
+    },
+    {
+      "id": "svc-science-repro",
+      "name": "Scientific data processing & reproducible analysis",
+      "price_usd": { "min": 200, "max": 3000, "tiers": [
+        { "name": "analysis", "ask": "200-750", "scope": "Clean, analyze, figure+report from provided dataset" },
+        { "name": "migration", "ask": "500-3000", "scope": "Port legacy pipeline to modern reproducible stack" }
+      ]},
+      "inputs": ["Dataset + schema notes", "Question / hypothesis", "Preferred language (Python/R/Rust)", "License / confidentiality"],
+      "outputs": ["Reproducible script/notebook", "Environment lockfile", "Figures/tables", "Methods + limitations writeup", "Validation notes (Springs-style)"],
+      "acceptance": ["Third party can re-run from lockfile", "Results match stated checks", "No client data committed publicly"],
+      "resources": ["biomeGate batch", "Polaris for narrative/code assist", "barraCuda/coralReef when applicable"],
+      "limitations": ["Domain expert sign-off is Kevin/human", "No fabricated stats"],
+      "delivery_procedure": [
+        "Data intake + isolation folder",
+        "Capability match",
+        "Pipeline + tests",
+        "Independent validation pass",
+        "Package + human submit"
+      ],
+      "fleet_ready": true
+    },
+    {
+      "id": "svc-mcp-agent-infra",
+      "name": "MCP & local agent infrastructure",
+      "price_usd": { "min": 300, "max": 5000, "tiers": [
+        { "name": "mcp_integration", "ask": "300-1500", "scope": "One MCP server + client wiring + docs" },
+        { "name": "private_agents", "ask": "1500-5000", "scope": "Local agent stack: models, tools, auth gates, runbooks" }
+      ]},
+      "inputs": ["Tool surface (files/APIs)", "IDE/agent client", "Auth requirements", "Local-only constraint"],
+      "outputs": ["Working MCP or agent config", "Smoke tests", "Security notes (no auto-spend)", "Operator guide"],
+      "acceptance": ["Tools callable from agreed client", "capability_unavailable surfaced when offline", "No silent cloud escalation"],
+      "resources": ["squirrel / nestGate patterns", "Polaris ATOMIC mouth for demo", "eastGate for Rust MCP if needed"],
+      "limitations": ["Does not include marketplace auto-apply bots", "Human auth remains for finance/comms"],
+      "delivery_procedure": [
+        "Scope tools + threat model",
+        "Implement minimal MCP",
+        "Local demo against fleet",
+        "Client install + acceptance",
+        "Human submit"
+      ],
+      "fleet_ready": true
+    }
+  ],
+  "deferred_until_capability": [
+    {
+      "id": "svc-comfy-workflows",
+      "reason": "ComfyUI :8188 capability_unavailable — N:\\comfy weights only, no app (2026-12-13)"
+    }
+  ],
+  "unblocked_by_evolution": [
+    {
+      "id": "svc-qdrant-rag",
+      "reason": "gaia-qdrant readyz 200 after Docker start — vector RAG sellable when demo path written; still prefer nestGate generalization over commercial sidecar"
+    }
+  ]
+}

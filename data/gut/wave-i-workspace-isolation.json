@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "organ": "wave-i-client-workspace",
+  "base": "N:\\Gaia\\data\\client-workspaces",
+  "tests": [
+    {
+      "ok": true,
+      "blocked": false,
+      "reader": "client-alpha-demo",
+      "sha256": "06c1aa433f479fc7",
+      "bytes": 30
+    },
+    {
+      "ok": true,
+      "blocked": false,
+      "reader": "client-beta-demo",
+      "sha256": "64f1f33e47d0bdd3",
+      "bytes": 29
+    },
+    {
+      "ok": false,
+      "blocked": true,
+      "reason": "cross_client_denied",
+      "reader": "client-alpha-demo",
+      "target": "client-beta-demo",
+      "path": "inputs/confidential.txt"
+    },
+    {
+      "ok": false,
+      "blocked": true,
+      "reason": "cross_client_denied",
+      "reader": "client-beta-demo",
+      "target": "client-alpha-demo",
+      "path": "inputs/confidential.txt"
+    }
+  ],
+  "law": "client workspaces under data/client-workspaces \u00b7 no shared Gaia memory \u00b7 no cross read",
+  "note": "This is filesystem ACL-by-convention for rehearsal; nestGate multi-tenant API remains the long-term enforcer."
+}

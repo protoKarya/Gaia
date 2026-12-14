@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "organ": "wave-h-east-willis-stamp",
+  "ts": "2026-12-13T20:30:00Z",
+  "dns_changed": false,
+  "eastgate": {
+    "hud": "rebuilt on host (cargo under /home/eastgate/.cargo/bin)",
+    "listen": "0.0.0.0:8095",
+    "systemd": "inactive — bare nohup (install to /usr/local/bin denied)",
+    "api_local_ai": "new law preferred hermes4:14b",
+    "lan_proof": "http://192.168.4.248:8095/api/local-ai 200"
+  },
+  "willisSyd": {
+    "ip": "170.64.190.68",
+    "binary": "ferried from eastGate release",
+    "service": "gaia-hud active user gaia bind 127.0.0.1:8095",
+    "api_local_ai": "new law",
+    "origin_primal_eco": "Host primal.eco → telescope zenith title",
+    "tls_from_polaris": "https via --resolve primal.eco:443:170.64.190.68 → 200 zenith"
+  },
+  "public_dns": {
+    "primal.eco": "still Cloudflare 172.67.136.60",
+    "cutover": "not performed — origin now answers; NS/proxy change still needs Kevin"
+  }
+}

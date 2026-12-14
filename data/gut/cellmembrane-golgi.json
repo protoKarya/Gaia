@@ -1,0 +1,24 @@
+{
+  "organ": "cellMembrane",
+  "alias": "golgiBody",
+  "ts": "2026-12-11T15:55:00Z",
+  "law": "cellMembrane/ IS the golgiBody · Pure Rust membrane primal · periplasm + outer membrane on OVH US",
+  "seat": {
+    "repo": "N:/Gaia/cellMembrane",
+    "junction": "protoKarya/cellMembrane → N:/Gaia/cellMembrane",
+    "host": "golgiBody",
+    "ip": "40.160.96.29",
+    "ssh": "golgi",
+    "provider": "ovh-us",
+    "config": "cellMembrane/membrane.toml"
+  },
+  "channels": ["signal", "relay", "surface"],
+  "hud_tissue": {
+    "object_membrane": "every object membrane pushes neighbor cells",
+    "bingo_bag": "every room static bingoCube QR id",
+    "rna": "static/rustscript/src/petals/{bingo-bag,object-membrane}.ts",
+    "protein": "static/js/redox/emitted/*.js · MEITOU emit only"
+  },
+  "meitou_law": "RNA=rustscript petals · protein=emitted JS · DNA=Rust primals · no new hand-JS",
+  "handoff": "wateringHole/handoffs/HANDOFF_MEITOU_BACK_CELLMEMBRANE_GOLGI_025.md"
+}

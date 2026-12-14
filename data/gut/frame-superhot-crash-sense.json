@@ -1,0 +1,14 @@
+{
+  "organ": "frame-superhot-crash-sense",
+  "ts": "2026-12-10T17:58:00Z",
+  "hands": "off",
+  "frametop_parked": true,
+  "superhot": {
+    "build": "native_apk_androidarm64",
+    "appid": 617830,
+    "symptom": "FOCUSED_then_vulkan_device_lost_exit",
+    "vk": ["GetDeltas_vkerror_2", "fence_-4", "queue_submit_-4"],
+    "vrcompositor": "SIGABRT"
+  },
+  "next": "restart_SteamVR_retest_Superhot"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ready",
+  "wall_ms": 4564.6,
+  "status": 200,
+  "gpu_before": "24841 MiB, 3 %, 35.85 W, 30.09",
+  "gpu_after": "24966 MiB, 7 %, 64.78 W, 31.17",
+  "prompt_tokens": 20,
+  "completion_tokens": 2,
+  "finish": "stop",
+  "content": "ready",
+  "tool_calls": null,
+  "gen_tok_s": 0.44
+}

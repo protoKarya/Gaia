@@ -1,0 +1,9 @@
+{
+  "organ": "frame-hands-headless-wait",
+  "ts": "2026-12-10T17:14:00Z",
+  "status": "downloading_zip_need_sudo_once",
+  "zip": "~/.cache/frametop/release/Frametop.zip.part",
+  "install_script": "~/.gaia/octopus/frametop/install-hands-live.sh",
+  "helper": "scripts/frame-hands-live.ps1",
+  "blocker": "steamos sudo password for setcap on ft-camd"
+}

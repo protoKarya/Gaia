@@ -113,12 +113,13 @@ hostnames = ["art.primals.eco", "game.primals.eco", "academy.primals.eco", "camp
 type = "proxy"
 upstream = "gaia.home:8443"
 
-# === INNER TRANS - primal.eco (redirect to plural) ===
+# === UP mouth - primal.eco telescope (Willis WAN is SoT; LAN proxy → gaia-hud UP face) ===
+# Law: primal.eco looks UP · not a typo of primals.eco · do NOT 301 to plural
 [[sites]]
-hostnames = ["primal.eco", "www.primal.eco"]
+hostnames = ["primal.eco", "www.primal.eco", "hud.primal.eco", "water.primal.eco"]
 [sites.backend]
-type = "redirect"
-target = "https://primals.eco"
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
 
 # === Catch-all wildcard ===
 [[sites]]

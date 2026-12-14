@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "organ": "redox-tombstones",
+  "ts": "2026-12-13T22:20:00Z",
+  "law": "archive with visible tombstone · do not silent-delete · remove from primary before adding surfaces",
+  "wave": "L",
+  "archived": [
+    {
+      "id": "notebook-swarm",
+      "label": "Notebook swarm (primary rail)",
+      "href": "/api/experiments",
+      "why": "69 notebook + 29 notebook-exp labs clutter desk; still invocable via API / +N more",
+      "status": "archived_from_primary",
+      "invocable": true
+    },
+    {
+      "id": "api-feet-spam",
+      "label": "api-feet ledger spam face",
+      "href": "/api/experiments/runs?lab=api-feet",
+      "why": "100+ noise runs; not a scientific working surface",
+      "status": "archived_from_primary",
+      "invocable": true
+    },
+    {
+      "id": "earth-footprint-as-tissue",
+      "label": "Earth FootPrint mistaken as tissue GIS",
+      "href": "https://footprint.primals.eco/",
+      "why": "Other organ · already separated in redox earth filter",
+      "status": "archived_from_suite_default",
+      "invocable": true
+    },
+    {
+      "id": "dark-dashboard-orphans",
+      "label": "Unopened dark-mode dashboard faces",
+      "href": "/api/tombstones",
+      "why": "Basalt: archive unopened 30d faces; keep tombstone visible",
+      "status": "policy_hold",
+      "invocable": false,
+      "note": "Enumerate via soak of page-open kinds when measured"
+    }
+  ],
+  "kept_primary": ["lithium-suite", "lithium-thesis", "lithium-pages", "tideglass-redox", "anderson-lab"],
+  "removed_from_primary_count": 3,
+  "next": "do not add doors until more tombstones land"
+}

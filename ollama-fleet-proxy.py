@@ -201,17 +201,20 @@ def _heart_url():
     return g["url"] if g else "http://192.168.4.114:11434"
 
 
-# Soft aliases when clients ask for a tag that only exists on a flaky overwatch gate.
+# Aliases only when the target tag is a real, present model. Deleted gaia-tissue
+# names are not rewritten: the seat that was asked returns the miss.
 MODEL_ALIASES = {
     "qwen2.5:7b": "qwen2.5:7b-instruct",
     "qwen2.5:latest": "qwen2.5:7b-instruct",
-    # Cline/UI truncates date tags
-    "gaia-tissue-code:2026-12-0": "gaia-tissue-code:2026-12-07",
-    "gaia-tissue-code:2026-12": "gaia-tissue-code:2026-12-07",
 }
 
-# Cline Act mode always sends tools. Older tissues (FROM qwen2.5-coder) → Ollama 400.
-TOOLS_CAPABLE_DEFAULT = "qwen3.8:27b"
+# Used only when the caller omits a model. Never as a stand-in for a named tag.
+PRODUCTION_PIN = "qwen3:8b"
+
+
+def _archived(model_name: str) -> bool:
+    name = (model_name or "").lower()
+    return name.startswith("gaia-tissue") or name.startswith("gaia-self")
 
 
 def _rewrite_model(model_name: str) -> str:
@@ -219,14 +222,7 @@ def _rewrite_model(model_name: str) -> str:
 
 
 def _rewrite_for_tools(model_name: str, data: dict) -> str:
-    """If client asks for tools on a non-tools tissue, swap to the local agent king."""
-    if not isinstance(data, dict):
-        return model_name
-    if not data.get("tools"):
-        return model_name
-    m = (model_name or "").lower()
-    if m.startswith("gaia-tissue-") or m in ("", "default"):
-        return TOOLS_CAPABLE_DEFAULT
+    """Tool calls keep the requested model. A deleted tissue name is not swapped."""
     return model_name
 
 
@@ -405,18 +401,24 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
                 self._json({"error": str(e)}, 500)
             return
 
-        # Parse model from body — default to coliseum coding tissue (not eastGate-only tags)
-        model = "gaia-tissue-code:2026-12-07"
+        # An omitted model uses the production pin and is logged. A named model is not replaced.
+        model = PRODUCTION_PIN
+        omitted = True
         stream = False
         data = {}
         try:
             data = json.loads(body) if body else {}
-            model = data.get("model", model) or model
+            named = data.get("model")
+            if isinstance(named, str) and named.strip():
+                model = named.strip()
+                omitted = False
             stream = bool(data.get("stream", False))
         except Exception:
             pass
+        if omitted:
+            print(f"[default] omitted model -> {model}", flush=True)
 
-        # Rewrite aliases in-body so fallback + upstream see a heart-resident tag
+        # Rewrite only aliases whose target still exists.
         rewritten = _rewrite_model(model)
         tools_rewritten = _rewrite_for_tools(rewritten, data if isinstance(data, dict) else {})
         if tools_rewritten != rewritten:
@@ -427,6 +429,15 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
             body = json.dumps(data).encode()
             print(f"[alias] {model} -> {rewritten}", flush=True)
             model = rewritten
+
+        if _archived(model):
+            print(f"[archived] {model} capability_unavailable", flush=True)
+            self._json({
+                "error": "capability_unavailable",
+                "model": model,
+                "reason": "archived tag is not rewritten and is not loaded",
+            }, 404)
+            return
 
         target = pick_gate(model)
         gate_name = next((gid for gid, g in GATES.items() if g["url"] == target), "unknown")
@@ -469,10 +480,8 @@ class FleetHandler(http.server.BaseHTTPRequestHandler):
             print(f"[error] {gate_name} failed for {model}: {e}", flush=True)
             heart = _heart_url()
             if target != heart:
-                # Force heart-resident coding tissue on OpenAI chat fallback
+                # Same model, other seat. The name is not changed.
                 fb_model = model
-                if path.startswith("/v1/chat") and "gaia-tissue-code" not in (model or ""):
-                    fb_model = "gaia-tissue-code:2026-12-07"
                 fb_body = body
                 try:
                     doc = json.loads(body.decode() if isinstance(body, (bytes, bytearray)) else (body or "{}"))

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "organ": "mendeleev-hud-keyboard-hold",
+  "stamp": "2026-12-12",
+  "law": "HUD keyboard = unified Keyboard of Mendeleev · epitope table is the key surface",
+  "pieces_redoxed": [
+    "static/mendeleev.html",
+    "data/organs/mendeleev.json",
+    "plasmids/periodic-keyboard-MxL-gastrulate.json",
+    "chipmunk elements/periodic/mendeleev",
+    "living_organs periodic|elements → mendeleev"
+  ],
+  "sot": "/data/gut/mendeleev-keyboard.json",
+  "petal": "static/rustscript/src/petals/mendeleev-keyboard.ts",
+  "protein": "/static/js/redox/emitted/mendeleev-keyboard.js",
+  "hud_control": "Table · data-act=mendel on hud-control-pad",
+  "full_page": "/mendeleev",
+  "api": ["/api/mendeleev", "/api/mendeleev-keyboard", "/data/gut/mendeleev-keyboard.json"],
+  "n_elements": 103,
+  "n_groups": 14,
+  "n_gaps": 6,
+  "note": "116 in copy is epitope aspiration; SoT carries observed cells + predicted gaps"
+}

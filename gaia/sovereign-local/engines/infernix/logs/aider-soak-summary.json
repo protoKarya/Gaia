@@ -1,0 +1,13 @@
+{
+  "client": "aider-0.86.2",
+  "model": "openai/qwen3.6",
+  "base": "http://127.0.0.1:18081/v1",
+  "engine": "infernix-windows-2026.12.11",
+  "pack": "qwen3_6_35b_a3b.ninfer",
+  "result": "PASS",
+  "cargo_test": "ok",
+  "wall_ms": 7958,
+  "tokens_sent": 962,
+  "tokens_received_approx": 1900,
+  "contrast_basalt_wall_ms": 10114
+}

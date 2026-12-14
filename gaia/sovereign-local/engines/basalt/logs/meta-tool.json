@@ -1,0 +1,22 @@
+{
+  "name": "tool",
+  "wall_ms": 167.2,
+  "status": 200,
+  "gpu_before": "24994 MiB, 63 %, 69.17 W, 32.13",
+  "gpu_after": "25010 MiB, 2 %, 100.51 W, 32.16",
+  "prompt_tokens": 294,
+  "completion_tokens": 39,
+  "finish": "tool_calls",
+  "content": null,
+  "tool_calls": [
+    {
+      "id": "call_c23c69d4c6b544bba4c44f42",
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Detroit\", \"unit\": \"celsius\"}"
+      }
+    }
+  ],
+  "gen_tok_s": 233.31
+}

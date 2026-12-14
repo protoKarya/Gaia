@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "organ": "qwen4-basalt-pcie-hold",
+  "stamp": "2026-12-12T23:22:00Z",
+  "pack": "N:/Gaia/gaia/sovereign-local/engines/basalt/models/Qwen4-35B-A3B-NVFP4.basalt",
+  "bytes": 34384266513,
+  "alias": "qwen4",
+  "tip": "http://127.0.0.1:18080/v1",
+  "law": "Qwen4 Basalt · pinned RAM expert complement · adaptive GPU cache swaps over PCIe · KV stream from RAM",
+  "prove": {
+    "download": "size match 34384266513",
+    "smoke": "ready",
+    "engine": {
+      "ram_experts_pinned_gib": 8.81,
+      "gpu_expert_cache": 10240,
+      "adaptive_swaps": true,
+      "kv_streamed_from_ram": true,
+      "vram_free_after_load_mib": 8830,
+      "vram_used_mib": 23344
+    },
+    "decode": "400 tok · ~421 tok/s · DFlash2"
+  },
+  "config": {
+    "active": "current/basalt_config.json",
+    "pcie_profile": "current/basalt_config.qwen4-pcie.json",
+    "knobs": ["resident-experts", "vram-elastic", "diag-tier-vram:64", "kv-resident:8192", "ple-io:direct"]
+  },
+  "clients": "model=qwen4 · reasoning_effort=none for short smoke",
+  "gaming": "basalt-gpu-stream.ps1 -Action game-on before play"
+}

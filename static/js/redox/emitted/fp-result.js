@@ -1,66 +1,56 @@
-/* MEITOU protein · fp-result twin */
-export function Ok(value) {
+/* MEITOU protein · emitted from RNA petals/fp-result.ts · do not hand-edit */
+"use strict";
+(() => {
+  // shim:amalgam-shim
+  function register(id, api) {
+    const w = window;
+    if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
+      console.warn("[emit] GaiaAmalgam missing for", id);
+      return { ok: false, err: "no-bus" };
+    }
+    api.rna = true;
+    api.emit = true;
+    return w.GaiaAmalgam.register(id, api);
+  }
+
+  // src/petals/fp-result.ts
+  function Ok(value) {
     return { ok: true, value };
-}
-export function Err(error) {
+  }
+  function Err(error) {
     return { ok: false, error };
-}
-export function isOk(result) {
+  }
+  function isOk(result) {
     return result.ok;
-}
-export function isErr(result) {
+  }
+  function isErr(result) {
     return !result.ok;
-}
-/**
- * Unwrap a Result, panicking (throwing) on Err.
- * Use only when you are certain the Result is Ok, or in tests.
- * Equivalent to Rust's `.unwrap()`.
- */
-export function unwrap(result) {
+  }
+  function unwrap(result) {
     if (result.ok)
-        return result.value;
+      return result.value;
     throw new Error(`Called unwrap() on Err: ${String(result.error)}`);
-}
-/**
- * Unwrap with a default value on Err.
- * Equivalent to Rust's `.unwrap_or(default)`.
- */
-export function unwrapOr(result, defaultValue) {
+  }
+  function unwrapOr(result, defaultValue) {
     return result.ok ? result.value : defaultValue;
-}
-/**
- * Unwrap with a lazy default on Err.
- * Equivalent to Rust's `.unwrap_or_else(f)`.
- */
-export function unwrapOrElse(result, fn) {
+  }
+  function unwrapOrElse(result, fn) {
     return result.ok ? result.value : fn(result.error);
-}
-/**
- * Map the Ok value, leaving Err unchanged.
- * Equivalent to Rust's `.map(f)`.
- */
-export function map(result, fn) {
+  }
+  function map(result, fn) {
     return result.ok ? Ok(fn(result.value)) : result;
-}
-/**
- * Map the Err value, leaving Ok unchanged.
- * Equivalent to Rust's `.map_err(f)`.
- */
-export function mapErr(result, fn) {
+  }
+  function mapErr(result, fn) {
     return result.ok ? result : Err(fn(result.error));
-}
-/**
- * Chain Results -- flatMap for Result.
- * Equivalent to Rust's `.and_then(f)`.
- */
-export function andThen(result, fn) {
+  }
+  function andThen(result, fn) {
     return result.ok ? fn(result.value) : result;
-}
-/**
- * Pattern match on a Result, handling both branches.
- * Equivalent to Rust's `match result { Ok(v) => ..., Err(e) => ... }`.
- */
-export function match(result, handlers) {
+  }
+  function match(result, handlers) {
     return result.ok ? handlers.ok(result.value) : handlers.err(result.error);
-}
-//# sourceMappingURL=result.js.map
+  }
+  try {
+    register("fp-result", { rna: true, v: 1, kind: "petal" });
+  } catch (e) {
+  }
+})();

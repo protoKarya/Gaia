@@ -134,7 +134,19 @@ function ensurePiHost(): HTMLElement | null {
   return el;
 }
 
+function shouldSkip(): boolean {
+  const root = document.documentElement;
+  if (root.dataset.embed === "1" || root.dataset.organ === "play") return true;
+  if (document.body?.dataset.embed === "1" || document.body?.dataset.organ === "play") return true;
+  if (document.body?.dataset.experimentLab) return true;
+  const p = (location.pathname || "/").toLowerCase();
+  if (p === "/play" || p.startsWith("/play/") || p.includes("/rooms")) return true;
+  return false;
+}
+
 function boot(): void {
+  // PLAY / tideGlass embeds — Numinous room owns the face; do not paint π BODY GATE over it
+  if (shouldSkip()) return;
   if (document.documentElement.dataset.piSensesBound === "1") {
     const host = ensurePiHost();
     if (host) mount(host);

@@ -1,0 +1,18 @@
+{
+  "organ": "milkgate-fiber-mesa",
+  "ts": "2026-12-10T16:45:00Z",
+  "status": "LIVE",
+  "ip": "192.168.4.160",
+  "mac": "16:54:1f:80:da:3f",
+  "crs310_port": "sfp-sfpplus2",
+  "media": "10G fiber",
+  "mesa_vlan": 40,
+  "pvid": 40,
+  "trunk": "sfp-sfpplus1 tagged (CRS309 / Black Mesa path)",
+  "rtt": {
+    "crs310_ping_us": 441,
+    "polaris_ms": 1,
+    "frame_ms": 40
+  },
+  "vlan_filtering": false
+}

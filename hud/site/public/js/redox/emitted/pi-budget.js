@@ -1,272 +1,365 @@
-/* MEITOU protein · pi-budget v3 · cross-seat
- * Law: chrome ≤ 1/π · content ≥ 1−1/π
- * Learn: mobile declutter → desk · desk function → mobile drawers
- */
+/* MEITOU protein · emitted from RNA petals/pi-budget.ts · do not hand-edit */
 "use strict";
 (() => {
-  // allow hot bump via ?pi=3 even if prior v loaded
-  const WANT = 3;
-  if (window.GaiaPiBudget && window.GaiaPiBudget.v >= WANT) return;
-
-  const PI = Math.PI;
-  const INV_PI = 1 / PI;
-  const CONTENT = 1 - INV_PI;
-  const D = document;
-  const W = window;
-
-  function isFootPrint() {
-    const h = (location.hostname || "").toLowerCase();
-    const p = location.pathname || "";
-    return (
-      h.startsWith("footprint.") ||
-      p.includes("/footprint") ||
-      (!!D.getElementById("map") && !!D.getElementById("toolbar") && !!D.getElementById("layer-panel"))
-    );
-  }
-
-  function seatOf() {
-    const seat = (D.documentElement.dataset.aspectSeat || "").toLowerCase();
-    if (seat === "l" || seat === "r" || seat === "gaia") return seat === "gaia" ? "Gaia" : seat.toUpperCase();
-    const q = (new URLSearchParams(location.search).get("aspect") || "").toLowerCase();
-    if (/^(9:16|l|mobile|phone|portrait)$/.test(q)) return "L";
-    if (/^(16:9|r|desk|desktop|landscape)$/.test(q)) return "R";
-    if (/^(1:1|9:9|16:16|gaia|square)$/.test(q)) return "Gaia";
-    if ((W.innerHeight || 0) > (W.innerWidth || 0)) return "L";
-    return "R";
-  }
-
-  function modeOf(seat) {
-    if (seat === "L") return "mobile";
-    if (seat === "Gaia") return "square";
-    return "desk";
-  }
-
-  function ensureCss() {
-    let st = D.getElementById("gaia-pi-budget-css");
-    if (!st) {
-      st = D.createElement("style");
-      st.id = "gaia-pi-budget-css";
-      (D.head || D.documentElement).appendChild(st);
+  // shim:amalgam-shim
+  function register(id, api) {
+    const w = window;
+    if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
+      console.warn("[emit] GaiaAmalgam missing for", id);
+      return { ok: false, err: "no-bus" };
     }
-    st.textContent = [
-      "html[data-pi-budget='1']{--pi-chrome-max:" + INV_PI + ";--pi-content-min:" + CONTENT + "}",
-      /* —— shared: map/globe always touchable —— */
-      "html[data-pi-budget='1'] #map{position:relative!important;z-index:1;min-height:calc(100dvh * var(--pi-content-min))!important;pointer-events:auto!important;touch-action:none}",
-      "html[data-pi-budget='1'] #map .leaflet-container,html[data-pi-budget='1'] #map canvas{pointer-events:auto!important}",
-      /* —— drawers (mobile learned → both seats) —— */
-      "html[data-pi-budget='1'] #layer-panel,html[data-pi-budget='1'] #props-panel{",
-      "  position:fixed!important;z-index:5000;overflow:auto;box-shadow:0 8px 28px #000a;",
-      "  max-height:min(48vh,calc(100dvh * var(--pi-chrome-max)))}",
-      "html[data-pi-budget='1'] #layer-panel{left:0;top:var(--toolbar-h,48px);width:min(320px,92vw)}",
-      "html[data-pi-budget='1'] #props-panel{right:0;top:var(--toolbar-h,48px);width:min(300px,92vw)}",
-      "html[data-pi-budget='1'] #layer-panel:not(.pi-open),html[data-pi-budget='1'] #props-panel:not(.pi-open){",
-      "  display:none!important;pointer-events:none!important}",
-      /* —— chrome noise off until asked —— */
-      "html[data-pi-budget='1'] #hud-ide-chrome,html[data-pi-budget='1'] #fp-ide-stamp,html[data-pi-budget='1'] #chrome-wire-up{display:none!important}",
-      "html[data-pi-budget='1'] #hud-aspect-triad{display:none!important}",
-      /* —— MOBILE (L): desk function via drawers —— */
-      "html[data-pi-mode='mobile'] #toolbar{max-height:52px;overflow:hidden;flex-wrap:nowrap!important}",
-      "html[data-pi-mode='mobile'] #toolbar .toolbar-center,html[data-pi-mode='mobile'] #toolbar .toolbar-right{display:none!important}",
-      "html[data-pi-mode='mobile'].pi-tools-open #toolbar{max-height:calc(100dvh * var(--pi-chrome-max));overflow:auto;flex-wrap:wrap!important}",
-      "html[data-pi-mode='mobile'].pi-tools-open #toolbar .toolbar-center,html[data-pi-mode='mobile'].pi-tools-open #toolbar .toolbar-right{",
-      "  display:flex!important;order:3;width:100%;flex-basis:100%;flex-wrap:wrap;gap:4px}",
-      "html[data-pi-mode='mobile'] #fp-reality-lock,html[data-pi-mode='mobile'] #fp-orient-dock{",
-      "  max-height:28px!important;max-width:min(46vw,160px)!important;overflow:hidden!important;opacity:.55;pointer-events:none!important;font-size:9px!important}",
-      "html[data-pi-mode='mobile'].pi-hud-open #fp-reality-lock,html[data-pi-mode='mobile'].pi-hud-open #fp-orient-dock{",
-      "  max-height:none!important;max-width:min(92vw,320px)!important;overflow:auto!important;opacity:1;pointer-events:auto!important}",
-      "html[data-pi-mode='mobile'] .fp-triad-guide{transform:scale(.72);transform-origin:bottom center;opacity:.7;pointer-events:none!important}",
-      "html[data-pi-mode='mobile'].pi-hud-open .fp-triad-guide{pointer-events:auto!important;opacity:1;transform:none}",
-      "html[data-pi-mode='mobile'] #status-bar{font-size:10px;max-height:22px;overflow:hidden}",
-      "html[data-pi-mode='mobile'] #agent-panel,html[data-pi-mode='mobile'] .agent-panel{max-height:36px;overflow:hidden}",
-      /* —— DESK (R): mobile declutter learned —— */
-      "html[data-pi-mode='desk'] #toolbar{max-height:56px;overflow:hidden}",
-      "html[data-pi-mode='desk']:not(.pi-tools-open) #toolbar .toolbar-right button:nth-child(n+12){display:none}",
-      "html[data-pi-mode='desk'].pi-tools-open #toolbar{max-height:calc(100dvh * var(--pi-chrome-max));overflow:auto}",
-      "html[data-pi-mode='desk'] #fp-reality-lock,html[data-pi-mode='desk'] #fp-orient-dock{",
-      "  max-width:220px;max-height:34vh;overflow:auto;opacity:.85}",
-      "html[data-pi-mode='desk'].pi-hud-open #fp-reality-lock,html[data-pi-mode='desk'].pi-hud-open #fp-orient-dock{",
-      "  max-height:none;opacity:1}",
-      "html[data-pi-mode='desk']:not(.pi-hud-open) .fp-triad-guide{opacity:.75}",
-      /* —— SQUARE (Gaia): fuse —— */
-      "html[data-pi-mode='square'] #toolbar{max-height:52px;overflow:hidden}",
-      "html[data-pi-mode='square']:not(.pi-tools-open) #toolbar .toolbar-right{max-width:55vw;overflow:hidden}",
-      "html[data-pi-mode='square'] #map{aspect-ratio:1/1;margin:0 auto}",
-      /* —— dock both seats —— */
-      "#pi-budget-dock{position:fixed;right:8px;top:8px;z-index:10050;display:flex;gap:4px;align-items:center;",
-      "  font:600 11px/1 ui-monospace,monospace;padding:4px;border-radius:12px;background:rgba(5,7,10,.72);border:1px solid #243044}",
-      "#pi-budget-dock button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid #334155;",
-      "  background:rgba(8,10,14,.92);color:#e0dcd6;padding:6px 8px;cursor:pointer}",
-      "#pi-budget-dock button.on{border-color:#fde047;color:#fde68a;box-shadow:0 0 0 1px #fde04755 inset}",
-      "#pi-budget-dock .pi-mark{color:#7dd3fc;font-size:11px;padding:0 4px}",
-      "#pi-budget-dock .pi-seat{color:#94a3b8;font-size:10px;padding:0 2px}",
-      "html[data-pi-mode='desk'] #pi-budget-dock{opacity:.92}",
-      "html[data-pi-mode='desk'] #pi-budget-dock:hover{opacity:1}"
-    ].join("");
+    api.rna = true;
+    api.emit = true;
+    return w.GaiaAmalgam.register(id, api);
   }
 
-  function collapsePanels() {
-    ["layer-panel", "props-panel"].forEach((id) => {
+  // src/petals/pi-budget.ts
+  (function() {
+    "use strict";
+    const WANT = 4;
+    if (window.GaiaPiBudget && window.GaiaPiBudget.v >= WANT) return;
+    const PI = Math.PI;
+    const INV_PI = 1 / PI;
+    const CONTENT = 1 - INV_PI;
+    const PHI = 1.618033988749895;
+    const PHI_INV = 1 / PHI;
+    const PHI_INV2 = 1 / (PHI * PHI);
+    const D = document;
+    const W = window;
+    const LAW = "\u03C6 = spacing \xB7 \u03C0 = view budget \xB7 chrome \u2264 1/\u03C0 hidden excess \xB7 content \u2265 1\u22121/\u03C0 always in view";
+    function isFootPrint() {
+      const h = (location.hostname || "").toLowerCase();
+      const p = location.pathname || "";
+      return h.startsWith("footprint.") || p.includes("/footprint") || !!D.getElementById("map") && !!D.getElementById("toolbar") && !!D.getElementById("layer-panel");
+    }
+    function isHud() {
+      return !!D.querySelector(".sn-dissolve-fold, .sn-trefoil, #hud-display, main[data-pane], [data-fly='1']") || (location.hostname || "").includes("primals.eco") || (location.hostname || "").includes("nestgate");
+    }
+    function seatOf() {
+      const seat = (D.documentElement.dataset.aspectSeat || "").toLowerCase();
+      if (seat === "l" || seat === "r" || seat === "gaia") return seat === "gaia" ? "Gaia" : seat.toUpperCase();
+      const q = (new URLSearchParams(location.search).get("aspect") || "").toLowerCase();
+      if (/^(9:16|l|mobile|phone|portrait)$/.test(q)) return "L";
+      if (/^(16:9|r|desk|desktop|landscape)$/.test(q)) return "R";
+      if (/^(1:1|9:9|16:16|gaia|square)$/.test(q)) return "Gaia";
+      if ((W.innerHeight || 0) > (W.innerWidth || 0)) return "L";
+      return "R";
+    }
+    function modeOf(seat) {
+      if (seat === "L") return "mobile";
+      if (seat === "Gaia") return "square";
+      return "desk";
+    }
+    function ensureCss() {
+      let st = D.getElementById("gaia-pi-budget-css");
+      if (!st) {
+        st = D.createElement("style");
+        st.id = "gaia-pi-budget-css";
+        (D.head || D.documentElement).appendChild(st);
+      }
+      st.textContent = [
+        "html[data-pi-budget='1']{--pi-chrome-max:" + INV_PI + ";--pi-content-min:" + CONTENT + ";--phi:" + PHI + ";--phi-inv:" + PHI_INV + ";--phi-inv2:" + PHI_INV2 + "}",
+        /* FootPrint map */
+        "html[data-pi-budget='1'] #map{position:relative!important;z-index:1;min-height:calc(100dvh * var(--pi-content-min))!important;pointer-events:auto!important;touch-action:none}",
+        "html[data-pi-budget='1'] #map .leaflet-container,html[data-pi-budget='1'] #map canvas{pointer-events:auto!important}",
+        "html[data-pi-budget='1'] #layer-panel,html[data-pi-budget='1'] #props-panel{",
+        "  position:fixed!important;z-index:5000;overflow:auto;box-shadow:0 8px 28px #000a;",
+        "  max-height:min(48vh,calc(100dvh * var(--pi-chrome-max)))}",
+        "html[data-pi-budget='1'] #layer-panel{left:0;top:var(--toolbar-h,48px);width:min(320px,92vw)}",
+        "html[data-pi-budget='1'] #props-panel{right:0;top:var(--toolbar-h,48px);width:min(300px,92vw)}",
+        "html[data-pi-budget='1'] #layer-panel:not(.pi-open),html[data-pi-budget='1'] #props-panel:not(.pi-open){",
+        "  display:none!important;pointer-events:none!important}",
+        "html[data-pi-budget='1'] #hud-ide-chrome,html[data-pi-budget='1'] #fp-ide-stamp,html[data-pi-budget='1'] #chrome-wire-up{display:none!important}",
+        "html[data-pi-budget='1'] #hud-aspect-triad{display:none!important}",
+        "html[data-pi-mode='mobile'] #toolbar{max-height:52px;overflow:hidden;flex-wrap:nowrap!important}",
+        "html[data-pi-mode='mobile'] #toolbar .toolbar-center,html[data-pi-mode='mobile'] #toolbar .toolbar-right{display:none!important}",
+        "html[data-pi-mode='mobile'].pi-tools-open #toolbar{max-height:calc(100dvh * var(--pi-chrome-max));overflow:auto;flex-wrap:wrap!important}",
+        "html[data-pi-mode='mobile'].pi-tools-open #toolbar .toolbar-center,html[data-pi-mode='mobile'].pi-tools-open #toolbar .toolbar-right{",
+        "  display:flex!important;order:3;width:100%;flex-basis:100%;flex-wrap:wrap;gap:4px}",
+        "html[data-pi-mode='desk'] #toolbar{max-height:56px;overflow:hidden}",
+        "html[data-pi-mode='desk']:not(.pi-tools-open) #toolbar .toolbar-right button:nth-child(n+12){display:none}",
+        "html[data-pi-mode='desk'].pi-tools-open #toolbar{max-height:calc(100dvh * var(--pi-chrome-max));overflow:auto}",
+        "html[data-pi-mode='square'] #toolbar{max-height:52px;overflow:hidden}",
+        "html[data-pi-mode='square'] #map{aspect-ratio:1/1;margin:0 auto}",
+        "#pi-budget-dock{position:fixed;right:8px;top:8px;z-index:10050;display:flex;gap:4px;align-items:center;",
+        "  font:600 11px/1 ui-monospace,monospace;padding:4px;border-radius:12px;background:rgba(5,7,10,.72);border:1px solid #243044}",
+        "#pi-budget-dock button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid #334155;",
+        "  background:rgba(8,10,14,.92);color:#e0dcd6;padding:6px 8px;cursor:pointer}",
+        "#pi-budget-dock button.on{border-color:#fde047;color:#fde68a;box-shadow:0 0 0 1px #fde04755 inset}",
+        "#pi-budget-dock .pi-mark{color:#7dd3fc;font-size:11px;padding:0 4px}",
+        "#pi-budget-dock .pi-seat{color:#94a3b8;font-size:10px;padding:0 2px}",
+        /* HUD content always in view */
+        "html[data-pi-budget='1'] [data-pi-role='content'],html[data-pi-budget='1'] [data-pi-view='1']{",
+        "  min-height:calc((100dvh - var(--rail-t,32px) - var(--rail-b,32px)) * var(--pi-content-min,0.6817))}",
+        "html[data-pi-budget='1']:not([data-pi-reveal='1']) [data-pi-tier='2'],",
+        "html[data-pi-budget='1']:not([data-pi-reveal='1']) [data-pi-hide='1']{display:none!important}",
+        "#pi-budget-chip{position:fixed;right:calc(var(--rail-r,32px) + 6px);top:calc(var(--rail-t,32px) + 6px);",
+        "  z-index:10048;font:600 10px/1 ui-monospace,monospace;padding:5px 9px;border-radius:999px;",
+        "  border:1px solid #334155;background:rgba(5,8,14,.9);color:#7dd3fc;cursor:pointer}",
+        "#pi-budget-chip[aria-pressed='true']{border-color:#fde047;color:#fde68a}"
+      ].join("");
+    }
+    function tagHudViewHide() {
+      const content = [
+        ".sn-fold-body",
+        "#klein-fold-fp",
+        "#klein-fold-bingo",
+        "#hud-display",
+        "#hud-stage",
+        "#fly-body-frame",
+        "#sn-footprint-live",
+        "iframe.fp-live-frame",
+        "#map"
+      ];
+      content.forEach((sel) => {
+        D.querySelectorAll(sel).forEach((el) => {
+          el.setAttribute("data-pi-role", "content");
+          el.setAttribute("data-pi-view", "1");
+          el.removeAttribute("data-pi-hide");
+        });
+      });
+      const chromeHide = [
+        "#klein-fold-hud .loc",
+        "#object-membrane-panel",
+        "#bingo-bag-modal",
+        "#hud-ide-chrome",
+        "#fp-ide-stamp"
+      ];
+      chromeHide.forEach((sel) => {
+        D.querySelectorAll(sel).forEach((el) => {
+          el.setAttribute("data-pi-tier", "2");
+          el.setAttribute("data-pi-hide", "1");
+        });
+      });
+      const face = D.getElementById("klein-fold-skin");
+      if (face) {
+        face.setAttribute("data-pi-role", "chrome");
+        face.setAttribute("data-pi-tier", "1");
+      }
+      const body = D.getElementById("klein-fold-body");
+      if (body) {
+        body.setAttribute("data-pi-role", "content");
+        body.setAttribute("data-pi-view", "1");
+      }
+    }
+    function enforceBudget() {
+      const vh = W.innerHeight || D.documentElement.clientHeight || 800;
+      const maxChrome = vh * INV_PI;
+      const rails = [".sn-top", ".sn-bottom", ".sn-fold-skin", "#toolbar"].map((s) => D.querySelector(s)).filter(Boolean);
+      let chromeH = 0;
+      rails.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.height > 0) chromeH += r.height;
+      });
+      const root = D.documentElement;
+      root.dataset.piChromePx = String(Math.round(chromeH));
+      root.dataset.piChromeMaxPx = String(Math.round(maxChrome));
+      const over = chromeH > maxChrome * 1.08;
+      root.dataset.piOver = over ? "1" : "0";
+      if (over && root.dataset.piReveal !== "1") {
+        D.querySelectorAll("#klein-fold-hud .row:nth-child(n+3), .sn-fold-lede, .sn-fold-actions a:nth-child(n+3)").forEach((el) => {
+          el.setAttribute("data-pi-hide", "1");
+          el.setAttribute("data-pi-tier", "2");
+        });
+      }
+      return { chromeH, maxChrome, over, contentMin: vh * CONTENT };
+    }
+    function collapsePanels() {
+      ["layer-panel", "props-panel"].forEach((id) => {
+        const el = D.getElementById(id);
+        if (!el) return;
+        el.classList.add("collapsed");
+        el.classList.remove("pi-open");
+        el.setAttribute("aria-hidden", "true");
+      });
+    }
+    function togglePanel(id) {
       const el = D.getElementById(id);
       if (!el) return;
-      el.classList.add("collapsed");
-      el.classList.remove("pi-open");
-      el.setAttribute("aria-hidden", "true");
-    });
-    const btn = D.getElementById("btn-toggle-layers");
-    if (btn) btn.setAttribute("aria-expanded", "false");
-  }
-
-  function togglePanel(id) {
-    const el = D.getElementById(id);
-    if (!el) return;
-    const open = el.classList.toggle("pi-open");
-    if (open) {
-      el.classList.remove("collapsed");
-      el.style.display = "";
-      el.setAttribute("aria-hidden", "false");
-      ["layer-panel", "props-panel"].forEach((other) => {
-        if (other === id) return;
-        const o = D.getElementById(other);
-        if (o) {
-          o.classList.remove("pi-open");
-          o.classList.add("collapsed");
-        }
-      });
-    } else {
-      el.classList.add("collapsed");
-      el.setAttribute("aria-hidden", "true");
-    }
-  }
-
-  function paintDock() {
-    const dock = D.getElementById("pi-budget-dock");
-    if (!dock) return;
-    const root = D.documentElement;
-    const seatEl = dock.querySelector(".pi-seat");
-    if (seatEl) seatEl.textContent = root.dataset.aspectSeat || root.dataset.piMode || "";
-    dock.querySelectorAll("button[data-pi]").forEach((b) => {
-      const id = b.getAttribute("data-pi");
-      let on = false;
-      if (id === "globe") {
-        on =
-          !D.getElementById("layer-panel")?.classList.contains("pi-open") &&
-          !D.getElementById("props-panel")?.classList.contains("pi-open") &&
-          !root.classList.contains("pi-tools-open") &&
-          !root.classList.contains("pi-hud-open");
-      } else if (id === "layers") on = !!D.getElementById("layer-panel")?.classList.contains("pi-open");
-      else if (id === "props") on = !!D.getElementById("props-panel")?.classList.contains("pi-open");
-      else if (id === "tools") on = root.classList.contains("pi-tools-open");
-      else if (id === "hud") on = root.classList.contains("pi-hud-open");
-      b.classList.toggle("on", on);
-    });
-  }
-
-  function ensureDock(fp) {
-    if (!fp) {
-      const old = D.getElementById("pi-budget-dock");
-      if (old) old.remove();
-      return;
-    }
-    let dock = D.getElementById("pi-budget-dock");
-    if (!dock) {
-      dock = D.createElement("div");
-      dock.id = "pi-budget-dock";
-      dock.setAttribute("role", "toolbar");
-      dock.setAttribute(
-        "aria-label",
-        "π budget · mobile declutter · desk function · chrome ≤ 1/π"
-      );
-      dock.innerHTML =
-        '<span class="pi-mark" title="chrome ≤ 1/π · content ≥ 1−1/π">π</span>' +
-        '<span class="pi-seat"></span>' +
-        '<button type="button" data-pi="layers" title="Layers (desk function on mobile)">☰</button>' +
-        '<button type="button" data-pi="tools" title="Full desk tools / packs / worlds">⋯</button>' +
-        '<button type="button" data-pi="props" title="Properties">▣</button>' +
-        '<button type="button" data-pi="hud" title="Reality · ONE NORTH · guides">ℹ</button>' +
-        '<button type="button" data-pi="globe" title="Focus globe (mobile declutter on desk)" class="on">⊕</button>';
-      D.body.appendChild(dock);
-      dock.addEventListener("click", (ev) => {
-        const t = ev.target.closest("button[data-pi]");
-        if (!t) return;
-        const k = t.getAttribute("data-pi");
-        const root = D.documentElement;
-        if (k === "layers") {
-          togglePanel("layer-panel");
-          root.classList.remove("pi-tools-open", "pi-hud-open");
-        } else if (k === "props") {
-          togglePanel("props-panel");
-          root.classList.remove("pi-tools-open", "pi-hud-open");
-        } else if (k === "tools") {
-          root.classList.toggle("pi-tools-open");
-          collapsePanels();
-          root.classList.remove("pi-hud-open");
-        } else if (k === "hud") {
-          root.classList.toggle("pi-hud-open");
-          collapsePanels();
-          root.classList.remove("pi-tools-open");
-        } else if (k === "globe") {
-          collapsePanels();
-          root.classList.remove("pi-tools-open", "pi-hud-open");
-          const map = D.getElementById("map");
-          if (map) {
-            try {
-              map.scrollIntoView({ block: "center" });
-              W.dispatchEvent(new Event("resize"));
-            } catch (_) {}
+      const open = el.classList.toggle("pi-open");
+      if (open) {
+        el.classList.remove("collapsed");
+        el.style.display = "";
+        el.setAttribute("aria-hidden", "false");
+        ["layer-panel", "props-panel"].forEach((other) => {
+          if (other === id) return;
+          const o = D.getElementById(other);
+          if (o) {
+            o.classList.remove("pi-open");
+            o.classList.add("collapsed");
           }
-        }
-        paintDock();
+        });
+      } else {
+        el.classList.add("collapsed");
+        el.setAttribute("aria-hidden", "true");
+      }
+    }
+    function paintDock() {
+      const dock = D.getElementById("pi-budget-dock");
+      if (!dock) return;
+      const root = D.documentElement;
+      const seatEl = dock.querySelector(".pi-seat");
+      if (seatEl) seatEl.textContent = root.dataset.aspectSeat || root.dataset.piMode || "";
+      dock.querySelectorAll("button[data-pi]").forEach((b) => {
+        const id = b.getAttribute("data-pi");
+        let on = false;
+        if (id === "globe") {
+          on = !D.getElementById("layer-panel")?.classList.contains("pi-open") && !D.getElementById("props-panel")?.classList.contains("pi-open") && !root.classList.contains("pi-tools-open") && !root.classList.contains("pi-hud-open");
+        } else if (id === "layers") on = !!D.getElementById("layer-panel")?.classList.contains("pi-open");
+        else if (id === "props") on = !!D.getElementById("props-panel")?.classList.contains("pi-open");
+        else if (id === "tools") on = root.classList.contains("pi-tools-open");
+        else if (id === "hud") on = root.classList.contains("pi-hud-open");
+        b.classList.toggle("on", on);
       });
     }
-    paintDock();
-  }
-
-  function apply() {
-    ensureCss();
-    const fp = isFootPrint();
-    const seat = seatOf();
-    const mode = modeOf(seat);
-    const root = D.documentElement;
-    root.dataset.piBudget = "1";
-    root.dataset.piMode = mode;
-    root.dataset.piSeat = seat;
-    root.dataset.piChromeMax = String(INV_PI);
-    root.dataset.piContentMin = String(CONTENT);
-    root.dataset.piCross = "mobile→desk declutter · desk→mobile function";
-    root.style.setProperty("--pi-chrome-max", String(INV_PI));
-    root.style.setProperty("--pi-content-min", String(CONTENT));
-
-    if (fp) {
-      // both seats start globe-first (mobile lesson → desk)
-      if (!root.classList.contains("pi-tools-open") && !root.classList.contains("pi-hud-open")) {
-        collapsePanels();
+    function ensureDock(fp) {
+      if (!fp) {
+        const old = D.getElementById("pi-budget-dock");
+        if (old) old.remove();
+        return;
       }
-      ensureDock(true);
-      const triad = D.getElementById("hud-aspect-triad");
-      if (triad) triad.setAttribute("hidden", "");
-    } else {
-      ensureDock(false);
+      let dock = D.getElementById("pi-budget-dock");
+      if (!dock) {
+        dock = D.createElement("div");
+        dock.id = "pi-budget-dock";
+        dock.setAttribute("role", "toolbar");
+        dock.setAttribute("aria-label", "\u03C0 budget \xB7 chrome \u2264 1/\u03C0");
+        dock.innerHTML = '<span class="pi-mark" title="' + LAW + '">\u03C0</span><span class="pi-seat"></span><button type="button" data-pi="layers" title="Layers">\u2630</button><button type="button" data-pi="tools" title="Tools">\u22EF</button><button type="button" data-pi="props" title="Properties">\u25A3</button><button type="button" data-pi="hud" title="HUD chrome">\u2139</button><button type="button" data-pi="globe" title="Focus content" class="on">\u2295</button>';
+        D.body.appendChild(dock);
+        dock.addEventListener("click", (ev) => {
+          const t = ev.target.closest("button[data-pi]");
+          if (!t) return;
+          const k = t.getAttribute("data-pi");
+          const root = D.documentElement;
+          if (k === "layers") {
+            togglePanel("layer-panel");
+            root.classList.remove("pi-tools-open", "pi-hud-open");
+          } else if (k === "props") {
+            togglePanel("props-panel");
+            root.classList.remove("pi-tools-open", "pi-hud-open");
+          } else if (k === "tools") {
+            root.classList.toggle("pi-tools-open");
+            collapsePanels();
+            root.classList.remove("pi-hud-open");
+          } else if (k === "hud") {
+            root.classList.toggle("pi-hud-open");
+            collapsePanels();
+            root.classList.remove("pi-tools-open");
+          } else if (k === "globe") {
+            collapsePanels();
+            root.classList.remove("pi-tools-open", "pi-hud-open");
+            const map = D.getElementById("map") || D.getElementById("klein-fold-fp");
+            if (map) {
+              try {
+                map.scrollIntoView({ block: "center" });
+                W.dispatchEvent(new Event("resize"));
+              } catch (_) {
+              }
+            }
+          }
+          paintDock();
+        });
+      }
+      paintDock();
     }
-    paintDock();
-    return { fp, seat, mode, invPi: INV_PI, content: CONTENT, cross: true };
-  }
-
-  const api = {
-    law: "chrome ≤ 1/π · content ≥ 1−1/π · mobile declutter ↔ desk function",
-    INV_PI,
-    CONTENT,
-    apply,
-    isFootPrint,
-    seatOf,
-    modeOf,
-    v: WANT
-  };
-  W.GaiaPiBudget = api;
-
-  const boot = () => apply();
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot);
-  else boot();
-  W.addEventListener("resize", () => apply());
-  W.addEventListener("orientationchange", () => setTimeout(apply, 120));
-  W.addEventListener("footprint:aspect-changed", () => apply());
+    function ensureHudChip() {
+      if (isFootPrint()) {
+        const c = D.getElementById("pi-budget-chip");
+        if (c) c.remove();
+        return;
+      }
+      if (!isHud()) return;
+      let chip = D.getElementById("pi-budget-chip");
+      if (!chip) {
+        chip = D.createElement("button");
+        chip.type = "button";
+        chip.id = "pi-budget-chip";
+        chip.title = LAW + " \xB7 click = reveal hidden chrome";
+        D.body.appendChild(chip);
+        chip.addEventListener("click", () => {
+          const root = D.documentElement;
+          const on = root.dataset.piReveal === "1";
+          root.dataset.piReveal = on ? "0" : "1";
+          chip.setAttribute("aria-pressed", on ? "false" : "true");
+          paintHudChip();
+          enforceBudget();
+        });
+      }
+      paintHudChip();
+    }
+    function paintHudChip() {
+      const chip = D.getElementById("pi-budget-chip");
+      if (!chip) return;
+      const root = D.documentElement;
+      const reveal = root.dataset.piReveal === "1";
+      const over = root.dataset.piOver === "1";
+      chip.setAttribute("aria-pressed", reveal ? "true" : "false");
+      chip.textContent = "\u03C0 " + (reveal ? "reveal" : "budget") + (over ? " \xB7 over" : "") + " \xB7 \u03C6";
+    }
+    function apply() {
+      ensureCss();
+      const fp = isFootPrint();
+      const hud = isHud();
+      const seat = seatOf();
+      const mode = modeOf(seat);
+      const root = D.documentElement;
+      root.dataset.piBudget = "1";
+      root.dataset.piMode = mode;
+      root.dataset.piSeat = seat;
+      root.dataset.piChromeMax = String(INV_PI);
+      root.dataset.piContentMin = String(CONTENT);
+      root.dataset.phi = String(PHI);
+      root.dataset.piLaw = "chrome\u22641/\u03C0 \xB7 content\u22651\u22121/\u03C0 \xB7 \u03C6=spacing";
+      root.style.setProperty("--pi-chrome-max", String(INV_PI));
+      root.style.setProperty("--pi-content-min", String(CONTENT));
+      root.style.setProperty("--phi", String(PHI));
+      root.style.setProperty("--phi-inv", String(PHI_INV));
+      root.style.setProperty("--phi-inv2", String(PHI_INV2));
+      if (fp) {
+        if (!root.classList.contains("pi-tools-open") && !root.classList.contains("pi-hud-open")) {
+          collapsePanels();
+        }
+        ensureDock(true);
+        const triad = D.getElementById("hud-aspect-triad");
+        if (triad) triad.setAttribute("hidden", "");
+      } else {
+        ensureDock(false);
+      }
+      if (hud || fp) {
+        tagHudViewHide();
+        enforceBudget();
+        ensureHudChip();
+      }
+      paintDock();
+      return { fp, hud, seat, mode, invPi: INV_PI, content: CONTENT, phi: PHI, law: LAW };
+    }
+    const api = {
+      law: LAW,
+      INV_PI,
+      CONTENT,
+      PHI,
+      PHI_INV,
+      PHI_INV2,
+      apply,
+      enforceBudget,
+      tagHudViewHide,
+      isFootPrint,
+      isHud,
+      seatOf,
+      modeOf,
+      v: WANT
+    };
+    W.GaiaPiBudget = api;
+    const boot = () => apply();
+    if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot);
+    else boot();
+    W.addEventListener("resize", () => apply());
+    W.addEventListener("orientationchange", () => setTimeout(apply, 120));
+    W.addEventListener("footprint:aspect-changed", () => apply());
+    W.addEventListener("gaia-klein-fold", () => setTimeout(apply, 80));
+    try {
+      register("pi-budget", api);
+    } catch (_) {
+    }
+  })();
 })();

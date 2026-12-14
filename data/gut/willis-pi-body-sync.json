@@ -1,0 +1,21 @@
+{
+  "organ": "willis-pi-body-sync",
+  "ts": "2026-12-11T16:30:00Z",
+  "law": "Willis VPS tips sync to nest π BODY · Gaia=flyBrain · HUD=eye · nestgate=π BODY · bingoCube · o.69.0.96.O",
+  "pi_body": {
+    "gut": "data/gut/gaia-pi-body-origin.json",
+    "api": "/api/pi-body",
+    "petal": "organism-pi-body.js",
+    "senses": "pi-senses.js",
+    "house": "π.43.38.32",
+    "atomic": "o.69.0.96.O"
+  },
+  "redox": {
+    "eastGate_brain": "192.168.4.248",
+    "dead": "192.168.4.244",
+    "ribbon": "π BODY link on fly-organism-chrome",
+    "wire": "chrome-wire ensurePiBody"
+  },
+  "faces": ["willisSyd", "golgiHetzner", "golgiBody", "golgiVultrAtl"],
+  "handoff": "wateringHole/handoffs/HANDOFF_WILLIS_PI_BODY_SYNC_029.md"
+}

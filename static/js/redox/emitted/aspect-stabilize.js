@@ -114,9 +114,9 @@
       dock.setAttribute("role", "group");
       dock.setAttribute("aria-label", LAW.say);
       dock.innerHTML =
-        '<button type="button" class="hat-pane hat-L" data-seat="L" title="L · mobile 9:16">L<br><em>9:16</em></button>' +
-        '<button type="button" class="hat-pane hat-G" data-seat="Gaia" title="Gaia · square 9:9 ≡ 16:16">Gaia<br><em>9:9 · 16:16</em></button>' +
-        '<button type="button" class="hat-pane hat-R" data-seat="R" title="R · desk 16:9">R<br><em>16:9</em></button>';
+        '<button type="button" class="hat-pane hat-L" data-seat="L" title="L eye · mobile 9:16">L eye<br><em>9:16</em></button>' +
+        '<button type="button" class="hat-pane hat-G" data-seat="Gaia" title="3rd eye · Gaia square 1:1 ≡ 9:9 ≡ 16:16">3rd eye<br><em>1:1 · 9:9 · 16:16</em></button>' +
+        '<button type="button" class="hat-pane hat-R" data-seat="R" title="R eye · desk 16:9">R eye<br><em>16:9</em></button>';
       const host =
         D.getElementById("optic-chiasm") ||
         D.getElementById("hud-stage") ||

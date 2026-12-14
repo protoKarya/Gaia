@@ -1,0 +1,45 @@
+﻿{
+    "organ":  "larval-willis-fanout-hold",
+    "ts":  "2026-12-11T14:05:47.5435689Z",
+    "law":  "eastGate SoT · LARVAL absorb to ALL Willis · keep every VPS live until prove · reduce to 1 later",
+    "primary_tip":  "willisSyd",
+    "reduce_to_one":  false,
+    "retire_none":  true,
+    "faces":  [
+                  {
+                      "name":  "willisSyd",
+                      "ip":  "170.64.190.68",
+                      "role":  "primary_tip",
+                      "ok":  true,
+                      "snippet":  "active FACE=willisSyd senses=200 fly=1 fb=1 compound=yes drom=active outer=active STAMP_OK"
+                  },
+                  {
+                      "name":  "golgiHetzner",
+                      "ip":  "2.28.141.35",
+                      "role":  "peer_hold",
+                      "ok":  true,
+                      "snippet":  "active FACE=golgiHetzner senses=200 fly=1 fb=1 compound=yes drom=active outer=hold STAMP_OK"
+                  },
+                  {
+                      "name":  "golgiBody",
+                      "ip":  "40.160.96.29",
+                      "role":  "peer_hold",
+                      "ok":  true,
+                      "snippet":  "active FACE=golgiBody senses=200 fly=1 fb=1 compound=yes drom=active outer=hold STAMP_OK"
+                  },
+                  {
+                      "name":  "golgiVultrAtl",
+                      "ip":  "155.138.203.137",
+                      "role":  "peer_hold",
+                      "ok":  true,
+                      "snippet":  "active FACE=golgiVultrAtl senses=200 fly=1 fb=1 compound=yes drom=active outer=hold STAMP_OK"
+                  }
+              ],
+    "ok_count":  4,
+    "ok":  true,
+    "next":  [
+                 "Confirm WAN hud.primals.eco fly markers for 24–72h",
+                 "Confirm CF origin health across peers",
+                 "THEN pick single tip and drain peers — do not retire yet"
+             ]
+}

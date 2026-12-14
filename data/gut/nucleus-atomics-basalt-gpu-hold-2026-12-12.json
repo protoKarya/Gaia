@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "organ": "nucleus-atomics-basalt-gpu-hold",
+  "stamp": "2026-12-12T22:40:00Z",
+  "guide": "https://protokarya.github.io/sporePrint/getting-started/",
+  "law": "NUCLEUS = Tower + Nest + Node under biomeOS · Basalt is GPU inference seat · Node Atomic is Vulkan compute · do not dual-heavy 5090",
+  "local_polaris": {
+    "projectNUCLEUS_garden": true,
+    "primal_sources_14": true,
+    "depot_linux": "16/16 bins · N:\\Gaia\\depot\\ecoprimal-nucleus\\linux-x86_64",
+    "depot_windows": "full · N:\\Gaia\\depot\\ecoprimal-nucleus\\windows-x86_64",
+    "tower": "bins present (plasmidBin + depot) · mesh inherits when on 192.168.4",
+    "nest": "bins present · nestgate/loam/sweet/rhizo in depot",
+    "node": "toadstool:7792 · barracuda:7793 · coralreef:7794 listening (facade 2026-12-12) · mouths :7780/:11435 were down at last facade",
+    "basalt_gpu": {
+      "listening": "127.0.0.1:18080",
+      "model": "qwen3.6",
+      "loaded": true,
+      "vram_mib_used": 25586,
+      "gpu": "RTX 5090"
+    }
+  },
+  "willis_syd": {
+    "hostname": "ubuntu-s-2vcpu-4gb-120gb-intel-syd1",
+    "source_trees_under_opt_Gaia": "mostly MISS (only primals/squirrel OK) · gardens/projectNUCLEUS MISS",
+    "depot_linux": "COMPLETE under /opt/Gaia/depot/ecoprimal-nucleus/linux-x86_64",
+    "runtime_tower": "LIVE · /home/gaia/tower/bin + systemd gaia-*-service",
+    "atomics_running": [
+      "Tower: beardog songbird skunkbat swarmvine",
+      "Nest: nestgate loamspine sweetgrass rhizocrypt",
+      "Node: toadstool barracuda coralreef",
+      "Viz: petaltongue squirrel bingocube",
+      "Orchestrator: biomeos nucleus"
+    ],
+    "note": "Willis nestgate binds 127.0.0.1:18080 — same port Basalt uses on Polaris (OK across hosts; clash if both on one machine)"
+  },
+  "gpu_install_answer": {
+    "literal_nucleus_in_vram": false,
+    "correct_split": {
+      "basalt": "LLM on Blackwell PCIe · OpenAI :18080/v1 · already ON GPU",
+      "node_atomic_barracuda": "Vulkan/scientific compute · BARRACUDA_GPU_ADAPTER=NVIDIA · not the LLM seat",
+      "lease": "one heavy seat · GPU_LEASE_PROTOCOL.md"
+    },
+    "wire_into_basalt_for_pcie": "register basalt as local tip in node-atomic / fleet / Gaia adapters so agents stay on 127.0.0.1:18080 (PCIe) instead of LAN/WAN mouths when coding-heavy"
+  },
+  "next": [
+    "Join Black Mesa so Tower mesh sees eastGate",
+    "Optional: wire basalt tip into inject-node-atomic-polaris + openai-to-fleet",
+    "Optional: sync gardens/projectNUCLEUS + primals sources onto Willis (runtime already complete)"
+  ]
+}

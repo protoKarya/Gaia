@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "organ": "wave-i-cross-gate",
+  "elapsed_s": 39.44,
+  "gates_used": [
+    "biomeGate",
+    "eastGate",
+    "polaris"
+  ],
+  "gate_count": 3,
+  "steps": [
+    {
+      "step": 1,
+      "name": "interpret",
+      "seat": "polaris",
+      "result": {
+        "ok": true,
+        "response": "The capability to critically synthesize and evaluate existing research to identify knowledge gaps and trends.",
+        "thinking_len": 0,
+        "model": "qwen3:8b",
+        "base": "http://127.0.0.1:11434",
+        "http": 200
+      }
+    },
+    {
+      "step": 2,
+      "name": "discover",
+      "seats": [
+        {
+          "seat": "polaris",
+          "ok": true,
+          "models": 26,
+          "url": "http://127.0.0.1:11434/api/tags"
+        },
+        {
+          "seat": "eastGate",
+          "ok": true,
+          "models": 39,
+          "url": "http://192.168.4.248:11436/api/tags"
+        },
+        {
+          "seat": "biomeGate",
+          "ok": true,
+          "models": 17,
+          "url": "http://192.168.4.114:11434/api/tags"
+        },
+        {
+          "seat": "qdrant",
+          "ok": false,
+          "models": 0,
+          "url": "http://127.0.0.1:6333/readyz"
+        },
+        {
+          "seat": "forgejo",
+          "ok": true,
+          "models": 0,
+          "url": "http://192.168.4.248:3000/api/v1/version"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "name": "retrieve",
+      "embed": {
+        "ok": true,
+        "dims": 768,
+        "base": "http://127.0.0.1:11434",
+        "http": 200,
+        "assigned_preference": "biomeGate",
+        "used": "polaris"
+      },
+      "cites": {
+        "ok": true,
+        "hits": [
+          {
+            "path": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+            "chunk": 0,
+            "score": 0.665264
+          },
+          {
+            "path": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+            "chunk": 1,
+            "score": 0.58219075
+          },
+          {
+            "path": "gaia/sovereign-local/LAW.md",
+            "chunk": 2,
+            "score": 0.57852435
+          }
+        ],
+        "http": 200
+      }
+    },
+    {
+      "step": 4,
+      "name": "analyze",
+      "result": {
+        "ok": true,
+        "response": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+        "thinking_len": 0,
+        "model": "qwen3.8:27b",
+        "base": "http://192.168.4.248:11436",
+        "http": 200,
+        "seat": "eastGate"
+      }
+    },
+    {
+      "step": 5,
+      "name": "validate",
+      "result": {
+        "ok": true,
+        "response": "NO  \nThe answer does not cite concrete paths; it only lists file paths and scores without specifying any actual paths or concrete information about them.",
+        "thinking_len": 0,
+        "model": "qwen3:8b",
+        "base": "http://127.0.0.1:11434",
+        "http": 200,
+        "seat": "polaris"
+      }
+    },
+    {
+      "step": 6,
+      "name": "failover",
+      "preferred": "eastGate:qwen3.8:27b",
+      "simulated_unavailable": true,
+      "fallback": "polaris:qwen3:8b",
+      "result": {
+        "ok": true,
+        "response": "FAILOVER_POLARIS",
+        "thinking_len": 0,
+        "model": "qwen3:8b",
+        "base": "http://127.0.0.1:11434",
+        "http": 200
+      },
+      "law": "no silent cloud \u00b7 quality path change is explicit"
+    }
+  ],
+  "law": "capability discovery \u00b7 no hardcoded permanent roles \u00b7 no silent cloud"
+}

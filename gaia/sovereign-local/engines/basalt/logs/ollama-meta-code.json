@@ -1,0 +1,18 @@
+{
+  "engine": "ollama",
+  "name": "code",
+  "wall_ms": 1270.1,
+  "status": 200,
+  "gpu_before": "24745 MiB, 17 %, 77.39 W, 32.16",
+  "gpu_after": "24749 MiB, 72 %, 154.51 W, 35.34",
+  "content": "",
+  "tool_calls": null,
+  "eval_count": 256,
+  "prompt_eval_count": 42,
+  "eval_duration_ns": 846927000,
+  "prompt_eval_duration_ns": 390224000,
+  "load_duration_ns": 3152300,
+  "total_duration_ns": 1258944900,
+  "gen_tok_s": 302.27,
+  "pp_tok_s": 107.63
+}

@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "organ": "commercial-economics",
+  "ts": "2026-12-13T17:05:00Z",
+  "status": "partial",
+  "notes": "Idle watts measured via nvidia-smi on Polaris. usd_per_kwh still missing — required before idle-compute go. Prefer sell compute output over raw availability. Feeds toadStool cost surface via capability-surface.json.",
+  "electricity": {
+    "usd_per_kwh": null,
+    "source": "missing",
+    "verified": false
+  },
+  "seats": {
+    "northgate_polaris": {
+      "role": "primary_reasoning",
+      "idle_compute_default": "NO_GO",
+      "gpu": "RTX 5090",
+      "idle_draw_watts_measured": 38,
+      "idle_samples_w": [35.81, 35.54, 35.31, 43.43, 66.77],
+      "power_limit_w": 400,
+      "typical_load_watts_est": null,
+      "verified_idle": true,
+      "verified_load": true,
+      "load_samples": [
+        {
+          "workload": "rag_embed_reason",
+          "power_w_gpu": 370.79,
+          "util_pct": 95,
+          "mem_mib": 17914,
+          "duration_s": 40.23,
+          "kind": "gpu_telemetry_not_wall"
+        },
+        {
+          "workload": "comfy_t2i_512_8step",
+          "power_w_gpu_after": 58.15,
+          "util_pct_after": 4,
+          "mem_mib": 20259,
+          "duration_s": 21.08,
+          "kind": "gpu_telemetry_not_wall_peak_not_captured"
+        }
+      ],
+      "measure_ts": "2026-12-13T18:06:00Z"
+    },
+    "eastgate": {
+      "role": "execution",
+      "idle_compute_default": "CONDITIONAL_isolated_only",
+      "typical_draw_watts_est": null,
+      "verified": false
+    },
+    "biomegate": {
+      "role": "batch_hpc",
+      "idle_compute_default": "CONDITIONAL_isolated_only",
+      "typical_draw_watts_est": null,
+      "verified": false
+    }
+  },
+  "prefer": "sell_compute_output_over_raw_availability",
+  "formulas": {
+    "job_electricity_usd": "watts * hours / 1000 * usd_per_kwh",
+    "net_revenue": "gross - electricity - inference_external - fees - human_hours * opportunity_rate"
+  },
+  "ledger": [
+    {
+      "ts": "2026-12-13T16:44:16.5079989Z",
+      "seat": "northgate_polaris",
+      "watts": 450,
+      "hours": 2,
+      "kwh": 0.9,
+      "usd_per_kwh": null,
+      "electricity_usd": null,
+      "electricity_verified": false,
+      "gross_usd": 350,
+      "fees_usd": 0,
+      "external_usd": 0,
+      "human_hours": 3,
+      "human_opportunity_usd": 150,
+      "net_revenue_usd_est": 200,
+      "prefer": "sell_compute_output_over_raw_availability",
+      "note": "watts were placeholder; prefer measured load sample next"
+    }
+  ]
+}

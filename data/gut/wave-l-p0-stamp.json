@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "organ": "wave-l-p0-stamp",
+  "ts": "2026-12-13T22:10:00Z",
+  "wave": "L",
+  "priority": 0,
+  "direction": "capability consumption · trust and operability",
+  "shipped": [
+    "session_auth Trust Loopback|Lan|Wan · WAN token gate on /api/gaia/chat+session",
+    "GET /api/healthz enriched (rss_kb · catalog_sha16 · production_pin)",
+    "GET /api/manifest with curl examples",
+    "GET /api/capabilities advertised vs blocked",
+    "GET /api/models production pin + demotions",
+    "gaia_session default model → qwen3:8b (hermes/gaia-tissue remapped)",
+    "scripts/gaian/wave_l_boot_selfcheck.py",
+    "scripts/gaian/wave_l_consumer_compat.py",
+    "scripts/gaian/wave_l_import_all_gate.sh",
+    "commercial registration≠application reconcile"
+  ],
+  "frozen": [
+    "new doors",
+    "new cards",
+    "speculative models",
+    "duplicate catalogs",
+    "extra package structures"
+  ],
+  "not_yet": [
+    "P1 FASTQ/DADA2 scientific workload",
+    "P2 soak / Syd RAM / peer HOLD observe",
+    "P3 human palette/nav/mobile",
+    "p50/p95 measured latency (healthz notes unmeasured)",
+    "WAN auth negative test from non-LAN peer"
+  ],
+  "paid_work_established": false,
+  "handoff": "wateringHole/handoffs/HANDOFF_WAVE_L_HUMAN_AI_QOL_2026-12-13.md"
+}

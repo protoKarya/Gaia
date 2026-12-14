@@ -1,0 +1,18 @@
+{
+  "organ": "bingo-bag",
+  "ts": "2026-12-11T15:40:00Z",
+  "law": "Every page/room has a static bingoCube QR id · bag of holding · L eye grapheneGate scan · 3rd never sleeps",
+  "id_formula": "FNV-1a of canonicalize(origin+path+stableQuery+hash) → [x,y,z]∈1..5 + 8-hex",
+  "rna": "static/rustscript/src/petals/bingo-bag.ts",
+  "petal": "/static/js/redox/emitted/bingo-bag.js",
+  "golgi": "cellMembrane/ ≡ golgiBody",
+  "wire": "chrome-wire ensures bingo-bag.js on ALL faces · MEITOU emit-one",
+  "ux": {
+    "dock": "#bingo-bag-chip · bottom-right",
+    "hotkey": "Alt+B",
+    "pair": "?eye=left&bc=<hex>&bag=1&dev=grapheneGate",
+    "bag": "localStorage gaiaBingoBag · max 48 rooms"
+  },
+  "absorb": ["stereo-chiasm QR pair", "mobile L eye", "SELF FP rooms", "nestgate portals"],
+  "handoff": "wateringHole/handoffs/HANDOFF_BINGO_BAG_HOLDING_023.md"
+}

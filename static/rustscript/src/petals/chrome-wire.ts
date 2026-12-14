@@ -21,9 +21,14 @@ const MAP: Record<string, string> = {
   rooms: "https://nestgate.io/play?from=hud-trefoil",
   numinous: "https://nestgate.io/play?room=times-tables",
   cans: "https://nestgate.io/play?from=cans-peer",
+  // World Earth GIS = OTHER organ · HUD gis = SELF FootPrint
   footprint: "https://footprint.primals.eco/",
   foot: "https://footprint.primals.eco/",
-  gis: "https://footprint.primals.eco/",
+  "world-gis": "https://footprint.primals.eco/",
+  earth: "https://footprint.primals.eco/",
+  gis: "/senses#self-fp",
+  "self-fp": "/senses#self-fp",
+  "self-footprint": "/senses#self-fp",
   head: "https://hud.primals.eco/senses",
   crown: "https://protokarya.github.io/sporePrint/",
   mask: "https://protokarya.github.io/sporePrint/",
@@ -43,6 +48,11 @@ const MAP: Record<string, string> = {
   up: "https://primal.eco/",
   zenith: "https://primal.eco/",
   webb: "https://hud.primals.eco/webb",
+  // Taxus Site Tree · browsable mesh index (not more chips)
+  site: "/static/site/index.html",
+  "site-tree": "/static/site/index.html",
+  sitemap: "/static/site/sitemap.xml",
+  inventory: "/data/gut/site-tree-inventory.json",
 };
 
 /** One-home alias collapse (from link-walk unify). */
@@ -102,7 +112,9 @@ function strandOf(a: HTMLAnchorElement): string | null {
   if (txt === "membrane" || href.includes("#membrane")) return "membrane";
   if (txt === "365" || href.includes("paintings")) return "paintings";
   if (txt === "rss" || href.endsWith("/rss")) return "rss";
-  if (href.includes("hud.primals.eco") && !href.includes("paintings")) return "dissolve";
+  if (txt === "site" || txt === "site tree" || href.includes("/static/site")) return "site";
+  if (href.includes("hud.primals.eco") && !href.includes("paintings") && !href.includes("/static/site"))
+    return "dissolve";
   if (
     txt.includes("land") ||
     (href.includes("primals.eco/") &&
@@ -118,15 +130,67 @@ function strandOf(a: HTMLAnchorElement): string | null {
   return null;
 }
 
-function ensureAspectStabilize(): void {
+function emitSrc(stem: string, v = "1"): string {
+  const host = typeof location !== "undefined" ? location.hostname || "" : "";
+  if (/footprint\./i.test(host)) {
+    return `https://hud.primals.eco/static/js/redox/emitted/${stem}.js?v=${v}`;
+  }
+  return `/static/js/redox/emitted/${stem}.js?v=${v}`;
+}
+
+function ensureScript(stem: string, flag: string, globalName?: string): void {
   if (typeof window === "undefined") return;
-  if (window.GaiaAspectStabilize) return;
-  if (document.querySelector('script[src*="aspect-stabilize.js"]')) return;
+  if (globalName && (window as unknown as Record<string, unknown>)[globalName]) return;
+  if (document.querySelector(`script[src*="${stem}.js"]`)) return;
   const s = document.createElement("script");
-  s.src = "/static/js/redox/emitted/aspect-stabilize.js?v=1";
+  s.src = emitSrc(stem);
   s.async = false;
-  s.dataset.aspectStabilize = "1";
+  s.dataset[flag] = "1";
   (document.head || document.documentElement).appendChild(s);
+}
+
+function ensureAspectStabilize(): void {
+  ensureScript("aspect-stabilize", "aspectStabilize", "GaiaAspectStabilize");
+}
+
+/** Bag of holding — static bingoCube QR id on EVERY page/room */
+function ensureBingoBag(): void {
+  ensureScript("bingo-bag", "bingoBag", "GaiaBingoBag");
+}
+
+/** Object membranes — EVERY object pushes neighbor cell membranes · cellMembrane=golgiBody */
+function ensureObjectMembrane(): void {
+  ensureScript("object-membrane", "objectMembrane", "GaiaObjectMembrane");
+  ensureScript("hud-layered-view", "hudLayeredView", "GaiaHudView");
+  ensureScript("site-index", "siteIndex", "GaiaSiteIndex");
+  ensureScript("hud-controls", "hudControls", "GaiaHudControls");
+  ensureScript("mendeleev-keyboard", "mendeleevKeyboard", "GaiaMendeleevKeyboard");
+}
+
+/** Redox ALL old HUD/pages → flyBrain · compound eye · GAIA atomic · bingoCube */
+function ensureFlyOrganismChrome(): void {
+  ensureScript("fly-organism-chrome", "flyOrganismChrome", "GaiaFlyOrganismChrome");
+  ensureScript("animat-bridge", "animatBridge", "GaiaAnimatBridge");
+  ensureScript("petal-tongue-hud", "petalTongueHud", "GaiaPetalTongueHud");
+}
+
+/** π BODY organism viz — shared localhost collapse · R eye TRANS */
+function ensurePiBody(): void {
+  ensureScript("pi-budget", "piBudget", "GaiaPiBudget");
+  ensureScript("organism-pi-body", "organismPiBody", "GaiaPiBody");
+  ensureScript("pi-senses", "piSenses", "GaiaPiSenses");
+}
+
+function isExperimentFace(): boolean {
+  const root = document.documentElement;
+  const body = document.body;
+  if (root.dataset.embed === "1" || body?.dataset.embed === "1") return true;
+  if (root.dataset.organ === "play" || body?.dataset.organ === "play") return true;
+  if (root.dataset.experimentRail === "1" || body?.dataset.experimentRail === "1") return true;
+  if (body?.dataset.experimentLab) return true;
+  const p = (location.pathname || "/").toLowerCase();
+  if (p === "/play" || p.startsWith("/play/") || p === "/gps" || p === "/experiments") return true;
+  return false;
 }
 
 function stampRoot(): void {
@@ -137,12 +201,26 @@ function stampRoot(): void {
   root.dataset.meshLaw = MESH_LAW;
   root.dataset.headTotality = HEAD_TOTALITY;
   root.dataset.stackLaw = String(STACK_LAW);
+  root.dataset.golgi = "cellMembrane";
+  root.dataset.fly = "1";
+  root.dataset.flyLaw =
+    "Gaia=flyBrain|HUD=compound-eye|nestgate=BODY|bingoCube=gaze|atomic=o.69.0.96.O";
   if (document.body) {
     document.body.dataset.organism = ORGANISM;
     document.body.dataset.mesh = "wan";
     document.body.dataset.headTotality = HEAD_TOTALITY;
+    document.body.dataset.golgi = "cellMembrane";
+    document.body.dataset.fly = "1";
   }
   ensureAspectStabilize();
+  ensureBingoBag();
+  // Wave L P3 — unified task entry on every face (consume discovery; no new doors)
+  ensureScript("hud-command-palette", "cmdPalette", "GaiaCommandPalette");
+  // PLAY / tideGlass / embed — keep room/docs face; do not overlay HUD π BODY chrome
+  if (isExperimentFace()) return;
+  ensureObjectMembrane();
+  ensureFlyOrganismChrome();
+  ensurePiBody();
 }
 
 function rewriteAlias(href: string): string {

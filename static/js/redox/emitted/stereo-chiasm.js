@@ -1729,6 +1729,8 @@
       say: "L mobile 9:16 · R desk 16:9 · Gaia square 9:9≡16:16"
     }),
     openPair: () => togglePairModal(true),
+    renderBingoCubeQr,
+    bingoHashCoords,
     pulse: (hook, organ) => {
       pulseLocal(hook, organ);
       pulseServer(hook, organ);

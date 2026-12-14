@@ -1,0 +1,27 @@
+{
+  "organ": "fly-nerve-cluster",
+  "ts": "2026-12-11T14:30:00Z",
+  "law": "L·R·3rd = compound eye · nestgate circles = nerve cluster · pull UP into HUD · push DOWN into BODY",
+  "map": {
+    "L": "CIS ommatidia · left hemifield · aspect 9:16 mobile",
+    "R": "TRANS ommatidia · right hemifield · aspect 16:9 desk",
+    "3rd": "unblinking focus · aspect 1:1 ≡ 9:9 ≡ 16:16 · cursor iris · nestgate BODY frame",
+    "body": "nestgate.io concentric organ circles",
+    "buried_layers": ["skin", "head", "brain", "heart", "guts", "metabolism", "muscle", "ground"]
+  },
+  "aspect_law": {
+    "L": "9:16",
+    "R": "16:9",
+    "third": "1:1",
+    "aliases": ["9:9", "16:16"],
+    "say": "L eye mobile 9:16 · R eye desk 16:9 · 3rd eye Gaia square 1:1 ≡ 9:9 ≡ 16:16"
+  },
+  "petal_aspect": "/static/js/redox/emitted/fly-aspect-eyes.js",
+  "petal": "/static/js/redox/emitted/fly-nerve-cluster.js",
+  "shell": "/senses#nerve",
+  "actions": {
+    "pull_up": "facet click → iframe BODY / local desk",
+    "push_down": "shift-click or ↓ → open nestgate portal"
+  },
+  "prior": "wateringHole/handoffs/HANDOFF_FLYBRAIN_COMPOUND_EYE_NESTGATE_BODY_019.md"
+}

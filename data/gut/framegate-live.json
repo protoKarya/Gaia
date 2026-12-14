@@ -1,0 +1,20 @@
+{
+  "organ": "framegate-live",
+  "ts": "2026-12-10T16:43:00Z",
+  "status": "LIVE",
+  "adb": "frame device",
+  "user": "steamos",
+  "hostname": "frame",
+  "lan": "192.168.4.105",
+  "wifi": "Black Mesa",
+  "usb0": "10.86.200.233/29",
+  "home_gb": { "size": 929, "used": 40, "gaia_budget_gb": 200 },
+  "vision": { "ok": true, "video0": true, "video1": true },
+  "sshd": true,
+  "devkit": 32000,
+  "nest": "/home/steamos/.gaia",
+  "readonly_touched": false,
+  "bt_alias": "TERRA",
+  "mesa_vlan": 40,
+  "hosts": ["frame", "framegate", "frame.gaia"]
+}

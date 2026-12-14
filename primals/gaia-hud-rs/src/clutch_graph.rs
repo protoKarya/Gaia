@@ -44,6 +44,10 @@ const EDGES: &[(&str, &str, &str)] = &[
     ("schipper", "nakfoor", "power"),
 ];
 
+fn seed_ns(inv: &str) -> &'static str {
+    if inv == "shared" { "shared" } else { "investigation" }
+}
+
 pub fn json(repo: &Path) -> String {
     let live = repo.join("data/zk-public/clutch-graph.json");
     if let Ok(raw) = std::fs::read_to_string(&live) {
@@ -52,7 +56,10 @@ pub fn json(repo: &Path) -> String {
     let (mut nodes, mut edges) = crate::eat_network::eat(repo);
     if nodes.len() < 8 {
         nodes = NODES.iter().map(|(id, lab, kind, inv, lat, lon)| {
-            format!("{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}", esc(lab))
+            format!(
+                "{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"namespace\":\"{}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}",
+                esc(lab), seed_ns(inv)
+            )
         }).collect();
         edges = EDGES.iter().map(|(a, b, flow)| {
             format!("{{\"source\":\"{a}\",\"target\":\"{b}\",\"flow\":\"{flow}\"}}")
@@ -60,7 +67,10 @@ pub fn json(repo: &Path) -> String {
     } else {
         for (id, lab, kind, inv, lat, lon) in NODES {
             if *id == "clutch" || *inv != "detroit" {
-                nodes.push(format!("{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}", esc(lab)));
+                nodes.push(format!(
+                    "{{\"id\":\"{id}\",\"label\":\"{}\",\"kind\":\"{kind}\",\"investigation\":\"{inv}\",\"namespace\":\"{}\",\"lat\":{lat:.4},\"lon\":{lon:.4}}}",
+                    esc(lab), seed_ns(inv)
+                ));
             }
         }
         for (a, b, flow) in EDGES {
@@ -70,8 +80,14 @@ pub fn json(repo: &Path) -> String {
         }
     }
     let n = nodes.len(); let e = edges.len();
+    let inv_n = nodes.iter().filter(|s| s.contains("\"namespace\":\"investigation\"")).count();
+    let sci_n = nodes.iter().filter(|s| s.contains("\"namespace\":\"science-reference\"")).count();
     format!(
-        "{{\"ok\":true,\"organ\":\"clutch\",\"live\":true,\"eaten\":\"detroit network\",\"law\":\"webpages stay on detroit · clutch eats the graph\",\"nodes\":[{}],\"edges\":[{}],\"stats\":{{\"nodes\":{n},\"edges\":{e}}}}}",
+        "{{\"ok\":true,\"organ\":\"clutch\",\"live\":true,\"eaten\":\"detroit network\",\"law\":\"webpages stay on detroit · clutch eats the graph · proximity≠wrongdoing\",\
+\"scope\":{{\"dataset\":\"publicRecord/site/content/network\",\"namespaces\":[\"investigation\",\"science-reference\",\"shared\",\"conceptual\"],\
+\"revision\":\"eat_network+seed\",\"observed\":\"2026-12-10\",\"claim\":\"graph proximity ≠ wrongdoing · counts are scope-bound\"}},\
+\"stats\":{{\"nodes\":{n},\"edges\":{e},\"investigation_nodes\":{inv_n},\"science_reference_nodes\":{sci_n}}},\
+\"nodes\":[{}],\"edges\":[{}]}}",
         nodes.join(","), edges.join(",")
     )
 }

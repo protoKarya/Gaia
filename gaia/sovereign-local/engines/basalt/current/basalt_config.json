@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "engine": {
+    "vram-reserve-mib": 3072,
+    "ram-reserve-mib": 12288,
+    "conversation-cache-disk-mib": 16384,
+    "resident-experts": true,
+    "vram-elastic": true
+  },
+  "models": [
+    {
+      "gpu": 0,
+      "kv": "int8",
+      "alias": "qwen4",
+      "max-context": 65536,
+      "model": "N:/Gaia/gaia/sovereign-local/engines/basalt/models/Qwen4-35B-A3B-NVFP4.basalt",
+      "ple-io": "direct",
+      "idle-unload": 900,
+      "min-free-vram-mib": 8000,
+      "diag-tier-vram": 64,
+      "drafter": "dflash2",
+      "spec": 8,
+      "kv-resident": 8192
+    },
+    {
+      "gpu": 0,
+      "kv": "int8",
+      "alias": "qwen3.6",
+      "max-context": 32768,
+      "model": "N:/Gaia/gaia/sovereign-local/engines/basalt/models/Qwen3.6-35B-A3B-NVFP4.basalt",
+      "idle-unload": 1800,
+      "min-free-vram-mib": 22000
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18080
+  }
+}

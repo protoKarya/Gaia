@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "organ": "commercial-capability-projection",
+  "ts": "2026-12-13T20:54:47Z",
+  "law": "public claim from spring registries + portfolio demos \u00b7 discovery\u2260authorization \u00b7 no LAN endpoints",
+  "services": [
+    {
+      "id": "bioinformatics_16s_diversity",
+      "available": true,
+      "spring": "wetSpring",
+      "evidence": "capability_registry science.diversity + wave-j deliverable"
+    },
+    {
+      "id": "analytical_chemistry_pfas_lcms",
+      "available": true,
+      "spring": "wetSpring",
+      "disclaimer": "computational demonstration \u00b7 not accredited laboratory testing"
+    },
+    {
+      "id": "scientific_uncertainty_analysis",
+      "available": true,
+      "spring": "groundSpring",
+      "evidence": "measurement.bootstrap / uncertainty_budget"
+    },
+    {
+      "id": "scientific_ai_evaluation",
+      "available": true,
+      "spring": "neuralSpring",
+      "evidence": "neuralSpring registry + wave-j neural eval"
+    },
+    {
+      "id": "gpu_accelerated_scientific_compute",
+      "available": true,
+      "spring": "hotSpring|wetSpring"
+    },
+    {
+      "id": "research_literature_intelligence",
+      "available": true,
+      "evidence": "wave-i deliverable"
+    },
+    {
+      "id": "private_ai_deployment",
+      "available": true,
+      "evidence": "HUD + workspace isolation"
+    },
+    {
+      "id": "scientific_software_development",
+      "available": true,
+      "evidence": "wave-i coding agent"
+    }
+  ],
+  "authorize": "human",
+  "execute_requires": "contract_workspace",
+  "private_infrastructure_exposed": false,
+  "total_spring_methods_harvested": 521
+}

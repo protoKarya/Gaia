@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaia.local/schemas/commercial-opportunity.json",
+  "title": "CommercialOpportunity",
+  "type": "object",
+  "required": ["id", "source", "discovered_at", "title", "human_auth_status"],
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "source": {
+      "type": "object",
+      "required": ["platform", "url"],
+      "properties": {
+        "platform": { "type": "string" },
+        "url": { "type": "string" },
+        "listing_id": { "type": ["string", "null"] }
+      }
+    },
+    "discovered_at": { "type": "string", "format": "date-time" },
+    "title": { "type": "string" },
+    "description": { "type": ["string", "null"] },
+    "compensation": {
+      "type": "object",
+      "properties": {
+        "currency": { "type": "string" },
+        "amount_min": { "type": ["number", "null"] },
+        "amount_max": { "type": ["number", "null"] },
+        "structure": { "type": "string" },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "required_capabilities": { "type": "array", "items": { "type": "string" } },
+    "effort": {
+      "type": "object",
+      "properties": {
+        "human_hours_est": { "type": ["number", "null"] },
+        "compute_hours_est": { "type": ["number", "null"] },
+        "hardware": { "type": ["string", "null"] },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "costs": {
+      "type": "object",
+      "properties": {
+        "electricity_usd_est": { "type": ["number", "null"] },
+        "inference_usd_est": { "type": ["number", "null"] },
+        "external_usd_est": { "type": ["number", "null"] },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "deadline": { "type": ["string", "null"] },
+    "ai_assistance": {
+      "type": "object",
+      "properties": {
+        "platform_policy": { "type": ["string", "null"] },
+        "client_allows": { "type": ["boolean", "null"] },
+        "local_only_required": { "type": "boolean" },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "confidentiality": { "type": ["string", "null"] },
+    "ip_terms": { "type": ["string", "null"] },
+    "licensing_compat": { "type": ["string", "null"] },
+    "acceptance_criteria": { "type": ["string", "null"] },
+    "capability_gaps": { "type": "array", "items": { "type": "string" } },
+    "net_revenue_usd_est": { "type": ["number", "null"] },
+    "human_auth_status": {
+      "type": "string",
+      "enum": ["pending_review", "approved", "rejected", "submitted", "paid", "blocked"]
+    },
+    "fields": {
+      "type": "object",
+      "description": "Per-field provenance: verified | inferred | missing",
+      "additionalProperties": { "type": "string", "enum": ["verified", "inferred", "missing"] }
+    },
+    "notes": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

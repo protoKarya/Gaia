@@ -1,0 +1,7 @@
+{
+  "trained": false,
+  "train_line": "No adapter. Validated autonomous corrections before this held-out: 0. Failed overlap trajectories are not ground truth. Training was not started.",
+  "eval_line": "OpenCode was not started: Frostpunk pid 42056 is running and Basalt qwen4 is unloaded, so a coding call would load qwen4 onto that card. biomeGate qwen3-ctx4k wrote classify_failure in 1 attempt, 4.937s, 6 tests OK, 0 human edits. qwen2.5-coder:1.5b failed that task in 2 attempts. score() correction: qwen3 changed the else-branch from +1 to +0 on attempt 3 and still failed. No adapter.",
+  "benchmark_line": "revcomp base and specialist both 1/1. overlap qwen3-ctx4k and qwen2.5-coder:1.5b remained failed from Wave N.3. llama-cli 1.1.0-dev ngl 0 on tinyllama Q4_K_M: prompt 32 tok/s, generation 49.5 tok/s, incomplete code. Ollama kitchen-tinyllama CPU num_gpu 0: 80 tokens in 1275.7 ms (62.7 tok/s), load 1118 ms, also not a passing complement. Northgate VRAM stayed near 15.3 GiB.",
+  "rollback_line": "No production tag was added. biomeGate qwen3:8b remains 500a1f067a9f. Northgate Basalt qwen4 stayed loaded. Rollback is the untouched pin."
+}

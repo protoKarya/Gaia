@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "organ": "primal-eco-path-probe",
+  "ts": "2026-12-13T16:33:53Z",
+  "from": "Polaris",
+  "results": {
+    "primals.eco": { "http": 200, "time_s": 0.917, "ip": "104.21.65.179", "via": "cloudflare" },
+    "primal.eco": { "http": 200, "time_s": 19.893, "ip": "172.67.136.60", "via": "cloudflare", "face": "zenith telescope", "bytes": 3914 },
+    "primal.eco_ipv6": { "http": 0, "note": "no usable AAAA path from this probe" }
+  },
+  "note": "Content healthy; both apexes still CF-fronted. primal.eco ~20× slower than primals.eco on this run."
+}

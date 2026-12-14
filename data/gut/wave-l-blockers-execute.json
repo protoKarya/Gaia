@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "organ": "wave-l-blockers-execute",
+  "ts": "2026-12-13T22:20:00Z",
+  "blockers": {
+    "soak": {
+      "status": "done",
+      "worst_p95_ms": 55.709,
+      "evidence": "data/gut/wave-l-soak.json",
+      "api": "/api/soak"
+    },
+    "syd_dromedary_rss": {
+      "status": "root_cause_found",
+      "before_rss_kb": 2233092,
+      "before_fds": 30498,
+      "before_estab_tcp": 30504,
+      "after_restart_rss_kb": 9704,
+      "after_restart_fds": 37,
+      "after_restart_estab": 49,
+      "root_cause": "FD/TCP established connection storm (~30k) drives anon dirty RSS; AI mouth was secondary",
+      "mitigations_applied": [
+        "commented ai.primals.eco to :11435",
+        "restarted gaia-dromedary (immediate reclaim)"
+      ],
+      "next_action": "dromedary accept/keep-alive / connection limit fix · watch with scripts/gaian/_syd_conn_watch.sh · optional MemoryMax",
+      "evidence": [
+        "data/gut/wave-l-syd-smaps.txt",
+        "data/gut/wave-l-syd-fd-leak.txt",
+        "data/gut/wave-l-syd-conn-watch.txt"
+      ],
+      "bak": "/opt/Gaia/runtime/dromedary.vps.toml.bak.wave-l-20261213T221447Z"
+    },
+    "fastq_fetch": {
+      "status": "gated",
+      "law": "GAIA_FETCH_FASTQ=1 required",
+      "evidence": "data/gut/wave-l-fastq-fetch.json"
+    },
+    "wetspring_unibin_build": {
+      "status": "blocked",
+      "blocked_by": "835 compile errors on Windows after dep-graph patches; UniBin needs guidestone",
+      "next_action": "build on Linux seat: cargo build --release -p wetspring-barracuda --features guidestone --bin wetspring",
+      "log": "data/gut/wave-l-wetspring-build.log"
+    },
+    "mercor_application": {
+      "status": "pending_kevin",
+      "paid_work_established": false
+    }
+  }
+}

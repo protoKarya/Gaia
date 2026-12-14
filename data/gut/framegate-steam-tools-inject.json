@@ -1,0 +1,22 @@
+{
+  "version": "0.9.26",
+  "ts": "2026-12-11T12:36:00-05:00",
+  "law": "USB tether inject · milkGate cast. Frametanium live on Frame. FramePort staged on Polaris. awesome mirrored.",
+  "nest": "N:\\Gaia\\depot\\steam-frame",
+  "frame": {
+    "frametanium": {
+      "service": "active+enabled",
+      "library": "/home/steamos/devkit-game/Frametanium",
+      "port": 8643,
+      "release": "v2.3.0"
+    },
+    "awesome": "~/.gaia/depot/steam-frame/awesome/README.md",
+    "frameport_bootstrap": "~/.gaia/depot/steam-frame/frameport/setup.sh",
+    "wan": "no DNS on USB-only — Frametanium GitHub discover waits Wi‑Fi/milkGate path"
+  },
+  "polaris": {
+    "frameport": "N:\\Gaia\\depot\\steam-frame\\releases\\FramePort-windows-x64\\FramePort.exe",
+    "tag": "v1.4.1"
+  },
+  "script": "scripts/frame-steam-tools-inject.ps1"
+}

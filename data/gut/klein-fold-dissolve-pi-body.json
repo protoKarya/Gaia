@@ -1,0 +1,27 @@
+{
+  "organ": "klein-fold-dissolve-pi-body",
+  "ts": "2026-12-11T16:30:00Z",
+  "law": "UPPER = Klein face · HORIZON = fold · LOWER = FootPrint GIS + bingoCube of nestgate.io π BODY",
+  "layout": {
+    "upper": "klein-fold-skin · dissolve copy + #klein-fold-hud controls",
+    "horizon": "klein-fold-horizon · AFTER mid line · Klein face folds over",
+    "lower": "klein-fold-body · bingoCube rail + FootPrint iframe · nestgate.io π BODY"
+  },
+  "shell": "primals/gaia-hud-rs/src/living_shells.rs · dissolve|hud-dissolve",
+  "petal_rna": "static/rustscript/src/petals/klein-fold-hud.ts",
+  "petal_protein": "static/js/redox/emitted/klein-fold-hud.js",
+  "fp_embed": "https://footprint.primals.eco/footprint/?view=globe&embed=1&bingocube=1&from=klein-fold&nestgate=1&pi=body",
+  "body": "https://nestgate.io/",
+  "removed": "meta refresh 12s → primals (blocked view of lower π BODY)",
+  "fold": "rotateX(-78deg) on #klein-fold-skin · #fold | #klein hash auto-folds",
+  "ok": true,
+  "prove": {
+    "wan": "https://hud.primals.eco/",
+    "markers": ["klein-fold-skin", "klein-fold-horizon", "klein-fold-body", "klein-fold-fp", "sn-fold-horizon"],
+    "refresh_gone": true,
+    "protein": "LOWER = FootPrint in klein-fold-hud.js",
+    "willisSyd": "rebuild+restart OK",
+    "eastGate": "SSH/pulse timeout · soak when .248 green",
+    "peers": { "golgiVultrAtl": "binary active + fold marker", "golgiBody": "active soak", "golgiHetzner": "active soak" }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "organ": "frame-persist-steam-lessons",
+  "ts": "2026-12-10T18:06:00Z",
+  "linger": true,
+  "mode": "organism",
+  "units": ["gaia-beardog", "gaia-songbird"],
+  "timers": ["gaia-heartpull", "gaia-watchdog"],
+  "ethic": "borrowed_never_stolen",
+  "lessons": [
+    "soft_mode_not_uninstall",
+    "Restart=always_with_backoff",
+    "linger_outlives_VR_session",
+    "heart_pull_absorb",
+    "no_overlays_on_compositor_budget"
+  ],
+  "next_pivot": "npu-threebody-connectome"
+}
+

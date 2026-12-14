@@ -46,6 +46,17 @@ mod neutrino_smtp;
 mod pi_compiler;
 mod pi_cortex;
 mod local_ai;
+mod capability_mesh;
+mod hud_version;
+mod spring_capabilities;
+mod lithium;
+mod lithium_thesis;
+mod lithium_pages;
+mod gaia_session;
+mod session_auth;
+mod agent_manifest;
+mod healthz_ops;
+mod science_workspace;
 mod local_forge;
 mod ollama_fleet;
 mod pi_neural_hud;
@@ -83,7 +94,7 @@ use std::thread;
 
 fn parse_args() -> (String, u16, PathBuf) {
     let mut bind = String::from("0.0.0.0");
-    let mut port: u16 = 8795;
+    let mut port: u16 = 8095;
     let mut repo = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut i = 0;

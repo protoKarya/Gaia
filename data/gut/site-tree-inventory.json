@@ -1,0 +1,429 @@
+{
+  "ok": true,
+  "organ": "site-tree",
+  "law": "Site Tree inventory · LAND/HEAD/BODY/CROWN/OTHER · Taxus mirrors · gaia-hud-rs lives Trefoil · SELF FootPrint ≠ Earth globe",
+  "stamp": "2026-12-12",
+  "sources": [
+    "primals/gaia-hud-rs/src/living_shells.rs",
+    "primals/gaia-hud-rs/src/living_organs.rs",
+    "primals/gaia-hud-rs/src/self_walk.rs",
+    "data/gut/head-totality.json",
+    "static/rustscript/src/petals/chrome-wire.ts"
+  ],
+  "taxus": {
+    "lean": "https://github.com/crustyrustacean/taxus",
+    "docs": "https://get-taxus.org/",
+    "scaffold": "wateringHole/site-tree/",
+    "role": "content/navigation compiler · not HUD runtime replace"
+  },
+  "organs": {
+    "LAND": {
+      "role": "mouth IN / telescope UP",
+      "faces": [
+        {
+          "id": "primals-land",
+          "slug": "land",
+          "url": "https://primals.eco/",
+          "kind": "tip",
+          "layer_default": "L1",
+          "gis": null,
+          "note": "LAND IN · human landing via data/organs/primals.json"
+        },
+        {
+          "id": "primal-up",
+          "slug": "up",
+          "url": "https://primal.eco/",
+          "kind": "tip",
+          "layer_default": "L1",
+          "gis": null,
+          "note": "telescope UP"
+        },
+        {
+          "id": "water",
+          "slug": "water",
+          "url": "https://water.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L2",
+          "gis": null,
+          "note": "Old Faithful · catch & release splash"
+        },
+        {
+          "id": "kevin",
+          "slug": "kevin",
+          "url": "https://kevin.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L2",
+          "gis": null,
+          "note": "null center · artisan"
+        },
+        {
+          "id": "detroit",
+          "slug": "detroit",
+          "url": "https://detroit.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L2",
+          "gis": null,
+          "aliases": ["https://hud.primals.eco/detroit"],
+          "note": "publicRecord · wide body"
+        },
+        {
+          "id": "tuebor",
+          "slug": "tuebor",
+          "url": "https://tuebor.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L2",
+          "gis": null,
+          "note": "I will defend · tail"
+        },
+        {
+          "id": "gaia-forehead",
+          "slug": "university",
+          "url": "https://gaia.primals.eco/",
+          "kind": "shell+tip",
+          "layer_default": "L1",
+          "gis": null,
+          "hud_shell": "university",
+          "note": "FOREHEAD · Gaia University"
+        }
+      ]
+    },
+    "HEAD": {
+      "role": "flyBrain + compound eye · sits ATOP nestgate",
+      "faces": [
+        {
+          "id": "dissolve",
+          "slug": "dissolve",
+          "url": "https://hud.primals.eco/",
+          "kind": "shell",
+          "layer_default": "L1",
+          "gis": "self",
+          "hud_shell": "dissolve",
+          "note": "DISSOLVE Klein fold · L1 SELF FootPrint default · π BODY lower"
+        },
+        {
+          "id": "senses",
+          "slug": "senses",
+          "url": "https://hud.primals.eco/senses",
+          "kind": "shell",
+          "layer_default": "L1",
+          "gis": "self",
+          "hud_shell": "senses",
+          "facets_l3": [
+            "earth",
+            "membrane",
+            "hire",
+            "desk",
+            "mirror",
+            "mesh",
+            "litho",
+            "nest",
+            "play",
+            "skin",
+            "water",
+            "detroit",
+            "tuebor",
+            "primals",
+            "university",
+            "vitruvian",
+            "body",
+            "self-fp",
+            "orrery",
+            "klein",
+            "flybrain",
+            "art"
+          ],
+          "note": "compound eye · full ommatidia tab strip = L3 only"
+        },
+        {
+          "id": "self-fp",
+          "slug": "self-fp",
+          "url": "https://hud.primals.eco/senses#self-fp",
+          "kind": "shell-facet",
+          "layer_default": "L1",
+          "gis": "self",
+          "note": "SELF FootPrint · nestgate π BODY · NOT Earth"
+        },
+        {
+          "id": "flybrain",
+          "slug": "flybrain",
+          "url": "https://hud.primals.eco/flybrain",
+          "kind": "shell",
+          "layer_default": "L2",
+          "gis": null,
+          "hud_shell": "flybrain",
+          "note": "Gaia IS flyBrain · NPU"
+        },
+        {
+          "id": "bingo",
+          "slug": "bingo",
+          "url": "https://hud.primals.eco/bingo",
+          "kind": "shell",
+          "layer_default": "L1",
+          "gis": "self",
+          "hud_shell": "bingo",
+          "note": "bingoCube gaze · mesh locator"
+        },
+        {
+          "id": "paintings",
+          "slug": "paintings",
+          "url": "https://hud.primals.eco/paintings",
+          "kind": "shell",
+          "layer_default": "L3",
+          "gis": null,
+          "hud_shell": "paintings",
+          "note": "365 ectoderm"
+        },
+        {
+          "id": "atlas",
+          "slug": "atlas",
+          "url": "https://hud.primals.eco/atlas",
+          "kind": "shell",
+          "layer_default": "L2",
+          "gis": null,
+          "hud_shell": "atlas",
+          "note": "BODY strand · geodesic"
+        },
+        {
+          "id": "signal",
+          "slug": "signal",
+          "url": "https://hud.primals.eco/signal",
+          "kind": "shell",
+          "layer_default": "L2",
+          "gis": null,
+          "hud_shell": "signal",
+          "note": "BRAIN strand atomic"
+        },
+        {
+          "id": "tube",
+          "slug": "tube",
+          "url": "https://hud.primals.eco/tube",
+          "kind": "shell",
+          "layer_default": "L3",
+          "gis": null,
+          "hud_shell": "tube",
+          "note": "GUT archive renvois"
+        },
+        {
+          "id": "anchor",
+          "slug": "anchor",
+          "url": "https://hud.primals.eco/anchor",
+          "kind": "shell",
+          "layer_default": "L2",
+          "gis": null,
+          "hud_shell": "anchor",
+          "note": "L eye · mobile Outer→In"
+        },
+        {
+          "id": "browse",
+          "slug": "browse",
+          "url": "https://hud.primals.eco/browse",
+          "kind": "shell",
+          "layer_default": "L2",
+          "gis": null,
+          "hud_shell": "browse",
+          "note": "as above so below"
+        },
+        {
+          "id": "play-catalog",
+          "slug": "play",
+          "url": "https://hud.primals.eco/play",
+          "kind": "shell",
+          "layer_default": "L2",
+          "gis": null,
+          "hud_shell": "play",
+          "note": "Numinous rooms catalog · points nestgate THROUGH"
+        },
+        {
+          "id": "gps",
+          "slug": "gps",
+          "url": "https://hud.primals.eco/gps",
+          "kind": "organ",
+          "layer_default": "L2",
+          "gis": null,
+          "note": "tideGlass / GPS gene-sign kingdom"
+        },
+        {
+          "id": "webb",
+          "slug": "webb",
+          "url": "https://hud.primals.eco/webb",
+          "kind": "organ",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "esotericWebb · bag of holding"
+        },
+        {
+          "id": "experiments",
+          "slug": "experiments",
+          "url": "https://hud.primals.eco/experiments",
+          "kind": "organ",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "live experiments desk"
+        },
+        {
+          "id": "nest-composite",
+          "slug": "nestgate",
+          "url": "https://hud.primals.eco/nestgate",
+          "kind": "shell",
+          "layer_default": "L2",
+          "gis": "self",
+          "hud_shell": "nestgate",
+          "note": "HUD mirror of fly BODY shape-sort"
+        }
+      ]
+    },
+    "BODY": {
+      "role": "nestgate.io = fly BODY · THROUGH",
+      "faces": [
+        {
+          "id": "nestgate",
+          "slug": "nestgate-home",
+          "url": "https://nestgate.io/",
+          "kind": "tip",
+          "layer_default": "L1",
+          "gis": "self",
+          "note": "fly BODY seat · Klein tube"
+        },
+        {
+          "id": "nestgate-play",
+          "slug": "nestgate-play",
+          "url": "https://nestgate.io/play",
+          "kind": "tip",
+          "layer_default": "L2",
+          "gis": null,
+          "note": "Numinous many-rooms · live_n from head-totality"
+        },
+        {
+          "id": "nestgate-atlas",
+          "slug": "nestgate-atlas",
+          "url": "https://nestgate.io/atlas",
+          "kind": "tip",
+          "layer_default": "L2",
+          "gis": null,
+          "note": "BODY atlas on nest"
+        },
+        {
+          "id": "api-rooms",
+          "slug": "api-rooms",
+          "url": "https://nestgate.io/api/rooms",
+          "kind": "agent",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "agent rooms API"
+        },
+        {
+          "id": "api-self-walk",
+          "slug": "api-self-walk",
+          "url": "https://nestgate.io/api/self-walk",
+          "kind": "agent",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "self walk API"
+        },
+        {
+          "id": "rss",
+          "slug": "rss",
+          "url": "https://nestgate.io/rss",
+          "kind": "tip",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "organism mouth RSS"
+        }
+      ]
+    },
+    "CROWN": {
+      "role": "github.io sporePrint · mask above HEAD",
+      "faces": [
+        {
+          "id": "sporeprint-crown",
+          "slug": "crown",
+          "url": "https://protokarya.github.io/sporePrint/",
+          "kind": "tip",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "CROWN/MASK"
+        },
+        {
+          "id": "sporeprint-primals",
+          "slug": "sporeprint-primals",
+          "url": "https://sporeprint.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "sporePrint science constellation"
+        },
+        {
+          "id": "hypothesis",
+          "slug": "hypothesis",
+          "url": "https://hypothesis.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L3",
+          "gis": null
+        },
+        {
+          "id": "cogen",
+          "slug": "cogen",
+          "url": "https://cogen.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L3",
+          "gis": null
+        },
+        {
+          "id": "thesis",
+          "slug": "thesis",
+          "url": "https://thesis.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L3",
+          "gis": null
+        }
+      ]
+    },
+    "OTHER": {
+      "role": "organs that are NOT HUD GIS · labeled World Earth",
+      "faces": [
+        {
+          "id": "earth-footprint",
+          "slug": "earth-footprint",
+          "url": "https://footprint.primals.eco/",
+          "kind": "tip",
+          "layer_default": "L2",
+          "gis": "earth",
+          "note": "World Earth globe · Local/World/Orrery · NEVER dissolve L1 SELF"
+        },
+        {
+          "id": "llms",
+          "slug": "llms",
+          "url": "https://primals.eco/llms.txt",
+          "kind": "agent",
+          "layer_default": "L3",
+          "gis": null,
+          "note": "agent map"
+        },
+        {
+          "id": "catch-release",
+          "slug": "404",
+          "url": "https://hud.primals.eco/encounter",
+          "kind": "shell",
+          "layer_default": "L3",
+          "gis": null,
+          "hud_shell": "encounter",
+          "note": "uncollapsed GUT → water splash"
+        }
+      ]
+    }
+  },
+  "ia": {
+    "site_index": "/static/site/ · Taxus dist sitemap",
+    "hud_site_control": "desk Site chip → Taxus index",
+    "dissolve_default": "L1 SELF FP",
+    "senses_tabs": "full strip buried to L3 · L1 active facet only",
+    "gis_alias": "chrome-wire gis → /senses#self-fp · earth → footprint.primals.eco",
+    "bag": {
+      "atlas": "/data/gut/site-tree-bag.json",
+      "law": "FULL WIDTH×HEIGHT · bag invert ≤3° · Alt+B",
+      "width_organs": 5,
+      "height_depth": 3,
+      "self_walk": "/api/self-walk"
+    }
+  }
+}

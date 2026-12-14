@@ -1,0 +1,16 @@
+{
+  "organ": "fly-hud-wan-live",
+  "ts": "2026-12-10T23:17:00Z",
+  "law": "Gaia=flyBrain · HUD=compound eye · nestgate.io=fly BODY",
+  "seats": {
+    "eastgate": { "build": "release", "prove": "fly-compound=1 fb-body=1 compound-eye.js=200" },
+    "willis": { "host": "170.64.190.68", "binary": "ferried from eastgate", "prove": "fly-compound=1 fb-body=1" },
+    "wan": {
+      "hud": "https://hud.primals.eco/senses",
+      "flybrain": "https://hud.primals.eco/flybrain",
+      "cf_purge": true,
+      "markers": ["fly-compound", "COMPOUND EYE", "fb-body", "compound-eye.js", "gut phase 1.5"]
+    }
+  },
+  "ok": true
+}

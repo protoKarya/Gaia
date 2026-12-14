@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "demo": "analytical_chemistry_pfas",
+  "question": "Which synthetic samples exceed a 4.0 ppt combined PFOA+PFOS illustrative cutoff?",
+  "methods": "Arithmetic sum of synthetic ppt; cutoff from Jones notebook EPA-style advisory illustration",
+  "results": [
+    {
+      "id": "S1",
+      "pfoa_ppt": 1.1,
+      "pfos_ppt": 1.4,
+      "combined_ppt": 2.5,
+      "exceedance": false
+    },
+    {
+      "id": "S2",
+      "pfoa_ppt": 2.8,
+      "pfos_ppt": 2.1,
+      "combined_ppt": 4.9,
+      "exceedance": true
+    },
+    {
+      "id": "S3",
+      "pfoa_ppt": 0.4,
+      "pfos_ppt": 0.3,
+      "combined_ppt": 0.7,
+      "exceedance": false
+    },
+    {
+      "id": "S4",
+      "pfoa_ppt": 3.0,
+      "pfos_ppt": 0.9,
+      "combined_ppt": 3.9,
+      "exceedance": false
+    }
+  ],
+  "qc": "No instrument blanks \u2014 synthetic table only",
+  "disclaimer": "Computational demonstration. Not accredited laboratory testing. Not environmental sample results.",
+  "elapsed_s": 0.0,
+  "portfolio": "experimental",
+  "source_note": "sporePrint/content/lab/notebooks/jones-pfas-chemistry.md"
+}

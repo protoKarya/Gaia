@@ -1,0 +1,25 @@
+{
+  "organ": "object-membrane",
+  "ts": "2026-12-11T15:50:00Z",
+  "law": "ALL objects have their own membrane · membrane = boundary pushing against OTHER cell membranes · spaces = tissue",
+  "id_formula": "FNV-1a(spaceHex|tag|id|href|role|text) → om:<8-hex> + [x,y,z]",
+  "space": "inherits bingo-bag room id when present · else canonicalize(location)",
+  "contact": {
+    "gap_px": 14,
+    "same_parent_bonus": 0.15,
+    "max_push_per_cell": 6,
+    "force": "1 when overlapping · decays to 0 at gap limit"
+  },
+  "rna": "static/rustscript/src/petals/object-membrane.ts",
+  "petal": "/static/js/redox/emitted/object-membrane.js",
+  "golgi": "cellMembrane/ ≡ golgiBody",
+  "wire": "chrome-wire + senses-boot + living_shells · MEITOU emit-one",
+  "ux": {
+    "chip": "#object-membrane-chip · bottom-left · N cells · pushes",
+    "hotkey": "Alt+M",
+    "show": "html[data-om-show=1] outlines all membranes · hover focuses push lines",
+    "attrs": "data-om-id · data-om-hex · data-om-space · data-om-push · data-om-force"
+  },
+  "absorb": ["bingo-bag space id", "site-pore-bingo cells", "tideglass doors", "numinous rooms", "fly nerve facets", "Paper 79 membrane=proof"],
+  "handoff": "wateringHole/handoffs/HANDOFF_OBJECT_MEMBRANE_SPACES_024.md"
+}

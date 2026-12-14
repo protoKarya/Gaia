@@ -1,0 +1,278 @@
+{
+  "ok": true,
+  "organ": "basalt-inference-games",
+  "model": "qwen4",
+  "tip": "http://127.0.0.1:18080/v1/chat/completions",
+  "passed": 7,
+  "total": 7,
+  "results": [
+    {
+      "game": "sprint_ready",
+      "ok": true,
+      "wall_s": 0.21,
+      "content": "ready",
+      "tool_calls": [],
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 2,
+        "total_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 23
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 23,
+        "prompt_n": 5,
+        "prompt_ms": 48.4,
+        "prompt_per_token_ms": 9.68,
+        "prompt_per_second": 103.3,
+        "predicted_n": 2,
+        "predicted_ms": 135.8,
+        "predicted_per_token_ms": 67.9,
+        "predicted_per_second": 14.7,
+        "decode_windows": 2,
+        "decode_window_tokens": 2,
+        "draft_n": 4,
+        "draft_n_accepted": 2
+      },
+      "gen_tok_s_wall": 9.5,
+      "server_tok_s": 14.7,
+      "pass": true
+    },
+    {
+      "game": "code_fizzbuzz",
+      "ok": true,
+      "wall_s": 0.17,
+      "content": "```python\ndef fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result\n```",
+      "tool_calls": [],
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 101,
+        "total_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 52,
+        "prompt_ms": 42.1,
+        "prompt_per_token_ms": 0.81,
+        "prompt_per_second": 1235.2,
+        "predicted_n": 101,
+        "predicted_ms": 109.0,
+        "predicted_per_token_ms": 1.079,
+        "predicted_per_second": 926.6,
+        "decode_windows": 14,
+        "decode_window_tokens": 101,
+        "draft_n": 91,
+        "draft_n_accepted": 87
+      },
+      "gen_tok_s_wall": 593.1,
+      "server_tok_s": 926.6,
+      "pass": true
+    },
+    {
+      "game": "tool_weather",
+      "ok": true,
+      "wall_s": 0.574,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_f072fa1109ad406a8ffdc594",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\": \"Detroit\", \"unit\": \"celsius\"}"
+          }
+        }
+      ],
+      "finish": "tool_calls",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 39,
+        "total_tokens": 239,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 200,
+        "prompt_ms": 446.6,
+        "prompt_per_token_ms": 2.233,
+        "prompt_per_second": 447.8,
+        "predicted_n": 39,
+        "predicted_ms": 96.7,
+        "predicted_per_token_ms": 2.479,
+        "predicted_per_second": 403.3,
+        "decode_windows": 13,
+        "decode_window_tokens": 39,
+        "draft_n": 63,
+        "draft_n_accepted": 28
+      },
+      "gen_tok_s_wall": 68.0,
+      "server_tok_s": 403.3,
+      "pass": true
+    },
+    {
+      "game": "json_gaia",
+      "ok": true,
+      "wall_s": 0.09,
+      "content": "{\"name\":\"Gaia\",\"version\":\"1.0\"}",
+      "tool_calls": [],
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 13,
+        "total_tokens": 55,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 42,
+        "prompt_ms": 33.4,
+        "prompt_per_token_ms": 0.795,
+        "prompt_per_second": 1257.5,
+        "predicted_n": 13,
+        "predicted_ms": 22.4,
+        "predicted_per_token_ms": 1.723,
+        "predicted_per_second": 580.4,
+        "decode_windows": 3,
+        "decode_window_tokens": 13,
+        "draft_n": 12,
+        "draft_n_accepted": 11
+      },
+      "gen_tok_s_wall": 144.5,
+      "server_tok_s": 580.4,
+      "pass": true
+    },
+    {
+      "game": "riddle_pcie",
+      "ok": true,
+      "wall_s": 0.151,
+      "content": "I run through slots but never sleep,\nI carry data fast and deep.\nWhat am I?\n\nANSWER: PCIe",
+      "tool_calls": [],
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 27,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 42,
+        "prompt_ms": 34.7,
+        "prompt_per_token_ms": 0.826,
+        "prompt_per_second": 1210.4,
+        "predicted_n": 27,
+        "predicted_ms": 105.8,
+        "predicted_per_token_ms": 3.919,
+        "predicted_per_second": 255.2,
+        "decode_windows": 17,
+        "decode_window_tokens": 27,
+        "draft_n": 18,
+        "draft_n_accepted": 12
+      },
+      "gen_tok_s_wall": 178.6,
+      "server_tok_s": 255.2,
+      "pass": true
+    },
+    {
+      "game": "speed_burst",
+      "ok": true,
+      "wall_s": 0.438,
+      "content": "hyphal lattice, fungal web, spore matrix, mycorrhizal mesh, decomposer grid, nutrient conduit, symbiotic thread, underground network, chitin weave, decay lattice, sporelink, hyphal bridge, substrate web, fungal circuit, mycelial strand, rotweave, nutrient highway, biological filament, soil network, enzymatic channel, symbiont mesh, hyphal conduit, decomposition grid, fungal scaffold, earth thread, spore lattice, mycelium braid, nutrient filament, decay web, underground weave",
+      "tool_calls": [],
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 115,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 42,
+        "prompt_ms": 34.0,
+        "prompt_per_token_ms": 0.81,
+        "prompt_per_second": 1235.3,
+        "predicted_n": 115,
+        "predicted_ms": 375.6,
+        "predicted_per_token_ms": 3.266,
+        "predicted_per_second": 306.2,
+        "decode_windows": 63,
+        "decode_window_tokens": 115,
+        "draft_n": 75,
+        "draft_n_accepted": 52
+      },
+      "gen_tok_s_wall": 262.4,
+      "server_tok_s": 306.2,
+      "pass": true
+    },
+    {
+      "game": "judge_basalt",
+      "ok": true,
+      "wall_s": 0.344,
+      "content": "SPEED: 180+ tok/s decode \u2014 5090's 1.79 TB/s bandwidth crushes memory-bound token generation.\nTOOLS: Solid function-calling fidelity; structured JSON output reliable at FP8/BF16 on 32GB.\nGAME: 32GB VRAM lets you offload full 70B-class weights while",
+      "tool_calls": [],
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 71,
+        "completion_tokens": 80,
+        "total_tokens": 151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 71,
+        "prompt_ms": 58.5,
+        "prompt_per_token_ms": 0.824,
+        "prompt_per_second": 1213.7,
+        "predicted_n": 80,
+        "predicted_ms": 261.3,
+        "predicted_per_token_ms": 3.266,
+        "predicted_per_second": 306.2,
+        "decode_windows": 44,
+        "decode_window_tokens": 80,
+        "draft_n": 54,
+        "draft_n_accepted": 36
+      },
+      "gen_tok_s_wall": 232.8,
+      "server_tok_s": 306.2,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "organ": "lithium-living",
+  "ts": "2026-12-13T21:54:27Z",
+  "faces": [
+    "/lithium",
+    "/experiments"
+  ],
+  "apis": [
+    "/api/lithium",
+    "/api/lithium/thesis",
+    "/api/experiments"
+  ],
+  "thesis_source": "sporePrint/content/thesis",
+  "enzyme_source": "sporePrint/content/methodology/P_NP_ENZYME_THESIS.md",
+  "petal": "static/js/redox/emitted/lithium-lab.js",
+  "law": "bring sporePrint pages + thesis to life on HUD experiments"
+}

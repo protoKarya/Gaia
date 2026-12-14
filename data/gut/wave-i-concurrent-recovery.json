@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "organ": "wave-i-concurrent-recovery",
+  "elapsed_s": 1.41,
+  "gpu_before": {
+    "power_w": 224.24,
+    "util": 4.0,
+    "vram_mib": 30726.0
+  },
+  "gpu_after": {
+    "power_w": 137.78,
+    "util": 30.0,
+    "vram_mib": 30712.0
+  },
+  "concurrent": [
+    {
+      "name": "http://127.0.0.1:8188/system_stats",
+      "ok": true,
+      "ms": 108,
+      "bytes": 200
+    },
+    {
+      "name": "http://127.0.0.1:6333/readyz",
+      "ok": true,
+      "ms": 111,
+      "bytes": 20
+    },
+    {
+      "name": "http://192.168.4.248:8443/pulse",
+      "ok": true,
+      "ms": 140,
+      "bytes": 200
+    },
+    {
+      "name": "http://192.168.4.114:11434/api/tags",
+      "ok": true,
+      "ms": 146,
+      "bytes": 200
+    },
+    {
+      "name": "interactive_generate",
+      "ok": true,
+      "ms": 196,
+      "response": "HI! \ud83d\ude0a How can I assist"
+    },
+    {
+      "name": "http://127.0.0.1:8095/api/local-ai",
+      "ok": true,
+      "ms": 251,
+      "bytes": 200
+    }
+  ],
+  "failure_simulation": {
+    "ok": true,
+    "simulated": "dead_port_59999",
+    "status": "capability_unavailable"
+  },
+  "recovery": {
+    "ok": true,
+    "fallback": "polaris_ollama",
+    "status": "recovered_via_alternate_seat"
+  },
+  "note": "GPU telemetry \u2260 wall power; usd_per_kwh unresolved",
+  "interactive_preserved": true
+}

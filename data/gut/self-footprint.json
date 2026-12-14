@@ -1,0 +1,19 @@
+{
+  "organ": "self-footprint",
+  "ts": "2026-12-11T18:15:00Z",
+  "law": "SELF FootPrint · GIS of GAIA · nestgate.io π BODY · HUD · NOT World Earth globe",
+  "organs": {
+    "world": {
+      "url": "https://footprint.primals.eco/",
+      "job": "Earth globe GIS · Local/World/Orrery · like Google Earth"
+    },
+    "self": {
+      "url": "https://hud.primals.eco/senses#self-fp",
+      "mount": "#klein-fold-fp · #self-footprint",
+      "job": "organism map · nestgate paths · CIS/TRANS · π BODY spine"
+    }
+  },
+  "dissolve_l1": "SELF map in lower fold · never iframe Earth globe",
+  "petal": "static/rustscript/src/petals/self-footprint.ts · v2",
+  "ok": true
+}

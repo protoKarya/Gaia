@@ -59,6 +59,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         "gps" | "gps4drug" | "gps-zenodo" | "tideglass" | "zenodo-gps" | "molsearch" | "gps-rcl" => "gps".into(),
         "barracuda" | "barra-cuda" | "shaders" | "wgsl" | "webgpu" | "zenodo-barracuda" | "tensors-as-shaders" => "barracuda".into(),
         "enzyme" | "pnp" | "p-np" | "p-np-enzyme" | "enzyme-thesis" | "pnp-enzyme" | "generation-verification" => "enzyme".into(),
+        "lithium" | "litho" | "lithium-suite" | "protokarya-lithium" => "lithium".into(),
         "footprint" | "sign" | "wlan" => "senses".into(),
         "history" | "ptolemy" | "skellig" | "skellige" | "rapanui" | "stonehenge" | "anchors" => "history".into(),
         "land" | "apex" | "home" | "ecoprimal" | "ecoprimals" => "primals".into(),
@@ -67,6 +68,10 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
 }
 
 pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<String> {
+    render_any_living_page_q(repo, host, path, "")
+}
+
+pub fn render_any_living_page_q(repo: &Path, host: &str, path: &str, query: &str) -> Option<String> {
     let path = crate::nest_unify::clip_path(path);
     // HUD SKIN: root DISSOLVEs; sporePrint badges + self-walker PULL UP INTO SELF.
     if host == "hud.primals.eco" {
@@ -102,6 +107,12 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         }
         if slug == "enzyme" {
             return Some(crate::experiment_lab::enzyme_page(repo));
+        }
+        if slug == "lithium" {
+            return Some(crate::experiment_lab::lithium_page(repo));
+        }
+        if matches!(slug.as_str(), "play" | "rooms" | "numinous" | "room") {
+            return Some(crate::living_shells::render_play_shell(query));
         }
         if let Some(shell) = render_core_shell(&slug) {
             return Some(shell);
@@ -140,6 +151,16 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         }
         if clean.is_empty() || matches!(clean, "index" | "enzyme" | "pnp" | "p-np" | "lab" | "dogfood") {
             return Some(crate::experiment_lab::enzyme_page(repo));
+        }
+    }
+    // LiTHIUM mouth · full applied suite + living thesis
+    if host.starts_with("lithium.") || host == "lithium.primals.eco" {
+        let clean = path.trim_matches('/');
+        if clean == "experiments" || clean.starts_with("experiments/") {
+            return Some(crate::experiment_lab::page(repo));
+        }
+        if clean.is_empty() || matches!(clean, "index" | "lithium" | "suite" | "lab" | "thesis") {
+            return Some(crate::experiment_lab::lithium_page(repo));
         }
     }
     if let Some(face) = crate::host_faces::render(host, &path) { return Some(face); }
@@ -215,9 +236,9 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
         if matches!(clean, "atlas" | "body" | "geodesic") {
             return render_core_shell("atlas");
         }
-        // PLAY · Numinous rooms THROUGH BODY (HUD buttons dive here)
+        // PLAY · Numinous rooms — query embed=1 strips HUD chrome for tideGlass
         if matches!(clean, "play" | "rooms" | "numinous" | "room") {
-            return render_core_shell("play");
+            return Some(crate::living_shells::render_play_shell(query));
         }
         // ↑ DESK / HUD pull-up must paint senses SKIN, not another empty nest shell.
         if matches!(clean, "senses" | "hud" | "ide" | "desk" | "desks" | "globe" | "sphere" | "earth" | "outer-face") {
@@ -259,6 +280,12 @@ pub fn render_any_living_page(repo: &Path, host: &str, path: &str) -> Option<Str
     }
     if slug == "enzyme" {
         return Some(crate::experiment_lab::enzyme_page(repo));
+    }
+    if slug == "lithium" {
+        return Some(crate::experiment_lab::lithium_page(repo));
+    }
+    if matches!(slug.as_str(), "play" | "rooms" | "numinous" | "room") {
+        return Some(crate::living_shells::render_play_shell(query));
     }
     if let Some(shell) = render_core_shell(&slug) {
         return Some(shell);

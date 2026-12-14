@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "organ": "commercial-evolution-pressure",
+  "ts": "2026-12-13T17:05:00Z",
+  "law": ".cursor/rules/commercial-as-evolution.mdc",
+  "principle": "Commercial workloads are selection pressure on ecoPrimals — generalize gaps into primals/Springs; no parallel commercial stack.",
+  "multi_objective": [
+    "scientific_utility",
+    "computational_efficiency",
+    "agent_effectiveness",
+    "human_usability",
+    "economic_sustainability",
+    "sovereignty"
+  ],
+  "pressures": [
+    {
+      "id": "gap-comfy-media-hand",
+      "signal": "ComfyUI capability_unavailable during commercial inventory",
+      "evidence": "data/local-ai/capability-surface.json",
+      "generalize_into": ["nest_media_hand", "toadStool_capability_ads", "petalTongue_honest_status"],
+      "not": "commercial-comfy-fork",
+      "status": "open",
+      "progress": "Weights on N:\\comfy\\models; app missing; probe reports capability_unavailable",
+      "raises": ["agent_effectiveness", "human_usability", "economic_sustainability", "sovereignty"]
+    },
+    {
+      "id": "gap-qdrant-memory-hand",
+      "signal": "Qdrant :6333 down; Docker engine unavailable",
+      "evidence": "data/local-ai/capability-surface.json",
+      "generalize_into": ["nestGate_retrieval", "docker_sovereign_compose", "capability_unavailable_propagation"],
+      "not": "commercial-rag-sidecar",
+      "status": "closed",
+      "progress": "Started com.docker.service + Docker Desktop; gaia-qdrant ready (readyz 200). Probe + standup now advertise memory hand.",
+      "raises": ["scientific_utility", "agent_effectiveness", "sovereignty"]
+    },
+    {
+      "id": "gap-seat-cost-surface",
+      "signal": "UsdPerKwh missing — econ estimates unverified",
+      "evidence": "data/gut/commercial-economics.json",
+      "generalize_into": ["toadStool_performance_cost_surface", "commercial-econ.ps1_inputs", "capability-surface.cost_surface"],
+      "not": "invented_marketplace_power_claims",
+      "status": "partial",
+      "progress": "Polaris idle ~38W measured (limit 400W). usd_per_kwh + load watts still open.",
+      "raises": ["computational_efficiency", "economic_sustainability", "sovereignty"]
+    },
+    {
+      "id": "gap-discovery-truthfulness",
+      "signal": "Sellable capabilities must match live probes",
+      "evidence": "data/local-ai/capability-surface.json",
+      "generalize_into": ["toadStool_discovery", "squirrel_routing", "standup-local-ai", "fleet-gates.join.capability_surface"],
+      "not": "hardcoded_commercial_capability_table",
+      "status": "closed",
+      "progress": "probe-capability-surface.ps1 writes data/local-ai/capability-surface.json; standup invokes it; fleet-gates points at surface.",
+      "raises": ["agent_effectiveness", "human_usability", "sovereignty"]
+    },
+    {
+      "id": "gap-ops-semantics-on-face",
+      "signal": "Need opportunity/auth/workload views without new stack",
+      "evidence": "scripts/gaian/commercial-opp.ps1",
+      "generalize_into": ["petalTongue_composition", "HUD_maintenance_views_when_cli_sot"],
+      "not": "standalone_commercial_dashboard_repo",
+      "status": "deferred_until_lifecycle_proven",
+      "raises": ["human_usability", "economic_sustainability"]
+    }
+  ],
+  "confidentiality": {
+    "reusable_sink": "primals / Springs / gut / wateringHole public runbooks",
+    "client_sink": "isolated client folders only — never shared memory or public repos"
+  },
+  "execute_2026_12_13": [
+    "Docker + Qdrant up",
+    "capability-surface probe nested under local-ai",
+    "standup smoke extended",
+    "idle watts recorded"
+  ]
+}

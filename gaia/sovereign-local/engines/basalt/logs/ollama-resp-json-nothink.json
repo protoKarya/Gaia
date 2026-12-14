@@ -1,0 +1,1 @@
+{"model":"qwen3.6:35b-a3b","created_at":"2026-12-12T14:45:52.6181454Z","message":{"role":"assistant","content":"{\"name\": \"Gaia\", \"version\": \"1.0\"}"},"done":true,"done_reason":"stop","total_duration":166311900,"load_duration":3882300,"prompt_eval_count":28,"prompt_eval_cached_count":0,"prompt_eval_duration":64583000,"eval_count":16,"eval_duration":72493000}

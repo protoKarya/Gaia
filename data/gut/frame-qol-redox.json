@@ -1,0 +1,19 @@
+{
+  "organ": "frame-qol-redox",
+  "ts": "2026-12-10T16:52:00Z",
+  "dongle": "Flint7 ether5 Mesa VLAN40",
+  "pair": "Flint7 AP mode · SSID gaia-frame · Frame joins · Polaris Steam host",
+  "qol": [
+    "Steam Link hidden menu via Video→Remote settings",
+    "res 150-250%",
+    "90Hz",
+    "bitrate manual 200-250",
+    "multi-link only if clean",
+    "HDR off if washed",
+    "SSH/SCP steamos",
+    "no readonly unlock",
+    "TERRA BT mesh",
+    "QDL pack ready"
+  ],
+  "doc": "infra/FRAME_QOL_REDOX.md"
+}

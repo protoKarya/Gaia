@@ -1,46 +1,30 @@
-/* chrome-wire — HEAD totality · link unify/dedup · v6 · aspect triad on ALL sites
- * RNA: static/rustscript/src/petals/chrome-wire.ts · MEITOU protein — prefer petal edits */
+/* MEITOU protein · emitted from RNA petals/chrome-wire.ts · do not hand-edit */
 "use strict";
 (() => {
-  const ORGANISM = "o.69.0.96.O";
-  const HOME = "GAIA@HOME";
-  document.documentElement.dataset.organism = ORGANISM;
-  document.documentElement.dataset.gaiaHome = HOME;
-  document.documentElement.dataset.mesh = "wan";
-  document.documentElement.dataset.meshLaw =
-    "CROWN:github.io|HEAD:hud+footprint+numinous|BODY:nestgate|LAND:primals|primal";
-  document.documentElement.dataset.headTotality = "hud|footprint|numinous";
-  if (document.body) {
-    document.body.dataset.organism = ORGANISM;
-    document.body.dataset.mesh = "wan";
-    document.body.dataset.headTotality = "hud|footprint|numinous";
+  // shim:amalgam-shim
+  function register(id, api2) {
+    const w = window;
+    if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
+      console.warn("[emit] GaiaAmalgam missing for", id);
+      return { ok: false, err: "no-bus" };
+    }
+    api2.rna = true;
+    api2.emit = true;
+    return w.GaiaAmalgam.register(id, api2);
   }
 
-  // Stabilize L·Gaia·R aspect on every face that drinks chrome-wire
-  (function ensureAspectStabilize() {
-    if (window.GaiaAspectStabilize) return;
-    if (document.querySelector('script[src*="aspect-stabilize.js"]')) return;
-    const s = document.createElement("script");
-    s.src = "/static/js/redox/emitted/aspect-stabilize.js?v=1";
-    s.async = false;
-    s.dataset.aspectStabilize = "1";
-    (document.head || document.documentElement).appendChild(s);
-  })();
-  // π budget — chrome ≤ 1/π so mobile FootPrint globe stays touchable
-  (function ensurePiBudget() {
-    if (window.GaiaPiBudget) return;
-    if (document.querySelector('script[src*="pi-budget.js"]')) return;
-    const s = document.createElement("script");
-    const abs = /footprint\./i.test(location.hostname || "")
-      ? "https://hud.primals.eco/static/js/redox/emitted/pi-budget.js?v=3"
-      : "/static/js/redox/emitted/pi-budget.js?v=3";
-    s.src = abs;
-    s.async = false;
-    s.dataset.piBudget = "1";
-    (document.head || document.documentElement).appendChild(s);
-  })();
+  // node_modules/@protokarya/rustscript/src/option.ts
+  var NONE = Object.freeze({ some: false });
 
-  const MAP = {
+  // src/types/common.ts
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
+
+  // src/petals/chrome-wire.ts
+  var ORGANISM = "o.69.0.96.O";
+  var HOME = "GAIA@HOME";
+  var MESH_LAW = "CROWN:github.io|HEAD:hud+footprint+numinous|BODY:nestgate|LAND:primals|primal";
+  var HEAD_TOTALITY = "hud|footprint|numinous";
+  var MAP = {
     gut: "https://nestgate.io/?from=hud-trefoil",
     brain: "https://hud.primals.eco/senses#watering",
     body: "https://nestgate.io/atlas?from=hud-trefoil",
@@ -49,9 +33,14 @@
     rooms: "https://nestgate.io/play?from=hud-trefoil",
     numinous: "https://nestgate.io/play?room=times-tables",
     cans: "https://nestgate.io/play?from=cans-peer",
+    // World Earth GIS = OTHER organ · HUD gis = SELF FootPrint
     footprint: "https://footprint.primals.eco/",
     foot: "https://footprint.primals.eco/",
-    gis: "https://footprint.primals.eco/",
+    "world-gis": "https://footprint.primals.eco/",
+    earth: "https://footprint.primals.eco/",
+    gis: "/senses#self-fp",
+    "self-fp": "/senses#self-fp",
+    "self-footprint": "/senses#self-fp",
     head: "https://hud.primals.eco/senses",
     crown: "https://protokarya.github.io/sporePrint/",
     mask: "https://protokarya.github.io/sporePrint/",
@@ -70,10 +59,14 @@
     rss: "https://nestgate.io/rss",
     up: "https://primal.eco/",
     zenith: "https://primal.eco/",
-    webb: "https://hud.primals.eco/webb"
+    webb: "https://hud.primals.eco/webb",
+    // Taxus Site Tree · browsable mesh index (not more chips)
+    site: "/static/site/index.html",
+    "site-tree": "/static/site/index.html",
+    sitemap: "/static/site/sitemap.xml",
+    inventory: "/data/gut/site-tree-inventory.json"
   };
-
-  const ALIAS = {
+  var ALIAS = {
     "https://footprint.primal.eco/": MAP.footprint,
     "https://footprint.primal.eco": MAP.footprint,
     "https://primals.eco/footprint": MAP.footprint,
@@ -88,9 +81,7 @@
     "https://protokarya.github.io/thesis/": "https://protokarya.github.io/sporePrint/thesis/",
     "https://protokarya.github.io/science/": "https://protokarya.github.io/sporePrint/science/",
     "https://protokarya.github.io/springs/": "https://protokarya.github.io/sporePrint/springs/",
-    "https://protokarya.github.io/springs": "https://protokarya.github.io/sporePrint/springs/",
     "https://protokarya.github.io/primals/": "https://protokarya.github.io/sporePrint/primals/",
-    "https://protokarya.github.io/primals": "https://protokarya.github.io/sporePrint/primals/",
     "https://protokarya.github.io/guidestone/": "https://protokarya.github.io/sporePrint/guidestone/",
     "https://protokarya.github.io/certification/manifest.json": "https://protokarya.github.io/sporePrint/certification/manifest.json",
     "https://primals.eco/senses": MAP.head,
@@ -100,42 +91,9 @@
     "https://primals.eco/hud": MAP.dissolve,
     "https://primals.eco/gis": MAP.footprint
   };
-
   function pick(k) {
     return MAP[k] || null;
   }
-
-  function rewriteAlias(href) {
-    if (ALIAS[href]) return ALIAS[href];
-    const noHash = href.split("#")[0] || href;
-    if (ALIAS[noHash]) {
-      const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
-      if (noHash.includes("hud.home.primals.eco/senses") || noHash.includes("primals.eco/senses")) {
-        return MAP.head + hash;
-      }
-      return ALIAS[noHash] + hash;
-    }
-    const m = noHash.match(/^https:\/\/protokarya\.github\.io\/(springs|science|thesis|primals|guidestone|certification)(\/.*)?$/i);
-    if (m) {
-      const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
-      return "https://protokarya.github.io/sporePrint/" + m[1] + (m[2] || "/") + hash;
-    }
-    return href;
-  }
-
-  function scrubDest(u) {
-    const low = u.toLowerCase();
-    if (low.includes("footprint") || low.includes("8096") || low.includes("orrery")) return MAP.footprint;
-    if (low.includes("nestgate") || low.includes("play")) return MAP.nest;
-    if (low.includes("water") || low.includes("tideglass")) return MAP.water;
-    if (low.includes("kevin")) return MAP.kevin;
-    if (low.includes("detroit")) return MAP.detroit;
-    if (low.includes("tuebor")) return MAP.tuebor;
-    if (low.includes("hud") || low.includes("senses") || low.includes("dissolve") || low.includes("tissue"))
-      return MAP.head;
-    return MAP.land;
-  }
-
   function strandOf(a) {
     const s = (a.getAttribute("data-strand") || "").toLowerCase();
     if (s) return s;
@@ -144,11 +102,12 @@
     const txt = (a.textContent || "").trim().toLowerCase();
     if (dive === "up" || txt.includes("desk")) return "desk";
     if (txt === "nest" || href.includes("nestgate.io/?")) return "nest";
-    if (txt === "play" || txt === "rooms" || href.includes("/play") || href.includes("numinous")) return "play";
+    if (txt === "play" || txt === "rooms" || href.includes("/play") || href.includes("numinous"))
+      return "play";
     if (txt === "crown" || txt === "mask" || href.includes("github.io")) return "crown";
-    if (txt === "footprint" || txt === "foot" || txt === "gis" || href.includes("footprint")) return "footprint";
+    if (txt === "footprint" || txt === "foot" || txt === "gis" || href.includes("footprint"))
+      return "footprint";
     if (txt === "head" || href.includes("head-totality")) return "head";
-    if (txt === "webb" || href.includes("/webb")) return "webb";
     if (txt === "cans") return "cans";
     if (txt === "gut") return "gut";
     if (txt === "brain" || href.includes("/reedit")) return "brain";
@@ -161,23 +120,126 @@
     if (txt === "membrane" || href.includes("#membrane")) return "membrane";
     if (txt === "365" || href.includes("paintings")) return "paintings";
     if (txt === "rss" || href.endsWith("/rss")) return "rss";
-    if (href.includes("hud.primals.eco") && !href.includes("paintings")) return "dissolve";
-    if (
-      txt.includes("land") ||
-      (href.includes("primals.eco/") &&
-        !href.includes("water.") &&
-        !href.includes("kevin.") &&
-        !href.includes("detroit.") &&
-        !href.includes("footprint"))
-    )
+    if (txt === "site" || txt === "site tree" || href.includes("/static/site")) return "site";
+    if (href.includes("hud.primals.eco") && !href.includes("paintings") && !href.includes("/static/site"))
+      return "dissolve";
+    if (txt.includes("land") || href.includes("primals.eco/") && !href.includes("water.") && !href.includes("kevin.") && !href.includes("detroit.") && !href.includes("footprint"))
       return "land";
     if (href.includes("klein-fold") || txt.includes("fold")) return "fold";
     if (href.includes("gaia.primals")) return "gaia";
     if (href.includes("primal.eco") || txt.includes("zenith") || txt === "up") return "up";
     return null;
   }
-
+  function emitSrc(stem, v = "1") {
+    const host = typeof location !== "undefined" ? location.hostname || "" : "";
+    if (/footprint\./i.test(host)) {
+      return `https://hud.primals.eco/static/js/redox/emitted/${stem}.js?v=${v}`;
+    }
+    return `/static/js/redox/emitted/${stem}.js?v=${v}`;
+  }
+  function ensureScript(stem, flag, globalName) {
+    if (typeof window === "undefined") return;
+    if (globalName && window[globalName]) return;
+    if (document.querySelector(`script[src*="${stem}.js"]`)) return;
+    const s = document.createElement("script");
+    s.src = emitSrc(stem);
+    s.async = false;
+    s.dataset[flag] = "1";
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function ensureAspectStabilize() {
+    ensureScript("aspect-stabilize", "aspectStabilize", "GaiaAspectStabilize");
+  }
+  function ensureBingoBag() {
+    ensureScript("bingo-bag", "bingoBag", "GaiaBingoBag");
+  }
+  function ensureObjectMembrane() {
+    ensureScript("object-membrane", "objectMembrane", "GaiaObjectMembrane");
+    ensureScript("hud-layered-view", "hudLayeredView", "GaiaHudView");
+    ensureScript("site-index", "siteIndex", "GaiaSiteIndex");
+    ensureScript("hud-controls", "hudControls", "GaiaHudControls");
+    ensureScript("mendeleev-keyboard", "mendeleevKeyboard", "GaiaMendeleevKeyboard");
+  }
+  function ensureFlyOrganismChrome() {
+    ensureScript("fly-organism-chrome", "flyOrganismChrome", "GaiaFlyOrganismChrome");
+    ensureScript("animat-bridge", "animatBridge", "GaiaAnimatBridge");
+    ensureScript("petal-tongue-hud", "petalTongueHud", "GaiaPetalTongueHud");
+  }
+  function ensurePiBody() {
+    ensureScript("pi-budget", "piBudget", "GaiaPiBudget");
+    ensureScript("organism-pi-body", "organismPiBody", "GaiaPiBody");
+    ensureScript("pi-senses", "piSenses", "GaiaPiSenses");
+  }
+  function isExperimentFace() {
+    const root = document.documentElement;
+    const body = document.body;
+    if (root.dataset.embed === "1" || body?.dataset.embed === "1") return true;
+    if (root.dataset.organ === "play" || body?.dataset.organ === "play") return true;
+    if (root.dataset.experimentRail === "1" || body?.dataset.experimentRail === "1") return true;
+    if (body?.dataset.experimentLab) return true;
+    const p = (location.pathname || "/").toLowerCase();
+    if (p === "/play" || p.startsWith("/play/") || p === "/gps" || p === "/experiments") return true;
+    return false;
+  }
+  function stampRoot() {
+    const root = document.documentElement;
+    root.dataset.organism = ORGANISM;
+    root.dataset.gaiaHome = HOME;
+    root.dataset.mesh = "wan";
+    root.dataset.meshLaw = MESH_LAW;
+    root.dataset.headTotality = HEAD_TOTALITY;
+    root.dataset.stackLaw = String(STACK_LAW);
+    root.dataset.golgi = "cellMembrane";
+    root.dataset.fly = "1";
+    root.dataset.flyLaw = "Gaia=flyBrain|HUD=compound-eye|nestgate=BODY|bingoCube=gaze|atomic=o.69.0.96.O";
+    if (document.body) {
+      document.body.dataset.organism = ORGANISM;
+      document.body.dataset.mesh = "wan";
+      document.body.dataset.headTotality = HEAD_TOTALITY;
+      document.body.dataset.golgi = "cellMembrane";
+      document.body.dataset.fly = "1";
+    }
+    ensureAspectStabilize();
+    ensureBingoBag();
+    ensureScript("hud-command-palette", "cmdPalette", "GaiaCommandPalette");
+    if (isExperimentFace()) return;
+    ensureObjectMembrane();
+    ensureFlyOrganismChrome();
+    ensurePiBody();
+  }
+  function rewriteAlias(href) {
+    if (ALIAS[href]) return ALIAS[href];
+    const noHash = href.split("#")[0] || href;
+    if (ALIAS[noHash]) {
+      const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
+      if (noHash.includes("hud.home.primals.eco/senses") || noHash.includes("primals.eco/senses")) {
+        return MAP.head + hash;
+      }
+      return ALIAS[noHash] + hash;
+    }
+    const m = noHash.match(
+      /^https:\/\/protokarya\.github\.io\/(springs|science|thesis|primals|guidestone|certification)(\/.*)?$/i
+    );
+    if (m) {
+      const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
+      return `https://protokarya.github.io/sporePrint/${m[1]}${m[2] || "/"}${hash}`;
+    }
+    return href;
+  }
+  function scrubDest(u) {
+    const low = u.toLowerCase();
+    if (low.includes("footprint") || low.includes("8096") || low.includes("orrery")) return MAP.footprint;
+    if (low.includes("nestgate") || low.includes("play")) return MAP.nest;
+    if (low.includes("water") || low.includes("tideglass")) return MAP.water;
+    if (low.includes("kevin")) return MAP.kevin;
+    if (low.includes("detroit")) return MAP.detroit;
+    if (low.includes("tuebor")) return MAP.tuebor;
+    if (low.includes("hud") || low.includes("senses") || low.includes("dissolve") || low.includes("tissue"))
+      return MAP.head;
+    return MAP.land;
+  }
   function wire() {
+    stampRoot();
     document.querySelectorAll("a[href]").forEach((a) => {
       const cur0 = a.getAttribute("href") || "";
       const aliased = rewriteAlias(cur0);
@@ -187,23 +249,15 @@
         a.dataset.mesh = "wan";
       }
       const cur = a.getAttribute("href") || "";
-      if (
-        a.hasAttribute("data-chrome-preserve") ||
-        a.dataset.room ||
-        /\/play\?room=/i.test(cur) ||
-        a.closest("#numinous-room-grid, #numinous-room-nav, #numinous-room-tools, #numinous-play, #numinous-room-stage, #numinous-live-io")
-      ) {
+      if (a.hasAttribute("data-chrome-preserve") || a.dataset.room || /\/play\?room=/i.test(cur) || a.closest(
+        "#numinous-room-grid, #numinous-room-nav, #numinous-room-tools, #numinous-play, #numinous-room-stage, #numinous-live-io"
+      )) {
         return;
       }
       const key = strandOf(a);
       const dest = key && pick(key);
       if (!dest) return;
-      if (
-        a.closest(".sn-links, .sn-left, .sn-right, .sn-bottom, #hud-ide-chrome, .gaia-nav, .sn-triptych") ||
-        a.hasAttribute("data-strand") ||
-        a.hasAttribute("data-tf-dive") ||
-        /\/as\/|127\.0\.0\.1|localhost|hud\.gaia|192\.168\.|170\.64\.|:8795|:8095|:8096|:8097/.test(cur)
-      ) {
+      if (a.closest(".sn-links, .sn-left, .sn-right, .sn-bottom, #hud-ide-chrome, .gaia-nav, .sn-triptych") || a.hasAttribute("data-strand") || a.hasAttribute("data-tf-dive") || /\/as\/|127\.0\.0\.1|localhost|hud\.gaia|192\.168\.|170\.64\.|:8795|:8095|:8096|:8097/.test(cur)) {
         if (cur !== dest) {
           a.setAttribute("href", dest);
           a.dataset.chromeWire = key;
@@ -211,37 +265,29 @@
         }
       }
     });
-
-    document
-      .querySelectorAll(
-        "a[href*='/as/'], a[href*='127.0.0.1'], a[href*='localhost'], a[href*='hud.gaia'], a[href*='192.168.'], a[href*='170.64.'], a[href*=':8795'], a[href*=':8095'], a[href*=':8096'], a[href*=':8097']"
-      )
-      .forEach((a) => {
-        const u = a.getAttribute("href") || "";
-        a.setAttribute("href", scrubDest(u));
-        a.dataset.mesh = "wan";
-        a.dataset.chromeUnify = "scrub";
-      });
-
+    document.querySelectorAll(
+      "a[href*='/as/'], a[href*='127.0.0.1'], a[href*='localhost'], a[href*='hud.gaia'], a[href*='192.168.'], a[href*='170.64.'], a[href*=':8795'], a[href*=':8095'], a[href*=':8096'], a[href*=':8097']"
+    ).forEach((a) => {
+      const u = a.getAttribute("href") || "";
+      a.setAttribute("href", scrubDest(u));
+      a.dataset.mesh = "wan";
+      a.dataset.chromeUnify = "scrub";
+    });
     if (/nestgate\.io$/i.test(location.hostname)) {
       let up = document.getElementById("chrome-wire-up");
       if (!up) {
         up = document.createElement("a");
         up.id = "chrome-wire-up";
         up.className = "grx-vbtn active";
-        up.style.cssText =
-          "position:fixed;right:12px;bottom:56px;z-index:99990;padding:6px 10px;border-radius:999px;background:#071018;border:1px solid #58a6ff;color:#93c5fd;font:11px ui-monospace,monospace;text-decoration:none";
-        up.textContent = "↑ primals.eco";
+        up.style.cssText = "position:fixed;right:12px;bottom:56px;z-index:99990;padding:6px 10px;border-radius:999px;background:#071018;border:1px solid #58a6ff;color:#93c5fd;font:11px ui-monospace,monospace;text-decoration:none";
+        up.textContent = "\u2191 primals.eco";
         up.href = MAP.land;
         up.dataset.organism = ORGANISM;
         document.body.appendChild(up);
       }
     }
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
-  else wire();
-  window.GaiaChromeWire = {
+  var api = {
     wire,
     map: MAP,
     alias: ALIAS,
@@ -250,8 +296,15 @@
     organism: ORGANISM,
     home: HOME,
     mesh: "wan",
+    meshLaw: MESH_LAW,
+    headTotality: HEAD_TOTALITY,
     mouths: ["primals.eco", "primal.eco", "nestgate.io"],
+    legacyGlobal: "GaiaChromeWire",
     v: 6,
     aspect: "L:9:16|Gaia:1:1|R:16:9"
   };
+  register("chrome-wire", api);
+  window.GaiaChromeWire = api;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else wire();
 })();

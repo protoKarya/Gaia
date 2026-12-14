@@ -1,0 +1,52 @@
+{
+  "organ": "flyBrain",
+  "ts": "2026-12-10T22:55:00Z",
+  "law": "Gaia IS the flyBrain · HUD is the compound eye · nestgate.io is the fly BODY · software NPU drives gaze",
+  "ethic": "borrowed_never_stolen",
+  "organism": {
+    "brain": { "who": "Gaia", "desk": "/flybrain", "role": "central brain · connectome ESN · NPU seats" },
+    "eye": { "who": "HUD", "desk": "/senses", "role": "compound eye · ommatidia tabs · gaia-gaze" },
+    "body": { "who": "nestgate.io", "home": "https://nestgate.io/", "role": "THROUGH · Klein tube · fly BODY the eye sits on" }
+  },
+  "identity": {
+    "brain": "Gaia",
+    "eyeball": "HUD senses · compound-eye petal · stereo-chiasm",
+    "body": "nestgate.io",
+    "locator": "bingoCube A×C×I → gaia-gaze",
+    "world": "FootPrint GIS / orrery / mesh"
+  },
+  "drosophila_map": {
+    "compound_eye": "HUD ommatidia / desks / facets · #fly-compound",
+    "optic_lobes": "living shells + petalTongue",
+    "saccade": "bingoCube Attention×Curiosity×Interaction → CustomEvent gaia-gaze",
+    "central_brain": "Gaia flyBrain · connectome ESN + bingoCube nautilus",
+    "body_tube": "nestgate.io · embed in eye · Klein fold",
+    "flight_prediction": "CR3BP three-body plate"
+  },
+  "absorb": [
+    "ingested/snn/costi2025-drosophila-connectome-reservoir-rerun",
+    "ingested/snn/hf/FlyDrone-ESN",
+    "ingested/snn/hf/FlyDrone-SNN",
+    "primals/bingoCube"
+  ],
+  "hud_review_ref": "wateringHole/handoffs/HANDOFF_FLYBRAIN_COMPOUND_EYE_NESTGATE_BODY_019.md",
+  "prior": "wateringHole/handoffs/HANDOFF_FLYBRAIN_HUD_EYEBALL_017.md",
+  "prior_npu": "wateringHole/handoffs/HANDOFF_NPU_THREEBODY_CONNECTOME_016.md",
+  "npu_seats": ["eastGate_akida0", "frame_ft-npud_pattern", "barraCuda_esn", "bingoCube_nautilus"],
+  "phase": 1.5,
+  "executed": {
+    "living_shell_senses": "Trefoil → BRAIN/EYE/BODY · #fly-compound · nestgate iframe",
+    "living_shell_flybrain": "/flybrain · nestgate body iframe · compound-eye.js",
+    "compound_eye_petal": "static/js/redox/emitted/compound-eye.js",
+    "gaia_gaze": "bingocube-live → gaia-gaze → ommatidia + body path",
+    "senses_hash": "#eye → vitruvian · #flybody → nestgate",
+    "esn_smoke": "data/gut/flybrain-esn-smoke.json",
+    "npu_html": "static/npu-threebody.html"
+  },
+  "next": [
+    "FootPrint listen gaia-gaze",
+    "nest_unify fly_organism live on WAN",
+    "subsample connectome W N<=256",
+    "Akida/Frame experiment card · no silent GPU disturb"
+  ]
+}

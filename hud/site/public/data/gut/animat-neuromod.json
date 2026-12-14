@@ -1,0 +1,32 @@
+{
+  "organ": "animat-neuromod",
+  "source": "https://gitlab.com/singularityedge/animat-steve",
+  "law": "Animat Steve neuromods → HUD gaze + layered view · flyBrain drinks SNN affect",
+  "bridge": "static/rustscript/src/petals/animat-bridge.ts",
+  "protocol": {
+    "poll": "/data/gut/animat-neuromod.json",
+    "live_optional": "/data/gut/animat-neuromod-live.json",
+    "udp_hold": "VSP2 / telemetry_latest.json from Steve runtime · soak later"
+  },
+  "map": {
+    "Fear|NE_high": "L1 CONTENT · focus GIS / π BODY",
+    "ACh_high": "L3 BURIED · curiosity reveal",
+    "ACh_mid": "L2 CHROME · face + rails",
+    "DA": "boost gaze glow · bingoCube facets",
+    "OU": "ax/ay exploration drift on gaia-gaze"
+  },
+  "ts": "2026-12-11T18:00:00Z",
+  "seq": 1,
+  "ok": true,
+  "neuromod": {
+    "ACh": 0.42,
+    "NE": 0.28,
+    "DA": 0.35,
+    "Fear": 0.18,
+    "OU_x": 0.12,
+    "OU_y": -0.08,
+    "M_Go": 0.4
+  },
+  "affect": "curiosity-calm",
+  "npu_note": "Steve runs JAX+GPU today · Akida port HOLD · eastGate /dev/akida0 soak"
+}

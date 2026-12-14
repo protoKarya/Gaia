@@ -1,0 +1,40 @@
+# Commercial work = ecosystem evolution (selection pressure)
+
+This is **not** a departure from HUD, primals, or Springs. It changes the **selection pressure** that governs their evolution.
+
+## Law
+
+1. **No parallel commercial stack.** Do not invent a second architecture beside ecoPrimals. Opportunities, economics, and delivery notes are **organism gut / ops surface**, not a product line fork.
+2. **Workloads exercise the mesh end-to-end.** Gaps, bottlenecks, interoperability failures, UX limits, and validation deficiencies are **evidence** for subsequent evolution.
+3. **Generalize into the right primal** (or Spring), never accumulate commercial-only workarounds.
+4. **HUD / petalTongue** express commercial operational semantics through **existing capability discovery and composition** — not a bespoke finance dashboard first.
+5. **Split cleanly:**
+   - Reusable ecosystem improvements → primals, Springs, gut, public runbooks
+   - Confidential client implementations → isolated client folders; never public gut/repos
+6. **Prioritize improvements that raise several at once:** scientific utility · computational efficiency · agent effectiveness · human usability · economic sustainability · sovereignty.
+7. **Real workloads = integration tests. Real deliverables = external validation. Real revenue = sustainability signal.**
+8. Evolve through **participation**, not mere preparation. HUD stays maintenance-capable; features follow exercised need.
+
+## Mapping (inspect live ads; do not hardcode)
+
+| Pressure signal | Prefer evolve in |
+|---|---|
+| Hardware / seat discovery, cost of compute | toadStool |
+| Agent routing / MCP / tools | squirrel |
+| Artifacts / retrieval | nestGate |
+| Provenance / attribution | sweetGrass |
+| History / lineage | rhizoCrypt |
+| Commitments / records | loamSpine |
+| Identity / auth | bearDog |
+| Coordination | songBird |
+| Composition | biomeOS |
+| Human face / ops views | petalTongue (+ HUD when workflow real) |
+| Scientific / technical validation | Springs · barraCuda · coralReef |
+
+## Explicit `capability_unavailable`
+
+Missing Comfy/Qdrant/Docker/etc. is an **ecosystem capability gap**, not a reason to stand up a side service under a commercial name. Fix the seat/primal path; stamp gut; then sell.
+
+## Human gate unchanged
+
+Contracts, money, external comms, deliverable submit → Kevin authorization.

@@ -1,0 +1,12 @@
+{
+  "organ": "meitou-execute",
+  "wave": 27,
+  "ts": "2026-12-11T15:45:00Z",
+  "law": "EXECUTE · zero RNA-debt on emitted/ · HOLD tip/node until graph emit · cellMembrane ≡ golgiBody",
+  "emitted_ok": 40,
+  "hold_tip_node": 16,
+  "seats": ["_all", "amalgam-bus", "anderson-check", "ltee-check"],
+  "rna_debt_left": 0,
+  "golgi": "cellMembrane/",
+  "handoff": "wateringHole/handoffs/HANDOFF_MEITOU_EXECUTE_027.md"
+}

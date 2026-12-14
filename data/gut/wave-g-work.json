@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "organ": "wave-g-work",
+  "ts": "2026-12-13T18:08:00Z",
+  "intent": "First integrated internal work order: public-doc RAG + capability surface + Comfy restore + DNS inspect",
+  "auth": "internal_rehearsal_unpaid",
+  "human_auth_status": "internal",
+  "discovery": {
+    "advertised": "data/local-ai/capability-surface.json",
+    "live": "primals/gaia-hud-rs/src/local_ai.rs /api/local-ai"
+  },
+  "executed": [
+    {
+      "id": "wo-rag-public-docs",
+      "status": "validated",
+      "artifact": "data/gut/wave-g-rag-demo.json",
+      "models": ["nomic-embed-text", "qwen3:8b"],
+      "gate": "polarisLocal:11434",
+      "qdrant": "gaia_public_docs_wave_g",
+      "elapsed_s": 40.23,
+      "gpu": { "power_w_after": 370.79, "util_pct": 95, "mem_mib": 17914, "kind": "gpu_telemetry_not_wall" },
+      "notes": "hermes4:14b / qwen3 think-mode emptied response; think=false required"
+    },
+    {
+      "id": "wo-comfy-restore",
+      "status": "validated",
+      "artifact": "data/gut/wave-g-comfy-smoke.json",
+      "comfy": "0.47.5",
+      "ckpt": "realisticVisionV51_v51VAE.safetensors",
+      "png": "wave_g_t2i_00001_.png",
+      "elapsed_s": 21.08,
+      "gpu_after": { "power_w": 58.15, "util_pct": 4, "mem_mib": 20259 },
+      "install": "N:\\LLama\\ComfyUI (1)\\standalone-env · Desktop app launched; weights N:\\comfy + Shared",
+      "license": "Realistic Vision — verify before commercial image sales"
+    },
+    {
+      "id": "wo-dns-willis",
+      "status": "diagnosed_not_cutover",
+      "artifact": "data/gut/primal-eco-willis-only.json"
+    }
+  ],
+  "hud": {
+    "can_do_now_in_source": ["/api/local-ai live probe", "/api/capability-surface file", "/api/wave-g-work", "/api/commercial-opportunities", "capability-surface-hud petal"],
+    "blocked_on_deploy": "gaia-hud-rs not listening :8095; eastGate :8443 is gaia_gate.pi (404 /api/local-ai). Rebuild+stamp HUD to see petal.",
+    "external_interfaces_still": ["Mercor/Upwork apply", "Porkbun DNS", "electricity tariff"]
+  }
+}

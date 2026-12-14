@@ -1,0 +1,1 @@
+﻿fastq 20/20 · 100.0% · DADA2 covered · UniFrac covered

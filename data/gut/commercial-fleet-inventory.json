@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "organ": "commercial-fleet-inventory",
+  "ts": "2026-12-13T16:55:00Z",
+  "probe_method": "HTTP from Polaris desk",
+  "seats": {
+    "northgate_polaris": {
+      "role": "primary_reasoning_orchestration_multimodal",
+      "endpoints": {
+        "ollama": { "url": "http://127.0.0.1:11434/api/tags", "status": 200, "model_count": 26 },
+        "atomic": { "url": "http://127.0.0.1:7780/v1/models", "status": 200 },
+        "fleet": { "url": "http://127.0.0.1:11435/api/tags", "status": 200 },
+        "basalt": { "url": "http://127.0.0.1:18080/v1/models", "status": 200, "models": ["qwen4", "qwen3.6"], "loaded": false },
+        "comfyui": { "url": "http://127.0.0.1:8188/system_stats", "status": "capability_unavailable" },
+        "qdrant": { "url": "http://127.0.0.1:6333/readyz", "status": "capability_unavailable" }
+      },
+      "open_models_sample": [
+        "hermes4:14b",
+        "qwen3.8:27b",
+        "qwen4:35b-a3b",
+        "qwen3.6:35b-a3b",
+        "qwen2.5-coder:32b",
+        "qwen2.5-coder:14b",
+        "deepseek-coder-v2:16b",
+        "codestral:22b",
+        "qwen3-vl:8b",
+        "minicpm-v:latest",
+        "mxbai-embed-large:latest",
+        "nomic-embed-text:latest"
+      ],
+      "commercial_ready": [
+        "local_llm_deploy",
+        "agent_orchestration",
+        "code_assist",
+        "embeddings",
+        "vision_ocr"
+      ],
+      "blocked_until_up": ["comfyui_workflows", "qdrant_rag"]
+    },
+    "eastgate": {
+      "role": "execution_coding_secondary_inference_akida",
+      "ip": "192.168.4.248",
+      "endpoints": {
+        "pulse": { "url": "http://192.168.4.248:8443/pulse", "status": 200 },
+        "ollama": { "url": "http://192.168.4.248:11436/api/tags", "status": 200, "model_count": 39 },
+        "forgejo": { "url": "http://192.168.4.248:3000", "status": "assumed_live_prior" }
+      },
+      "open_models_sample": [
+        "qwen3.8:27b",
+        "qwen2.5-coder:32b",
+        "codestral:22b",
+        "deepseek-coder-v2:16b",
+        "nomic-embed-text:latest"
+      ],
+      "note": "Many gaia-tissue-* tags present — melted experiment; do not sell or pin for commercial jobs. Prefer open catalog.",
+      "commercial_ready": ["rust_dev", "code_execution", "secondary_inference", "forge_hosting"]
+    },
+    "biomegate": {
+      "role": "batch_hpc_scientific",
+      "ip": "192.168.4.114",
+      "endpoints": {
+        "ollama": { "url": "http://192.168.4.114:11434/api/tags", "status": 200, "model_count": 17 }
+      },
+      "open_models_sample": [
+        "qwen3:8b",
+        "qwen2.5-coder:14b",
+        "qwen2.5-coder:7b",
+        "deepseek-coder-v2:16b",
+        "mxbai-embed-large:latest",
+        "nomic-embed-text:latest"
+      ],
+      "note": "Tissue tags present — open models only for commercial.",
+      "commercial_ready": ["batch_inference", "scientific_cpu_gpu", "embeddings"]
+    }
+  },
+  "sellable_now": [
+    "Private local AI installation / workstation",
+    "MCP and local agent infrastructure",
+    "Scientific / reproducible data analysis (CPU+local LLM assist)",
+    "Rust / Python engineering with local AI assist",
+    "Technical documentation from existing systems",
+    "GPU / local model benchmarking (fleet seats)"
+  ],
+  "capability_unavailable": [
+    "ComfyUI workflow delivery (daemon down)",
+    "Qdrant-backed RAG demo (daemon down)",
+    "Idle Northgate rentals (governance NO-GO default)"
+  ],
+  "primals_candidate_map": {
+    "squirrel": "agent reasoning / MCP",
+    "toadStool": "workload discovery",
+    "barraCuda": "accelerated scientific",
+    "coralReef": "distributed compute",
+    "nestGate": "artifact storage",
+    "songBird": "coordination",
+    "bearDog": "identity / trust",
+    "sweetGrass": "provenance",
+    "rhizoCrypt": "workload history",
+    "loamSpine": "commitments",
+    "biomeOS": "composition",
+    "petalTongue": "human-facing",
+    "springs": "scientific validation"
+  },
+  "mapping_rule": "Inspect live capability ads at job time; do not hardcode."
+}

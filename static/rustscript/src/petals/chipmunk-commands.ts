@@ -2998,6 +2998,15 @@ let input = ctx.input;
       }
       if (cmd === 'elements' || cmd === 'periodic' || cmd === 'spiral' || cmd === 'electron' || cmd === 'proton' || cmd === 'mendeleev' || cmd === 'shells') {
         addEntry('system', 'periodic spiral');
+        // Unified HUD keyboard = Keyboard of Mendeleev (epitope table)
+        if (cmd === 'mendeleev' || cmd === 'periodic' || cmd === 'elements') {
+          try {
+            if (window.GaiaMendeleevKeyboard && typeof window.GaiaMendeleevKeyboard.open === 'function') {
+              window.GaiaMendeleevKeyboard.open();
+              addEntry('chipmunk', '<span style="color:#d4af37">⚛</span> Keyboard of Mendeleev open · Table on the pad · /mendeleev full page');
+            }
+          } catch (_) {}
+        }
         if (window._periodicSpiral) {
           window._periodicSpiral.activate(addEntry, function(journey) {
             if (journey.completed) {

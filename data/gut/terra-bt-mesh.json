@@ -1,0 +1,16 @@
+{
+  "organ": "terra-bt-mesh",
+  "ts": "2026-12-10T16:43:00Z",
+  "law": "ALL gate Bluetooth aliases are TERRA — one BT mesh for Mesa VLAN onboard/interphase",
+  "seed": {
+    "eastGate": {
+      "alias": "TERRA",
+      "addr": "C8:5E:A9:C9:6F:84",
+      "nap": "gaia-terra-nap.service active",
+      "br_btpan": "192.168.47.1/24"
+    },
+    "frameGate": { "alias": "TERRA", "addr": "90:82:C3:74:12:CB" },
+    "polaris": { "bt": "AC:F2:3C:25:FC:C2", "role": "client to TERRA NAP" }
+  },
+  "doc": "infra/TERRA_BT_MESH.md"
+}

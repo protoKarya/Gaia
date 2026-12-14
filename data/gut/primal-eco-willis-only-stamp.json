@@ -1,0 +1,32 @@
+{
+  "stamp": "primal.eco Willis-only",
+  "ts": "2026-12-13T20:40:00Z",
+  "zone": "primal.eco",
+  "zone_id": "829f2cc9dd60499824ee1c574fd40358",
+  "origin": {
+    "A": "170.64.190.68",
+    "AAAA": "2400:6180:10:200::fba2:a000"
+  },
+  "records": {
+    "apex_A": "Willis proxied=true",
+    "www_A": "Willis proxied=true",
+    "apex_AAAA": "Willis proxied=true",
+    "www_AAAA": "Willis proxied=true",
+    "wildcard_A_AAAA": "Willis proxied=true",
+    "footprint_A_AAAA": "Willis proxied=true"
+  },
+  "actions": {
+    "dns_retarget": "already_correct_kept",
+    "purge_cache": true,
+    "verify_path": "accounts/{id}/tokens/verify (user/tokens/verify 401 false-fail for this token)"
+  },
+  "proof": {
+    "public_dns": "CF anycast 104.21.54.69 / 172.67.136.60 (orange cloud expected)",
+    "https_primal_eco": 200,
+    "https_origin": 200,
+    "face": "zenith",
+    "title": "primal.eco — telescope — looking UP",
+    "direct_willis_tls": "Origin CA — client untrusted without -k; CF edge OK"
+  },
+  "law": "Keep proxied=true while Origin CA cert is on Willis. Do not grey-cloud until LE."
+}

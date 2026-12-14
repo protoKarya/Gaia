@@ -1,0 +1,9 @@
+{
+  "organ": "framegate-inject-safe",
+  "ts": "2026-12-10T16:09:00Z",
+  "disk_law": { "gaia_pct": 20, "gaming_pct": 80, "budget_gb": 200 },
+  "desk": "C:\\\\Users\\\\mokke\\\\Desktop\\\\FRAME_INJECT_SAFE",
+  "script": "infra/framegate-eat.sh",
+  "gates": ["FRAME_VISION_OK=1", "no steamos-readonly by default", "tower first"],
+  "status": "staged_not_pushed"
+}

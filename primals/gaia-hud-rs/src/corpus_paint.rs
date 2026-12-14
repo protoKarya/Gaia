@@ -98,7 +98,20 @@ fn self_game(html: &str) -> bool {
 }
 
 fn scrub(s: &str, wan: &str) -> String {
-    let mut t = s.to_string();
+    // DET-01: Forgejo WAN deep links 404 as gate JSON — remap integrity paths to working GitHub.
+    let mut t = s
+        .replace(
+            "https://git.primals.eco/publicRecord/detroit/src/branch/main/",
+            "https://github.com/defendDetroit/publicRecord/blob/main/",
+        )
+        .replace(
+            "https://git.primals.eco/publicRecord/detroit.git",
+            "https://github.com/defendDetroit/publicRecord.git",
+        )
+        .replace(
+            "https://git.primals.eco/publicRecord/detroit",
+            "https://github.com/defendDetroit/publicRecord",
+        );
     for marker in ["192.168.", "10.0.", "10.1."] {
         while let Some(i) = t.find(marker) {
             let mut start = i;

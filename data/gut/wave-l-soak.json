@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "organ": "wave-l-soak",
+  "ts": "2026-12-13T22:12:28Z",
+  "base": "http://127.0.0.1:8095",
+  "rounds": 25,
+  "elapsed_s": 12.75,
+  "healthz_sample": {
+    "path": "/api/healthz",
+    "ok": true,
+    "ms": 24.582,
+    "bytes": 366
+  },
+  "routes": [
+    {
+      "path": "/api/healthz",
+      "n": 25,
+      "ok": 25,
+      "p50_ms": 36.371,
+      "p95_ms": 51.445,
+      "mean_ms": 37.715,
+      "max_ms": 52.202
+    },
+    {
+      "path": "/api/manifest",
+      "n": 25,
+      "ok": 25,
+      "p50_ms": 32.317,
+      "p95_ms": 55.709,
+      "mean_ms": 38.18,
+      "max_ms": 140.673
+    },
+    {
+      "path": "/api/capabilities",
+      "n": 25,
+      "ok": 25,
+      "p50_ms": 41.215,
+      "p95_ms": 47.611,
+      "mean_ms": 39.123,
+      "max_ms": 49.196
+    },
+    {
+      "path": "/api/lithium",
+      "n": 25,
+      "ok": 25,
+      "p50_ms": 2.181,
+      "p95_ms": 23.553,
+      "mean_ms": 9.858,
+      "max_ms": 24.907
+    },
+    {
+      "path": "/api/lithium/pages",
+      "n": 25,
+      "ok": 25,
+      "p50_ms": 16.779,
+      "p95_ms": 32.212,
+      "mean_ms": 15.603,
+      "max_ms": 32.804
+    },
+    {
+      "path": "/api/fastq-capped",
+      "n": 25,
+      "ok": 25,
+      "p50_ms": 1.589,
+      "p95_ms": 22.28,
+      "mean_ms": 8.12,
+      "max_ms": 22.917
+    },
+    {
+      "path": "/api/tombstones",
+      "n": 25,
+      "ok": 25,
+      "p50_ms": 11.453,
+      "p95_ms": 17.153,
+      "mean_ms": 8.229,
+      "max_ms": 24.298
+    }
+  ],
+  "worst_p95": {
+    "path": "/api/manifest",
+    "n": 25,
+    "ok": 25,
+    "p50_ms": 32.317,
+    "p95_ms": 55.709,
+    "mean_ms": 38.18,
+    "max_ms": 140.673
+  },
+  "law": "measure before optimize \u00b7 Wave L P2"
+}

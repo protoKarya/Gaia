@@ -1,0 +1,1 @@
+{"model": "qwen3.6", "messages": [{"role": "user", "content": "Return JSON with keys name and version for Gaia local AI. No markdown."}], "max_tokens": 128, "temperature": 0, "reasoning_effort": "none", "response_format": {"type": "json_object"}}

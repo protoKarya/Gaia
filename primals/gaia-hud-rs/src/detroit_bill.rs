@@ -23,7 +23,7 @@ pub fn json() -> String {
 {\"id\":\"blackbook\",\"href\":\"https://github.com/defendDetroit/blackbook\",\"card\":\"blackbook\"},\
 {\"id\":\"kevin\",\"href\":\"https://kevin.primals.eco/\",\"card\":\"kevin · ME sibling\"},\
 {\"id\":\"hud\",\"href\":\"https://hud.primals.eco/senses#detroit\",\"card\":\"HUD · surface walk\"},\
-{\"id\":\"forgejo\",\"href\":\"https://git.primals.eco/publicRecord/detroit\",\"card\":\"Forgejo primary\"},\
+{\"id\":\"forgejo\",\"href\":\"https://github.com/defendDetroit/publicRecord\",\"card\":\"GitHub verify · Forgejo WAN pending\"},\
 {\"id\":\"nestgate\",\"href\":\"https://nestgate.io/\",\"card\":\"nestgate · BODY\"}\
 ]";
     // wide BODY = detroit + publicRecord long-form · TAIL = tuebor defend + audience paths
@@ -52,7 +52,7 @@ pub fn json() -> String {
         "{{\"ok\":true,\"organ\":\"detroit-billboard\",\"law\":\"detroit public triad · wide body + tuebor tail · readable surface walk · ≤3 hops · sibling to kevin\",\
 \"public_triad\":{TRIAD},\"outer_triad\":{TRIAD},\"beats\":{BEATS},\"faces\":{FACES},\
 \"surface_walk\":{WALK},\"body_tail\":{BODY_TAIL},\
-\"clone\":\"https://github.com/defendDetroit/publicRecord\",\"forgejo\":\"https://git.primals.eco/publicRecord/detroit\",\
+\"clone\":\"https://github.com/defendDetroit/publicRecord\",\"forgejo\":\"https://git.primals.eco/publicRecord/detroit\",\"forgejo_status\":\"WAN deep-link routing pending · Wave F F2 · use clone for verify\",\
 \"hire\":{{\"open\":false,\"note\":\"This face is the public record · Kevin ME is kevin.primals.eco\"}},\
 \"chiasm\":{{\"artisan\":\"This is the public record. Facts cited. Verify everything. Wide body reads. Tail defends.\",\"visitor\":\"You are walking the readable surface of Gaia. Clone it. Walk the graph.\"}}}}"
     )

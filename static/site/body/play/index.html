@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PLAY · Numinous rooms - Gaia Mesh Site Tree</title>
+        <base href="https://hud.primals.eco/static/site/">
+        <link rel="icon" type="image/png" href="static/favicon.png">
+        <link rel="stylesheet" href="css/main.css">
+        
+    <meta name="description" content="many-rooms LIVE · McCulloch CANS peer">
+    <meta property="og:title" content="PLAY · Numinous rooms">
+    <meta property="og:description" content="many-rooms LIVE · McCulloch CANS peer">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hud.primals.eco/static/site/body/play/">
+    
+
+    </head>
+<body>
+    <header>
+        <h1>Gaia Mesh Site Tree</h1>
+        <nav>
+            <a href="./">Home</a>
+            <a href="land/">LAND</a>
+            <a href="head/">HEAD</a>
+            <a href="body/">BODY</a>
+            <a href="crown/">CROWN</a>
+            <a href="other/">OTHER</a>
+            <a href="https://hud.primals.eco/">dissolve LIVE</a>
+        </nav>
+    </header>
+    <main>
+        
+<article>
+    
+    <h1>PLAY · Numinous rooms</h1>
+    
+    
+    <p class="description">many-rooms LIVE · McCulloch CANS peer</p>
+    
+    <h1 id="play-numinous-rooms">PLAY · Numinous rooms</h1>
+<p>Live: <a href="https://nestgate.io/play">https://nestgate.io/play</a> · agents: <a href="https://nestgate.io/api/rooms">/api/rooms</a></p>
+<p>HUD catalog mirror: <a href="https://hud.primals.eco/play">hud.primals.eco/play</a></p>
+<p><a href="../body/">← BODY</a></p>
+
+</article>
+
+    </main>
+    <footer>
+        <p>&copy; 2026 Gaia Mesh Site Tree · SELF FootPrint ≠ Earth</p>
+    </footer>
+    <script type="module" src="static/ts/main.js"></script>
+    <script type="module">
+        import init, * as bindings from './wasm/client.js';
+        const wasm = await init({ module_or_path: './wasm/client_bg.wasm' });
+        window.wasmBindings = bindings;
+        bindings.hydrate_islands();
+    </script>
+</body>
+</html>

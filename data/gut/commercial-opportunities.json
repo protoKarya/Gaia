@@ -1,0 +1,349 @@
+{
+  "ok": true,
+  "organ": "commercial-opportunities",
+  "ts": "2026-12-13T21:19:36Z",
+  "registration": {
+    "mercor": "complete",
+    "kolabtree": "complete",
+    "updated": "2026-12-13",
+    "source": "human_confirmation",
+    "paid_work_established": false,
+    "auto_submit": false,
+    "note": "Account registration only — not a project application"
+  },
+  "application": {
+    "mercor_standing_pool": "pending_kevin_apply",
+    "law": "registration ≠ application",
+    "reconcile": "data/gut/wave-l-commercial-reconcile.json"
+  },
+  "opportunities": [
+    {
+      "id": "mercor-swe-standing-2026-12",
+      "source": {
+        "platform": "Mercor",
+        "url": "https://work.mercor.com/jobs/list_AAABnL_g68e4FeokevhGDLtH/open-source-contributor-rust",
+        "listing_id": "AAABnL_g68e4FeokevhGDLtH"
+      },
+      "discovered_at": "2026-12-13T16:55:00Z",
+      "title": "Mercor Software Engineering Expert \u2014 standing pool (apply + AI interview)",
+      "description": "Standing SWE network listing. Apply with resume + ~20min AI interview; matched later to paid AI training/eval projects. Historical SWE project rates $70\u2013150/hr. Payments weekly Stripe/Wise. Not an instant hire decision on this page.",
+      "compensation": {
+        "currency": "USD",
+        "amount_min": 70,
+        "amount_max": 150,
+        "structure": "hourly",
+        "verified": false
+      },
+      "required_capabilities": [
+        "software_engineering",
+        "written_rationale",
+        "production_experience",
+        "code_review_judgment"
+      ],
+      "effort": {
+        "human_hours_est": 1.5,
+        "compute_hours_est": 0,
+        "hardware": "none_for_apply",
+        "verified": false
+      },
+      "costs": {
+        "electricity_usd_est": 0,
+        "inference_usd_est": 0,
+        "external_usd_est": 0,
+        "verified": true
+      },
+      "deadline": null,
+      "ai_assistance": {
+        "platform_policy": "Work product is human expert judgment for AI labs; interview is AI-proctored. Write rationales in own words when matched.",
+        "client_allows": null,
+        "local_only_required": false,
+        "verified": false
+      },
+      "confidentiality": "No employer confidential data in work product (platform terms)",
+      "ip_terms": null,
+      "licensing_compat": null,
+      "acceptance_criteria": "Kevin submits application + completes interview; wait for project match invite",
+      "capability_gaps": [],
+      "net_revenue_usd_est": null,
+      "human_auth_status": "pending_kevin_apply",
+      "fields": {
+        "title": "verified",
+        "compensation": "inferred",
+        "acceptance_criteria": "verified",
+        "ai_assistance": "inferred"
+      },
+      "notes": "FIRST ACTION. Evidence tiers: wateringHole/commercial/EVIDENCE_SCOPE_MERCOR_STANDING_2026-12-13.md \u00b7 Assist pack: wateringHole/commercial/MERCOR_APPLY_PACK.md",
+      "evidence_scope": "wateringHole/commercial/EVIDENCE_SCOPE_MERCOR_STANDING_2026-12-13.md"
+    },
+    {
+      "id": "mercor-swe-foundational-2026-12",
+      "source": {
+        "platform": "Mercor",
+        "url": "https://work.mercor.com/jobs/list_AAABocIcueulJNT7JWJBlZPV/software-engineer-foundational",
+        "listing_id": "AAABocIcueulJNT7JWJBlZPV"
+      },
+      "discovered_at": "2026-12-13T16:55:00Z",
+      "title": "Mercor Software Engineer (Foundational) \u2014 $80\u2013120/hr",
+      "description": "Part-time USA role via Cincinnatus W-2 placement path. Design/evaluate SWE tasks for AI lab training. Requires 4+ years professional SWE, Python + Java/C++/Go/Rust, \u226520 hrs/week weekdays.",
+      "compensation": {
+        "currency": "USD",
+        "amount_min": 80,
+        "amount_max": 120,
+        "structure": "hourly",
+        "verified": true
+      },
+      "required_capabilities": [
+        "python",
+        "systems_or_backend_language",
+        "git_ci_testing",
+        "written_feedback",
+        "20h_week_availability"
+      ],
+      "effort": {
+        "human_hours_est": 20,
+        "compute_hours_est": 2,
+        "hardware": "own_workstation",
+        "verified": false
+      },
+      "costs": {
+        "electricity_usd_est": null,
+        "inference_usd_est": 0,
+        "external_usd_est": 0,
+        "verified": false
+      },
+      "deadline": null,
+      "ai_assistance": {
+        "platform_policy": "Human-written rationales required",
+        "client_allows": null,
+        "local_only_required": false,
+        "verified": false
+      },
+      "confidentiality": "Background checks / confidentiality agreements possible",
+      "ip_terms": null,
+      "licensing_compat": null,
+      "acceptance_criteria": "Per project rubric after hire",
+      "capability_gaps": [
+        "kevin_must_confirm_4yr_and_20h_fit"
+      ],
+      "net_revenue_usd_est": null,
+      "human_auth_status": "pending_review",
+      "fields": {
+        "title": "verified",
+        "compensation": "verified"
+      },
+      "notes": "Strong rate but higher commitment bar than standing pool."
+    },
+    {
+      "id": "mercor-swebench-auditor-2026-12",
+      "source": {
+        "platform": "Mercor",
+        "url": "https://work.mercor.com/jobs/list_AAABoEpzuF806Dv0eAZAV5rw/swe-bench-task-auditor",
+        "listing_id": "AAABoEpzuF806Dv0eAZAV5rw"
+      },
+      "discovered_at": "2026-12-13T16:55:00Z",
+      "title": "Mercor SWE-Bench Task Auditor \u2014 $70\u201390/hr",
+      "description": "Audit repository-level SWE-Bench-style tasks, patches, harnesses, grading integrity. US remote. 3+ years SWE + OSS contribution history.",
+      "compensation": {
+        "currency": "USD",
+        "amount_min": 70,
+        "amount_max": 90,
+        "structure": "hourly",
+        "verified": true
+      },
+      "required_capabilities": [
+        "software_engineering",
+        "oss_contribution",
+        "docker_isolation_audit",
+        "python_plus_jvm_or_go_or_ts_or_cpp"
+      ],
+      "effort": {
+        "human_hours_est": null,
+        "compute_hours_est": null,
+        "hardware": "own_workstation",
+        "verified": false
+      },
+      "costs": {
+        "electricity_usd_est": null,
+        "inference_usd_est": 0,
+        "external_usd_est": 0,
+        "verified": false
+      },
+      "deadline": null,
+      "ai_assistance": {
+        "platform_policy": "Human audit judgment",
+        "client_allows": null,
+        "local_only_required": false,
+        "verified": false
+      },
+      "confidentiality": null,
+      "ip_terms": null,
+      "licensing_compat": null,
+      "acceptance_criteria": "Rubric-based written feedback quality",
+      "capability_gaps": [],
+      "net_revenue_usd_est": null,
+      "human_auth_status": "pending_review",
+      "fields": {
+        "title": "verified",
+        "compensation": "verified"
+      },
+      "notes": "Good fit if Kevin wants audit/reproducibility work aligned with Springs culture."
+    },
+    {
+      "id": "product-local-ai-gig-2026-12",
+      "source": {
+        "platform": "Upwork_or_Fiverr",
+        "url": "https://www.upwork.com/",
+        "listing_id": null
+      },
+      "discovered_at": "2026-12-13T16:55:00Z",
+      "title": "Productized gig draft \u2014 Private Local AI installation",
+      "description": "Seller-side gig to publish. Draft copy in wateringHole/commercial/UPWORK_GIG_LOCAL_AI_DRAFT.md. Delivery via RUNBOOK_LOCAL_AI_INSTALL.md.",
+      "compensation": {
+        "currency": "USD",
+        "amount_min": 150,
+        "amount_max": 1500,
+        "structure": "fixed",
+        "verified": false
+      },
+      "required_capabilities": [
+        "ollama",
+        "local_ai_standup",
+        "technical_writing"
+      ],
+      "effort": {
+        "human_hours_est": 2,
+        "compute_hours_est": 1,
+        "hardware": "client_machine",
+        "verified": false
+      },
+      "costs": {
+        "electricity_usd_est": null,
+        "inference_usd_est": 0,
+        "external_usd_est": 0,
+        "verified": false
+      },
+      "deadline": null,
+      "ai_assistance": {
+        "platform_policy": "Upwork: AI OK unless client restricts; no misrepresentation",
+        "client_allows": null,
+        "local_only_required": true,
+        "verified": false
+      },
+      "confidentiality": "Client machine access under Kevin auth only",
+      "ip_terms": null,
+      "licensing_compat": "open_model_licenses",
+      "acceptance_criteria": "See RUNBOOK_LOCAL_AI_INSTALL acceptance table",
+      "capability_gaps": [
+        "kevin_marketplace_profile"
+      ],
+      "net_revenue_usd_est": null,
+      "human_auth_status": "pending_review",
+      "fields": {
+        "title": "verified",
+        "compensation": "inferred"
+      },
+      "notes": "Parallel to Mercor \u2014 publish when Kevin opens seller account."
+    },
+    {
+      "id": "algora-watch-rust-2026-12",
+      "source": {
+        "platform": "Algora",
+        "url": "https://algora.io/",
+        "listing_id": null
+      },
+      "discovered_at": "2026-12-13T16:55:00Z",
+      "title": "Algora \u2014 watch for Rust / infra / MCP bounties",
+      "description": "Public bounty list URLs 404'd this probe; site also emphasizes OSS recruiting. Keep watch; import concrete bounty before effort estimate. No auto-claim.",
+      "compensation": {
+        "currency": "USD",
+        "amount_min": null,
+        "amount_max": null,
+        "structure": "bounty",
+        "verified": false
+      },
+      "required_capabilities": [
+        "rust",
+        "git",
+        "ci"
+      ],
+      "effort": {
+        "human_hours_est": null,
+        "compute_hours_est": null,
+        "hardware": "eastGate_or_Polaris",
+        "verified": false
+      },
+      "costs": {
+        "electricity_usd_est": null,
+        "inference_usd_est": 0,
+        "external_usd_est": null,
+        "verified": false
+      },
+      "deadline": null,
+      "ai_assistance": {
+        "platform_policy": null,
+        "client_allows": null,
+        "local_only_required": true,
+        "verified": false
+      },
+      "confidentiality": null,
+      "ip_terms": "OSS license of target repo",
+      "licensing_compat": "respect_target_LICENSE",
+      "acceptance_criteria": "Merged PR / bounty payout criteria on listing",
+      "capability_gaps": [
+        "specific_bounty_not_yet_selected",
+        "public_bounty_index_unavailable"
+      ],
+      "net_revenue_usd_est": null,
+      "human_auth_status": "pending_review",
+      "fields": {
+        "compensation": "missing",
+        "title": "verified"
+      },
+      "notes": "capability_unavailable for live bounty scrape this turn."
+    },
+    {
+      "id": "internal-rag-public-docs-wave-g",
+      "source": {
+        "platform": "internal_rehearsal",
+        "url": "data/gut/wave-g-rag-demo.json",
+        "listing_id": null
+      },
+      "discovered_at": "2026-12-13T18:05:00Z",
+      "title": "Internal WO \u2014 public ecoPrimals RAG demo",
+      "description": "Unpaid rehearsal of commercial RAG lifecycle on public docs only.",
+      "compensation": {
+        "currency": "USD",
+        "amount_min": 0,
+        "amount_max": 0,
+        "structure": "unpaid_internal",
+        "verified": true
+      },
+      "required_capabilities": [
+        "qdrant",
+        "nomic-embed-text",
+        "local_generate"
+      ],
+      "human_auth_status": "approved",
+      "notes": "Not revenue. Artifact wave-g-rag-demo.json. Do not confuse with Mercor submitted."
+    },
+    {
+      "id": "internal-comfy-restore-wave-g",
+      "source": {
+        "platform": "internal_rehearsal",
+        "url": "data/gut/wave-g-comfy-smoke.json",
+        "listing_id": null
+      },
+      "discovered_at": "2026-12-13T18:05:00Z",
+      "title": "Internal WO \u2014 restore ComfyUI + T2I smoke",
+      "compensation": {
+        "currency": "USD",
+        "amount_min": 0,
+        "amount_max": 0,
+        "structure": "unpaid_internal",
+        "verified": true
+      },
+      "human_auth_status": "approved",
+      "notes": "Validated PNG via API. License check still required for commercial image gigs."
+    }
+  ]
+}

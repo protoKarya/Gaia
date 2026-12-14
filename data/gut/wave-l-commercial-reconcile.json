@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "organ": "wave-l-commercial-reconcile",
+  "ts": "2026-12-13T22:05:00Z",
+  "law": "registration ≠ application · paid_work_established=false until evidence · no auto-submit",
+  "registration": {
+    "mercor": "complete",
+    "kolabtree": "complete",
+    "source": "human_confirmation",
+    "updated": "2026-12-13",
+    "meaning": "Account exists on the platform. Not a project bid."
+  },
+  "application": {
+    "mercor_standing_pool": "pending_kevin_apply",
+    "opp_id": "mercor-swe-standing-2026-12",
+    "scope_note": "wateringHole/commercial/EVIDENCE_SCOPE_MERCOR_STANDING_2026-12-13.md",
+    "apply_pack": "wateringHole/commercial/MERCOR_APPLY_PACK.md",
+    "meaning": "Individual listing / standing-pool apply + interview. Human only."
+  },
+  "paid_work_established": false,
+  "auto_submit": false,
+  "tariff_usd_per_kwh": null,
+  "wall_power_measured": false,
+  "reconcile_note": "Wave I said registration complete. Later handoffs said Mercor apply pending. Both true: register≠apply."
+}

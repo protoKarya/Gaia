@@ -99,6 +99,27 @@ pub fn dispatch_api(
             Some((JSON, build_veil_json(&seed, x, &mode)))
         }
         ("POST", "/api/voice/converse") => Some((JSON, handle_voice_converse(body))),
+        ("POST", "/api/gaia/chat" | "/api/gaia/session") => Some((
+            JSON,
+            if authed {
+                crate::gaia_session::chat(repo, body)
+            } else {
+                crate::session_auth::deny_private("gaia-session")
+            },
+        )),
+        ("GET", "/api/gaia/session") => Some((
+            JSON,
+            if authed {
+                crate::gaia_session::get(repo, query)
+            } else {
+                crate::session_auth::deny_private("gaia-session")
+            },
+        )),
+        ("GET", "/api/science/workspace" | "/science-workspace.json") => Some((JSON, crate::science_workspace::json(repo))),
+        ("GET", "/api/manifest" | "/manifest.json") => Some((JSON, crate::agent_manifest::manifest(repo))),
+        ("GET", "/api/capabilities" | "/capabilities.json") => Some((JSON, crate::agent_manifest::capabilities(repo))),
+        ("GET", "/api/models" | "/models.json") => Some((JSON, crate::agent_manifest::models(repo))),
+        ("GET", "/api/healthz") => Some((JSON, crate::healthz_ops::json(repo))),
         ("GET", "/api/anderson" | "/anderson.json") => { let (hh, ch) = human_chorus_counts(); Some((JSON, build_anderson_json(repo, qf("theta", 28.0), qf("phi", 18.0), hh, ch))) }
         ("GET", "/api/nestgate/corona" | "/api/corona") => Some((JSON, build_nestgate_corona_json(repo, qp("klein").is_some_and(|v| v == "1" || v == "true")))),
         ("GET", "/api/signal" | "/signal.json") => Some((JSON, build_atomic_signal_json())),

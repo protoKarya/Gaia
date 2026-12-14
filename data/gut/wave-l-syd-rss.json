@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "organ": "wave-l-syd-rss",
+  "ts": "2026-12-13T22:12:31Z",
+  "law": "measure Syd dromedary RSS \u00b7 thin-mouth claim needs numbers",
+  "desk": {
+    "gaia-hud": null,
+    "dromedary": null,
+    "platform": "nt"
+  },
+  "syd_ssh": {
+    "host": "willis",
+    "ok": false,
+    "stdout": "",
+    "stderr": "ssh: Could not resolve hostname willis: No such host is known. \n",
+    "rc": 255
+  },
+  "next_action": "if ssh fails: Kevin from seat with willis key \u00b7 if MemoryCurrent high: inspect dromedary peers/routes (HOLD_7D peer already 1)"
+}

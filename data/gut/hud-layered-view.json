@@ -1,0 +1,16 @@
+{
+  "organ": "hud-layered-view",
+  "ts": "2026-12-11T17:50:00Z",
+  "law": "LAYERED VIEW · not overcrowded stack · L1 content · L2 chrome · L3 buried",
+  "layers": {
+    "1": "CONTENT in view · GIS / π BODY · face chrome buried",
+    "2": "CHROME · Klein face + rails + controls · localities still buried",
+    "3": "BURIED revealed · localities · membrane panel · all tabs"
+  },
+  "dock": "#hud-layer-dock knitted into .sn-bottom · L1|L2|L3",
+  "hash": ["#l1", "#l2", "#l3", "#content", "#chrome", "#buried"],
+  "query": "?layer=1|2|3",
+  "default": "dissolve → L1 · content first",
+  "petal": "static/rustscript/src/petals/hud-layered-view.ts",
+  "ok": true
+}

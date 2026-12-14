@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "organ": "basalt-wave-k-review",
+  "ts": "2026-12-13T21:20:55Z",
+  "brief": "data/gut/basalt-wave-k-brief.md",
+  "opinion": "data/gut/basalt-wave-k-opinion.md",
+  "first_engineering_action": "spring_surface_probe.py (dry-call 521 names \u2192 JSON)",
+  "kevin_day1": "Mercor SWE standing apply with EVIDENCE_SCOPE blurb",
+  "reconciled": "E2E legitimate; 12-step capped to existing interfaces; blocked is valid exit",
+  "deferred_infra_order": [
+    "freeze_truth_mask_8795",
+    "syd_thin_mouth",
+    "willis_peer_reduce_reversible"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "organ": "black-mesa-lan-execute",
+  "ts": "2026-12-13T14:25:06.906485+00:00",
+  "polaris": {
+    "ssid": "Black Mesa",
+    "ipv4": "192.168.4.106"
+  },
+  "lan": {
+    "eastGate_248": true,
+    "biomeGate_114_ollama": true,
+    "forgejo_3000": true,
+    "pulse_8443": true
+  },
+  "eastgate_hud": {
+    "embed_bytes": 2328,
+    "full_bytes": 7147,
+    "LABS": true,
+    "flybrain": false,
+    "sporePrint": true
+  },
+  "note": "play_wrap stamped on eastGate :8095 \u00b7 install /usr/local/bin skipped (perm) \u00b7 process restarted"
+}

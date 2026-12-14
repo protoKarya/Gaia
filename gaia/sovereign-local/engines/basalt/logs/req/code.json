@@ -1,0 +1,1 @@
+{"model": "qwen3.6", "messages": [{"role": "user", "content": "Write a Python function fizzbuzz(n) that returns a list of strings for 1..n using classic FizzBuzz rules. No explanation, code only."}], "max_tokens": 256, "temperature": 0, "reasoning_effort": "none"}

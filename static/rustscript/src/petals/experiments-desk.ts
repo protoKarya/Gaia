@@ -9,10 +9,41 @@ import { register } from "../amalgam-bus";
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var state = { cat: null, lab: 'anderson-lab', runs: [], pickA: null, pickB: null, busy: false };
+  var state = { cat: null, lab: 'lithium-suite', runs: [], pickA: null, pickB: null, busy: false, showAll: false };
   var V = window.GaiaViz;
+  var PRIMARY = ['lithium-suite', 'lithium-thesis', 'lithium-pages'];
 
   var INVITE = {
+    'lithium-suite': {
+      tease: 'LiTHIUM · full applied suite',
+      why: 'Packages compose Springs. sporePrint thesis chapters dwell live. Stamp suite / package / thesis runs.',
+      href: '/lithium', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'idle', hiLabel: 'dwell'
+    },
+    'lithium-bioinformatics': {
+      tease: 'LiTHIUM bioinformatics rehearsal',
+      why: 'Shannon ln(4) reference · wetSpring×groundSpring composition. Not DADA2/FASTQ yet.',
+      href: '/lithium', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'idle', hiLabel: 'ref_ok'
+    },
+    'lithium-thesis': {
+      tease: 'sporePrint thesis living',
+      why: 'Bring dissertation chapters + P≠NP enzyme methodology alive on the HUD desk.',
+      href: '/lithium#thesis-01_introduction', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'page', hiLabel: 'alive'
+    },
+    'lithium-spring-probe': {
+      tease: 'Spring surface dry-probe',
+      why: 'Names≠executables. Probe evidence JSON for harvestable methods.',
+      href: '/lithium', open: true,
+      metric: 'methods', lo: 0, hi: 600, loLabel: 'sparse', hiLabel: 'harvest'
+    },
+    'lithium-pages': {
+      tease: 'sporePrint science + methodology living',
+      why: 'Featured rail + discover-all disclosure. Stamp page-dwell runs.',
+      href: '/lithium#page-science-CROSS_SPRING_EVIDENCE_MAP', open: true,
+      metric: 'score', lo: 0, hi: 1, loLabel: 'page', hiLabel: 'alive'
+    },
     'anderson-lab': {
       tease: 'Does the wave spread or stay put?',
       why: 'Disorder above/below ~16.5 · spacing ratio → 0.53 spread or 0.39 localized. Run posts a human trial into the ledger.',
@@ -414,24 +445,38 @@ import { register } from "../amalgam-bus";
 
   function renderLabRail() {
     var rail = $('exp-rail');
-    var labs = (state.cat.labs || []).filter(function (l) {
-      return /live-browser|live-door|hud-shell|gis-live|live-organ|roster|api/.test(l.kind || '');
-    });
-    var featured = ['tideglass', 'tideglass-redox', 'play', 'gonzales', 'gps-zenodo', 'anderson-lab', 'ltee', 'footprint', 'hypothesis', 'cogen'];
+    if (!rail || !state.cat) return;
     var byId = {};
     (state.cat.labs || []).forEach(function (l) { byId[l.id] = l; });
-    featured.forEach(function (id) {
-      if (!labs.some(function (l) { return l.id === id; }) && byId[id]) labs.unshift(byId[id]);
+    PRIMARY.forEach(function (id) {
+      if (!byId[id]) byId[id] = { id: id, title: id, kind: 'lithium' };
     });
-    rail.innerHTML = labs.slice(0, 36).map(function (l) {
+    var secondary = ['tideglass-redox', 'anderson-lab', 'ltee', 'gps-zenodo', 'barracuda-zenodo', 'gonzales', 'play', 'hypothesis', 'cogen'];
+    var rest = (state.cat.labs || []).filter(function (l) {
+      return PRIMARY.indexOf(l.id) < 0 && secondary.indexOf(l.id) < 0 &&
+        /live-browser|live-door|hud-shell|gis-live|live-organ|roster|api|lithium/.test(l.kind || '');
+    });
+    function btn(l) {
       var inv = invite(l.id);
       return '<button type="button" class="exp-lab' + (l.id === state.lab ? ' on' : '') + '" data-lab="' + esc(l.id) + '">' +
         '<strong>' + esc(l.title || l.id) + '</strong><span>' + esc(inv.tease) + '</span>' +
         '<em>' + esc(l.kind || '') + '</em></button>';
-    }).join('');
-    rail.querySelectorAll('[data-lab]').forEach(function (btn) {
-      btn.addEventListener('click', function () { selectLab(btn.getAttribute('data-lab')); });
+    }
+    var html = '<p class="exp-rail-kicker">PRIMARY · LiTHIUM</p>' +
+      PRIMARY.map(function (id) { return btn(byId[id]); }).join('') +
+      '<p class="exp-rail-kicker">labs</p>' +
+      secondary.filter(function (id) { return byId[id]; }).map(function (id) { return btn(byId[id]); }).join('');
+    if (rest.length) {
+      html += '<button type="button" class="exp-lab ghost" id="exp-rail-more">' +
+        (state.showAll ? 'hide extras' : ('+' + rest.length + ' more')) + '</button>';
+      if (state.showAll) html += rest.slice(0, 24).map(btn).join('');
+    }
+    rail.innerHTML = html;
+    rail.querySelectorAll('[data-lab]').forEach(function (b) {
+      b.addEventListener('click', function () { selectLab(b.getAttribute('data-lab')); });
     });
+    var more = $('exp-rail-more');
+    if (more) more.addEventListener('click', function () { state.showAll = !state.showAll; renderLabRail(); });
   }
 
   async function selectLab(lab) {
@@ -468,4 +513,4 @@ import { register } from "../amalgam-bus";
 })();
 
 
-try { register("experiments-desk", { rna: true, v: 1, kind: "petal" }); } catch (e) { /* */ }
+try { register("experiments-desk", { rna: true, v: 4, kind: "petal" }); } catch (e) { /* */ }

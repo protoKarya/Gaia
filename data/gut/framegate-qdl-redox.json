@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "organ": "framegate-qdl-redox",
+  "stamp": "2026-12-10",
+  "symptom": "vision dead after Gaia inject · side buttons only",
+  "cause": "framegate-eat.sh · steamos-readonly disable · /home/deck/.gaia",
+  "path": "Valve QDL USB flash · skip menu factory",
+  "pc_package": "C:\\Users\\mokke\\Desktop\\FRAME_REDOX_FACTORY\\qdl\\extract\\",
+  "playbook": "01_BUTTONS_ONLY.md",
+  "blocker": "no Qualcomm HS-USB QDLoader 9008 · Unknown USB / Code 43",
+  "edl": "Power 16s off → wait 10s → Power+VolUp+VolDown 10s black → direct data port → FLASH_REDOX_AUTO.cmd",
+  "law": "do not re-inject Gaia until vision works",
+  "handoff": "wateringHole/handoffs/HANDOFF_STEAM_FRAME_VISION_QDL_2026-12-10.md"
+}

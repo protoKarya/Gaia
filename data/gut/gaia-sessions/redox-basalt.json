@@ -1,0 +1,1 @@
+{"ok":true,"id":"redox-basalt","source":"lithium","contract":"lithium.cli.v1","turns":[{"ts":1797267130,"provider":"basalt","model":"qwen4","prompt":"Reply with exactly one word: ready.","thinking":"","response":"ready","workload_id":"lithium-1797267130-ask","source":"lithium"}]}

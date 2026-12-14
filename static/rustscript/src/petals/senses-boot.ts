@@ -212,6 +212,10 @@ function pickTab(): string | null {
   if (["vitruvian", "vitruvius", "live", "corona", "full", "body"].includes(h)) return "vitruvian";
   if (["mesh", "crosstalk", "spore"].includes(h)) return "vitruvian";
   if (["detroit", "record", "publicrecord", "walk", "surface", "tuebor"].includes(h)) return "detroit";
+  if (["flybrain", "fly-brain", "compound-eye", "ommatidia", "npu-eye", "npu"].includes(h)) {
+    try { location.replace("/flybrain"); } catch { /* */ }
+    return null;
+  }
   if (["primals", "nucleus", "dogfood", "roster"].includes(h)) return "desk";
   if (["university", "forehead", "gaiau", "gaia", "msu"].includes(h)) return "university";
   if (["rain", "thymus", "water", "drops"].includes(h)) return h === "water" ? "water" : "rain";
@@ -434,6 +438,18 @@ function boot(): void {
   ensure("/static/js/redox/emitted/earth-goggles.js?v=1");
   ensure("/static/js/redox/emitted/surface-walk.js?v=1");
   ensure("/static/js/redox/emitted/detroit-desk.js?v=3");
+  ensure("/static/js/redox/emitted/flybrain-live.js?v=1");
+  ensure("/static/js/redox/emitted/compound-eye.js?v=1");
+  ensure("/static/js/redox/emitted/fly-nerve-cluster.js?v=1");
+  ensure("/static/js/redox/emitted/fly-aspect-eyes.js?v=1");
+  ensure("/static/js/redox/emitted/self-footprint.js?v=2");
+  ensure("/static/js/redox/emitted/bingo-bag.js?v=1");
+  ensure("/static/js/redox/emitted/object-membrane.js?v=1");
+  ensure("/static/js/redox/emitted/organism-pi-body.js?v=1");
+  ensure("/static/js/redox/emitted/pi-senses.js?v=4");
+  ensure("/static/js/redox/emitted/pi-budget.js?v=4");
+  ensure("/static/js/redox/emitted/fly-organism-chrome.js?v=1");
+  ensure("/static/js/redox/emitted/bingocube-live.js?v=2");
   ensure("/static/js/redox/emitted/primals-dogfood.js?v=1");
   ensure("/static/js/redox/emitted/gaia-university.js?v=2");
   ensure("/static/js/redox/emitted/hypothesis-lab.js?v=2");

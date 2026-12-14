@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "organ": "wave-g-comfy-smoke",
+  "comfyui_version": "0.47.5",
+  "ckpt": "realisticVisionV51_v51VAE.safetensors",
+  "seed": 42,
+  "steps": 8,
+  "size": 512,
+  "prompt_id": "492bc079-ed71-4270-bfd7-eb807c727249",
+  "elapsed_s": 21.08,
+  "artifact": {
+    "filename": "wave_g_t2i_00001_.png",
+    "subfolder": "",
+    "type": "output",
+    "metadata": {
+      "kind": "image",
+      "width": 512,
+      "height": 512
+    },
+    "id": "8a58dcd2-fd4d-4fae-99d3-26abe7ed5d7a"
+  },
+  "validated": true,
+  "license_note": "Realistic Vision \u2014 verify Civitai/SD license before commercial image sales"
+}

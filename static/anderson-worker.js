@@ -1,6 +1,6 @@
 /* anderson-worker.js — runs anderson-core.js off the page's main thread, so the page stays usable.
  * Messages in:   {cmd:'check'}                      run the self-checks
- *                {cmd:'run', id, points:[{dim,L,W,reals,seed}, ...]}
+ *                {cmd:'run', id, points:[{dim,L,W,reals,seed}, ...], csv:true}
  * Messages out:  {type:'check', results:[{what,pass,detail}], msPer216}
  *                {type:'progress', id, i, k, of}   lattice k of `of` at point i
  *                {type:'point', id, i, m}          one finished measurement
@@ -8,7 +8,7 @@
  * Nothing here talks to the network.
  * SoT for Worker: this file (/static/anderson-worker.js). Do not load emitted/amalgam wrap as Worker.
  */
-importScripts('/static/anderson-core.js');
+importScripts('/static/anderson-core.js?v=classic2');
 var A = self.AndersonCore;
 
 /* Values produced by this same code on the reference machine (Node 22, x86-64). Plain IEEE arithmetic
@@ -19,6 +19,8 @@ var REFERENCE = [
   { q: { dim: 3, L: 6,   W: 10, reals: 2, seed: 5 }, r: 0.5412672770448691,  name: 'block' }
 ];
 
+/* selfCheck, including the 200-lattice and 100-lattice surveys, runs only after {cmd:'check'}.
+   Loading this file does not diagonalize a lattice. */
 function selfCheck() {
   var out = [], i, k, n, ev, exact, worst, H, tr, sq, s1, s2, a, b, c, L, m, t0, msPer216;
   function add(what, pass, detail) { out.push({ what: what, pass: !!pass, detail: detail }); }
@@ -73,7 +75,9 @@ self.onmessage = function (ev) {
       for (i = 0; i < msg.points.length; i++) {
         (function (i) {
           var m = A.measure(msg.points[i], function (k, of) { self.postMessage({ type: 'progress', id: msg.id, i: i, k: k, of: of }); });
-          self.postMessage({ type: 'point', id: msg.id, i: i, m: m });
+          var point = { type: 'point', id: msg.id, i: i, m: m };
+          if (msg.csv) point.csv = A.measurementCsv(m);
+          self.postMessage(point);
         })(i);
       }
       self.postMessage({ type: 'done', id: msg.id });

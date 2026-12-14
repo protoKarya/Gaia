@@ -1,7 +1,7 @@
 /* MEITOU protein · emitted from RNA petals/pi-senses.ts · do not hand-edit */
 "use strict";
 (() => {
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/result.ts
+  // node_modules/@protokarya/rustscript/src/result.ts
   function Ok(value) {
     return { ok: true, value };
   }
@@ -9,7 +9,7 @@
     return { ok: false, error };
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
+  // node_modules/@protokarya/rustscript/src/option.ts
   var NONE = Object.freeze({ some: false });
 
   // shim:amalgam-shim
@@ -25,7 +25,7 @@
   }
 
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/pi-senses.ts
   var timers = /* @__PURE__ */ new WeakMap();
@@ -116,10 +116,20 @@
     parent.insertBefore(el, parent.firstChild);
     return el;
   }
+  function shouldSkip() {
+    const root = document.documentElement;
+    if (root.dataset.embed === "1" || root.dataset.organ === "play") return true;
+    if (document.body?.dataset.embed === "1" || document.body?.dataset.organ === "play") return true;
+    if (document.body?.dataset.experimentLab) return true;
+    const p = (location.pathname || "/").toLowerCase();
+    if (p === "/play" || p.startsWith("/play/") || p.includes("/rooms")) return true;
+    return false;
+  }
   function boot() {
+    if (shouldSkip()) return;
     if (document.documentElement.dataset.piSensesBound === "1") {
-      const host = ensurePiHost();
-      if (host) mount(host);
+      const host2 = ensurePiHost();
+      if (host2) mount(host2);
       return;
     }
     document.documentElement.dataset.piSensesBound = "1";

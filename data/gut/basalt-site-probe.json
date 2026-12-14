@@ -1,0 +1,182 @@
+﻿[
+    {
+        "url":  "https://hud.primals.eco/gps",
+        "code":  200,
+        "len":  3311,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027\u003e\u003cmeta name=\u0027viewport\u0027 content=\u0027width=device-width,initial-scale=1\u0027\u003e\u003ctitle\u003etideGlass · live experiment renders\u003c/title\u003e\u003cmet"
+    },
+    {
+        "url":  "https://hud.primals.eco/experiments",
+        "code":  200,
+        "len":  2637,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027\u003e\u003cmeta name=\u0027viewport\u0027 content=\u0027width=device-width,initial-scale=1\u0027\u003e\u003ctitle\u003eLive experiments · GPS preprint · see the diffe"
+    },
+    {
+        "url":  "https://hud.primals.eco/senses",
+        "code":  200,
+        "len":  12667,
+        "hasSnLeft":  true,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027trans\u0027 data-hud-ide=\u00271\u0027 data-hud-layer=\u0027shadow\u0027 data-hud-role=\u0027browser-ide-desk\u0027 data-organism=\u0027o.69.0.96.O\u0027 data-gaia-home=\u0027GAIA@HOME\u0027 da"
+    },
+    {
+        "url":  "https://nestgate.io/play?room=murmuration\u0026embed=1\u0026from=tideglass",
+        "code":  200,
+        "len":  8461,
+        "hasSnLeft":  true,
+        "hasPiBody":  true,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027trans\u0027 data-fly=\u00271\u0027 data-hud-ide=\u00271\u0027 data-hud-layer=\u0027shadow\u0027 data-hud-role=\u0027browser-ide-desk\u0027 data-organism=\u0027o.69.0.96.O\u0027 data-gaia-home=\u0027"
+    },
+    {
+        "url":  "https://nestgate.io/play",
+        "code":  200,
+        "len":  8461,
+        "hasSnLeft":  true,
+        "hasPiBody":  true,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027trans\u0027 data-fly=\u00271\u0027 data-hud-ide=\u00271\u0027 data-hud-layer=\u0027shadow\u0027 data-hud-role=\u0027browser-ide-desk\u0027 data-organism=\u0027o.69.0.96.O\u0027 data-gaia-home=\u0027"
+    },
+    {
+        "url":  "https://primals.eco/",
+        "code":  200,
+        "len":  24450,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027\u003e\u003cmeta name=\u0027viewport\u0027 content=\u0027width=device-width,initial-scale=1\u0027\u003e\u003ctitle\u003eGaia — Sovereign Living Digital Organism \u0026amp; "
+    },
+    {
+        "url":  "https://protokarya.github.io/sporePrint/",
+        "code":  200,
+        "len":  31615,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!doctype html\u003e\u003chtml lang=en\u003e\u003chead\u003e\u003clink href=https://www.gnu.org/licenses/agpl-3.0.html rel=license title=AGPL-3.0-or-later\u003e\u003cmeta content=\"AGPL-3.0-or-later; ORC; CC-BY-SA-4.0\" na"
+    },
+    {
+        "url":  "https://protokarya.github.io/sporePrint/science/",
+        "code":  200,
+        "len":  142990,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  true,
+        "snip":  "\u003c!doctype html\u003e\u003chtml lang=en\u003e\u003chead\u003e\u003clink href=https://www.gnu.org/licenses/agpl-3.0.html rel=license title=AGPL-3.0-or-later\u003e\u003cmeta content=\"AGPL-3.0-or-later; ORC; CC-BY-SA-4.0\" na"
+    },
+    {
+        "url":  "https://hud.primals.eco/flybrain",
+        "code":  200,
+        "len":  7919,
+        "hasSnLeft":  true,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027trans\u0027 data-hud-ide=\u00271\u0027 data-hud-layer=\u0027shadow\u0027 data-hud-role=\u0027browser-ide-desk\u0027 data-organism=\u0027o.69.0.96.O\u0027 data-gaia-home=\u0027GAIA@HOME\u0027 da"
+    },
+    {
+        "url":  "https://hud.primals.eco/enzyme",
+        "code":  200,
+        "len":  2174,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027\u003e\u003cmeta name=\u0027viewport\u0027 content=\u0027width=device-width,initial-scale=1\u0027\u003e\u003ctitle\u003eP≠NP enzyme · generation≠verification living\u003c/t"
+    },
+    {
+        "url":  "https://hud.primals.eco/barracuda",
+        "code":  200,
+        "len":  2184,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027\u003e\u003cmeta name=\u0027viewport\u0027 content=\u0027width=device-width,initial-scale=1\u0027\u003e\u003ctitle\u003ebarraCuda · Zenodo · WGSL living\u003c/title\u003e\u003cmeta n"
+    },
+    {
+        "url":  "https://water.primals.eco/",
+        "code":  200,
+        "len":  4062,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027water\u0027 data-phi=\u0027123\u0027 data-origin=\u0027water\u0027 data-home=\u0027gaia\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027\u003e\u003cmeta name=\u0027viewport\u0027 content=\u0027width=device-width,i"
+    },
+    {
+        "url":  "https://kevin.primals.eco/",
+        "code":  200,
+        "len":  24969,
+        "hasSnLeft":  true,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027human\u0027 data-phi=\u00271\u0027 data-triad=\u0027outer\u0027\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027\u003e\u003cmeta name=\u0027viewport\u0027 content=\u0027width=device-width,initial-scale=1\u0027\u003e\u003ctit"
+    },
+    {
+        "url":  "https://footprint.primals.eco/",
+        "code":  200,
+        "len":  569,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003cmeta charset=\"utf-8\"\u003e\u003cmeta http-equiv=\"Cache-Control\" content=\"no-cache\"\u003e\u003cmeta http-equiv=\"refresh\" content=\"0;url=/footprint/?m=20261207\"\u003e\u003ca href=\"/footprint/?m=20"
+    },
+    {
+        "url":  "https://signal.primals.eco/",
+        "code":  200,
+        "len":  6244,
+        "hasSnLeft":  true,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027trans\u0027 data-hud-ide=\u00271\u0027 data-hud-layer=\u0027shadow\u0027 data-hud-role=\u0027browser-ide-desk\u0027 data-organism=\u0027o.69.0.96.O\u0027 data-gaia-home=\u0027GAIA@HOME\u0027 da"
+    },
+    {
+        "url":  "https://hud.primals.eco/static/site/index.html",
+        "code":  200,
+        "len":  7587,
+        "hasSnLeft":  true,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "\u003c!DOCTYPE html\u003e\u003chtml lang=\u0027en\u0027 data-face=\u0027trans\u0027 data-hud-ide=\u00271\u0027 data-hud-layer=\u0027shadow\u0027 data-hud-role=\u0027browser-ide-desk\u0027 data-organism=\u0027o.69.0.96.O\u0027 data-gaia-home=\u0027GAIA@HOME\u0027 da"
+    },
+    {
+        "url":  "http://192.168.4.248:8443/pulse",
+        "code":  "ERR",
+        "len":  0,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "The operation has timed out."
+    },
+    {
+        "url":  "http://127.0.0.1:18080/health",
+        "code":  200,
+        "len":  177,
+        "hasSnLeft":  false,
+        "hasPiBody":  false,
+        "hasEmbed":  false,
+        "hasPlayLeft":  false,
+        "snip":  "{\"status\": \"ok\", \"max_context\": 65536, \"model\": \"qwen4\", \"images\": false, \"api_key\": false, \"loaded\": true, \"loading\": false, \"service\": \"basalt\", \"percent\": null, \"swap\": null}"
+    }
+]

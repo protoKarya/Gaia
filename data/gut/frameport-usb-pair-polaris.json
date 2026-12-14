@@ -1,0 +1,25 @@
+{
+    "scripts":  [
+                    "N:\\Gaia\\depot\\steam-frame\\usb-pair.sh on Frame at ~/.gaia/depot/steam-frame/usb-pair.sh"
+                ],
+    "proves":  [
+                   "firewall TCP 8765-8767 inbound (Gaia FramePort USB pair)",
+                   "bootstrap via USB with Wi-Fi advertise rewrite 192.168.1.231 -\u003e 10.86.200.234",
+                   "code c9106335 line-mode setup",
+                   "FramePort UI Connected toast"
+               ],
+    "frameport":  {
+                      "quest_games":  "ready",
+                      "version":  "1.4.1",
+                      "openxr":  "SteamVR",
+                      "steamos":  "0.5.11",
+                      "user":  "steamos@10.86.200.233",
+                      "status":  "connected"
+                  },
+    "gotcha":  "PairingServer.url uses local_ip_towards() (Wi-Fi 192.168.1.231); USB setup must force host=10.86.200.234 or sed-rewrite bootstrap PC_URL",
+    "chair":  "polaris",
+    "frame_usb":  "10.86.200.233",
+    "pc_usb":  "10.86.200.234",
+    "stamp":  "FRAMEPORT_USB_PAIR_POLARIS",
+    "when":  "2026-12-11T12:56:20-05:00"
+}

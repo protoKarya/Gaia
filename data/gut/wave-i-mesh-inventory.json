@@ -1,0 +1,256 @@
+{
+    "organ":  "mesh-capability",
+    "wave":  "I",
+    "ts":  "2026-12-13T20:49:49.0990956Z",
+    "law":  "discover truth · no assumed historical HW · layers offline|unreachable|advertised|reachable|validated",
+    "chair_live_ip":  "192.168.4.106",
+    "gates":  [
+                  {
+                      "id":  "polaris_desk",
+                      "role":  "chair",
+                      "advertised_ip":  "192.168.4.147",
+                      "live_ip":  "192.168.4.106",
+                      "ping":  true,
+                      "layer":  "validated",
+                      "evidence":  {
+                                       "qdrant":  true,
+                                       "note":  "historical northGate .147 not this Wi-Fi lease; chair = Polaris desk",
+                                       "ram_free_mib":  72031,
+                                       "threads":  32,
+                                       "cpu":  "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+                                       "live_lan_ip":  "192.168.4.106",
+                                       "fleet":  true,
+                                       "cores":  16,
+                                       "os":  "Microsoft Windows 11 Pro",
+                                       "comfy":  true,
+                                       "ram_mib":  95889,
+                                       "gpu":  {
+                                                   "util":  "2 %",
+                                                   "vram":  "32607 MiB",
+                                                   "name":  "NVIDIA GeForce RTX 5090",
+                                                   "driver":  "621.40",
+                                                   "power_w":  "68.23"
+                                               },
+                                       "ollama":  true,
+                                       "atomic":  true,
+                                       "hud":  true,
+                                       "basalt":  true
+                                   }
+                  },
+                  {
+                      "id":  "eastGate",
+                      "role":  "execution",
+                      "advertised_ip":  "192.168.4.248",
+                      "live_ip":  "192.168.4.248",
+                      "ping":  true,
+                      "layer":  "validated",
+                      "evidence":  {
+                                       "ollama_11436":  true,
+                                       "pulse":  true,
+                                       "forgejo":  true
+                                   }
+                  },
+                  {
+                      "id":  "biomeGate",
+                      "role":  "hpc",
+                      "advertised_ip":  "192.168.4.114",
+                      "live_ip":  "192.168.4.114",
+                      "ping":  true,
+                      "layer":  "validated",
+                      "evidence":  {
+                                       "ollama_11434":  true
+                                   }
+                  },
+                  {
+                      "id":  "sporeGate",
+                      "role":  "forge_dns",
+                      "advertised_ip":  "192.168.4.3",
+                      "live_ip":  "192.168.4.3",
+                      "ping":  true,
+                      "layer":  "reachable",
+                      "evidence":  {
+                                       "note":  "ICMP ok; SSH inventory separate"
+                                   }
+                  },
+                  {
+                      "id":  "willis",
+                      "role":  "wan_origin",
+                      "advertised_ip":  "170.64.190.68",
+                      "live_ip":  "170.64.190.68",
+                      "ping":  true,
+                      "layer":  "validated",
+                      "evidence":  {
+                                       "status":  200,
+                                       "primal_eco_public":  true
+                                   }
+                  },
+                  {
+                      "id":  "blueGate",
+                      "role":  "windows_ide",
+                      "advertised_ip":  "192.168.4.100",
+                      "live_ip":  "192.168.4.100",
+                      "ping":  false,
+                      "layer":  "unreachable",
+                      "evidence":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "ironGate",
+                      "role":  "forge2",
+                      "advertised_ip":  "192.168.4.237",
+                      "live_ip":  "192.168.4.237",
+                      "ping":  false,
+                      "layer":  "unreachable",
+                      "evidence":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "graftGate",
+                      "role":  "mac_mini",
+                      "advertised_ip":  "192.168.4.107",
+                      "live_ip":  "192.168.4.107",
+                      "ping":  false,
+                      "layer":  "unreachable",
+                      "evidence":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "southGate",
+                      "role":  "phone",
+                      "advertised_ip":  "192.168.4.148",
+                      "live_ip":  "192.168.4.148",
+                      "ping":  false,
+                      "layer":  "unreachable",
+                      "evidence":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "deckGate",
+                      "role":  "display",
+                      "advertised_ip":  "192.168.4.176",
+                      "live_ip":  "192.168.4.176",
+                      "ping":  false,
+                      "layer":  "unreachable",
+                      "evidence":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "grapheneGate",
+                      "role":  "rover",
+                      "advertised_ip":  "192.168.9.217",
+                      "live_ip":  "192.168.9.217",
+                      "ping":  false,
+                      "layer":  "unreachable",
+                      "evidence":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "frameGate",
+                      "role":  "face",
+                      "advertised_ip":  "192.168.9.203",
+                      "live_ip":  "192.168.9.203",
+                      "ping":  false,
+                      "layer":  "unreachable",
+                      "evidence":  {
+
+                                   }
+                  },
+                  {
+                      "id":  "swiftGate",
+                      "role":  "house2_heart",
+                      "advertised_ip":  "advertised_asleep",
+                      "live_ip":  null,
+                      "ping":  false,
+                      "layer":  "offline",
+                      "evidence":  {
+                                       "note":  "advertised historically; no live IP this wave"
+                                   }
+                  },
+                  {
+                      "id":  "strandGate",
+                      "role":  "named_unresolved",
+                      "advertised_ip":  "unresolved",
+                      "live_ip":  null,
+                      "ping":  false,
+                      "layer":  "offline",
+                      "evidence":  {
+                                       "note":  "advertised historically; no live IP this wave"
+                                   }
+                  },
+                  {
+                      "id":  "westGate",
+                      "role":  "named_unresolved",
+                      "advertised_ip":  "unresolved",
+                      "live_ip":  null,
+                      "ping":  false,
+                      "layer":  "offline",
+                      "evidence":  {
+                                       "note":  "advertised historically; no live IP this wave"
+                                   }
+                  },
+                  {
+                      "id":  "flockGate",
+                      "role":  "named_unresolved",
+                      "advertised_ip":  "unresolved",
+                      "live_ip":  null,
+                      "ping":  false,
+                      "layer":  "offline",
+                      "evidence":  {
+                                       "note":  "advertised historically; no live IP this wave"
+                                   }
+                  }
+              ],
+    "ssh_validated":  {
+                          "eastGate":  {
+                                           "services":  [
+                                                            ":8443",
+                                                            ":8080",
+                                                            ":11436",
+                                                            ":3000"
+                                                        ],
+                                           "akida":  true,
+                                           "ram":  "62Gi",
+                                           "cpu":  "12th Gen Intel i9-12900K · 16C/24T",
+                                           "os":  "Pop!_OS / Ubuntu 24.04-class",
+                                           "gpu":  "RTX 4070 12282 MiB",
+                                           "validated_ts":  "2026-12-13T20:49:49.0980947Z",
+                                           "models_ollama":  39
+                                       },
+                          "biomeGate":  {
+                                            "services":  [
+                                                             ":11434"
+                                                         ],
+                                            "akida":  false,
+                                            "ram":  "247Gi",
+                                            "cpu":  "Threadripper 3970X · 32C/64T",
+                                            "os":  "Ubuntu 24.04-class",
+                                            "gpu":  "RTX 5060 8151 MiB",
+                                            "validated_ts":  "2026-12-13T20:49:49.0990956Z",
+                                            "models_ollama":  17
+                                        },
+                          "sporeGate":  {
+                                            "gpu":  "driver_unavailable",
+                                            "cpu":  "12 threads",
+                                            "ram":  "27Gi",
+                                            "os":  "Pop!_OS-class",
+                                            "validated_ts":  "2026-12-13T20:49:49.0990956Z"
+                                        },
+                          "willis":  {
+                                         "validated_ts":  "2026-12-13T20:49:49.0990956Z",
+                                         "cpu":  "2 vCPU",
+                                         "ram":  "3.8Gi",
+                                         "disk":  "116G",
+                                         "role":  "WAN origin dromedary :80/:443"
+                                     }
+                      },
+    "distribution":  {
+                         "B_partitioned_single_model":  "experimental_only_not_this_wave",
+                         "A_independent_workloads":  "operational_priority"
+                     }
+}

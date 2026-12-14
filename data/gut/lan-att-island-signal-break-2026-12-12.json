@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "organ": "lan-att-island-signal-break",
+  "stamp": "2026-12-12T22:35:00Z",
+  "law": "Polaris on ATT WiFi ≠ Gaia LAN · signal Host Error = CF→origin flap (Willis mouth), not LAN",
+  "polaris_now": {
+    "ssid": "ATTypcbDbY",
+    "ipv4": "192.168.1.231/24",
+    "gateway": "192.168.1.254",
+    "gaia_lan": "192.168.4.0/24 UNREACHABLE (tracert dies after ATT modem)"
+  },
+  "user_topology": {
+    "wifi": "ATT router",
+    "wire": "Flint 7 → MikroTik → gates",
+    "gates_claimed_on": ["eastGate", "biomeGate"]
+  },
+  "break_observed": {
+    "face": "MOBILE LEFT EYE · face socket (stereo-chiasm twin iframe)",
+    "host": "signal.primals.eco",
+    "cf": "Host Error · You/Browser OK · Cloudflare OK · Host Error",
+    "meaning": "origin behind CF unreachable at that moment (dromedary/:443 or eastGate WAN path)"
+  },
+  "prove_now_wan": {
+    "signal.primals.eco": 200,
+    "hud.primals.eco/senses": 200,
+    "primals.eco": 200,
+    "willis_local_Host_signal": 200,
+    "origin_note": "CF A records 104.21.65.179 / 172.67.165.73 · mouth Willis SYD when LAN orange"
+  },
+  "fix": [
+    "Join Black Mesa / Aperture (192.168.4) OR ethernet on Flint→MikroTik side — desk leaves ATT island",
+    "Then pulse eastGate .248:8443 + biomeGate .114:11434",
+    "If signal Host Error returns: check Willis dromedary :443 + CF origin (not LAN WiFi)"
+  ]
+}

@@ -11,6 +11,8 @@ NODE Atomic (`barraCuda :7793` · `toadStool :7792` · `coralReef :7794`) is the
 | Animat-Steve | `ingested/snn/animat-steve` | Study ALIF/STDP/BTSP/neuromodulators; Luanti bridge later — **not** drop-in IPC yet (JAX runtime) |
 | FlyDrone-ESN | `ingested/snn/hf/FlyDrone-ESN` | `W.pkl` CSR **25000×25000** · `ml.esn_predict` needs `EsnClassifier` JSON — convert/subsample before IPC |
 | FlyDrone-SNN | `ingested/snn/hf/FlyDrone-SNN` | FlyWire LIF + ckpts · Akida / connectome research |
+| Costi2025 CR3BP re-run | `ingested/snn/costi2025-drosophila-connectome-reservoir-rerun` | Fly connectome ESN · **three-body** trajectories · audit engine · NPU map target |
+| FootPrint / HUD plate | `cr3bp-connectome` source · `data/reality/cr3bp-connectome.geojson` · HUD `/npu-threebody.html` | Status only — no full graphml in GIS |
 | snn-energy-bench | `ingested/snn/snn-energy-bench` | Energy OSINT |
 
 ## barraCuda ESN IPC

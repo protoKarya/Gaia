@@ -1,0 +1,14 @@
+{
+    "ok":  true,
+    "organ":  "basalt-gpu-stream",
+    "phase":  "hard-off",
+    "ts":  "2026-12-12T23:09:34.2586618Z",
+    "model":  "qwen3.6",
+    "tip":  "http://127.0.0.1:18080/v1",
+    "pack":  "N:/Gaia/gaia/sovereign-local/engines/basalt/models/Qwen3.6-35B-A3B-NVFP4.basalt",
+    "vram":  "1871 MiB, 30317 MiB, 1 %, 33.83, 35.41 W",
+    "pid":  null,
+    "health":  null,
+    "law":  "soft-off=unload confirm · hard-off=kill for games · onload=load from N: · no Linux idle-sleep on Windows",
+    "note":  "process killed · pack remains on N: · ready for games"
+}

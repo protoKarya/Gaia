@@ -1,0 +1,39 @@
+{
+    "ok":  true,
+    "organ":  "basalt-stream-redox-blockers",
+    "stamp":  "2026-12-12T23:08:44.2919533Z",
+    "resolved":  [
+                     "Basalt onload after soft-off",
+                     "hard restart applied idle-unload=1800 + disk-cache + vram-reserve",
+                     "smoke chat with reasoning_effort=none",
+                     "Ollama :11434 nest serve up",
+                     "Fleet :11435 proxy up",
+                     "ATOMIC :7780 water tower up (repo path fixed to N:\\Gaia)",
+                     "Node Atomic facade accepts basalt_gpu as mouth",
+                     "stream script: restart + smoke + auto_load gaming warn"
+                 ],
+    "open":  [
+                 "Polaris on ATT WiFi island — eastGate/biomeGate LAN unreachable until Black Mesa/Aperture",
+                 "Qwen3.6 pack cannot mid-serve spill experts to RAM (need Flash-Next/Qwen4 for true PCIe stream)",
+                 "soft-off auto_load can reclaim VRAM — use game-on before gaming",
+                 "basalt engine.log still under %USERPROFILE%\\.cache\\basalt (absorb later)"
+             ],
+    "prove":  {
+                  "atomic":  200,
+                  "vram":  "25593 MiB, 6595 MiB",
+                  "fleet":  200,
+                  "basalt":  {
+                                 "status":  "ok",
+                                 "max_context":  32768,
+                                 "model":  "qwen3.6",
+                                 "images":  false,
+                                 "api_key":  false,
+                                 "loaded":  true,
+                                 "loading":  false,
+                                 "service":  "basalt",
+                                 "percent":  null,
+                                 "swap":  null
+                             },
+                  "ollama":  200
+              }
+}

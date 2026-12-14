@@ -208,7 +208,7 @@ code { font-family: var(--mono); font-size: 0.9em; color: var(--bright); }
   }
 
   function startWorker() {
-    worker = new Worker('/static/anderson-worker.js');
+    worker = new Worker('/static/anderson-worker.js?v=classic2');
     worker.onmessage = onMessage;
     worker.onerror = function () { $('status').textContent = 'The calculation could not start in this browser.'; };
   }

@@ -1,1 +1,3 @@
-﻿jsonrpc://127.0.0.1:7793 (barra) · peers 7792/7794
+﻿basalt=http://127.0.0.1:18080/v1 (GPU · qwen3.6 NVFP4 · PCIe MoE)
+node=jsonrpc://127.0.0.1:7793 (barra) · peers 7792/7794
+law=NODE compute · BASALT GPU tongue · Ollama optional light · one heavy lease

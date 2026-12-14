@@ -50,3 +50,48 @@ body.exp-desk { margin: 0; background: var(--exp-bg); color: var(--exp-text); fo
 .exp-verdict { margin: 12px 0 0; color: var(--exp-bright); }
 .muted { color: var(--exp-muted); }
 #exp-status, #exp-meta { font-size: .85rem; color: var(--exp-muted); margin: 0 0 10px; }
+
+/* LiTHIUM living suite */
+.li-card { background: var(--exp-card); border: 1px solid var(--exp-line); border-radius: 14px; padding: 16px 18px; margin: 0 0 18px; }
+.li-kicker { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #8fd4a8; margin: 0 0 6px; }
+.li-card h2 { margin: 0 0 8px; color: var(--exp-bright); font-size: 1.4rem; }
+.li-lead { color: var(--exp-muted); margin: 0 0 12px; max-width: 52em; }
+.li-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.li-pill { font-size: .72rem; letter-spacing: .04em; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--exp-line); color: var(--exp-muted); background: #0a0c0f; }
+.li-pill.hot { border-color: #5aad72; color: #8fd4a8; }
+.li-cta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.li-btn { display: inline-block; background: transparent; color: var(--exp-blue); border: 1px solid var(--exp-line); border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; text-decoration: none; }
+.li-btn.hot { background: var(--exp-green); color: #041008; border-color: transparent; font-weight: 700; }
+.li-btn:hover { filter: brightness(1.08); }
+.li-status { font-size: .85rem; color: var(--exp-muted); margin: 0 0 12px; }
+.li-status.ok { color: var(--exp-green); }
+.li-status.bad { color: var(--exp-red); }
+.li-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0 0 16px; }
+.li-comp { background: #0a0c0f; border: 1px solid var(--exp-line); border-radius: 10px; padding: 12px; }
+.li-comp h3 { margin: 0 0 6px; color: var(--exp-bright); font-size: .95rem; }
+.li-comp em { font-style: normal; color: var(--exp-amber); font-size: .72rem; margin-left: 6px; }
+.li-comp p { margin: 0 0 10px; color: var(--exp-muted); font-size: .85rem; }
+.li-chapters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.li-ch { background: #0a0c0f; border: 1px solid var(--exp-line); color: var(--exp-text); border-radius: 8px; padding: 7px 10px; font: inherit; cursor: pointer; font-size: .8rem; }
+.li-ch.hot { border-color: var(--exp-amber); color: var(--exp-amber); }
+.li-ch.miss { opacity: .4; cursor: not-allowed; }
+.li-ch:hover:not(:disabled) { border-color: var(--exp-blue); }
+.li-chapter { background: #0a0c0f; border: 1px solid var(--exp-line); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; max-height: 56vh; overflow: auto; }
+.li-chapter-body h3 { margin: 0 0 6px; color: var(--exp-bright); }
+.li-md { color: var(--exp-text); font-size: .92rem; line-height: 1.55; }
+.li-md h1, .li-md h2, .li-md h3 { color: var(--exp-bright); }
+.li-md a { color: var(--exp-blue); }
+.li-md code { background: #111417; padding: 1px 4px; border-radius: 4px; }
+.li-runs-h { color: var(--exp-amber); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin: 8px 0 10px; }
+.li-foot { font-size: .8rem; color: var(--exp-muted); margin: 12px 0 0; }
+.li-modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.li-mode { background: #0a0c0f; border: 1px solid var(--exp-line); color: var(--exp-muted); border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; letter-spacing: .06em; text-transform: uppercase; font-size: .72rem; }
+.li-mode.on { border-color: #5aad72; color: #8fd4a8; box-shadow: 0 0 0 1px rgba(90,173,114,.25) inset; }
+.li-ch.on { border-color: var(--exp-blue); color: var(--exp-bright); box-shadow: 0 0 0 1px var(--exp-blue) inset; }
+.li-chapter.li-in { animation: liFade .35s ease; }
+@keyframes liFade { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.li-live { position: relative; overflow: hidden; }
+.li-live::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: linear-gradient(180deg, #5aad72, #d4a574, #7ea6dc); opacity: .9; }
+.li-md kbd, .li-chapter-body kbd { background: #111417; border: 1px solid var(--exp-line); border-radius: 4px; padding: 0 4px; font-size: .8em; }
+.tgx-door.tgx-suite { border-color: #3d6b4f; }
+.tgx-door.tgx-suite b { color: #8fd4a8; }

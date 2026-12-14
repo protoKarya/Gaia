@@ -1,0 +1,18 @@
+{
+  "organ": "flint7-steam-dongle",
+  "ts": "2026-12-10T16:48:00Z",
+  "status": "LIVE_WIRED_MESA",
+  "role": "remote Steam dongle",
+  "wire": "USB-C↔Polaris · RJ45↔CRS310 ether5",
+  "crs310": {
+    "port": "ether5",
+    "mac": "94:83:C4:ED:06:BB",
+    "pvid": 40,
+    "ip_arp": "192.168.4.104"
+  },
+  "mesa_vlan_40_untagged": ["sfp-sfpplus2", "ether5"],
+  "not_flint": {
+    "polaris_usbncm": "VID_28DE PID_2460 · Frame USB NCM 10.86.200.234"
+  },
+  "law": "infra/FLINT7_STEAM_DONGLE.md"
+}

@@ -1,0 +1,3074 @@
+{
+  "ok": true,
+  "organ": "spring-surface-probe",
+  "ts": "2026-12-13T21:45:07Z",
+  "law": "names\u2260executables \u00b7 dry only \u00b7 no network writes",
+  "roots": {
+    "gaia": "N:\\Gaia",
+    "springs": "N:\\Gaia\\gardens\\springs",
+    "primalSpring": "N:\\Gaia\\primalSpring",
+    "primalSpring_present": true
+  },
+  "spring_count": 8,
+  "method_count": 292,
+  "by_spring": {
+    "airSpring": {
+      "registry": "gardens/springs/airSpring/capability_registry.toml",
+      "method_count": 57,
+      "methods": [
+        "science.et0_fao56",
+        "science.et0_hargreaves",
+        "science.et0_priestley_taylor",
+        "science.et0_makkink",
+        "science.et0_turc",
+        "science.et0_hamon",
+        "science.et0_blaney_criddle",
+        "science.water_balance",
+        "science.yield_response",
+        "science.richards_1d",
+        "science.scs_cn_runoff",
+        "science.green_ampt_infiltration",
+        "science.soil_moisture_topp",
+        "science.pedotransfer_saxton_rawls",
+        "science.dual_kc",
+        "science.sensor_calibration",
+        "science.gdd",
+        "science.shannon_diversity",
+        "science.bray_curtis",
+        "science.anderson_coupling",
+        "science.thornthwaite",
+        "science.spi_drought_index",
+        "science.autocorrelation",
+        "science.gamma_cdf",
+        "ecology.et0_fao56",
+        "ecology.et0_hargreaves",
+        "ecology.water_balance",
+        "ecology.yield_response",
+        "ecology.full_pipeline",
+        "ecology.spi_drought_index",
+        "ecology.autocorrelation",
+        "ecology.et0_priestley_taylor",
+        "ecology.et0_makkink",
+        "ecology.et0_turc",
+        "ecology.et0_hamon",
+        "ecology.et0_blaney_criddle",
+        "ecology.timeseries",
+        "provenance.begin",
+        "provenance.record",
+        "provenance.complete",
+        "provenance.status",
+        "science.timeseries",
+        "primal.forward",
+        "primal.discover",
+        "primal.announce",
+        "primal.info",
+        "health.liveness",
+        "health.readiness",
+        "composition.status",
+        "method.register",
+        "capability.list",
+        "data.cross_spring_weather",
+        "compute.offload",
+        "data.weather",
+        "inference.embed",
+        "inference.complete",
+        "inference.models"
+      ],
+      "entry": {
+        "python_entry_samples": [
+          "gardens/springs/airSpring/scripts/cross_validate.py",
+          "gardens/springs/airSpring/scripts/download_atlas_80yr.py",
+          "gardens/springs/airSpring/scripts/download_enviroweather.py",
+          "gardens/springs/airSpring/scripts/download_open_meteo.py",
+          "gardens/springs/airSpring/scripts/download_usda_nass.py",
+          "gardens/springs/airSpring/scripts/ncbi_16s_fetch_sample.py",
+          "gardens/springs/airSpring/archive/scripts/bench_compare.py",
+          "gardens/springs/airSpring/archive/scripts/bench_python_baselines.py"
+        ],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    },
+    "groundSpring": {
+      "registry": "gardens/springs/groundSpring/capability_registry.toml",
+      "method_count": 0,
+      "methods": [],
+      "entry": {
+        "python_entry_samples": [
+          "gardens/springs/groundSpring/scripts/bench_barracuda_cpu_vs_python.py",
+          "gardens/springs/groundSpring/scripts/bench_rust_vs_python.py",
+          "gardens/springs/groundSpring/scripts/full_stats_benchmark.py",
+          "gardens/springs/groundSpring/scripts/parity_report.py",
+          "gardens/springs/groundSpring/scripts/sovereign_pipeline_benchmark.py",
+          "gardens/springs/groundSpring/kokkos_baseline/scripts/compare_kokkos_rust.py"
+        ],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    },
+    "healthSpring": {
+      "registry": "gardens/springs/healthSpring/config/capability_registry.toml",
+      "method_count": 0,
+      "methods": [],
+      "entry": {
+        "python_entry_samples": [
+          "gardens/springs/healthSpring/scripts/fetch_qs_genes.py",
+          "gardens/springs/healthSpring/control/scripts/bench_barracuda_cpu_vs_python.py",
+          "gardens/springs/healthSpring/control/scripts/bench_v16_cpu_vs_python.py",
+          "gardens/springs/healthSpring/control/scripts/compare_v16_benchmarks.py",
+          "gardens/springs/healthSpring/control/scripts/control_exp085_gpu_scaling.py",
+          "gardens/springs/healthSpring/control/endocrine/exp032_age_testosterone_decline.py"
+        ],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    },
+    "hotSpring": {
+      "registry": "gardens/springs/hotSpring/barracuda/config/capability_registry.toml",
+      "method_count": 137,
+      "methods": [
+        "physics.lattice_qcd",
+        "physics.lattice_gauge_update",
+        "physics.hmc_trajectory",
+        "physics.wilson_dirac",
+        "physics.molecular_dynamics",
+        "physics.fluid",
+        "physics.nuclear_eos",
+        "physics.thermal",
+        "physics.radiation",
+        "compute.df64",
+        "compute.cg_solver",
+        "compute.gradient_flow",
+        "compute.f64",
+        "composition.health",
+        "health",
+        "health.check",
+        "health.liveness",
+        "health.readiness",
+        "capabilities.list",
+        "mcp.tools.list",
+        "inference.complete",
+        "inference.embed",
+        "inference.models",
+        "security.audit_log",
+        "security.audit_event",
+        "defense.scan",
+        "defense.status",
+        "recon.scan",
+        "threat.assess",
+        "crypto.sign_ed25519",
+        "crypto.verify_ed25519",
+        "signal.dispatch",
+        "compute.dispatch.submit",
+        "compute.dispatch.capabilities",
+        "compute.dispatch.result",
+        "compute.dispatch.status",
+        "compute.dispatch.forward",
+        "toadstool.validate",
+        "toadstool.list_workloads",
+        "ember.status",
+        "ember.list",
+        "ember.reacquire",
+        "device.list",
+        "device.status",
+        "device.reacquire",
+        "device.swap",
+        "device.warm_catch",
+        "device.vfio.open",
+        "device.vfio.roundtrip",
+        "device.gr.init",
+        "compute.context.init",
+        "mmio.read32",
+        "mmio.write32",
+        "mmio.batch",
+        "mmio.pramin.read32",
+        "mmio.bar0.probe",
+        "mmio.falcon.status",
+        "ember.warm_cycle",
+        "ember.adopt_device",
+        "ember.fecs.state",
+        "ember.device.health",
+        "ember.device.recover",
+        "ember.swap",
+        "sovereign.boot",
+        "gpu.query_info",
+        "gpu.query_memory",
+        "gpu.query_telemetry",
+        "compute.hardware.observe",
+        "compute.hardware.status",
+        "compute.hardware.vfio_devices",
+        "compute.dispatch.pipeline.submit",
+        "compute.dispatch.pipeline.status",
+        "compute.performance_surface.report",
+        "compute.performance_surface.query",
+        "compute.performance_surface.list",
+        "compute.route.multi_unit",
+        "compute.hardware.distill",
+        "compute.hardware.apply",
+        "compute.hardware.share_recipe",
+        "compute.hardware.auto_init",
+        "compute.hardware.auto_init_all",
+        "shader.dispatch",
+        "auth.check",
+        "auth.mode",
+        "auth.peer_info",
+        "provenance.query",
+        "provenance.get",
+        "precision.route",
+        "shader.compile.wgsl",
+        "shader.compile.spirv",
+        "shader.compile.wgsl.multi",
+        "shader.compile.gemm",
+        "shader.compile.status",
+        "shader.compile.capabilities",
+        "storage.store",
+        "storage.retrieve",
+        "storage.list",
+        "dag.session.create",
+        "dag.event.append",
+        "dag.merkle.root",
+        "dag.merkle.verify",
+        "spine.create",
+        "entry.append",
+        "session.commit",
+        "certificate.mint",
+        "braid.create",
+        "braid.commit",
+        "provenance.graph",
+        "provenance.export_provo",
+        "attribution.chain",
+        "discovery.find_primals",
+        "discovery.announce",
+        "primal.list",
+        "visualization.render",
+        "visualization.render.scene",
+        "visualization.render.stream",
+        "interaction.subscribe",
+        "interaction.poll",
+        "primal.announce",
+        "ember.prepare_dma",
+        "ember.cleanup_dma",
+        "ember.pramin.read",
+        "ember.pramin.write",
+        "ember.falcon.upload_imem",
+        "ember.falcon.upload_dmem",
+        "ember.falcon.start_cpu",
+        "ember.falcon.poll",
+        "device.get",
+        "device.reset",
+        "device.resurrect",
+        "device.experiment_lifecycle",
+        "sovereign.init",
+        "sovereign.defense_status",
+        "sovereign.watchdog_status",
+        "ledger.record",
+        "attribution.braid",
+        "attribution.query"
+      ],
+      "entry": {
+        "python_entry_samples": [],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    },
+    "ludoSpring": {
+      "registry": "gardens/springs/ludoSpring/config/capability_registry.toml",
+      "method_count": 0,
+      "methods": [],
+      "entry": {
+        "python_entry_samples": [],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    },
+    "neuralSpring": {
+      "registry": "gardens/springs/neuralSpring/config/capability_registry.toml",
+      "method_count": 51,
+      "methods": [
+        "science.spectral_analysis",
+        "science.anderson_localization",
+        "science.hessian_eigen",
+        "science.agent_coordination",
+        "science.ipr",
+        "science.disorder_sweep",
+        "science.training_trajectory",
+        "science.evoformer_block",
+        "science.structure_module",
+        "science.folding_health",
+        "science.gpu_dispatch",
+        "science.cross_spring_provenance",
+        "science.cross_spring_benchmark",
+        "science.precision_routing",
+        "science.ltee_allele_classifier",
+        "science.ltee_citrate_esn",
+        "science.eigensolve",
+        "science.digester_anderson_coupling",
+        "science.isomorphic_reservoir",
+        "science.wdm_ensemble_qs",
+        "science.introgression_nn",
+        "science.attention_anderson",
+        "health.liveness",
+        "health.readiness",
+        "health.check",
+        "inference.complete",
+        "inference.embed",
+        "inference.models",
+        "provenance.begin",
+        "provenance.record",
+        "provenance.complete",
+        "provenance.status",
+        "primal.forward",
+        "primal.discover",
+        "primal.announce",
+        "capability.list",
+        "identity.get",
+        "mcp.tools.list",
+        "compute.dispatch",
+        "compute.offload",
+        "composition.status",
+        "method.register",
+        "security.audit_log",
+        "inference.register_provider",
+        "inference.unregister_provider",
+        "nest.store",
+        "nest.commit",
+        "ml.mlp_infer",
+        "discovery.peers",
+        "mesh.init",
+        "crypto.btsp_handshake"
+      ],
+      "entry": {
+        "python_entry_samples": [
+          "gardens/springs/neuralSpring/scripts/download_pretrained.py"
+        ],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    },
+    "primalSpring": {
+      "registry": "primalSpring/config/capability_registry.toml",
+      "method_count": 0,
+      "methods": [],
+      "entry": {
+        "python_entry_samples": [],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    },
+    "wetSpring": {
+      "registry": "gardens/springs/wetSpring/capability_registry.toml",
+      "method_count": 47,
+      "methods": [
+        "science.diversity",
+        "science.qs_model",
+        "science.anderson",
+        "science.kinetics",
+        "science.alignment",
+        "science.taxonomy",
+        "science.phylogenetics",
+        "science.nmf",
+        "science.ncbi_fetch",
+        "science.full_pipeline",
+        "science.timeseries",
+        "science.timeseries_diversity",
+        "provenance.begin",
+        "provenance.record",
+        "provenance.complete",
+        "provenance.export_braid",
+        "brain.observe",
+        "brain.attention",
+        "brain.urgency",
+        "metrics.snapshot",
+        "ai.ecology_interpret",
+        "science.gonzales.dose_response",
+        "science.gonzales.pk_decay",
+        "science.gonzales.tissue_lattice",
+        "science.anderson.biome_atlas",
+        "science.anderson.disorder_sweep",
+        "science.anderson.hormesis",
+        "science.anderson.cross_species",
+        "data.fetch.chembl",
+        "data.fetch.pubchem",
+        "data.fetch.register_table",
+        "vault.store",
+        "vault.retrieve",
+        "vault.consent.verify",
+        "composition.science_health",
+        "composition.mesh_health",
+        "health.check",
+        "health.liveness",
+        "health.ping",
+        "health.readiness",
+        "lifecycle.status",
+        "bonding.propose",
+        "bonding.accept",
+        "bonding.reject",
+        "bonding.status",
+        "bonding.terminate",
+        "bonding.list"
+      ],
+      "entry": {
+        "python_entry_samples": [
+          "gardens/springs/wetSpring/scripts/alamin2024_placement.py",
+          "gardens/springs/wetSpring/scripts/algae_timeseries_baseline.py",
+          "gardens/springs/wetSpring/scripts/anderson2014_viral_metagenomics.py",
+          "gardens/springs/wetSpring/scripts/anderson2015_rare_biosphere.py",
+          "gardens/springs/wetSpring/scripts/anderson2017_population_genomics.py",
+          "gardens/springs/wetSpring/scripts/barracuda_cpu_v4_baseline.py",
+          "gardens/springs/wetSpring/scripts/benchmark_python_baseline.py",
+          "gardens/springs/wetSpring/scripts/benchmark_rust_vs_python.py"
+        ],
+        "cargo_toml": true,
+        "has_target_release": false
+      },
+      "present_on_disk": true
+    }
+  },
+  "methods": [
+    {
+      "name": "science.et0_fao56",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.et0_hargreaves",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.et0_priestley_taylor",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.et0_makkink",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.et0_turc",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.et0_hamon",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.et0_blaney_criddle",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.water_balance",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.yield_response",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.richards_1d",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.scs_cn_runoff",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.green_ampt_infiltration",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.soil_moisture_topp",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.pedotransfer_saxton_rawls",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.dual_kc",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.sensor_calibration",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.gdd",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.shannon_diversity",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.bray_curtis",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.anderson_coupling",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.thornthwaite",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.spi_drought_index",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.autocorrelation",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.gamma_cdf",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.et0_fao56",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.et0_hargreaves",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.water_balance",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.yield_response",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.full_pipeline",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.spi_drought_index",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.autocorrelation",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.et0_priestley_taylor",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.et0_makkink",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.et0_turc",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.et0_hamon",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.et0_blaney_criddle",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ecology.timeseries",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.begin",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.record",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.complete",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.status",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.timeseries",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.forward",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.discover",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.announce",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.info",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.liveness",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.readiness",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "composition.status",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "method.register",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "capability.list",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "data.cross_spring_weather",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.offload",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "data.weather",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.embed",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.complete",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.models",
+      "spring": "airSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.lattice_qcd",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.lattice_gauge_update",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.hmc_trajectory",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.wilson_dirac",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.molecular_dynamics",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.fluid",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.nuclear_eos",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.thermal",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "physics.radiation",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.df64",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.cg_solver",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.gradient_flow",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.f64",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "composition.health",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.check",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.liveness",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.readiness",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "capabilities.list",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mcp.tools.list",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.complete",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.embed",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.models",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "security.audit_log",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "security.audit_event",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "defense.scan",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "defense.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "recon.scan",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "threat.assess",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "crypto.sign_ed25519",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "crypto.verify_ed25519",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "signal.dispatch",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch.submit",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch.capabilities",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch.result",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch.forward",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "toadstool.validate",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "toadstool.list_workloads",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.list",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.reacquire",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.list",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.reacquire",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.swap",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.warm_catch",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.vfio.open",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.vfio.roundtrip",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.gr.init",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.context.init",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mmio.read32",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mmio.write32",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mmio.batch",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mmio.pramin.read32",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mmio.bar0.probe",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mmio.falcon.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.warm_cycle",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.adopt_device",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.fecs.state",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.device.health",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.device.recover",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.swap",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "sovereign.boot",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "gpu.query_info",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "gpu.query_memory",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "gpu.query_telemetry",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.observe",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.vfio_devices",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch.pipeline.submit",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch.pipeline.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.performance_surface.report",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.performance_surface.query",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.performance_surface.list",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.route.multi_unit",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.distill",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.apply",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.share_recipe",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.auto_init",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.hardware.auto_init_all",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "shader.dispatch",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "auth.check",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "auth.mode",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "auth.peer_info",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.query",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.get",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "precision.route",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "shader.compile.wgsl",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "shader.compile.spirv",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "shader.compile.wgsl.multi",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "shader.compile.gemm",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "shader.compile.status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "shader.compile.capabilities",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "storage.store",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "storage.retrieve",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "storage.list",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "dag.session.create",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "dag.event.append",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "dag.merkle.root",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "dag.merkle.verify",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "spine.create",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "entry.append",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "session.commit",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "certificate.mint",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "braid.create",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "braid.commit",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.graph",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.export_provo",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "attribution.chain",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "discovery.find_primals",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "discovery.announce",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.list",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "visualization.render",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "visualization.render.scene",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "visualization.render.stream",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "interaction.subscribe",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "interaction.poll",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.announce",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.prepare_dma",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.cleanup_dma",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.pramin.read",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.pramin.write",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.falcon.upload_imem",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.falcon.upload_dmem",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.falcon.start_cpu",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ember.falcon.poll",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.get",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.reset",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.resurrect",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "device.experiment_lifecycle",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "sovereign.init",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "sovereign.defense_status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "sovereign.watchdog_status",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ledger.record",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "attribution.braid",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "attribution.query",
+      "spring": "hotSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.spectral_analysis",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.anderson_localization",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.hessian_eigen",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.agent_coordination",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.ipr",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.disorder_sweep",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.training_trajectory",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.evoformer_block",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.structure_module",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.folding_health",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.gpu_dispatch",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.cross_spring_provenance",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.cross_spring_benchmark",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.precision_routing",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.ltee_allele_classifier",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.ltee_citrate_esn",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.eigensolve",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.digester_anderson_coupling",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.isomorphic_reservoir",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.wdm_ensemble_qs",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.introgression_nn",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.attention_anderson",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.liveness",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.readiness",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.check",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.complete",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.embed",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.models",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.begin",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.record",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.complete",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.status",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.forward",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.discover",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "primal.announce",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "capability.list",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "identity.get",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mcp.tools.list",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.dispatch",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "compute.offload",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "composition.status",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "method.register",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "security.audit_log",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.register_provider",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "inference.unregister_provider",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "nest.store",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "nest.commit",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ml.mlp_infer",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "discovery.peers",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "mesh.init",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "crypto.btsp_handshake",
+      "spring": "neuralSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.diversity",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.qs_model",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.anderson",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.kinetics",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.alignment",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.taxonomy",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.phylogenetics",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.nmf",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.ncbi_fetch",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.full_pipeline",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.timeseries",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.timeseries_diversity",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.begin",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.record",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.complete",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "provenance.export_braid",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "brain.observe",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "brain.attention",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "brain.urgency",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "metrics.snapshot",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "ai.ecology_interpret",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.gonzales.dose_response",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.gonzales.pk_decay",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.gonzales.tissue_lattice",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.anderson.biome_atlas",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.anderson.disorder_sweep",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.anderson.hormesis",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "science.anderson.cross_species",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "data.fetch.chembl",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "data.fetch.pubchem",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "data.fetch.register_table",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "vault.store",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "vault.retrieve",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "vault.consent.verify",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "composition.science_health",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "composition.mesh_health",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.check",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.liveness",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.ping",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "health.readiness",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "lifecycle.status",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "bonding.propose",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "bonding.accept",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "bonding.reject",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "bonding.status",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "bonding.terminate",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    },
+    {
+      "name": "bonding.list",
+      "spring": "wetSpring",
+      "exists": true,
+      "callable": "entrypoint_present_unproven",
+      "exit_code": null,
+      "output_shape": null,
+      "probe": "dry_registry_only"
+    }
+  ],
+  "safe_numerical": {
+    "ok": true,
+    "shannon": 1.3862943611198906,
+    "reference_ln4": 1.3862943611198906,
+    "note": "local LiTHIUM math \u00b7 not wetSpring IPC"
+  },
+  "fastq_dada2": {
+    "status": "blocked",
+    "note": "no FASTQ/DADA2 interface proven in this dry probe \u2014 evolve wetSpring, do not reimplement in LiTHIUM"
+  }
+}

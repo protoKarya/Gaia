@@ -1,0 +1,18 @@
+{
+  "organ": "framegate-octopus-inject-live",
+  "ts": "2026-12-10T16:56:00Z",
+  "status": "LIVE",
+  "nest": "/home/steamos/.gaia",
+  "size": "29M",
+  "budget_gb": 200,
+  "readonly_touched": false,
+  "vision_ok": true,
+  "tower": {
+    "beardog": "active",
+    "songbird": "active :18780"
+  },
+  "octopus": ["inkfish-src", "octoPus.md", "laws"],
+  "dongle": "Flint7",
+  "bt": "TERRA",
+  "lan": "192.168.4.105"
+}

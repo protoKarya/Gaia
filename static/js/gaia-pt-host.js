@@ -15,8 +15,10 @@
   if (window.GaiaPtHost && window.GaiaPtHost._booted) return;
 
   var WASM_CANDIDATES = [
-    '/wasm/petal_tongue_wasm.js',
+    '/static/js/wasm/petal_tongue_wasm.js',
     '/static/wasm/petal_tongue_wasm.js',
+    '/wasm/petal_tongue_wasm.js',
+    '/sporePrint/static/wasm/petal_tongue_wasm.js',
     '/js/../wasm/petal_tongue_wasm.js',
   ];
 

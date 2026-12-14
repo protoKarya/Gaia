@@ -1,0 +1,13 @@
+{
+  "client": "aider-0.86.2",
+  "model": "openai/qwen3.6",
+  "base": "http://127.0.0.1:18080/v1",
+  "fixture": "engines/basalt/fixtures/rust-repair",
+  "result": "PASS",
+  "cargo_test": "ok",
+  "wall_ms": 10114,
+  "tokens_sent": 962,
+  "tokens_received_approx": 2400,
+  "server_tg_tok_s": 739.8,
+  "server_ttft_s": 0.7
+}

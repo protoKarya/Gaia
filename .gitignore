@@ -278,6 +278,9 @@ ingested/eastgate-footprint/**/crs309-spine-wan-redox.json
 ingested/eastgate-footprint/**/northgate-rustdesk-invite.json
 ingested/eastgate-footprint/**/relay-dns-public-mismatch.json
 
+# Public ENA FASTQ staged for UC18 — multi-GB, stay on nest disk
+protoKarya/LiTHIUM/client-workspaces/_public_refs/fastq/
+
 # SNN heavy weights / connectomes — keep on nest disk, not GitHub
 ingested/snn/heavy/
 ingested/snn/hf/**/ckpt/
@@ -287,3 +290,35 @@ ingested/snn/animat-steve/
 ingested/snn/richer-topology-esn-drones/
 ingested/snn/snn-energy-bench/
 unsloth_compiled_cache/
+.aider*
+
+# Engine weights and CUDA redistributables stay on the nest
+gaia/sovereign-local/engines/**/models/
+gaia/sovereign-local/engines/**/cuda-redist/
+gaia/sovereign-local/engines/**/*.zip
+gaia/sovereign-local/engines/**/*.exe
+gaia/sovereign-local/engines/**/*.dll
+gaia/sovereign-local/engines/**/*.basalt
+gaia/sovereign-local/engines/**/*.ninfer
+depot/steam-frame/releases/
+gaia/sovereign-local/engines/**/.venv/
+**/.venv/
+data/gut/pixel-gen0/
+
+# Private desks and client material stay off GitHub
+06_SCHOOL_PERFORMANCE
+10_CAMPAIGN_YANCEY
+15_INGHAM_4349
+16_INGHAM_4301
+19_CLUTCH_MACDOWELL_FINANCIALS
+22_TCR_22_12_MDE
+data/client-workspaces/
+data/gut/client-workspaces/
+data/gut/_ws_nest/
+wateringHole/commercial/
+
+# Junctions back into this same tree
+/gardens/primals/
+/gardens/protoKarya/
+/gardens/ecoPrimals/
+/runtime/_tmp_*

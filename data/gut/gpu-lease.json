@@ -1,0 +1,16 @@
+﻿{
+  "gpu": "RTX 5090",
+  "holder": "shared",
+  "seats": ["frostpunk2", "basalt-qwen4-game-share"],
+  "since": "2026-12-14T19:07:48Z",
+  "note": "Measured while Frostpunk2 pid 42056 was up. Coding profile left 6621 MiB free and was unloaded. Game-share config leaves the reserve free.",
+  "config": "gaia/sovereign-local/engines/basalt/current/basalt_config.game-share.json",
+  "model": "qwen4",
+  "context": 8192,
+  "placement": "cuda0 11.6 GiB, RAM experts 8.0 GiB, KV 0.2 GiB",
+  "vram": "17746 MiB used, 14442 MiB free, 46 C",
+  "probe": "one word ready, wall 1.2 s, 43.3 tok/s, game process stayed up",
+  "idle_unload_s": 300,
+  "do_not_load": ["qwen3.6", "ollama on this card"],
+  "science_seat": "biomeGate :11434"
+}

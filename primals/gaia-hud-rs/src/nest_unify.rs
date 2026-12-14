@@ -123,10 +123,11 @@ pub fn location(host: &str, path: &str) -> Option<String> {
 
 pub fn json() -> String {
     format!(
-        "{{\"ok\":true,\"organ\":\"nest\",\"law\":\"one home per view · HEAD totality ATOP nestgate · github.io CROWN/MASK · path clip+dedupe · prove trio mouths\",\
+        "{{\"ok\":true,\"organ\":\"nest\",\"law\":\"one home per view · HEAD totality ATOP nestgate · fly organism Gaia=brain·HUD=eye·nestgate=body · github.io CROWN/MASK · path clip+dedupe · prove trio mouths\",\
 \"parity\":{{\"law\":\"even OUT · odd IN\",\"zero\":\"NULL · even · OUT · Terra of null size\",\"keep\":\"IN / UP / THROUGH stay three mouths. CROWN=github.io mask. HEAD totality bubble (HUD + FootPrint GIS + Numinous/McCulloch rooms) sits ATOP nestgate BODY. Wire TO/THROUGH nest. sporePrint science on crown. kevin keeps ME.\",\
 \"n\":[{{\"n\":1,\"id\":\"IN\",\"p\":\"odd\",\"face\":\"IN\",\"home\":\"https://primals.eco/\"}},{{\"n\":2,\"id\":\"UP\",\"p\":\"even\",\"face\":\"OUT\",\"home\":\"https://primal.eco/\"}},{{\"n\":3,\"id\":\"THROUGH\",\"p\":\"odd\",\"face\":\"IN\",\"home\":\"https://nestgate.io/\"}}]}},\
-\"head_totality\":{{\"layer\":\"HEAD\",\"sits_atop\":\"https://nestgate.io/\",\"crown\":\"https://protokarya.github.io/sporePrint/\",\"keep\":[\"hud.primals.eco\",\"FootPrint GIS\",\"Numinous/McCulloch many-rooms\"],\"organs\":[{{\"id\":\"hud\",\"home\":\"https://hud.primals.eco/senses\"}},{{\"id\":\"footprint\",\"home\":\"https://footprint.primals.eco/\"}},{{\"id\":\"numinous\",\"home\":\"https://nestgate.io/play\",\"api\":\"https://nestgate.io/api/rooms\"}}],\"gut\":\"/data/gut/head-totality.json\"}},\
+\"fly_organism\":{{\"law\":\"Gaia=flyBrain · HUD=compound eye · nestgate.io=fly BODY\",\"brain\":\"https://hud.primals.eco/flybrain\",\"eye\":\"https://hud.primals.eco/senses\",\"body\":\"https://nestgate.io/\",\"gaze\":\"bingoCube A×C×I → gaia-gaze\",\"gut\":\"/data/gut/flybrain-hud-eyeball.json\",\"handoff\":\"wateringHole/handoffs/HANDOFF_FLYBRAIN_COMPOUND_EYE_NESTGATE_BODY_019.md\"}},\
+\"head_totality\":{{\"layer\":\"HEAD\",\"sits_atop\":\"https://nestgate.io/\",\"crown\":\"https://protokarya.github.io/sporePrint/\",\"keep\":[\"hud.primals.eco\",\"FootPrint GIS\",\"Numinous/McCulloch many-rooms\"],\"organs\":[{{\"id\":\"hud\",\"home\":\"https://hud.primals.eco/senses\",\"role\":\"compound eye\"}},{{\"id\":\"flybrain\",\"home\":\"https://hud.primals.eco/flybrain\",\"role\":\"Gaia flyBrain\"}},{{\"id\":\"footprint\",\"home\":\"https://footprint.primals.eco/\"}},{{\"id\":\"numinous\",\"home\":\"https://nestgate.io/play\",\"api\":\"https://nestgate.io/api/rooms\"}}],\"gut\":\"/data/gut/head-totality.json\"}},\
 \"prove_trio\":{{\"loamSpine\":\"permanence · one home\",\"rhizoCrypt\":\"clip+dedupe path address\",\"sweetGrass\":\"attribution braid · credit when live\"}},\
 \"mouths\":{{\"IN\":\"https://primals.eco/\",\"UP\":\"https://primal.eco/\",\"THROUGH\":\"https://nestgate.io/\"}},\
 \"homes\":[\
@@ -145,14 +146,24 @@ pub fn json() -> String {
 {{\"id\":\"kenshi\",\"home\":\"https://kenshi.primals.eco/\"}},\
 {{\"id\":\"foot\",\"home\":\"https://footprint.primals.eco/\",\"layer\":\"HEAD\",\"law\":\"FootPrint GIS · HEAD organ\"}},\
 {{\"id\":\"book\",\"home\":\"https://hud.primals.eco/book\",\"law\":\"vanilla rustdesk · Gaia address book\"}},\
-{{\"id\":\"nestgate\",\"home\":\"https://nestgate.io/\",\"law\":\"BODY/SEAT · THROUGH · HEAD sits ATOP\"}},\
+{{\"id\":\"nestgate\",\"home\":\"https://nestgate.io/\",\"law\":\"fly BODY · THROUGH · compound eye sits ATOP\"}},\
+{{\"id\":\"flybrain\",\"home\":\"https://hud.primals.eco/flybrain\",\"layer\":\"HEAD\",\"law\":\"Gaia IS flyBrain · drives compound eye\"}},\
 {{\"id\":\"play\",\"home\":\"https://nestgate.io/play\",\"layer\":\"HEAD\",\"law\":\"Numinous/McCulloch many-rooms · HEAD organ · petalTongue paints\"}},\
 {{\"id\":\"hypothesis\",\"home\":\"https://hypothesis.primals.eco/\",\"pull\":\"hud.primals.eco/sporeprint/hypothesis → SKIN pulls\"}}\
-]}}"
+],\
+\"organ_lifecycle\":{{\"law\":\"NEST-01 · shell 200 ≠ hydrated\",\"states\":[\"loading\",\"live\",\"stale\",\"offline\",\"unauthorized\",\"unavailable\",\"error\"],\
+\"timeout_ms\":8000,\"observed\":\"2026-12-10\",\
+\"organs\":[\
+{{\"id\":\"hud\",\"href\":\"https://hud.primals.eco/senses\",\"probe\":\"/api/nest\",\"state\":\"loading\"}},\
+{{\"id\":\"footprint\",\"href\":\"https://footprint.primals.eco/\",\"probe\":\"/\",\"state\":\"loading\"}},\
+{{\"id\":\"numinous\",\"href\":\"https://nestgate.io/play\",\"probe\":\"/api/rooms\",\"state\":\"loading\"}},\
+{{\"id\":\"detroit\",\"href\":\"https://detroit.primals.eco/\",\"probe\":\"/validate/\",\"state\":\"loading\"}},\
+{{\"id\":\"clutch\",\"href\":\"https://clutch.primals.eco/\",\"probe\":\"/graph.json\",\"state\":\"loading\"}}\
+]}}}}"
     )
 }
 
 pub fn page(host: &str, path: &str) -> String {
     let seo = crate::seo_protocol::lead(host, path, "nest · composite · even OUT · odd IN", "Even numbers are OUT. Odd numbers are IN. GIS is HUD. nestgate is TRANS.");
-    format!("<!DOCTYPE html><html lang='en' data-face='human'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>nest · composite</title>{seo}<link rel='stylesheet' href='/static/css/senses-redox.css?v=25'></head><body class='sn-pane'><header class='sn-top'><div class='sn-brand'><strong>NEST · COMPOSITE</strong><nav class='sn-links'><a href='https://hud.primals.eco/senses'>HUD GIS</a><a href='https://kevin.primals.eco/'>ME</a><a href='https://sporeprint.primals.eco/'>spore</a><a href='https://nestgate.io/'>TRANS</a></nav></div><span class='sn-pill'>even OUT · odd IN · clip+dedupe</span></header><main class='sn-wrap'><article class='zh-body'><h1>even OUT · odd IN</h1><p>IN / UP / THROUGH stay three mouths. prove trio: loamSpine home · rhizoCrypt path · sweetGrass credit. HUD SKIN pulls sporePrint badges into self — DISSOLVE is only <code>/</code>.</p><div id='sn-nest-homes'></div></article></main><script src='/static/js/redox/emitted/nest-unify.js?v=4'></script><script src='/static/js/redox/emitted/tube-feet.js?v=1'></script></body></html>")
+    format!("<!DOCTYPE html><html lang='en' data-face='human'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>nest · composite</title>{seo}<link rel='stylesheet' href='/static/css/senses-redox.css?v=25'></head><body class='sn-pane'><header class='sn-top'><div class='sn-brand'><strong>NEST · COMPOSITE</strong><nav class='sn-links'><a href='https://hud.primals.eco/senses'>HUD GIS</a><a href='https://kevin.primals.eco/'>ME</a><a href='https://sporeprint.primals.eco/'>spore</a><a href='https://nestgate.io/'>TRANS</a></nav></div><span class='sn-pill'>even OUT · odd IN · clip+dedupe</span></header><main class='sn-wrap'><article class='zh-body'><h1>even OUT · odd IN</h1><p>IN / UP / THROUGH stay three mouths. prove trio: loamSpine home · rhizoCrypt path · sweetGrass credit. HUD SKIN pulls sporePrint badges into self — DISSOLVE is only <code>/</code>.</p><div id='sn-nest-homes'></div><section id='sn-organ-life' data-nest01='1'><h2>organ lifecycle</h2><p class='sn-kv'>loading · live · stale · offline · unauthorized · unavailable · error — shell 200 ≠ hydrated</p><div id='sn-organ-cards'></div></section></article></main><script src='/static/js/redox/emitted/nest-unify.js?v=5'></script><script src='/static/js/redox/emitted/tube-feet.js?v=1'></script></body></html>")
 }

@@ -1,0 +1,28 @@
+{
+    "ok":  true,
+    "organ":  "commercial-capability-stamp",
+    "ts":  "2026-12-13T20:49:22.4694160Z",
+    "source":  "gaia/sovereign-local/scripts/probe-capability-surface.ps1",
+    "comfyui":  {
+                    "detail":  "Install ComfyUI app bound to N:\\comfy\\models; prove :8188",
+                    "status":  "ready"
+                },
+    "qdrant":  {
+                   "detail":  "see data/local-ai/capability-surface.json",
+                   "status":  "ready"
+               },
+    "local_ai_core":  {
+                          "status":  "ready",
+                          "ollama":  true,
+                          "atomic":  true,
+                          "fleet":  true
+                      },
+    "gpu":  {
+                "power_draw_w":  39.46,
+                "name":  "NVIDIA GeForce RTX 5090",
+                "mem_used_mib":  5801,
+                "power_limit_w":  400,
+                "util_pct":  1,
+                "mem_total_mib":  32607
+            }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "wave-o-coding-set",
+  "created": "2026-12-14",
+  "rule": "Teacher output is not ground truth. A row is validated only when a test or compiler the agent did not edit accepted it. Failed trajectories stay failed. Held-out tasks are declared before any Wave O model call.",
+  "excluded": ["credentials", "client data", "public FASTQ downloads"],
+  "examples": [
+    {
+      "id": "n-discover",
+      "split": "validated-assisted-none",
+      "task": "PATH discovery must see name.exe, name.cmd, and name.ps1",
+      "repo": "N:\\wave-n-work\\agents-inventory",
+      "model": "basalt/qwen4",
+      "runtime": "opencode",
+      "seat": "northgate",
+      "human_interventions": 0,
+      "result": "cargo test passed",
+      "seconds": 11.9,
+      "note": "Accepted patch. Not a teacher label."
+    },
+    {
+      "id": "n-shannon",
+      "split": "assisted",
+      "task": "shannon([1,1,1,1]) must match math.log(4)",
+      "repo": "/tmp/wave-n-bg/shannon.py",
+      "model": "qwen3-ctx4k",
+      "runtime": "ollama",
+      "seat": "biomegate",
+      "human_interventions": 1,
+      "first_result": "unittest failed; value was 4*ln(4)",
+      "final_result": "unittest passed after one written diagnosis",
+      "note": "Assisted coding. Not autonomous. Not a training target."
+    },
+    {
+      "id": "n3-overlap-qwen3",
+      "split": "failed",
+      "task": "overlap(160,220)==100, overlap(100,300)==0, overlap(150,150)==150",
+      "model": "qwen3-ctx4k",
+      "runtime": "ollama",
+      "seat": "biomegate",
+      "human_interventions": 0,
+      "attempts": 3,
+      "elapsed_s": 6.47,
+      "eval_tokens": 124,
+      "last_source": "max(0, read_len + insert_len - 100)",
+      "result": "unittest failed"
+    },
+    {
+      "id": "n3-overlap-coder",
+      "split": "failed",
+      "task": "overlap(160,220)==100, overlap(100,300)==0, overlap(150,150)==150",
+      "model": "qwen2.5-coder:1.5b",
+      "runtime": "ollama",
+      "seat": "biomegate",
+      "human_interventions": 0,
+      "attempts": 3,
+      "elapsed_s": 2.915,
+      "eval_tokens": 84,
+      "last_source": "return read_len - insert_len",
+      "result": "unittest failed"
+    },
+    {
+      "id": "o-classify",
+      "split": "validated",
+      "task": "classify_failure labels assertion, syntax, import, ok, unknown",
+      "repo": "N:\\wave-o-work\\failclass",
+      "model": "qwen3-ctx4k",
+      "runtime": "ollama",
+      "seat": "biomegate",
+      "human_interventions": 0,
+      "attempts": 1,
+      "elapsed_s": 4.937,
+      "result": "6 tests OK"
+    },
+    {
+      "id": "o-score",
+      "split": "failed",
+      "task": "score(seq) must pass test_score.py. Test body withheld until the failure text.",
+      "model": "qwen3-ctx4k",
+      "runtime": "ollama",
+      "seat": "biomegate",
+      "human_interventions": 0,
+      "attempts": 3,
+      "elapsed_s": 10.637,
+      "note": "Attempt 3 changed else: score += 1 to score += 0 after unittest output. Still failing. Not a passing correction.",
+      "result": "unittest failed"
+    }
+  ],
+  "heldout": [
+    {
+      "id": "revcomp",
+      "status": "scored",
+      "base": {"ok": true, "attempts": 1, "elapsed_s": 4.886, "eval_count": 55, "human_interventions": 0},
+      "specialist": {"ok": true, "attempts": 1, "elapsed_s": 4.798, "eval_count": 55, "human_interventions": 0},
+      "module": "revcomp.py",
+      "function": "reverse_complement",
+      "stub": "return seq[::-1]",
+      "tests": ["reverse_complement('ACGT')=='ACGT'", "reverse_complement('A')=='T'", "reverse_complement('')==''"],
+      "used_for_training": false
+    },
+    {
+      "id": "hamming",
+      "status": "sealed",
+      "module": "hamming.py",
+      "function": "hamming",
+      "tests": ["hamming('ACGT','ACGA')==1", "hamming('AA','AA')==0", "hamming('A','AC')==-1"],
+      "used_for_training": false,
+      "note": "Declared and not sent to a model this wave."
+    }
+  ],
+  "training": {
+    "adapter": null,
+    "reason": "Validated autonomous corrections: 0. Assisted validated patches are not used as QLoRA targets. Failed trajectories are not ground truth."
+  }
+}

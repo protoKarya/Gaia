@@ -38,6 +38,8 @@ const NODES: &[Node] = &[
     Node { id: "play", href: "https://nestgate.io/play", mouth: "THROUGH", kind: "organ", label: "PLAY · Numinous rooms" },
     Node { id: "dissolve", href: "https://hud.primals.eco/", mouth: "IN", kind: "skin", label: "DISSOLVE · HUD root" },
     Node { id: "senses", href: "https://hud.primals.eco/senses", mouth: "IN", kind: "skin", label: "HUD senses · GIS" },
+    Node { id: "flybrain", href: "https://hud.primals.eco/flybrain", mouth: "IN", kind: "skin", label: "flyBrain · NPU" },
+    Node { id: "bingo", href: "https://hud.primals.eco/bingo", mouth: "IN", kind: "skin", label: "bingoCube · gaze" },
     Node { id: "webb", href: "https://hud.primals.eco/webb", mouth: "IN", kind: "walker", label: "esotericWebb · self walker" },
     Node { id: "water", href: "https://water.primals.eco/", mouth: "IN", kind: "door", label: "water · Old Faithful" },
     Node { id: "hire", href: "https://kevin.primals.eco/hire", mouth: "IN", kind: "door", label: "hire CV" },
@@ -65,6 +67,23 @@ const NODES: &[Node] = &[
     Node { id: "api-rooms", href: "https://nestgate.io/api/rooms", mouth: "THROUGH", kind: "agent", label: "agent · /api/rooms" },
     Node { id: "api-self", href: "https://nestgate.io/api/self-walk", mouth: "THROUGH", kind: "agent", label: "agent · /api/self-walk" },
     Node { id: "llms", href: "https://primals.eco/llms.txt", mouth: "IN", kind: "agent", label: "llms.txt · agent map" },
+    // Taxus Site Tree · FULL WIDTH (5 organs) × HEIGHT (hub→organ→page) · bag invert ≤3°
+    Node { id: "site", href: "https://hud.primals.eco/static/site/", mouth: "IN", kind: "site-hub", label: "Site Tree hub · Taxus" },
+    Node { id: "site-land", href: "https://hud.primals.eco/static/site/land/", mouth: "IN", kind: "site", label: "Site · LAND" },
+    Node { id: "site-land-primals", href: "https://hud.primals.eco/static/site/land/primals/", mouth: "IN", kind: "site", label: "Site · LAND primals" },
+    Node { id: "site-head", href: "https://hud.primals.eco/static/site/head/", mouth: "IN", kind: "site", label: "Site · HEAD" },
+    Node { id: "site-dissolve", href: "https://hud.primals.eco/static/site/head/dissolve/", mouth: "IN", kind: "site", label: "Site · DISSOLVE" },
+    Node { id: "site-senses", href: "https://hud.primals.eco/static/site/head/senses/", mouth: "IN", kind: "site", label: "Site · senses" },
+    Node { id: "site-flybrain", href: "https://hud.primals.eco/static/site/head/flybrain/", mouth: "IN", kind: "site", label: "Site · flyBrain" },
+    Node { id: "site-bingo", href: "https://hud.primals.eco/static/site/head/bingo/", mouth: "IN", kind: "site", label: "Site · bingoCube" },
+    Node { id: "site-self-fp", href: "https://hud.primals.eco/static/site/head/self-fp/", mouth: "IN", kind: "site", label: "Site · SELF FootPrint" },
+    Node { id: "site-bag", href: "https://hud.primals.eco/static/site/head/bag/", mouth: "IN", kind: "site", label: "Site · bag ≤3°" },
+    Node { id: "site-body", href: "https://hud.primals.eco/static/site/body/", mouth: "THROUGH", kind: "site", label: "Site · BODY" },
+    Node { id: "site-nestgate", href: "https://hud.primals.eco/static/site/body/nestgate/", mouth: "THROUGH", kind: "site", label: "Site · nestgate" },
+    Node { id: "site-play", href: "https://hud.primals.eco/static/site/body/play/", mouth: "THROUGH", kind: "site", label: "Site · PLAY" },
+    Node { id: "site-crown", href: "https://hud.primals.eco/static/site/crown/", mouth: "UP", kind: "site", label: "Site · CROWN" },
+    Node { id: "site-other", href: "https://hud.primals.eco/static/site/other/", mouth: "THROUGH", kind: "site", label: "Site · OTHER" },
+    Node { id: "site-earth", href: "https://hud.primals.eco/static/site/other/earth-footprint/", mouth: "THROUGH", kind: "site", label: "Site · Earth FootPrint" },
 ];
 
 /// Semantic edges (surface). Bag invert + NULL CENTER spokes added in `all_edges`.
@@ -72,7 +91,8 @@ const SEMANTIC: &[(&str, &str)] = &[
     ("land", "water"), ("land", "kevin"), ("land", "spore"), ("land", "detroit"), ("land", "through"), ("land", "up"),
     ("land", "webb"), ("kevin", "hire"), ("spore", "hypothesis"), ("spore", "cogen"), ("spore", "thesis"),
     ("spore", "philosophy"), ("spore", "upper"), ("spore", "science"), ("detroit", "tuebor"), ("through", "play"), ("through", "up"),
-    ("dissolve", "land"), ("dissolve", "senses"), ("senses", "paintings"), ("senses", "fold"), ("senses", "play"),
+    ("dissolve", "land"), ("dissolve", "senses"), ("dissolve", "flybrain"), ("dissolve", "bingo"),
+    ("senses", "paintings"), ("senses", "fold"), ("senses", "play"), ("flybrain", "senses"), ("bingo", "senses"),
     ("gaia", "fold"), ("through", "foot"), ("senses", "foot"), ("play", "foot"), ("upper", "senses"),
     ("through", "head"), ("senses", "head"), ("webb", "api-self"), ("webb", "api-rooms"), ("webb", "llms"), ("nest", "land"),
     ("hypothesis", "senses"), ("fold", "bag"), ("webb", "bag"), ("nest", "bag"), ("head", "bag"), ("foot", "bag"),
@@ -82,6 +102,17 @@ const SEMANTIC: &[(&str, &str)] = &[
     ("kevin", "tideglass"), ("kevin", "gps"), ("kevin", "experiments"), ("kevin", "webb"), ("kevin", "senses"),
     ("kevin", "foot"), ("kevin", "play"), ("kevin", "gaia"), ("cogen", "cogen-lossy"), ("cogen", "cogen-null"),
     ("cogen", "cogen-epitope"), ("tideglass", "gps"), ("gps", "experiments"), ("gps", "science"), ("gps", "cogen"),
+    // Site Tree surface spine · hub → organs → pages (bag invert still guarantees ≤2°)
+    ("site", "dissolve"), ("site", "webb"), ("site", "land"), ("site", "through"), ("site", "upper"), ("site", "foot"),
+    ("site", "site-land"), ("site", "site-head"), ("site", "site-body"), ("site", "site-crown"), ("site", "site-other"),
+    ("site-land", "site-land-primals"), ("site-land-primals", "land"),
+    ("site-head", "site-dissolve"), ("site-head", "site-senses"), ("site-head", "site-flybrain"),
+    ("site-head", "site-bingo"), ("site-head", "site-self-fp"), ("site-head", "site-bag"),
+    ("site-dissolve", "dissolve"), ("site-senses", "senses"), ("site-flybrain", "flybrain"),
+    ("site-bingo", "bingo"), ("site-self-fp", "senses"), ("site-bag", "webb"), ("site-bag", "bag"),
+    ("site-body", "site-nestgate"), ("site-body", "site-play"),
+    ("site-nestgate", "through"), ("site-play", "play"),
+    ("site-crown", "upper"), ("site-other", "site-earth"), ("site-earth", "foot"),
 ];
 
 fn all_edges() -> Vec<(&'static str, &'static str)> {

@@ -1,7 +1,6 @@
-/* MEITOU protein · emitted from RNA petals/bingocube-live.ts · do not hand-edit */
+/* MEITOU protein · emitted from RNA petals/bingocube-live.ts · gaia-gaze v2 */
 "use strict";
 (() => {
-  // shim:amalgam-shim
   function register(id, api2) {
     const w = window;
     if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
@@ -13,7 +12,6 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // src/petals/bingocube-live.ts
   var st = {
     seed: new URLSearchParams(location.search).get("seed") || "msu",
     x: parseFloat(new URLSearchParams(location.search).get("x") || "0.50") || 0.5,
@@ -23,7 +21,7 @@
     return `/api/bingocube/veil/${encodeURIComponent(st.seed)}/${st.x.toFixed(3)}/${st.mode}`;
   }
   function paintCube(cells) {
-    const grid = document.getElementById("bc-cube-grid") || document.getElementById("anc-cube-grid");
+    const grid = document.getElementById("bc-cube-grid") || document.getElementById("anc-cube-grid") || document.getElementById("fb-facets");
     if (!grid) return;
     const map = {};
     (cells || []).forEach((c) => {
@@ -33,10 +31,42 @@
     for (let r = 0; r < 5; r++) {
       for (let c = 0; c < 5; c++) {
         const hit = map[`${r},${c}`];
-        html += `<div class="bc-cell" style="background:${hit?.glow || "#12141a"}"></div>`;
+        html += `<div class="bc-cell fb-cell" style="background:${hit?.glow || "#12141a"}"></div>`;
       }
     }
     grid.innerHTML = html;
+  }
+  function emitGaze(d) {
+    const m = d.modalities || {};
+    const loc = d.locate || {};
+    const ax = Math.max(0, Math.min(1, (Number(m.attention?.pct) || st.x * 100) / 100));
+    const ay = Math.max(0, Math.min(1, (Number(m.curiosity?.cells) || 0) / 25));
+    const gaze = {
+      ax,
+      ay,
+      depth: st.x,
+      seed: st.seed,
+      x: st.x,
+      lat: loc.lat,
+      lon: loc.lon,
+      note: loc.note,
+      cells: d.cells,
+      at: new Date().toISOString(),
+      law: "Attention×Curiosity×Interaction = saccade · Gaia flyBrain steers HUD eyeball"
+    };
+    try {
+      sessionStorage.setItem("gaiaGaze", JSON.stringify(gaze));
+    } catch {
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("gaia-gaze", { detail: gaze }));
+    } catch {
+    }
+    try {
+      window.GaiaAmalgam?.emit?.("gaia-gaze", gaze);
+    } catch {
+    }
+    return gaze;
   }
   async function refresh() {
     try {
@@ -66,13 +96,14 @@
         );
       } catch {
       }
+      emitGaze(d);
       return d;
     } catch {
       return null;
     }
   }
   function boot() {
-    if (!document.getElementById("bc-live") && !document.getElementById("anc-cube-grid")) return;
+    if (!document.getElementById("bc-live") && !document.getElementById("anc-cube-grid") && !document.getElementById("fb-live")) return;
     document.addEventListener("click", (ev) => {
       const t = ev.target;
       const bx = t?.closest?.("[data-bc-x]");
@@ -89,7 +120,7 @@
     void refresh();
     setInterval(() => void refresh(), 12e3);
   }
-  var api = { mount: boot, boot, refresh, state: st, v: 1, legacyGlobal: "GaiaBingoLive" };
+  var api = { mount: boot, boot, refresh, emitGaze, state: st, v: 2, legacyGlobal: "GaiaBingoLive" };
   register("bingocube-live", api);
   window.GaiaBingoLive = api;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

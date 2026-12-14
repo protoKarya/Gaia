@@ -1,0 +1,30 @@
+{
+  "engine": "ollama",
+  "name": "tool",
+  "wall_ms": 249.0,
+  "gpu_before": "24807 MiB, 64 %, 73.36 W, 34.59",
+  "gpu_after": "24807 MiB, 62 %, 131.09 W, 34.88",
+  "content": "",
+  "tool_calls": [
+    {
+      "id": "call_xkti2b1v",
+      "function": {
+        "index": 0,
+        "name": "get_weather",
+        "arguments": {
+          "city": "Detroit",
+          "unit": "celsius"
+        }
+      }
+    }
+  ],
+  "thinking": null,
+  "eval_count": 39,
+  "prompt_eval_count": 303,
+  "eval_duration_ns": 123907000,
+  "prompt_eval_duration_ns": 80695000,
+  "load_duration_ns": 3067100,
+  "done_reason": "stop",
+  "gen_tok_s": 314.75,
+  "pp_tok_s": 3754.88
+}

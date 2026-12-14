@@ -1,0 +1,16 @@
+2026-12-12 17:29:18.204  INFO  build windows-2026.12.11 (CUDA 13.4.92)
+2026-12-12 17:29:18.204  INFO  starting engine
+2026-12-12 17:29:20.371  INFO  engine | --spec auto: mtp (the fastest measured of the drafters the artifact bundles)
+2026-12-12 17:29:21.664  INFO  loading weights | 20.4 GiB
+2026-12-12 17:29:25.087  INFO  weights ready | 20.4 GiB | 3.4s | 5.97 GiB/s
+2026-12-12 17:29:29.946  INFO  engine ready | qwen3.6-35b-a3b | total 11.7s | GPU weights 20.4 GiB
+2026-12-12 17:29:29.946  INFO  fast paths | on (6) | a request's output can depend on the requests running beside it
+2026-12-12 17:29:29.946  INFO  capacity | 678,976 tokens of context across all requests (int8 KV)
+2026-12-12 17:29:29.946  INFO  prefix cache | on | 68.2 GiB in RAM, up to 73.2 GiB as RAM frees
+2026-12-12 17:29:30.047  INFO  listening on http://127.0.0.1:18081 | model qwen3.6 | auth disabled
+2026-12-12 17:29:31.123  INFO  engine | RAM after the start: 0.9 GiB available, under --ram-free-mib 4.0 GiB: the automatic prefix cache gave back 3.12 GiB
+2026-12-12 17:29:35.060  INFO  throughput | 5.0s | running 0 | host 0.0% (116 us) | gpu 412/405 MHz 37 W 33 C avg 39 W limited bit10
+2026-12-12 17:29:48.948  INFO  req#1 started | openai-chat stream | 8 messages | max output 8,192 | thinking template default, budget 5,359
+2026-12-12 17:29:50.059  INFO  throughput | 5.0s | prefill 209.6 tok/s (1,048 tok) | decode 117.2 tok/s (586 tok) | running 1 (decode-ready 1) | batch 1.00 | host 1.4% (67.9 ms) | gpu 2242/14001 MHz 308 W 43 C avg 103 W limited sw-power-cap power-capped 16.0%
+2026-12-12 17:29:52.179  INFO  req#1 done | openai-chat | stop token | prompt 1,048 | output 2,056 | cache 0 (0.0%) | TTFT 197 ms | total 3.2s | prefill 5.38k tok/s | decode 677.3 tok/s | mtp accepted 1,579/2,013 (78.4%) | thinking 1,778/5,359
+2026-12-12 17:29:55.059  INFO  throughput | 5.0s | prefill 207.0 tok/s (1,035 tok) | decode 293.8 tok/s (1,469 tok) | running 0 | batch 1.00 | host 1.4% (68.3 ms) | gpu 1185/7001 MHz 47 W 35 C avg 212 W limited bit10 power-capped 12.9%

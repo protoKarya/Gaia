@@ -13,11 +13,11 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
+  // node_modules/@protokarya/rustscript/src/option.ts
   var NONE = Object.freeze({ some: false });
 
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/chipmunk-commands.ts
   function factory(ctx) {
@@ -2655,6 +2655,15 @@ you cannot push without pulling. irreducible.
         }
         if (cmd === "elements" || cmd === "periodic" || cmd === "spiral" || cmd === "electron" || cmd === "proton" || cmd === "mendeleev" || cmd === "shells") {
           addEntry("system", "periodic spiral");
+          if (cmd === "mendeleev" || cmd === "periodic" || cmd === "elements") {
+            try {
+              if (window.GaiaMendeleevKeyboard && typeof window.GaiaMendeleevKeyboard.open === "function") {
+                window.GaiaMendeleevKeyboard.open();
+                addEntry("chipmunk", '<span style="color:#d4af37">\u269B</span> Keyboard of Mendeleev open \xB7 Table on the pad \xB7 /mendeleev full page');
+              }
+            } catch (_) {
+            }
+          }
           if (window._periodicSpiral) {
             window._periodicSpiral.activate(addEntry, function(journey) {
               if (journey.completed) {

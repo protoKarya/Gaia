@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "organ": "wave-i-scientific-deliverable",
+  "rehearsal": "A_literature_review",
+  "citations": [
+    {
+      "path": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+      "chunk": 0,
+      "score": 0.71119136
+    },
+    {
+      "path": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+      "chunk": 1,
+      "score": 0.6029128
+    },
+    {
+      "path": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+      "chunk": 2,
+      "score": 0.5964341
+    },
+    {
+      "path": "gaia/sovereign-local/LAW.md",
+      "chunk": 2,
+      "score": 0.59477246
+    }
+  ],
+  "summary": "[wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md#0]  \n**Law file:** `.cursor/rules/commercial-as-evolution.mdc`  \n**Companion:** `HANDOFF_COMMERCIAL_WORKLOAD_PIVOT_2026-12-13.md` (acquisition / ops)\n\n## Selection pressure\n\nCommercial participation is how ecoPrimals gets **external fitness tests**.\n\n```text\npaid workload\n    \u2192 exercises mesh end-to-end\n    \u2192 surfaces gaps / bottlenecks / UX / validation misses\n    \u2192 generalize into primal / Spring / capability ads\n    \u2192 HUD/petalTongue\n[wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md#1] cosystem |\n|---|---|\n| Opportunity import + human auth CLI | toadStool discovery of seats/cost; bearDog auth semantics |\n| Marketplace go/no-go matrix | Governance notes \u2192 loamSpine/commitments when durable |\n| Service package hypotheses | Reproducible Springs + stand-up scripts already sold |\n| Economics ledger stub | toadStool performance/cost surface; human rate as ops input |\n| Client-isolated folders",
+  "cross_gate_validation": {
+    "gates": [
+      "biomeGate",
+      "eastGate",
+      "polaris"
+    ],
+    "elapsed_s": 39.44
+  },
+  "packaged_at": "2026-12-13T20:44:08Z",
+  "grade": "portfolio_ready",
+  "not_customer_acceptance": true,
+  "not_revenue": true
+}

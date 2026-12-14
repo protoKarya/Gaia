@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "organ": "wave-j-neural-eval",
+  "results": {
+    "qwen3:8b": {
+      "passed": 3,
+      "total": 3,
+      "score": 1.0,
+      "probes": [
+        {
+          "probe": "math",
+          "pass": true,
+          "ok": true,
+          "response": "323",
+          "elapsed_s": 0.13
+        },
+        {
+          "probe": "structured",
+          "pass": true,
+          "ok": true,
+          "response": "{\"ok\":true,\"spring\":\"wetSpring\"}",
+          "elapsed_s": 0.12
+        },
+        {
+          "probe": "scientific_reason",
+          "pass": true,
+          "ok": true,
+          "response": "YES, higher Shannon diversity indicates a more even distribution of species abundances.",
+          "elapsed_s": 0.1
+        }
+      ]
+    },
+    "hermes4:14b": {
+      "passed": 0,
+      "total": 3,
+      "score": 0.0,
+      "probes": [
+        {
+          "probe": "math",
+          "pass": false,
+          "ok": true,
+          "response": "Okay, so I need to compute 17 multiplied by 19. Hmm, let's see. I remember that multiplying numbers can sometimes be easier if you break them down into parts that are simpler to handle. Let me think about how to approach this.\n\nFirst, maybe",
+          "elapsed_s": 2.42
+        },
+        {
+          "probe": "structured",
+          "pass": false,
+          "ok": true,
+          "response": "Okay, the user wants me to reply with only valid JSON. The example given is {\"ok\":true,\"spring\":\"wetSpring\"}. So I need to make sure my response is exactly in that format.\n\nFirst, I should check if there's any additional content required. T",
+          "elapsed_s": 0.52
+        },
+        {
+          "probe": "scientific_reason",
+          "pass": false,
+          "ok": true,
+          "response": "Okay, so I need to figure out if higher Shannon diversity means more even communities. Let me start by recalling what Shannon diversity is. From what I remember, the Shannon index is a measure that considers both the number of species (rich",
+          "elapsed_s": 0.64
+        }
+      ]
+    }
+  },
+  "catalog": "N:\\Gaia\\data\\local-ai\\model-capability-catalog.json"
+}

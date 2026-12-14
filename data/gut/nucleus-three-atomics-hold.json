@@ -1,0 +1,77 @@
+{
+    "ok":  true,
+    "organ":  "nucleus-three-atomics-hold",
+    "stamp":  "2026-12-12T23:03:25.6517673Z",
+    "getting_started":  "https://protokarya.github.io/sporePrint/getting-started/",
+    "law":  "NUCLEUS = Tower + Nest + Node atomics · biomeOS orchestrates · Basalt = GPU tongue on 5090 PCIe",
+    "polaris":  {
+                    "node_atomic":  {
+                                        "toadstool":  7792,
+                                        "barracuda":  7793,
+                                        "coralreef":  7794,
+                                        "listening":  true
+                                    },
+                    "plasmidBin":  "plasmidBin/primals OK",
+                    "sources":  "gardens/projectNUCLEUS + primals/* OK",
+                    "mouths_down":  [
+                                        "ATOMIC:7780",
+                                        "fleet:11435",
+                                        "ollama:11434"
+                                    ],
+                    "nest_bins_synced":  [
+                                             "nestgate",
+                                             "loamspine",
+                                             "sweetgrass",
+                                             "rhizocrypt",
+                                             "bingocube",
+                                             "swarmvine",
+                                             "sourdough"
+                                         ],
+                    "basalt":  {
+                                   "loaded":  true,
+                                   "lease":  "basalt",
+                                   "vram_mib":  25364,
+                                   "model":  "qwen3.6",
+                                   "tip":  "http://127.0.0.1:18080/v1"
+                               },
+                    "depot":  "depot/ecoprimal-nucleus/windows-x86_64 OK"
+                },
+    "willis_syd":  {
+                       "garden":  "/opt/Gaia/gardens/projectNUCLEUS synced",
+                       "tower_bin":  "/home/gaia/tower/bin full pack OK",
+                       "note":  "source trees under /opt/Gaia/primals mostly sparse — runtime = tower/bin + depot",
+                       "systemd_active":  [
+                                              "Tower: beardog songbird skunkbat",
+                                              "Nest: nestgate loamspine sweetgrass rhizocrypt",
+                                              "Node: toadstool barracuda coralreef petaltongue squirrel",
+                                              "orch: biomeos"
+                                          ],
+                       "depot":  "/opt/Gaia/depot/ecoprimal-nucleus/linux-x86_64 OK"
+                   },
+    "atomics":  {
+                    "Nest":  [
+                                 "nestGate",
+                                 "loamSpine",
+                                 "sweetGrass",
+                                 "rhizoCrypt"
+                             ],
+                    "Tower":  [
+                                  "bearDog",
+                                  "songBird",
+                                  "skunkBat"
+                              ],
+                    "Node":  [
+                                 "toadStool",
+                                 "barraCuda",
+                                 "coralReef",
+                                 "petalTongue",
+                                 "squirrel"
+                             ]
+                },
+    "pcie_wire":  {
+                      "lease":  "data/gut/gpu-lease.json",
+                      "discovery":  "runtime/xdg/ecoPrimals/basalt-polaris.json",
+                      "tip":  "runtime/gaia-node-atomic-tip.txt",
+                      "adapter":  "gaia/sovereign-local/adapters/openai-to-fleet.md"
+                  }
+}

@@ -1,0 +1,25 @@
+{
+  "organ": "hud-object-relative-size",
+  "ts": "2026-12-11T17:30:00Z",
+  "law": "EVERY HUD object sizes against OTHER objects · --rail is the reference membrane cell",
+  "ladder": {
+    "atom": "0.72×u · chip · trail · horizon label",
+    "chrome": "0.88×u · rail / bottom / left pills = REFERENCE",
+    "control": "0.92×u · grx-vbtn · fold pills",
+    "kv": "0.82×u · meta · lede",
+    "label": "0.95×u · section eyebrow · π BODY chrome",
+    "brand": "1.05×u · top brand",
+    "title": "1.55×u · Klein face h1 · ~1.65× chrome",
+    "hero": "1.85×u · rare"
+  },
+  "fold": {
+    "upper": "42% face",
+    "lower": "58% π BODY GIS",
+    "bingo_fr": "0.22",
+    "gis_fr": "0.78"
+  },
+  "attr": "data-hud-size · data-hud-size-rel (membrane scan)",
+  "css": "static/css/senses-redox.css?v=50",
+  "petals": ["klein-fold-hud", "object-membrane"],
+  "ok": true
+}

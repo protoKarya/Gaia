@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>bingoCube - Gaia Mesh Site Tree</title>
+        <base href="https://hud.primals.eco/static/site/">
+        <link rel="icon" type="image/png" href="static/favicon.png">
+        <link rel="stylesheet" href="css/main.css">
+        
+    <meta name="description" content="Attention × Curiosity × Interaction · mesh locator">
+    <meta property="og:title" content="bingoCube">
+    <meta property="og:description" content="Attention × Curiosity × Interaction · mesh locator">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hud.primals.eco/static/site/head/bingo/">
+    
+
+    </head>
+<body>
+    <header>
+        <h1>Gaia Mesh Site Tree</h1>
+        <nav>
+            <a href="./">Home</a>
+            <a href="land/">LAND</a>
+            <a href="head/">HEAD</a>
+            <a href="body/">BODY</a>
+            <a href="crown/">CROWN</a>
+            <a href="other/">OTHER</a>
+            <a href="https://hud.primals.eco/">dissolve LIVE</a>
+        </nav>
+    </header>
+    <main>
+        
+<article>
+    
+    <h1>bingoCube</h1>
+    
+    
+    <p class="description">Attention × Curiosity × Interaction · mesh locator</p>
+    
+    <h1 id="bingocube">bingoCube</h1>
+<p>Live: <a href="https://hud.primals.eco/bingo">https://hud.primals.eco/bingo</a></p>
+<p>Atomic gaze · sits in dissolve π BODY lower fold.</p>
+<p><a href="../head/">← HEAD</a></p>
+
+</article>
+
+    </main>
+    <footer>
+        <p>&copy; 2026 Gaia Mesh Site Tree · SELF FootPrint ≠ Earth</p>
+    </footer>
+    <script type="module" src="static/ts/main.js"></script>
+    <script type="module">
+        import init, * as bindings from './wasm/client.js';
+        const wasm = await init({ module_or_path: './wasm/client_bg.wasm' });
+        window.wasmBindings = bindings;
+        bindings.hydrate_islands();
+    </script>
+</body>
+</html>

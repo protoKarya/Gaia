@@ -1,0 +1,545 @@
+{
+  "ok": true,
+  "organ": "model-capability-catalog",
+  "wave": "I",
+  "ts": "2026-12-13T21:16:44Z",
+  "law": "open models only \u00b7 no gaia-tissue-* for production \u00b7 no silent cloud",
+  "continuity": "Gaia identity persists independent of model tag; tags are interchangeable tissue",
+  "production_pin": {
+    "tag": "qwen3:8b",
+    "wave_j_short_probes": "3/3",
+    "params": {
+      "think": false,
+      "num_predict_min": 8
+    },
+    "law": "advertise only what passed \u00b7 do not paper over with higher num_predict"
+  },
+  "demoted": {
+    "hermes4:14b": {
+      "reason": "wave_j_short_probes_0_of_3",
+      "status": "demoted_do_not_advertise_primary",
+      "reentry": "re-run probe with fixed params; only then re-advertise"
+    }
+  },
+  "seats": {
+    "polaris": {
+      "count": 26,
+      "sample": [
+        "codestral:22b",
+        "deepseek-coder-v2:16b",
+        "eriktonon/moonlight-dusk-uncensored:26b-a4b",
+        "flint:40b",
+        "gemma3:12b",
+        "glm-ocr:latest",
+        "hermes4:14b",
+        "hf.co/ArliAI/Mistral-Nemo-12B-ArliAI-RPMax-v1.1-GGUF:Q4_K_M",
+        "hf.co/bartowski/NousResearch_Hermes-4-14B-GGUF:Q4_K_M",
+        "kitchen-tinyllama:q4km",
+        "llama3.2:3b",
+        "minicpm-v:latest",
+        "moonlight-dusk:26b-a4b",
+        "mxbai-embed-large:latest",
+        "nomic-embed-text:latest",
+        "phi4:latest",
+        "qwen2.5-coder:14b",
+        "qwen2.5-coder:32b",
+        "qwen3-vl:4b",
+        "qwen3-vl:8b"
+      ],
+      "url": "http://127.0.0.1:11434"
+    },
+    "eastGate": {
+      "count": 39,
+      "sample": [
+        "codestral:22b",
+        "deepseek-coder-v2-16b:latest",
+        "deepseek-coder-v2:16b",
+        "gaia-self:2026-12-08",
+        "gaia-tissue-code:latest",
+        "gaia-tissue-cortex:latest",
+        "gaia-tissue-dream:latest",
+        "gaia-tissue-fast:latest",
+        "gaia-tissue-forge:latest",
+        "gaia-tissue-general:latest",
+        "gaia-tissue-gut:latest",
+        "gaia-tissue-heart:latest",
+        "gaia-tissue-math:latest",
+        "gaia-tissue-npu:latest",
+        "gaia-tissue-oracle:latest",
+        "gaia-tissue-reason:latest",
+        "gaia-tissue-sentinel:latest",
+        "gaia-tissue-spatial:latest",
+        "gaia-tissue-triage:latest",
+        "gaia:latest"
+      ],
+      "url": "http://192.168.4.248:11436"
+    },
+    "biomeGate": {
+      "count": 17,
+      "sample": [
+        "deepseek-coder-v2:16b",
+        "gaia-self:2026-12-08",
+        "gaia-tissue-code:2026-12-05",
+        "gaia-tissue-code:2026-12-07",
+        "gaia-tissue-cortex:2026-12-07",
+        "gaia-tissue-forge:2026-12-07",
+        "gaia-tissue-heart:2026-12-05",
+        "gaia-tissue-reason:2026-12-07",
+        "gaia:latest",
+        "mxbai-embed-large:latest",
+        "nomic-embed-text:latest",
+        "phi3:latest",
+        "qwen2.5-coder:1.5b",
+        "qwen2.5-coder:14b",
+        "qwen2.5-coder:7b",
+        "qwen2.5:7b-instruct",
+        "qwen3:8b"
+      ],
+      "url": "http://192.168.4.114:11434"
+    }
+  },
+  "roles": {
+    "general_conversation": {
+      "candidates": [
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "gemma3:12b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3:8b",
+        "seats": [
+          "polaris",
+          "biomeGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "scientific_reasoning": {
+      "candidates": [
+        {
+          "tag": "qwen3.8:27b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen3:14b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3.8:27b",
+        "seats": [
+          "polaris",
+          "eastGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "mathematical_reasoning": {
+      "candidates": [
+        {
+          "tag": "qwen3.8:27b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3.8:27b",
+        "seats": [
+          "polaris",
+          "eastGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "rust_development": {
+      "candidates": [
+        {
+          "tag": "qwen3.6:35b-a3b",
+          "seats": [
+            "polaris"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen4:35b-a3b",
+          "seats": [
+            "polaris"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen2.5-coder:32b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen2.5-coder:14b",
+          "seats": [
+            "polaris",
+            "eastGate",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3.6:35b-a3b",
+        "seats": [
+          "polaris"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "python_development": {
+      "candidates": [
+        {
+          "tag": "qwen3.6:35b-a3b",
+          "seats": [
+            "polaris"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen2.5-coder:14b",
+          "seats": [
+            "polaris",
+            "eastGate",
+            "biomeGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "deepseek-coder-v2:16b",
+          "seats": [
+            "polaris",
+            "eastGate",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3.6:35b-a3b",
+        "seats": [
+          "polaris"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "tool_calling": {
+      "candidates": [
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3:8b",
+        "seats": [
+          "polaris",
+          "biomeGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "structured_extraction": {
+      "candidates": [
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3:8b",
+        "seats": [
+          "polaris",
+          "biomeGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "long_document_analysis": {
+      "candidates": [
+        {
+          "tag": "qwen3.8:27b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen3:14b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3.8:27b",
+        "seats": [
+          "polaris",
+          "eastGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "embeddings": {
+      "candidates": [
+        {
+          "tag": "nomic-embed-text",
+          "seats": [
+            "polaris",
+            "eastGate",
+            "biomeGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "nomic-embed-text:latest",
+          "seats": [
+            "polaris",
+            "eastGate",
+            "biomeGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "mxbai-embed-large",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "nomic-embed-text",
+        "seats": [
+          "polaris",
+          "eastGate",
+          "biomeGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "vision": {
+      "candidates": [
+        {
+          "tag": "qwen3-vl:8b",
+          "seats": [
+            "polaris"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen3-vl:4b",
+          "seats": [
+            "polaris"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3-vl:8b",
+        "seats": [
+          "polaris"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "creative_generation": {
+      "candidates": [
+        {
+          "tag": "moonlight-dusk:26b-a4b",
+          "seats": [
+            "polaris"
+          ],
+          "available": true
+        },
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "moonlight-dusk:26b-a4b",
+        "seats": [
+          "polaris"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    },
+    "lightweight_classification": {
+      "candidates": [
+        {
+          "tag": "qwen3:8b",
+          "seats": [
+            "polaris",
+            "biomeGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "llama3.2:3b",
+          "seats": [
+            "polaris",
+            "eastGate"
+          ],
+          "available": true
+        },
+        {
+          "tag": "phi3",
+          "seats": [
+            "eastGate",
+            "biomeGate"
+          ],
+          "available": true
+        }
+      ],
+      "route": {
+        "tag": "qwen3:8b",
+        "seats": [
+          "polaris",
+          "biomeGate"
+        ],
+        "available": true
+      },
+      "status": "routable"
+    }
+  },
+  "smokes": {
+    "qwen3:8b": {
+      "ok": true,
+      "response": "PONG",
+      "elapsed_s": 2.81,
+      "empty_with_thinking": false
+    }
+  },
+  "melted_aliases": {
+    "policy": "do_not_pin_production \u00b7 demote from every advertisement",
+    "still_present_on_seats": {
+      "polaris": [],
+      "eastGate": [
+        "gaia-self:2026-12-08",
+        "gaia-tissue-code:latest",
+        "gaia-tissue-cortex:latest",
+        "gaia-tissue-dream:latest",
+        "gaia-tissue-fast:latest",
+        "gaia-tissue-forge:latest",
+        "gaia-tissue-general:latest",
+        "gaia-tissue-gut:latest",
+        "gaia-tissue-heart:latest",
+        "gaia-tissue-math:latest",
+        "gaia-tissue-npu:latest",
+        "gaia-tissue-oracle:latest",
+        "gaia-tissue-reason:latest",
+        "gaia-tissue-sentinel:latest",
+        "gaia-tissue-spatial:latest",
+        "gaia-tissue-triage:latest",
+        "gaia:latest"
+      ],
+      "biomeGate": [
+        "gaia-self:2026-12-08",
+        "gaia-tissue-code:2026-12-05",
+        "gaia-tissue-code:2026-12-07",
+        "gaia-tissue-cortex:2026-12-07",
+        "gaia-tissue-forge:2026-12-07",
+        "gaia-tissue-heart:2026-12-05",
+        "gaia-tissue-reason:2026-12-07",
+        "gaia:latest"
+      ]
+    },
+    "action": "weights may remain on disk; must not appear as routable/primary",
+    "archive": "gaia/sovereign-local/configs/modelfiles/_archived_tissue_experiment_2026-12-09/"
+  },
+  "routing": {
+    "factors": [
+      "workload",
+      "quality",
+      "latency",
+      "context",
+      "vram",
+      "seat_load",
+      "cost"
+    ],
+    "cloud": "forbidden_unless_explicit_human_authorize",
+    "commercial_primary": "qwen3:8b"
+  }
+}

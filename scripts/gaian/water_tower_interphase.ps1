@@ -9,11 +9,22 @@ param(
   [switch]$Ferry        # explicit floating public relay (loca.lt)
 )
 $ErrorActionPreference = 'Continue'
-$Repo = Join-Path $env:USERPROFILE 'Desktop\Gaia'
+# Prefer nest N:\Gaia · fall back to Desktop Gaia · then script-relative
+$Repo = if (Test-Path 'N:\Gaia\scripts\gaian\water_tower_interphase.ps1') { 'N:\Gaia' }
+  elseif (Test-Path (Join-Path $env:USERPROFILE 'Desktop\Gaia\scripts\gaian\water_tower_interphase.ps1')) { Join-Path $env:USERPROFILE 'Desktop\Gaia' }
+  else { Split-Path (Split-Path $PSScriptRoot -Parent) -Parent }
 $tip = Join-Path $Repo 'runtime\gaia-openai-base.txt'
-$songbird = Join-Path $Repo 'primals\biomeOS\plasmidBin\primals\songbird'
+$songbird = $null
+foreach ($c in @(
+  (Join-Path $Repo 'primals\biomeOS\plasmidBin\primals\songbird.exe'),
+  (Join-Path $Repo 'primals\biomeOS\plasmidBin\primals\songbird'),
+  (Join-Path $env:LOCALAPPDATA 'Gaia\bin\songbird.exe'),
+  (Join-Path $Repo 'depot\ecoprimal-nucleus\windows-x86_64\songbird.exe'),
+  (Join-Path $Repo 'plasmidBin\primals\songbird.exe')
+)) { if (Test-Path $c) { $songbird = $c; break } }
 $pidFile = Join-Path $Repo 'runtime\water-tower-interphase.pid'
 $log = Join-Path $Repo 'data\gut\water-tower-interphase.log'
+Write-Host "tower repo=$Repo songbird=$songbird"
 
 function Set-TowerEnv {
   # ATOMIC mouth dissolves transport: clients only see :7780 HTTP.

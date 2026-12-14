@@ -1,0 +1,14 @@
+﻿LiTHIUM 0.2.0 · POLARIS · pin qwen3:8b
+nest N:\Gaia
+10/10 seats reachable
+LiTHIUM discover · pin qwen3:8b · live seats
+  hud              up                       http://127.0.0.1:8095/api/healthz
+  ollama           up                       http://127.0.0.1:11434/api/tags
+  fleet            up                       http://127.0.0.1:11435/api/tags
+  atomic           up                       http://127.0.0.1:7780/v1/models
+  basalt           up                       http://127.0.0.1:18080/v1/models
+  comfyui          up                       http://127.0.0.1:8188/system_stats
+  qdrant           up                       http://127.0.0.1:6333/readyz
+  biomeGate        up                       http://192.168.4.114:11434/api/tags
+  eastGate         up                       http://192.168.4.248:11436/api/tags
+  eastGate-pulse   up                       http://192.168.4.248:8443/pulse

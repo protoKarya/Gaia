@@ -52,6 +52,8 @@
     "/static/js/redox/emitted/hud-vitruvian-live.js",
     "/static/js/redox/emitted/biomegate-heart.js",
     "/static/js/redox/emitted/coding-agent-hud.js",
+    "/static/js/redox/emitted/capability-surface-hud.js",
+    "/static/js/redox/emitted/science-workspace-hud.js",
     "/static/js/redox/emitted/klein-fold-hud.js"
   ];
   const REDUCED_EXTRA = [

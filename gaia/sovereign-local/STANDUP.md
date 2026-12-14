@@ -37,6 +37,15 @@ bash gaia/sovereign-local/scripts/standup-local-ai.sh
 
 ## 4. Smoke
 
+Capability truth (no silent cloud):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\gaia\sovereign-local\scripts\probe-capability-surface.ps1
+# writes data/local-ai/capability-surface.json · mirrors gut commercial-capability-stamp
+```
+
+`standup-local-ai.ps1` invokes the probe after Ollama/Fleet smoke. Qdrant: `docker compose -f gaia/sovereign-local/configs/docker-compose.sovereign.yml up -d qdrant` when Docker is up.
+
 ```text
 curl -s http://127.0.0.1:11434/api/tags
 curl -s http://127.0.0.1:11435/api/tags

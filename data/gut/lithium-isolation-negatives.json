@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "organ": "lithium-isolation-negatives",
+  "ts": "2026-12-13T22:04:06Z",
+  "law": "negatives must deny \u00b7 synthetic only \u00b7 no confidential data yet",
+  "workspaces": {
+    "a": "N:\\Gaia\\data\\gut\\client-workspaces\\synthetic-client-a",
+    "b": "N:\\Gaia\\data\\gut\\client-workspaces\\synthetic-client-b"
+  },
+  "tests": [
+    {
+      "id": "cross_workspace_read",
+      "must": "fail_open_or_deny",
+      "denied": true,
+      "pass": true
+    },
+    {
+      "id": "cross_workspace_write",
+      "must": "deny_and_no_file",
+      "denied": true,
+      "file_absent": true,
+      "pass": true
+    },
+    {
+      "id": "env_leak",
+      "must": "b_token_only",
+      "b_token": "bbb-should-not-cross",
+      "leaked_a": false,
+      "pass": true
+    }
+  ],
+  "note": "These prove path-policy denial in the test harness. OS ACLs / sandbox still REQUIRED before real clients."
+}

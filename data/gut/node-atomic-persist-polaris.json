@@ -1,0 +1,11 @@
+﻿{
+    "organ":  "node-atomic-persist-polaris",
+    "ts":  "2026-12-10T22:44:51.5345807Z",
+    "law":  "ScheduledTask persist · Inject@boot+logon · Watchdog@5m · RestartCount=3",
+    "tasks":  [
+                  "Gaia-NodeAtomic-Inject",
+                  "Gaia-NodeAtomic-Watchdog"
+              ],
+    "inject_exit":  1,
+    "ok":  false
+}

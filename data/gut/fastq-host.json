@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "organ": "fastq-host",
+  "ts": "2026-12-14T16:54:30Z",
+  "face": "lithium fastq status",
+  "hud": "/api/fastq-coverage",
+  "stamp": "data/gut/wave-l-fastq-coverage20.json",
+  "nest": {
+    "fixtures": "protoKarya/LiTHIUM/validation/fixtures/fastq",
+    "catalog": "protoKarya/LiTHIUM/validation/fastq_use_cases.json",
+    "public": "protoKarya/LiTHIUM/client-workspaces/_public_refs/fastq",
+    "engine": "gardens/springs/wetSpring/target/release/examples/uc19_uc20.exe"
+  },
+  "biomeGate": {
+    "host": "192.168.4.114",
+    "root": "/opt/gaia/fastq",
+    "engine": "/tmp/uc19_uc20",
+    "engine_note": "musl ELF built on Northgate, copied, ran uc01_plain_se.fastq: 18 reads, 4 ASVs, UniFrac identical 0, disjoint 0.714",
+    "fixtures": "copied",
+    "public": "copied",
+    "public_bytes": {
+      "SRR7760408_1.fastq.gz": 2152841856,
+      "SRR5452557_1.fastq.gz": 1524389320
+    }
+  }
+}

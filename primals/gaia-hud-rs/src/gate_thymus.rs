@@ -53,6 +53,10 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
     if matches!(path, "/api/bench" | "/api/stack" | "/api/reagents") {
         return Some((JSON, crate::stack_bench::handle(method, body)));
     }
+    // Capability placement is POST (Gaia + HUD share discovery surface)
+    if method == "POST" && matches!(path, "/api/capability-place" | "/capability-place") {
+        return Some((JSON, crate::capability_mesh::place(repo, body)));
+    }
     if method != "GET" && method != "HEAD" {
         return None;
     }
@@ -69,7 +73,57 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         }
     }
     match path {
-        "/healthz" | "/ready" | "/status" => Some((JSON, "{\"ok\":true,\"gate\":\"gaia-hud\",\"stack\":\"biomeOS\"}".into())),
+        "/healthz" | "/api/healthz" | "/ready" | "/status" => Some((JSON, crate::healthz_ops::json(repo))),
+        "/api/manifest" | "/manifest.json" => Some((JSON, crate::agent_manifest::manifest(repo))),
+        "/api/capabilities" | "/capabilities.json" => Some((JSON, crate::agent_manifest::capabilities(repo))),
+        "/api/models" | "/models.json" => Some((JSON, crate::agent_manifest::models(repo))),
+        "/api/tombstones" | "/tombstones.json" | "/api/redox-tombstones" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/redox-tombstones.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"tombstones\",\"status\":\"capability_unavailable\"}".into()
+            }),
+        )),
+        "/api/fastq-harvest" | "/api/wave-l-fastq" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wave-l-fastq-harvest.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"fastq-harvest\",\"status\":\"capability_unavailable\",\"hint\":\"python scripts/gaian/wave_l_fastq_harvest.py\"}".into()
+            }),
+        )),
+        "/api/fastq-capped" | "/api/wave-l-fastq-e2e" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wave-l-fastq-capped-e2e.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"fastq-capped\",\"status\":\"capability_unavailable\",\"hint\":\"python scripts/gaian/wave_l_fastq_capped_e2e.py\"}".into()
+            }),
+        )),
+        "/api/soak" | "/api/wave-l-soak" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wave-l-soak.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"soak\",\"status\":\"capability_unavailable\",\"hint\":\"python scripts/gaian/wave_l_soak_harness.py\"}".into()
+            }),
+        )),
+        "/api/syd-rss" | "/api/wave-l-syd" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wave-l-blockers-execute.json")).unwrap_or_else(|_| {
+                std::fs::read_to_string(repo.join("data/gut/wave-l-syd-rss.json")).unwrap_or_else(|_| {
+                    "{\"ok\":false,\"organ\":\"syd-rss\",\"status\":\"capability_unavailable\"}".into()
+                })
+            }),
+        )),
+        "/api/blockers" | "/api/wave-l-blockers" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wave-l-blockers-execute.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"blockers\",\"status\":\"capability_unavailable\"}".into()
+            }),
+        )),
+        "/api/fastq-coverage" | "/api/fastq-use-cases" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wave-l-fastq-coverage20.json"))
+                .or_else(|_| std::fs::read_to_string(repo.join("protoKarya/LiTHIUM/validation/fastq_use_cases.json")))
+                .unwrap_or_else(|_| {
+                    "{\"ok\":false,\"organ\":\"fastq-coverage\",\"status\":\"capability_unavailable\",\"hint\":\"python scripts/gaian/wave_l_fastq_coverage20.py\"}".into()
+                }),
+        )),
+        "/api/version" | "/version.json" | "/hud-version.json" => Some((JSON, crate::hud_version::json(repo))),
         "/pulse" | "/api/pulse" | "/clock" | "/cron" | "/rings" | "/temporal" => Some((JSON, pulse())),
         "/api/gpu" | "/api/thermal" | "/gpu.json" => Some((JSON, crate::gpu_thermal::envelope_for_api())),
         "/api/fossils/py" | "/api/py-fossils" => Some((JSON, crate::py_fossils::list(repo))),
@@ -94,10 +148,73 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         "/api/water" | "/water.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/water-lan-inject.json")).unwrap_or_else(|_| std::fs::read_to_string(repo.join("static/cf-water-down.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"water\"}".into())))),
         "/api/tissue" | "/tissue.json" | "/api/ollama" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/tissue-live.json")).unwrap_or_else(|_| std::fs::read_to_string(repo.join("data/body/ollama-fleet.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"tissue\"}".into())))),
         "/api/local-ai" | "/api/local_ai" | "/api/ai/local" | "/local-ai.json" => Some((JSON, crate::local_ai::json(repo))),
+        "/api/capability-surface" | "/capability-surface.json" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/local-ai/capability-surface.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"capability-surface\",\"status\":\"capability_unavailable\"}".into()
+            }),
+        )),
+        "/api/mesh-capabilities" | "/mesh-capabilities.json" => Some((JSON, crate::capability_mesh::json(repo))),
+        "/api/capability-place" => Some((JSON, crate::capability_mesh::place(repo, body))),
+        "/api/commercial-capabilities" | "/commercial-capabilities.json" => {
+            Some((JSON, crate::capability_mesh::public_projection(repo)))
+        },
+        "/api/commercial-opportunities" | "/commercial-opportunities.json" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/commercial-opportunities.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"commercial-opportunities\"}".into()
+            }),
+        )),
+        "/api/wave-g-work" | "/wave-g-work.json" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/wave-g-work.json")).unwrap_or_else(|_| {
+                "{\"ok\":false,\"organ\":\"wave-g-work\"}".into()
+            }),
+        )),
+        "/api/wave-h-lit" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-h-lit-intel.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-h-bioinfo" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-h-bioinfo.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-h-pfas" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-h-pfas.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-h-eval" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-h-sci-eval.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-i-mesh" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-i-mesh-inventory.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-i-cross-gate" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-i-cross-gate.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-i-models" => Some((JSON, std::fs::read_to_string(repo.join("data/local-ai/model-capability-catalog.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-i-workspace" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-i-workspace-isolation.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-i-coding" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-i-coding-agent.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-i-concurrent" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-i-concurrent-recovery.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-i-deliverable" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-i-scientific-deliverable.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/spring-capabilities" | "/spring-capabilities.json" => Some((JSON, crate::spring_capabilities::json(repo))),
+        "/api/wave-j-deliverable" | "/api/spring-deliverable" => Some((JSON, crate::spring_capabilities::deliverable(repo))),
+        "/api/wave-j-neural" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-j-neural-eval.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/wave-j-harvest" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/wave-j-spring-harvest.json")).unwrap_or_else(|_| "{\"ok\":false}".into()))),
+        "/api/lithium" | "/lithium.json" => Some((JSON, crate::lithium::json(repo))),
+        "/api/lithium/thesis" | "/lithium-thesis.json" => {
+            let ch = query.split('&').find_map(|p| p.strip_prefix("ch="));
+            Some((
+                JSON,
+                match ch {
+                    Some(c) if !c.is_empty() => crate::lithium_thesis::chapter(repo, c),
+                    _ => crate::lithium_thesis::index(repo),
+                },
+            ))
+        }
+        "/api/lithium/pages" | "/lithium-pages.json" => {
+            let kind = query.split('&').find_map(|p| p.strip_prefix("kind=")).unwrap_or("");
+            let id = query.split('&').find_map(|p| p.strip_prefix("id=")).unwrap_or("");
+            Some((
+                JSON,
+                if !kind.is_empty() && !id.is_empty() {
+                    crate::lithium_pages::page(repo, kind, id)
+                } else {
+                    crate::lithium_pages::index(repo)
+                },
+            ))
+        }
+
         "/api/hud-ai" | "/api/ai/backend" | "/hud-ai.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/hud-ai-backend.json")).unwrap_or_else(|_| crate::local_ai::json(repo)))),
         "/api/coding-agent" | "/api/agent/coding" | "/coding-agent.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/coding-agent-mesh.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"coding-agent\"}".into()))),
         "/api/klein-fold" | "/api/hud/klein" | "/klein-fold.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/klein-fold-hud-browser.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"klein-fold\"}".into()))),
         "/api/chrome-wire" | "/chrome-wire.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/chrome-wire-map.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"chrome-wire\"}".into()))),
+        "/api/mendeleev" | "/api/mendeleev-keyboard" | "/mendeleev-keyboard.json" | "/data/gut/mendeleev-keyboard.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/mendeleev-keyboard.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"mendeleev-keyboard\"}".into()))),
         "/api/hud-shadow" | "/hud-shadow.json" => Some((JSON, std::fs::read_to_string(repo.join("data/gut/hud-shadow-layer.json")).unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"hud-shadow\"}".into()))),
         "/api/local-forge" | "/api/forge/local" | "/local-forge.json" => Some((JSON, crate::local_forge::json(repo))),
         "/api/fleet" | "/api/ollama-fleet" | "/fleet.json" => Some((JSON, crate::ollama_fleet::json(repo))),

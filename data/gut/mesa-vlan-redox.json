@@ -1,0 +1,15 @@
+{
+  "organ": "mesa-vlan-redox",
+  "ts": "2026-12-10T16:35:00Z",
+  "vlan": 40,
+  "name": "mesa",
+  "members": ["Black Mesa", "northGate/Polaris", "milkGate"],
+  "live": {
+    "polaris": "192.168.4.106 Black Mesa GW .3",
+    "milkgate": "192.168.4.160",
+    "mikrotik": "192.168.4.2"
+  },
+  "prefer": "option A — same .4 IPs, shared L2 VLAN 40",
+  "law": "infra/MESA_VLAN_REDOX.md",
+  "status": "designed_awaiting_GL_MikroTik_apply"
+}

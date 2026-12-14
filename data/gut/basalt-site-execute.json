@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "organ": "basalt-site-execute",
+  "ts": "2026-12-13T00:11:27.340423+00:00",
+  "polaris": {
+    "ssid": "ATTypcbDbY",
+    "ipv4": "192.168.1.231",
+    "gaia_lan": "UNREACHABLE"
+  },
+  "shipped_willis": {
+    "gaia-hud": "play_wrap + experiment rails + embed chrome-free + /play private cache",
+    "dromedary": "proxy now forwards ?query (was stripping embed=1)",
+    "wan_prove_embed": {
+      "bytes": 2328,
+      "data-embed": true,
+      "LABS": false,
+      "flybrain": false
+    },
+    "wan_prove_full": {
+      "bytes": 7147,
+      "LABS": true,
+      "sporePrint": true,
+      "flybrain": false
+    }
+  },
+  "resolved": [
+    "308 hypothesis/cogen/thesis \u2192 sporePrint 200",
+    "footprint follow /footprint/?m= 10kB 200",
+    "tideGlass side HUD chrome (play embed)"
+  ],
+  "still_blocked": [
+    "eastGate .248 / biomeGate .114 (ATT island)",
+    "primal.eco origin timeout",
+    "forge.primals.eco"
+  ],
+  "kevin": "Join Black Mesa or ethernet to finish LAN seats"
+}

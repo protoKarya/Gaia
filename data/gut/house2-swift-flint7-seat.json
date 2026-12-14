@@ -1,0 +1,13 @@
+{
+  "organ": "house2-swift-flint7-seat",
+  "ts": "2026-12-10T17:03:00Z",
+  "move": "Flint7",
+  "keep": "milkGate@House1_Mesa_fiber",
+  "wire_to": "swiftGate",
+  "swift": {
+    "role": "House2_Steam_host",
+    "gpu": "RTX_3070_FE",
+    "ref": "HARDWARE.md"
+  },
+  "why": "Flint7=Steam_dongle_AP; milkGate=midbrain_fiber_peer"
+}

@@ -1,0 +1,18 @@
+{
+  "engine": "ollama",
+  "name": "code",
+  "wall_ms": 414.9,
+  "gpu_before": "24808 MiB, 43 %, 37.65 W, 31.32",
+  "gpu_after": "24807 MiB, 64 %, 73.36 W, 34.59",
+  "content": "```python\ndef fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0 and i % 5 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result\n```",
+  "tool_calls": null,
+  "thinking": null,
+  "eval_count": 108,
+  "prompt_eval_count": 44,
+  "eval_duration_ns": 327177000,
+  "prompt_eval_duration_ns": 64316000,
+  "load_duration_ns": 3581000,
+  "done_reason": "stop",
+  "gen_tok_s": 330.1,
+  "pp_tok_s": 684.12
+}

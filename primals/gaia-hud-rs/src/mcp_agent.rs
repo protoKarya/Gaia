@@ -38,9 +38,11 @@ const ALL: &str = "[\
 ]";
 
 pub fn mcp_authed(query: &str, authz: &str, loopback: bool) -> bool {
-    if loopback { return true; }
-    let Ok(t) = std::env::var("GAIA_MCP_TOKEN") else { return false; };
-    !t.is_empty() && (authz.ends_with(&t) || query.contains(&format!("access_token={t}")))
+    // Prefer session_auth when caller has Trust; keep loopback fast-path for MCP.
+    if loopback {
+        return true;
+    }
+    crate::session_auth::is_authed(crate::session_auth::Trust::Wan, query, authz)
 }
 
 pub fn well_known_mcp() -> String {

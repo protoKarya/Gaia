@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "organ": "primal-eco-willis-only",
+  "ts": "2026-12-13T18:07:00Z",
+  "willis_only_means": {
+    "public_a": "apex A records for primal.eco → Willis VPS IPv4 (willisSyd 170.64.190.68 unless roster changed)",
+    "public_aaaa": "either real Willis AAAA or none — not Cloudflare 2606:4700::",
+    "proxy": "Cloudflare orange-cloud OFF (DNS only) or zone removed",
+    "origin": "dromedary :443 on Willis → 127.0.0.1:8095 gaia-hud (runtime/dromedary.vps.toml)",
+    "must_not_publish": [":11434", ":11435", ":7780", ":6333", ":8188", "client workspaces"]
+  },
+  "observed_from_polaris": {
+    "primal.eco_a": ["104.21.54.69", "172.67.136.60"],
+    "primal.eco_aaaa": ["2606:4700:3037::ac43:883c", "2606:4700:3031::6815:3645"],
+    "headers": "Server: cloudflare · cf-cache-status: DYNAMIC · HTTP 200 zenith HTML",
+    "connect_to_willis_syd_170.64.190.68:443": { "http_code": 0, "time_s": 0.43, "note": "direct origin not proven from this desk — do not flip DNS until origin TLS answers with expected cert" }
+  },
+  "rollback": "keep CF records until Willis :443 SNI primal.eco proves 200 with dromedary headers",
+  "next_human": "Porkbun: confirm nameservers; if CF NS, grey-cloud or change NS after origin proof"
+}

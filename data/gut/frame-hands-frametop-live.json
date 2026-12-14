@@ -1,0 +1,19 @@
+{
+  "organ": "frame-hands-frametop-live",
+  "ts": "2026-12-10T17:30:00Z",
+  "status": "LIVE",
+  "version": "0.4.2",
+  "steamos_build": "20261201.6121205",
+  "components": {
+    "hands": true,
+    "npu": true,
+    "voice": false,
+    "gaze": false
+  },
+  "units": [
+    "frametop-camd.service",
+    "frametop-hands.service",
+    "frametop-handview.service"
+  ],
+  "note": "Steam account password worked as steamos sudo; secrets wiped after install. Restart SteamVR once to load driver."
+}

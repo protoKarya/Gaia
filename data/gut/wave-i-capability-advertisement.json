@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "organ": "wave-i-capability-advertisement",
+  "gates_advertised": 16,
+  "capabilities_total": 14,
+  "surface": "N:\\Gaia\\data\\local-ai\\capability-surface.json",
+  "index": "N:\\Gaia\\data\\local-ai\\mesh-gates-index.json",
+  "public": "N:\\Gaia\\data\\gut\\commercial-capability-projection.json"
+}

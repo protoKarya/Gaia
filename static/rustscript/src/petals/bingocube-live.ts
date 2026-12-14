@@ -1,4 +1,4 @@
-/** bingocube-live — mesh locator ⟂ FootPrint GIS edge (RNA). */
+/** bingocube-live — mesh locator ⟂ FootPrint GIS edge · emits gaia-gaze (RNA). */
 import { register } from "../amalgam-bus";
 
 type Locate = { id?: string; lat?: number; lon?: number; note?: string };
@@ -14,6 +14,20 @@ type Veil = {
   law?: string;
 };
 
+export type GaiaGaze = {
+  ax: number;
+  ay: number;
+  depth: number;
+  seed: string;
+  x: number;
+  lat?: number;
+  lon?: number;
+  note?: string;
+  cells?: Veil["cells"];
+  at: string;
+  law: string;
+};
+
 const st = {
   seed: new URLSearchParams(location.search).get("seed") || "msu",
   x: parseFloat(new URLSearchParams(location.search).get("x") || "0.50") || 0.5,
@@ -25,7 +39,7 @@ function apiUrl(): string {
 }
 
 function paintCube(cells: Veil["cells"]): void {
-  const grid = document.getElementById("bc-cube-grid") || document.getElementById("anc-cube-grid");
+  const grid = document.getElementById("bc-cube-grid") || document.getElementById("anc-cube-grid") || document.getElementById("fb-facets");
   if (!grid) return;
   const map: Record<string, { glow?: string }> = {};
   (cells || []).forEach((c) => {
@@ -35,10 +49,47 @@ function paintCube(cells: Veil["cells"]): void {
   for (let r = 0; r < 5; r++) {
     for (let c = 0; c < 5; c++) {
       const hit = map[`${r},${c}`];
-      html += `<div class="bc-cell" style="background:${hit?.glow || "#12141a"}"></div>`;
+      html += `<div class="bc-cell fb-cell" style="background:${hit?.glow || "#12141a"}"></div>`;
     }
   }
   grid.innerHTML = html;
+}
+
+function emitGaze(d: Veil): GaiaGaze {
+  const m = d.modalities || {};
+  const loc = d.locate || {};
+  const ax = Math.max(0, Math.min(1, (Number(m.attention?.pct) || st.x * 100) / 100));
+  const ay = Math.max(0, Math.min(1, (Number(m.curiosity?.cells) || 0) / 25));
+  const gaze: GaiaGaze = {
+    ax,
+    ay,
+    depth: st.x,
+    seed: st.seed,
+    x: st.x,
+    lat: loc.lat,
+    lon: loc.lon,
+    note: loc.note,
+    cells: d.cells,
+    at: new Date().toISOString(),
+    law: "Attention×Curiosity×Interaction = saccade · Gaia flyBrain steers HUD eyeball",
+  };
+  try {
+    sessionStorage.setItem("gaiaGaze", JSON.stringify(gaze));
+  } catch {
+    /* ignore */
+  }
+  try {
+    window.dispatchEvent(new CustomEvent("gaia-gaze", { detail: gaze }));
+  } catch {
+    /* ignore */
+  }
+  const Am = (window as unknown as { GaiaAmalgam?: { emit?: (k: string, v: unknown) => void } }).GaiaAmalgam;
+  try {
+    Am?.emit?.("gaia-gaze", gaze);
+  } catch {
+    /* ignore */
+  }
+  return gaze;
 }
 
 async function refresh(): Promise<Veil | null> {
@@ -70,6 +121,7 @@ async function refresh(): Promise<Veil | null> {
     } catch {
       /* ignore */
     }
+    emitGaze(d);
     return d;
   } catch {
     return null;
@@ -77,7 +129,13 @@ async function refresh(): Promise<Veil | null> {
 }
 
 function boot(): void {
-  if (!document.getElementById("bc-live") && !document.getElementById("anc-cube-grid")) return;
+  if (
+    !document.getElementById("bc-live") &&
+    !document.getElementById("anc-cube-grid") &&
+    !document.getElementById("fb-live")
+  ) {
+    return;
+  }
   document.addEventListener("click", (ev) => {
     const t = ev.target as HTMLElement | null;
     const bx = t?.closest?.("[data-bc-x]") as HTMLElement | null;
@@ -95,7 +153,7 @@ function boot(): void {
   setInterval(() => void refresh(), 12000);
 }
 
-const api = { mount: boot, boot, refresh, state: st, v: 1, legacyGlobal: "GaiaBingoLive" };
+const api = { mount: boot, boot, refresh, emitGaze, state: st, v: 2, legacyGlobal: "GaiaBingoLive" };
 register("bingocube-live", api);
 (window as unknown as { GaiaBingoLive?: typeof api }).GaiaBingoLive = api;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

@@ -1,140 +1,467 @@
-/* klein-fold-hud — dissolve singular HUD into GAIA@HOME browser · v1 */
+/* MEITOU protein · emitted from RNA petals/klein-fold-hud.ts · do not hand-edit */
 "use strict";
 (() => {
-  const CSS = `#klein-fold-hud{margin:8px 0;padding:10px;border:1px solid #c084fc66;border-radius:12px;background:#0a0812;color:#e8e0f0;font:11px/1.35 ui-monospace,monospace}
-#klein-fold-hud b{color:#d8b4fe}#klein-fold-hud .law{color:#a78bfa;margin:0 0 6px}
-#klein-fold-hud .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-#klein-fold-hud .pill{padding:3px 8px;border-radius:999px;border:1px solid #c084fc55;background:#12081a;color:#e8e0f0;text-decoration:none}
-#klein-fold-hud .pill.on{border-color:#4ade80;color:#86efac}
-#klein-fold-hud code{color:#fde047}
-#klein-fold-hud .loc{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:4px;margin-top:6px}
-#klein-fold-hud .card{border:1px solid #3b2460;border-radius:8px;padding:4px 6px;background:#06040c}
-#klein-fold-hud .card a{color:#86efac;text-decoration:none}
-#klein-fold-hud .card em{color:#c4b5fd;font-style:normal;font-size:10px;display:block}`;
-  const st = { card: null, cats: null };
-
-  function locs(host) {
-    const list = (st.card && st.card.localities) || (st.cats && st.cats.localities) || [];
-    if (!list.length) return "<div>loading localities…</div>";
-    return (
-      '<div class="loc">' +
-      list
-        .map((L) => {
-          const tubes = (L.tube || L.tubes || []).join(" · ") || "—";
-          return (
-            '<div class="card"><a href="' +
-            (L.face || "#") +
-            '">' +
-            (L.id || "?") +
-            '</a><em>fold · ' +
-            (L.fold || "") +
-            "</em><em>tubes · " +
-            tubes +
-            "</em></div>"
-          );
-        })
-        .join("") +
-      "</div>"
-    );
-  }
-
-  function paint(host) {
-    if (!host) return;
-    const d = st.card || {};
-    const dns = d.dns_safe || {};
-    const fp = d.footprint || {};
-    host.innerHTML =
-      '<div class="law"><b>KLEIN FOLD</b> · symbolic <code>GAIA@HOME</code> · DNS <code>hud.home.primals.eco</code> · singular hud.primals.eco dissolves</div>' +
-      '<div class="row">' +
-      '<span class="pill ' +
-      (d.ok ? "on" : "") +
-      '">' +
-      (d.ok ? "API LIVE" : "API …") +
-      "</span>" +
-      '<a class="pill" href="/api/klein-fold" target="_blank" rel="noopener">/api/klein-fold ↗</a>' +
-      '<a class="pill" href="/static/klein-fold-localities.json" target="_blank" rel="noopener">localities ↗</a>' +
-      '<a class="pill on" href="#body">BODY orrery+desk</a>' +
-      '<a class="pill" href="#corona">orrery</a>' +
-      '<a class="pill" href="#klein">Klein flip</a>' +
-      '<a class="pill" href="https://nestgate.io/#shape-1" rel="noopener">nestgate BODY ↗</a>' +
-      '<a class="pill" href="' +
-      (dns.hud_fold || "https://hud.home.primals.eco/senses") +
-      '">fold WAN</a>' +
-      '<a class="pill" href="https://detroit.primals.eco/">detroit face</a>' +
-      '<a class="pill" href="https://tuebor.primals.eco/">tuebor tube</a>' +
-      "</div>" +
-      '<div class="row"><span class="pill on">nestgate BODY Klein-folded into HUD SKIN</span></div>' +
-      "<div>pattern <code>" +
-      (dns.pattern || "{locality}.hud.home.primals.eco") +
-      "</code></div>" +
-      "<div>FootPrint · " +
-      (fp.may || "touch detroit · spawn tubes as needed") +
-      " · <em style=color:#8a857e>" +
-      (fp.hold || "mesh HOLD") +
-      "</em></div>" +
-      locs(host);
-  }
-
-  async function probe() {
-    try {
-      st.card = await fetch("/api/klein-fold", { cache: "no-store" }).then((r) => r.json());
-      if (!st.card || st.card.ok === false) st.card = null;
-    } catch (_) {
-      st.card = null;
+  // shim:amalgam-shim
+  function register(id, api) {
+    const w = window;
+    if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
+      console.warn("[emit] GaiaAmalgam missing for", id);
+      return { ok: false, err: "no-bus" };
     }
-    try {
-      st.cats = await fetch("/static/klein-fold-localities.json", { cache: "no-store" }).then((r) => r.json());
-    } catch (_) {
-      st.cats = null;
-    }
+    api.rna = true;
+    api.emit = true;
+    return w.GaiaAmalgam.register(id, api);
   }
 
-  function wantFold() {
-    const h = (location.hash || "").replace(/^#/, "").toLowerCase();
-    return ["klein-fold", "klein", "fold", "gaia-home", "home", "athome"].includes(h);
+  // src/petals/klein-fold-hud.ts
+  (function() {
+    "use strict";
+    const LAW = "UPPER = Klein face \xB7 HORIZON = fold \xB7 LOWER = SELF FootPrint GIS (nestgate \u03C0 BODY) + bingoCube \xB7 NOT Earth globe";
+    const BODY = "https://nestgate.io/";
+    const WORLD_FP = "https://footprint.primals.eco/";
+    const SELF_FP = "/senses#self-fp";
+    const CSS = `
+
+/* sizes relative to senses-redox --hud-* \xB7 face < BODY GIS \xB7 bingo < FootPrint */
+
+#hud-display:has(.sn-dissolve-fold), body.sn-dissolve-fold #hud-display {
+
+  position: relative; min-height: calc(100vh - var(--rail-t) - var(--rail-b));
+
+  padding: 0 !important; max-width: none !important;
+
+}
+
+.sn-dissolve-fold {
+
+  position: relative; width: 100%;
+
+  min-height: calc(100vh - var(--rail-t) - var(--rail-b));
+
+  perspective: 1400px; perspective-origin: 50% 50%;
+
+  max-width: none !important; margin: 0 !important; padding: 0 !important; text-align: left !important;
+
+}
+
+.sn-fold-skin {
+
+  position: absolute; left: 0; right: 0; top: 0; height: var(--hud-fold-upper, 42%);
+
+  z-index: 12; overflow: auto;
+
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+
+  transform-origin: center bottom;
+
+  transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s;
+
+  background: linear-gradient(180deg, rgba(8,6,14,.97) 0%, rgba(10,8,18,.92) 100%);
+
+  border-bottom: 0; padding: var(--hud-pad, 8px) var(--hud-pad-lg, 12px) calc(var(--hud-pad, 8px) * 2);
+
+  text-align: center; backface-visibility: hidden; gap: var(--hud-gap, 6px);
+
+}
+
+.sn-fold-skin.folded {
+
+  transform: rotateX(-78deg);
+
+  box-shadow: 0 24px 60px rgba(192,132,252,.25);
+
+  pointer-events: none;
+
+}
+
+.sn-fold-eyebrow {
+
+  font-size: var(--hud-fs-atom, 9px); letter-spacing: .14em; color: #c084fc; margin: 0;
+
+}
+
+.sn-fold-title {
+
+  color: #f5e8ff; font-size: var(--hud-fs-title, 20px); font-weight: 700;
+
+  margin: 0; line-height: 1.2; max-width: 42rem;
+
+}
+
+.sn-fold-lede {
+
+  color: #94a3b8; font-size: var(--hud-fs-kv, 11px); line-height: 1.45;
+
+  max-width: 40rem; margin: 0 auto;
+
+}
+
+.sn-fold-actions {
+
+  display: flex; gap: var(--hud-gap, 6px); justify-content: center; flex-wrap: wrap; margin: 0;
+
+}
+
+.sn-fold-horizon {
+
+  position: absolute; left: 0; right: 0; top: var(--hud-fold-upper, 42%); height: 3px; z-index: 20;
+
+  transform: translateY(-50%);
+
+  background: linear-gradient(90deg, #ef4444, #f97316, #22c55e 50%, #38bdf8, #a78bfa);
+
+  box-shadow: 0 0 18px rgba(249,115,22,.55);
+
+  pointer-events: none;
+
+}
+
+.sn-fold-horizon::after {
+
+  content: "KLEIN FOLD \xB7 face over \u03C0 BODY";
+
+  position: absolute; left: 50%; top: calc(var(--hud-fs-atom, 9px) * -1.8); transform: translateX(-50%);
+
+  font: 600 var(--hud-fs-atom, 9px)/1 ui-monospace, monospace; color: #fde68a; letter-spacing: .08em;
+
+  white-space: nowrap; text-shadow: 0 0 8px #000;
+
+}
+
+.sn-fold-body {
+
+  position: absolute; left: 0; right: 0; top: var(--hud-fold-upper, 42%); bottom: 0;
+
+  height: var(--hud-fold-lower, 58%);
+
+  z-index: 8; display: flex; flex-direction: column; gap: 0;
+
+  background: #02060e; border-top: 1px solid #334155;
+
+}
+
+.sn-fold-body-chrome {
+
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: var(--hud-gap, 6px); align-items: center;
+
+  padding: calc(var(--hud-pad, 8px) * 0.7) var(--hud-pad, 8px); background: rgba(6,10,16,.95);
+
+  font-size: var(--hud-fs-label, 12px); color: #94a3b8; border-bottom: 1px solid #1e293b;
+
+}
+
+.sn-fold-body-chrome b {
+
+  color: #6ee7b7; font-size: calc(var(--hud-fs-label, 12px) * 1.08);
+
+}
+
+.sn-fold-body-chrome a, .sn-fold-body-chrome .grx-vbtn {
+
+  border: 1px solid #334155; border-radius: 999px;
+
+  padding: calc(var(--hud-pad, 8px) * 0.35) calc(var(--hud-pad, 8px) * 0.9);
+
+  color: #cbd5e1; text-decoration: none; background: #0b1220;
+
+  font-size: var(--hud-fs-chrome, 10px);
+
+}
+
+.sn-fold-body-chrome a:hover { border-color: #38bdf8; color: #bae6fd; }
+
+.sn-fold-split {
+
+  flex: 1 1 auto; display: grid;
+
+  grid-template-columns: var(--hud-bingo-fr, 0.22fr) var(--hud-gis-fr, 0.78fr);
+
+  min-height: 0; height: 100%;
+
+}
+
+@media (max-width: 720px) {
+
+  .sn-fold-split {
+
+    grid-template-columns: 1fr;
+
+    grid-template-rows: minmax(calc(var(--rail) * 2.2), 28%) 1fr;
+
   }
 
-  async function mount(el) {
-    let host = el || document.getElementById("klein-fold-hud");
-    if (!host) {
-      host = document.createElement("div");
-      host.id = "klein-fold-hud";
-      const coding = document.getElementById("coding-agent-hud");
-      const heart = document.getElementById("biome-heart");
-      const stage = document.getElementById("hud-stage") || document.querySelector("main.sn-wrap") || document.body;
-      if (coding && coding.parentNode) coding.insertAdjacentElement("afterend", host);
-      else if (heart && heart.parentNode) heart.insertAdjacentElement("afterend", host);
-      else stage.insertBefore(host, stage.firstChild);
-    }
-    if (!document.getElementById("klein-fold-hud-css")) {
+}
+
+.sn-fold-bingo {
+
+  border-right: 1px solid #1e293b; padding: var(--hud-pad, 8px); overflow: auto; background: #060a12;
+
+  font-size: var(--hud-fs-kv, 11px);
+
+}
+
+.sn-fold-bingo .bc-grid {
+
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--hud-gap, 6px) * 0.6);
+
+  width: min(100%, calc(var(--rail) * 4.2)); margin: var(--hud-gap, 6px) auto;
+
+}
+
+.sn-fold-bingo .bc-cell {
+
+  aspect-ratio: 1; border-radius: 4px; background: #12141a; border: 1px solid #2a3040;
+
+}
+
+.sn-fold-bingo .bc-cell.on { background: #a78bfa55; border-color: #a78bfa; }
+
+.sn-fold-fp, #klein-fold-fp.sfp-host {
+
+  width: 100%; height: 100%; border: 0; background: #02060e; display: block;
+
+  min-height: calc(var(--rail) * 4); overflow: auto;
+
+}
+
+#klein-fold-hud {
+
+  margin: var(--hud-gap, 6px) auto 0; width: min(42rem, 96%);
+
+  padding: var(--hud-pad, 8px);
+
+  border: 1px solid #c084fc66; border-radius: 12px; background: #0a0812;
+
+  color: #e8e0f0; font: var(--hud-fs-kv, 11px)/1.35 ui-monospace, monospace; text-align: left;
+
+  flex: 0 1 auto; max-height: 55%; overflow: auto;
+
+}
+
+#klein-fold-hud b { color: #d8b4fe; }
+
+#klein-fold-hud .law { color: #a78bfa; margin: 0 0 var(--hud-gap, 6px); font-size: var(--hud-fs-chrome, 10px); }
+
+#klein-fold-hud .row { display: flex; flex-wrap: wrap; gap: var(--hud-gap, 6px); margin: var(--hud-gap, 6px) 0; }
+
+#klein-fold-hud .pill {
+
+  padding: calc(var(--hud-pad, 8px) * 0.4) calc(var(--hud-pad, 8px) * 0.95);
+
+  border-radius: 999px; border: 1px solid #c084fc55;
+
+  background: #12081a; color: #e8e0f0; text-decoration: none; cursor: pointer;
+
+  font-size: var(--hud-fs-control, 11px);
+
+}
+
+#klein-fold-hud .pill.on { border-color: #4ade80; color: #86efac; }
+
+#klein-fold-hud code { color: #fde047; }
+
+#klein-fold-hud .loc {
+
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--rail) * 2.6), 1fr));
+
+  gap: calc(var(--hud-gap, 6px) * 0.7); margin-top: var(--hud-gap, 6px);
+
+}
+
+#klein-fold-hud .card {
+
+  border: 1px solid #3b2460; border-radius: 8px;
+
+  padding: calc(var(--hud-pad, 8px) * 0.5) calc(var(--hud-pad, 8px) * 0.7); background: #06040c;
+
+}
+
+#klein-fold-hud .card a { color: #86efac; text-decoration: none; font-size: var(--hud-fs-chrome, 10px); }
+
+#klein-fold-hud .card em { color: #c4b5fd; font-style: normal; font-size: var(--hud-fs-atom, 9px); display: block; }
+
+`;
+    const st = { card: null, cats: null, folded: false };
+    function ensureCss() {
+      if (document.getElementById("klein-fold-hud-css")) return;
       const s = document.createElement("style");
       s.id = "klein-fold-hud-css";
       s.textContent = CSS;
       document.head.appendChild(s);
     }
-    host.dataset.petal = "klein-fold-hud";
-    if (wantFold()) host.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    paint(host);
-    await probe();
-    paint(host);
-    setInterval(async () => {
+    function locs() {
+      const list = st.card && st.card.localities || st.cats && st.cats.localities || [];
+      if (!list.length) return "<div style='color:#8a857e'>loading localities\u2026</div>";
+      return '<div class="loc">' + list.map((L) => {
+        const tubes = (L.tube || L.tubes || []).join(" \xB7 ") || "\u2014";
+        return '<div class="card"><a href="' + (L.face || "#") + '">' + (L.id || "?") + "</a><em>fold \xB7 " + (L.fold || "") + "</em><em>tubes \xB7 " + tubes + "</em></div>";
+      }).join("") + "</div>";
+    }
+    function paintControls(host) {
+      if (!host) return;
+      const d = st.card || {};
+      const dns = d.dns_safe || {};
+      const fp = d.footprint || {};
+      host.innerHTML = '<div class="law"><b>KLEIN FOLD</b> \xB7 ' + LAW + '</div><div class="row"><span class="pill ' + (d.ok ? "on" : "") + '">' + (d.ok ? "API LIVE" : "API \u2026") + '</span><button type="button" class="pill on" id="kf-toggle-fold">' + (st.folded ? "unfold face \u2191" : "fold Klein face \u2193 over \u03C0 BODY") + '</button><a class="pill" href="/api/klein-fold" target="_blank" rel="noopener">/api/klein-fold \u2197</a><a class="pill" href="' + BODY + '" rel="noopener">nestgate BODY \u2197</a><a class="pill" href="/bingo">bingoCube \u2197</a><a class="pill" href="' + (dns.hud_fold || "https://hud.home.primals.eco/senses") + '">fold WAN</a><a class="pill" href="https://detroit.primals.eco/">detroit</a></div><div class="row"><span class="pill on">horizon = fold line \xB7 LOWER = GIS FootPrint + bingoCube \u03C0 BODY</span></div><div>FootPrint \xB7 ' + (fp.may || "nestgate.io \u03C0 BODY mapped onto Earth") + " \xB7 <em style=color:#8a857e>" + (fp.hold || "mesh HOLD") + "</em></div>" + locs();
+      const btn = host.querySelector("#kf-toggle-fold");
+      if (btn) {
+        btn.onclick = () => {
+          st.folded = !st.folded;
+          applyFold();
+          paintControls(host);
+        };
+      }
+    }
+    function applyFold() {
+      const skin = document.getElementById("klein-fold-skin");
+      document.body.classList.toggle("klein-face-folded", st.folded);
+      if (skin) skin.classList.toggle("folded", st.folded);
+      window.dispatchEvent(
+        new CustomEvent("gaia-klein-fold", { detail: { folded: st.folded, law: LAW } })
+      );
+    }
+    function paintBingo(host) {
+      if (!host) return;
+      let html = '<div style="color:#a78bfa;font:11px ui-monospace,monospace;margin-bottom:4px"><b>bingoCube</b> \xB7 \u03C0 BODY gaze</div>';
+      html += '<div class="bc-grid" id="kf-bc-grid">';
+      for (let i = 0; i < 25; i++) {
+        const on = i === 12 || i === 6 || i === 18;
+        html += '<div class="bc-cell' + (on ? " on" : "") + '" data-i="' + i + '"></div>';
+      }
+      html += '</div><div style="font:10px ui-monospace,monospace;color:#64748b;text-align:center;margin-top:6px">nestgate.io \xB7 A\xD7C\xD7I</div>';
+      html += '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:6px"><a class="grx-vbtn" href="/bingo">open bingoCube</a><a class="grx-vbtn" href="' + BODY + '">nestgate</a></div>';
+      host.innerHTML = html;
+      if (window.GaiaBingoCubeLive && typeof window.GaiaBingoCubeLive.mount === "function") {
+        try {
+          window.GaiaBingoCubeLive.mount(host);
+        } catch (_) {
+        }
+      }
+    }
+    function wireFoldBtn() {
+      const foldBtn = document.getElementById("kf-fold-btn");
+      if (!foldBtn || foldBtn.dataset.wired === "1") return;
+      foldBtn.dataset.wired = "1";
+      foldBtn.onclick = () => {
+        st.folded = !st.folded;
+        applyFold();
+        foldBtn.textContent = st.folded ? "unfold \u2191" : "fold Klein \u2193";
+        const host = document.getElementById("klein-fold-hud");
+        if (host) paintControls(host);
+      };
+    }
+    function ensureLowerPane() {
+      let root = document.querySelector(".sn-dissolve-fold");
+      if (!root) {
+        const main = document.querySelector('main[data-pane="dissolve"]') || document.querySelector("main.sn-wrap") || document.getElementById("hud-display");
+        if (!main) return null;
+        root = document.createElement("div");
+        root.className = "sn-dissolve-fold";
+        root.dataset.kleinFold = "1";
+        root.dataset.piBody = "1";
+        const skin = document.createElement("section");
+        skin.id = "klein-fold-skin";
+        skin.className = "sn-fold-skin";
+        skin.dataset.fold = "above";
+        while (main.firstChild) skin.appendChild(main.firstChild);
+        let controls = skin.querySelector("#klein-fold-hud");
+        if (!controls) {
+          controls = document.createElement("div");
+          controls.id = "klein-fold-hud";
+          controls.dataset.kleinFold = "1";
+          skin.appendChild(controls);
+        }
+        const horizon = document.createElement("div");
+        horizon.id = "klein-fold-horizon";
+        horizon.className = "sn-fold-horizon";
+        horizon.setAttribute("role", "separator");
+        horizon.setAttribute("aria-label", "Klein fold horizon");
+        const body = document.createElement("section");
+        body.id = "klein-fold-body";
+        body.className = "sn-fold-body";
+        body.dataset.fold = "below";
+        body.dataset.piBody = "1";
+        body.innerHTML = '<div class="sn-fold-body-chrome"><b>\u03C0 BODY</b> \xB7 nestgate.io \xB7 SELF FootPrint GIS + bingoCube<a href="' + BODY + '">nestgate</a><a href="/bingo">bingoCube</a><a href="' + SELF_FP + '">SELF FP</a><a href="' + WORLD_FP + '" rel="noopener" title="OTHER organ \xB7 Earth globe">World Earth \u2197</a><button type="button" class="grx-vbtn" id="kf-fold-btn">fold Klein \u2193</button></div><div class="sn-fold-split"><aside class="sn-fold-bingo" id="klein-fold-bingo" aria-label="bingoCube \u03C0 BODY"></aside><div id="klein-fold-fp" class="sn-fold-fp sfp-host" data-gis="self" data-pi-role="content" aria-label="SELF FootPrint \xB7 nestgate \u03C0 BODY \xB7 NOT Earth"></div></div>';
+        root.appendChild(skin);
+        root.appendChild(horizon);
+        root.appendChild(body);
+        main.appendChild(root);
+        main.classList.add("sn-dissolve-fold-host");
+      }
+      document.body.classList.add("sn-dissolve-fold");
+      wireFoldBtn();
+      try {
+        if (window.GaiaSelfFootPrint && window.GaiaSelfFootPrint.claimKlein) {
+          window.GaiaSelfFootPrint.claimKlein();
+        }
+      } catch (_) {
+      }
+      return root;
+    }
+    async function probe() {
+      try {
+        st.card = await fetch("/api/klein-fold", { cache: "no-store" }).then((r) => r.json());
+        if (!st.card || st.card.ok === false) st.card = null;
+      } catch (_) {
+        st.card = null;
+      }
+      try {
+        st.cats = await fetch("/static/klein-fold-localities.json", { cache: "no-store" }).then(
+          (r) => r.json()
+        );
+      } catch (_) {
+        st.cats = null;
+      }
+    }
+    async function mount(el) {
+      ensureCss();
+      ensureLowerPane();
+      let host = el || document.getElementById("klein-fold-hud");
+      if (!host) {
+        host = document.createElement("div");
+        host.id = "klein-fold-hud";
+        const skin = document.getElementById("klein-fold-skin");
+        if (skin) skin.appendChild(host);
+        else (document.querySelector("main") || document.body).appendChild(host);
+      }
+      host.dataset.petal = "klein-fold-hud";
+      paintControls(host);
+      paintBingo(document.getElementById("klein-fold-bingo"));
+      try {
+        if (window.GaiaSelfFootPrint && window.GaiaSelfFootPrint.claimKlein) {
+          window.GaiaSelfFootPrint.claimKlein();
+        }
+      } catch (_) {
+      }
       await probe();
-      paint(host);
-    }, 25000);
-    window.addEventListener("hashchange", () => {
-      if (wantFold()) host.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    });
-    return { ok: true };
-  }
-
-  const api = { mount, legacyGlobal: "GaiaKleinFold", v: 1 };
-  const w = window;
-  if (w.GaiaAmalgam && w.GaiaAmalgam.register) {
-    try {
-      w.GaiaAmalgam.register("klein-fold-hud", api);
-    } catch (_) {}
-  }
-  w.GaiaKleinFold = api;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mount());
-  else mount();
+      paintControls(host);
+      const h = (location.hash || "").replace(/^#/, "").toLowerCase();
+      if (["fold", "klein", "klein-fold"].includes(h)) {
+        st.folded = true;
+        applyFold();
+        paintControls(host);
+      }
+      setInterval(async () => {
+        await probe();
+        paintControls(host);
+      }, 3e4);
+      return { ok: true, law: LAW };
+    }
+    const api = {
+      law: LAW,
+      mount,
+      fold: (on) => {
+        st.folded = on !== false;
+        applyFold();
+      },
+      fpUrl: SELF_FP,
+      worldFp: WORLD_FP,
+      legacyGlobal: "GaiaKleinFold",
+      v: 3
+    };
+    register("klein-fold-hud", api);
+    window.GaiaKleinFold = api;
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mount());
+    else mount();
+  })();
 })();

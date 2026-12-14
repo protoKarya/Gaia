@@ -1,0 +1,4802 @@
+{
+  "ok": true,
+  "organ": "wave-j-spring-harvest",
+  "ts": "2026-12-13T20:54:47Z",
+  "law": "reuse spring capability_registry \u00b7 no parallel registry \u00b7 advertise\u2260proof",
+  "effort_weights": {
+    "wetSpring": 0.3,
+    "neuralSpring": 0.25,
+    "primalSpring": 0.2,
+    "groundSpring": 0.1,
+    "hotSpring": 0.1,
+    "airSpring": 0.02,
+    "healthSpring": 0.01,
+    "ludoSpring": 0.01,
+    "coralForge": 0.005,
+    "rustChip": 0.005
+  },
+  "springs": {
+    "airSpring": {
+      "path": "gardens/springs/airSpring/capability_registry.toml",
+      "present": true,
+      "capability_count": 57,
+      "capabilities": [
+        {
+          "id": "science.et0_fao56",
+          "spring": "airSpring",
+          "description": "FAO-56 Penman-Monteith reference evapotranspiration (Allen et al. 1998)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.et0_hargreaves",
+          "spring": "airSpring",
+          "description": "Hargreaves-Samani temperature-based ET\u2080 (1985)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.et0_priestley_taylor",
+          "spring": "airSpring",
+          "description": "Priestley-Taylor radiation-based ET\u2080 (1972)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.et0_makkink",
+          "spring": "airSpring",
+          "description": "Makkink radiation-based ET\u2080 (1957)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.et0_turc",
+          "spring": "airSpring",
+          "description": "Turc temperature-radiation ET\u2080 (1961)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.et0_hamon",
+          "spring": "airSpring",
+          "description": "Hamon temperature-based PET (1961)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.et0_blaney_criddle",
+          "spring": "airSpring",
+          "description": "Blaney-Criddle temperature-based PET (1950)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.water_balance",
+          "spring": "airSpring",
+          "description": "FAO-56 Chapter 8 daily soil water balance scheduling",
+          "stability": "stable",
+          "domain": "ecology.irrigation",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.yield_response",
+          "spring": "airSpring",
+          "description": "Stewart (1977) yield response to water stress",
+          "stability": "stable",
+          "domain": "ecology.crop",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.richards_1d",
+          "spring": "airSpring",
+          "description": "Richards equation 1D (van Genuchten-Mualem retention + Picard iteration)",
+          "stability": "stable",
+          "domain": "ecology.soil_physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.scs_cn_runoff",
+          "spring": "airSpring",
+          "description": "SCS curve number rainfall-runoff (USDA 1972)",
+          "stability": "stable",
+          "domain": "ecology.hydrology",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.green_ampt_infiltration",
+          "spring": "airSpring",
+          "description": "Green-Ampt infiltration with Newton-Raphson (1911)",
+          "stability": "stable",
+          "domain": "ecology.hydrology",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.soil_moisture_topp",
+          "spring": "airSpring",
+          "description": "Topp equation soil moisture from dielectric permittivity",
+          "stability": "stable",
+          "domain": "ecology.sensors",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pedotransfer_saxton_rawls",
+          "spring": "airSpring",
+          "description": "Saxton-Rawls 2006 pedotransfer functions (texture \u2192 hydraulic properties)",
+          "stability": "stable",
+          "domain": "ecology.soil_physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.dual_kc",
+          "spring": "airSpring",
+          "description": "FAO-56 Chapter 7 dual crop coefficient (Kcb + Ke partitioning)",
+          "stability": "stable",
+          "domain": "ecology.irrigation",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.sensor_calibration",
+          "spring": "airSpring",
+          "description": "CS616/EC5/SoilWatch 10 sensor calibration (Dong et al. 2020/2024)",
+          "stability": "stable",
+          "domain": "ecology.sensors",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.gdd",
+          "spring": "airSpring",
+          "description": "Growing degree days accumulation and Kc-from-GDD mapping",
+          "stability": "stable",
+          "domain": "ecology.crop",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.shannon_diversity",
+          "spring": "airSpring",
+          "description": "Shannon H' diversity index with evenness",
+          "stability": "stable",
+          "domain": "ecology.diversity",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.bray_curtis",
+          "spring": "airSpring",
+          "description": "Bray-Curtis dissimilarity for community comparison",
+          "stability": "stable",
+          "domain": "ecology.diversity",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.anderson_coupling",
+          "spring": "airSpring",
+          "description": "Anderson localization coupling (\u03b8 \u2192 S_e \u2192 d_eff \u2192 QS regime)",
+          "stability": "stable",
+          "domain": "ecology.geophysics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.thornthwaite",
+          "spring": "airSpring",
+          "description": "Thornthwaite monthly ET\u2080 from temperature heat index (1948)",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.spi_drought_index",
+          "spring": "airSpring",
+          "description": "Standardized Precipitation Index (gamma MLE \u2192 normal quantile)",
+          "stability": "stable",
+          "domain": "ecology.climatology",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.autocorrelation",
+          "spring": "airSpring",
+          "description": "Autocorrelation function for time series analysis",
+          "stability": "stable",
+          "domain": "ecology.timeseries",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.gamma_cdf",
+          "spring": "airSpring",
+          "description": "Gamma CDF via regularized incomplete gamma function",
+          "stability": "stable",
+          "domain": "ecology.statistics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.et0_fao56",
+          "spring": "airSpring",
+          "description": "Alias: FAO-56 PM ET\u2080 via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.et0_hargreaves",
+          "spring": "airSpring",
+          "description": "Alias: Hargreaves-Samani ET\u2080 via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.water_balance",
+          "spring": "airSpring",
+          "description": "Alias: water balance via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.irrigation",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.yield_response",
+          "spring": "airSpring",
+          "description": "Alias: Stewart yield response via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.crop",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.full_pipeline",
+          "spring": "airSpring",
+          "description": "Full ecology pipeline: weather \u2192 ET\u2080 \u2192 Kc \u2192 WB \u2192 yield",
+          "stability": "stable",
+          "domain": "ecology.pipeline",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.spi_drought_index",
+          "spring": "airSpring",
+          "description": "Alias: SPI drought index via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.climatology",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.autocorrelation",
+          "spring": "airSpring",
+          "description": "Alias: autocorrelation via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.timeseries",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.et0_priestley_taylor",
+          "spring": "airSpring",
+          "description": "Alias: Priestley-Taylor ET\u2080 via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.et0_makkink",
+          "spring": "airSpring",
+          "description": "Alias: Makkink ET\u2080 via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.et0_turc",
+          "spring": "airSpring",
+          "description": "Alias: Turc ET\u2080 via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.et0_hamon",
+          "spring": "airSpring",
+          "description": "Alias: Hamon ET\u2080 via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.et0_blaney_criddle",
+          "spring": "airSpring",
+          "description": "Alias: Blaney-Criddle ET\u2080 via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.evapotranspiration",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ecology.timeseries",
+          "spring": "airSpring",
+          "description": "Alias: time-series operations via ecology domain",
+          "stability": "stable",
+          "domain": "ecology.timeseries",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.begin",
+          "spring": "airSpring",
+          "description": "Start a provenance session for experiment tracking",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.record",
+          "spring": "airSpring",
+          "description": "Record a step in the provenance chain",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.complete",
+          "spring": "airSpring",
+          "description": "Complete and seal a provenance session",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.status",
+          "spring": "airSpring",
+          "description": "Query provenance session status",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.timeseries",
+          "spring": "airSpring",
+          "description": "Cross-spring time series exchange (weather, soil moisture)",
+          "stability": "stable",
+          "domain": "ecology.timeseries",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.forward",
+          "spring": "airSpring",
+          "description": "Forward requests to upstream primals by capability",
+          "stability": "stable",
+          "domain": "coordination",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.discover",
+          "spring": "airSpring",
+          "description": "Discover available primals and their capabilities",
+          "stability": "stable",
+          "domain": "coordination",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.announce",
+          "spring": "airSpring",
+          "description": "Single-call registration replacing lifecycle.register + capability.register + method.register",
+          "stability": "stable",
+          "domain": "coordination",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.info",
+          "spring": "airSpring",
+          "description": "Primal metadata introspection (version, capabilities, niche, signal tiers)",
+          "stability": "stable",
+          "domain": "coordination",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.liveness",
+          "spring": "airSpring",
+          "description": "biomeOS liveness probe",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.readiness",
+          "spring": "airSpring",
+          "description": "biomeOS readiness probe",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "composition.status",
+          "spring": "airSpring",
+          "description": "biomeOS composition status: active_users, primal_health, resource_pressure",
+          "stability": "stable",
+          "domain": "composition",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "method.register",
+          "spring": "airSpring",
+          "description": "biomeOS v3.51 dynamic method registration for semantic routing",
+          "stability": "stable",
+          "domain": "composition",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "capability.list",
+          "spring": "airSpring",
+          "description": "List all capabilities this niche provides",
+          "stability": "stable",
+          "domain": "coordination",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "data.cross_spring_weather",
+          "spring": "airSpring",
+          "description": "Cross-spring weather data exchange",
+          "stability": "stable",
+          "domain": "data",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.offload",
+          "spring": "airSpring",
+          "description": "Offload compute to toadStool via Node Atomic",
+          "stability": "evolving",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "data.weather",
+          "spring": "airSpring",
+          "description": "Weather data retrieval via NestGate",
+          "stability": "stable",
+          "domain": "data",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.embed",
+          "spring": "airSpring",
+          "description": "Embed soil sensor profiles for similarity search via Squirrel",
+          "stability": "evolving",
+          "domain": "inference",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.complete",
+          "spring": "airSpring",
+          "description": "Structured completion for crop parameter suggestion via Squirrel",
+          "stability": "evolving",
+          "domain": "inference",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.models",
+          "spring": "airSpring",
+          "description": "List available inference models from Squirrel",
+          "stability": "evolving",
+          "domain": "inference",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        }
+      ],
+      "weight": 0.02
+    },
+    "groundSpring": {
+      "path": "gardens/springs/groundSpring/capability_registry.toml",
+      "present": true,
+      "capability_count": 16,
+      "capabilities": [
+        {
+          "id": "measurement.noise_decomposition",
+          "spring": "groundSpring",
+          "description": "Bias-variance error decomposition (RMSE, MBE, R\u00b2, IA)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.anderson_validation",
+          "spring": "groundSpring",
+          "description": "Anderson localization Lyapunov exponent validation",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.bootstrap",
+          "spring": "groundSpring",
+          "description": "Bootstrap confidence intervals (mean, median, std)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.rarefaction",
+          "spring": "groundSpring",
+          "description": "Multinomial rarefaction for sequencing noise analysis",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.drift",
+          "spring": "groundSpring",
+          "description": "Drift vs selection in finite populations (Wright-Fisher, Kimura)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.rare_biosphere",
+          "spring": "groundSpring",
+          "description": "Rare biosphere detection (Chao1, detection power)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.gillespie",
+          "spring": "groundSpring",
+          "description": "Stochastic chemical kinetics (Gillespie SSA)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.bistable",
+          "spring": "groundSpring",
+          "description": "Bistable phenotypic switching (c-di-GMP circuit)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.quasispecies",
+          "spring": "groundSpring",
+          "description": "Eigen quasispecies error threshold estimation",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.band_edge",
+          "spring": "groundSpring",
+          "description": "Band structure of periodic tight-binding chains",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.parity_check",
+          "spring": "groundSpring",
+          "description": "Cross-substrate parity validation (CPU vs GPU)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.et0_propagation",
+          "spring": "groundSpring",
+          "description": "FAO-56 Penman-Monteith ET\u2080 uncertainty propagation",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.freeze_out",
+          "spring": "groundSpring",
+          "description": "Freeze-out curve chi-squared fitting (2D grid search)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.regime_classification",
+          "spring": "groundSpring",
+          "description": "ESN-based regime classification",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.spectral_features",
+          "spring": "groundSpring",
+          "description": "Spectral function reconstruction (Tikhonov regularization)",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "measurement.uncertainty_budget",
+          "spring": "groundSpring",
+          "description": "Multi-source uncertainty budget estimation",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        }
+      ],
+      "weight": 0.1
+    },
+    "wetSpring": {
+      "path": "gardens/springs/wetSpring/capability_registry.toml",
+      "present": true,
+      "capability_count": 47,
+      "capabilities": [
+        {
+          "id": "science.diversity",
+          "spring": "wetSpring",
+          "description": "Alpha/beta diversity metrics (Shannon, Simpson, Chao1, Bray-Curtis)",
+          "stability": "stable",
+          "domain": "ecology.diversity",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.qs_model",
+          "spring": "wetSpring",
+          "description": "Quorum-sensing biofilm ODE models (Waters 2008, Fernandez 2020)",
+          "stability": "stable",
+          "domain": "ecology.qs_model",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.anderson",
+          "spring": "wetSpring",
+          "description": "Anderson spectral disorder analysis (2D/3D lattice)",
+          "stability": "stable",
+          "domain": "ecology.anderson",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.kinetics",
+          "spring": "wetSpring",
+          "description": "Biogas production curve fitting (Gompertz, first-order, Monod, Haldane)",
+          "stability": "stable",
+          "domain": "ecology.kinetics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.alignment",
+          "spring": "wetSpring",
+          "description": "Smith-Waterman local sequence alignment",
+          "stability": "stable",
+          "domain": "ecology.alignment",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.taxonomy",
+          "spring": "wetSpring",
+          "description": "Naive Bayes k-mer classification (RDP-style)",
+          "stability": "stable",
+          "domain": "ecology.taxonomy",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.phylogenetics",
+          "spring": "wetSpring",
+          "description": "Robinson-Foulds tree distance and phylogenetic placement",
+          "stability": "stable",
+          "domain": "ecology.phylogenetics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.nmf",
+          "spring": "wetSpring",
+          "description": "Non-negative Matrix Factorization for drug repurposing",
+          "stability": "stable",
+          "domain": "ecology.nmf",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.ncbi_fetch",
+          "spring": "wetSpring",
+          "description": "NCBI sequence retrieval (E-search, EFetch, SRA)",
+          "stability": "stable",
+          "domain": "ecology.ncbi",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.full_pipeline",
+          "spring": "wetSpring",
+          "description": "End-to-end 16S amplicon analysis pipeline",
+          "stability": "stable",
+          "domain": "ecology.pipeline",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.timeseries",
+          "spring": "wetSpring",
+          "description": "Cross-spring time series analysis",
+          "stability": "stable",
+          "domain": "ecology.timeseries",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.timeseries_diversity",
+          "spring": "wetSpring",
+          "description": "Diversity tracking on time series abundances",
+          "stability": "stable",
+          "domain": "ecology.timeseries",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.begin",
+          "spring": "wetSpring",
+          "description": "Start provenance-tracked session",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.record",
+          "spring": "wetSpring",
+          "description": "Record step in provenance DAG",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.complete",
+          "spring": "wetSpring",
+          "description": "Dehydrate, commit, and attribute provenance session",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.export_braid",
+          "spring": "wetSpring",
+          "description": "Export ferment transcript braid for downstream consumers (lithoSpore contract)",
+          "stability": "stable",
+          "domain": "provenance",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "brain.observe",
+          "spring": "wetSpring",
+          "description": "Neural observation for bio sentinel monitoring",
+          "stability": "evolving",
+          "domain": "brain",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "brain.attention",
+          "spring": "wetSpring",
+          "description": "Attention-weighted observation aggregation",
+          "stability": "evolving",
+          "domain": "brain",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "brain.urgency",
+          "spring": "wetSpring",
+          "description": "Urgency scoring for time-sensitive observations",
+          "stability": "evolving",
+          "domain": "brain",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "metrics.snapshot",
+          "spring": "wetSpring",
+          "description": "Server metrics snapshot (calls, errors, latency)",
+          "stability": "stable",
+          "domain": "metrics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ai.ecology_interpret",
+          "spring": "wetSpring",
+          "description": "Forward ecology queries to Squirrel AI with graceful degradation",
+          "stability": "evolving",
+          "domain": "ecology.ai_assist",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.gonzales.dose_response",
+          "spring": "wetSpring",
+          "description": "Gonzales JAK inhibitor dose-response (Hill equation)",
+          "stability": "evolving",
+          "domain": "ecology.gonzales",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.gonzales.pk_decay",
+          "spring": "wetSpring",
+          "description": "Gonzales pharmacokinetic decay modeling",
+          "stability": "evolving",
+          "domain": "ecology.gonzales",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.gonzales.tissue_lattice",
+          "spring": "wetSpring",
+          "description": "Gonzales tissue binding lattice (Anderson disorder mapping)",
+          "stability": "evolving",
+          "domain": "ecology.gonzales",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.anderson.biome_atlas",
+          "spring": "wetSpring",
+          "description": "Anderson biome atlas (multi-environment disorder sweep)",
+          "stability": "stable",
+          "domain": "ecology.anderson",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.anderson.disorder_sweep",
+          "spring": "wetSpring",
+          "description": "Anderson disorder strength parameter sweep",
+          "stability": "stable",
+          "domain": "ecology.anderson",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.anderson.hormesis",
+          "spring": "wetSpring",
+          "description": "Anderson-hormesis cross-domain analysis",
+          "stability": "stable",
+          "domain": "ecology.anderson",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.anderson.cross_species",
+          "spring": "wetSpring",
+          "description": "Anderson cross-species spectral comparison",
+          "stability": "stable",
+          "domain": "ecology.anderson",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "data.fetch.chembl",
+          "spring": "wetSpring",
+          "description": "Fetch compound data from ChEMBL",
+          "stability": "evolving",
+          "domain": "data.ingestion",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "data.fetch.pubchem",
+          "spring": "wetSpring",
+          "description": "Fetch compound data from PubChem",
+          "stability": "evolving",
+          "domain": "data.ingestion",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "data.fetch.register_table",
+          "spring": "wetSpring",
+          "description": "Register external data table in NestGate",
+          "stability": "evolving",
+          "domain": "data.ingestion",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "vault.store",
+          "spring": "wetSpring",
+          "description": "Store encrypted consent-gated data",
+          "stability": "evolving",
+          "domain": "vault",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "vault.retrieve",
+          "spring": "wetSpring",
+          "description": "Retrieve encrypted consent-gated data",
+          "stability": "evolving",
+          "domain": "vault",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "vault.consent.verify",
+          "spring": "wetSpring",
+          "description": "Verify consent status for vault access",
+          "stability": "evolving",
+          "domain": "vault",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "composition.science_health",
+          "spring": "wetSpring",
+          "description": "Science pipeline composition health per COMPOSITION_HEALTH_STANDARD",
+          "stability": "stable",
+          "domain": "composition",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "composition.mesh_health",
+          "spring": "wetSpring",
+          "description": "NUCLEUS mesh health audit with version skew detection (Wave 111 Stream 6)",
+          "stability": "stable",
+          "domain": "composition",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.check",
+          "spring": "wetSpring",
+          "description": "Full health and readiness check",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.liveness",
+          "spring": "wetSpring",
+          "description": "Minimal liveness probe (process alive)",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.ping",
+          "spring": "wetSpring",
+          "description": "Alias for health.liveness \u2014 biomeOS/graph executor UDS probe compatibility",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.readiness",
+          "spring": "wetSpring",
+          "description": "Readiness probe (subsystems + substrate)",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "lifecycle.status",
+          "spring": "wetSpring",
+          "description": "DEPLOYMENT_BEHAVIOR_STANDARD v1.0: primal name, version, status, uptime",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.propose",
+          "spring": "wetSpring",
+          "description": "Create a new ionic bond proposal",
+          "stability": "evolving",
+          "domain": "bonding",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.accept",
+          "spring": "wetSpring",
+          "description": "Accept a pending ionic bond proposal",
+          "stability": "evolving",
+          "domain": "bonding",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.reject",
+          "spring": "wetSpring",
+          "description": "Reject a pending ionic bond proposal",
+          "stability": "evolving",
+          "domain": "bonding",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.status",
+          "spring": "wetSpring",
+          "description": "Query ionic bond contract state",
+          "stability": "evolving",
+          "domain": "bonding",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.terminate",
+          "spring": "wetSpring",
+          "description": "Initiate graceful ionic bond termination with provenance seal",
+          "stability": "evolving",
+          "domain": "bonding",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.list",
+          "spring": "wetSpring",
+          "description": "Enumerate ionic bond contracts by state",
+          "stability": "evolving",
+          "domain": "bonding",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        }
+      ],
+      "weight": 0.3
+    },
+    "healthSpring": {
+      "path": "gardens/springs/healthSpring/config/capability_registry.toml",
+      "present": true,
+      "capability_count": 180,
+      "capabilities": [
+        {
+          "id": "science.pkpd.hill_dose_response",
+          "spring": "healthSpring",
+          "description": "science.pkpd.hill_dose_response",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.one_compartment_pk",
+          "spring": "healthSpring",
+          "description": "science.pkpd.one_compartment_pk",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.two_compartment_pk",
+          "spring": "healthSpring",
+          "description": "science.pkpd.two_compartment_pk",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.pbpk_simulate",
+          "spring": "healthSpring",
+          "description": "science.pkpd.pbpk_simulate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.population_pk",
+          "spring": "healthSpring",
+          "description": "science.pkpd.population_pk",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.allometric_scale",
+          "spring": "healthSpring",
+          "description": "science.pkpd.allometric_scale",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.auc_trapezoidal",
+          "spring": "healthSpring",
+          "description": "science.pkpd.auc_trapezoidal",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.nlme_foce",
+          "spring": "healthSpring",
+          "description": "science.pkpd.nlme_foce",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.nlme_saem",
+          "spring": "healthSpring",
+          "description": "science.pkpd.nlme_saem",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.nca_analysis",
+          "spring": "healthSpring",
+          "description": "science.pkpd.nca_analysis",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.cwres_diagnostics",
+          "spring": "healthSpring",
+          "description": "science.pkpd.cwres_diagnostics",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.vpc_simulate",
+          "spring": "healthSpring",
+          "description": "science.pkpd.vpc_simulate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.gof_compute",
+          "spring": "healthSpring",
+          "description": "science.pkpd.gof_compute",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.pkpd.michaelis_menten_nonlinear",
+          "spring": "healthSpring",
+          "description": "science.pkpd.michaelis_menten_nonlinear",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.shannon_index",
+          "spring": "healthSpring",
+          "description": "science.microbiome.shannon_index",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.simpson_index",
+          "spring": "healthSpring",
+          "description": "science.microbiome.simpson_index",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.pielou_evenness",
+          "spring": "healthSpring",
+          "description": "science.microbiome.pielou_evenness",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.chao1",
+          "spring": "healthSpring",
+          "description": "science.microbiome.chao1",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.anderson_gut",
+          "spring": "healthSpring",
+          "description": "science.microbiome.anderson_gut",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.colonization_resistance",
+          "spring": "healthSpring",
+          "description": "science.microbiome.colonization_resistance",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.fmt_blend",
+          "spring": "healthSpring",
+          "description": "science.microbiome.fmt_blend",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.bray_curtis",
+          "spring": "healthSpring",
+          "description": "science.microbiome.bray_curtis",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.antibiotic_perturbation",
+          "spring": "healthSpring",
+          "description": "science.microbiome.antibiotic_perturbation",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.scfa_production",
+          "spring": "healthSpring",
+          "description": "science.microbiome.scfa_production",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.gut_brain_serotonin",
+          "spring": "healthSpring",
+          "description": "science.microbiome.gut_brain_serotonin",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.qs_gene_profile",
+          "spring": "healthSpring",
+          "description": "science.microbiome.qs_gene_profile",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.microbiome.qs_effective_disorder",
+          "spring": "healthSpring",
+          "description": "science.microbiome.qs_effective_disorder",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.pan_tompkins",
+          "spring": "healthSpring",
+          "description": "science.biosignal.pan_tompkins",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.hrv_metrics",
+          "spring": "healthSpring",
+          "description": "science.biosignal.hrv_metrics",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.ppg_spo2",
+          "spring": "healthSpring",
+          "description": "science.biosignal.ppg_spo2",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.eda_analysis",
+          "spring": "healthSpring",
+          "description": "science.biosignal.eda_analysis",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.eda_stress_detection",
+          "spring": "healthSpring",
+          "description": "science.biosignal.eda_stress_detection",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.arrhythmia_classification",
+          "spring": "healthSpring",
+          "description": "science.biosignal.arrhythmia_classification",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.fuse_channels",
+          "spring": "healthSpring",
+          "description": "science.biosignal.fuse_channels",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.biosignal.wfdb_decode",
+          "spring": "healthSpring",
+          "description": "science.biosignal.wfdb_decode",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.endocrine.testosterone_pk",
+          "spring": "healthSpring",
+          "description": "science.endocrine.testosterone_pk",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.endocrine.trt_outcomes",
+          "spring": "healthSpring",
+          "description": "science.endocrine.trt_outcomes",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.endocrine.population_trt",
+          "spring": "healthSpring",
+          "description": "science.endocrine.population_trt",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.endocrine.hrv_trt_response",
+          "spring": "healthSpring",
+          "description": "science.endocrine.hrv_trt_response",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.endocrine.cardiac_risk",
+          "spring": "healthSpring",
+          "description": "science.endocrine.cardiac_risk",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.diagnostic.assess_patient",
+          "spring": "healthSpring",
+          "description": "science.diagnostic.assess_patient",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.diagnostic.population_montecarlo",
+          "spring": "healthSpring",
+          "description": "science.diagnostic.population_montecarlo",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.diagnostic.composite_risk",
+          "spring": "healthSpring",
+          "description": "science.diagnostic.composite_risk",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.clinical.trt_scenario",
+          "spring": "healthSpring",
+          "description": "science.clinical.trt_scenario",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.clinical.patient_parameterize",
+          "spring": "healthSpring",
+          "description": "science.clinical.patient_parameterize",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.clinical.risk_annotate",
+          "spring": "healthSpring",
+          "description": "science.clinical.risk_annotate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.comparative.cross_species_pk",
+          "spring": "healthSpring",
+          "description": "science.comparative.cross_species_pk",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.comparative.canine_il31",
+          "spring": "healthSpring",
+          "description": "science.comparative.canine_il31",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.comparative.canine_jak1",
+          "spring": "healthSpring",
+          "description": "science.comparative.canine_jak1",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.discovery.matrix_score",
+          "spring": "healthSpring",
+          "description": "science.discovery.matrix_score",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.discovery.hts_analysis",
+          "spring": "healthSpring",
+          "description": "science.discovery.hts_analysis",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.discovery.compound_library",
+          "spring": "healthSpring",
+          "description": "science.discovery.compound_library",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.discovery.fibrosis_pathway",
+          "spring": "healthSpring",
+          "description": "science.discovery.fibrosis_pathway",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.toxicology.biphasic_dose_response",
+          "spring": "healthSpring",
+          "description": "science.toxicology.biphasic_dose_response",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.toxicology.toxicity_landscape",
+          "spring": "healthSpring",
+          "description": "science.toxicology.toxicity_landscape",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.toxicology.hormetic_optimum",
+          "spring": "healthSpring",
+          "description": "science.toxicology.hormetic_optimum",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.simulation.mechanistic_fitness",
+          "spring": "healthSpring",
+          "description": "science.simulation.mechanistic_fitness",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.simulation.ecosystem_simulate",
+          "spring": "healthSpring",
+          "description": "science.simulation.ecosystem_simulate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.pharmacology",
+          "spring": "healthSpring",
+          "description": "health.pharmacology",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.genomics",
+          "spring": "healthSpring",
+          "description": "health.genomics",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.clinical",
+          "spring": "healthSpring",
+          "description": "health.clinical",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.de_identify",
+          "spring": "healthSpring",
+          "description": "health.de_identify",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.aggregate",
+          "spring": "healthSpring",
+          "description": "health.aggregate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.liveness",
+          "spring": "healthSpring",
+          "description": "health.liveness",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.readiness",
+          "spring": "healthSpring",
+          "description": "health.readiness",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.check",
+          "spring": "healthSpring",
+          "description": "health.check",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.monitor",
+          "spring": "healthSpring",
+          "description": "health.monitor",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.probe",
+          "spring": "healthSpring",
+          "description": "health.probe",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "composition.health_health",
+          "spring": "healthSpring",
+          "description": "composition.health_health",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "composition.status",
+          "spring": "healthSpring",
+          "description": "composition.status",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "identity.get",
+          "spring": "healthSpring",
+          "description": "identity.get",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "capability.list",
+          "spring": "healthSpring",
+          "description": "capability.list",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mcp.tools.list",
+          "spring": "healthSpring",
+          "description": "mcp.tools.list",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "method.register",
+          "spring": "healthSpring",
+          "description": "method.register",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.begin",
+          "spring": "healthSpring",
+          "description": "provenance.begin",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.record",
+          "spring": "healthSpring",
+          "description": "provenance.record",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.complete",
+          "spring": "healthSpring",
+          "description": "provenance.complete",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.status",
+          "spring": "healthSpring",
+          "description": "provenance.status",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.forward",
+          "spring": "healthSpring",
+          "description": "primal.forward",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.discover",
+          "spring": "healthSpring",
+          "description": "primal.discover",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.offload",
+          "spring": "healthSpring",
+          "description": "compute.offload",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.shader_compile",
+          "spring": "healthSpring",
+          "description": "compute.shader_compile",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "data.fetch",
+          "spring": "healthSpring",
+          "description": "data.fetch",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "model.inference_route",
+          "spring": "healthSpring",
+          "description": "model.inference_route",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.complete",
+          "spring": "healthSpring",
+          "description": "inference.complete",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.embed",
+          "spring": "healthSpring",
+          "description": "inference.embed",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.models",
+          "spring": "healthSpring",
+          "description": "inference.models",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.route",
+          "spring": "healthSpring",
+          "description": "inference.route",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.hash",
+          "spring": "healthSpring",
+          "description": "crypto.hash",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.sign",
+          "spring": "healthSpring",
+          "description": "crypto.sign",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.contract.propose",
+          "spring": "healthSpring",
+          "description": "crypto.contract.propose",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.contract.countersign",
+          "spring": "healthSpring",
+          "description": "crypto.contract.countersign",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.contract.verify",
+          "spring": "healthSpring",
+          "description": "crypto.contract.verify",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.propose",
+          "spring": "healthSpring",
+          "description": "bonding.propose",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.accept",
+          "spring": "healthSpring",
+          "description": "bonding.accept",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.modify_scope",
+          "spring": "healthSpring",
+          "description": "bonding.modify_scope",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.status",
+          "spring": "healthSpring",
+          "description": "bonding.status",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "bonding.terminate",
+          "spring": "healthSpring",
+          "description": "bonding.terminate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "discovery.find_by_capability",
+          "spring": "healthSpring",
+          "description": "discovery.find_by_capability",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "storage.store",
+          "spring": "healthSpring",
+          "description": "storage.store",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "storage.retrieve",
+          "spring": "healthSpring",
+          "description": "storage.retrieve",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.compile",
+          "spring": "healthSpring",
+          "description": "shader.compile",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.session.create",
+          "spring": "healthSpring",
+          "description": "dag.session.create",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.event.append",
+          "spring": "healthSpring",
+          "description": "dag.event.append",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.merkle.root",
+          "spring": "healthSpring",
+          "description": "dag.merkle.root",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.merkle.verify",
+          "spring": "healthSpring",
+          "description": "dag.merkle.verify",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.create_node",
+          "spring": "healthSpring",
+          "description": "dag.create_node",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.query",
+          "spring": "healthSpring",
+          "description": "dag.query",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.create_session",
+          "spring": "healthSpring",
+          "description": "dag.create_session",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.append_event",
+          "spring": "healthSpring",
+          "description": "dag.append_event",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.dehydrate",
+          "spring": "healthSpring",
+          "description": "dag.dehydrate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "spine.create",
+          "spring": "healthSpring",
+          "description": "spine.create",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "entry.append",
+          "spring": "healthSpring",
+          "description": "entry.append",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "spine.seal",
+          "spring": "healthSpring",
+          "description": "spine.seal",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "entry.get",
+          "spring": "healthSpring",
+          "description": "entry.get",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "commit.session",
+          "spring": "healthSpring",
+          "description": "commit.session",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "content.store",
+          "spring": "healthSpring",
+          "description": "content.store",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "content.retrieve",
+          "spring": "healthSpring",
+          "description": "content.retrieve",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "braid.create",
+          "spring": "healthSpring",
+          "description": "braid.create",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "braid.commit",
+          "spring": "healthSpring",
+          "description": "braid.commit",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "braid.get",
+          "spring": "healthSpring",
+          "description": "braid.get",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "braid.query",
+          "spring": "healthSpring",
+          "description": "braid.query",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "anchoring.anchor",
+          "spring": "healthSpring",
+          "description": "anchoring.anchor",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "anchoring.verify",
+          "spring": "healthSpring",
+          "description": "anchoring.verify",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.create_braid",
+          "spring": "healthSpring",
+          "description": "provenance.create_braid",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "security.audit_log",
+          "spring": "healthSpring",
+          "description": "security.audit_log",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "baseline.observe",
+          "spring": "healthSpring",
+          "description": "baseline.observe",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "baseline.anomaly",
+          "spring": "healthSpring",
+          "description": "baseline.anomaly",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "metadata.scan",
+          "spring": "healthSpring",
+          "description": "metadata.scan",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "response.graduated",
+          "spring": "healthSpring",
+          "description": "response.graduated",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "audit.log",
+          "spring": "healthSpring",
+          "description": "audit.log",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "defense.audit",
+          "spring": "healthSpring",
+          "description": "defense.audit",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "beardog.fido2.authenticate",
+          "spring": "healthSpring",
+          "description": "beardog.fido2.authenticate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "beardog.fido2.discover",
+          "spring": "healthSpring",
+          "description": "beardog.fido2.discover",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "beardog.fido2.register",
+          "spring": "healthSpring",
+          "description": "beardog.fido2.register",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "genetic.ceremony_init",
+          "spring": "healthSpring",
+          "description": "genetic.ceremony_init",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "genetic.ceremony_finalize",
+          "spring": "healthSpring",
+          "description": "genetic.ceremony_finalize",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "genetic.derive_key",
+          "spring": "healthSpring",
+          "description": "genetic.derive_key",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "genetic.entropy_contribute",
+          "spring": "healthSpring",
+          "description": "genetic.entropy_contribute",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "certificate.verify",
+          "spring": "healthSpring",
+          "description": "certificate.verify",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.announce",
+          "spring": "healthSpring",
+          "description": "primal.announce",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.info",
+          "spring": "healthSpring",
+          "description": "primal.info",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.list",
+          "spring": "healthSpring",
+          "description": "primal.list",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "signal.dispatch",
+          "spring": "healthSpring",
+          "description": "signal.dispatch",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "nest.store",
+          "spring": "healthSpring",
+          "description": "nest.store",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "nest.commit",
+          "spring": "healthSpring",
+          "description": "nest.commit",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "nest.retrieve",
+          "spring": "healthSpring",
+          "description": "nest.retrieve",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "tower.publish",
+          "spring": "healthSpring",
+          "description": "tower.publish",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "tower.authenticate",
+          "spring": "healthSpring",
+          "description": "tower.authenticate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "tower.discover",
+          "spring": "healthSpring",
+          "description": "tower.discover",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "tower.health",
+          "spring": "healthSpring",
+          "description": "tower.health",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "tower.bootstrap",
+          "spring": "healthSpring",
+          "description": "tower.bootstrap",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "node.compute",
+          "spring": "healthSpring",
+          "description": "node.compute",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "meta.observe",
+          "spring": "healthSpring",
+          "description": "meta.observe",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "meta.intent",
+          "spring": "healthSpring",
+          "description": "meta.intent",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "meta.render",
+          "spring": "healthSpring",
+          "description": "meta.render",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "meta.health",
+          "spring": "healthSpring",
+          "description": "meta.health",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "meta.deploy",
+          "spring": "healthSpring",
+          "description": "meta.deploy",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.mean",
+          "spring": "healthSpring",
+          "description": "stats.mean",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.std_dev",
+          "spring": "healthSpring",
+          "description": "stats.std_dev",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.variance",
+          "spring": "healthSpring",
+          "description": "stats.variance",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.correlation",
+          "spring": "healthSpring",
+          "description": "stats.correlation",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.hill",
+          "spring": "healthSpring",
+          "description": "stats.hill",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.shannon_from_frequencies",
+          "spring": "healthSpring",
+          "description": "stats.shannon_from_frequencies",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.simpson",
+          "spring": "healthSpring",
+          "description": "stats.simpson",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.chao1_classic",
+          "spring": "healthSpring",
+          "description": "stats.chao1_classic",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "stats.bray_curtis",
+          "spring": "healthSpring",
+          "description": "stats.bray_curtis",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "special.anderson_diagonalize",
+          "spring": "healthSpring",
+          "description": "special.anderson_diagonalize",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "rng.uniform",
+          "spring": "healthSpring",
+          "description": "rng.uniform",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.pkpd.mm_auc",
+          "spring": "healthSpring",
+          "description": "health.pkpd.mm_auc",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.microbiome.antibiotic_perturbation",
+          "spring": "healthSpring",
+          "description": "health.microbiome.antibiotic_perturbation",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.biosignal.scr_rate",
+          "spring": "healthSpring",
+          "description": "health.biosignal.scr_rate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "test.method",
+          "spring": "healthSpring",
+          "description": "test.method",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "foo.bar",
+          "spring": "healthSpring",
+          "description": "foo.bar",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "test.sock",
+          "spring": "healthSpring",
+          "description": "test.sock",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "tests.rs",
+          "spring": "healthSpring",
+          "description": "tests.rs",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "manifest.toml",
+          "spring": "healthSpring",
+          "description": "manifest.toml",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "baseline.json",
+          "spring": "healthSpring",
+          "description": "baseline.json",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "biomeos.sock",
+          "spring": "healthSpring",
+          "description": "biomeos.sock",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mock_pt.sock",
+          "spring": "healthSpring",
+          "description": "mock_pt.sock",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        }
+      ],
+      "weight": 0.01
+    },
+    "hotSpring": {
+      "path": "gardens/springs/hotSpring/barracuda/config/capability_registry.toml",
+      "present": true,
+      "capability_count": 137,
+      "capabilities": [
+        {
+          "id": "physics.lattice_qcd",
+          "spring": "hotSpring",
+          "description": "physics.lattice_qcd",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.lattice_gauge_update",
+          "spring": "hotSpring",
+          "description": "physics.lattice_gauge_update",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.hmc_trajectory",
+          "spring": "hotSpring",
+          "description": "physics.hmc_trajectory",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.wilson_dirac",
+          "spring": "hotSpring",
+          "description": "physics.wilson_dirac",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.molecular_dynamics",
+          "spring": "hotSpring",
+          "description": "physics.molecular_dynamics",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.fluid",
+          "spring": "hotSpring",
+          "description": "physics.fluid",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.nuclear_eos",
+          "spring": "hotSpring",
+          "description": "physics.nuclear_eos",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.thermal",
+          "spring": "hotSpring",
+          "description": "physics.thermal",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "physics.radiation",
+          "spring": "hotSpring",
+          "description": "physics.radiation",
+          "stability": "stable",
+          "domain": "physics",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.df64",
+          "spring": "hotSpring",
+          "description": "compute.df64",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.cg_solver",
+          "spring": "hotSpring",
+          "description": "compute.cg_solver",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.gradient_flow",
+          "spring": "hotSpring",
+          "description": "compute.gradient_flow",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.f64",
+          "spring": "hotSpring",
+          "description": "compute.f64",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "composition.health",
+          "spring": "hotSpring",
+          "description": "composition.health",
+          "stability": "stable",
+          "domain": "composition",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health",
+          "spring": "hotSpring",
+          "description": "health",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.check",
+          "spring": "hotSpring",
+          "description": "health.check",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.liveness",
+          "spring": "hotSpring",
+          "description": "health.liveness",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.readiness",
+          "spring": "hotSpring",
+          "description": "health.readiness",
+          "stability": "stable",
+          "domain": "health",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "capabilities.list",
+          "spring": "hotSpring",
+          "description": "capabilities.list",
+          "stability": "stable",
+          "domain": "capabilities",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mcp.tools.list",
+          "spring": "hotSpring",
+          "description": "mcp.tools.list",
+          "stability": "stable",
+          "domain": "mcp",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.complete",
+          "spring": "hotSpring",
+          "description": "inference.complete",
+          "stability": "evolving",
+          "domain": "inference",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.embed",
+          "spring": "hotSpring",
+          "description": "inference.embed",
+          "stability": "evolving",
+          "domain": "inference",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.models",
+          "spring": "hotSpring",
+          "description": "inference.models",
+          "stability": "evolving",
+          "domain": "inference",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "security.audit_log",
+          "spring": "hotSpring",
+          "description": "security.audit_log",
+          "stability": "evolving",
+          "domain": "defense",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "security.audit_event",
+          "spring": "hotSpring",
+          "description": "security.audit_event",
+          "stability": "evolving",
+          "domain": "defense",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "defense.scan",
+          "spring": "hotSpring",
+          "description": "defense.scan",
+          "stability": "evolving",
+          "domain": "defense",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "defense.status",
+          "spring": "hotSpring",
+          "description": "defense.status",
+          "stability": "evolving",
+          "domain": "defense",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "recon.scan",
+          "spring": "hotSpring",
+          "description": "recon.scan",
+          "stability": "evolving",
+          "domain": "defense",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "threat.assess",
+          "spring": "hotSpring",
+          "description": "threat.assess",
+          "stability": "evolving",
+          "domain": "defense",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.sign_ed25519",
+          "spring": "hotSpring",
+          "description": "crypto.sign_ed25519",
+          "stability": "stable",
+          "domain": "crypto",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.verify_ed25519",
+          "spring": "hotSpring",
+          "description": "crypto.verify_ed25519",
+          "stability": "stable",
+          "domain": "crypto",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "signal.dispatch",
+          "spring": "hotSpring",
+          "description": "signal.dispatch",
+          "stability": "evolving",
+          "domain": "signal",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch.submit",
+          "spring": "hotSpring",
+          "description": "compute.dispatch.submit",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch.capabilities",
+          "spring": "hotSpring",
+          "description": "compute.dispatch.capabilities",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch.result",
+          "spring": "hotSpring",
+          "description": "compute.dispatch.result",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch.status",
+          "spring": "hotSpring",
+          "description": "compute.dispatch.status",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch.forward",
+          "spring": "hotSpring",
+          "description": "compute.dispatch.forward",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "toadstool.validate",
+          "spring": "hotSpring",
+          "description": "toadstool.validate",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "toadstool.list_workloads",
+          "spring": "hotSpring",
+          "description": "toadstool.list_workloads",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.status",
+          "spring": "hotSpring",
+          "description": "ember.status",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.list",
+          "spring": "hotSpring",
+          "description": "ember.list",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.reacquire",
+          "spring": "hotSpring",
+          "description": "ember.reacquire",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.list",
+          "spring": "hotSpring",
+          "description": "device.list",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.status",
+          "spring": "hotSpring",
+          "description": "device.status",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.reacquire",
+          "spring": "hotSpring",
+          "description": "device.reacquire",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.swap",
+          "spring": "hotSpring",
+          "description": "device.swap",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.warm_catch",
+          "spring": "hotSpring",
+          "description": "device.warm_catch",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.vfio.open",
+          "spring": "hotSpring",
+          "description": "device.vfio.open",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.vfio.roundtrip",
+          "spring": "hotSpring",
+          "description": "device.vfio.roundtrip",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.gr.init",
+          "spring": "hotSpring",
+          "description": "device.gr.init",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.context.init",
+          "spring": "hotSpring",
+          "description": "compute.context.init",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mmio.read32",
+          "spring": "hotSpring",
+          "description": "mmio.read32",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mmio.write32",
+          "spring": "hotSpring",
+          "description": "mmio.write32",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mmio.batch",
+          "spring": "hotSpring",
+          "description": "mmio.batch",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mmio.pramin.read32",
+          "spring": "hotSpring",
+          "description": "mmio.pramin.read32",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mmio.bar0.probe",
+          "spring": "hotSpring",
+          "description": "mmio.bar0.probe",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mmio.falcon.status",
+          "spring": "hotSpring",
+          "description": "mmio.falcon.status",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.warm_cycle",
+          "spring": "hotSpring",
+          "description": "ember.warm_cycle",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.adopt_device",
+          "spring": "hotSpring",
+          "description": "ember.adopt_device",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.fecs.state",
+          "spring": "hotSpring",
+          "description": "ember.fecs.state",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.device.health",
+          "spring": "hotSpring",
+          "description": "ember.device.health",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.device.recover",
+          "spring": "hotSpring",
+          "description": "ember.device.recover",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.swap",
+          "spring": "hotSpring",
+          "description": "ember.swap",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "sovereign.boot",
+          "spring": "hotSpring",
+          "description": "sovereign.boot",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "gpu.query_info",
+          "spring": "hotSpring",
+          "description": "gpu.query_info",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "gpu.query_memory",
+          "spring": "hotSpring",
+          "description": "gpu.query_memory",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "gpu.query_telemetry",
+          "spring": "hotSpring",
+          "description": "gpu.query_telemetry",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.observe",
+          "spring": "hotSpring",
+          "description": "compute.hardware.observe",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.status",
+          "spring": "hotSpring",
+          "description": "compute.hardware.status",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.vfio_devices",
+          "spring": "hotSpring",
+          "description": "compute.hardware.vfio_devices",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch.pipeline.submit",
+          "spring": "hotSpring",
+          "description": "compute.dispatch.pipeline.submit",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch.pipeline.status",
+          "spring": "hotSpring",
+          "description": "compute.dispatch.pipeline.status",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.performance_surface.report",
+          "spring": "hotSpring",
+          "description": "compute.performance_surface.report",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.performance_surface.query",
+          "spring": "hotSpring",
+          "description": "compute.performance_surface.query",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.performance_surface.list",
+          "spring": "hotSpring",
+          "description": "compute.performance_surface.list",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.route.multi_unit",
+          "spring": "hotSpring",
+          "description": "compute.route.multi_unit",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.distill",
+          "spring": "hotSpring",
+          "description": "compute.hardware.distill",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.apply",
+          "spring": "hotSpring",
+          "description": "compute.hardware.apply",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.share_recipe",
+          "spring": "hotSpring",
+          "description": "compute.hardware.share_recipe",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.auto_init",
+          "spring": "hotSpring",
+          "description": "compute.hardware.auto_init",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.hardware.auto_init_all",
+          "spring": "hotSpring",
+          "description": "compute.hardware.auto_init_all",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.dispatch",
+          "spring": "hotSpring",
+          "description": "shader.dispatch",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "auth.check",
+          "spring": "hotSpring",
+          "description": "auth.check",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "auth.mode",
+          "spring": "hotSpring",
+          "description": "auth.mode",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "auth.peer_info",
+          "spring": "hotSpring",
+          "description": "auth.peer_info",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.query",
+          "spring": "hotSpring",
+          "description": "provenance.query",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.get",
+          "spring": "hotSpring",
+          "description": "provenance.get",
+          "stability": "stable",
+          "domain": "compute",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "precision.route",
+          "spring": "hotSpring",
+          "description": "precision.route",
+          "stability": "stable",
+          "domain": "math",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.compile.wgsl",
+          "spring": "hotSpring",
+          "description": "shader.compile.wgsl",
+          "stability": "stable",
+          "domain": "shader",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.compile.spirv",
+          "spring": "hotSpring",
+          "description": "shader.compile.spirv",
+          "stability": "stable",
+          "domain": "shader",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.compile.wgsl.multi",
+          "spring": "hotSpring",
+          "description": "shader.compile.wgsl.multi",
+          "stability": "stable",
+          "domain": "shader",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.compile.gemm",
+          "spring": "hotSpring",
+          "description": "shader.compile.gemm",
+          "stability": "stable",
+          "domain": "shader",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.compile.status",
+          "spring": "hotSpring",
+          "description": "shader.compile.status",
+          "stability": "stable",
+          "domain": "shader",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "shader.compile.capabilities",
+          "spring": "hotSpring",
+          "description": "shader.compile.capabilities",
+          "stability": "stable",
+          "domain": "shader",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "storage.store",
+          "spring": "hotSpring",
+          "description": "storage.store",
+          "stability": "stable",
+          "domain": "storage",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "storage.retrieve",
+          "spring": "hotSpring",
+          "description": "storage.retrieve",
+          "stability": "stable",
+          "domain": "storage",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "storage.list",
+          "spring": "hotSpring",
+          "description": "storage.list",
+          "stability": "stable",
+          "domain": "storage",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.session.create",
+          "spring": "hotSpring",
+          "description": "dag.session.create",
+          "stability": "stable",
+          "domain": "dag",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.event.append",
+          "spring": "hotSpring",
+          "description": "dag.event.append",
+          "stability": "stable",
+          "domain": "dag",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.merkle.root",
+          "spring": "hotSpring",
+          "description": "dag.merkle.root",
+          "stability": "stable",
+          "domain": "dag",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "dag.merkle.verify",
+          "spring": "hotSpring",
+          "description": "dag.merkle.verify",
+          "stability": "stable",
+          "domain": "dag",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "spine.create",
+          "spring": "hotSpring",
+          "description": "spine.create",
+          "stability": "stable",
+          "domain": "ledger",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "entry.append",
+          "spring": "hotSpring",
+          "description": "entry.append",
+          "stability": "stable",
+          "domain": "ledger",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "session.commit",
+          "spring": "hotSpring",
+          "description": "session.commit",
+          "stability": "stable",
+          "domain": "ledger",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "certificate.mint",
+          "spring": "hotSpring",
+          "description": "certificate.mint",
+          "stability": "stable",
+          "domain": "ledger",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "braid.create",
+          "spring": "hotSpring",
+          "description": "braid.create",
+          "stability": "stable",
+          "domain": "attribution",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "braid.commit",
+          "spring": "hotSpring",
+          "description": "braid.commit",
+          "stability": "stable",
+          "domain": "attribution",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.graph",
+          "spring": "hotSpring",
+          "description": "provenance.graph",
+          "stability": "stable",
+          "domain": "attribution",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.export_provo",
+          "spring": "hotSpring",
+          "description": "provenance.export_provo",
+          "stability": "stable",
+          "domain": "attribution",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "attribution.chain",
+          "spring": "hotSpring",
+          "description": "attribution.chain",
+          "stability": "stable",
+          "domain": "attribution",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "discovery.find_primals",
+          "spring": "hotSpring",
+          "description": "discovery.find_primals",
+          "stability": "stable",
+          "domain": "discovery",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "discovery.announce",
+          "spring": "hotSpring",
+          "description": "discovery.announce",
+          "stability": "stable",
+          "domain": "discovery",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.list",
+          "spring": "hotSpring",
+          "description": "primal.list",
+          "stability": "stable",
+          "domain": "primal",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "visualization.render",
+          "spring": "hotSpring",
+          "description": "visualization.render",
+          "stability": "stable",
+          "domain": "visualization",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "visualization.render.scene",
+          "spring": "hotSpring",
+          "description": "visualization.render.scene",
+          "stability": "stable",
+          "domain": "visualization",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "visualization.render.stream",
+          "spring": "hotSpring",
+          "description": "visualization.render.stream",
+          "stability": "stable",
+          "domain": "visualization",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "interaction.subscribe",
+          "spring": "hotSpring",
+          "description": "interaction.subscribe",
+          "stability": "stable",
+          "domain": "visualization",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "interaction.poll",
+          "spring": "hotSpring",
+          "description": "interaction.poll",
+          "stability": "stable",
+          "domain": "visualization",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.announce",
+          "spring": "hotSpring",
+          "description": "primal.announce",
+          "stability": "unknown",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.prepare_dma",
+          "spring": "hotSpring",
+          "description": "ember.prepare_dma",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.cleanup_dma",
+          "spring": "hotSpring",
+          "description": "ember.cleanup_dma",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.pramin.read",
+          "spring": "hotSpring",
+          "description": "ember.pramin.read",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.pramin.write",
+          "spring": "hotSpring",
+          "description": "ember.pramin.write",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.falcon.upload_imem",
+          "spring": "hotSpring",
+          "description": "ember.falcon.upload_imem",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.falcon.upload_dmem",
+          "spring": "hotSpring",
+          "description": "ember.falcon.upload_dmem",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.falcon.start_cpu",
+          "spring": "hotSpring",
+          "description": "ember.falcon.start_cpu",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ember.falcon.poll",
+          "spring": "hotSpring",
+          "description": "ember.falcon.poll",
+          "stability": "evolving",
+          "domain": "ember",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.get",
+          "spring": "hotSpring",
+          "description": "device.get",
+          "stability": "evolving",
+          "domain": "device",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.reset",
+          "spring": "hotSpring",
+          "description": "device.reset",
+          "stability": "evolving",
+          "domain": "device",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.resurrect",
+          "spring": "hotSpring",
+          "description": "device.resurrect",
+          "stability": "evolving",
+          "domain": "device",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "device.experiment_lifecycle",
+          "spring": "hotSpring",
+          "description": "device.experiment_lifecycle",
+          "stability": "evolving",
+          "domain": "device",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "sovereign.init",
+          "spring": "hotSpring",
+          "description": "sovereign.init",
+          "stability": "evolving",
+          "domain": "sovereign",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "sovereign.defense_status",
+          "spring": "hotSpring",
+          "description": "sovereign.defense_status",
+          "stability": "evolving",
+          "domain": "sovereign",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "sovereign.watchdog_status",
+          "spring": "hotSpring",
+          "description": "sovereign.watchdog_status",
+          "stability": "evolving",
+          "domain": "sovereign",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ledger.record",
+          "spring": "hotSpring",
+          "description": "ledger.record",
+          "stability": "evolving",
+          "domain": "ledger",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "attribution.braid",
+          "spring": "hotSpring",
+          "description": "attribution.braid",
+          "stability": "evolving",
+          "domain": "attribution",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "attribution.query",
+          "spring": "hotSpring",
+          "description": "attribution.query",
+          "stability": "evolving",
+          "domain": "attribution",
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        }
+      ],
+      "weight": 0.1
+    },
+    "ludoSpring": {
+      "path": "gardens/springs/ludoSpring/config/capability_registry.toml",
+      "present": true,
+      "capability_count": 33,
+      "capabilities": [
+        {
+          "id": "game.evaluate_flow",
+          "spring": "ludoSpring",
+          "description": "game.evaluate_flow",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.fitts_cost",
+          "spring": "ludoSpring",
+          "description": "game.fitts_cost",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.engagement",
+          "spring": "ludoSpring",
+          "description": "game.engagement",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.analyze_ui",
+          "spring": "ludoSpring",
+          "description": "game.analyze_ui",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.accessibility",
+          "spring": "ludoSpring",
+          "description": "game.accessibility",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.wfc_step",
+          "spring": "ludoSpring",
+          "description": "game.wfc_step",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.difficulty_adjustment",
+          "spring": "ludoSpring",
+          "description": "game.difficulty_adjustment",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.generate_noise",
+          "spring": "ludoSpring",
+          "description": "game.generate_noise",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.begin_session",
+          "spring": "ludoSpring",
+          "description": "game.begin_session",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.record_action",
+          "spring": "ludoSpring",
+          "description": "game.record_action",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.complete_session",
+          "spring": "ludoSpring",
+          "description": "game.complete_session",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.poll_telemetry",
+          "spring": "ludoSpring",
+          "description": "game.poll_telemetry",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.npc_dialogue",
+          "spring": "ludoSpring",
+          "description": "game.npc_dialogue",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.narrate_action",
+          "spring": "ludoSpring",
+          "description": "game.narrate_action",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.voice_check",
+          "spring": "ludoSpring",
+          "description": "game.voice_check",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.push_scene",
+          "spring": "ludoSpring",
+          "description": "game.push_scene",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.tick",
+          "spring": "ludoSpring",
+          "description": "game.tick",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.subscribe_interaction",
+          "spring": "ludoSpring",
+          "description": "game.subscribe_interaction",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.poll_interaction",
+          "spring": "ludoSpring",
+          "description": "game.poll_interaction",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.query_vertices",
+          "spring": "ludoSpring",
+          "description": "game.query_vertices",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.mint_certificate",
+          "spring": "ludoSpring",
+          "description": "game.mint_certificate",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.storage_put",
+          "spring": "ludoSpring",
+          "description": "game.storage_put",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.storage_get",
+          "spring": "ludoSpring",
+          "description": "game.storage_get",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.gpu.fog_of_war",
+          "spring": "ludoSpring",
+          "description": "game.gpu.fog_of_war",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.gpu.tile_lighting",
+          "spring": "ludoSpring",
+          "description": "game.gpu.tile_lighting",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.gpu.pathfind",
+          "spring": "ludoSpring",
+          "description": "game.gpu.pathfind",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.gpu.perlin_terrain",
+          "spring": "ludoSpring",
+          "description": "game.gpu.perlin_terrain",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "game.gpu.batch_raycast",
+          "spring": "ludoSpring",
+          "description": "game.gpu.batch_raycast",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.liveness",
+          "spring": "ludoSpring",
+          "description": "health.liveness",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.readiness",
+          "spring": "ludoSpring",
+          "description": "health.readiness",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.version",
+          "spring": "ludoSpring",
+          "description": "health.version",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.drain",
+          "spring": "ludoSpring",
+          "description": "health.drain",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "method.describe",
+          "spring": "ludoSpring",
+          "description": "method.describe",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        }
+      ],
+      "weight": 0.01
+    },
+    "neuralSpring": {
+      "path": "gardens/springs/neuralSpring/config/capability_registry.toml",
+      "present": true,
+      "capability_count": 51,
+      "capabilities": [
+        {
+          "id": "science.spectral_analysis",
+          "spring": "neuralSpring",
+          "description": "Weight matrix spectral analysis (eigenvalues, IPR, level spacing)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.anderson_localization",
+          "spring": "neuralSpring",
+          "description": "Anderson localization regime classification and disorder sweeps",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.hessian_eigen",
+          "spring": "neuralSpring",
+          "description": "Loss landscape Hessian eigendecomposition and saddle index",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.agent_coordination",
+          "spring": "neuralSpring",
+          "description": "Multi-agent quorum sensing coordination metrics",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.ipr",
+          "spring": "neuralSpring",
+          "description": "Inverse participation ratio computation for localization",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.disorder_sweep",
+          "spring": "neuralSpring",
+          "description": "Parametric disorder sweep with spectral observables",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.training_trajectory",
+          "spring": "neuralSpring",
+          "description": "Training monitor FSM with drift detection and early stopping",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.evoformer_block",
+          "spring": "neuralSpring",
+          "description": "AlphaFold2 Evoformer MSA+pair representation update",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.structure_module",
+          "spring": "neuralSpring",
+          "description": "AlphaFold2/3 structure module (IPA, backbone update)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.folding_health",
+          "spring": "neuralSpring",
+          "description": "Protein folding confidence metrics (pLDDT, PAE, pTM)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.gpu_dispatch",
+          "spring": "neuralSpring",
+          "description": "Capability-based GPU/CPU dispatch for numerical operations",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.cross_spring_provenance",
+          "spring": "neuralSpring",
+          "description": "Cross-spring validation provenance chain queries",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.cross_spring_benchmark",
+          "spring": "neuralSpring",
+          "description": "Cross-spring benchmark execution and comparison",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.precision_routing",
+          "spring": "neuralSpring",
+          "description": "f32/f64/emulated-f64 precision tier routing",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.ltee_allele_classifier",
+          "spring": "neuralSpring",
+          "description": "B3 LSTM+HMM+ESN allele trajectory classifier (Good 2017, lithoSpore Module 3)",
+          "stability": "evolving",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.ltee_citrate_esn",
+          "spring": "neuralSpring",
+          "description": "B4 ESN citrate early-warning classifier (Blount 2008, lithoSpore Module 4)",
+          "stability": "evolving",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.eigensolve",
+          "spring": "neuralSpring",
+          "description": "Eigendecomposition via Householder QR (spectral pipeline root stage)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.digester_anderson_coupling",
+          "spring": "neuralSpring",
+          "description": "Digester-Anderson disorder coupling (bioprocess \u00d7 spectral)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.isomorphic_reservoir",
+          "spring": "neuralSpring",
+          "description": "Isomorphic ESN reservoir spectral analysis across domains",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.wdm_ensemble_qs",
+          "spring": "neuralSpring",
+          "description": "WDM ensemble quorum sensing (disorder \u00d7 game theory)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.introgression_nn",
+          "spring": "neuralSpring",
+          "description": "HMM introgression detection on neural network weight layers",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "science.attention_anderson",
+          "spring": "neuralSpring",
+          "description": "Attention mechanism spectral analysis (Anderson localization in transformers)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.liveness",
+          "spring": "neuralSpring",
+          "description": "Liveness probe (is the primal running?)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.readiness",
+          "spring": "neuralSpring",
+          "description": "Readiness probe (is the primal ready to accept work?)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "health.check",
+          "spring": "neuralSpring",
+          "description": "Combined health triad check (liveness + readiness in one call)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.complete",
+          "spring": "neuralSpring",
+          "description": "Text completion via Squirrel \u2192 provider chain (Ollama fallback until native WGSL inference)",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.embed",
+          "spring": "neuralSpring",
+          "description": "Text embedding via Squirrel \u2192 provider chain",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.models",
+          "spring": "neuralSpring",
+          "description": "List available inference models and their capabilities",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.begin",
+          "spring": "neuralSpring",
+          "description": "Begin a provenance tracking session for an experiment",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.record",
+          "spring": "neuralSpring",
+          "description": "Record a step in an active provenance session",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.complete",
+          "spring": "neuralSpring",
+          "description": "Complete and finalize a provenance session",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "provenance.status",
+          "spring": "neuralSpring",
+          "description": "Query status of provenance sessions",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.forward",
+          "spring": "neuralSpring",
+          "description": "Forward a request to another primal via capability routing",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.discover",
+          "spring": "neuralSpring",
+          "description": "Discover niche capabilities and primal composition",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "primal.announce",
+          "spring": "neuralSpring",
+          "description": "Wave 17 signal API: single-call primal announcement replacing nucleus.register + capability.register",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "capability.list",
+          "spring": "neuralSpring",
+          "description": "List all capabilities this niche exposes to biomeOS",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "identity.get",
+          "spring": "neuralSpring",
+          "description": "T4 primal identity: name, niche, version, domain, license, capabilities",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mcp.tools.list",
+          "spring": "neuralSpring",
+          "description": "MCP tool registry: all capabilities as discoverable tools with schemas",
+          "stability": "stable",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.dispatch",
+          "spring": "neuralSpring",
+          "description": "toadStool-mediated compute dispatch for spectral science workloads",
+          "stability": "evolving",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "compute.offload",
+          "spring": "neuralSpring",
+          "description": "Node Atomic compute offload via dispatcher (GPU/CPU routing)",
+          "stability": "evolving",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "composition.status",
+          "spring": "neuralSpring",
+          "description": "biomeOS v3.51 composition status: active_users, primal_health, resource_pressure",
+          "stability": "evolving",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "method.register",
+          "spring": "neuralSpring",
+          "description": "biomeOS v3.51 dynamic method registration: register spring-specific methods without manual config",
+          "stability": "evolving",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "security.audit_log",
+          "spring": "neuralSpring",
+          "description": "skunkBat JH-5 audit log forwarding: cross-primal audit events to rhizoCrypt DAG + sweetGrass braid",
+          "stability": "evolving",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.register_provider",
+          "spring": "neuralSpring",
+          "description": "Register neuralSpring as an inference provider with Squirrel: provider_id, socket path, supported capabilities",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "inference.unregister_provider",
+          "spring": "neuralSpring",
+          "description": "Unregister neuralSpring as an inference provider from Squirrel",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "nest.store",
+          "spring": "neuralSpring",
+          "description": "Store data via biomeOS signal dispatch: decomposes to NestGate content.put + provenance trio",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "nest.commit",
+          "spring": "neuralSpring",
+          "description": "Commit a provenance session via biomeOS signal dispatch",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "ml.mlp_infer",
+          "spring": "neuralSpring",
+          "description": "barraCuda MLP forward inference via IPC \u2014 supports cross-gate dispatch through Songbird mesh",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "discovery.peers",
+          "spring": "neuralSpring",
+          "description": "Songbird mesh peer discovery: query known peers and cross-gate topology",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "mesh.init",
+          "spring": "neuralSpring",
+          "description": "Songbird mesh initialization: join or create mesh network with bootstrap peers",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        },
+        {
+          "id": "crypto.btsp_handshake",
+          "spring": "neuralSpring",
+          "description": "BearDog BTSP cross-gate trust handshake: Ed25519 challenge-response verification",
+          "stability": "experimental",
+          "domain": null,
+          "claim": "advertisement_not_execution_proof",
+          "license": "AGPL-3.0-or-later"
+        }
+      ],
+      "weight": 0.25
+    },
+    "primalSpring": {
+      "present": false,
+      "capability_count": 0,
+      "capabilities": [],
+      "weight": 0.2
+    },
+    "coralForge": {
+      "present": false,
+      "capability_count": 0,
+      "capabilities": [],
+      "weight": 0.005
+    },
+    "rustChip": {
+      "present": false,
+      "capability_count": 0,
+      "capabilities": [],
+      "weight": 0.005
+    }
+  },
+  "gaps": [
+    {
+      "spring": "primalSpring",
+      "status": "external_or_missing_tree",
+      "note": "primalSpring not in gardens/springs \u2014 composition via /api/mesh-capabilities + Wave I place"
+    },
+    {
+      "spring": "coralForge",
+      "status": "capability_unavailable",
+      "note": "no capability_registry.toml under gardens/springs"
+    },
+    {
+      "spring": "rustChip",
+      "status": "capability_unavailable",
+      "note": "no capability_registry.toml under gardens/springs"
+    }
+  ],
+  "total_methods": 521,
+  "public": "N:\\Gaia\\data\\gut\\commercial-capability-projection.json"
+}

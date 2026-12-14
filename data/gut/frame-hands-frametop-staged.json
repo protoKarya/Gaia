@@ -1,0 +1,16 @@
+{
+  "organ": "frame-hands-frametop-staged",
+  "ts": "2026-12-10T16:58:00Z",
+  "status": "installer_staged",
+  "path": "Frametop",
+  "version": "0.4.2",
+  "frame_build": "20261201.6121205",
+  "installer": "/home/steamos/Downloads/FrametopInstaller.flatpak",
+  "next": "In-headset Desktop → install flatpak → open Frametop Installer → Hand tracking + NPU (needs sudo once)",
+  "reddit": {
+    "public": "Frametop",
+    "closed_demos": "Zmienny",
+    "diy": "spyjacob"
+  },
+  "doc": "infra/FRAME_HANDS_FRAMETOP.md"
+}

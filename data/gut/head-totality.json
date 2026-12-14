@@ -1,7 +1,15 @@
 {
   "ok": true,
   "organ": "head",
-  "law": "HEAD totality bubble sits ATOP nestgate.io · github.io is CROWN/MASK · keep the mesh",
+  "law": "HEAD totality bubble sits ATOP nestgate.io · fly organism Gaia=brain·HUD=eye·nestgate=body · github.io is CROWN/MASK · keep the mesh",
+  "fly_organism": {
+    "law": "Gaia=flyBrain · HUD=compound eye · nestgate.io=fly BODY",
+    "brain": "https://hud.primals.eco/flybrain",
+    "eye": "https://hud.primals.eco/senses",
+    "body": "https://nestgate.io/",
+    "gut": "/data/gut/flybrain-hud-eyeball.json",
+    "handoff": "wateringHole/handoffs/HANDOFF_FLYBRAIN_COMPOUND_EYE_NESTGATE_BODY_019.md"
+  },
   "stack": [
     {
       "layer": "CROWN",
@@ -11,13 +19,18 @@
     },
     {
       "layer": "HEAD",
-      "aka": "totality bubble",
+      "aka": "totality bubble · flyBrain + compound eye",
       "sits_atop": "https://nestgate.io/",
       "organs": [
         {
+          "id": "flybrain",
+          "home": "https://hud.primals.eco/flybrain",
+          "role": "Gaia IS flyBrain · software NPU · drives compound eye"
+        },
+        {
           "id": "hud",
           "home": "https://hud.primals.eco/senses",
-          "role": "sovereign senses · Trefoil SKIN · CIS mesh catch"
+          "role": "compound eye · ommatidia · Trefoil SKIN · CIS mesh catch"
         },
         {
           "id": "footprint",
@@ -39,9 +52,9 @@
     },
     {
       "layer": "BODY",
-      "aka": "seat · neck · THROUGH",
+      "aka": "fly BODY · seat · neck · THROUGH",
       "home": "https://nestgate.io/",
-      "role": "Klein tube · oral nest · HEAD sits here · near primals.eco"
+      "role": "nestgate.io = fly BODY · Klein tube · compound eye sits here · near primals.eco"
     },
     {
       "layer": "LAND",
@@ -70,5 +83,6 @@
     "numinous": "https://github.com/blisspixel/numinous",
     "cans": "Michael James McCulloch · CANS · S/H/R topology under task credit"
   },
-  "stamp": "2026-12-07"
+  "stamp": "2026-12-10",
+  "stamp_note": "fly organism compound-eye rebuild · nestgate BODY"
 }

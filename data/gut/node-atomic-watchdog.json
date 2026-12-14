@@ -1,0 +1,13 @@
+﻿{
+    "organ":  "node-atomic-watchdog",
+    "ts":  "2026-12-14T23:18:01.9249506Z",
+    "law":  "NODE ATOMICS persist · Restart via watchdog · coral:7794 toad:7792 barra:7793",
+    "action":  "ok",
+    "listening":  3,
+    "ports":  {
+                  "toadstool":  true,
+                  "coralreef":  true,
+                  "barracuda":  true
+              },
+    "ok":  true
+}

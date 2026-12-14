@@ -1,7 +1,7 @@
 /* MEITOU protein · emitted from RNA petals/senses-boot.ts · do not hand-edit */
 "use strict";
 (() => {
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/result.ts
+  // node_modules/@protokarya/rustscript/src/result.ts
   function Ok(value) {
     return { ok: true, value };
   }
@@ -9,7 +9,7 @@
     return { ok: false, error };
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
+  // node_modules/@protokarya/rustscript/src/option.ts
   var NONE = Object.freeze({ some: false });
 
   // shim:amalgam-shim
@@ -25,7 +25,7 @@
   }
 
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/senses-boot.ts
   var st = { tab: "desks", spot: "desk", layer: 2, senses: null, camReady: false };
@@ -84,7 +84,9 @@
     document.body.classList.add("sn-earth-public", "hud-cam-3d");
     document.body.classList.toggle("sn-earth-focus", earthFocus);
     document.body.classList.toggle("fp-cis-live", fpLive);
-    if (fpLive) document.body.classList.remove("sn-earth-focus");
+    if (fpLive) {
+      document.body.classList.remove("sn-earth-focus");
+    }
   }
   function fly(to) {
     const dest = (to || "").toLowerCase();
@@ -174,6 +176,13 @@
     if (["vitruvian", "vitruvius", "live", "corona", "full", "body"].includes(h)) return "vitruvian";
     if (["mesh", "crosstalk", "spore"].includes(h)) return "vitruvian";
     if (["detroit", "record", "publicrecord", "walk", "surface", "tuebor"].includes(h)) return "detroit";
+    if (["flybrain", "fly-brain", "compound-eye", "ommatidia", "npu-eye", "npu"].includes(h)) {
+      try {
+        location.replace("/flybrain");
+      } catch {
+      }
+      return null;
+    }
     if (["primals", "nucleus", "dogfood", "roster"].includes(h)) return "desk";
     if (["university", "forehead", "gaiau", "gaia", "msu"].includes(h)) return "university";
     if (["rain", "thymus", "water", "drops"].includes(h)) return h === "water" ? "water" : "rain";
@@ -261,12 +270,12 @@
     const stage = document.getElementById("hud-stage") || document.body;
     if (!stage || document.getElementById("sn-fp-cis-escape")) return;
     const bo = window.GaiaBodyOrigin;
-    const base = bo?.fpUrl?.() || "http://192.168.4.114:8096/footprint/";
-    const orrery = bo?.orreryUrl?.() || String(base).replace(/\/?$/, "/") + "?view=orrery&keepView=1&cis=1&embed=1";
-    const globe = String(base).replace(/\/?$/, "/") + "?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1";
+    const base = bo?.fpUrl && bo.fpUrl() || "http://192.168.4.114:8096/footprint/";
+    const orrery = bo?.orreryUrl && bo.orreryUrl() || `${String(base).replace(/\/?$/, "/")}?view=orrery&keepView=1&cis=1&embed=1`;
+    const globe = `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
     const box = document.createElement("div");
     box.id = "sn-fp-cis-escape";
-    box.setAttribute("data-law", "senses-redox-2026-12-09 · blank-stage escape \u2192 FootPrint CIS");
+    box.setAttribute("data-law", "senses-redox-2026-12-09 \xB7 blank-stage escape \u2192 FootPrint CIS");
     box.style.cssText = "position:relative;z-index:50;margin:12px auto;max-width:1100px;width:100%;padding:8px";
     box.innerHTML = `<div class="sn-box" style="border-color:#fbbf2455"><h3><span>SENSES \xB7 EMPTY STAGE REDOX</span><span class="sn-pill">FootPrint CIS</span></h3><p class="sn-kv">HUD chassis missing or HTML-fallback \xB7 open FootPrint tip (not another /senses hop)</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><a class="grx-vbtn hot" href="${globe}" target="_blank" rel="noopener">FootPrint globe</a><a class="grx-vbtn" href="${orrery}" target="_blank" rel="noopener">FootPrint orrery</a><a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate BODY</a></div><iframe title="FootPrint CIS escape" src="${globe}" style="width:100%;min-height:52vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe></div>`;
     stage.prepend(box);
@@ -294,11 +303,11 @@
     }
     if (document.getElementById("sn-footprint-live") || document.getElementById("gaia-athome-collapse")) {
       const live = document.getElementById("sn-footprint-live");
-      const iframe = live && live.querySelector("iframe");
+      const iframe = live?.querySelector("iframe");
       if (iframe && /gardens\/proto\/footPrint/i.test(iframe.src || "")) {
         const bo = window.GaiaBodyOrigin;
-        const base = bo?.fpUrl?.() || "http://192.168.4.114:8096/footprint/";
-        iframe.src = String(base).replace(/\/?$/, "/") + "?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1";
+        const base = bo?.fpUrl && bo.fpUrl() || "http://192.168.4.114:8096/footprint/";
+        iframe.src = `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
       }
       if (iframe && iframe.getBoundingClientRect().height > 40) return;
     }
@@ -340,15 +349,25 @@
     ensure("/static/js/redox/emitted/earth-goggles.js?v=1");
     ensure("/static/js/redox/emitted/surface-walk.js?v=1");
     ensure("/static/js/redox/emitted/detroit-desk.js?v=3");
+    ensure("/static/js/redox/emitted/flybrain-live.js?v=1");
+    ensure("/static/js/redox/emitted/compound-eye.js?v=1");
+    ensure("/static/js/redox/emitted/fly-nerve-cluster.js?v=1");
+    ensure("/static/js/redox/emitted/fly-aspect-eyes.js?v=1");
+    ensure("/static/js/redox/emitted/self-footprint.js?v=2");
+    ensure("/static/js/redox/emitted/bingo-bag.js?v=1");
+    ensure("/static/js/redox/emitted/object-membrane.js?v=1");
+    ensure("/static/js/redox/emitted/organism-pi-body.js?v=1");
+    ensure("/static/js/redox/emitted/pi-senses.js?v=4");
+    ensure("/static/js/redox/emitted/pi-budget.js?v=4");
+    ensure("/static/js/redox/emitted/fly-organism-chrome.js?v=1");
+    ensure("/static/js/redox/emitted/bingocube-live.js?v=2");
     ensure("/static/js/redox/emitted/primals-dogfood.js?v=1");
     ensure("/static/js/redox/emitted/gaia-university.js?v=2");
     ensure("/static/js/redox/emitted/hypothesis-lab.js?v=2");
     ensure("/static/js/redox/emitted/gaia-vitruvius.js?v=1");
     ensure("/static/js/redox/emitted/vitruvian-overlay.js?v=2");
     ensure("/static/js/redox/emitted/peace-ratio.js?v=1");
-    ensure("/static/js/redox/emitted/pi-senses.js?v=4");
-    ensure("/static/js/redox/emitted/nestgate-corona.js?v=6");
-    ensure("/static/js/redox/emitted/hud-body-klein.js?v=2");
+    ensure("/static/js/redox/emitted/nestgate-corona.js?v=4");
     ensure("/static/js/redox/emitted/hud-vitruvian-live.js?v=1");
     ensure("/static/js/redox/emitted/sovereign-browse.js?v=3");
     ensure("/static/js/redox/emitted/amalgam-bus.js?v=14");

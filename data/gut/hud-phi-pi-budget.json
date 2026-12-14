@@ -1,0 +1,20 @@
+{
+  "organ": "hud-phi-pi-budget",
+  "ts": "2026-12-11T17:45:00Z",
+  "law": "φ = spacing · π = what is in view vs hidden",
+  "phi": {
+    "value": 1.618033988749895,
+    "spacing": "gap:pad:pad-lg = 1/φ : 1 : φ",
+    "fold": "upper=1/φ²≈38.2% face · lower=1/φ≈61.8% BODY",
+    "bingo_gis": "bingo:GIS = 1:φ inside lower"
+  },
+  "pi": {
+    "chrome_max": "1/π ≈ 0.318 · excess chrome HIDDEN",
+    "content_min": "1−1/π ≈ 0.682 · GIS/BODY always IN VIEW",
+    "reveal": "#pi-budget-chip toggles data-pi-reveal",
+    "attrs": ["data-pi-view", "data-pi-hide", "data-pi-tier", "data-pi-role"]
+  },
+  "css": "static/css/senses-redox.css?v=51",
+  "petal": "static/rustscript/src/petals/pi-budget.ts · v4",
+  "ok": true
+}

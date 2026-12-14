@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "organ": "wave-i-capability-acceptance",
+  "elapsed_s": 47.74,
+  "law": "mesh advertises \u00b7 Gaia discovers \u00b7 HUD expresses \u00b7 human authorizes",
+  "steps": [
+    {
+      "step": 1,
+      "name": "gate_advertises",
+      "ok": true
+    },
+    {
+      "step": 2,
+      "name": "discovery_recognizes",
+      "ok": true,
+      "validated_count": 4,
+      "gate_ids": [
+        "polaris_desk",
+        "eastGate",
+        "biomeGate",
+        "willis"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "hud_presents",
+      "ok": true,
+      "endpoints": [
+        "/api/mesh-capabilities",
+        "/api/local-ai",
+        "/api/capability-surface"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "gaia_discovers_same",
+      "ok": true,
+      "place": {
+        "ok": true,
+        "organ": "capability-place",
+        "workload": "literature",
+        "capability": "inference.ollama",
+        "provider_gate": "polaris_desk",
+        "law": "discover\u00b7compose\u00b7no permanent bind\u00b7no silent cloud",
+        "authorize": "human",
+        "execute": "not_implied_by_discovery"
+      }
+    },
+    {
+      "step": 5,
+      "name": "workload_selects_provider",
+      "ok": true,
+      "provider": "polaris_desk"
+    },
+    {
+      "step": 6,
+      "name": "validated_artifact",
+      "ok": true,
+      "artifact": "N:\\Gaia\\data\\gut\\wave-i-capability-place-artifact.json"
+    },
+    {
+      "step": 7,
+      "name": "resource_availability_updates",
+      "ok": true,
+      "now_before": 1797194992,
+      "now_after": 1797195002
+    },
+    {
+      "step": 8,
+      "name": "disconnect_unavailable",
+      "ok": true,
+      "demo": {
+        "id": "demoGate",
+        "advertised_layer": "unreachable",
+        "live_layer": "unavailable",
+        "live_ip_present": true,
+        "capabilities": [],
+        "freshness": "live_tcp",
+        "claim": "advertisement_not_execution_proof"
+      }
+    },
+    {
+      "step": 9,
+      "name": "reconnect_restores",
+      "ok": true,
+      "validated_after": [
+        "polaris_desk",
+        "eastGate",
+        "biomeGate",
+        "willis"
+      ]
+    },
+    {
+      "step": 10,
+      "name": "public_projection_safe",
+      "ok": true,
+      "services": 8,
+      "lan_leaked": false
+    }
+  ]
+}

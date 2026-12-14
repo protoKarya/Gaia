@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}{{ site.name }}{% endblock %}</title>
+        <base href="{{ site.base_url }}">
+        <link rel="icon" type="image/png" href="static/favicon.png">
+        <link rel="stylesheet" href="css/main.css">
+        {% block meta %}{% endblock meta %}
+    </head>
+<body>
+    <header>
+        <h1>{{ site.name }}</h1>
+        <nav>
+            <a href="./">Home</a>
+            <a href="land/">LAND</a>
+            <a href="head/">HEAD</a>
+            <a href="body/">BODY</a>
+            <a href="crown/">CROWN</a>
+            <a href="other/">OTHER</a>
+            <a href="https://hud.primals.eco/">dissolve LIVE</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; {{ now.year }} {{ site.name }} · SELF FootPrint ≠ Earth</p>
+    </footer>
+    <script type="module" src="static/ts/main.js"></script>
+    <script type="module">
+        import init, * as bindings from './wasm/client.js';
+        const wasm = await init({ module_or_path: './wasm/client_bg.wasm' });
+        window.wasmBindings = bindings;
+        bindings.hydrate_islands();
+    </script>
+</body>
+</html>

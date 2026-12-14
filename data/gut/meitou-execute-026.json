@@ -1,0 +1,29 @@
+{
+  "organ": "meitou-execute",
+  "wave": 26,
+  "ts": "2026-12-11T15:40:00Z",
+  "law": "EXECUTE · RNA first · protein = emit-one · cellMembrane ≡ golgiBody · no new hand-JS",
+  "absorbed_rna": [
+    "fly-nerve-cluster",
+    "fly-aspect-eyes",
+    "self-footprint",
+    "compound-eye",
+    "flybrain-live",
+    "bingo-bag",
+    "object-membrane",
+    "jelly",
+    "disco",
+    "discuss",
+    "lampoon",
+    "viz-hydrate",
+    "gaia-globe-core",
+    "gaia-orrery"
+  ],
+  "chassis_shims": {
+    "static/js/gaia-globe-core.js": "→ emitted/gaia-globe-core.js",
+    "static/js/gaia-orrery.js": "→ emitted/gaia-orrery.js · FootPrint CIS"
+  },
+  "not_browser_petals": ["anderson-check", "ltee-check"],
+  "golgi": "cellMembrane/",
+  "handoff": "wateringHole/handoffs/HANDOFF_MEITOU_EXECUTE_026.md"
+}

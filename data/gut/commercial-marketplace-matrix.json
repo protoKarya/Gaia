@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "organ": "commercial-marketplace-matrix",
+  "ts": "2026-12-13T16:55:00Z",
+  "sources_checked": [
+    "https://www.upwork.com/legal",
+    "https://www.mercor.com/experts/",
+    "https://work.mercor.com/explore",
+    "https://algora.io/",
+    "https://www.aitrainingpay.com/platforms/mercor/pay"
+  ],
+  "platforms": [
+    {
+      "name": "Mercor",
+      "category": "human_supervised_freelance",
+      "go_no_go": "GO",
+      "payment": "fiat_usd_hourly_per_project",
+      "ai_policy": "Platform itself is AI-lab eval work; human resume + AI interview required. No auto-apply.",
+      "api_automation": "NO — human apply only",
+      "fit": "SWE / ML / science expert pools; median SWE ~$90/hr listed Dec 2026",
+      "first_action": "Kevin apply SWE listing + interview",
+      "url": "https://work.mercor.com/explore"
+    },
+    {
+      "name": "Upwork",
+      "category": "human_supervised_freelance",
+      "go_no_go": "GO",
+      "payment": "fiat_usd",
+      "ai_policy": "Generative AI OK for proposals/work unless client restricts or third-party rights violated (ToU 3.2). No misrepresentation. Human submits.",
+      "api_automation": "NO auto-apply without ToS-clear Integration + human review",
+      "fit": "Local AI install, RAG, MCP, Rust/Python gigs",
+      "url": "https://www.upwork.com/legal"
+    },
+    {
+      "name": "Fiverr",
+      "category": "human_supervised_freelance",
+      "go_no_go": "GO",
+      "payment": "fiat_usd",
+      "ai_policy": "Respect gig terms + client brief; disclose AI if required by order",
+      "api_automation": "NO",
+      "fit": "Fixed-scope Local AI / Comfy / docs packages"
+    },
+    {
+      "name": "Kolabtree",
+      "category": "human_supervised_freelance",
+      "go_no_go": "GO",
+      "payment": "fiat_usd",
+      "ai_policy": "Expert originality warranties typical — human owns deliverable judgment",
+      "api_automation": "NO",
+      "fit": "Scientific analysis, bioinformatics, chemistry data"
+    },
+    {
+      "name": "Algora",
+      "category": "human_supervised_freelance",
+      "go_no_go": "GO_CONDITIONAL",
+      "payment": "fiat_via_stripe",
+      "ai_policy": "OSS license of target repo; human PR submit",
+      "api_automation": "Watch public bounties OK; no auto-claim",
+      "fit": "Rust/infra bounties when concrete listing exists; site also pivoted toward OSS recruiting (2026)",
+      "note": "Import specific bounty before effort estimate",
+      "url": "https://algora.io/"
+    },
+    {
+      "name": "Contra",
+      "category": "human_supervised_freelance",
+      "go_no_go": "CONDITIONAL",
+      "payment": "fiat",
+      "ai_policy": "Review ToS at signup",
+      "api_automation": "NO",
+      "fit": "Productized services catalog"
+    },
+    {
+      "name": "Freelancer",
+      "category": "human_supervised_freelance",
+      "go_no_go": "HOLD",
+      "payment": "fiat",
+      "reason": "Higher scam/bid-spam density; prefer Upwork/Fiverr first"
+    },
+    {
+      "name": "Vast.ai",
+      "category": "idle_compute",
+      "go_no_go": "NO_GO_northgate_default",
+      "payment": "marketplace",
+      "reason": "Requires $/kWh model + isolated env; never trust mesh/credentials to third-party renters"
+    },
+    {
+      "name": "Salad",
+      "category": "idle_compute",
+      "go_no_go": "NO_GO_northgate_default",
+      "reason": "Same isolation + opportunity-cost vs sellable deliverables"
+    },
+    {
+      "name": "Nosana",
+      "category": "idle_compute",
+      "go_no_go": "NO_GO_until_econ_proven",
+      "payment": "crypto_adjacent",
+      "reason": "Crypto rails need separate human auth"
+    },
+    {
+      "name": "BasedAgents / Agentics / Make.fun / MoltJobs",
+      "category": "agent_native",
+      "go_no_go": "NO_GO",
+      "reason": "Research leads only — no proven completed fiat transactions + ToS/security clarity for our mesh"
+    }
+  ],
+  "go_criteria": [
+    "Fiat payment path clear",
+    "Human can authorize each external action",
+    "Platform permits AI assist under stated conditions OR work is human-judgment core",
+    "No auto-apply / credential share",
+    "Client data isolatable from public gut/repos"
+  ],
+  "nogo_criteria": [
+    "Requires silent cloud metered AI",
+    "Requires fabricating credentials",
+    "Requires Northgate open to untrusted tenants",
+    "Crypto wallet without Kevin auth",
+    "Undemonstrated agent economy"
+  ]
+}

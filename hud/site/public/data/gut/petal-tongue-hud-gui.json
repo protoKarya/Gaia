@@ -1,0 +1,18 @@
+{
+  "organ": "petal-tongue-hud-gui",
+  "ts": "2026-12-11T18:30:00Z",
+  "law": "petalTongue = HUD GUI/render · WASM paint · ATOMIC lean · SELF FootPrint ≠ Earth",
+  "stack": {
+    "gui": "petalTongue",
+    "host": "static/js/gaia-pt-host.js · window.GaiaPtHost",
+    "wasm": "petal-tongue-wasm (render_binding* ) · soak build → /static/wasm/",
+    "fallback": "GaiaSelfFootPrint SVG grammar (petaltongue_live.rs parity)",
+    "atomic": "http://127.0.0.1:7780/v1 · composition nudge fail-open"
+  },
+  "not": {
+    "earth_globe": "footprint.primals.eco remains World Earth GIS OTHER organ"
+  },
+  "petal": "static/rustscript/src/petals/petal-tongue-hud.ts",
+  "desk": "#pt-hud-chip · PT live|fallback|atomic",
+  "ok": true
+}

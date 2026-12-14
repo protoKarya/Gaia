@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "organ": "wave-g-rag-demo",
+  "scope": "public",
+  "collection": "gaia_public_docs_wave_g",
+  "embed_model": "nomic-embed-text",
+  "reason_model": "qwen3:8b",
+  "gate": "polarisLocal:11434",
+  "query": "How should Gaia route local AI and treat commercial work as ecosystem evolution?",
+  "sources": [
+    "AGENTS.md",
+    "gaia/sovereign-local/LAW.md",
+    "gaia/sovereign-local/MODEL_CATALOG.md",
+    "gaia/sovereign-local/STANDUP.md",
+    "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md"
+  ],
+  "citations": [
+    {
+      "path": "AGENTS.md",
+      "chunk": 0,
+      "score": 0.69905674
+    },
+    {
+      "path": "gaia/sovereign-local/STANDUP.md",
+      "chunk": 0,
+      "score": 0.6764566
+    },
+    {
+      "path": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+      "chunk": 0,
+      "score": 0.6652708
+    },
+    {
+      "path": "wateringHole/handoffs/HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md",
+      "chunk": 3,
+      "score": 0.6458513
+    },
+    {
+      "path": "AGENTS.md",
+      "chunk": 1,
+      "score": 0.62292296
+    }
+  ],
+  "answer": "Gaia routes local AI via **fleet loopback** and **composition over checkpoint**, ensuring sovereignty and no silent cloud. Commercial work is treated as **ecosystem evolution** by applying **external fitness tests**, generalizing insights into capabilities, and iterating toward cleaner, more robust systems.",
+  "points": 21,
+  "elapsed_s": 40.23,
+  "vector_dim": 768,
+  "reason_model_fallback": null,
+  "reason_primary_empty": "hermes4:14b returned empty on first pass",
+  "reason_notes": "hermes4:14b and qwen3 default think-mode can empty response; think=false required"
+}

@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "organ": "mesh-gates-index",
+  "ts": "2026-12-13T20:49:49Z",
+  "ttl_secs": 300,
+  "law": "cache for /api/mesh-capabilities \u00b7 live TCP is truth",
+  "gates": [
+    {
+      "id": "polaris_desk",
+      "layer": "validated",
+      "live_ip": "127.0.0.1"
+    },
+    {
+      "id": "eastGate",
+      "layer": "validated",
+      "live_ip": "192.168.4.248"
+    },
+    {
+      "id": "biomeGate",
+      "layer": "validated",
+      "live_ip": "192.168.4.114"
+    },
+    {
+      "id": "sporeGate",
+      "layer": "reachable",
+      "live_ip": "192.168.4.3"
+    },
+    {
+      "id": "willis",
+      "layer": "validated",
+      "live_ip": "170.64.190.68"
+    },
+    {
+      "id": "blueGate",
+      "layer": "unreachable",
+      "live_ip": "192.168.4.100"
+    },
+    {
+      "id": "ironGate",
+      "layer": "unreachable",
+      "live_ip": "192.168.4.237"
+    },
+    {
+      "id": "graftGate",
+      "layer": "unreachable",
+      "live_ip": "192.168.4.107"
+    },
+    {
+      "id": "southGate",
+      "layer": "unreachable",
+      "live_ip": "192.168.4.148"
+    },
+    {
+      "id": "deckGate",
+      "layer": "unreachable",
+      "live_ip": "192.168.4.176"
+    },
+    {
+      "id": "grapheneGate",
+      "layer": "unreachable",
+      "live_ip": "192.168.9.217"
+    },
+    {
+      "id": "frameGate",
+      "layer": "unreachable",
+      "live_ip": "192.168.9.203"
+    },
+    {
+      "id": "swiftGate",
+      "layer": "offline",
+      "live_ip": ""
+    },
+    {
+      "id": "strandGate",
+      "layer": "offline",
+      "live_ip": ""
+    },
+    {
+      "id": "westGate",
+      "layer": "offline",
+      "live_ip": ""
+    },
+    {
+      "id": "flockGate",
+      "layer": "offline",
+      "live_ip": ""
+    }
+  ]
+}

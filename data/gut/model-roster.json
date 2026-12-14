@@ -1,0 +1,87 @@
+{
+  "census_at": "2026-12-14T19:00:00Z",
+  "deletion": "performed 2026-12-14. Exclusive blobs only. Production tags were not removed.",
+  "removed_bytes": {
+    "polaris_rp_moonlight": 21787105976,
+    "eastGate_tissue_gemma2_tinyllama_1b_moondream_sulphur": 16890947792,
+    "biomeGate_tissue_and_gaia_aliases": 6253,
+    "total": 38678060021
+  },
+  "stores_after_cut": {
+    "polaris_ollama_blobs": 212529131548,
+    "biomeGate_ollama_blobs": 36590939971,
+    "eastGate_ollama_blobs": 106093347621
+  },
+  "downloads": {
+    "status": "performed 2026-12-14 from public Unsloth Hugging Face repos. Byte counts match the published Q4_K_M content lengths.",
+    "source": "huggingface.co/unsloth",
+    "gguf_q4_k_m": {
+      "Qwen3.5-2B": {"bytes": 1280835840, "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223", "seat": "biomeGate /opt/gaia/weights/wave-p", "tag": "qwen3.5:2b", "generated_on_5060": true},
+      "Qwen3.5-4B": {"bytes": 2740937888, "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4", "seat": "biomeGate /opt/gaia/weights/wave-p", "tag": "qwen3.5:4b", "generated_on_5060": true},
+      "Qwen3.5-9B": {"bytes": 5680522464, "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8", "seat": "biomeGate /opt/gaia/weights/wave-p", "tag": "qwen3.5:9b", "generated_on_5060": false},
+      "Gemma4-E2B": {"bytes": 3106738272, "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8", "seat": "biomeGate /opt/gaia/weights/wave-p", "tag": "gemma4:e2b", "generated_on_5060": true},
+      "Gemma4-E4B": {"bytes": 4977171584, "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87", "seat": "biomeGate /opt/gaia/weights/wave-p", "tag": "gemma4:e4b", "generated_on_5060": false}
+    },
+    "training_checkpoint": {
+      "repo": "unsloth/Qwen3.5-2B",
+      "path": "N:\\unsloth-kitchen\\bases\\Qwen3.5-2B",
+      "tree_bytes": 4576905535,
+      "safetensors_bytes": 4548221488,
+      "safetensors_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1"
+    },
+    "chair_copies": "N:\\unsloth-kitchen\\gguf holds 4B, 9B, E2B, and E4B. The 2B GGUF lives on biomeGate."
+  },
+  "hands": {
+    "linux_binary": "primals/squirrel/target/x86_64-unknown-linux-musl/release/gaia-hands",
+    "deployed": "/tmp/gaia-hands on biomeGate",
+    "runtime": "GAIA_RUNTIME=ollama|basalt",
+    "context": "GAIA_NUM_CTX 2048|4096|8192|32768",
+    "cancel": "GAIA_MAX_SECONDS exits 3 and clamps an active unittest. ollama stop runs only when this run loaded the model. A model already in ollama ps is left running. A remote OLLAMA_HOST is never stopped locally.",
+    "isolation": "GAIA_OXIDIZE=1 requires GAIA_HANDS_WORKSPACE to be this root. Shell is python3 -m unittest inside bwrap."
+  },
+  "stores": {
+    "polaris_ollama_blobs": {"bytes": 234316237524, "tags_in_manifests": 22, "path": "N:\\ollama\\models"},
+    "biomeGate_ollama_blobs": {"bytes": 36590946224, "library_tags": 9, "path": "/usr/share/ollama/.ollama/models"},
+    "eastGate_ollama_blobs": {"bytes": 122984295413, "tags": 39, "path": "/usr/share/ollama/.ollama/models"},
+    "basalt_packs": {"qwen4_nvfp4_bytes": 34384266513, "qwen36_nvfp4_bytes": 22642604981},
+    "unsloth_kitchen_gguf_bytes": 667815584
+  },
+  "qdrant": {
+    "gaia_public_docs_wave_g": {"points": 21, "dim": 768, "distance": "Cosine"},
+    "gaia_cas_003": {"points": 1, "dim": 768, "distance": "Cosine"},
+    "required_embed": "nomic-embed-text"
+  },
+  "production": ["qwen3:8b", "qwen3-ctx4k", "basalt/qwen4", "nomic-embed-text", "hermes4:14b"],
+  "ordinary_placement_skip": ["gaia-tissue", "gaia-self", "gaia:latest", "moonlight", "rpmax", "ArliAI", "tinyllama", "kitchen-tinyllama", "gemma2", "sulphur", "moondream", "llama3.2:1b"],
+  "proposed_retire_exclusive_bytes": {
+    "eastGate_tissue_gemma2_tinyllama_1b_moondream_sulphur": 16890947792,
+    "polaris_rp_moonlight": 21787105976,
+    "biomeGate_tissue_and_gaia_aliases": 6253
+  },
+  "challengers_on_disk": ["qwen3.5:2b", "qwen3.5:4b", "qwen3.5:9b", "gemma4:e2b", "gemma4:e4b"],
+  "challengers_not_on_disk": ["Qwen3.5-0.8B", "Gemma4-12B", "Gemma4-26B-A4B", "Granite-4.2-3B", "Granite-4.2-8B", "Granite-4.2-30B", "gpt-oss-20b", "gpt-oss-120b"],
+  "neuralspring_promotion": "A challenger replaces a production pin only when the same held-out tasks show equal or better accepted patches, autonomous correction, and human interventions, and the weights fit the gate beside BarraCUDA. Training loss and tokens per second do not promote. Rollback is the previous pin digest.",
+  "unsloth_bases": {
+    "on_disk": "TinyLlama Q4_K_M in N:\\unsloth-kitchen, plus the Qwen3.5-2B training checkpoint at N:\\unsloth-kitchen\\bases\\Qwen3.5-2B. Apache-2.0. No adapter trained. A GGUF is not the trainer input.",
+    "preferred_not_on_disk": "Qwen3.5-0.8B. The 2B checkpoint is local. Do not start QLoRA while Frostpunk holds the 5090."
+  },
+  "class_leaders": {
+    "exact_coding_hamming": "tie. qwen3:8b, qwen3.5:4b, qwen3.5:2b, gemma4:e2b, and qwen2.5-coder:1.5b all passed on attempt 1 with 0 human interventions. Pin retained.",
+    "autonomous_correction_complement": "tie. qwen3:8b and qwen3.5:4b passed on attempt 1. qwen3.5:2b, gemma4:e2b, and qwen2.5-coder:1.5b failed three attempts. Pin retained. Tokens per second do not break the tie.",
+    "structured_extraction": "tie. qwen3:8b, gemma4:e2b, and qwen2.5-coder:1.5b passed. qwen3.5:2b and qwen3.5:4b failed. Pin retained.",
+    "compiler_diagnostic": "qwen3:8b, qwen3.5:4b, qwen3.5:2b, and qwen2.5-coder:1.5b passed. gemma4:e2b failed. Pin retained.",
+    "test_failure_interpretation": "qwen3:8b, qwen3.5:4b, qwen3.5:2b, and qwen2.5-coder:1.5b passed. gemma4:e2b failed. Pin retained.",
+    "tool_selection": "tie. qwen3.5:2b and qwen3.5:4b passed. qwen3:8b, gemma4:e2b, and qwen2.5-coder:1.5b failed the first-word check. This does not replace the pin.",
+    "scientific_phred": "tie. deterministic, qwen3:8b, qwen3.5:4b, and qwen2.5-coder:1.5b passed. qwen3.5:2b and gemma4:e2b failed. Deterministic wall was 0.04 s. Pin retained."
+  },
+  "training_feasibility": "blocked. Checkpoint is verified. biomeGate has Python 3.14.4 only, no uv and no python3.12, and 6821 MiB free beside barracuda. Do not install into the system interpreter. Inference fit of the 2B GGUF was 2484 MiB and does not prove a QLoRA peak. Southgate 192.168.4.148 did not answer ping. Frostpunk2 holds the 5090, so the chair kitchen was not started.",
+  "lifecycle": {
+    "qwen3:8b": {"storage": true, "invocable": true, "resident": false, "validated": true, "trainable": false, "production": true, "archived": false, "role": "production-pin"},
+    "qwen3.5:2b": {"storage": true, "invocable": true, "resident": false, "validated": true, "trainable": true, "production": false, "archived": false, "role": "micro-agent"},
+    "qwen3.5:4b": {"storage": true, "invocable": true, "resident": false, "validated": true, "trainable": false, "production": false, "archived": false, "role": "coding-peer", "selectable": true},
+    "qwen3.5:9b": {"storage": true, "invocable": false, "resident": false, "validated": false, "trainable": false, "production": false, "archived": false, "role": "storage-only"},
+    "gemma4:e2b": {"storage": true, "invocable": true, "resident": false, "validated": true, "trainable": false, "production": false, "archived": false, "role": "experimental-agentic", "agentic": "experimental"},
+    "gemma4:e4b": {"storage": true, "invocable": false, "resident": false, "validated": false, "trainable": false, "production": false, "archived": false, "role": "storage-only"},
+    "qwen2.5-coder:1.5b": {"storage": true, "invocable": true, "resident": false, "validated": true, "trainable": false, "production": false, "archived": false, "role": "narrow-coder"}
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "organ": "wave-i-coding-agent",
+  "metric": "successful_task_completion",
+  "not_metric": "generated_code_volume",
+  "steps": [
+    {
+      "name": "repo_discovery_forgejo",
+      "ok": true,
+      "version": {
+        "version": "10.0.1+gitea-1.22.0"
+      }
+    },
+    {
+      "name": "isolated_worktree",
+      "ok": true,
+      "path": "N:\\Gaia\\data\\gut\\wave-i-coding-worktree"
+    },
+    {
+      "name": "code_modification",
+      "ok": true,
+      "file": "N:\\Gaia\\data\\gut\\wave-i-coding-worktree\\parity_clamp.py"
+    },
+    {
+      "name": "test_execution",
+      "cmd": [
+        "python",
+        "N:\\Gaia\\data\\gut\\wave-i-coding-worktree\\test_parity_clamp.py"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n",
+      "elapsed_s": 0.09,
+      "ok": true,
+      "runner": "unittest"
+    },
+    {
+      "name": "independent_review",
+      "ok": true,
+      "checks": [
+        "symbol_present",
+        "edge_test_present"
+      ]
+    },
+    {
+      "name": "rollback",
+      "ok": true,
+      "broken_code": 1,
+      "restored_code": 0
+    }
+  ],
+  "human_approval": "required_for_real_repo_commits",
+  "law": "local first \u00b7 forgejo surface \u00b7 isolated worktree \u00b7 tests gate merge"
+}

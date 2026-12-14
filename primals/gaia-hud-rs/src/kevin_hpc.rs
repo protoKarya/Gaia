@@ -13,7 +13,7 @@ pub fn json() -> String {
 {\"id\":\"frameGate\",\"tier\":\"alive\",\"cpu\":\"Snapdragon 8 Gen 3\",\"gpu\":\"ARM SteamOS\",\"ram_gb\":0,\"role\":\"Gaia face\"},\
 {\"id\":\"flockGate\",\"tier\":\"remote\",\"cpu\":\"i9-13900K 24C/32T\",\"gpu\":\"RTX 3070 Ti 8GB\",\"ram_gb\":64,\"role\":\"NYC brother node\"},\
 {\"id\":\"strandGate\",\"tier\":\"hpc\",\"cpu\":\"Dual EPYC 7452 64C/128T\",\"gpu\":\"RTX 3090 + RX 6950 XT\",\"ram_gb\":256,\"role\":\"HPC crown · dual-vendor\"},\
-{\"id\":\"biomeGate\",\"tier\":\"hpc\",\"cpu\":\"Threadripper 3970X 32C/64T\",\"gpu\":\"2× Titan V + 2× MI50 HBM2\",\"ram_gb\":256,\"role\":\"HBM2 fortress · native f64\"},\
+{\"id\":\"biomeGate\",\"tier\":\"hpc\",\"cpu\":\"Threadripper 3970X 32C/64T\",\"gpu\":\"RTX 5060 8GB accelerator\",\"ram_gb\":247,\"role\":\"HPC backend · CPU knee 32 physical\"},\
 {\"id\":\"westGate\",\"tier\":\"archive\",\"cpu\":\"Ryzen 7 5700X\",\"gpu\":\"RTX 3070 8GB\",\"ram_gb\":64,\"role\":\"50.7TB ZFS · loamSpine\"},\
 {\"id\":\"southGate\",\"tier\":\"canary\",\"cpu\":\"Ryzen 7 5800X3D\",\"gpu\":\"RTX 4060 8GB\",\"ram_gb\":128,\"role\":\"NUCLEUS canary\"},\
 {\"id\":\"jupiter2\",\"tier\":\"bringup\",\"cpu\":\"SpacemiT K3 RVA23 16C\",\"gpu\":\"IMG PowerVR + 60 TOPS IME2\",\"ram_gb\":32,\"role\":\"9th ISA · RISC-V\"},\

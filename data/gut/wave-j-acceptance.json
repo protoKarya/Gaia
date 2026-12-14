@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "organ": "wave-j-acceptance",
+  "law": "Springs advertise \u00b7 mesh places \u00b7 HUD expresses \u00b7 human authorizes \u00b7 no fabricated revenue",
+  "steps": [
+    {
+      "step": 1,
+      "name": "spring_harvest_via_hud",
+      "ok": true,
+      "methods": 521,
+      "gaps": [
+        {
+          "spring": "primalSpring",
+          "status": "external_or_missing_tree",
+          "note": "primalSpring not in gardens/springs \u2014 composition via /api/mesh-capabilities + Wave I place"
+        },
+        {
+          "spring": "coralForge",
+          "status": "capability_unavailable",
+          "note": "no capability_registry.toml under gardens/springs"
+        },
+        {
+          "spring": "rustChip",
+          "status": "capability_unavailable",
+          "note": "no capability_registry.toml under gardens/springs"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "name": "hud_place_bioinformatics",
+      "ok": true,
+      "place": {
+        "ok": true,
+        "organ": "capability-place",
+        "workload": "bioinformatics",
+        "capability": "inference.ollama",
+        "provider_gate": "polaris_desk",
+        "law": "discover\u00b7compose\u00b7no permanent bind\u00b7no silent cloud",
+        "authorize": "human",
+        "execute": "not_implied_by_discovery"
+      }
+    },
+    {
+      "step": 3,
+      "name": "science_workspace_expresses_wave_j",
+      "ok": true
+    },
+    {
+      "step": 4,
+      "name": "cross_spring_deliverable",
+      "ok": true,
+      "elapsed_s": 5.97,
+      "ref": true
+    },
+    {
+      "step": 5,
+      "name": "public_projection",
+      "ok": true,
+      "services": [
+        "bioinformatics_16s_diversity",
+        "analytical_chemistry_pfas_lcms",
+        "scientific_uncertainty_analysis",
+        "scientific_ai_evaluation",
+        "gpu_accelerated_scientific_compute",
+        "research_literature_intelligence",
+        "private_ai_deployment",
+        "scientific_software_development"
+      ]
+    },
+    {
+      "step": 6,
+      "name": "neural_eval_in_catalog_path",
+      "ok": true,
+      "scores": {
+        "qwen3:8b": 1.0,
+        "hermes4:14b": 0.0
+      }
+    }
+  ],
+  "preferred_workload": "wetSpring \u00d7 groundSpring \u00d7 Gaia report"
+}

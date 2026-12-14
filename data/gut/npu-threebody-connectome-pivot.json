@@ -1,0 +1,20 @@
+{
+  "organ": "npu-threebody-connectome-pivot",
+  "ts": "2026-12-10T18:42:00Z",
+  "ethic": "borrowed_never_stolen",
+  "absorb": "ingested/snn/costi2025-drosophila-connectome-reservoir-rerun",
+  "paper": "Costi et al. Biomimetics 2025 10:341",
+  "task": "CR3BP_xyz_prediction",
+  "npu_seats": ["eastGate_akida0", "frame_ft-npud_pattern", "barraCuda_esn"],
+  "footprint": {
+    "source_id": "cr3bp-connectome",
+    "geojson": "data/reality/cr3bp-connectome.geojson",
+    "panel": "Sol orrery → CR3BP · NPU"
+  },
+  "hud": {
+    "gut": "/data/gut/npu-threebody-connectome-pivot.json",
+    "panel": "/npu-threebody.html",
+    "reality": "/data/reality/cr3bp-connectome.geojson"
+  },
+  "handoff": "wateringHole/handoffs/HANDOFF_NPU_THREEBODY_CONNECTOME_016.md"
+}

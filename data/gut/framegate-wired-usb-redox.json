@@ -1,0 +1,21 @@
+{
+  "version": "0.9.25",
+  "ts": "2026-12-11",
+  "law": "USB-C = chair tether for ADB ingest/inject. milkGate = remote caster. Frame = face/sink. Do NOT Steam-stream over USB.",
+  "usb": {
+    "role": "tether",
+    "jobs": ["adb", "ingest", "inject", "files", "debug", "chair-local"]
+  },
+  "cast": {
+    "origin": "milkGate",
+    "sink": "frameGate",
+    "path": "RF / AP / dongle — not UsbNcm encode"
+  },
+  "live": {
+    "adb": "frame",
+    "usb0": "inject lane when cabled",
+    "gaia_mode": "gaming_park"
+  },
+  "infra": "infra/FRAME_WIRED_USB_REDOX.md",
+  "corrected_from": "0.9.24 wrongly pushed SteamVR multilink USB stream as primary"
+}

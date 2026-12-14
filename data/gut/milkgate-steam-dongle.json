@@ -1,0 +1,14 @@
+{
+  "organ": "milkgate-steam-dongle",
+  "ts": "2026-12-10T16:26:00Z",
+  "ip": "192.168.4.160",
+  "mac": "16:54:1f:80:da:3f",
+  "wire": "MikroTik .2",
+  "ssh": "OpenSSH_10.2p1 Ubuntu · port 22 open",
+  "role": "STEAM_FRAME_WIRELESS_ADAPTER_STANDIN",
+  "pattern": "dedicated Wi-Fi 6 AP same L2 as Steam host (dongle missing/bricked)",
+  "hostname_target": "milkgate",
+  "connect": ["ssh ubuntu@192.168.4.160", "after key: ssh ubuntu@milkgate"],
+  "status": "alive_awaiting_ap_and_pubkey",
+  "law": "infra/MILKGATE_STEAM_DONGLE.md"
+}

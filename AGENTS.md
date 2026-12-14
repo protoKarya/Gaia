@@ -12,6 +12,7 @@
 - **MCP:** `squirrel` (senses) + `gaia`/`gaia-hands` (files · `GAIA_MODEL=hermes4:14b`). MCP ≠ chat base URL. Sparse tools per turn.
 - **Git absorb:** push `origin` (GitHub `protoKarya/Gaia`) + `eastgate` / `forge-gaia` (Forgejo). Organism pulls; don’t rsync fossils.
 - **Lane:** FREE local. Cursor Ultra = optional turbo only. No cloud MCP defaults.
+- **Commercial = selection pressure:** paid workloads exercise the mesh; gaps generalize into primals/Springs — **no parallel commercial stack**. Law: `.cursor/rules/commercial-as-evolution.mdc`.
 
 ## Snapshot (Grok scan — keep)
 - **Package / name:** (unnamed workspace)

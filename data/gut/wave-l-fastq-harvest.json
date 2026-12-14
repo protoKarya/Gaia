@@ -1,0 +1,89 @@
+{
+  "ok": true,
+  "organ": "wave-l-fastq-harvest",
+  "ts": "2026-12-13T22:07:22Z",
+  "law": "evolve wetSpring \u00b7 never duplicate DADA2 inside LiTHIUM",
+  "wetSpring_tree": {
+    "state": "present",
+    "candidates": [
+      {
+        "path": "gardens\\springs\\wetSpring",
+        "present": true
+      },
+      {
+        "path": "gardens\\wetSpring",
+        "present": false
+      },
+      {
+        "path": "primalSpring\\wetSpring",
+        "present": false
+      },
+      {
+        "path": "springs\\wetSpring",
+        "present": false
+      },
+      {
+        "path": "protoKarya\\wetSpring",
+        "present": false
+      }
+    ],
+    "name_hits": [
+      "gardens\\springs\\wetSpring",
+      "gardens\\projectFOUNDATION\\validation\\wetSpring",
+      "gardens\\projectNUCLEUS\\workloads\\wetspring",
+      "gardens\\springs\\wetSpring\\barracuda\\src\\bin\\wetspring_unibin"
+    ]
+  },
+  "fastq_dada2": {
+    "state": "blocked",
+    "blocked_by": "no target/release validate_* bins \u00b7 public BioProject FASTQ absent \u00b7 IPC unproven",
+    "probe": {
+      "status": "blocked",
+      "note": "no FASTQ/DADA2 interface proven in this dry probe \u2014 evolve wetSpring, do not reimplement in LiTHIUM"
+    },
+    "callable_surfaces": {
+      "python_baseline_script": "True",
+      "workload_toml": "True",
+      "capped_synth_e2e": "scripts/gaian/wave_l_fastq_capped_e2e.py"
+    },
+    "next_action": "run capped synth E2E \u00b7 cargo build wetSpring validate bins \u00b7 fetch public FASTQ under workspace"
+  },
+  "lithium": {
+    "may_do": [
+      "Shannon ln(4) reference",
+      "workspace isolation",
+      "compose via /api/capability-place"
+    ],
+    "must_not": [
+      "reimplement DADA2",
+      "claim FASTQ pipeline",
+      "auto-download SRA"
+    ]
+  },
+  "public_data_refs": [
+    {
+      "id": "MiSeq_SOP",
+      "note": "Mothur MiSeq SOP teaching set \u2014 classic DADA2 demo",
+      "action": "human fetch under client workspace when wetSpring tree restored"
+    },
+    {
+      "id": "PRJNA488170",
+      "note": "cited in projectFOUNDATION COMPOSITION_GAPS \u2014 needs download script",
+      "action": "do not auto-download on desk"
+    }
+  ],
+  "scientific_workload_this_stamp": {
+    "status": "capped_synth_ran",
+    "evidence": "data\\gut\\wave-l-fastq-capped-e2e.json",
+    "shannon": 0.950271,
+    "dada2": "still_blocked"
+  },
+  "capability_unavailable": {
+    "code": "capability_unavailable",
+    "organ": "lithium.fastq_dada2",
+    "reason": "wetSpring FASTQ/DADA2 not invocable on nest",
+    "blocked_by": "unproven_ipc",
+    "next_action": "restore wetSpring \u00b7 harvest IPC \u00b7 one public FASTQ under contract workspace",
+    "docs_url": "/api/manifest"
+  }
+}

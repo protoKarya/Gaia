@@ -10,6 +10,7 @@
 #>
 param(
   [switch]$Stop,
+  [switch]$Persist,
   [string]$BinDir = $(Join-Path $env:LOCALAPPDATA 'Gaia\bin'),
   [string]$Repo = $(if (Test-Path 'N:\Gaia') { 'N:\Gaia' } else { Join-Path $env:USERPROFILE 'Desktop\Gaia' })
 )
@@ -156,6 +157,7 @@ $organs = @{
   atomic_mouth   = Probe-Http 'http://127.0.0.1:7780/v1/models'
   fleet_spine    = Probe-Http 'http://127.0.0.1:11435/api/tags'
   polaris_tongue = Probe-Http 'http://127.0.0.1:11434/api/tags'
+  basalt_gpu     = Probe-Http 'http://127.0.0.1:18080/health'
   comfy_media    = Probe-Http 'http://127.0.0.1:8188/system_stats'
 }
 
@@ -180,12 +182,19 @@ $facade = [ordered]@{
     fleet  = 'http://127.0.0.1:11435'
     ollama = 'http://127.0.0.1:11434'
     comfy  = 'http://127.0.0.1:8188'
+    basalt = 'http://127.0.0.1:18080/v1'
   }
   compute = @{
     toadstool = '127.0.0.1:7792'
     barracuda = '127.0.0.1:7793'
     coralreef = '127.0.0.1:7794'
     jsonrpc   = 'newline-delimited JSON-RPC 2.0'
+    basalt_gpu = 'http://127.0.0.1:18080/v1'
+  }
+  pcie = @{
+    law = 'Basalt MoE · hot experts on 5090 · cold in system RAM · PCIe beats full-weight Ollama for heavy act'
+    lease = 'data/gut/gpu-lease.json'
+    discovery = 'runtime/xdg/ecoPrimals/basalt-polaris.json'
   }
   env = @{
     BARRACUDA_SHADER_COMPILER_ADDR = $env:BARRACUDA_SHADER_COMPILER_ADDR
@@ -200,16 +209,29 @@ $facade = [ordered]@{
 }
 
 $listening = @($nodeStatus.Values | Where-Object { $_.listening }).Count
-$facade.ok = ($listening -ge 2) -and ($organs.polaris_tongue.ok -or $organs.fleet_spine.ok -or $organs.atomic_mouth.ok)
+$facade.ok = ($listening -ge 2) -and ($organs.polaris_tongue.ok -or $organs.fleet_spine.ok -or $organs.atomic_mouth.ok -or $organs.basalt_gpu.ok)
 
 $out = Join-Path $logDir 'node-atomic-polaris.json'
 $facadePath = Join-Path $logDir 'node-atomic-facade.json'
 $facade | ConvertTo-Json -Depth 8 | Set-Content $out -Encoding utf8
 $facade | ConvertTo-Json -Depth 8 | Set-Content $facadePath -Encoding utf8
-# Mirror tip for clients
-Set-Content (Join-Path $Repo 'runtime\gaia-node-atomic-tip.txt') 'jsonrpc://127.0.0.1:7793 (barra) · peers 7792/7794' -Encoding utf8
+# Mirror tip for clients (Node JSON-RPC + Basalt GPU OpenAI tip)
+@(
+  'basalt=http://127.0.0.1:18080/v1 (GPU · qwen3.6 NVFP4 · PCIe MoE)',
+  'node=jsonrpc://127.0.0.1:7793 (barra) · peers 7792/7794',
+  'law=NODE compute · BASALT GPU tongue · Ollama optional light · one heavy lease'
+) | Set-Content (Join-Path $Repo 'runtime\gaia-node-atomic-tip.txt') -Encoding utf8
 
 Write-Host "stamp → $out"
 Write-Host "facade → $facadePath"
 Write-Host "=== NODE ATOMIC READY (listening=$listening/3) ==="
+
+if ($Persist) {
+  $persist = Join-Path $Repo 'scripts\gaian\node-atomic-persist-polaris.ps1'
+  if (Test-Path $persist) {
+    Write-Host '=== PERSIST (ScheduledTask + watchdog) ==='
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $persist
+  }
+}
+
 exit $(if ($facade.ok) { 0 } else { 1 })

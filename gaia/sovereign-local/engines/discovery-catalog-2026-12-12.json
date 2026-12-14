@@ -1,0 +1,96 @@
+{
+  "as_of": "2026-12-12",
+  "chair": "northGate/Polaris",
+  "law": "capability dispatch · Ollama remains universal reference · no silent cloud",
+  "engines": [
+    {
+      "id": "basalt",
+      "upstream": "https://github.com/jesdga95/basalt",
+      "license": "MIT",
+      "version_checked": "0.7.3",
+      "hw": ["blackwell-sm120", "blackwell-sm121"],
+      "apis": ["openai", "anthropic"],
+      "formats": [".basalt"],
+      "northgate_status": "deployed_loopback_18080",
+      "priority": "P0"
+    },
+    {
+      "id": "infernix",
+      "upstream": "https://github.com/Wallawalla47/Infernix",
+      "license": "Apache-2.0",
+      "version_checked": "main-active",
+      "hw": ["rtx5090", "blackwell"],
+      "apis": ["openai", "anthropic"],
+      "formats": [".infernix", ".ninfer"],
+      "northgate_status": "discovery_only_release_cataloged",
+      "version_checked": "windows-2026.12.11",
+      "artifact": "infernix-2026.12.11-windows-x64.zip",
+      "artifact_sha256": "d0c154c018d1e27b63b5dc2e08f8f1320fa7801fe6e76225074de2a4370d34d5",
+      "priority": "P1_next_install_when_lease_free",
+      "note": "Windows-first agentic TTFT / prefix cache; no CUDA toolkit; install deferred while Basalt holds VRAM",
+      "discovery_doc": "engines/infernix/DISCOVERY.md"
+    },
+    {
+      "id": "strata",
+      "upstream": "https://github.com/Niko1221/Strata",
+      "license": "MIT",
+      "hw": ["nvidia", "amd", "intel", "apple"],
+      "formats": [".strata", "gguf-convert"],
+      "northgate_status": "catalog_only",
+      "priority": "P1"
+    },
+    {
+      "id": "polystrata",
+      "upstream": "https://github.com/simplexai-labs/PolyStrata",
+      "license": "MIT",
+      "hw": ["cuda13", "hip"],
+      "northgate_status": "catalog_only",
+      "priority": "P1"
+    },
+    {
+      "id": "plinth",
+      "upstream": "https://github.com/Scorp1o117/plinth",
+      "license": "Apache-2.0",
+      "language": "Rust/Tauri",
+      "apis": ["openai@127.0.0.1:17870"],
+      "northgate_status": "catalog_only",
+      "priority": "P1_ux",
+      "note": "multi-engine launcher prior art for Gaia HUD"
+    },
+    {
+      "id": "tensorfold",
+      "upstream": "https://github.com/ashhart/TensorFold",
+      "license": "Apache-2.0",
+      "language": "Zig",
+      "hw": ["metal", "cuda", "vulkan"],
+      "northgate_status": "catalog_only",
+      "priority": "P2"
+    },
+    {
+      "id": "ik_llama_cpp",
+      "upstream": "https://github.com/ikawrakow/ik_llama.cpp",
+      "license": "MIT",
+      "formats": ["gguf"],
+      "northgate_status": "catalog_only",
+      "priority": "P1_cpu_seats"
+    },
+    {
+      "id": "llama_cpp",
+      "upstream": "https://github.com/ggml-org/llama.cpp",
+      "license": "MIT",
+      "formats": ["gguf"],
+      "northgate_status": "via_ollama",
+      "priority": "compatibility_floor"
+    },
+    {
+      "id": "ollama",
+      "upstream": "local",
+      "version_checked": "0.40.21",
+      "apis": ["ollama-native", "openai-/v1"],
+      "formats": ["gguf", "ollama-blobs"],
+      "northgate_status": "reference_provider",
+      "endpoint": "127.0.0.1:11434",
+      "nest": "N:\\ollama\\models"
+    }
+  ]
+}

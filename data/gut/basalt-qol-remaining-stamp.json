@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "organ": "basalt-qol-remaining",
+  "ts": "2026-12-13T22:02:14Z",
+  "opinion": "data/gut/basalt-qol-remaining-opinion.md",
+  "weighted_done_pct": "55-60",
+  "axes": {
+    "contract": 55,
+    "lithium_science": 45,
+    "hud_living": 72,
+    "willis_thin": 62
+  },
+  "top_blockers": [
+    "measurement_layer",
+    "fastq_dada2_real_input",
+    "wan_session_auth"
+  ],
+  "kevin_day1": "submit_mercor_apply"
+}

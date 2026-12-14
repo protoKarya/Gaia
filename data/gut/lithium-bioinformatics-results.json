@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "package": "bioinformatics",
+  "organ": "lithium-bioinformatics",
+  "springs": [
+    "wetSpring",
+    "groundSpring"
+  ],
+  "placement": {
+    "ok": true,
+    "organ": "capability-place",
+    "workload": "bioinformatics",
+    "capability": "inference.ollama",
+    "provider_gate": "polaris_desk",
+    "law": "discover\u00b7compose\u00b7no permanent bind\u00b7no silent cloud",
+    "authorize": "human",
+    "execute": "not_implied_by_discovery"
+  },
+  "wetSpring": {
+    "methods": [
+      "science.diversity"
+    ],
+    "metrics": {
+      "site_A_control": {
+        "shannon": 1.558785625267583,
+        "simpson": 0.7383154156999858,
+        "observed_features": 9.0,
+        "chao1": 10.0,
+        "n_reads": 303.0
+      },
+      "site_B_treated": {
+        "shannon": 1.024489440144968,
+        "simpson": 0.49964472504047797,
+        "observed_features": 7.0,
+        "chao1": 7.5,
+        "n_reads": 293.0
+      },
+      "site_C_reference": {
+        "shannon": 1.8559194513695358,
+        "simpson": 0.8204757264722233,
+        "observed_features": 11.0,
+        "chao1": 13.0,
+        "n_reads": 409.0
+      }
+    },
+    "validation": {
+      "uniform_shannon_ln4": true
+    }
+  },
+  "groundSpring": {
+    "methods": [
+      "measurement.bootstrap"
+    ],
+    "uncertainty": {
+      "site_A_control": {
+        "estimate": 1.558785625267583,
+        "ci_lower": 1.4511853462048383,
+        "ci_upper": 1.639286284659046,
+        "std_error": 0.04801702566359774,
+        "n_bootstrap": 2000,
+        "seed": 42,
+        "method": "measurement.bootstrap"
+      },
+      "site_B_treated": {
+        "estimate": 1.024489440144968,
+        "ci_lower": 0.8913180550534241,
+        "ci_upper": 1.131963624378414,
+        "std_error": 0.06159575799492641,
+        "n_bootstrap": 2000,
+        "seed": 42,
+        "method": "measurement.bootstrap"
+      },
+      "site_C_reference": {
+        "estimate": 1.8559194513695358,
+        "ci_lower": 1.7753857556218011,
+        "ci_upper": 1.9096569315507848,
+        "std_error": 0.03452910454747649,
+        "n_bootstrap": 2000,
+        "seed": 42,
+        "method": "measurement.bootstrap"
+      }
+    }
+  },
+  "report": "At Site A (control), the biodiversity is relatively high, with a Shannon diversity index of 1.56 and Simpson\u2019s index of 0.74. This suggests a moderate to high level of species diversity, with 9 observed features and an estimated Chao1 richness of 10. The sample size was 303 reads, indicating a reasonably comprehensive dataset.\n\nSite B (treated) shows lower biodiversity, with a Shannon index of 1.02 and Simpson\u2019s index of 0.50. This indicates a more uniform community, with only 7 observed features and an estimated Chao1 richness of 7.5. The sample size of 293 reads provides a solid representation of the treated site\u2019s microbial composition.\n\nSite C (reference) has the highest biodiversity, with a Shannon index of 1.86 and Simpson\u2019s index of 0.82. This reflects a rich and diverse ecosystem, featuring 11 observed features and an estimated Chao1 richness of 13. The larger sample size of 409 reads supports the accuracy of these diversity metrics.\n\nThe uncertainty estimates, based on 2000 bootstrap samples, show consistent confidence intervals across all sites. For example, Site A\u2019s Shannon index has a 95% confidence interval of 1.45 to 1.64, while Site B\u2019s ranges from 0.89 to 1.13, and Site C\u2019s spans from 1.78 to 1.91. These ranges reflect the reliability of the diversity metrics and the stability of the underlying data.",
+  "resources": {
+    "elapsed_s": 5.79
+  },
+  "disclaimer": "unpaid internal rehearsal \u00b7 not customer acceptance \u00b7 not accredited lab testing",
+  "license": "AGPL-3.0-or-later"
+}

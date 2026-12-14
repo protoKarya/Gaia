@@ -1,0 +1,1 @@
+{"ok":true,"id":"redox-fleet","source":"lithium","contract":"lithium.cli.v1","turns":[{"ts":1797267160,"provider":"fleet","model":"qwen3:8b","prompt":"Reply with exactly one word: ready.","thinking":"","response":"ready","workload_id":"lithium-1797267160-ask","source":"lithium"}]}

@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "engine": {
+    "vram-reserve-mib": 14336,
+    "ram-reserve-mib": 12288,
+    "conversation-cache-disk-mib": 8192,
+    "resident-experts": true,
+    "vram-elastic": true
+  },
+  "models": [
+    {
+      "gpu": 0,
+      "kv": "int8",
+      "alias": "qwen4",
+      "max-context": 8192,
+      "model": "N:/Gaia/gaia/sovereign-local/engines/basalt/models/Qwen4-35B-A3B-NVFP4.basalt",
+      "ple-io": "direct",
+      "idle-unload": 300,
+      "min-free-vram-mib": 12000,
+      "diag-tier-vram": 16,
+      "drafter": "dflash2",
+      "spec": 8,
+      "kv-resident": 4096
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 18080,
+    "lazy": true
+  }
+}

@@ -36,3 +36,10 @@ Handoffs: `wateringHole/handoffs/HANDOFF_*CHAIR*` · `HANDOFF_LOCAL_AI_STANDUP_0
 ## Vitruvian local-AI body (nestgate.io)
 nestgate.io = **BODY** Klein face. Ollama = tongue · Hermes-4 = flavor · Hermes Agent = optional limb · Unsloth = kitchen · OpenClaw = claws · Comfy = media hand · nestGate = memory hands.  
 Sheet: `VITRUVIAN_LOCAL_AI_BODY.md` · gut: `data/gut/vitruvian-local-ai-body.json` · execute queue: `HANDOFF_VITRUVIAN_HERMES_UNSLOTH_009.md`
+
+## Commercial participation (selection pressure · 2026-12-13)
+
+Paid workloads **exercise** the mesh; they do **not** justify a parallel commercial architecture.  
+Gaps → generalize into the right **primal / Spring**; client secrets stay isolated.  
+HUD/petalTongue show ops semantics via existing discovery/composition once CLI/manifests work.  
+Law: `.cursor/rules/commercial-as-evolution.mdc` · handoff: `HANDOFF_COMMERCIAL_AS_ECOSYSTEM_EVOLUTION_2026-12-13.md` · pressure gut: `data/gut/commercial-evolution-pressure.json`

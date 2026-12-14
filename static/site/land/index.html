@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>LAND - Gaia Mesh Site Tree</title>
+        <base href="https://hud.primals.eco/static/site/">
+        <link rel="icon" type="image/png" href="static/favicon.png">
+        <link rel="stylesheet" href="css/main.css">
+        
+    <meta name="description" content="Mouth IN · telescope UP · doors around the desk">
+    <meta property="og:title" content="LAND">
+    <meta property="og:description" content="Mouth IN · telescope UP · doors around the desk">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hud.primals.eco/static/site/land/">
+
+    </head>
+<body>
+    <header>
+        <h1>Gaia Mesh Site Tree</h1>
+        <nav>
+            <a href="./">Home</a>
+            <a href="land/">LAND</a>
+            <a href="head/">HEAD</a>
+            <a href="body/">BODY</a>
+            <a href="crown/">CROWN</a>
+            <a href="other/">OTHER</a>
+            <a href="https://hud.primals.eco/">dissolve LIVE</a>
+        </nav>
+    </header>
+    <main>
+        
+<section>
+    <h1>LAND</h1>
+    
+    <p class="description">Mouth IN · telescope UP · doors around the desk</p>
+    
+    
+    
+    <ul class="page-list">
+        
+        <li>
+            <a href="https://hud.primals.eco/static/site/land/primals/">
+                <h2>primals.eco · LAND IN</h2>
+                
+                <p>Human landing · spotlight cards · organism grid</p>
+                
+            </a>
+        </li>
+        
+    </ul>
+    
+    
+    <h1 id="land">LAND</h1>
+<p>Landing mouths and satellite doors. Not the HUD eye.</p>
+<ul><li><a href="https://primals.eco/">primals · land IN</a></li>
+<li><a href="https://primal.eco/">primal · telescope UP</a></li>
+<li><a href="https://water.primals.eco/">water · Old Faithful</a></li>
+<li><a href="https://kevin.primals.eco/">kevin · null center</a></li>
+<li><a href="https://detroit.primals.eco/">detroit · publicRecord</a></li>
+<li><a href="https://tuebor.primals.eco/">tuebor · defend</a></li>
+<li><a href="https://gaia.primals.eco/">gaia · FOREHEAD university</a></li>
+</ul>
+<p><a href="../">← Site Tree</a></p>
+
+</section>
+
+    </main>
+    <footer>
+        <p>&copy; 2026 Gaia Mesh Site Tree · SELF FootPrint ≠ Earth</p>
+    </footer>
+    <script type="module" src="static/ts/main.js"></script>
+    <script type="module">
+        import init, * as bindings from './wasm/client.js';
+        const wasm = await init({ module_or_path: './wasm/client_bg.wasm' });
+        window.wasmBindings = bindings;
+        bindings.hydrate_islands();
+    </script>
+</body>
+</html>

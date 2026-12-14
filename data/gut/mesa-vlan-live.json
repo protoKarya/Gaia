@@ -1,0 +1,41 @@
+{
+  "organ": "mesa-vlan-live",
+  "ts": "2026-12-10T16:40:00Z",
+  "status": "staged_soft_live",
+  "vlan": 40,
+  "name": "mesa",
+  "crs310": {
+    "ip": "192.168.4.2",
+    "vlan40": "tagged=bridge,sfp-sfpplus1 · untagged=ether4 · comment=mesa-steam-cast",
+    "ether4_pvid": 40,
+    "ether4_comment": "MESA VLAN40 seat · milkGate midbrain copper (plug here)",
+    "vlan_filtering": false,
+    "note": "filtering OFF on purpose — house stays up; flip after milkGate sits on ether4 + CRS309 tags 40"
+  },
+  "milkgate": {
+    "ip": "192.168.4.160",
+    "mac": "16:54:1f:80:da:3f",
+    "seen_on": "sfp-sfpplus1 external (CRS309 side) + eastGate enp3s0 REACHABLE",
+    "action": "plug into CRS310 ether4 for true mesa seat"
+  },
+  "northgate": {
+    "wifi": "Black Mesa",
+    "ip": "192.168.4.106",
+    "gw": "192.168.4.3"
+  },
+  "terra_bt_interphase": {
+    "alias": "TERRA",
+    "host": "eastgate",
+    "bt_addr": "C8:5E:A9:C9:6F:84",
+    "wifi_ip": "192.168.4.249",
+    "lan_ip": "192.168.4.248",
+    "nap": "bt-network -s nap br-btpan · 192.168.47.1/24",
+    "polaris_bt": "AC:F2:3C:25:FC:C2 Connected",
+    "role": "onboard + interphase when Ethernet VLAN flaps"
+  },
+  "blockers": [
+    "CRS309 .3 API password unknown — Black Mesa SSID bind still on that box",
+    "vlan-filtering not enabled yet",
+    "milkGate not yet on ether4"
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "ok": true,
+  "organ": "site-tree-bag",
+  "law": "FULL WIDTH×HEIGHT Site Tree · bag of holding invert · ≤3° freedom · touch1=organ · touch2=page · touch3=live tip",
+  "stamp": "2026-12-12",
+  "freedom": {
+    "max_hop": 3,
+    "meaning": "bag ↔ any site page ≤1 · any two site pages ≤2 via bag · live tips ≤3 via organ",
+    "bag": "https://hud.primals.eco/webb",
+    "hub": "https://hud.primals.eco/static/site/"
+  },
+  "width": {
+    "organs": ["LAND", "HEAD", "BODY", "CROWN", "OTHER"],
+    "n": 5,
+    "note": "breadth of Site Tree · one hop from hub"
+  },
+  "height": {
+    "levels": ["hub", "organ", "page", "live-tip"],
+    "depth": 3,
+    "note": "depth of crawl · hub→organ→page (≤2) · live tip optional 3rd"
+  },
+  "pages": [
+    {
+      "id": "site-hub",
+      "organ": "HUB",
+      "level": 0,
+      "url": "https://hud.primals.eco/static/site/",
+      "path": "/static/site/",
+      "title": "Gaia Mesh · Site Tree",
+      "kind": "taxus"
+    },
+    {
+      "id": "site-land",
+      "organ": "LAND",
+      "level": 1,
+      "url": "https://hud.primals.eco/static/site/land/",
+      "path": "/static/site/land/",
+      "title": "LAND",
+      "kind": "taxus"
+    },
+    {
+      "id": "site-land-primals",
+      "organ": "LAND",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/land/primals/",
+      "path": "/static/site/land/primals/",
+      "title": "primals.eco · LAND IN",
+      "kind": "taxus",
+      "live": "https://primals.eco/"
+    },
+    {
+      "id": "site-head",
+      "organ": "HEAD",
+      "level": 1,
+      "url": "https://hud.primals.eco/static/site/head/",
+      "path": "/static/site/head/",
+      "title": "HEAD",
+      "kind": "taxus"
+    },
+    {
+      "id": "site-dissolve",
+      "organ": "HEAD",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/head/dissolve/",
+      "path": "/static/site/head/dissolve/",
+      "title": "DISSOLVE · Klein fold",
+      "kind": "taxus",
+      "live": "https://hud.primals.eco/"
+    },
+    {
+      "id": "site-senses",
+      "organ": "HEAD",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/head/senses/",
+      "path": "/static/site/head/senses/",
+      "title": "senses · compound eye",
+      "kind": "taxus",
+      "live": "https://hud.primals.eco/senses"
+    },
+    {
+      "id": "site-flybrain",
+      "organ": "HEAD",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/head/flybrain/",
+      "path": "/static/site/head/flybrain/",
+      "title": "flyBrain",
+      "kind": "taxus",
+      "live": "https://hud.primals.eco/flybrain"
+    },
+    {
+      "id": "site-bingo",
+      "organ": "HEAD",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/head/bingo/",
+      "path": "/static/site/head/bingo/",
+      "title": "bingoCube",
+      "kind": "taxus",
+      "live": "https://hud.primals.eco/bingo"
+    },
+    {
+      "id": "site-self-fp",
+      "organ": "HEAD",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/head/self-fp/",
+      "path": "/static/site/head/self-fp/",
+      "title": "SELF FootPrint",
+      "kind": "taxus",
+      "live": "https://hud.primals.eco/senses#self-fp",
+      "gis": "self"
+    },
+    {
+      "id": "site-bag",
+      "organ": "HEAD",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/head/bag/",
+      "path": "/static/site/head/bag/",
+      "title": "bag of holding · ≤3°",
+      "kind": "taxus",
+      "live": "https://hud.primals.eco/webb"
+    },
+    {
+      "id": "site-body",
+      "organ": "BODY",
+      "level": 1,
+      "url": "https://hud.primals.eco/static/site/body/",
+      "path": "/static/site/body/",
+      "title": "BODY",
+      "kind": "taxus"
+    },
+    {
+      "id": "site-nestgate",
+      "organ": "BODY",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/body/nestgate/",
+      "path": "/static/site/body/nestgate/",
+      "title": "nestgate.io · THROUGH",
+      "kind": "taxus",
+      "live": "https://nestgate.io/"
+    },
+    {
+      "id": "site-play",
+      "organ": "BODY",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/body/play/",
+      "path": "/static/site/body/play/",
+      "title": "PLAY · Numinous",
+      "kind": "taxus",
+      "live": "https://nestgate.io/play"
+    },
+    {
+      "id": "site-crown",
+      "organ": "CROWN",
+      "level": 1,
+      "url": "https://hud.primals.eco/static/site/crown/",
+      "path": "/static/site/crown/",
+      "title": "CROWN",
+      "kind": "taxus",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "site-other",
+      "organ": "OTHER",
+      "level": 1,
+      "url": "https://hud.primals.eco/static/site/other/",
+      "path": "/static/site/other/",
+      "title": "OTHER",
+      "kind": "taxus"
+    },
+    {
+      "id": "site-earth",
+      "organ": "OTHER",
+      "level": 2,
+      "url": "https://hud.primals.eco/static/site/other/earth-footprint/",
+      "path": "/static/site/other/earth-footprint/",
+      "title": "Earth FootPrint · World globe",
+      "kind": "taxus",
+      "live": "https://footprint.primals.eco/",
+      "gis": "earth"
+    }
+  ],
+  "hops": {
+    "touch1_organs": [
+      "site-land",
+      "site-head",
+      "site-body",
+      "site-crown",
+      "site-other"
+    ],
+    "from_bag": "every page id ↔ bag (invert) · diameter ≤2",
+    "from_hub": "hub → organ (1) → page (2) → live tip (3)"
+  },
+  "n_pages": 16,
+  "inventory": "/data/gut/site-tree-inventory.json",
+  "sitemap": "/static/site/sitemap.xml"
+}
