@@ -46,14 +46,16 @@
       "gpu": "RTX 5060",
       "vram": 8,
       "ram_gb": 247,
-      "cpu": "64-thread (Threadripper-class)",
+      "cpu": "Threadripper 3970X 32C/64T · inference knee 32 physical",
       "akida": false,
-      "akida_note": "not in lspci/dev yet — reseat + cold boot",
+      "akida_note": "no /dev/akida0 on 2026-12-14",
+      "disk_free": "740G of 836G ZFS",
+      "working_data": "/opt/gaia/fastq public SRR5452557_1 1.5G and SRR7760408_1 2.1G, plus fixtures. Weights 17G. Kitchen 9.7G.",
       "nvidia_smi": "VALIDATE — RTX 5060 via nvidia-driver-580-open",
       "priority": 1,
       "role": "HPC_BACKEND",
       "status": "LINK_GREEN_GPU",
-      "wired_via": "RJ45 to eastGate · enp67s0 .114",
+      "wired_via": "RJ45 · enp68s0 .114 at 2500 Mbps · enp67s0 down",
       "mesh": "lan",
       "pi": "π.heart"
     },
@@ -61,9 +63,24 @@
       "url": "http://192.168.4.248:11436",
       "gpu": "RTX 4070",
       "vram": 12,
+      "cpu": "i9-12900K 16C/24T",
+      "ram_gb": 62,
+      "disk_free": "561G of 1.8T",
       "priority": 2,
       "role": "EXECUTION_SEAT",
-      "akida_a1": "VALIDATE"
+      "akida": true,
+      "akida_a1": "DEVICE_READ 2026-12-14 AKD1000 0000:07:00.0 ip v1 /dev/akida0 driver akida_pcie. SDK 2.19 sees the chip. Saved .fbz zoo does not parse. VFIO group 22 has no device node. Inference not run.",
+      "status": "LAN1_UP"
+    },
+    "westGate": {
+      "status": "UNAVAILABLE",
+      "role": "ARCHIVAL",
+      "note": "Historical manifest only. Cold storage named in HARDWARE_INVENTORY as 50.7 TB ZFS and 153 datasets. Not probed this wave. Not deleted. Do not reacquire the library because the host is offline."
+    },
+    "lan2": {
+      "status": "UNAVAILABLE",
+      "role": "SOUTH_POLE",
+      "note": "Operator marked LAN 2 offline 2026-12-14. Do not probe. Historical clients remain in the ecosystem map. Offline is not deletion."
     },
     "northGate": {
       "url": "http://192.168.4.147:11434",
@@ -99,6 +116,8 @@
     "pi_body": "pi.gaia → 192.168.4.147:11434",
     "feet": { "left": 7780, "right": 80 },
     "nanowire": "Cursor Override ferry only — not a foot · NOT for gate-to-gate",
-    "mesh_law": "Fleet stays loopback :11435 · seats join via roster · Continue → :7780/v1 on polaris"
+    "mesh_law": "Fleet stays loopback :11435 · seats join via roster · Continue → :7780/v1 on polaris",
+    "capability_surface": "data/local-ai/capability-surface.json",
+    "capability_probe": "gaia/sovereign-local/scripts/probe-capability-surface.ps1"
   }
 }
