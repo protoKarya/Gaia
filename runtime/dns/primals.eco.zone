@@ -7,7 +7,7 @@ $ORIGIN primals.eco.
 $TTL 300
 
 @       IN  SOA  eastgate.primals.eco. gaia.primals.eco. (
-            2026111604  ; serial (ionosphere)
+            2026121402  ; serial (relay → Willis OUTER 170.64.190.68)
             3600        ; refresh
             900         ; retry
             604800      ; expire
@@ -22,40 +22,48 @@ $TTL 300
 ; ═══════════════════════════════════════
 
 ; Root → eastGate brain
-@               IN  A    192.168.4.244
+@               IN  A    192.168.4.248
 
 ; Named gates (the organs)
-eastgate        IN  A    192.168.4.244   ; brain — left ear
+eastgate        IN  A    192.168.4.248   ; brain — left ear
 northgate       IN  A    192.168.4.147   ; heart — Polaris
-sporegate       IN  A    192.168.4.3     ; forge
+sporegate       IN  A    192.168.4.132   ; GOLGI / forge (NIC2 copper)
 irongate        IN  A    192.168.4.237   ; forge2 — right eye
 graftgate       IN  A    192.168.4.107   ; mac mini
 bluegate        IN  A    192.168.4.100   ; cursor host
 deckgate        IN  A    192.168.4.176   ; display
 router          IN  A    192.168.4.1     ; gateway
 
+; RustDesk INNER LAN relay (hbbs/hbbr) — must beat wildcard *
+relay.lan       IN  A    192.168.4.132
+inner.relay     IN  A    192.168.4.132
+
+; RustDesk OUTER Willis mouth — must beat wildcard * (not eastGate .248)
+relay           IN  A    170.64.190.68
+syd.relay       IN  A    170.64.190.68
+
 ; Service subdomains → eastGate (dromedary routes them)
-www             IN  A    192.168.4.244
-detroit         IN  A    192.168.4.244
-tuebor          IN  A    192.168.4.244
-clutch          IN  A    192.168.4.244
-lansing         IN  A    192.168.4.244
-publicrecord    IN  A    192.168.4.244
-record          IN  A    192.168.4.244
-hud             IN  A    192.168.4.244
+www             IN  A    192.168.4.248
+detroit         IN  A    192.168.4.248
+tuebor          IN  A    192.168.4.248
+clutch          IN  A    192.168.4.248
+lansing         IN  A    192.168.4.248
+publicrecord    IN  A    192.168.4.248
+record          IN  A    192.168.4.248
+hud             IN  A    192.168.4.248
 polaris         IN  A    192.168.4.147   ; → northGate direct
-gaia            IN  A    192.168.4.244
-api             IN  A    192.168.4.244
-signal          IN  A    192.168.4.244
+gaia            IN  A    192.168.4.248
+api             IN  A    192.168.4.248
+signal          IN  A    192.168.4.248
 forge           IN  A    192.168.4.237   ; → ironGate direct
-mcp             IN  A    192.168.4.244
-campfire        IN  A    192.168.4.244
-klein           IN  A    192.168.4.244
+mcp             IN  A    192.168.4.248
+campfire        IN  A    192.168.4.248
+klein           IN  A    192.168.4.248
 kevin           IN  A    192.168.4.147   ; → northGate
 tamison         IN  A    192.168.4.147   ; → northGate
 
 ; Wildcard → brain
-*               IN  A    192.168.4.244
+*               IN  A    192.168.4.248
 
 ; ═══════════════════════════════════════
 ; IONOSPHERE — the cloud is released

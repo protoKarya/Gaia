@@ -49,6 +49,9 @@ songBird already has multi-tier path selection built in:
 
 `get_best_path()` always picks lowest priority. LAN wins when available.
 
+**Media skins (2026-12-04):** physical preference is WIRE → Wi‑Fi → **BT PAN (intra-gate / blue wave)** → cellular/Tor.
+See `MEDIA_SKINS_WIRE_RADIO_BT.md`. SSH and songBird ride whichever skin still has a route; BT is the near-field failover when eth+wifi are dark — not a Wi‑Fi mesh repeater.
+
 ---
 
 ## WireGuard New Role: Outer Membrane
