@@ -2,6 +2,35 @@
 
 use std::path::{Path, PathBuf};
 
+/// Content type for a path that did not resolve to a file.
+/// Script, style, and data extensions stay their own types so a miss cannot
+/// be returned as an HTML document. Ordinary pages return None and use the
+/// unmapped-page response instead.
+pub fn missing_asset_mime(path: &str) -> Option<&'static str> {
+    let path = path.split('?').next().unwrap_or(path);
+    let name = path.rsplit('/').next().unwrap_or(path);
+    let ext = name.rsplit_once('.')?.1;
+    if ext.is_empty() || ext.len() > 12 { return None; }
+    let ext = ext.to_ascii_lowercase();
+    Some(match ext.as_str() {
+        "js" | "mjs" => "application/javascript; charset=utf-8",
+        "css" => "text/css; charset=utf-8",
+        "json" | "geojson" | "webmanifest" | "map" => "application/json; charset=utf-8",
+        "wasm" => "application/wasm",
+        "svg" => "image/svg+xml",
+        "png" => "image/png",
+        "jpg" | "jpeg" => "image/jpeg",
+        "webp" => "image/webp",
+        "gif" => "image/gif",
+        "ico" => "image/x-icon",
+        "woff" => "font/woff",
+        "woff2" => "font/woff2",
+        "ttf" => "font/ttf",
+        "html" | "htm" if path.starts_with("/static/") => "text/html; charset=utf-8",
+        _ => return None,
+    })
+}
+
 pub fn mime(p: &Path) -> &'static str {
     match p.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
         "js" | "mjs" => "application/javascript; charset=utf-8",
@@ -22,11 +51,21 @@ pub fn mime(p: &Path) -> &'static str {
     }
 }
 
+fn allow_static_html(clean: &str) -> bool {
+    // Living shells own most HTML; Taxus Site Tree + nestgate face are static exceptions.
+    clean == "static/nestgate.html"
+        || clean == "nestgate.html"
+        || clean.starts_with("static/site/")
+}
+
 pub fn resolve_static(repo: &Path, path: &str, host: &str) -> Option<PathBuf> {
-    let clean = path.trim_start_matches('/');
+    let clean = path.trim_start_matches('/').trim_end_matches('/');
     if clean.is_empty() || clean.contains("..") { return None; }
     // Allow Klein face HTML as a static asset; other HTML stays living-rendered.
-    if clean.ends_with(".html") && clean != "static/nestgate.html" && clean != "nestgate.html" { return None; }
+    // Taxus Site Tree lives under /static/site/ (browsable mesh index).
+    if clean.ends_with(".html") && !allow_static_html(clean) {
+        return None;
+    }
     if path == "/manifest.webmanifest" || path == "/manifest.json" {
         let p = repo.join("static/manifest.webmanifest");
         if p.is_file() { return Some(p); }
@@ -61,8 +100,50 @@ pub fn resolve_static(repo: &Path, path: &str, host: &str) -> Option<PathBuf> {
     }
     for root in roots {
         for cand in [root.join(sub), root.join(clean)] {
-            if cand.is_file() { return Some(cand); }
+            if cand.is_file() {
+                return Some(cand);
+            }
+            // Taxus / Hugo-style directory indexes under /static/site/
+            // Note: clip_path strips index.html → /static/site (no trailing slash).
+            let under_site = sub == "site"
+                || sub.starts_with("site/")
+                || clean == "static/site"
+                || clean.starts_with("static/site/");
+            if under_site {
+                let idx = if cand.extension().is_none() {
+                    cand.join("index.html")
+                } else {
+                    continue;
+                };
+                if idx.is_file() {
+                    return Some(idx);
+                }
+            }
         }
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::missing_asset_mime;
+
+    #[test]
+    fn a_missing_script_stays_javascript() {
+        assert_eq!(
+            missing_asset_mime("/static/does-not-exist-s42.js"),
+            Some("application/javascript; charset=utf-8")
+        );
+    }
+
+    #[test]
+    fn a_missing_static_page_stays_html() {
+        assert_eq!(missing_asset_mime("/static/ltee.html"), Some("text/html; charset=utf-8"));
+    }
+
+    #[test]
+    fn an_organ_path_is_not_an_asset_miss() {
+        assert_eq!(missing_asset_mime("/gonzales"), None);
+        assert_eq!(missing_asset_mime("/ltee"), None);
+    }
 }

@@ -1,9 +1,8 @@
 //! http_srv.rs — Sovereign HTTP Framing + Live Thymus Rain Sensing + 100% petalTongue Living Code (<100 lines).
 
 use crate::chiasm::ChiasmRoom;
-use crate::living_organs::render_any_living_page;
-use crate::living_shells::render_catch_release_shell;
-use crate::mcp_agent::mcp_authed;
+use crate::living_shells::render_unmapped;
+use crate::session_auth::{classify, is_authed};
 use crate::rain_flow::record_drop;
 use crate::routes_api::dispatch_api;
 use crate::skunky_ingest::observe_request;
@@ -16,6 +15,11 @@ use std::sync::{Arc, Mutex};
 
 fn cache_pol(path: &str, ct: &str, host: &str) -> &'static str {
     if path == "/robots.txt" || path.contains("sitemap") || path.contains(".well-known") || path == "/api/heart" || path.ends_with(".txt") { return "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400"; }
+    // PLAY faces vary on ?room=&embed= — never CDN-cache HTML or tideGlass embeds share full chrome
+    // (avoid bare "no-store" so send() does not emit Clear-Site-Data on every room load)
+    if ct.contains("html") && (path == "/play" || path.starts_with("/play/") || path == "/rooms" || path == "/numinous") {
+        return "private, max-age=0, must-revalidate";
+    }
     if ct.contains("html") && !(host.starts_with("hud.") || host.starts_with("gaia.") || host.starts_with("library.") || host.starts_with("primal.") || host.starts_with("footprint.") || host.starts_with("water.") || host.starts_with("gis.") || host.starts_with("in.") || host.starts_with("detroit.") || host.starts_with("clutch.") || host.starts_with("publicrecord.") || host.starts_with("tuebor.") || host.starts_with("cogen.") || host.starts_with("sporeprint.") || host.starts_with("hypothesis.") || host.starts_with("kevin.") || host.starts_with("me.") || host.starts_with("thesis.") || host.starts_with("kantheosis.") || host.starts_with("philosophy.") || host.starts_with("reedit.")) { return "public, max-age=120, stale-while-revalidate=3600, stale-if-error=86400"; }
     if ct.contains("javascript") || ct.contains("css") { return "public, max-age=30, stale-if-error=3600"; }
     "no-store, no-cache, must-revalidate, max-age=0"
@@ -53,7 +57,22 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let (method, target) = (parts.next().unwrap_or("GET"), parts.next().unwrap_or("/"));
     let (raw_path, query) = target.split_once('?').unwrap_or((target, ""));
     let mut path = raw_path.replace("%20", " ");
-    let (hdr_block, body) = req.split_once("\r\n\r\n").unwrap_or((&req, ""));
+    let (hdr_block, mut body) = req
+        .split_once("\r\n\r\n")
+        .or_else(|| req.split_once("\n\n"))
+        .unwrap_or((&req, ""));
+    // Complete body when Content-Length exceeds first read fragment
+    let clen = hdr_val(hdr_block, "content-length:")
+        .parse::<usize>()
+        .unwrap_or(0);
+    let mut body_owned = body.to_string();
+    if clen > body_owned.len() {
+        let need = clen - body_owned.len();
+        let mut more = vec![0u8; need.min(524288)];
+        let m = stream.read(&mut more).unwrap_or(0);
+        body_owned.push_str(&String::from_utf8_lossy(&more[..m]));
+    }
+    let body = body_owned.as_str();
     let ua = hdr_val(hdr_block, "user-agent:");
     let host_hdr = hdr_val(hdr_block, "host:").split(':').next().unwrap_or("").to_ascii_lowercase();
     let xfh = hdr_val(hdr_block, "x-forwarded-host:").split(':').next().unwrap_or("").to_ascii_lowercase();
@@ -76,10 +95,12 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
     let mut veil = hdr_val(hdr_block, "x-visitor-veil:");
     let fetch = hdr_val(hdr_block, "sec-fetch-mode:").to_ascii_lowercase();
     let wkind = { let w = hdr_val(hdr_block, "x-gaia-walker-kind:").to_ascii_lowercase(); if !w.is_empty() { w } else if path.contains("/commit/") { "crawler".into() } else if fetch == "navigate" { "human".into() } else if ua.to_ascii_lowercase().contains("mozilla/") && fetch.is_empty() { "agent".into() } else { w } };
-    let (tier, thymic, loopback): (u8, f64, bool) = (hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1), hdr_val(hdr_block, "x-gaia-thymic-score:").parse().unwrap_or(0.25), stream.peer_addr().map(|a| a.ip().is_loopback()).unwrap_or(false));
-    // Gaia IS localhost · organism o.69.0.96.O · shared mesh (loopback only as Gaia alias)
-    let local_host = host.starts_with("127.") || host == "localhost" || host == "gaia" || host == "gaia.home" || host == "gaia.local" || host == "o.69.0.96.o" || host.ends_with(".gaia") || host.starts_with("hud.gaia");
-    let authed = mcp_authed(query, &hdr_val(hdr_block, "authorization:"), loopback && local_host);
+    let peer_ip = stream.peer_addr().map(|a| a.ip()).ok();
+    let loopback = peer_ip.map(|a| a.is_loopback()).unwrap_or(false);
+    let (tier, thymic): (u8, f64) = (hdr_val(hdr_block, "x-gaia-walker-tier:").parse().unwrap_or(1), hdr_val(hdr_block, "x-gaia-thymic-score:").parse().unwrap_or(0.25));
+    // Wave L: loopback+LAN open; WAN needs token (MCP + private session mouths)
+    let trust = classify(peer_ip, &host);
+    let authed = is_authed(trust, query, &hdr_val(hdr_block, "authorization:"));
     let cc = hdr_val(hdr_block, "cf-ipcountry:");
     let ray = hdr_val(hdr_block, "cf-ray:");
     if veil.is_empty() && !ray.is_empty() { veil = format!("π.{}", ray.split('-').next().unwrap_or(&ray)); }
@@ -121,10 +142,23 @@ pub fn handle_client(mut stream: TcpStream, repo: Arc<PathBuf>, rooms: Arc<Mutex
         return send(stream, 200, ct, payload.as_bytes(), &path, &host);
     }
     if let Some(fp) = resolve_static(&repo, &path, &host) { if let Ok(bytes) = std::fs::read(&fp) { return send(stream, 200, mime(&fp), &bytes, &path, &host); } }
-    if let Some(living_html) = render_any_living_page(&repo, &host, &path) {
+    // A missing script must not come back as a successful HTML page.
+    if let Some(ct) = crate::static_fs::missing_asset_mime(&path) {
+        let body = if ct.contains("javascript") || ct.contains("css") {
+            b"/* missing */\n".to_vec()
+        } else if ct.contains("json") {
+            b"{\"ok\":false,\"status\":\"missing\"}\n".to_vec()
+        } else if ct.contains("html") {
+            render_unmapped(&path).into_bytes()
+        } else {
+            b"missing\n".to_vec()
+        };
+        return send(stream, 404, ct, &body, &path, &host);
+    }
+    if let Some(living_html) = crate::living_organs::render_any_living_page_q(&repo, &host, &path, query) {
         return send(stream, 200, "text/html; charset=utf-8", living_html.as_bytes(), &path, &host);
     }
     if let Some(webb) = crate::webb_walk::render(&repo, &path) { return send(stream, 200, "text/html; charset=utf-8", webb.as_bytes(), &path, &host); }
-    let drop_html = render_catch_release_shell();
-    send(stream, 200, "text/html; charset=utf-8", drop_html.as_bytes(), &path, &host);
+    let drop_html = render_unmapped(&path);
+    send(stream, 404, "text/html; charset=utf-8", drop_html.as_bytes(), &path, &host);
 }

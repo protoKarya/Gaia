@@ -16,7 +16,7 @@
  *                {type:'done', id}
  * Nothing here talks to the network.
  */
-importScripts('/static/anderson-core.js');
+importScripts('/static/anderson-core.js?v=classic2');
 var A = self.AndersonCore;
 
 /* Values produced by this same code on the reference machine (Node 22, x86-64). Plain IEEE arithmetic
@@ -81,7 +81,9 @@ self.onmessage = function (ev) {
       for (i = 0; i < msg.points.length; i++) {
         (function (i) {
           var m = A.measure(msg.points[i], function (k, of) { self.postMessage({ type: 'progress', id: msg.id, i: i, k: k, of: of }); });
-          self.postMessage({ type: 'point', id: msg.id, i: i, m: m });
+          var point = { type: 'point', id: msg.id, i: i, m: m };
+          if (msg.csv) point.csv = A.measurementCsv(m);
+          self.postMessage(point);
         })(i);
       }
       self.postMessage({ type: 'done', id: msg.id });

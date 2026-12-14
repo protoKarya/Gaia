@@ -1,23 +1,33 @@
 /**
- * anderson-core — evolved from static/anderson-core.js (RNA).
- * Protein: emitted/anderson-core.js
+ * anderson-core — classic Worker/window-safe RNA
+ * Protein served at: /static/anderson-core.js (NOT amalgam emit — Workers have no window)
  */
 // @ts-nocheck
-import { register } from "../amalgam-bus";
-import { STACK_LAW } from "../types/common";
 
-let boot: () => void = () => {};
-(function () {
-  let root = window as any;
+/* anderson-core.js — the Anderson model, small enough to run in a browser tab.
+ *
+ * H = sum_i e_i |i><i|  +  sum_<ij> |i><j|      on a chain (1D), sheet (2D) or block (3D), periodic edges
+ * e_i drawn evenly from [-W/2, +W/2].  W is the disorder; the hopping is 1.
+ *
+ * What is measured: the level-spacing ratio  r = min(s_n, s_n+1) / max(s_n, s_n+1)  of neighbouring
+ * eigenvalue gaps near the band centre.  Its average tells the two regimes apart:
+ *   about 0.5307  the states spread through the whole lattice (extended; statistics of random matrices, GOE)
+ *   about 0.3863  the states stay where they are (localized; uncorrelated levels, Poisson)  = 2 ln 2 - 1
+ *
+ * Everything here is exact dense linear algebra (Householder reduction, then QL), no approximation
+ * beyond floating point.  The same file runs in a web worker and in Node (for the checks).
+ */
+(function (root) {
+  'use strict';
 
-let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
+  var R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
 
   /* A small seeded generator (mulberry32): the same seed gives the same lattice on any machine. */
   function rng(seed) {
-    let a = seed >>> 0;
+    var a = seed >>> 0;
     return function () {
       a = (a + 0x6D2B79F5) >>> 0;
-      let t = a;
+      var t = a;
       t = Math.imul(t ^ (t >>> 15), t | 1);
       t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -25,11 +35,11 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
   }
 
   /* Number of sites: L, L*L or L*L*L (whole-number arithmetic, the same on every machine). */
-  function sites(dim, L) { let n = 1, d; for (d = 0; d < dim; d++) n *= L; return n; }
+  function sites(dim, L) { var n = 1, d; for (d = 0; d < dim; d++) n *= L; return n; }
 
   /* The Hamiltonian as a dense symmetric matrix, row-major. dim 1..3, L >= 3 sites along each edge. */
   function hamiltonian(dim, L, W, rand) {
-    let n = sites(dim, L), a = new Float64Array(n * n), i, d, stride, x, j;
+    var n = sites(dim, L), a = new Float64Array(n * n), i, d, stride, x, j;
     for (i = 0; i < n; i++) a[i * n + i] = (rand() - 0.5) * W;
     for (i = 0; i < n; i++) {
       stride = 1;
@@ -46,7 +56,7 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
   /* Householder reduction of a real symmetric matrix to tridiagonal form (eigenvalues only).
      On return d holds the diagonal, e the off-diagonal (e[0] unused). The matrix is overwritten. */
   function tridiagonal(a, n, d, e) {
-    let i, j, k, l, f, g, h, hh, scale, row, rowj;
+    var i, j, k, l, f, g, h, hh, scale, row, rowj;
     for (i = n - 1; i > 0; i--) {
       l = i - 1; h = 0; scale = 0; row = i * n;
       if (l > 0) {
@@ -78,7 +88,7 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
 
   /* QL with implicit shifts on the tridiagonal matrix: d becomes the eigenvalues (unsorted). */
   function ql(d, e, n) {
-    let i, l, m, iter, b, c, dd, f, g, p, r, s;
+    var i, l, m, iter, b, c, dd, f, g, p, r, s;
     for (i = 1; i < n; i++) e[i - 1] = e[i];
     e[n - 1] = 0;
     for (l = 0; l < n; l++) {
@@ -114,7 +124,7 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
 
   /* All eigenvalues of a dense symmetric matrix, ascending. The matrix is overwritten. */
   function eigenvalues(a, n) {
-    let d = new Float64Array(n), e = new Float64Array(n);
+    var d = new Float64Array(n), e = new Float64Array(n);
     tridiagonal(a, n, d, e);
     ql(d, e, n);
     return d.sort();
@@ -122,7 +132,7 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
 
   /* Spacing ratios of the levels in the middle `window` share of the spectrum (the band centre). */
   function ratios(ev, window) {
-    let n = ev.length, keep = Math.max(4, Math.floor(n * window)), lo = Math.floor((n - keep) / 2), out = [], i, s1, s2;
+    var n = ev.length, keep = Math.max(4, Math.floor(n * window)), lo = Math.floor((n - keep) / 2), out = [], i, s1, s2;
     for (i = lo + 1; i < lo + keep - 1; i++) {
       s1 = ev[i] - ev[i - 1]; s2 = ev[i + 1] - ev[i];
       if (s1 > 0 || s2 > 0) out.push(Math.min(s1, s2) / Math.max(s1, s2));
@@ -133,8 +143,8 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
   /* One measurement: `reals` independent lattices at the same disorder.
      Returns the mean ratio, its standard error across lattices, and a 20-bin histogram of all ratios. */
   function measure(q, progress) {
-    let dim = q.dim, L = q.L, W = q.W, reals = q.reals, window = q.window || 0.34, seed = q.seed >>> 0;
-    let n = sites(dim, L), means = [], hist = new Array(20).fill(0), count = 0, k, rs, i, sum, t0 = Date.now();
+    var dim = q.dim, L = q.L, W = q.W, reals = q.reals, window = q.window || 0.34, seed = q.seed >>> 0;
+    var n = sites(dim, L), means = [], hist = new Array(20).fill(0), count = 0, k, rs, i, sum, t0 = Date.now();
     for (k = 0; k < reals; k++) {
       rs = ratios(eigenvalues(hamiltonian(dim, L, W, rng(seed + 7919 * k)), n), window);
       sum = 0;
@@ -142,7 +152,7 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
       means.push(sum / rs.length); count += rs.length;
       if (progress) progress(k + 1, reals);
     }
-    let mean = 0, v = 0;
+    var mean = 0, v = 0;
     for (k = 0; k < reals; k++) mean += means[k];
     mean /= reals;
     for (k = 0; k < reals; k++) v += (means[k] - mean) * (means[k] - mean);
@@ -150,17 +160,12 @@ let R_GOE = 0.5307, R_POISSON = 2 * Math.LN2 - 1;
              err: reals > 1 ? Math.sqrt(v / (reals - 1) / reals) : null, ratios: count, hist: hist, ms: Date.now() - t0 };
   }
 
-  let api = { VERSION: 'anderson-core 1', R_GOE: R_GOE, R_POISSON: R_POISSON, rng: rng, sites: sites, hamiltonian: hamiltonian, eigenvalues: eigenvalues, ratios: ratios, measure: measure };
+  function measurementCsv(m) {
+    return 'dim,L,W,sites,reals,seed,window,r,err,ratios,ms\n'
+      + [m.dim, m.L, m.W, m.sites, m.reals, m.seed, m.window, m.r, m.err, m.ratios, m.ms].join(',') + '\n';
+  }
+
+  var api = { VERSION: 'anderson-core 1', R_GOE: R_GOE, R_POISSON: R_POISSON, rng: rng, sites: sites, hamiltonian: hamiltonian, eigenvalues: eigenvalues, ratios: ratios, measure: measure, measurementCsv: measurementCsv };
   root.AndersonCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-
-  if (typeof init === "function") boot = init;
-  else if (typeof set === "function") boot = set;
-})();
-const api = { v: 2, rna: true, boot: () => { try { boot(); } catch (e) {} }, stack: STACK_LAW };
-register("anderson-core", api);
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => api.boot());
-  else api.boot();
-}
-export { api as andersonCore };
+})(typeof self !== 'undefined' ? self : globalThis);
