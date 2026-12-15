@@ -1,19 +1,24 @@
-/* MEITOU protein · senses-larval-gate · LARVAL protective interphase · 2026-12-09 */
+/* MEITOU protein · emitted from RNA petals/senses-larval-gate.ts · do not hand-edit */
 "use strict";
 (() => {
+  // shim:amalgam-shim
   function register(id, api2) {
-    const w2 = window;
-    if (!w2.GaiaAmalgam || !w2.GaiaAmalgam.register) {
+    const w = window;
+    if (!w.GaiaAmalgam || !w.GaiaAmalgam.register) {
       console.warn("[emit] GaiaAmalgam missing for", id);
       return { ok: false, err: "no-bus" };
     }
     api2.rna = true;
     api2.emit = true;
-    return w2.GaiaAmalgam.register(id, api2);
+    return w.GaiaAmalgam.register(id, api2);
   }
-  const STACK_LAW = "github>hud-skin>nest-body~primals";
-  const V = "jelly-f";
-  const DESK_EXTRA = [
+
+  // src/types/common.ts
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
+
+  // src/petals/senses-larval-gate.ts
+  var V = "jelly-f";
+  var DESK_EXTRA = [
     "/static/js/redox/emitted/hud-desk-edge.js",
     "/static/js/redox/emitted/hud-body-origin.js",
     "/static/js/redox/emitted/hud-trefoil-outer.js",
@@ -32,7 +37,6 @@
     "/static/js/redox/emitted/stereo-chiasm.js",
     "/static/js/redox/emitted/gaia-eyes.js",
     "/static/js/redox/emitted/ouroboros-orthogonal-hud.js",
-    "/static/js/redox/emitted/globe-lithosphere.js",
     "/static/js/redox/emitted/organism-pi-body.js",
     "/static/js/redox/emitted/hud-outer-intra.js",
     "/static/js/redox/emitted/hud-nestgate-body.js",
@@ -56,7 +60,7 @@
     "/static/js/redox/emitted/science-workspace-hud.js",
     "/static/js/redox/emitted/klein-fold-hud.js"
   ];
-  const REDUCED_EXTRA = [
+  var REDUCED_EXTRA = [
     "/static/js/redox/emitted/hud-desk-edge.js",
     "/static/js/redox/emitted/hud-body-origin.js",
     "/static/js/redox/emitted/hud-trefoil-outer.js",
@@ -78,10 +82,10 @@
     } catch {
     }
     const ua = navigator.userAgent || "";
-    const mobile = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|Opera Mini|IEMobile/i.test(ua) || navigator.maxTouchPoints > 1 && screen.width < 900;
+    const mobile = /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|Opera Mini|IEMobile/i.test(ua) || typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1 && screen.width < 900;
     if (mobile) return "mobile";
     const save = navigator.connection;
-    if (save && (save.saveData || /2g/i.test(String(save.effectiveType || "")))) return "reduced";
+    if (save?.saveData || /2g/i.test(String(save?.effectiveType || ""))) return "reduced";
     return "desk";
   }
   function already(src) {
@@ -100,15 +104,15 @@
     if (document.getElementById("sn-fp-cis-escape") || document.getElementById("sn-footprint-live")) return;
     const stage = document.getElementById("hud-stage") || document.body;
     if (!stage) return;
-    const lan = cap && cap.footprint && cap.footprint.lan || "http://192.168.4.114:8096/footprint/";
-    const wan = cap && cap.footprint && cap.footprint.wan || "https://footprint.primals.eco/footprint/";
+    const lan = cap?.footprint?.lan || "http://192.168.4.114:8096/footprint/";
+    const wan = cap?.footprint?.wan || "https://footprint.primals.eco/footprint/";
     const base = /192\.168\.|localhost|127\.0\.0\.1/i.test(location.hostname) ? lan : wan;
-    const globe = String(base).replace(/\/?$/, "/") + "?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1";
+    const globe = `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
     const box = document.createElement("div");
     box.id = "sn-fp-cis-escape";
-    box.setAttribute("data-law", "LARVAL mobile tier · FootPrint CIS");
+    box.setAttribute("data-law", "LARVAL mobile tier \xB7 FootPrint CIS");
     box.style.cssText = "position:relative;z-index:50;margin:12px auto;max-width:1100px;width:100%;padding:8px";
-    box.innerHTML = `<div class="sn-box" style="border-color:#2dd4bf55"><h3><span>LARVAL · MOBILE/LIGHT</span><span class="sn-pill">FootPrint CIS</span></h3><p class="sn-kv">Protective interphase · heavy HUD petals skipped · GIS lives on FootPrint tip</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><a class="grx-vbtn hot" href="${globe}" target="_blank" rel="noopener">open FootPrint</a><a class="grx-vbtn" href="?tier=desk">desk tier</a><a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate</a></div><iframe title="FootPrint CIS" src="${globe}" style="width:100%;min-height:48vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe></div>`;
+    box.innerHTML = `<div class="sn-box" style="border-color:#2dd4bf55"><h3><span>LARVAL \xB7 MOBILE/LIGHT</span><span class="sn-pill">FootPrint CIS</span></h3><p class="sn-kv">Protective interphase \xB7 heavy HUD petals skipped \xB7 GIS lives on FootPrint tip</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><a class="grx-vbtn hot" href="${globe}" target="_blank" rel="noopener">open FootPrint</a><a class="grx-vbtn" href="?tier=desk">desk tier</a><a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate</a></div><iframe title="FootPrint CIS" src="${globe}" style="width:100%;min-height:48vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe></div>`;
     stage.prepend(box);
   }
   async function fetchCap() {
@@ -127,17 +131,21 @@
     document.documentElement.dataset.stack = STACK_LAW;
     const cap = await fetchCap();
     const list = [];
-    if (tier === "mobile") ensureMobileEscape(cap);
-    else if (tier === "reduced") list.push(...REDUCED_EXTRA);
-    else list.push(...DESK_EXTRA);
-    const fromCap = cap && cap.tiers && cap.tiers[tier] && (cap.tiers[tier].extra || cap.tiers[tier].petals) || [];
+    if (tier === "mobile") {
+      ensureMobileEscape(cap);
+    } else if (tier === "reduced") {
+      list.push(...REDUCED_EXTRA);
+    } else {
+      list.push(...DESK_EXTRA);
+    }
+    const fromCap = cap?.tiers?.[tier]?.extra || cap?.tiers?.[tier]?.petals || [];
     for (const p of fromCap) {
       if (!list.includes(p) && /\/static\/js\/redox\/emitted\//.test(p)) list.push(p);
     }
     for (const src of list) load(src);
     console.info(`[senses-larval-gate] tier=${tier} loaded=${list.length} LARVAL protective`);
   }
-  const api = {
+  var api = {
     v: 1,
     rna: true,
     boot,
@@ -145,7 +153,7 @@
     load,
     legacyGlobal: "GaiaSensesLarvalGate",
     stack: STACK_LAW,
-    law: "LARVAL interphase · progressive petals · FootPrint CIS · no fat chassis"
+    law: "LARVAL interphase \xB7 progressive petals \xB7 FootPrint CIS \xB7 no fat chassis"
   };
   register("senses-larval-gate", api);
   window.GaiaSensesLarvalGate = api;

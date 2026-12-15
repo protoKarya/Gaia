@@ -66,7 +66,7 @@
           return;
         }
         const s = D.createElement("script");
-        s.src = "/static/js/gaia-pt-host.js?v=pt-hud-1";
+        s.src = "/static/js/redox/emitted/gaia-pt-host.js";
         s.id = "gaia-pt-host-js";
         s.onload = () => resolve(W.GaiaPtHost || null);
         s.onerror = () => resolve(null);

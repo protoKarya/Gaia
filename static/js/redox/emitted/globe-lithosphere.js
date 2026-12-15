@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/globe-lithosphere.ts
   var DEG = Math.PI / 180;
@@ -48,6 +45,7 @@
     lastY: 0,
     frame: 0,
     wasmPaintOk: false,
+    wasmGaveUp: false,
     breathRaf: 0,
     lastSphere2d: null,
     lastSphereGl: null
@@ -317,40 +315,7 @@
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
   }
-  function paintBreathOverlayOnly() {
-    let canvas2d = state.lastSphere2d;
-    if (!canvas2d || !state.home) return;
-    let ctx = canvas2d.getContext("2d");
-    if (!ctx) return;
-    if (!state.irOn2d) {
-      ctx.clearRect(0, 0, canvas2d.width, canvas2d.height);
-      let cx = canvas2d.width / 2;
-      let cy = canvas2d.height / 2;
-      let R = Math.min(canvas2d.width, canvas2d.height) * 0.42;
-      if (state.litho && state.litho.quakes && state.litho.quakes.memory) {
-        state.litho.quakes.memory.forEach(function(q) {
-          let p = projectSphere(q.lat, q.lon, cx, cy, R, state.rotX, state.rotY);
-          if (!p.visible) return;
-          ctx.fillStyle = "rgba(248,81,73,0.9)";
-          ctx.font = "9px ui-monospace, monospace";
-          ctx.fillText("M" + q.mag.toFixed(1), p.x + 6, p.y);
-        });
-      }
-      paintAtHomeOverlay(ctx, canvas2d.width, canvas2d.height);
-      badge(ctx, canvas2d.width, canvas2d.height, state.wasmPaintOk ? "wasm" : "emergency");
-    } else {
-      if (state.frame % 4 === 0) renderSphereFace(state.lastSphere2d, state.lastSphereGl);
-    }
-  }
   function ensureBreathLoop() {
-    if (state.breathRaf) return;
-    function tick() {
-      state.breathRaf = requestAnimationFrame(tick);
-      if (document.hidden) return;
-      if (!state.lastSphere2d) return;
-      paintBreathOverlayOnly();
-    }
-    state.breathRaf = requestAnimationFrame(tick);
   }
   function renderSphereFace(canvas2d, canvasGl) {
     state.frame++;
@@ -360,8 +325,8 @@
     if (!target) return;
     bindDrag(canvas2d || canvasGl);
     ensureBreathLoop();
-    let W = target.clientWidth || 640;
-    let H = target.clientHeight || 520;
+    let W = Math.min(target.clientWidth || 640, 1280);
+    let H = Math.min(target.clientHeight || 520, 1280);
     if (canvas2d && (canvas2d.width !== W || canvas2d.height !== H)) {
       canvas2d.width = W;
       canvas2d.height = H;
@@ -375,8 +340,9 @@
     let irOn2d = false;
     if (Pt && Pt.ready && state.litho) {
       let binding = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, state.crust);
-      if (state.dragging || state.frame % 8 === 0 || !state.wasmPaintOk) {
+      if (!state.wasmPaintOk && !state.wasmGaveUp) {
         let ir = Pt.renderWebgl(binding, "lithosphere");
+        if (!ir) state.wasmGaveUp = true;
         if (ir) {
           let glOk = false;
           if (canvasGl && !canvasGl._gaia2d) {
@@ -398,6 +364,7 @@
         }
         state.wasmPaintOk = usedWasm;
         state.irOn2d = irOn2d;
+        if (!usedWasm) state.wasmGaveUp = true;
       } else {
         usedWasm = state.wasmPaintOk;
         irOn2d = !!state.irOn2d;

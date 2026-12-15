@@ -13,9 +13,6 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // node_modules/@protokarya/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
   var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
@@ -285,6 +282,22 @@
         up.dataset.organism = ORGANISM;
         document.body.appendChild(up);
       }
+    }
+    placeRightFoot();
+  }
+  function placeRightFoot() {
+    if (document.getElementById("right-foot-hud")) return;
+    const link = document.createElement("a");
+    link.id = "right-foot-hud";
+    link.href = "/right-foot/";
+    link.textContent = "Right Foot";
+    link.title = "corpus GIS";
+    link.setAttribute("data-hud-size", "chrome");
+    const world = document.querySelector("a[href='https://footprint.primals.eco/']");
+    if (world && world.parentNode) world.parentNode.insertBefore(link, world.nextSibling);
+    else {
+      const host = document.querySelector("#fly-law") || document.querySelector(".sn-fold-body-chrome");
+      if (host) host.appendChild(link);
     }
   }
   var api = {

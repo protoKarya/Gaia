@@ -131,11 +131,14 @@ function wireFrontModes(): void {
   row.appendChild(wrap);
 }
 
+let injected = false;
 export function inject(): HTMLElement | null {
+  if (injected) return document.getElementById("pi-compose");
   if (isEyeChild()) return null;
   if (location.pathname.indexOf("dual-ide") >= 0) return null;
   const stage = document.getElementById("hud-stage");
   if (!stage) return null;
+  injected = true;
   ensureCss();
   const box = mountCompose(stage);
   wireFrontModes();

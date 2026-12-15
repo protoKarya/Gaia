@@ -51,8 +51,11 @@ const petalPlugin = {
   setup(build) {
     build.onResolve({ filter: /[/\\]amalgam-bus$/ }, () => ({ path: 'amalgam-shim', namespace: 'shim' }));
     build.onResolve({ filter: /^\.\.\/amalgam-bus$/ }, () => ({ path: 'amalgam-shim', namespace: 'shim' }));
-    build.onLoad({ filter: /.*/, namespace: 'shim' }, () => ({
-      contents: amalgamShim,
+    build.onResolve({ filter: /^@protokarya\/rustscript$/ }, () => ({ path: 'rustscript-shim', namespace: 'shim' }));
+    build.onLoad({ filter: /.*/, namespace: 'shim' }, (args) => ({
+      contents: args.path === 'rustscript-shim'
+        ? 'export function Ok(value){return {ok:true,value};} export function Err(error){return {ok:false,error};}'
+        : amalgamShim,
       loader: 'js',
     }));
   },
@@ -99,9 +102,15 @@ async function buildPetal(file) {
   return name;
 }
 
-const petals = readdirSync(join(SRC, 'petals')).filter((f) => f.endsWith('.ts'));
-console.log('emit bus…');
-await buildBus();
+const only = new Set(process.argv.slice(2).map((n) => n.replace(/\.ts$/, '')));
+const petals = readdirSync(join(SRC, 'petals')).filter((f) => {
+  if (!f.endsWith('.ts')) return false;
+  return only.size === 0 || only.has(basename(f, '.ts'));
+});
+if (only.size === 0) {
+  console.log('emit bus…');
+  await buildBus();
+}
 const done = [];
 for (const p of petals) {
   process.stdout.write(`emit ${p}… `);
@@ -120,10 +129,10 @@ const manifest = {
   rustscript: existsSync(RS) ? 'sporeGarden/rustscript' : 'bundled',
   law: 'RNA=rustScript · emit=esbuild IIFE · Protein=emitted/* · prefer emitted via _all.js',
 };
-writeFileSync(join(OUT, 'EMIT-manifest.json'), JSON.stringify(manifest, null, 2));
-writeFileSync(join(ROOT, 'EMIT-last.json'), JSON.stringify(manifest, null, 2));
-
-// Prefer-emitted loader: one script ensures every emitted petal (sync, async=false).
-const allJs = `/* MEITOU emitted index · do not hand-edit */\n(function(){\n  var E='/static/js/redox/emitted/', v='?v=6';\n  ${JSON.stringify(done)}.forEach(function(n){\n    var tip=n+'.js';\n    if(document.querySelector('script[src*=\"'+tip+'\"]')) return;\n    var s=document.createElement('script'); s.src=E+tip+v; s.async=false; document.head.appendChild(s);\n  });\n})();\n`;
-writeFileSync(join(OUT, '_all.js'), allJs);
-console.log(`MEITOU emit done · ${done.length} petals + _all.js → ${OUT}`);
+if (only.size === 0) {
+  writeFileSync(join(OUT, 'EMIT-manifest.json'), JSON.stringify(manifest, null, 2));
+  writeFileSync(join(ROOT, 'EMIT-last.json'), JSON.stringify(manifest, null, 2));
+  const allJs = `/* MEITOU emitted index · do not hand-edit */\n(function(){\n  var E='/static/js/redox/emitted/', v='?v=6';\n  ${JSON.stringify(done)}.forEach(function(n){\n    var tip=n+'.js';\n    if(document.querySelector('script[src*=\"'+tip+'\"]')) return;\n    var s=document.createElement('script'); s.src=E+tip+v; s.async=false; document.head.appendChild(s);\n  });\n})();\n`;
+  writeFileSync(join(OUT, '_all.js'), allJs);
+}
+console.log(`MEITOU emit done · ${done.length} petals → ${OUT}`);

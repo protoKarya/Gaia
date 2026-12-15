@@ -37,6 +37,7 @@ import { STACK_LAW } from "../types/common";
     lastY: 0,
     frame: 0,
     wasmPaintOk: false,
+    wasmGaveUp: false,
     breathRaf: 0,
     lastSphere2d: null,
     lastSphereGl: null,
@@ -384,14 +385,7 @@ import { STACK_LAW } from "../types/common";
   }
 
   function ensureBreathLoop() {
-    if (state.breathRaf) return;
-    function tick() {
-      state.breathRaf = requestAnimationFrame(tick);
-      if (document.hidden) return;
-      if (!state.lastSphere2d) return;
-      paintBreathOverlayOnly();
-    }
-    state.breathRaf = requestAnimationFrame(tick);
+    // A per-frame breath repaint kept allocating until the HUD tab died. Paint on demand.
   }
 
   function renderSphereFace(canvas2d, canvasGl) {
@@ -402,8 +396,8 @@ import { STACK_LAW } from "../types/common";
     if (!target) return;
     bindDrag(canvas2d || canvasGl);
     ensureBreathLoop();
-    let W = target.clientWidth || 640;
-    let H = target.clientHeight || 520;
+    let W = Math.min(target.clientWidth || 640, 1280);
+    let H = Math.min(target.clientHeight || 520, 1280);
     if (canvas2d && (canvas2d.width !== W || canvas2d.height !== H)) {
       canvas2d.width = W;
       canvas2d.height = H;
@@ -420,8 +414,9 @@ import { STACK_LAW } from "../types/common";
     if (Pt && Pt.ready && state.litho) {
       let binding = Pt.sphereBinding(state.litho, state.home, state.liveQuakes, state.crust);
       // GPU shader uses static xyz; re-compile each ~8 frames when dragging
-      if (state.dragging || state.frame % 8 === 0 || !state.wasmPaintOk) {
+      if (!state.wasmPaintOk && !state.wasmGaveUp) {
         let ir = Pt.renderWebgl(binding, 'lithosphere');
+        if (!ir) state.wasmGaveUp = true;
         if (ir) {
           // Real WebGL only on dedicated gl canvas (must not already be 2d-tainted)
           let glOk = false;
@@ -447,6 +442,7 @@ import { STACK_LAW } from "../types/common";
         }
         state.wasmPaintOk = usedWasm;
         state.irOn2d = irOn2d;
+        if (!usedWasm) state.wasmGaveUp = true;
       } else {
         usedWasm = state.wasmPaintOk;
         irOn2d = !!state.irOn2d;

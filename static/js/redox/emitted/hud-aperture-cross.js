@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/hud-aperture-cross.ts
   var LAW = "DECLARE \xB7 act\u226Bcontent \xB7 handshake\u2260gate \xB7 3 MEMBRANES \xB7 KEY= \xB7 f(null)=!";
@@ -355,12 +352,6 @@
     } catch (_) {
     }
   }
-  function fpSrc() {
-    let n = window.GaiaNull && window.GaiaNull.get && window.GaiaNull.get();
-    let q = "";
-    if (n) q = "&lat=" + n.lat + "&lon=" + n.lon;
-    return state.fpUrl + q + "&embed=1&_v=steam11";
-  }
   function mount(host) {
     if (!host) return null;
     ensureCss();
@@ -424,7 +415,7 @@
     }
     mountKlein(klein);
     let fr = box.querySelector("#ap-fp-frame");
-    if (fr) fr.src = fpSrc();
+    if (fr) fr.removeAttribute("src");
     applyVars(box);
     try {
       if (window.GaiaUnifyOne && window.GaiaUnifyOne.mountIntoAperture) {

@@ -123,13 +123,21 @@ export function mount(host: HTMLElement | null): void {
         <a class="grx-vbtn" href="/api/willis">/api/willis</a>
         <a class="grx-vbtn" href="/api/gis/mesh">mesh weave</a>
         <a class="grx-vbtn" href="/senses?unify=fp#earth">FootPrint unify</a>
-        <a class="grx-vbtn" href="${fpEmbed()}" rel="noopener">embed · ${wantAlexandria() ? "ABOVE ancient" : wantMsu() ? "over MSU" : "globe"}</a>
+        <a class="grx-vbtn" href="https://footprint.primals.eco/footprint/" rel="noopener">embed · ${wantAlexandria() ? "ABOVE ancient" : wantMsu() ? "over MSU" : "globe"}</a>
+        <button type="button" class="grx-vbtn" id="fp-live-open">open globe here</button>
         <span class="sn-pill" id="fp-live-health">pore …</span>
       </div>
-      <iframe class="fp-live-frame" title="FootPrint · GAIA@HOME" src="${fpEmbed()}"
+      <iframe class="fp-live-frame" title="FootPrint · GAIA@HOME"
         style="width:100%;min-height:52vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe>
       <p class="sn-kv" style="margin-top:6px">organism ${org} · water π IP · no raw octets in chrome</p>
     </div>`;
+    const open = host.querySelector("#fp-live-open");
+    const frame = host.querySelector("iframe.fp-live-frame");
+    if (open && frame) open.addEventListener("click", () => {
+      if (!frame.getAttribute("src")) {
+        frame.setAttribute("src", "https://footprint.primals.eco/footprint/?view=globe&embed=1&keepView=1");
+      }
+    });
 
   void (async () => {
     const pulse = await nucleusPulse();

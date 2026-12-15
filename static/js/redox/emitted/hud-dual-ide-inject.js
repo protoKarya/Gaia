@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/hud-dual-ide-inject.ts
   var LAW = "dual-ide INTO HUD \xB7 viz \u27C2 feel \xB7 RGB OVER";
@@ -138,11 +135,14 @@
     });
     row.appendChild(wrap);
   }
+  var injected = false;
   function inject() {
+    if (injected) return document.getElementById("pi-compose");
     if (isEyeChild()) return null;
     if (location.pathname.indexOf("dual-ide") >= 0) return null;
     const stage = document.getElementById("hud-stage");
     if (!stage) return null;
+    injected = true;
     ensureCss();
     const box = mountCompose(stage);
     wireFrontModes();

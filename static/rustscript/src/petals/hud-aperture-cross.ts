@@ -983,7 +983,7 @@ import { STACK_LAW } from "../types/common";
 
     let fr = box.querySelector('#ap-fp-frame');
 
-    if (fr) fr.src = fpSrc();
+    if (fr) fr.removeAttribute("src");
 
     applyVars(box);
 

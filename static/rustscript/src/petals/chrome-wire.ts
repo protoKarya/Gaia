@@ -321,6 +321,23 @@ export function wire(): void {
       document.body.appendChild(up);
     }
   }
+  placeRightFoot();
+}
+
+function placeRightFoot(): void {
+  if (document.getElementById("right-foot-hud")) return;
+  const link = document.createElement("a");
+  link.id = "right-foot-hud";
+  link.href = "/right-foot/";
+  link.textContent = "Right Foot";
+  link.title = "corpus GIS";
+  link.setAttribute("data-hud-size", "chrome");
+  const world = document.querySelector("a[href='https://footprint.primals.eco/']");
+  if (world && world.parentNode) world.parentNode.insertBefore(link, world.nextSibling);
+  else {
+    const host = document.querySelector("#fly-law") || document.querySelector(".sn-fold-body-chrome");
+    if (host) host.appendChild(link);
+  }
 }
 
 const api = {

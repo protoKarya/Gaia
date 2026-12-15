@@ -13,11 +13,8 @@
     return w2.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/footprint-live.ts
   var LAW = "CIS mesh \xB7 FootPrint one continuum \xB7 biomegate true \xB7 Willis WAN \xB7 nestgate SITE \xB7 HUD shared view";
@@ -112,13 +109,21 @@
         <a class="grx-vbtn" href="/api/willis">/api/willis</a>
         <a class="grx-vbtn" href="/api/gis/mesh">mesh weave</a>
         <a class="grx-vbtn" href="/senses?unify=fp#earth">FootPrint unify</a>
-        <a class="grx-vbtn" href="${fpEmbed()}" rel="noopener">embed \xB7 ${wantAlexandria() ? "ABOVE ancient" : wantMsu() ? "over MSU" : "globe"}</a>
+        <a class="grx-vbtn" href="https://footprint.primals.eco/footprint/" rel="noopener">embed \xB7 ${wantAlexandria() ? "ABOVE ancient" : wantMsu() ? "over MSU" : "globe"}</a>
+        <button type="button" class="grx-vbtn" id="fp-live-open">open globe here</button>
         <span class="sn-pill" id="fp-live-health">pore \u2026</span>
       </div>
-      <iframe class="fp-live-frame" title="FootPrint \xB7 GAIA@HOME" src="${fpEmbed()}"
+      <iframe class="fp-live-frame" title="FootPrint \xB7 GAIA@HOME"
         style="width:100%;min-height:52vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe>
       <p class="sn-kv" style="margin-top:6px">organism ${org} \xB7 water \u03C0 IP \xB7 no raw octets in chrome</p>
     </div>`;
+    const open = host.querySelector("#fp-live-open");
+    const frame = host.querySelector("iframe.fp-live-frame");
+    if (open && frame) open.addEventListener("click", () => {
+      if (!frame.getAttribute("src")) {
+        frame.setAttribute("src", "https://footprint.primals.eco/footprint/?view=globe&embed=1&keepView=1");
+      }
+    });
     void (async () => {
       const pulse = await nucleusPulse();
       const el = host.querySelector("#fp-live-pulse");
@@ -154,8 +159,9 @@
       document.body.classList.remove("sn-earth-focus");
       mount(box);
       try {
-        window.GaiaSensesBoot && window.GaiaSensesBoot.paint && window.GaiaSensesBoot.paint();
-      } catch (_) {}
+        window.GaiaSensesBoot?.paint?.();
+      } catch {
+      }
     }
   }
   var api = {

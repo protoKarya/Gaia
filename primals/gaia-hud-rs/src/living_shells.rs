@@ -222,12 +222,13 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <a href='https://nestgate.io/' data-hud-size='chrome'>nestgate</a><a href='/bingo' data-hud-size='chrome'>bingoCube</a>\
 <a href='/senses#self-fp' data-hud-size='chrome'>SELF FP</a>\
 <a href='https://footprint.primals.eco/' rel='noopener' data-hud-size='chrome' title='OTHER organ · Earth globe'>World Earth ↗</a>\
+<a id='right-foot-hud' href='/right-foot/' data-hud-size='chrome' title='corpus GIS'>Right Foot</a>\
 <button type='button' class='grx-vbtn' id='kf-fold-btn' data-hud-size='control'>fold Klein ↓</button></div>\
 <div class='sn-fold-split'>\
 <aside class='sn-fold-bingo' id='klein-fold-bingo' data-hud-size='kv' aria-label='bingoCube π BODY'></aside>\
 <div id='klein-fold-fp' class='sn-fold-fp sfp-host' data-hud-size='gis' data-pi-role='content' data-pi-view='1' data-gis='self' aria-label='SELF FootPrint · nestgate π BODY · NOT Earth'></div>\
 </div></section></div></main>",
-            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/gaia-pt-host.js", "/static/js/redox/emitted/pi-budget.js", "/static/js/redox/emitted/hud-layered-view.js", "/static/js/redox/emitted/animat-bridge.js", "/static/js/redox/emitted/self-footprint.js", "/static/js/redox/emitted/petal-tongue-hud.js", "/static/js/redox/emitted/klein-fold-hud.js", "/static/js/redox/emitted/bingocube-live.js", "/static/js/redox/emitted/organism-pi-body.js"],
+            &["/static/js/redox/emitted/amalgam-bus.js", "/static/js/redox/emitted/gaia-pt-host.js", "/static/js/redox/emitted/pi-budget.js", "/static/js/redox/emitted/hud-layered-view.js", "/static/js/redox/emitted/animat-bridge.js", "/static/js/redox/emitted/self-footprint.js", "/static/js/redox/emitted/petal-tongue-hud.js", "/static/js/redox/emitted/klein-fold-hud.js", "/static/js/redox/emitted/bingocube-live.js", "/static/js/redox/emitted/organism-pi-body.js"],
         )),
         // primals | land | apex → NOT here. Rich human landing lives in data/organs/primals.json
         // (Gaia — ecoPrimals · spotlight cards · organism grid). living_organs falls through.
@@ -236,7 +237,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "₃₁ COMPOUND EYE · flyBrain",
             "Gaia=brain · HUD=eye · nestgate=body",
             "<main id='hud-one' class='sn-wrap' data-sovereign='1' data-fly='1' data-fly-part='eye' data-fly-body='https://nestgate.io/' data-fly-brain='/flybrain'>\
-<p class='sn-kv' id='fly-law' style='margin:6px 0 10px'>Gaia = <b>flyBrain</b> · this HUD = <b>compound eye</b> · <a href='https://nestgate.io/?from=fly-eye'>nestgate.io</a> = <b>fly BODY</b></p>\
+<p class='sn-kv' id='fly-law' style='margin:6px 0 10px'>Gaia = <b>flyBrain</b> · this HUD = <b>compound eye</b> · <a href='https://nestgate.io/?from=fly-eye'>nestgate.io</a> = <b>fly BODY</b> · <a id='right-foot-hud' href='/right-foot/' title='corpus GIS'>Right Foot</a></p>\
 <div class='sn-triptych' aria-label='fly organism · brain · eye · body' data-fly-tri='1'>\
 <a class='sn-tri gut' href='/flybrain' data-strand='brain' data-fly-part='brain' data-spot='flybrain' data-layer='2'><b>BRAIN</b><span>Gaia flyBrain · NPU</span></a>\
 <a class='sn-tri brain' href='/senses#eye' data-strand='eye' data-fly-part='eye' data-spot='vitruvian' data-layer='1'><b>EYE</b><span>compound HUD · ommatidia</span></a>\
