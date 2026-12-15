@@ -41,6 +41,7 @@ h1,h2,h3,p{margin:0}
 h1{font-size:22px;letter-spacing:-.6px}h2{font-size:23px;line-height:1.24;margin:6px 0 14px}
 h3{font-size:17px;line-height:1.35}
 small,.tag{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px;color:#9ae5c5}
+a[aria-disabled=true]{opacity:.55;cursor:wait;pointer-events:none}
 a{color:#a1edd2;text-underline-offset:4px}
 button,input,a.pill{font:inherit;border-radius:10px;border:1px solid #466565;padding:9px 12px;background:#132f34;color:inherit;min-height:42px}
 a.pill{text-decoration:none;display:inline-flex;align-items:center}
@@ -115,6 +116,7 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     return u;
   }
   function navigation() {
+    for (const key of ["left","right","cross"]) el(key).removeAttribute("aria-disabled");
     for (const side of ["left","right"] as const) {
       link(side,route(false,side).href);
       el(side).setAttribute("aria-current",String(side===eye));
@@ -279,9 +281,13 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     if (!dialog.open) dialog.showModal();
     if (data) { render(); return; }
     if (busy) return;
-    // Keep navigation usable during a failed catalog request without dropping incoming IDs.
-    for (const side of ["left","right"] as const) link(side,route(false,side).href);
-    link("cross",route(!isBody).href);
+    // A deep link must resolve before an eye switch can carry its public IDs.
+    if (q.has("work") || q.has("site")) {
+      for (const key of ["left","right","cross"]) el(key).setAttribute("aria-disabled","true");
+    } else {
+      for (const side of ["left","right"] as const) link(side,route(false,side).href);
+      link("cross",route(!isBody).href);
+    }
     el("cross").textContent = isBody ? "Return to HUD" : "Open in NestGate";
     busy=true;
     const ctrl=new AbortController();
