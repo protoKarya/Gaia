@@ -1,6 +1,6 @@
 /** HUD and NestGate share one public, read-only catalog. No embedded renderer. */
 export {};
-type Work = { id: string; title: string; href: string; kind: string; scope: string; status?: string };
+type Work = { id: string; title: string; href: string; kind: string; scope: string; status?: string; topic?: string };
 type Place = { id: string; label: string; role: string; lat: number; lon: number; docs: Work[] };
 type Catalog = { positions: Place[]; unplaced: Work[]; index_sha256?: string };
 const HUD = "https://hud.primals.eco";
@@ -8,6 +8,10 @@ const BODY = "https://nestgate.io";
 const MAP = "https://footprint.primals.eco/footprint/";
 const CORPUS = HUD + "/right-foot/";
 const isBody = location.origin === BODY;
+
+function workLabel(w: Work): string {
+  return w.topic && w.topic!==w.kind ? w.kind+" · "+w.topic : w.kind;
+}
 
 function validWork(w: Work): boolean {
   if (!w || typeof w.id !== "string" || !w.id || typeof w.title !== "string" ||
@@ -17,6 +21,34 @@ function validWork(w: Work): boolean {
     return url.origin === "https://protokarya.github.io" && !url.username && !url.password &&
       url.pathname.startsWith("/sporePrint/");
   } catch { return false; }
+}
+
+const EDITION = "9347be57e21ffbcd7df47df8df815d400b72a0b2";
+const collections = ["Water and soil","Physics and materials","Measurement and uncertainty",
+  "Computing and simulation","Games and perception","Provenance and publication","Thesis","Essays"];
+const originalTopics: Record<string,string> = {
+  instrument:"Water and soil", domain:"Water and soil", deepsea:"Measurement and uncertainty",
+  ltee:"Measurement and uncertainty", ground:"Measurement and uncertainty"
+};
+
+// The geographic export owns place assignments, original IDs, scopes and links.
+async function widerReading(): Promise<Work[]> {
+  const ctrl = new AbortController();
+  const timeout = setTimeout(()=>ctrl.abort(),6500);
+  try {
+    const r = await fetch("/static/js/redox/emitted/spore-reading.json?v=73", {
+      credentials:"omit",signal:ctrl.signal
+    });
+    if (!r.ok) return [];
+    const extra = await r.json();
+    const rows: Work[] = extra.works;
+    if (extra.revision!==EDITION || !Array.isArray(rows) || rows.length!==171 ||
+        !rows.every(d=>validWork(d) && /^sp-[0-9a-f]{16}$/.test(d.id) && collections.includes(d.topic || "")) ||
+        new Set(rows.map(d=>d.id)).size!==rows.length || new Set(rows.map(d=>d.href)).size!==rows.length)
+      return [];
+    return rows;
+  } catch { return []; }
+  finally { clearTimeout(timeout); }
 }
 
 function mount() {
@@ -43,7 +75,7 @@ h3{font-size:17px;line-height:1.35}
 small,.tag{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px;color:#9ae5c5}
 a[aria-disabled=true]{opacity:.55;cursor:wait;pointer-events:none}
 a{color:#a1edd2;text-underline-offset:4px}
-button,input,a.pill{font:inherit;border-radius:10px;border:1px solid #466565;padding:9px 12px;background:#132f34;color:inherit;min-height:42px}
+button,input,select,a.pill{font:inherit;border-radius:10px;border:1px solid #466565;padding:9px 12px;background:#132f34;color:inherit;min-height:42px}
 a.pill{text-decoration:none;display:inline-flex;align-items:center}
 button,a{cursor:pointer;touch-action:manipulation}
 button:hover,a.pill:hover{background:#234748}
@@ -54,6 +86,14 @@ aside,article{padding:20px;min-width:0;overflow:auto;overscroll-behavior:contain
 aside{background:#0b1e24;display:flex;flex-direction:column;gap:12px}
 input{width:100%;font-size:16px}input::placeholder{color:#b1c6c6}
 .filters{gap:6px;font-size:13px}.filters button{padding:7px 10px;min-height:36px}
+#subject{max-width:100%;width:100%;padding:6px 8px;font-size:14px;min-height:36px}
+#toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#pager:not([hidden]){display:flex;align-items:center;gap:5px}
+#pager button{font-size:18px;min-height:32px;padding:0 9px}
+button:disabled{opacity:.4;cursor:default}
+.shelf{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;margin:6px 0}
+.shelf b{color:#9ae5c5;font:600 13px ui-monospace,monospace}
+#related>h3{margin-top:14px}
 #list{overflow:auto;min-height:0;padding:4px;overscroll-behavior:contain}
 .row{display:block;text-align:left;width:100%;border:0;border-radius:8px;background:transparent;padding:10px;overflow-wrap:anywhere}
 .row span{display:block;font-size:12px;opacity:.84;margin-top:3px}
@@ -68,11 +108,11 @@ section button{font-size:14px}
 @media(max-width:680px){
 dialog{height:96dvh;border-radius:14px}header,footer{padding:10px 12px;gap:6px}
 header nav{gap:4px;font-size:13px}h1{font-size:17px}header small{font-size:10px}
-a.pill{padding:7px}main{grid-template-columns:1fr;grid-template-rows:minmax(155px,41%) 1fr}
+a.pill{padding:7px}main{grid-template-columns:1fr;grid-template-rows:minmax(215px,45%) 1fr}
 aside,article{padding:10px 14px}aside{gap:5px}article{border-top:1px solid #446360}
 footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{min-height:32px}
 }
-@media(max-height:530px){dialog{height:98dvh;overflow:auto}main{display:block;overflow:visible;flex:none}aside{height:230px}header{position:sticky;top:0;background:#10242a;z-index:1}}
+@media(max-height:590px){dialog{height:98dvh;overflow:auto}main{display:block;overflow:visible;flex:none}aside{height:285px}header{position:sticky;top:0;background:#10242a;z-index:1}}
 </style>
 <dialog aria-labelledby="title">
 <header><div><small id="surface"></small><h1 id="title"></h1></div>
@@ -80,7 +120,9 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
 <button id="close" aria-label="Close reader">×</button></nav></header>
 <main><aside><input type="search" id="search" aria-label="Search places and works" placeholder="Search places and works">
 <div class="filters"><button id="places">Places</button><button id="works">All works</button><button id="unplaced">Unplaced</button></div>
-<p id="count" role="status">Loading catalog…</p><div id="list"></div></aside>
+<select id="subject" aria-label="Reading collection" hidden><option value="">All collections</option></select>
+<div id="toolbar"><p id="count" role="status">Loading catalog…</p>
+<div id="pager" hidden><button id="prev" aria-label="Previous results">‹</button><button id="next" aria-label="Next results">›</button></div></div><div id="list"></div></aside>
 <article tabindex="-1" aria-label="Selected reading"><div id="detail"></div><p id="receipt" role="status"></p><div id="related"></div></article></main>
 <footer><a id="world">Left Foot · Earth</a><a id="gis">Right Foot · Map</a><a class="pill" id="cross"></a></footer>
 </dialog>`;
@@ -88,6 +130,9 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
   const dialog = root.querySelector("dialog")!;
   const input = root.querySelector("input")!;
   const article = root.querySelector("article")!;
+  const subject = root.querySelector("select")!;
+  let page = 0;
+  let extended = false;
   const q = new URLSearchParams(location.search);
   const initial = q.get("eye") || document.body.dataset.eyeRole;
   let eye: "left" | "right" = initial === "left" || initial === "right" ? initial : innerWidth < 680 ? "left" : "right";
@@ -113,6 +158,7 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     u.searchParams.set("eye",side);
     if (site) u.searchParams.set("site",site.id);
     if (work) u.searchParams.set("work",work.id);
+    if (subject.value && mode!=="places") u.searchParams.set("collection",subject.value);
     return u;
   }
   function navigation() {
@@ -125,7 +171,7 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     el("cross").textContent = isBody ? "Return to HUD" : "Open in NestGate";
     const url = new URL(location.href);
     const state = route(isBody);
-    for (const key of ["read","site","work","eye"]) {
+    for (const key of ["read","site","work","eye","collection"]) {
       const value = state.searchParams.get(key);
       if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
     }
@@ -141,11 +187,11 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     request=undefined;
     activeSite=undefined;
     const url = new URL(location.href);
-    for (const key of ["read","site","work"]) url.searchParams.delete(key);
+    for (const key of ["read","site","work","collection"]) url.searchParams.delete(key);
     history.replaceState(history.state,"",url);
     document.getElementById("right-foot-hud")?.focus();
   };
-  function list() {
+  function list(reveal=false) {
     if (!data) return;
     for (const key of modes) el(key).setAttribute("aria-pressed",String(mode===key));
     const term = input.value.trim().toLocaleLowerCase();
@@ -153,18 +199,31 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     target.replaceChildren();
     const rows: (Place|Work)[] = mode === "places" ? data.positions :
       mode === "works" ? Array.from(books.values()) : data.unplaced;
+    subject.hidden = !extended || mode==="places";
     const matches = rows.filter(row => {
-      const fields = "docs" in row ? [row.label,row.role,...row.docs.map(d=>d.title)] : [row.title,row.kind,row.scope];
+      if (!("docs" in row) && subject.value && row.topic!==subject.value) return false;
+      const fields = "docs" in row ? [row.label,row.role,...row.docs.map(d=>d.title)] : [row.title,row.kind,row.scope,row.topic];
       return fields.join(" ").toLocaleLowerCase().includes(term);
     });
-    el("count").textContent = matches.length + " of " + rows.length + (mode==="places"?" place records":" works");
+    const size = extended ? 24 : Math.max(1,matches.length);
+    if (reveal) {
+      const i=matches.findIndex(row=>row.id===(mode==="places"?site:work)?.id);
+      if (i>=0) page=Math.floor(i/size);
+    }
+    page=Math.max(0,Math.min(page,Math.ceil(matches.length/size)-1));
+    const start=page*size;
+    el("pager").hidden=matches.length<=size;
+    (el("prev") as HTMLButtonElement).disabled=page===0;
+    (el("next") as HTMLButtonElement).disabled=start+size>=matches.length;
+    const range=matches.length>size ? (start+1)+"–"+Math.min(matches.length,start+size)+" of " : "";
+    el("count").textContent = range + matches.length + (mode==="places"?" place records":matches.length===1?" work":" works");
     if (!matches.length) text(target,"p","No matches. Try another name or category.");
-    for (const row of matches) {
+    for (const row of matches.slice(start,start+size)) {
       const place = "docs" in row;
       const btn = text(target,"button",place ? row.label : row.title);
       btn.className = "row";
       btn.setAttribute("aria-current",String(row.id===(place?site:work)?.id));
-      text(btn,"span",place ? row.role : row.kind);
+      text(btn,"span",place ? row.role : workLabel(row));
       btn.onclick = () => {
         site = place ? row : undefined;
         work = place ? undefined : row;
@@ -173,7 +232,7 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
       };
     }
     const current = target.querySelector<HTMLElement>('[aria-current=true]');
-    if (current) target.scrollTop += current.getBoundingClientRect().top-target.getBoundingClientRect().top-4;
+    if (reveal && current) target.scrollTop += current.getBoundingClientRect().top-target.getBoundingClientRect().top-4;
   }
   async function receipt(p:Place) {
     const ctrl = new AbortController();
@@ -212,7 +271,7 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
       if (site) void receipt(site);
     }
     navigation();
-    list();
+    list(true);
     const detail=el("detail"), related=el("related");
     detail.replaceChildren(); related.replaceChildren();
     article.scrollTop=0;
@@ -226,10 +285,23 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
 
     } else if (!work) {
       text(detail,"small",isBody?"Body of work":"Reading by place");
-      text(detail,"h2",books.size+" works across "+data.positions.length+" place records");
+      text(detail,"h2",books.size+" works · "+data.positions.length+" place records");
       text(detail,"p","Choose a place to see its reading list, or search all works. "+data.unplaced.length+" works have no assigned location.");
-      text(related,"h3","Start here");
-      for (const id of ["yellowstone","gap:grid","atlas:lansing","seismic:WVT","wooster"]) {
+      if (extended && isBody) {
+        text(related,"h3","Browse by collection");
+        for (const topic of collections) {
+          const shelf=text(related,"button",topic);
+          shelf.className="shelf";
+          const group=Array.from(books.values()).filter(d=>d.topic===topic);
+          text(shelf,"b",String(group.length));
+          shelf.onclick=()=>{
+            mode="works";subject.value=topic;input.value="";page=0;
+            work=group[0];site=undefined;render();
+          };
+        }
+      }
+      text(related,"h3","Start with a place");
+      for (const id of ["yellowstone","gap:grid","atlas:lansing","seismic:WVT","water:wooster"]) {
         const p = data.positions.find(x=>x.id===id);
         if (!p) continue;
         const btn=text(related,"button",p.label);
@@ -240,15 +312,15 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     }
     for (const d of work ? [work] : site?.docs || []) {
       const card=text(related,"section","");
-      text(card,"small",d.kind+(d.status?" · "+d.status:""));
+      text(card,"small",workLabel(d)+(d.status?" · "+d.status:""));
       text(card,work?"h2":"h3",d.title);
-      if (!work) text(card,"p",d.scope);
+      if (!work && d.scope) text(card,"p",d.scope);
       if (!work) {
         const pick=text(card,"button",isBody?"View work":"Select work");
         pick.onclick=()=>{ work=d; render(); article.focus({preventScroll:true}); };
       } else {
         const source=text(card,"a","Read on sporePrint ↗") as HTMLAnchorElement;
-        text(card,"p",d.scope);
+        if (d.scope) text(card,"p",d.scope);
         source.href=d.href; source.target="_blank"; source.rel="noopener noreferrer";
         if (site) {
           const back=text(related,"button","All works for "+site.label);
@@ -256,6 +328,20 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
         } else {
           const sites=data.positions.filter(p=>p.docs.some(x=>x.id===d.id));
           text(related,"h3",sites.length?"Linked places ("+sites.length+")":"No assigned location");
+          if (d.topic) {
+            const peers=Array.from(books.values()).filter(x=>x.topic===d.topic);
+            const i=peers.indexOf(d);
+            if (i>=0 && peers.length>1) {
+              const more=text(related,"section","");
+              text(more,"small","More in "+d.topic);
+              for (let j=1;j<=Math.min(3,peers.length-1);j++) {
+                const other=peers[(i+j)%peers.length];
+                const pick=text(more,"button",other.title);
+                pick.className="row";
+                pick.onclick=()=>{mode="works";subject.value=d.topic!;input.value="";work=other;render();};
+              }
+            }
+          }
           for (const p of sites) {
             const button=text(related,"button",p.label);
             button.className="row";
@@ -268,12 +354,20 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
   }
   // Keep HUD hotkeys from consuming keystrokes typed into the reader.
   dialog.addEventListener("keydown",e=>e.stopPropagation());
-  input.oninput=()=>{el("list").scrollTop=0;list();};
+  function results(n=0) {
+    page=n;
+    el("list").scrollTop=0;
+    list();
+  }
+  input.oninput=()=>results();
+  el("prev").onclick=()=>results(page-1);
+  el("next").onclick=()=>results(page+1);
+  subject.onchange=()=>results();
   for (const key of modes) el(key).onclick=()=>{
     mode=key;
     input.value="";
-    el("list").scrollTop=0;
-    list();
+    subject.value="";
+    results();
   };
   async function open() {
     const role = document.body.dataset.eyeRole;
@@ -295,6 +389,7 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     el("count").textContent="Loading catalog…";
     el("list").replaceChildren();
     try {
+      const supplement=widerReading();
       const response=await fetch(CORPUS+"corpus.json",{credentials:"omit",cache:"no-store",signal:ctrl.signal});
       if (!response.ok) throw Error();
       const raw: Catalog=await response.json();
@@ -306,13 +401,30 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
       if (!docs.every(validWork)) throw Error();
       books.clear();
       for (const d of docs) books.set(d.id,d);
+      const extra=await supplement;
+      const original=new Set(docs.map(d=>d.href));
+      extended=extra.length>0 && !extra.some(d=>books.has(d.id));
+      if (extended) {
+        const byURL=new Map(extra.map(d=>[d.href,d.topic]));
+        for (const d of docs) d.topic=byURL.get(d.href) || originalTopics[d.id];
+        for (const d of extra) {
+          if (original.has(d.href)) continue;
+          books.set(d.id,d);
+          raw.unplaced.push(d);
+        }
+        for (const topic of collections) subject.add(new Option(topic,topic));
+        const incoming=q.get("collection");
+        if (incoming && collections.includes(incoming) && mode!=="places") subject.value=incoming;
+      }
       data=raw;
       site=data.positions.find(p=>p.id===q.get("site"));
       work=books.get(q.get("work") || "");
+      if (work && subject.value && work.topic!==subject.value) subject.value="";
       const unknown = (q.has("site")&&!site)||(q.has("work")&&!work);
       const mismatch=site && work && !site.docs.some(d=>d.id===work?.id);
       if (mismatch) site=undefined;
-      if (dialog.open) render(unknown||mismatch?"Selection unavailable in this catalog. Only verified links are shown.":"");
+      if (dialog.open) render(unknown||mismatch ? "Selection unavailable in this catalog. Only verified links are shown." :
+        !extended ? "Showing the geographic catalog. The wider collection is unavailable." : "");
     } catch {
       el("count").textContent="Catalog unavailable. The map links below still work.";
       text(el("list"),"button","Retry").onclick=()=>void open();

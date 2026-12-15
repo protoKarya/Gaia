@@ -308,7 +308,7 @@
       if (loading) return;
       loading = true;
       const script = document.createElement("script");
-      script.src = "/static/js/redox/emitted/corpus-reader.js?v=1";
+      script.src = "/static/js/redox/emitted/corpus-reader.js?v=73";
       const failed = () => {
         launch.textContent = "Open corpus map";
         launch.removeEventListener("click", clicked);
