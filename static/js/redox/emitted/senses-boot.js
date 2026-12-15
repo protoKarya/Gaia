@@ -21,7 +21,7 @@
     return w2.GaiaAmalgam.register(id, api);
   }
 
-  // N:/Gaia/static/rustscript/src/hud-o1.ts
+  // static/rustscript/src/hud-o1.ts
   var HUD_SHELL = [
     "hud-desk-edge",
     "hud-body-origin",
@@ -86,11 +86,19 @@
     if (save?.saveData || /2g/i.test(String(save?.effectiveType || ""))) return "reduced";
     return "desk";
   }
+  function holdTier() {
+    const el = document.documentElement;
+    const held = el.dataset.sensesTier;
+    if (held === "mobile" || held === "reduced" || held === "desk") return held;
+    const tier = detectTier();
+    el.dataset.sensesTier = tier;
+    return tier;
+  }
 
-  // N:/Gaia/static/rustscript/src/types/common.ts
+  // static/rustscript/src/types/common.ts
   var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
-  // N:/Gaia/static/rustscript/src/petals/senses-boot.ts
+  // static/rustscript/src/petals/senses-boot.ts
   var st = { tab: "desks", spot: "desk", layer: 2, senses: null, camReady: false };
   function hyperlocalPiBody() {
     try {
@@ -386,7 +394,7 @@
     forceFootPrintCisEscape();
   }
   function boot() {
-    if (detectTier() === "mobile") return;
+    if (holdTier() === "mobile") return;
     const tab = pickTab();
     if (tab == null) return;
     openShell(tab);

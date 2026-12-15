@@ -13,7 +13,7 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // N:/Gaia/static/rustscript/src/hud-o1.ts
+  // static/rustscript/src/hud-o1.ts
   var HUD_SHELL = [
     "hud-desk-edge",
     "hud-body-origin",
@@ -46,11 +46,19 @@
     if (save?.saveData || /2g/i.test(String(save?.effectiveType || ""))) return "reduced";
     return "desk";
   }
+  function holdTier() {
+    const el = document.documentElement;
+    const held = el.dataset.sensesTier;
+    if (held === "mobile" || held === "reduced" || held === "desk") return held;
+    const tier = detectTier();
+    el.dataset.sensesTier = tier;
+    return tier;
+  }
 
-  // N:/Gaia/static/rustscript/src/types/common.ts
+  // static/rustscript/src/types/common.ts
   var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
-  // N:/Gaia/static/rustscript/src/petals/senses-larval-gate.ts
+  // static/rustscript/src/petals/senses-larval-gate.ts
   var V = "jelly-f";
   var SHELL = HUD_SHELL.map((name) => protein(name));
   function already(src) {
@@ -74,12 +82,11 @@
     box.id = "sn-fp-cis-escape";
     box.setAttribute("data-law", "LARVAL mobile tier \xB7 FootPrint CIS");
     box.style.cssText = "position:relative;z-index:50;margin:12px auto;max-width:1100px;width:100%;padding:8px";
-    box.innerHTML = `<div class="sn-box" style="border-color:#2dd4bf55"><h3><span>LARVAL \xB7 MOBILE/LIGHT</span><span class="sn-pill">FootPrint CIS</span></h3><p class="sn-kv">Protective interphase \xB7 heavy HUD petals skipped \xB7 GIS lives on FootPrint tip</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><a class="grx-vbtn hot" href="${globe}" target="_blank" rel="noopener">open FootPrint</a><a class="grx-vbtn" href="?tier=desk">desk tier</a><a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate</a></div><iframe title="FootPrint CIS" src="${globe}" style="width:100%;min-height:48vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe></div>`;
+    box.innerHTML = `<div class="sn-box" style="border-color:#2dd4bf55"><h3><span>LARVAL \xB7 MOBILE/LIGHT</span><span class="sn-pill">FootPrint CIS</span></h3><p class="sn-kv">Protective interphase \xB7 heavy HUD petals skipped \xB7 GIS lives on FootPrint tip</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><a class="grx-vbtn hot" href="${globe}" target="_blank" rel="noopener">open FootPrint</a><a class="grx-vbtn" href="?tier=desk">desk tier</a><a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate</a></div></div>`;
     stage.prepend(box);
   }
   function boot() {
-    const tier = detectTier();
-    document.documentElement.dataset.sensesTier = tier;
+    const tier = holdTier();
     document.documentElement.dataset.larvalGate = "1";
     document.documentElement.dataset.stack = STACK_LAW;
     const list = [];

@@ -66,7 +66,10 @@ export function faceProtein(spot: string): string | null {
   return name ? protein(name) : null;
 }
 
-export function detectTier(): "mobile" | "reduced" | "desk" {
+export type HudTier = "mobile" | "reduced" | "desk";
+
+/** Read the tier. Query opt-in (`?tier=desk`, `fullChassis=1`) wins over the phone. */
+export function detectTier(): HudTier {
   try {
     const q = new URLSearchParams(location.search || "");
     const force = (q.get("tier") || q.get("sensesTier") || "").toLowerCase();
@@ -84,4 +87,17 @@ export function detectTier(): "mobile" | "reduced" | "desk" {
     .connection;
   if (save?.saveData || /2g/i.test(String(save?.effectiveType || ""))) return "reduced";
   return "desk";
+}
+
+/**
+ * One decision for the whole page. The first caller publishes it.
+ * Later boots, including senses-boot, read that value and do not choose again.
+ */
+export function holdTier(): HudTier {
+  const el = document.documentElement;
+  const held = el.dataset.sensesTier;
+  if (held === "mobile" || held === "reduced" || held === "desk") return held;
+  const tier = detectTier();
+  el.dataset.sensesTier = tier;
+  return tier;
 }

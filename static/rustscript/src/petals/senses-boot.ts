@@ -5,7 +5,7 @@
  */
 import { Result, Ok, Err } from "@protokarya/rustscript";
 import { register } from "../amalgam-bus";
-import { detectTier, HUD_SHELL, faceProtein, oneImageUrl, protein } from "../hud-o1";
+import { holdTier, HUD_SHELL, faceProtein, oneImageUrl, protein } from "../hud-o1";
 import { STACK_LAW } from "../types/common";
 
 type BootErr = { kind: "dup" } | { kind: "fetch"; where: string };
@@ -409,8 +409,8 @@ function rescueEmptyStage(): void {
 }
 
 function boot(): void {
-  // The gate owns the mobile escape, even if this script runs first.
-  if (detectTier() === "mobile") return;
+  // Same decision the gate published. Mobile does not open the desk shell.
+  if (holdTier() === "mobile") return;
   const tab = pickTab();
   if (tab == null) return;
   openShell(tab);

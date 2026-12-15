@@ -4,7 +4,7 @@
  * Protein: static/js/redox/emitted/senses-larval-gate.js
  */
 import { register } from "../amalgam-bus";
-import { detectTier, HUD_SHELL, oneImageUrl, protein } from "../hud-o1";
+import { detectTier, holdTier, HUD_SHELL, oneImageUrl, protein } from "../hud-o1";
 import { STACK_LAW } from "../types/common";
 
 const V = "jelly-f";
@@ -42,14 +42,12 @@ function ensureMobileEscape(): void {
     `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">` +
     `<a class="grx-vbtn hot" href="${globe}" target="_blank" rel="noopener">open FootPrint</a>` +
     `<a class="grx-vbtn" href="?tier=desk">desk tier</a>` +
-    `<a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate</a></div>` +
-    `<iframe title="FootPrint CIS" src="${globe}" style="width:100%;min-height:48vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe></div>`;
+    `<a class="grx-vbtn" href="https://nestgate.io/" rel="noopener">nestgate</a></div></div>`;
   stage.prepend(box);
 }
 
 function boot(): void {
-  const tier = detectTier();
-  document.documentElement.dataset.sensesTier = tier;
+  const tier = holdTier();
   document.documentElement.dataset.larvalGate = "1";
   document.documentElement.dataset.stack = STACK_LAW;
   const list: string[] = [];
