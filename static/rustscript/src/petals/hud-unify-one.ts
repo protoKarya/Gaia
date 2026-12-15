@@ -4,6 +4,7 @@
  * Protein: emitted/hud-unify-one.js
  */
 import { register } from "../amalgam-bus";
+import { oneImageUrl } from "../hud-o1";
 import { STACK_LAW } from "../types/common";
 
 const LAW = "UNIFY ONE · Earth ⟂ FootPrint ⟂ feel ⟂ NUCLEUS · one IMAGE · fill the rest";
@@ -79,6 +80,10 @@ export function setView(root: HTMLElement | null, v: string | null): void {
     });
   }
   document.documentElement.dataset.unifyView = state.view;
+  if (state.view === "feel" && root) {
+    const feel = root.querySelector("#pi-feel iframe") as HTMLIFrameElement | null;
+    if (feel && !feel.getAttribute("src")) feel.src = "/static/chipmunk-face.htm?in=pi-ide";
+  }
   try {
     window.dispatchEvent(new CustomEvent("gaia-unify-one", { detail: { view: state.view, law: LAW, at: Date.now() } }));
   } catch {
@@ -161,38 +166,19 @@ export function mountIntoAperture(box?: HTMLElement | null): HTMLElement | null 
     (image.querySelector("#ap-fp-frame") as HTMLIFrameElement | null) ||
     (document.getElementById("ap-fp-frame") as HTMLIFrameElement | null) ||
     (unify.querySelector(".ap-fp") as HTMLIFrameElement | null);
+  const imageUrl = oneImageUrl();
   if (fp) {
     fp.classList.add("ap-fp");
     if (fp.parentNode !== unify) unify.appendChild(fp);
-    try {
-      const Body = (window as unknown as { GaiaBodyOrigin?: { fpUrl?: () => string } }).GaiaBodyOrigin;
-      const fpBase = Body?.fpUrl?.() || "http://192.168.4.248:3002/";
-      const u = new URL(fp.src || fpBase, location.href);
-      if (u.port === "3002" || /3002|footprint/i.test(u.href)) {
-        u.searchParams.set("pane", "1");
-        u.searchParams.set("suppressGuide", "1");
-        u.searchParams.set("trueLocal", "1");
-        u.searchParams.set("agent", "1");
-        u.searchParams.set("embed", "1");
-        u.searchParams.set("_unify", "2");
-        if (fp.src !== u.toString() && !fp.dataset.unifySrc) {
-          fp.dataset.unifySrc = "1";
-          fp.src = u.toString();
-        }
-      }
-    } catch {
-      /* ignore */
-    }
+    const cur = fp.getAttribute("src") || "";
+    if (!cur || /\/senses|trueLocal|:3002|:8096|192\.168\./i.test(cur)) fp.src = imageUrl;
   } else {
     const ifr = document.createElement("iframe");
     ifr.id = "ap-fp-frame";
     ifr.className = "ap-fp";
     ifr.title = "FootPrint IMAGE";
     ifr.allow = "fullscreen";
-    const Body = (window as unknown as { GaiaBodyOrigin?: { fpEmbed?: (o?: Record<string, string>) => string } }).GaiaBodyOrigin;
-    ifr.src = Body?.fpEmbed
-      ? Body.fpEmbed({ _unify: "2" })
-      : "http://192.168.4.248:3002/?eye=center&pane=1&suppressGuide=1&trueLocal=1&agent=1&embed=1&_unify=2";
+    ifr.src = imageUrl;
     unify.appendChild(ifr);
   }
 
@@ -201,13 +187,14 @@ export function mountIntoAperture(box?: HTMLElement | null): HTMLElement | null 
     unify,
     '<section id="pi-viz" class="pi-layer in-aperture" aria-label="Earth viz">' +
       '<div class="pi-lab">EARTH · VIZ · IN IMAGE</div>' +
-      '<iframe title="π visualization" src="/senses#ouroboros" allow="autoplay"></iframe></section>',
+      '<iframe title="π visualization" allow="autoplay"></iframe></section>',
   );
   if (viz) {
     const vLab = viz.querySelector(".pi-lab");
     if (vLab) vLab.textContent = "EARTH · ORTHOGONAL · IN IMAGE";
     const vif = viz.querySelector("iframe") as HTMLIFrameElement | null;
-    if (vif && !vif.src) vif.src = "/senses#ouroboros";
+    const vizSrc = vif?.getAttribute("src") || "";
+    if (vif && /\/senses/i.test(vizSrc)) vif.removeAttribute("src");
   }
 
   const feel = ensureLayer(
@@ -215,7 +202,7 @@ export function mountIntoAperture(box?: HTMLElement | null): HTMLElement | null 
     unify,
     '<section id="pi-feel" class="pi-layer in-aperture" aria-label="feel membrane">' +
       '<div class="pi-lab">FEEL · MEMBRANE · IN IMAGE</div>' +
-      '<iframe title="π feel" src="/static/chipmunk-face.htm?in=pi-ide" allow="autoplay; microphone"></iframe></section>',
+      '<iframe title="π feel" allow="autoplay; microphone"></iframe></section>',
   );
   if (feel) {
     const fLab = feel.querySelector(".pi-lab");

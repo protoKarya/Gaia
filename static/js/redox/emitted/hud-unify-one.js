@@ -13,13 +13,16 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
+  // static/rustscript/src/hud-o1.ts
+  var ONE_IMAGE = "https://footprint.primals.eco/footprint/?view=globe&embed=1&keepView=1";
+  function oneImageUrl() {
+    return ONE_IMAGE;
+  }
 
-  // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  // static/rustscript/src/types/common.ts
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
-  // src/petals/hud-unify-one.ts
+  // static/rustscript/src/petals/hud-unify-one.ts
   var LAW = "UNIFY ONE \xB7 Earth \u27C2 FootPrint \u27C2 feel \u27C2 NUCLEUS \xB7 one IMAGE \xB7 fill the rest";
   var state = { view: "all", focusArm: false };
   function ensureCss() {
@@ -91,6 +94,10 @@
       });
     }
     document.documentElement.dataset.unifyView = state.view;
+    if (state.view === "feel" && root) {
+      const feel = root.querySelector("#pi-feel iframe");
+      if (feel && !feel.getAttribute("src")) feel.src = "/static/chipmunk-face.htm?in=pi-ide";
+    }
     try {
       window.dispatchEvent(new CustomEvent("gaia-unify-one", { detail: { view: state.view, law: LAW, at: Date.now() } }));
     } catch {
@@ -153,52 +160,37 @@
       image.insertBefore(unify, image.firstChild);
     }
     let fp = image.querySelector("#ap-fp-frame") || document.getElementById("ap-fp-frame") || unify.querySelector(".ap-fp");
+    const imageUrl = oneImageUrl();
     if (fp) {
       fp.classList.add("ap-fp");
       if (fp.parentNode !== unify) unify.appendChild(fp);
-      try {
-        const Body = window.GaiaBodyOrigin;
-        const fpBase = Body?.fpUrl?.() || "http://192.168.4.248:3002/";
-        const u = new URL(fp.src || fpBase, location.href);
-        if (u.port === "3002" || /3002|footprint/i.test(u.href)) {
-          u.searchParams.set("pane", "1");
-          u.searchParams.set("suppressGuide", "1");
-          u.searchParams.set("trueLocal", "1");
-          u.searchParams.set("agent", "1");
-          u.searchParams.set("embed", "1");
-          u.searchParams.set("_unify", "2");
-          if (fp.src !== u.toString() && !fp.dataset.unifySrc) {
-            fp.dataset.unifySrc = "1";
-            fp.src = u.toString();
-          }
-        }
-      } catch {
-      }
+      const cur = fp.getAttribute("src") || "";
+      if (!cur || /\/senses|trueLocal|:3002|:8096|192\.168\./i.test(cur)) fp.src = imageUrl;
     } else {
       const ifr = document.createElement("iframe");
       ifr.id = "ap-fp-frame";
       ifr.className = "ap-fp";
       ifr.title = "FootPrint IMAGE";
       ifr.allow = "fullscreen";
-      const Body = window.GaiaBodyOrigin;
-      ifr.src = Body?.fpEmbed ? Body.fpEmbed({ _unify: "2" }) : "http://192.168.4.248:3002/?eye=center&pane=1&suppressGuide=1&trueLocal=1&agent=1&embed=1&_unify=2";
+      ifr.src = imageUrl;
       unify.appendChild(ifr);
     }
     const viz = ensureLayer(
       "pi-viz",
       unify,
-      '<section id="pi-viz" class="pi-layer in-aperture" aria-label="Earth viz"><div class="pi-lab">EARTH \xB7 VIZ \xB7 IN IMAGE</div><iframe title="\u03C0 visualization" src="/senses#ouroboros" allow="autoplay"></iframe></section>'
+      '<section id="pi-viz" class="pi-layer in-aperture" aria-label="Earth viz"><div class="pi-lab">EARTH \xB7 VIZ \xB7 IN IMAGE</div><iframe title="\u03C0 visualization" allow="autoplay"></iframe></section>'
     );
     if (viz) {
       const vLab = viz.querySelector(".pi-lab");
       if (vLab) vLab.textContent = "EARTH \xB7 ORTHOGONAL \xB7 IN IMAGE";
       const vif = viz.querySelector("iframe");
-      if (vif && !vif.src) vif.src = "/senses#ouroboros";
+      const vizSrc = vif?.getAttribute("src") || "";
+      if (vif && /\/senses/i.test(vizSrc)) vif.removeAttribute("src");
     }
     const feel = ensureLayer(
       "pi-feel",
       unify,
-      '<section id="pi-feel" class="pi-layer in-aperture" aria-label="feel membrane"><div class="pi-lab">FEEL \xB7 MEMBRANE \xB7 IN IMAGE</div><iframe title="\u03C0 feel" src="/static/chipmunk-face.htm?in=pi-ide" allow="autoplay; microphone"></iframe></section>'
+      '<section id="pi-feel" class="pi-layer in-aperture" aria-label="feel membrane"><div class="pi-lab">FEEL \xB7 MEMBRANE \xB7 IN IMAGE</div><iframe title="\u03C0 feel" allow="autoplay; microphone"></iframe></section>'
     );
     if (feel) {
       const fLab = feel.querySelector(".pi-lab");
@@ -256,12 +248,12 @@
         mountIntoAperture();
       }, 50);
     });
-    window.addEventListener("gaia-rgb-planes", (ev) => {
+    window.addEventListener("gaia-rgb-planes", ((ev) => {
       if (ev.detail && ev.detail.on)
         setTimeout(() => {
           mountIntoAperture();
         }, 180);
-    });
+    }));
   }
   var api = {
     v: 7,

@@ -3,6 +3,7 @@
  * Protein: emitted/hud-dual-ide-inject.js
  */
 import { register } from "../amalgam-bus";
+import { oneImageUrl } from "../hud-o1";
 import { STACK_LAW } from "../types/common";
 
 const LAW = "dual-ide INTO HUD · viz ⟂ feel · RGB OVER";
@@ -55,16 +56,12 @@ function ensureCss(): void {
   document.head.appendChild(s);
 }
 
-function eyeSrc(hash?: string): string {
-  return `/senses?pane=1&suppressGuide=1&trueLocal=1&farther=1&_v=dual1#${hash || "ouroboros"}`;
-}
-
 export function mountCompose(stage: HTMLElement | null): HTMLElement | null {
   if (!stage || document.getElementById("pi-compose")) return document.getElementById("pi-compose");
   ensureCss();
   const box = document.createElement("div");
   box.id = "pi-compose";
-  box.className = "mode-rgb";
+  box.className = "mode-viz";
   box.setAttribute("data-law", LAW);
   box.setAttribute("data-petal", "hud-dual-ide-inject");
   box.innerHTML = `
@@ -81,12 +78,10 @@ export function mountCompose(stage: HTMLElement | null): HTMLElement | null {
   stage.appendChild(box);
   window.setTimeout(() => {
     const viz = box.querySelector("#pi-viz iframe") as HTMLIFrameElement | null;
-    const feel = box.querySelector("#pi-feel iframe") as HTMLIFrameElement | null;
-    if (viz && !viz.src) viz.src = eyeSrc("ouroboros");
-    if (feel && !feel.src) feel.src = "/static/chipmunk-face.htm?in=pi-ide";
+    if (viz && !viz.getAttribute("src")) viz.src = oneImageUrl();
   }, 120);
   document.documentElement.dataset.dualIde = "1";
-  document.documentElement.dataset.piIde = "rgb";
+  document.documentElement.dataset.piIde = "viz";
   document.documentElement.dataset.stack = String(STACK_LAW);
   return box;
 }
@@ -125,7 +120,7 @@ function wireFrontModes(): void {
     b.type = "button";
     b.setAttribute("data-pi-mode", m);
     b.textContent = m === "rgb" ? "RGB planes" : m;
-    if (m === "rgb") b.classList.add("on", "hot");
+    if (m === "viz") b.classList.add("on", "hot");
     wrap.appendChild(b);
   });
   row.appendChild(wrap);
@@ -144,16 +139,7 @@ export function inject(): HTMLElement | null {
   wireFrontModes();
   ensurePiIdeScript(() => {
     try {
-      (window as unknown as { GaiaPiIde?: { setMode?: (m: string) => void } }).GaiaPiIde?.setMode?.("rgb");
-    } catch {
-      /* ignore */
-    }
-    try {
-      const rgb = (window as unknown as {
-        GaiaRgbPlanes?: { mountOnPiIde?: () => void; setEnabled?: (on: boolean) => void };
-      }).GaiaRgbPlanes;
-      rgb?.mountOnPiIde?.();
-      rgb?.setEnabled?.(true);
+      (window as unknown as { GaiaPiIde?: { setMode?: (m: string) => void } }).GaiaPiIde?.setMode?.("viz");
     } catch {
       /* ignore */
     }

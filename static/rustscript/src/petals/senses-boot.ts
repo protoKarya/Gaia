@@ -5,6 +5,7 @@
  */
 import { Result, Ok, Err } from "@protokarya/rustscript";
 import { register } from "../amalgam-bus";
+import { detectTier, HUD_SHELL, faceProtein, oneImageUrl, protein } from "../hud-o1";
 import { STACK_LAW } from "../types/common";
 
 type BootErr = { kind: "dup" } | { kind: "fetch"; where: string };
@@ -110,6 +111,8 @@ function syncVisibility(): void {
 
 function fly(to: string): void {
   const dest = (to || "").toLowerCase();
+  const face = faceProtein(dest);
+  if (face) ensure(face);
   if (["vitruvian", "vitruvius", "live", "corona", "mesh", "body", "full"].includes(dest)) {
     st.spot = "vitruvian";
     st.tab = "vitruvian";
@@ -240,6 +243,13 @@ function ensure(src: string): void {
   document.head.appendChild(s);
 }
 
+/** The shell is constant. A face is one more protein, never the catalog. */
+function openShell(spot: string): void {
+  for (const name of HUD_SHELL) ensure(protein(name));
+  const face = faceProtein(spot);
+  if (face) ensure(face);
+}
+
 function isEyeChild(): boolean {
   try {
     const w = window as unknown as {
@@ -330,15 +340,8 @@ function invertCenterFootprint(): boolean {
 function forceFootPrintCisEscape(): void {
   const stage = document.getElementById("hud-stage") || document.body;
   if (!stage || document.getElementById("sn-fp-cis-escape")) return;
-  const bo = (window as unknown as { GaiaBodyOrigin?: { orreryUrl?: () => string; fpUrl?: () => string } })
-    .GaiaBodyOrigin;
-  const base =
-    (bo?.fpUrl && bo.fpUrl()) ||
-    "http://192.168.4.114:8096/footprint/";
-  const orrery =
-    (bo?.orreryUrl && bo.orreryUrl()) ||
-    `${String(base).replace(/\/?$/, "/")}?view=orrery&keepView=1&cis=1&embed=1`;
-  const globe = `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
+  const globe = oneImageUrl();
+  const orrery = "https://footprint.primals.eco/footprint/?view=orrery&embed=1&keepView=1";
   const box = document.createElement("div");
   box.id = "sn-fp-cis-escape";
   box.setAttribute("data-law", "senses-redox-2026-12-09 · blank-stage escape → FootPrint CIS");
@@ -386,11 +389,8 @@ function rescueEmptyStage(): void {
   if (document.getElementById("sn-footprint-live") || document.getElementById("gaia-athome-collapse")) {
     const live = document.getElementById("sn-footprint-live");
     const iframe = live?.querySelector("iframe") as HTMLIFrameElement | null;
-    if (iframe && /gardens\/proto\/footPrint/i.test(iframe.src || "")) {
-      const bo = (window as unknown as { GaiaBodyOrigin?: { fpUrl?: () => string } }).GaiaBodyOrigin;
-      const base = (bo?.fpUrl && bo.fpUrl()) || "http://192.168.4.114:8096/footprint/";
-      iframe.src =
-        `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
+    if (iframe && /gardens\/proto\/footPrint|\/senses|trueLocal|:8096|:3002/i.test(iframe.src || "")) {
+      iframe.src = oneImageUrl();
     }
     if (iframe && iframe.getBoundingClientRect().height > 40) return;
   }
@@ -409,69 +409,13 @@ function rescueEmptyStage(): void {
 }
 
 function boot(): void {
-  ensure("/static/js/redox/emitted/null-point.js?v=48");
-  ensure("/static/js/redox/emitted/hud-desk-edge.js?v=4");
-  ensure("/static/js/redox/emitted/hud-unified-front.js?v=6");
-  ensure("/static/js/redox/emitted/hud-dual-ide-inject.js?v=2");
-  ensure("/static/js/redox/emitted/pi-ide-compose.js?v=47");
-  ensure("/static/js/redox/emitted/hud-shared-sphere.js?v=4");
-  ensure("/static/js/redox/emitted/hud-aperture-cross.js?v=12");
-  ensure("/static/js/redox/emitted/hud-unify-one.js?v=7");
-  ensure("/static/js/redox/emitted/hud-steam-local.js?v=3");
-  ensure("/static/js/redox/emitted/hud-neural-biomeos.js?v=3");
-  ensure("/static/js/redox/emitted/hud-rimworld-colony.js?v=3");
-  ensure("/static/js/redox/emitted/hud-crosswire-faces.js?v=3");
-  ensure("/static/js/redox/emitted/hud-nestgate-body.js?v=3");
-  ensure("/static/js/redox/emitted/hud-rgb-planes.js?v=10");
-  ensure("/static/js/redox/emitted/hud-into-us.js?v=2");
-  ensure("/static/js/redox/emitted/hud-cogen-reform.js?v=5");
-  ensure("/static/js/redox/emitted/cogen-facets.js?v=3");
-  ensure("/static/js/redox/emitted/hud-layer-cam.js?v=48");
-  ensure("/static/js/redox/emitted/as-above-so-below.js?v=50");
-  ensure("/static/js/redox/emitted/hud-body-origin.js?v=6");
-  ensure("/static/js/redox/emitted/hud-trefoil-outer.js?v=3");
-  ensure("/static/js/redox/emitted/hud-outer-intra.js?v=2");
-  ensure("/static/js/redox/emitted/hud-nestgate-body.js?v=4");
-    ensure("/static/js/redox/emitted/footprint-live.js?v=5");
-    ensure("/static/js/redox/emitted/reedit.js?v=4");
-    ensure("/static/js/redox/emitted/willis-chorus.js?v=1");
-  ensure("/static/js/redox/emitted/earth-goggles.js?v=1");
-  ensure("/static/js/redox/emitted/surface-walk.js?v=1");
-  ensure("/static/js/redox/emitted/detroit-desk.js?v=3");
-  ensure("/static/js/redox/emitted/flybrain-live.js?v=1");
-  ensure("/static/js/redox/emitted/compound-eye.js?v=1");
-  ensure("/static/js/redox/emitted/fly-nerve-cluster.js?v=1");
-  ensure("/static/js/redox/emitted/fly-aspect-eyes.js?v=1");
-  ensure("/static/js/redox/emitted/self-footprint.js?v=2");
-  ensure("/static/js/redox/emitted/bingo-bag.js?v=1");
-  ensure("/static/js/redox/emitted/object-membrane.js?v=1");
-  ensure("/static/js/redox/emitted/organism-pi-body.js?v=1");
-  ensure("/static/js/redox/emitted/pi-senses.js?v=4");
-  ensure("/static/js/redox/emitted/pi-budget.js?v=4");
-  ensure("/static/js/redox/emitted/fly-organism-chrome.js?v=1");
-  ensure("/static/js/redox/emitted/bingocube-live.js?v=2");
-  ensure("/static/js/redox/emitted/primals-dogfood.js?v=1");
-  ensure("/static/js/redox/emitted/gaia-university.js?v=2");
-  ensure("/static/js/redox/emitted/hypothesis-lab.js?v=2");
-  ensure("/static/js/redox/emitted/gaia-vitruvius.js?v=1");
-  ensure("/static/js/redox/emitted/vitruvian-overlay.js?v=2");
-  ensure("/static/js/redox/emitted/peace-ratio.js?v=1");
-  ensure("/static/js/redox/emitted/nestgate-corona.js?v=4");
-  ensure("/static/js/redox/emitted/hud-vitruvian-live.js?v=1");
-  ensure("/static/js/redox/emitted/sovereign-browse.js?v=3");
-  ensure("/static/js/redox/emitted/amalgam-bus.js?v=14");
-  ensure("/static/js/redox/emitted/stereo-chiasm.js?v=6");
-  ensure("/static/js/redox/emitted/gaia-eyes.js?v=3");
-  const Am = (window as unknown as {
-    GaiaAmalgam?: { loadEmitted?: () => void; absorb?: () => void; cutover?: (m: string) => void };
-  }).GaiaAmalgam;
-  if (Am) {
-    Am.loadEmitted?.();
-    Am.absorb?.();
-    Am.cutover?.("hard");
-  }
+  // The gate owns the mobile escape, even if this script runs first.
+  if (detectTier() === "mobile") return;
   const tab = pickTab();
   if (tab == null) return;
+  openShell(tab);
+  const Am = (window as unknown as { GaiaAmalgam?: { cutover?: (m: string) => void } }).GaiaAmalgam;
+  Am?.cutover?.("hard");
   st.tab = tab;
   st.spot = tab;
 

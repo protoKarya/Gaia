@@ -107,8 +107,9 @@ export function loadWood(): void {
   ]);
 }
 
-export function loadEmitted(): void {
-  ensureScript('/static/js/redox/emitted/_all.js?v=4');
+/** The catalog is O(n). The HUD shell is the constant in hud-o1.ts. */
+export function loadEmitted(): { ok: false; law: string } {
+  return { ok: false, law: 'O(1) HUD · catalog _all.js is not the shell' };
 }
 
 export function cutover(mode: string = 'meitou'): { ok: true; mode: string; totality: boolean } {

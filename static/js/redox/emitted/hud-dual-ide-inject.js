@@ -13,10 +13,16 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // src/types/common.ts
+  // static/rustscript/src/hud-o1.ts
+  var ONE_IMAGE = "https://footprint.primals.eco/footprint/?view=globe&embed=1&keepView=1";
+  function oneImageUrl() {
+    return ONE_IMAGE;
+  }
+
+  // static/rustscript/src/types/common.ts
   var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
-  // src/petals/hud-dual-ide-inject.ts
+  // static/rustscript/src/petals/hud-dual-ide-inject.ts
   var LAW = "dual-ide INTO HUD \xB7 viz \u27C2 feel \xB7 RGB OVER";
   var MODES = ["rgb", "compose", "split", "viz", "feel"];
   function isEyeChild() {
@@ -63,15 +69,12 @@
     ].join("");
     document.head.appendChild(s);
   }
-  function eyeSrc(hash) {
-    return `/senses?pane=1&suppressGuide=1&trueLocal=1&farther=1&_v=dual1#${hash || "ouroboros"}`;
-  }
   function mountCompose(stage) {
     if (!stage || document.getElementById("pi-compose")) return document.getElementById("pi-compose");
     ensureCss();
     const box = document.createElement("div");
     box.id = "pi-compose";
-    box.className = "mode-rgb";
+    box.className = "mode-viz";
     box.setAttribute("data-law", LAW);
     box.setAttribute("data-petal", "hud-dual-ide-inject");
     box.innerHTML = `
@@ -88,12 +91,10 @@
     stage.appendChild(box);
     window.setTimeout(() => {
       const viz = box.querySelector("#pi-viz iframe");
-      const feel = box.querySelector("#pi-feel iframe");
-      if (viz && !viz.src) viz.src = eyeSrc("ouroboros");
-      if (feel && !feel.src) feel.src = "/static/chipmunk-face.htm?in=pi-ide";
+      if (viz && !viz.getAttribute("src")) viz.src = oneImageUrl();
     }, 120);
     document.documentElement.dataset.dualIde = "1";
-    document.documentElement.dataset.piIde = "rgb";
+    document.documentElement.dataset.piIde = "viz";
     document.documentElement.dataset.stack = String(STACK_LAW);
     return box;
   }
@@ -130,7 +131,7 @@
       b.type = "button";
       b.setAttribute("data-pi-mode", m);
       b.textContent = m === "rgb" ? "RGB planes" : m;
-      if (m === "rgb") b.classList.add("on", "hot");
+      if (m === "viz") b.classList.add("on", "hot");
       wrap.appendChild(b);
     });
     row.appendChild(wrap);
@@ -148,13 +149,7 @@
     wireFrontModes();
     ensurePiIdeScript(() => {
       try {
-        window.GaiaPiIde?.setMode?.("rgb");
-      } catch {
-      }
-      try {
-        const rgb = window.GaiaRgbPlanes;
-        rgb?.mountOnPiIde?.();
-        rgb?.setEnabled?.(true);
+        window.GaiaPiIde?.setMode?.("viz");
       } catch {
       }
     });

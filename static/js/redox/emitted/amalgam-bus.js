@@ -19,7 +19,7 @@ var GaiaAmalgamRNA = (() => {
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  // src/amalgam-bus.ts
+  // static/rustscript/src/amalgam-bus.ts
   var amalgam_bus_exports = {};
   __export(amalgam_bus_exports, {
     bus: () => bus,
@@ -39,33 +39,30 @@ var GaiaAmalgamRNA = (() => {
     register: () => register
   });
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/result.ts
+  // shim:rustscript-shim
   function Ok(value) {
     return { ok: true, value };
   }
   function Err(error) {
     return { ok: false, error };
   }
-  function match(result, handlers) {
-    return result.ok ? handlers.ok(result.value) : handlers.err(result.error);
-  }
-
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
   function Some(value) {
     return { some: true, value };
   }
-  var NONE = Object.freeze({ some: false });
   function None() {
-    return NONE;
-  }
-  function isSome(opt) {
-    return opt.some;
+    return { some: false };
   }
   function fromNullable(value) {
-    return value != null ? Some(value) : None();
+    return value == null ? None() : Some(value);
+  }
+  function isSome(o) {
+    return !!(o && o.some);
+  }
+  function match(r, arms) {
+    return r && r.ok ? arms.ok(r.value) : arms.err(r && r.error);
   }
 
-  // src/amalgam-bus.ts
+  // static/rustscript/src/amalgam-bus.ts
   function petalId(id) {
     return id;
   }
@@ -189,7 +186,7 @@ var GaiaAmalgamRNA = (() => {
     ]);
   }
   function loadEmitted() {
-    ensureScript("/static/js/redox/emitted/_all.js?v=4");
+    return { ok: false, law: "O(1) HUD \xB7 catalog _all.js is not the shell" };
   }
   function cutover(mode = "meitou") {
     const totality = mode === "hard";
@@ -217,4 +214,4 @@ var GaiaAmalgamRNA = (() => {
   };
   return __toCommonJS(amalgam_bus_exports);
 })();
-if (typeof window !== "undefined" && GaiaAmalgamRNA && GaiaAmalgamRNA.bus) { window.GaiaAmalgamRNA = GaiaAmalgamRNA.bus; }
+if (typeof window !== "undefined" && GaiaAmalgamRNA && GaiaAmalgamRNA.bus) { window.GaiaAmalgamRNA = GaiaAmalgamRNA.bus; if (!window.GaiaAmalgam) window.GaiaAmalgam = window.GaiaAmalgamRNA; }

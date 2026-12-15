@@ -1,94 +1,15 @@
 /**
  * senses-larval-gate — LARVAL protective interphase for HUD /senses.
- * Progressive petal load · mobile/reduced/desk · FootPrint CIS ownership.
+ * O(1) shell · one image · the catalog is not loaded here.
  * Protein: static/js/redox/emitted/senses-larval-gate.js
  */
 import { register } from "../amalgam-bus";
+import { detectTier, HUD_SHELL, oneImageUrl, protein } from "../hud-o1";
 import { STACK_LAW } from "../types/common";
 
 const V = "jelly-f";
 
-type CapDoc = {
-  tiers?: Record<string, { petals?: string[]; extra?: string[]; max_scripts?: number }>;
-  footprint?: { lan?: string; wan?: string };
-};
-
-const DESK_EXTRA: string[] = [
-  "/static/js/redox/emitted/hud-desk-edge.js",
-  "/static/js/redox/emitted/hud-body-origin.js",
-  "/static/js/redox/emitted/hud-trefoil-outer.js",
-  "/static/js/redox/emitted/hud-unified-front.js",
-  "/static/js/redox/emitted/hud-dual-ide-inject.js",
-  "/static/js/redox/emitted/pi-ide-compose.js",
-  "/static/js/redox/emitted/hud-shared-sphere.js",
-  "/static/js/redox/emitted/hud-aperture-cross.js",
-  "/static/js/redox/emitted/hud-rgb-planes.js",
-  "/static/js/redox/emitted/hud-into-us.js",
-  "/static/js/redox/emitted/hud-cogen-reform.js",
-  "/static/js/redox/emitted/cogen-facets.js",
-  "/static/js/redox/emitted/hud-layer-cam.js",
-  "/static/js/redox/emitted/as-above-so-below.js",
-  "/static/js/redox/emitted/nestgate-hud-bridge.js",
-  "/static/js/redox/emitted/stereo-chiasm.js",
-  "/static/js/redox/emitted/gaia-eyes.js",
-  "/static/js/redox/emitted/ouroboros-orthogonal-hud.js",
-  "/static/js/redox/emitted/organism-pi-body.js",
-  "/static/js/redox/emitted/hud-outer-intra.js",
-  "/static/js/redox/emitted/hud-nestgate-body.js",
-  "/static/js/redox/emitted/orrery-orbits.js",
-  "/static/js/redox/emitted/footprint-relief.js",
-  "/static/js/redox/emitted/willis-chorus.js",
-  "/static/js/redox/emitted/earth-goggles.js",
-  "/static/js/redox/emitted/surface-walk.js",
-  "/static/js/redox/emitted/detroit-desk.js",
-  "/static/js/redox/emitted/primals-dogfood.js",
-  "/static/js/redox/emitted/gaia-university.js",
-  "/static/js/redox/emitted/gaia-vitruvius.js",
-  "/static/js/redox/emitted/vitruvian-overlay.js",
-  "/static/js/redox/emitted/pi-senses.js",
-  "/static/js/redox/emitted/nestgate-corona.js",
-  "/static/js/redox/emitted/hud-body-klein.js",
-  "/static/js/redox/emitted/hud-vitruvian-live.js",
-  "/static/js/redox/emitted/biomegate-heart.js",
-  "/static/js/redox/emitted/coding-agent-hud.js",
-  "/static/js/redox/emitted/capability-surface-hud.js",
-  "/static/js/redox/emitted/science-workspace-hud.js",
-  "/static/js/redox/emitted/klein-fold-hud.js",
-];
-
-const REDUCED_EXTRA: string[] = [
-  "/static/js/redox/emitted/hud-desk-edge.js",
-  "/static/js/redox/emitted/hud-body-origin.js",
-  "/static/js/redox/emitted/hud-trefoil-outer.js",
-  "/static/js/redox/emitted/hud-layer-cam.js",
-  "/static/js/redox/emitted/pi-senses.js",
-  "/static/js/redox/emitted/nestgate-corona.js",
-  "/static/js/redox/emitted/hud-body-klein.js",
-  "/static/js/redox/emitted/orrery-orbits.js",
-  "/static/js/redox/emitted/footprint-relief.js",
-  "/static/js/redox/emitted/earth-goggles.js",
-  "/static/js/redox/emitted/nestgate-hud-bridge.js",
-];
-
-function detectTier(): "mobile" | "reduced" | "desk" {
-  try {
-    const q = new URLSearchParams(location.search || "");
-    const force = (q.get("tier") || q.get("sensesTier") || "").toLowerCase();
-    if (force === "mobile" || force === "reduced" || force === "desk") return force;
-    if (q.get("fullChassis") === "1") return "desk";
-  } catch {
-    /* ignore */
-  }
-  const ua = navigator.userAgent || "";
-  const mobile =
-    /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|Opera Mini|IEMobile/i.test(ua) ||
-    (typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1 && screen.width < 900);
-  if (mobile) return "mobile";
-  const save = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
-    .connection;
-  if (save?.saveData || /2g/i.test(String(save?.effectiveType || ""))) return "reduced";
-  return "desk";
-}
+const SHELL: string[] = HUD_SHELL.map((name) => protein(name));
 
 function already(src: string): boolean {
   const bare = src.split("?")[0];
@@ -105,14 +26,11 @@ function load(src: string): void {
   document.head.appendChild(s);
 }
 
-function ensureMobileEscape(cap: CapDoc | null): void {
+function ensureMobileEscape(): void {
   if (document.getElementById("sn-fp-cis-escape") || document.getElementById("sn-footprint-live")) return;
   const stage = document.getElementById("hud-stage") || document.body;
   if (!stage) return;
-  const lan = cap?.footprint?.lan || "http://192.168.4.114:8096/footprint/";
-  const wan = cap?.footprint?.wan || "https://footprint.primals.eco/footprint/";
-  const base = /192\.168\.|localhost|127\.0\.0\.1/i.test(location.hostname) ? lan : wan;
-  const globe = `${String(base).replace(/\/?$/, "/")}?view=globe&keepView=1&cis=1&embed=1&suppressGuide=1`;
+  const globe = oneImageUrl();
   const box = document.createElement("div");
   box.id = "sn-fp-cis-escape";
   box.setAttribute("data-law", "LARVAL mobile tier · FootPrint CIS");
@@ -129,36 +47,19 @@ function ensureMobileEscape(cap: CapDoc | null): void {
   stage.prepend(box);
 }
 
-async function fetchCap(): Promise<CapDoc | null> {
-  try {
-    const r = await fetch("/api/senses/capability", { cache: "no-store" });
-    if (!r.ok) return null;
-    return (await r.json()) as CapDoc;
-  } catch {
-    return null;
-  }
-}
-
-async function boot(): Promise<void> {
+function boot(): void {
   const tier = detectTier();
   document.documentElement.dataset.sensesTier = tier;
   document.documentElement.dataset.larvalGate = "1";
   document.documentElement.dataset.stack = STACK_LAW;
-  const cap = await fetchCap();
   const list: string[] = [];
   if (tier === "mobile") {
-    ensureMobileEscape(cap);
-  } else if (tier === "reduced") {
-    list.push(...REDUCED_EXTRA);
+    ensureMobileEscape();
   } else {
-    list.push(...DESK_EXTRA);
-  }
-  const fromCap = cap?.tiers?.[tier]?.extra || cap?.tiers?.[tier]?.petals || [];
-  for (const p of fromCap) {
-    if (!list.includes(p) && /\/static\/js\/redox\/emitted\//.test(p)) list.push(p);
+    list.push(...SHELL);
   }
   for (const src of list) load(src);
-  console.info(`[senses-larval-gate] tier=${tier} loaded=${list.length} LARVAL protective`);
+  console.info(`[senses-larval-gate] tier=${tier} shell=${list.length} O(1)`);
 }
 
 const api = {
@@ -169,12 +70,12 @@ const api = {
   load,
   legacyGlobal: "GaiaSensesLarvalGate",
   stack: STACK_LAW,
-  law: "LARVAL interphase · progressive petals · FootPrint CIS · no fat chassis",
+  law: "O(1) HUD · constant shell · one face · no catalog",
 };
 
 register("senses-larval-gate", api);
 (window as unknown as Record<string, unknown>).GaiaSensesLarvalGate = api;
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => void boot());
-else void boot();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
 
 export { boot, detectTier };

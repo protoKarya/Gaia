@@ -77,22 +77,37 @@ const PLAY_OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-layer=
 <a href='https://protokarya.github.io/sporePrint/science/' data-strand='science' data-chrome-preserve='1'>science</a>\
 <a href='https://protokarya.github.io/sporePrint/thesis/' data-strand='thesis' data-chrome-preserve='1'>thesis</a></footer>";
 
-/// Fly organism scripts on EVERY shell — compound eye · bingoCube · GAIA atomic · π BODY
-const FLY_SCRIPTS: &str = "<script src='/static/js/redox/emitted/bingo-bag.js?v=111'></script>\
-<script src='/static/js/redox/emitted/object-membrane.js?v=111'></script>\
-<script src='/static/js/redox/emitted/hud-layered-view.js?v=111'></script>\
-<script src='/static/js/redox/emitted/site-index.js?v=111'></script>\
-<script src='/static/js/redox/emitted/hud-controls.js?v=111'></script>\
-<script src='/static/js/redox/emitted/mendeleev-keyboard.js?v=111'></script>\
-<script src='/static/js/redox/emitted/animat-bridge.js?v=111'></script>\
-<script src='/static/js/redox/emitted/self-footprint.js?v=111'></script>\
-<script src='/static/js/redox/emitted/petal-tongue-hud.js?v=111'></script>\
-<script src='/static/js/redox/emitted/bingocube-live.js?v=111'></script>\
-<script src='/static/js/redox/emitted/fly-aspect-eyes.js?v=111'></script>\
-<script src='/static/js/redox/emitted/pi-budget.js?v=111'></script>\
-<script src='/static/js/redox/emitted/organism-pi-body.js?v=111'></script>\
-<script src='/static/js/redox/emitted/pi-senses.js?v=111'></script>\
-<script src='/static/js/redox/emitted/fly-organism-chrome.js?v=111'></script>";
+/// Fixed fly chrome. A page that already names a protein does not receive it again.
+/// Senses opens through the O(1) shell in static/rustscript/src/hud-o1.ts, not a second copy of this list.
+const FLY_ONCE: &[&str] = &[
+    "/static/js/redox/emitted/bingo-bag.js",
+    "/static/js/redox/emitted/object-membrane.js",
+    "/static/js/redox/emitted/hud-layered-view.js",
+    "/static/js/redox/emitted/site-index.js",
+    "/static/js/redox/emitted/hud-controls.js",
+    "/static/js/redox/emitted/mendeleev-keyboard.js",
+    "/static/js/redox/emitted/animat-bridge.js",
+    "/static/js/redox/emitted/self-footprint.js",
+    "/static/js/redox/emitted/petal-tongue-hud.js",
+    "/static/js/redox/emitted/bingocube-live.js",
+    "/static/js/redox/emitted/fly-aspect-eyes.js",
+    "/static/js/redox/emitted/pi-budget.js",
+    "/static/js/redox/emitted/organism-pi-body.js",
+    "/static/js/redox/emitted/pi-senses.js",
+    "/static/js/redox/emitted/fly-organism-chrome.js",
+];
+
+fn push_once(sc: &mut String, seen: &mut std::collections::HashSet<String>, src: &str) {
+    let bare = src.split('?').next().unwrap_or(src);
+    if !seen.insert(bare.to_string()) {
+        return;
+    }
+    if src.contains('?') {
+        sc.push_str(&format!("<script src='{src}'></script>"));
+    } else {
+        sc.push_str(&format!("<script src='{src}?v=112'></script>"));
+    }
+}
 
 pub fn doc_wrap(thru: bool, title: &str, head_extra: &str, brand: &str, pill: &str, main_html: &str, scripts: &[&str]) -> String {
     doc_wrap_mode(thru, false, false, title, head_extra, brand, pill, main_html, scripts)
@@ -115,16 +130,22 @@ fn doc_wrap_mode(
     main_html: &str,
     scripts: &[&str],
 ) -> String {
-    let mut sc: String = scripts.iter().map(|s| format!("<script src='{s}?v=112'></script>")).collect();
-    sc.push_str("<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script>");
+    let mut seen = std::collections::HashSet::<String>::new();
+    let mut sc = String::new();
+    for s in scripts {
+        push_once(&mut sc, &mut seen, s);
+    }
+    push_once(&mut sc, &mut seen, "/static/js/redox/emitted/aspect-stabilize.js?v=1");
     if !embed {
-        sc.push_str("<script src='/static/js/redox/emitted/chrome-wire.js?v=112'></script>");
+        push_once(&mut sc, &mut seen, "/static/js/redox/emitted/chrome-wire.js?v=112");
         if !play_face {
-            sc.push_str("<script src='/static/js/redox/emitted/hud-persistent-ide.js?v=102'></script>");
-            sc.push_str(FLY_SCRIPTS);
+            push_once(&mut sc, &mut seen, "/static/js/redox/emitted/hud-persistent-ide.js?v=102");
+            for s in FLY_ONCE {
+                push_once(&mut sc, &mut seen, s);
+            }
         } else {
             // PLAY face: chrome-wire for crown aliases · no π BODY / flyBrain overlay
-            sc.push_str("<script src='/static/js/redox/emitted/fly-organism-chrome.js?v=112'></script>");
+            push_once(&mut sc, &mut seen, "/static/js/redox/emitted/fly-organism-chrome.js?v=112");
         }
     }
     let chrome = if thru && !embed { THRU } else { "" };

@@ -54,7 +54,7 @@ const petalPlugin = {
     build.onResolve({ filter: /^@protokarya\/rustscript$/ }, () => ({ path: 'rustscript-shim', namespace: 'shim' }));
     build.onLoad({ filter: /.*/, namespace: 'shim' }, (args) => ({
       contents: args.path === 'rustscript-shim'
-        ? 'export function Ok(value){return {ok:true,value};} export function Err(error){return {ok:false,error};}'
+        ? 'export function Ok(value){return {ok:true,value};} export function Err(error){return {ok:false,error};} export function Some(value){return {some:true,value};} export function None(){return {some:false};} export function fromNullable(value){return value==null?None():Some(value);} export function isSome(o){return !!(o&&o.some);} export function match(r,arms){return r&&r.ok?arms.ok(r.value):arms.err(r&&r.error);}'
         : amalgamShim,
       loader: 'js',
     }));
@@ -72,11 +72,12 @@ async function buildBus() {
     target: ['es2022'],
     sourcemap: false,
     logLevel: 'warning',
+    plugins: [petalPlugin],
     banner: {
       js: '/* MEITOU protein · emitted from RNA amalgam-bus.ts · do not hand-edit */',
     },
     footer: {
-      js: 'if (typeof window !== "undefined" && GaiaAmalgamRNA && GaiaAmalgamRNA.bus) { window.GaiaAmalgamRNA = GaiaAmalgamRNA.bus; }',
+      js: 'if (typeof window !== "undefined" && GaiaAmalgamRNA && GaiaAmalgamRNA.bus) { window.GaiaAmalgamRNA = GaiaAmalgamRNA.bus; if (!window.GaiaAmalgam) window.GaiaAmalgam = window.GaiaAmalgamRNA; }',
     },
   });
   return result;
@@ -102,12 +103,14 @@ async function buildPetal(file) {
   return name;
 }
 
-const only = new Set(process.argv.slice(2).map((n) => n.replace(/\.ts$/, '')));
+const args = process.argv.slice(2).map((n) => n.replace(/\.ts$/, ''));
+const wantBus = args.includes('bus');
+const only = new Set(args.filter((n) => n !== 'bus'));
 const petals = readdirSync(join(SRC, 'petals')).filter((f) => {
   if (!f.endsWith('.ts')) return false;
-  return only.size === 0 || only.has(basename(f, '.ts'));
+  return only.size === 0 && !wantBus ? true : only.has(basename(f, '.ts'));
 });
-if (only.size === 0) {
+if (wantBus || (only.size === 0 && !wantBus)) {
   console.log('emit bus…');
   await buildBus();
 }
@@ -127,9 +130,9 @@ const manifest = {
   bus: 'amalgam-bus.js',
   petals: done,
   rustscript: existsSync(RS) ? 'sporeGarden/rustscript' : 'bundled',
-  law: 'RNA=rustScript · emit=esbuild IIFE · Protein=emitted/* · prefer emitted via _all.js',
+  law: 'RNA=rustScript · emit=esbuild IIFE · Protein=emitted/* · HUD shell is hud-o1 · _all.js is not the boot',
 };
-if (only.size === 0) {
+if (only.size === 0 && !wantBus) {
   writeFileSync(join(OUT, 'EMIT-manifest.json'), JSON.stringify(manifest, null, 2));
   writeFileSync(join(ROOT, 'EMIT-last.json'), JSON.stringify(manifest, null, 2));
   const allJs = `/* MEITOU emitted index · do not hand-edit */\n(function(){\n  var E='/static/js/redox/emitted/', v='?v=6';\n  ${JSON.stringify(done)}.forEach(function(n){\n    var tip=n+'.js';\n    if(document.querySelector('script[src*=\"'+tip+'\"]')) return;\n    var s=document.createElement('script'); s.src=E+tip+v; s.async=false; document.head.appendChild(s);\n  });\n})();\n`;
