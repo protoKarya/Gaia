@@ -325,19 +325,48 @@ export function wire(): void {
 }
 
 function placeRightFoot(): void {
-  if (document.getElementById("right-foot-hud")) return;
-  const link = document.createElement("a");
-  link.id = "right-foot-hud";
-  link.href = "/right-foot/";
-  link.textContent = "Right Foot";
-  link.title = "corpus GIS";
-  link.setAttribute("data-hud-size", "chrome");
-  const world = document.querySelector("a[href='https://footprint.primals.eco/']");
-  if (world && world.parentNode) world.parentNode.insertBefore(link, world.nextSibling);
-  else {
-    const host = document.querySelector("#fly-law") || document.querySelector(".sn-fold-body-chrome");
-    if (host) host.appendChild(link);
+  const hud = location.hostname === "hud.primals.eco" && /^\/(senses?\/?)?$/.test(location.pathname);
+  const body = location.hostname === "nestgate.io" && location.pathname === "/";
+  const q = new URLSearchParams(location.search);
+  if ((!hud && !body) || window.top !== window || q.get("embed") === "1" ||
+      document.getElementById("right-foot-hud")) return;
+
+  const launch = document.createElement("a");
+  launch.id = "right-foot-hud";
+  launch.href = "https://hud.primals.eco/right-foot/";
+  launch.dataset.chromePreserve = "1";
+  launch.textContent = hud ? "Right Foot · Read" : "Browse corpus";
+  launch.setAttribute("aria-haspopup", "dialog");
+  launch.style.cssText = "position:fixed;z-index:2147483645;right:14px;bottom:calc(104px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;padding:0 16px;min-height:44px;border-radius:24px;border:1px solid #88ddbd;background:#0d302e;color:#d8fff0;font:600 14px system-ui;text-decoration:none;box-shadow:0 3px 18px #001b1b55";
+  document.body.appendChild(launch);
+
+  let loading = false;
+  function openReader() {
+    const reader = document.getElementById("gaia-corpus");
+    if (reader) { reader.dispatchEvent(new Event("gaia-read")); return; }
+    if (loading) return;
+    loading = true;
+    const script = document.createElement("script");
+    script.src = "/static/js/redox/emitted/corpus-reader.js?v=1";
+    const failed = () => {
+      launch.textContent = "Open corpus map";
+      launch.removeEventListener("click", clicked);
+      launch.removeAttribute("aria-haspopup");
+    };
+    script.onerror = failed;
+    script.onload = () => {
+      loading = false;
+      if (!document.getElementById("gaia-corpus")) failed();
+    };
+    document.head.appendChild(script);
   }
+  function clicked(e: MouseEvent) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    openReader();
+  }
+  launch.addEventListener("click", clicked);
+  if (q.get("read") === "1") openReader();
 }
 
 const api = {
