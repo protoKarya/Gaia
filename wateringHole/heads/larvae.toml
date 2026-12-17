@@ -1,0 +1,6 @@
+name = "LARVAE"
+role = "amalgam_metamorphosis_ER"
+updated = "2026-12-04"
+neutron = "threaded_through_larvae"
+law = "Primals are the butterfly. dromedary is the skin. cellMembrane is the crystal. LARVAE is the melt."
+fail_closed = true

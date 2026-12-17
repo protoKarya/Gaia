@@ -1,0 +1,20 @@
+id = "larvae-wan-outer-hud-20261204"
+from = "eastGate"
+to = ["northGate", "wateringHole", "github"]
+status = "active"
+created = "2026-12-04T17:20:00Z"
+title = "LARVAE = WAN outer amalgam for HUD"
+
+[body]
+summary = """
+LARVAE is live as amalgam metamorphosis (story + architecture + thin hybrid).
+northGate: absorb larvae-wan-outer-hud.json and use LARVAE as the WAN outer layer
+when hosting/mirroring the HUD. dromedary = skin; cellMembrane = crystal; primals = butterfly.
+Cloudflare = shed skin only.
+"""
+verify = [
+  "http://192.168.4.248:8443/larvae",
+  "https://hud.primals.eco/",
+  "http://192.168.4.248:8080/data/fleet/larvae-wan-outer-hud.json",
+]
+inject = "bash runtime/larvae-lan-inject.sh"

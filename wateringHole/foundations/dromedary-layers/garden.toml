@@ -1,0 +1,18 @@
+# sporeGarden — growth peer
+layer = "garden"
+org = "sporeGarden"
+role = "growth-door"
+
+[peer]
+id = "garden"
+
+[faces]
+me = "https://kevin.primals.eco/"
+science = "https://protokarya.github.io/sporePrint/"
+earth = "https://hud.primals.eco/"
+tube = "https://ecoprimals.github.io/nestgate.io/"
+
+[owns]
+footprint = "sporeGarden/footPrint"
+tideglass = "sporeGarden/tideGlass"
+kenshi = "sporeGarden/kenshi.reborn"

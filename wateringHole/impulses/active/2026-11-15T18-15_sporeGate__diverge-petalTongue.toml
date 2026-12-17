@@ -1,0 +1,35 @@
+[impulse]
+id = "2026-11-15T18-15-sporeGate-diverge-petalTongue"
+type = "sync"
+priority = "urgent"
+wave = 179
+
+[from]
+gate = "sporeGate"
+project = "primals/petalTongue"
+ref = "6a99e9a0"
+
+[to]
+gates = ["*"]
+
+[content]
+subject = "DIVERGE: petalTongue - github(+3,-0) vs origin(+2,-0)"
+body = "Cascade detected non-ff divergence in primals/petalTongue. Policy: merge-ff. See payload for resolution context."
+
+[payload]
+repo = "primals/petalTongue"
+diverge_type = "multi_remote_diverge"
+repo_policy = "merge-ff"
+suggested_action = "pull_leader_push_followers"
+
+[payload.remotes]
+github = "a138b4e8"
+origin = "bb87c2fe"
+
+[payload.ahead]
+github = 3
+origin = 2
+
+[meta]
+created = "2026-11-15T18:15:52-05:00"
+ack_required = true

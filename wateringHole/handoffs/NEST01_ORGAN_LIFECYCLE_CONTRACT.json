@@ -1,0 +1,10 @@
+{
+  "task": "NEST-01",
+  "asOf": "2026-12-12",
+  "states": ["loading", "live", "stale", "offline", "unauthorized", "unavailable", "error"],
+  "fields": ["state", "asOf", "sourceId"],
+  "wiredIn": "/opt/Gaia/static/nestgate.html (ORGAN_LIFE)",
+  "pulse": ["https://nestgate.io/pulse", "https://nestgate.io/api/pulse"],
+  "staleMs": 120000,
+  "law": "Shell HTML reachability is not organ health. Anonymous views must not expose private infra."
+}

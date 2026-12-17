@@ -1,0 +1,19 @@
+# ecoPrimals — capability peer
+layer = "primal"
+org = "ecoPrimals"
+role = "capability-gate"
+
+[peer]
+id = "primal"
+# Tube + Earth desks live in this org; deploy peer terminates TLS.
+
+[faces]
+me = "https://kevin.primals.eco/"
+science = "https://protokarya.github.io/sporePrint/"
+earth = "https://hud.primals.eco/"
+tube = "https://ecoprimals.github.io/nestgate.io/"
+
+[owns]
+tube_repo = "ecoPrimals/nestgate.io"
+earth_desk = "ecoPrimals/hud"
+membrane = "ecoPrimals/songBird"

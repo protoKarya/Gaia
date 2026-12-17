@@ -1,0 +1,18 @@
+# defendDetroit + amicusContra — evidence peer
+layer = "record"
+org = "defendDetroit"
+role = "evidence-door"
+
+[peer]
+id = "record"
+
+[faces]
+me = "https://kevin.primals.eco/"
+science = "https://protokarya.github.io/sporePrint/"
+earth = "https://hud.primals.eco/"
+tube = "https://ecoprimals.github.io/nestgate.io/"
+
+[owns]
+detroit = "https://detroit.primals.eco/"
+tuebor = "https://tuebor.primals.eco/"
+public_record = "https://publicrecord.primals.eco/"

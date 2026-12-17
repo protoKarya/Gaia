@@ -1,0 +1,17 @@
+# syntheticChemistry — validation peer
+layer = "spring"
+org = "syntheticChemistry"
+role = "validation-door"
+
+[peer]
+id = "spring"
+
+[faces]
+me = "https://kevin.primals.eco/"
+science = "https://protokarya.github.io/sporePrint/"
+earth = "https://hud.primals.eco/"
+tube = "https://ecoprimals.github.io/nestgate.io/"
+
+[owns]
+science_parent = "syntheticChemistry/ludoSpring"
+# Springs pour into sporePrint; they do not host a second science face.

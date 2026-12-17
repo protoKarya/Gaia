@@ -1,0 +1,15 @@
+# protoKarya — organism / deploy peer (public TLS edge today)
+layer = "deploy"
+org = "protoKarya"
+role = "organism-gate"
+runtime = "Gaia/runtime/dromedary.toml"
+
+[peer]
+id = "deploy"
+# Public edge. Other layers point here for HTTPS today.
+
+[faces]
+me = "https://kevin.primals.eco/"
+science = "https://protokarya.github.io/sporePrint/"
+earth = "https://hud.primals.eco/"
+tube = "https://ecoprimals.github.io/nestgate.io/"
