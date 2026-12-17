@@ -6,7 +6,6 @@
 import { register } from "../amalgam-bus";
 import { STACK_LAW } from "../types/common";
 
-let boot: () => void = () => {};
 (function () {
 let _m = window._membrane || {};
   let el = _m.el || function(tag,a,p){let e=document.createElementNS('http://www.w3.org/2000/svg',tag);if(a)for(let k in a)e.setAttribute(k,''+a[k]);if(p)p.appendChild(e);return e;};
@@ -321,6 +320,8 @@ let _m = window._membrane || {};
       window._chipmunkCore.metabolism.energy : 0.4;
     if (Math.random() < dt * (1 + mEnergy * 4)) spawnBubble();
 
+    const t = now / 1000;
+    const handAngles = [];
     // In overlay mode: skip planets, clock, null-center (HUD handles those)
     if (!isOverlay) {
     // Planets orbit
@@ -336,8 +337,6 @@ let _m = window._membrane || {};
 
 
     // ═══ CLOCK HANDS — sweep + trust ═══
-    let t = now / 1000;
-    let handAngles = [];
     let CLOCK_SPEEDS = [
       { name: 'scan', speed: 1.0, offset: 0 },
       { name: 'sort', speed: 0.618, offset: 2*PI/3 },
@@ -406,7 +405,7 @@ let _m = window._membrane || {};
 
     // Animate bubbles — always run (this IS the injection)
     let remove = [];
-    _mind('animateThoughts', now);
+    window._chipmunkMind?.animateThoughts?.(now);
     bubbles.forEach(function(b, i) {
       b.r += b.speed * dt;
       let progress = b.r / b.targetR;
@@ -691,7 +690,7 @@ let _m = window._membrane || {};
 
   // Spawn thoughts periodically — one every few seconds
   setInterval(function() {
-    if (cache && cache.scanSort) _mind('spawnThought');
+    if (cache && cache.scanSort) window._chipmunkMind?.spawnThought?.();
   }, 4000);
 
   // Periodically report on the inner sort
@@ -1029,16 +1028,15 @@ let _m = window._membrane || {};
     refs: function() { return { svgEl: svgEl, bubbleGroup: bubbleGroup, unfurlGroup: unfurlGroup }; },
   };
 
-  boot = function () { init(); };
+
 
 })();
 const api = {
   v: 2,
   rna: true,
-  boot: () => boot(),
+  // chipmunk-talk owns init(scope) and starts the animation after injection.
+  boot: () => window._chipmunkVis,
   stack: STACK_LAW,
 };
 register("chipmunk-vis", api);
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => boot());
-else boot();
 export { api as chipmunkVis };

@@ -16,7 +16,7 @@ export const BEATS = [
   { k: 'WHO', href: 'https://kevin.primals.eco/#who' },
   { k: 'WHAT', href: 'https://thesis.primals.eco/' },
   { k: 'WHY', href: 'https://sporeprint.primals.eco/philosophy/' },
-  { k: 'WHERE', href: 'https://hud.primals.eco/senses#watering' },
+  { k: 'WHERE', href: 'https://hud.primals.eco/senses?sovereign=1#desks' },
   { k: 'HOW', href: 'https://kevin.primals.eco/#metal' },
 ] as const;
 

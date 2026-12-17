@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/pi-ide-compose.ts
   var root = () => document.documentElement;
@@ -64,7 +61,7 @@
     for (let i = 0; i < 8; i++) {
       const a = i / 8 * Math.PI;
       ctx.beginPath();
-      ctx.ellipse(cx, cy, R * Math.cos(a) * 0.92 || 1, R * 0.92, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy, Math.abs(R * Math.cos(a)) * 0.92 || 1, R * 0.92, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
       ctx.ellipse(cx, cy, R * 0.92, Math.abs(R * Math.sin(a)) * 0.92 || 1, 0, 0, Math.PI * 2);
@@ -89,6 +86,17 @@
     ctx.fillText(n ? `SHARED NULL \xB7 ${n.lat.toFixed(4)} \xB7 ${n.lon.toFixed(4)}` : "viz \u27C2 feel \xB7 shared null", cx, cy + 12);
     ctx.fillText(`viz \u27C2 feel \xB7 overlaid compositional \xB7 ${STACK_LAW}`, cx, cy + 26);
   }
+  var apertureHosts = /* @__PURE__ */ new WeakMap();
+  function placePane(stage, pane, rgb) {
+    if (!pane) return;
+    const parent = pane.parentElement;
+    if (parent?.classList.contains("ap-unify")) apertureHosts.set(pane, parent);
+    const target = rgb ? apertureHosts.get(pane) : stage;
+    if (!target?.isConnected || parent === target || !apertureHosts.has(pane)) return;
+    if ("moveBefore" in target && typeof target.moveBefore === "function") target.moveBefore(pane, null);
+    else target.appendChild(pane);
+    pane.classList.toggle("in-aperture", rgb);
+  }
   function applyCompose() {
     const e = els();
     if (!e.stage) return;
@@ -101,6 +109,8 @@
     e.stage.classList.toggle("mode-viz", st.mode === "viz");
     e.stage.classList.toggle("mode-feel", st.mode === "feel");
     e.stage.classList.toggle("mode-rgb", st.mode === "rgb");
+    placePane(e.stage, e.viz, st.mode === "rgb");
+    placePane(e.stage, e.feel, st.mode === "rgb");
     if (e.viz) e.viz.style.setProperty("--pi-blend", String(1 - st.blend * 0.35));
     if (e.feel) e.feel.style.setProperty("--pi-blend", String(0.55 + st.blend * 0.4));
     const rgb = window.GaiaRgbPlanes;
@@ -124,6 +134,15 @@
     }
   }
   function boot() {
+    const style = document.createElement("style");
+    style.textContent = `
+    #pi-compose.mode-feel > #pi-viz, #pi-compose.mode-viz > #pi-feel {display:none!important}
+    #pi-compose.mode-viz > #pi-viz, #pi-compose.mode-feel > #pi-feel {inset:0!important;width:100%!important;height:100%!important}
+    @media(max-width:820px){
+      #pi-compose.mode-split > #pi-viz, #pi-compose.mode-split > #pi-feel {left:0;width:100%;height:50%}
+      #pi-compose.mode-split > #pi-feel {top:50%}
+    }`;
+    document.head.append(style);
     applyCompose();
     document.addEventListener("click", (ev) => {
       const t = ev.target?.closest("[data-pi-mode]");

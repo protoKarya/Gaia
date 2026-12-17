@@ -212,7 +212,10 @@
       const featIds = new Set(featured.map((c) => c.id));
       const rest = all.filter((c) => !featIds.has(c.id));
       const active = state.pageKey && state.pageKey.startsWith(kind + ":") ? state.pageKey.split(":")[1] : null;
-      return "<div class='li-chapters'>" + featured.map((c) => pageChip(c, kind, active)).join("") + (rest.length ? `<details class="li-more"><summary>all ${kind} \xB7 ${rest.length} more</summary><div class="li-chapters">${rest.map((c) => pageChip(c, kind, active)).join("")}</div></details>` : "") + "</div><div id='li-chapter' class='li-chapter'>" + paintBodyHtml(state.page) + "</div>";
+      const page = state.page;
+      const reading = page && page.html ? page.html : "<p class='muted'>Choose a paper.</p>";
+      const context = page ? "<b>" + esc(page.title || kind) + "</b><p>" + esc(page.description || "") + "</p><p>" + esc(page.words || 0) + " words</p>" + (page.crown ? "<a class='li-btn' href='" + esc(page.crown) + "' rel='noopener'>crown</a>" : "") : "<b>" + esc(kind) + "</b><p>Choose a paper. The wide panel is the read.</p>";
+      return "<div class='li-phi'><nav class='li-side' aria-label='" + esc(kind) + "'><div class='li-chapters'>" + featured.map((c) => pageChip(c, kind, active)).join("") + (rest.length ? `<details class="li-more"><summary>all ${kind} \xB7 ${rest.length} more</summary><div class="li-chapters">${rest.map((c) => pageChip(c, kind, active)).join("")}</div></details>` : "") + "</div></nav><article id='li-chapter' class='li-chapter li-read'><div class='li-md'>" + reading + "</div></article><aside class='li-context'>" + context + "</aside></div>";
     }
     function paint() {
       const el = host();

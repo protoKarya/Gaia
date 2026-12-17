@@ -39,7 +39,15 @@ def api(url, tok, method="GET", data=None):
     except Exception:
         return {}
 
+def house_lan(ip):
+    """Cousin seat accepts family publications. It does not push them back onto the house LAN."""
+    return ip.startswith("192.168.4.") or ip.startswith("192.168.9.") or ip.startswith("10.13.37.")
+
+
 def ssh(ip, cmd, timeout=20):
+    if house_lan(ip):
+        print("COUSIN_HOLD", ip)
+        return False, ""
     r = subprocess.run(["ssh", "-i", str(KEY), "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
                         "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=8",
                         f"root@{ip}", cmd], capture_output=True, text=True, timeout=timeout)
@@ -53,6 +61,9 @@ def https_ok(ip):
 def stamp(label, ip):
     if ip == KNOWN.get("golgiSydney"):
         return True
+    if house_lan(ip):
+        print("COUSIN_HOLD", label)
+        return False
     subprocess.run(["scp", "-i", str(KEY), "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
                     "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=12",
                     str(ROOT / "primals/gaia-hud-rs/target/release/gaia-hud"),

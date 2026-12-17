@@ -95,7 +95,7 @@ import { register } from "../amalgam-bus";
         hiLabel: "adapted"
       },
       "gonzales": {
-        tease: "Pharmacology response surface",
+        tease: "Gonzales · fixed-disorder lattice",
         why: "The living assay on the Gonzales page is the Anderson lattice. Run measures one 6\xD76\xD76 block at disorder 16.",
         href: "/gonzales",
         open: true,
@@ -344,11 +344,181 @@ import { register } from "../amalgam-bus";
         return v != null && !isNaN(v);
       });
     }
+    // Audit the published sample as supplied. This does not re-run instruments.
+    var roster = "anderson-lab gonzales ltee gps-molsearch gps-zenodo gps-rcl gps4drug lithium-bioinformatics lithium-suite lithium-thesis lithium-pages tideglass tideglass-human tideglass-dog tideglass-cat".split(" ");
+    var auditReport = null;
+    var referenceState = "loading";
+    var historyIndex=null;
+    var archiveState="Loading archived measurements…";
+    var recovered=new Map();
+    async function loadOriginals() {
+      try {
+        var res=await fetch("/static/experiments/recovery/index.json");
+        if (!res.ok) throw Error();
+        var bytes=await res.arrayBuffer();
+        var digest=await crypto.subtle.digest("SHA-256",bytes);
+        var hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+        if(hash!=="97df273f5595cb7c1a68c122a540963b6d493fb4cd96eb56788572f769ab058b") throw Error();
+        historyIndex=JSON.parse(new TextDecoder().decode(bytes));
+        archiveState="Baseline unavailable or mismatched";
+      } catch(_){archiveState="Archive unavailable · reference view only";}
+      reconcile();
+    }
+    var paintQueued = false;
+    function schedulePaint() {
+      if (paintQueued) return;
+      paintQueued = true;
+      requestAnimationFrame(function() {
+        paintQueued = false;
+        renderHero(state.lab);
+        renderTable();
+        renderDiff();
+      });
+    }
+    function reconcile(){
+      recovered.clear();
+      if(historyIndex && referenceState==="loaded"){
+        for(var id of roster){
+          var b=wideBlock(id), a=historyIndex.labs?.[id];
+          if(!b || !a || a.metric!==b.metric || a.referenceHash!==fingerprints.get(id) ||
+             !Array.isArray(a.original) || a.original.length!==100 || !a.original.every(Number.isFinite)) continue;
+          var mu=a.original.reduce((sum,v)=>sum+v,0)/100;
+          var sd=Math.sqrt(a.original.reduce((sum,v)=>sum+(v-mu)**2,0)/99);
+          var tol=b.sd===0?5.001e-10:5.001e-7;
+          if(Math.abs(mu-b.mu)>tol || Math.abs(sd-b.sd)>tol) continue;
+          recovered.set(id,a);
+        }
+      }
+      auditReport=audit();
+      paintAudit();
+      schedulePaint();
+    }
+    function labChooser(lab){
+      var options=roster.map(id=>'<option value="'+id+'"'+(lab===id?' selected':'')+'>'+esc(bandLayer?.labs?.[id]?.title||id)+'</option>').join('');
+      return '<select id="exp-lab-choice" aria-label="View a reference lab">'+(roster.includes(lab)?'':'<option value="">Reference labs</option>')+options+'</select>';
+    }
+    function provenance(lab){
+      var a=recovered.get(lab);
+      if(!a) return "";
+      var source=a.recordedVersion || (a.currentVersion ? a.currentVersion+" · current file, run version unrecorded" : a.source+" · unversioned catalog");
+      var selection=lab==="lithium-bioinformatics" ? "The wide generator hard-coded the file count. These copies do not measure repeatability." : a.tested===null ? "A fixed result was repeated within each pass. No selection loop." :
+        a.tested+" evaluated · 1,000 retained · "+a.excluded+" excluded · "+a.selection+
+        (a.unused?" · "+a.unused+" unused draws":"")+(a.probes?" · "+a.probes+" separate probes":"");
+      return '<details class="exp-origin"><summary>Original runs, seeds and exclusions</summary>'+
+        '<p>'+esc(source)+'</p><p>'+esc(selection)+'</p><p>'+
+        (a.seedKind==="none"?"The ledger seed column contains row numbers. No random seed was supplied.":
+          "Shuffle seed "+a.shuffleSeed+" · "+(a.seedKind==="batch"?"one seed per batch. Draw positions are reconstructed.":"individual trial seeds. Missing seed positions are inferred. Excluded values were not saved."))+
+        '</p><a download href="/static/experiments/recovery/'+lab+'.json">Download lab trace · JSON</a>'+
+        '<p>Trace SHA-256</p><code>'+esc(a.traceHash)+'</code></details>';
+    }
+    // The original hundred and the retained thousand use one metric scale.
+    function orderPlot(a,b,latest) {
+      if(!a) return "";
+      var min=Math.min(b.lo,...a.original,latest??Infinity), max=Math.max(b.hi,...a.original,latest??-Infinity);
+      if(min===max) return '<p class="exp-note">Original 100 and retained 1,000 · one distinct value. These are copies.</p>';
+      var y=v=>96-86*(v-min)/(max-min);
+      function trace(vals,left,width,color){
+        var points=vals.map((v,i)=>(left+width*i/(vals.length-1)).toFixed(2)+","+y(v).toFixed(2));
+        return '<polyline fill="none" stroke="'+color+'" stroke-opacity=".8" stroke-width="1" points="'+points.join(" ")+'"/>';
+      }
+      var svg='<svg class="exp-order" viewBox="0 0 520 108" role="img" aria-label="Original 100 and retained 1,000 in recorded order, on the same vertical scale">';
+      for(var left of [14,270]){
+        svg+='<rect x="'+left+'" y="'+y(b.hi)+'" width="236" height="'+Math.max(1,y(b.lo)-y(b.hi))+'" fill="#1c3446"/>';
+        svg+='<path stroke="#95afc4" stroke-dasharray="3 4" d="M'+left+' '+y(b.mu)+'h236"/>';
+      }
+      svg+=trace(a.original,14,236,"#79e2c5")+trace(b.values,270,236,"#83b7e6");
+      if(latest!=null)svg+='<path stroke="#ffca74" stroke-width="2" d="M14 '+y(latest)+'h236m20 0h236"/>';
+      return '<div class="exp-pair"><span>Original 100</span><span>Retained 1,000</span></div>'+svg+'</svg>'+
+        '<p class="exp-note">Recorded order · shared range '+fmt(min)+' to '+fmt(max)+' · shaded band · '+a.outside+' original readings outside</p>';
+    }
+    function checkBlock(lab) {
+      var b=wideLabs[lab];
+      if (!b) return "Missing";
+      if (b.metric!==invite(lab).metric) return "Wrong metric";
+      if (!Array.isArray(b.values) || b.values.length!==1000) return "Expected 1,000 values";
+      if (![b.lo,b.hi,b.sd,b.mu].every(Number.isFinite) || b.sd<0) return "Invalid summary";
+      if (Math.abs(b.lo-(b.mu-2*b.sd))>3e-9 || Math.abs(b.hi-(b.mu+2*b.sd))>3e-9)
+        return "Bounds disagree with mean ± 2 SD";
+      if (!validBlock(lab)) return "Invalid values or range";
+      return "";
+    }
     function wideBlock(lab) {
+      return checkBlock(lab) ? null : validBlock(lab);
+    }
+    function audit() {
+      var rows=roster.map(lab=>{
+        var issue=checkBlock(lab);
+        var b=issue ? null : validBlock(lab);
+        return {lab,baseline:recovered.get(lab)||null,metric:invite(lab).metric,issue,sha256:fingerprints.get(lab)||null,
+          n:b?.values.length||0,shape:b ? b.sd===0 ? "fixed" : "band" : null,
+          distinct:b ? new Set(b.values).size : null};
+      });
+      return {scope:"Reference structure and arithmetic only",checkedAt:new Date().toISOString(),
+        source:"/static/experiments/suite-wide.json",state:referenceState,
+        passed:rows.filter(r=>!r.issue).length,expected:roster.length,rows};
+    }
+    function downloadEvidence(filename,data) {
+      var url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+      var link=document.createElement("a");
+      link.href=url;
+      link.download=filename+".json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }
+    function paintAudit() {
+      var host=$("exp-audit");
+      if (!host) return;
+      var report=auditReport;
+      if (!report) { host.innerHTML="<summary>Checking reference data…</summary>";return; }
+      host.innerHTML='<summary>Reference checks · '+(referenceState==="unavailable"?"Unavailable":report.passed+" / "+report.expected+" passed")+'</summary>'+
+        '<p>Checks each metric, 1,000 finite values, mean ± 2 SD bounds and sample membership. Fixed references must repeat a single value. Original mean and sample SD reproduced for '+recovered.size+' / '+roster.length+' labs at published precision.</p>'+
+        '<p>Each row counts distinct values. Repeated values do not establish independent replication.</p>'+
+        '<button type="button" id="exp-recheck">Check loaded data again</button><button type="button" id="exp-report">Save checks as JSON</button>'+
+        '<div class="audit-list">'+report.rows.map(r=>'<div><b>'+esc(r.lab)+'</b><span>'+esc(r.issue||r.shape+" · "+r.distinct+" distinct")+'</span></div>').join("")+'</div>'+
+        '<p role="status">Checked '+esc(report.checkedAt)+' · '+report.rows.filter(r=>r.sha256).length+' block hashes</p>';
+      $("exp-recheck").onclick=()=>{ auditReport=audit();paintAudit();$("exp-recheck").focus(); };
+      $("exp-report").onclick=()=>downloadEvidence("reference-checks",report);
+    }
+    function evidenceText(r) {
+      var x=r.result;
+      if (!comparable(r,r.metric)) return "No numeric reading for this metric";
+      if (["lithium-suite","lithium-pages","lithium-thesis"].includes(r.lab))
+        return x.ok===false ? "Catalog check failed" : "Catalog count only";
+      var checks=typeof x.checks==="string" && x.checks.match(/^(\d+)\/(\d+)$/);
+      if (x.ok===false) return "Instrument reported a failed check";
+      if (checks) {
+        var done=Number(checks[1]),total=Number(checks[2]);
+        if (total===0 || done>total) return "Invalid check totals";
+        return x.checks+" instrument checks passed"+(done<total?" · Review failures":"");
+      }
+      return x.ok===true ? "Instrument reports OK · no check totals" : "Measurement only · no check verdict";
+    }
+    function evidencePanel(lab) {
+      var r=fresh(lab)[0];
+      if (!r) return "";
+      var ref=r.reference;
+      var atRun=ref ? (ref.position||"unknown") : "unavailable";
+      var hash=ref?.sha256;
+      var match=hash && fingerprints.has(lab) ? (referenceChanged(r,lab)?"changed":"matches loaded data") : "unverified";
+      return '<section class="exp-proof" aria-label="Latest evidence"><strong>'+esc(evidenceText(r))+'</strong>'+
+        '<div>Reference at run · '+esc(atRun)+' · hash '+match+'</div>'+
+        '<div>Ledger · '+esc(r.delivery)+'</div>'+
+        '<button type="button" id="exp-save">Save latest receipt</button></section>';
+    }
+    function validBlock(lab) {
       var block = wideLabs[lab];
       if (!block || block.metric !== invite(lab).metric || !Array.isArray(block.values) || !block.values.length) return null;
       if (![block.lo,block.hi,block.sd,block.mu].every(Number.isFinite) || block.sd < 0 ||
           (block.sd === 0 ? block.lo !== block.hi : block.lo >= block.hi)) return null;
+      // Fixed-point summary fields can be rounded to nine decimal places.
+      if (block.sd===0) {
+        var point=block.values[0];
+        if (!Number.isFinite(point) || !block.values.every(v=>v===point) ||
+            Math.abs(point-block.lo)>5.001e-10 || Math.abs(point-block.mu)>5.001e-10) return null;
+        return {...block,lo:point,hi:point,mu:point};
+      }
       return block.values.every(v => Number.isFinite(v) && v >= block.lo && v <= block.hi) ? block : null;
     }
     function plotRuns(lab, inv) {
@@ -594,7 +764,9 @@ import { register } from "../amalgam-bus";
           };
         }
         if (lab === "lithium-thesis") {
-          var chapters = live.chapters || [];
+          if (!Array.isArray(live.chapters)) throw new Error("Chapter catalog unavailable");
+          var chapters = live.chapters;
+          if (live.n != null && live.n !== chapters.length) throw new Error("Chapter count disagrees with the catalog");
           var present = chapters.filter(function (c) { return c && c.present; }).length;
           return {
             params: { source: liveUrl, organ: live.organ || "lithium-thesis" },
@@ -602,8 +774,12 @@ import { register } from "../amalgam-bus";
             seconds: (Date.now() - t0) / 1e3
           };
         }
-        var scienceN = live.n_science || (live.science || []).length;
-        var methodN = live.n_methodology || (live.methodology || []).length;
+        var scienceN = live.all?.science?.length;
+        var methodN = live.all?.methodology?.length;
+        if (!Array.isArray(live.all?.science) || !Array.isArray(live.all?.methodology) ||
+            (live.n_science!=null && scienceN!==live.n_science) ||
+            (live.n_methodology!=null && methodN!==live.n_methodology))
+          throw new Error("Page counts missing or inconsistent");
         return {
           params: { source: liveUrl, organ: live.organ || "lithium-pages" },
           result: { pages: scienceN + methodN, science: scienceN, methodology: methodN, ok: scienceN + methodN > 0 },
@@ -659,13 +835,15 @@ import { register } from "../amalgam-bus";
       var metric = invite(lab).metric;
       var value = result[metric];
       row.metric = metric;
+      if (ref && !fingerprints.has(lab)) await identifyReference(lab);
       row.reference = ref ? {
-        source:"/static/experiments/suite-wide.json", n:ref.values.length,
+        sha256:fingerprints.get(lab) || null, source:"/static/experiments/suite-wide.json", n:ref.values.length,
         first100Mean:ref.mu, sd:ref.sd, low:ref.lo, high:ref.hi,
         delta:Number.isFinite(value) ? value-ref.mu : null,
         position:!Number.isFinite(value) ? "unavailable" : value<ref.lo ? "below" :
           value>ref.hi ? "above" : ref.sd===0 ? "matches fixed point" : "inside"
       } : null;
+      saveReceipt(row,false);
       var ctrl = new AbortController();
       var timer = setTimeout(() => ctrl.abort(),15000);
       try {
@@ -765,18 +943,201 @@ import { register } from "../amalgam-bus";
       var inv = invite(lab);
       var st = stats(plotRuns(lab, inv), inv);
       var block = wideBlock(lab);
-      $("exp-hero").innerHTML = '<div class="exp-hero-card"><p class="exp-kicker">LIVE \xB7 choose more \xB7 GaiaViz</p><h2>' + esc(inv.tease) + '</h2><p class="exp-why">' + esc(inv.why) + '</p><div class="exp-cta-row"><button type="button" class="exp-cta" id="exp-run-now">Run this lab \u2192</button><a class="exp-cta ghost" id="exp-open-lab" href="' + esc(inv.href) + '" target="_blank" rel="noopener">Open live face</a><a class="exp-cta ghost" href="/api/experiments/runs/' + encodeURIComponent(lab) + '/100">raw \xD7100</a></div><p id="exp-run-status" role="status" class="muted"></p>' + compareRuns(lab,inv) + receipts(lab) + '<h3>' + (block ? 'Frozen reference' : 'Ledger window') + '</h3><div class="exp-stat-row"><div><b>' + st.n + "</b><span>values</span></div><div><b>" + (st.mean != null ? st.mean.toFixed(3) : "\u2014") + "</b><span>mean " + esc(inv.metric) + "</span></div><div><b>" + (st.spread != null ? st.spread.toFixed(3) : "\u2014") + "</b><span>spread (max\u2212min)</span></div><div><b>" + esc(inv.loLabel) + " \u2194 " + esc(inv.hiLabel) + '</b><span>difference axis</span></div></div><div id="exp-viz"></div><p class="exp-cap">Plots = rustscript <code>viz-frame</code> (hist \xB7 line \xB7 box \xB7 strip \xB7 scatter \xB7 describe) \u2014 seaborn/pandas grammar in our stack. Green/amber dashes = ' + esc(inv.hiLabel) + " / " + esc(inv.loLabel) + '.</p><div id="exp-band"></div></div>';
+      $("exp-hero").innerHTML = '<div class="exp-hero-card"><div class="exp-topline"><h2>'+esc(inv.tease)+'</h2>'+labChooser(lab)+'</div><div class="exp-cta-row"><button type="button" class="exp-cta" id="exp-run-now">Run this lab \u2192</button><a class="exp-cta ghost" id="exp-open-lab" href="' + esc(inv.href) + '" target="_blank" rel="noopener">Open live face</a><a class="exp-cta ghost" href="/api/experiments/runs/' + encodeURIComponent(lab) + '/100">Recent ledger</a></div><p id="exp-run-status" role="status" class="muted"></p>' + compareRuns(lab,inv) +
+        '<div id="exp-viz"></div><p class="exp-cap">Ledger values</p><div id="exp-band"></div>'+
+        evidencePanel(lab)+receipts(lab)+provenance(lab)+
+        '<details class="exp-metadata"><summary>Run information and summary statistics</summary><p class="exp-why">'+esc(inv.why)+'</p><div class="exp-stat-row"><div><b>' + st.n + "</b><span>values</span></div><div><b>" + (st.mean != null ? st.mean.toFixed(3) : "\u2014") + "</b><span>mean " + esc(inv.metric) + "</span></div><div><b>" + (st.spread != null ? st.spread.toFixed(3) : "\u2014") + "</b><span>spread (max\u2212min)</span></div><div><b>" + esc(inv.loLabel) + " \u2194 " + esc(inv.hiLabel) + '</b><span>difference axis</span></div></div></details></div>';
+      var save=$("exp-save");
+      var current=fresh(lab)[0];
+      if (save && current) save.onclick=()=>downloadEvidence(current.id,current);
       renderViz(lab, inv);
+      $("exp-lab-choice").onchange=function(){if(this.value) selectLab(this.value);};
+      var traceLink=$("exp-hero").querySelector(".exp-origin a");
+      if(traceLink) traceLink.onclick=async function(event){
+        event.preventDefault();
+        var a=recovered.get(lab);
+        if (!a || traceLink.dataset.busy) return;
+        traceLink.dataset.busy="true";
+        try {
+          var res=await fetch(traceLink.href,{cache:"no-store"});
+          if (!res.ok) throw Error();
+          var bytes=await res.arrayBuffer();
+          var digest=await crypto.subtle.digest("SHA-256",bytes);
+          if (Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("")!==a.traceHash) throw Error();
+          var url=URL.createObjectURL(new Blob([bytes],{type:"application/json"}));
+          var download=document.createElement("a");
+          download.href=url; download.download=lab+".json";document.body.appendChild(download);
+          download.click();download.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+          traceLink.textContent="Verified trace · download again";
+        } catch (_) {traceLink.textContent="Could not verify trace · retry";}
+        finally {delete traceLink.dataset.busy;}
+      };
+      var desc=$("exp-viz").querySelector(".exp-describe");
+      if(desc) $("exp-hero").querySelector(".exp-metadata").appendChild(desc);
       var cap = $("exp-hero") && $("exp-hero").querySelector(".exp-cap");
       if (cap && block && block.sd === 0) cap.textContent = "Repeated fixed point. No variation across the reference array.";
       else if (cap && block) cap.textContent = "Wide array of " + block.values.length + " inside the first hundred's mean \u00b1 2 sd (" + block.lo.toFixed(4) + " to " + block.hi.toFixed(4) + "). Dashes mark that band.";
       renderBand(lab);
       renderBandIndex();
+      var bandIndex=$("exp-band-index");
+      if (bandIndex && bandIndex.parentNode) bandIndex.parentNode.appendChild(bandIndex);
       var btn = $("exp-run-now");
       if (btn) btn.addEventListener("click", onRunNow);
       pendingLabel();
     }
-    // Per-page history. Never merge interactive measurements into the frozen plots.
+    // One key per run avoids overwriting another tab's history.
+    var prefix = "gaia.experiments.receipt.v1.";
+    var memoryOnly = new Map();
+    var storageIssue = "";
+    var fingerprints = new Map();
+    var lastLabKey = "gaia.experiments.lastLab.v1";
+    var labName = /^[a-z0-9][a-z0-9-]{0,95}$/;
+    function validRow(r,key) {
+      return r && typeof r.id === "string" && /^desk-[a-z0-9-]{1,96}$/i.test(r.id) &&
+        key === prefix+r.id && typeof r.lab === "string" && labName.test(r.lab) &&
+        typeof r.at === "string" && Number.isFinite(Date.parse(r.at)) &&
+        typeof r.metric === "string" && /^[a-zA-Z0-9_]{1,64}$/.test(r.metric) &&
+        ["Heard","Rejected","Unconfirmed"].includes(r.delivery) &&
+        r.result && typeof r.result === "object" && !Array.isArray(r.result) &&
+        r.params && typeof r.params === "object";
+    }
+    function receiptKeys() {
+      var keys = [];
+      for (var i=0;i<localStorage.length;i++) {
+        var key = localStorage.key(i);
+        if (key && key.startsWith(prefix)) keys.push(key);
+      }
+      return keys;
+    }
+    function restoreReceipts() {
+      var rows = new Map();
+      try {
+        for (var key of receiptKeys()) {
+          var raw = localStorage.getItem(key);
+          if (!raw || raw.length > 65536) continue;
+          var r;
+          try { r = JSON.parse(raw); } catch (_) { continue; }
+          if (validRow(r,key)) rows.set(r.id,r);
+        }
+      } catch (_) {
+        storageIssue = "Browser storage unavailable. New receipts stay in this tab.";
+        recent.forEach(list => list.forEach(r => rows.set(r.id,r)));
+      }
+      memoryOnly.forEach(r => rows.set(r.id,r));
+      recent.clear();
+      Array.from(rows.values()).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at) || b.id.localeCompare(a.id)).forEach(r=>{
+        var list = fresh(r.lab);
+        if (list.length < 20) {
+          list.push(r);
+          recent.set(r.lab,list);
+        } else {
+          memoryOnly.delete(r.id);
+          try { localStorage.removeItem(prefix+r.id); } catch (_) { storageIssue="Could not trim browser history."; }
+        }
+      });
+    }
+    function saveReceipt(row,finished) {
+      var key = prefix+row.id;
+      try {
+        // Respect a clear in a different tab while the response was in flight.
+        if (finished && !memoryOnly.has(row.id) && !localStorage.getItem(key)) return;
+        var raw = JSON.stringify(row);
+        if (raw.length > 65536 || !validRow(row,key)) throw new Error();
+        localStorage.setItem(key,raw);
+        memoryOnly.delete(row.id);
+      } catch (_) { memoryOnly.set(row.id,row); }
+      restoreReceipts();
+    }
+    function clearReceipts() {
+      if (state.busy || !window.confirm("Clear all experiment receipts on this browser? The server ledger is unchanged.")) return;
+      memoryOnly.clear();
+      recent.clear();
+      storageIssue = "";
+      try {
+        receiptKeys().forEach(key=>localStorage.removeItem(key));
+        localStorage.removeItem(lastLabKey);
+      } catch (_) { storageIssue="Could not clear browser storage. Check site permissions."; }
+      restoreReceipts();
+      refreshHistory();
+    }
+    function refreshHistory() {
+      mergeTable();
+      state.pickA=state.pickB=null;
+      renderHero(state.lab);
+      renderTable();
+      renderDiff();
+    }
+    window.addEventListener("storage",function(e) {
+      if (e.key && !e.key.startsWith(prefix)) return;
+      if (!state.cat || state.busy) return;
+      restoreReceipts();
+      refreshHistory();
+    });
+    async function identifyReference(lab) {
+      try {
+        var data = new TextEncoder().encode(JSON.stringify(wideLabs[lab]));
+        var digest = await crypto.subtle.digest("SHA-256",data);
+        fingerprints.set(lab,Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join(""));
+      } catch (_) {}
+    }
+    function comparable(r,metric) {
+      return r.metric===metric && Number.isFinite(r.result[metric]);
+    }
+    function referenceChanged(r,lab) {
+      return !!(r.reference?.sha256 && fingerprints.has(lab) && r.reference.sha256!==fingerprints.get(lab));
+    }
+    function positionOf(v,ref) {
+      if (!ref) return "no reference";
+      if (!ref.sd) return v===ref.lo ? "matches fixed point" : "differs from fixed point";
+      return v<ref.lo ? "below band" : v>ref.hi ? "above band" : "inside band";
+    }
+    function comparisonTrack(ref,r,value) {
+      if (!ref) return "";
+      var low=r ? Math.min(value,ref.lo) : ref.lo;
+      var high=r ? Math.max(value,ref.hi) : ref.hi;
+      var place=v=>high===low ? 50 : 4+92*((v-low)/(high-low));
+      var left=place(ref.lo), width=place(ref.hi)-left;
+      return '<span class="exp-track" aria-hidden="true"><i style="left:'+left+'%;width:'+width+'%"></i>'+
+        (r?'<i style="left:'+place(value)+'%"></i>':'')+'</span>';
+    }
+    function renderHistory() {
+      var hero = $("exp-hero");
+      var panel = $("exp-history");
+      if (!panel) {
+        panel = document.createElement("details");
+        panel.id="exp-history";
+        hero.parentNode.insertBefore(panel,hero);
+      }
+      var ids = roster.filter(id=>wideBlock(id));
+      var covered = ids.filter(id=>fresh(id).some(r=>comparable(r,wideLabs[id].metric))).length;
+      var all = ids.concat(Array.from(recent.keys()).filter(id=>!ids.includes(id)));
+      var issue = storageIssue || (memoryOnly.size ? "Some receipts are only in this tab. Storage is full or a receipt could not be saved." : "");
+      panel.innerHTML='<summary>Compare labs · '+covered+' / '+ids.length+' with readings'+(issue?' · Storage warning':'')+'</summary>'+
+        '<p class="exp-note">Gold shows the latest reading. Blue shows the current reference on each lab’s own scale. Δ uses the first 100 mean or the fixed point. Open a lab to see its runs.</p>'+
+        '<div class="exp-history-grid">'+all.map(id=>{
+          var ref=wideBlock(id), metric=ref ? ref.metric : invite(id).metric;
+          var rows=fresh(id), r=rows.find(item=>comparable(item,metric));
+          var value=r && r.result[metric];
+          var delta=ref && r ? value-ref.mu : null;
+          var label=bandLayer?.labs?.[id]?.title || id;
+          return '<button type="button" data-history="'+esc(id)+'" aria-pressed="'+(id===state.lab)+'">'+
+            '<strong>'+esc(label)+'</strong><span>'+esc(metric)+' · '+(ref ? ref.sd===0 ? 'fixed '+fmt(ref.lo) : fmt(ref.lo)+' to '+fmt(ref.hi) : 'no reference')+'</span>'+
+            comparisonTrack(ref,r,value)+(r ? '<b>'+fmt(value)+' · '+positionOf(value,ref)+'</b><span>'+(delta===null?'':'Δ '+(delta>0?'+':'')+fmt(delta)+' · ')+esc(r.delivery)+'</span>'+(referenceChanged(r,id)?'<span>Reference changed</span>':'') :
+            '<span>'+(rows.length?'No matching measurement':'No local runs')+'</span>')+
+            '<small>'+rows.length+(rows.length===1?' receipt':' receipts')+(r?' · '+esc(r.at.slice(0,16).replace("T"," "))+' UTC':'')+'</small></button>';
+        }).join("")+'</div><p class="exp-note">Up to 20 receipts per lab on this browser, including inputs and results. Clearing them leaves the ledger unchanged.</p>'+
+        '<button type="button" id="exp-clear" '+(state.busy?'disabled':'')+'>Clear local receipts</button>';
+      panel.querySelectorAll("[data-history]").forEach(btn=>btn.addEventListener("click",()=>{
+        panel.open=false;
+        selectLab(btn.dataset.history);
+        hero.scrollIntoView({block:"start"});
+        $("exp-run-now")?.focus({preventScroll:true});
+      }));
+      $("exp-clear").onclick=clearReceipts;
+      return issue;
+    }
+
+    // Local readings stay separate from the reference.
     var recent = new Map();
     var notices = new Map();
     var loading = 0;
@@ -789,10 +1150,12 @@ import { register } from "../amalgam-bus";
     }
     function fmt(x) { return Number(x.toPrecision(6)).toString(); }
     function compareRuns(lab, inv) {
+      var warning = renderHistory();
       var block = wideBlock(lab);
       var metric = block ? block.metric : inv.metric;
       var rows = fresh(lab);
-      var measured = rows.filter(r => Number.isFinite(r.result[metric]));
+      var original=recovered.get(lab);
+      var measured = rows.filter(r => comparable(r,metric));
       var vals = measured.map(r => r.result[metric]);
       var latest = vals[0];
       var fixed = block && block.sd === 0;
@@ -801,9 +1164,11 @@ import { register } from "../amalgam-bus";
         title + '</b><span>' + esc(metric) + '</span></div>';
       if (block) {
         html += '<p class="exp-note">' + (fixed
-          ? 'One measured point at ' + fmt(block.lo) + ' repeated ' + block.values.length + ' times.'
+          ? 'Fixed reference at ' + fmt(block.lo) + ' repeated ' + block.values.length + ' times.'
           : block.values.length + ' selected values inside the first 100 runs’ mean ± 2 SD.') + '</p>';
-      } else html += '<p class="exp-note">No frozen reference for this lab. The plots below use the available ledger rows.</p>';
+      } else html += '<p class="exp-note">No usable reference. The plots below use available ledger rows.</p>';
+      if(original) html+='<p class="exp-note exp-mint">Original mean '+fmt(original.mean)+' · sample SD '+fmt(original.sd)+'</p>';
+      if(block && lab==='lithium-bioinformatics') html+='<p class="exp-note">The wide generator used a constant file count.</p>';
       if (block || vals.length) {
         var low = Math.min(...vals, block ? block.lo : Infinity);
         var high = Math.max(...vals, block ? block.hi : -Infinity);
@@ -842,6 +1207,8 @@ import { register } from "../amalgam-bus";
         html += svg+'</svg><div class="exp-axis"><span>'+fmt(low)+'</span><span>'+fmt(high)+'</span></div>';
         html += '<p class="exp-note">'+(block?'<span class="exp-blue">▮ Frozen reference</span> · ':'')+'<span class="exp-gold">● Latest</span> · ○ Earlier · '+vals.length+' fresh</p>';
       }
+      if(block) html+=original ? orderPlot(original,block,latest) :
+        '<p class="exp-note">'+esc(archiveState)+'</p>';
       if (vals.length) {
         var delta = block ? latest-block.mu : 0;
         var position = !block ? '' : fixed ? (delta===0?'matches fixed point':'differs from fixed point') :
@@ -849,8 +1216,11 @@ import { register } from "../amalgam-bus";
         html += '<p class="exp-latest">Latest '+esc(metric)+' <strong>'+fmt(latest)+'</strong>' +
           (block?' · '+position+' · Δ '+(delta>0?'+':'')+fmt(delta)+' vs '+(fixed?'point':'first 100 mean'):'')+'</p>';
       } else if (rows.length) html += '<p>No comparable numeric metric in this receipt.</p>';
-      html += '<p class="exp-note">Last 20 runs per lab in this tab. Reload clears the session view.</p></section>';
-      return html;
+      html += '<p class="exp-note">Last 20 runs per lab on this browser. Manage them in Compare labs.</p>';
+      if (warning) html += '<p role="status" class="exp-failure">'+esc(warning)+'</p>';
+      if (measured[0] && measured[0]!==rows[0]) html += '<p class="exp-note">Showing the latest comparable value. The newest receipt uses a different or missing metric.</p>';
+      if (measured.some(r=>referenceChanged(r,lab))) html += '<p class="exp-note">Reference changed. Gold points use today’s array. Receipts retain the original comparison.</p>';
+      return html+'</section>';
     }
     function receipts(lab) {
 
@@ -863,6 +1233,7 @@ import { register } from "../amalgam-bus";
       return html;
     }
     function pendingLabel() {
+      if ($("exp-clear")) $("exp-clear").disabled=!!state.busy;
       var btn = $("exp-run-now");
       if (btn) {
         btn.disabled = !!state.busy;
@@ -870,7 +1241,7 @@ import { register } from "../amalgam-bus";
       }
       var st = $("exp-run-status");
       if (st) st.textContent = state.busy ? "Waiting for " + state.busy : notices.get(state.lab) ||
-        (fresh(state.lab).length ? fresh(state.lab)[0].delivery : "");
+        (fresh(state.lab).length ? "Latest result" : "");
     }
     async function onRunNow(ev) {
       if (ev) ev.preventDefault();
@@ -881,7 +1252,7 @@ import { register } from "../amalgam-bus";
       pendingLabel();
       try {
         var out = await postHumanRun(lab,invite(lab));
-        if (out) recent.set(lab,[out].concat(fresh(lab)).slice(0,20));
+        if (out) saveReceipt(out,true);
       } catch (e) {
         notices.set(lab,"Run refused · "+String(e.message || e));
       } finally {
@@ -892,7 +1263,7 @@ import { register } from "../amalgam-bus";
           renderHero(lab);
           renderTable();
           renderDiff();
-        } else pendingLabel();
+        } else { renderHistory(); pendingLabel(); }
       }
     }
     function renderTable() {
@@ -952,10 +1323,10 @@ import { register } from "../amalgam-bus";
       (state.cat.labs || []).forEach(function(l) {
         byId[l.id] = l;
       });
-      PRIMARY.forEach(function(id) {
+      var secondary = ["tideglass-redox", "anderson-lab", "ltee", "gps-zenodo", "barracuda-zenodo", "gonzales", "play", "hypothesis", "cogen"];
+      PRIMARY.concat(secondary).forEach(function(id) {
         if (!byId[id]) byId[id] = { id, title: id, kind: "lithium" };
       });
-      var secondary = ["tideglass-redox", "anderson-lab", "ltee", "gps-zenodo", "barracuda-zenodo", "gonzales", "play", "hypothesis", "cogen"];
       var rest = (state.cat.labs || []).filter(function(l) {
         return PRIMARY.indexOf(l.id) < 0 && secondary.indexOf(l.id) < 0 && /live-browser|live-door|hud-shell|gis-live|live-organ|roster|api|lithium/.test(l.kind || "");
       });
@@ -987,6 +1358,7 @@ import { register } from "../amalgam-bus";
       });
     }
     async function selectLab(lab) {
+      try { localStorage.setItem(lastLabKey,lab); } catch (_) {}
       var token = ++loading;
       state.lab = lab;
       ledgerRows = [];
@@ -995,7 +1367,7 @@ import { register } from "../amalgam-bus";
       renderTable();
       state.pickA = state.pickB = null;
       renderDiff();
-      $("exp-status").textContent = "loading " + lab + "\u2026";
+      $("exp-status").textContent = lab;
       renderLabRail();
       try {
         var d = await (await fetch("/api/experiments/runs/" + encodeURIComponent(lab) + "/100")).json();
@@ -1004,12 +1376,49 @@ import { register } from "../amalgam-bus";
         ledgerRows = raw.filter(r => isSignalRun(r) && r.lab === lab);
         mergeTable();
         $("exp-status").textContent = ledgerRows.length + " signal / " + (d.n || raw.length) + " raw \xB7 lab=" + lab + " \xB7 gate=" + (d.gate || "?");
-        renderHero(lab);
-        renderTable();
-        renderDiff();
+        schedulePaint();
       } catch (e) {
         if (token === loading) $("exp-status").textContent = String(e);
       }
+    }
+    function showDesk() {
+      if (!state.cat) state.cat = { labs: [], n: 0 };
+      renderLabRail();
+      renderHero(state.lab);
+      renderTable();
+      renderDiff();
+    }
+    function pullBand() {
+      fetch("/static/experiments/suite-band.json").then(function(res) {
+        return res.ok ? res.json() : null;
+      }).then(function(data) {
+        if (!data) return;
+        bandLayer = data;
+        schedulePaint();
+      }).catch(function() {});
+    }
+    async function pullWide() {
+      try {
+        var response=await fetch("/static/experiments/suite-wide.json");
+        if (!response.ok) throw new Error("Reference unavailable");
+        var data=await response.json();
+        if (!data || !data.labs || Array.isArray(data.labs) || typeof data.labs!=="object") throw new Error("Missing labs");
+        wideLabs=data.labs;
+        await Promise.all(roster.filter(id=>wideBlock(id)).map(identifyReference));
+        referenceState="loaded";
+      } catch (_) {referenceState="unavailable";}
+      reconcile();
+    }
+    function pullCatalog() {
+      fetch("/api/experiments").then(function(res) {
+        return res.ok ? res.json() : null;
+      }).then(function(data) {
+        if (!data) return;
+        state.cat = data;
+        var meta = $("exp-meta");
+        if (meta) meta.textContent = (state.cat.n || 0) + " labs \xB7 GaiaViz rustscript \xB7 heart biomeGate \xB7 shallow Willis";
+        renderLabRail();
+      }).catch(function() {});
     }
     async function boot() {
       try {
@@ -1017,18 +1426,26 @@ import { register } from "../amalgam-bus";
         var lead = document.querySelector(".exp-lead");
         if (grid && lead) {
           grid.id="exp-workbench";
-          lead.insertAdjacentHTML("afterend",'<nav class="exp-jumps"><a href="#exp-workbench">Run a lab ↓</a><a href="#lithium-lab">Package catalog ↓</a></nav>');
+          lead.insertAdjacentHTML("afterend",'<nav class="exp-jumps"><a href="#exp-workbench">View plots \u2193</a><a href="#lithium-lab">Package catalog \u2193</a></nav>');
         }
-        state.cat = await (await fetch("/api/experiments")).json();
+        var panel=document.createElement("details");
+        panel.id="exp-audit";
+        $("exp-hero").before(panel);
+        paintAudit();
         try {
-          var wideRes = await fetch("/static/experiments/suite-wide.json", { cache: "no-store" });
-          if (wideRes.ok) wideLabs = (await wideRes.json()).labs || {};
-          var bandRes = await fetch("/static/experiments/suite-band.json", { cache: "no-store" });
-          if (bandRes.ok) bandLayer = await bandRes.json();
-        } catch (wideErr) {}
-        $("exp-meta").textContent = (state.cat.n || 0) + " labs \xB7 GaiaViz rustscript \xB7 heart biomeGate \xB7 shallow Willis";
-        renderLabRail();
-        await selectLab(state.lab);
+          var last = localStorage.getItem(lastLabKey);
+          if (last && labName.test(last)) state.lab = last;
+        } catch (_) {}
+        $("exp-status").textContent = state.lab;
+        showDesk();
+        setTimeout(function() {
+          restoreReceipts();
+          pullBand();
+          pullWide();
+          loadOriginals();
+          pullCatalog();
+          selectLab(state.lab);
+        }, 0);
       } catch (e) {
         $("exp-status").textContent = String(e);
       }

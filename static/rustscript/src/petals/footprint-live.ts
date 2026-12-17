@@ -102,42 +102,90 @@ async function nucleusPulse(): Promise<{ alive: number; gate: string }> {
   }
 }
 
+function halves(): { left: string; right: string; sayL: string; sayR: string } {
+  const h = (location.hash || "").replace(/^#/, "").toLowerCase();
+  if (h === "desks" || h === "desk") {
+    return {
+      left: "Left half · brain · left eye",
+      right: "Right half · brain · right eye",
+      sayL: "This desk is the left half.",
+      sayR: "The right eye is this half. The corpus is its right foot.",
+    };
+  }
+  return {
+    left: "Left half · left eye",
+    right: "Right half · right eye",
+    sayL: "Left half of this page.",
+    sayR: "Right half of this page. The corpus is the right foot.",
+  };
+}
+
+function oneFace(): boolean {
+  if (!/hud\.primals\.eco$/i.test(location.hostname) || !/\/senses\/?$/.test(location.pathname)) return false;
+  const hash = (location.hash || "").replace(/^#/, "").toLowerCase();
+  return hash === "" || hash === "senses" || ["vitruvian", "vitruvius", "eye", "live", "body", "full"].includes(hash);
+}
+
 export function mount(host: HTMLElement | null): void {
   if (!host) return;
+  if (oneFace()) {
+    if (host.id === "sn-footprint-live") host.remove();
+    return;
+  }
   host.dataset.petal = "footprint-live";
   host.dataset.law = "pi-ip-only";
   const org = body().organismIp?.() || "o.69.0.96.O";
+  const half = halves();
   host.innerHTML = `
     <div class="sn-box fp-live" style="border-color:#2dd4bf55">
       <h3><span>FOOTPRINT · LIVE</span><span class="sn-pill">π.house · GAIA@HOME</span>${wantMsu() ? '<span class="sn-pill">MSU ANCHOR</span>' : ""}${wantAlexandria() ? '<span class="sn-pill">ALEXANDRIA ABOVE</span>' : ""}</h3>
       <h3><span>FOOTPRINT · IDE</span><span class="sn-pill">GLOBE</span><span class="sn-pill">TS/rustscript</span><span class="sn-pill">eastGate</span>${wantMsu() ? '<span class="sn-pill">MSU ANCHOR</span>' : ""}${wantAlexandria() ? '<span class="sn-pill">ALEXANDRIA ABOVE</span>' : ""}</h3>
       <p class="sn-kv">${LAW} · ${STACK_LAW}${wantMsu() ? " · FOREHEAD pin 42.7010°N 84.4822°W · over MSU" : ""}${wantAlexandria() ? " · library.primals.eco ABOVE ancient Library · 31.2008°N 29.9100°E" : ""}</p>
-      <div class="fp-live-chrome" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
-        <a class="grx-vbtn" href="${nestHref()}" rel="noopener">BODY · nestgate.io</a>
-        <a class="grx-vbtn" href="/senses#earth">EARTH goggles</a>
-        <a class="grx-vbtn hot" href="https://footprint.primals.eco/?view=globe&suppressGuide=1" rel="noopener">FootPrint · GLOBE IDE</a>
-        <a class="grx-vbtn" href="/senses#university">FOREHEAD · university</a>
-        <a class="grx-vbtn" href="https://library.primals.eco/">library.primals.eco</a>
-        <a class="grx-vbtn" href="/senses#alexandria">Alexandria pin</a>
-        <a class="grx-vbtn" href="/senses#willis">Willis chorus</a>
-        <a class="grx-vbtn" href="/api/willis">/api/willis</a>
-        <a class="grx-vbtn" href="/api/gis/mesh">mesh weave</a>
-        <a class="grx-vbtn" href="/senses?unify=fp#earth">FootPrint unify</a>
-        <a class="grx-vbtn" href="https://footprint.primals.eco/footprint/" rel="noopener">embed · ${wantAlexandria() ? "ABOVE ancient" : wantMsu() ? "over MSU" : "globe"}</a>
-        <button type="button" class="grx-vbtn" id="fp-live-open">open globe here</button>
-        <span class="sn-pill" id="fp-live-health">pore …</span>
+      <div id="fp-halves" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:52vh">
+        <section id="gaia-left-eye-stage" aria-label="Left half" style="border:1px solid #f6bb4655;border-radius:12px;background:#070b10;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0">
+          <h3 style="margin:0;color:#f6bb46">${half.left}</h3>
+          <svg viewBox="0 0 320 140" role="img" aria-label="Left eye" style="width:100%;height:auto">
+            <ellipse cx="160" cy="70" rx="120" ry="46" fill="none" stroke="#f6bb46" stroke-width="2"/>
+            <circle cx="148" cy="70" r="22" fill="#f6bb46"/>
+            <circle cx="142" cy="64" r="6" fill="#10242a"/>
+          </svg>
+          <p class="sn-kv">${half.sayL}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <a class="grx-vbtn" href="/senses#earth">EARTH goggles</a>
+            <a class="grx-vbtn" href="/senses#university">FOREHEAD · university</a>
+            <a class="grx-vbtn" href="https://library.primals.eco/">library.primals.eco</a>
+            <a class="grx-vbtn" href="/senses#alexandria">Alexandria pin</a>
+            <a class="grx-vbtn hot" href="https://footprint.primals.eco/?view=globe&suppressGuide=1" rel="noopener">FootPrint · GLOBE IDE</a>
+            <a class="grx-vbtn" id="fp-live-open" href="/right-foot/">Left foot · map</a>
+            <a class="grx-vbtn" href="https://footprint.primals.eco/footprint/" rel="noopener">embed · ${wantAlexandria() ? "ABOVE ancient" : wantMsu() ? "over MSU" : "globe"}</a>
+          </div>
+        </section>
+        <section aria-label="Right half" style="border:1px solid #7dd3fc55;border-radius:12px;background:#070b10;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0">
+          <h3 style="margin:0;color:#7dd3fc">${half.right}</h3>
+          <svg viewBox="0 0 320 140" role="img" aria-label="Right eye" style="width:100%;height:auto">
+            <ellipse cx="160" cy="70" rx="120" ry="46" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+            <circle cx="172" cy="70" r="22" fill="#7dd3fc"/>
+            <circle cx="178" cy="64" r="6" fill="#10242a"/>
+          </svg>
+          <p class="sn-kv">${half.sayR}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <a class="grx-vbtn" href="${nestHref()}" rel="noopener">BODY · nestgate.io</a>
+            <a class="grx-vbtn" href="/api/willis">/api/willis</a>
+            <a class="grx-vbtn" href="/api/gis/mesh">mesh weave</a>
+            <a class="grx-vbtn" href="/senses?unify=fp#earth">FootPrint unify</a>
+            <span class="sn-pill" id="fp-live-health">pore …</span>
+          </div>
+          <section id="gaia-right-foot" aria-label="Right foot" style="flex:1;min-height:18vh;min-width:0"></section>
+        </section>
       </div>
-      <iframe class="fp-live-frame" title="FootPrint · GAIA@HOME"
-        style="width:100%;min-height:52vh;border:1px solid #2dd4bf33;border-radius:10px;background:#050302"></iframe>
       <p class="sn-kv" style="margin-top:6px">organism ${org} · water π IP · no raw octets in chrome</p>
     </div>`;
-    const open = host.querySelector("#fp-live-open");
-    const frame = host.querySelector("iframe.fp-live-frame");
-    if (open && frame) open.addEventListener("click", () => {
-      if (!frame.getAttribute("src")) {
-        frame.setAttribute("src", "https://footprint.primals.eco/footprint/?view=globe&embed=1&keepView=1");
-      }
-    });
+    if (host.querySelector("#gaia-right-foot") && !document.getElementById("gaia-corpus") &&
+        !document.querySelector('script[src*="corpus-reader.js"]')) {
+      const reader = document.createElement("script");
+      reader.src = "/static/js/redox/emitted/corpus-reader.js?v=76";
+      document.head.appendChild(reader);
+    }
 
   void (async () => {
     const pulse = await nucleusPulse();
@@ -150,6 +198,10 @@ export function mount(host: HTMLElement | null): void {
 }
 
 function boot(): void {
+  if (oneFace()) {
+    document.getElementById("sn-footprint-live")?.remove();
+    return;
+  }
   const host =
     document.getElementById("sn-footprint-live") ||
     document.getElementById("fp-live-host") ||

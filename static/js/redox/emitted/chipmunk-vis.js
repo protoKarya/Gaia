@@ -13,15 +13,10 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/chipmunk-vis.ts
-  var boot = () => {
-  };
   (function() {
     let _m = window._membrane || {};
     let el = _m.el || function(tag, a, p) {
@@ -351,6 +346,8 @@
       let cx = MG.cx, cy = MG.cy;
       let mEnergy = window._chipmunkCore && window._chipmunkCore.metabolism ? window._chipmunkCore.metabolism.energy : 0.4;
       if (Math.random() < dt * (1 + mEnergy * 4)) spawnBubble();
+      const t = now / 1e3;
+      const handAngles = [];
       if (!isOverlay) {
         PLANETS.forEach(function(p, i) {
           let planet = document.getElementById("mg-planet-" + i);
@@ -361,8 +358,6 @@
             planet.setAttribute("cy", (cy + orbitR * Math.sin(angle)).toFixed(1));
           }
         });
-        let t2 = now / 1e3;
-        let handAngles2 = [];
         let CLOCK_SPEEDS = [
           { name: "scan", speed: 1, offset: 0 },
           { name: "sort", speed: 0.618, offset: 2 * PI / 3 },
@@ -370,8 +365,8 @@
         ];
         let handLen2 = bodyRadius(PI3) * 0.95;
         CLOCK_SPEEDS.forEach(function(h) {
-          let angle = t2 * h.speed * 0.1 + h.offset;
-          handAngles2.push(angle);
+          let angle = t * h.speed * 0.1 + h.offset;
+          handAngles.push(angle);
           let hEl = document.getElementById("mg-hand-" + h.name);
           if (hEl) {
             hEl.setAttribute("x2", (cx + handLen2 * Math.sin(angle)).toFixed(1));
@@ -389,13 +384,13 @@
           }
         });
         let rl = document.getElementById("mg-rest-label");
-        if (rl && handAngles2.length === 3) {
+        if (rl && handAngles.length === 3) {
           let ba2 = 0, bd2 = 0;
           for (let pr2 = 0; pr2 < 12; pr2++) {
             let pa2 = pr2 * PI / 6;
             let mn2 = PI;
             for (let h2 = 0; h2 < 3; h2++) {
-              let df2 = Math.abs(((pa2 - handAngles2[h2]) % (2 * PI) + 3 * PI) % (2 * PI) - PI);
+              let df2 = Math.abs(((pa2 - handAngles[h2]) % (2 * PI) + 3 * PI) % (2 * PI) - PI);
               if (df2 < mn2) mn2 = df2;
             }
             if (mn2 > bd2) {
@@ -407,7 +402,7 @@
           rl.setAttribute("y", (cy - handLen2 * 0.5 * Math.cos(ba2)).toFixed(1));
           let metab = window._chipmunkCore && window._chipmunkCore.metabolism ? window._chipmunkCore.metabolism : null;
           let restBright = metab ? metab.state === "resting" ? 0.25 : metab.state === "asleep" ? 0.35 : 0.06 : 0.08;
-          rl.setAttribute("opacity", (restBright + 0.04 * Math.sin(t2 * (metab && metab.state === "asleep" ? 0.5 : 2))).toFixed(3));
+          rl.setAttribute("opacity", (restBright + 0.04 * Math.sin(t * (metab && metab.state === "asleep" ? 0.5 : 2))).toFixed(3));
           if (metab) {
             let MICON2 = { awake: "\u25CF", drowsy: "\u25D4", resting: "\u25D1", asleep: "\u25CB" };
             rl.textContent = (MICON2[metab.state] || "\u25CC") + " " + metab.state;
@@ -424,7 +419,7 @@
         }
       }
       let remove = [];
-      _mind("animateThoughts", now);
+      window._chipmunkMind?.animateThoughts?.(now);
       bubbles.forEach(function(b, i) {
         b.r += b.speed * dt;
         let progress = b.r / b.targetR;
@@ -681,7 +676,7 @@
     let MAX_THOUGHTS = Math.floor(PI * 3);
     let thoughtLog = [];
     setInterval(function() {
-      if (cache && cache.scanSort) _mind("spawnThought");
+      if (cache && cache.scanSort) window._chipmunkMind?.spawnThought?.();
     }, 4e3);
     setInterval(function() {
       if (thoughtLog.length === 0) return;
@@ -1023,17 +1018,13 @@
         return { svgEl, bubbleGroup, unfurlGroup };
       }
     };
-    boot = function() {
-      init();
-    };
   })();
   var api = {
     v: 2,
     rna: true,
-    boot: () => boot(),
+    // chipmunk-talk owns init(scope) and starts the animation after injection.
+    boot: () => window._chipmunkVis,
     stack: STACK_LAW
   };
   register("chipmunk-vis", api);
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => boot());
-  else boot();
 })();

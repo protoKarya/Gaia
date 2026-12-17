@@ -23,7 +23,7 @@
   var HEAD_TOTALITY = "hud|footprint|numinous";
   var MAP = {
     gut: "https://nestgate.io/?from=hud-trefoil",
-    brain: "https://hud.primals.eco/senses#watering",
+    brain: "https://hud.primals.eco/senses?sovereign=1#desks",
     body: "https://nestgate.io/atlas?from=hud-trefoil",
     nest: "https://nestgate.io/?from=hud-trefoil",
     play: "https://nestgate.io/play?from=hud-trefoil",
@@ -289,15 +289,43 @@
     const hud = location.hostname === "hud.primals.eco" && /^\/(senses?\/?)?$/.test(location.pathname);
     const body = location.hostname === "nestgate.io" && location.pathname === "/";
     const q = new URLSearchParams(location.search);
-    if (!hud && !body || window.top !== window || q.get("embed") === "1" || document.getElementById("right-foot-hud")) return;
-    const launch = document.createElement("a");
+    if (!hud && !body || window.top !== window || q.get("embed") === "1" || document.getElementById("gaia-eye-foot")) return;
+    const bar = document.createElement("nav");
+    bar.id = "gaia-eye-foot";
+    bar.setAttribute("aria-label", "Left eye and Right Foot");
+    bar.style.cssText = "position:fixed;z-index:2147483645;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center";
+    const pill = "display:inline-flex;align-items:center;justify-content:center;padding:0 16px;min-height:44px;border-radius:24px;border:1px solid #88ddbd;background:#0d302e;color:#d8fff0;font:600 14px system-ui;text-decoration:none;box-shadow:0 3px 18px #001b1b55";
+    const launch = document.createElement(hud ? "button" : "a");
     launch.id = "right-foot-hud";
-    launch.href = "https://hud.primals.eco/right-foot/";
     launch.dataset.chromePreserve = "1";
-    launch.textContent = hud ? "Right Foot \xB7 Read" : "Browse corpus";
-    launch.setAttribute("aria-haspopup", "dialog");
-    launch.style.cssText = "position:fixed;z-index:2147483645;right:14px;bottom:calc(104px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;padding:0 16px;min-height:44px;border-radius:24px;border:1px solid #88ddbd;background:#0d302e;color:#d8fff0;font:600 14px system-ui;text-decoration:none;box-shadow:0 3px 18px #001b1b55";
-    document.body.appendChild(launch);
+    launch.style.cssText = pill;
+    if (hud) {
+      const eye = document.createElement("a");
+      eye.id = "gaia-left-eye";
+      eye.href = "/senses#eye";
+      eye.textContent = "Left eye";
+      eye.style.cssText = pill;
+      if (location.pathname.startsWith("/senses")) eye.setAttribute("aria-current", "page");
+      const foot = document.createElement("a");
+      foot.href = "/right-foot/";
+      foot.textContent = "Left foot";
+      foot.style.cssText = pill;
+      if (location.pathname === "/right-foot" || location.pathname.startsWith("/right-foot/")) foot.setAttribute("aria-current", "page");
+      const corpus = document.createElement("a");
+      corpus.href = "https://nestgate.io/?read=1";
+      corpus.textContent = "Right foot";
+      corpus.style.cssText = pill;
+      launch.textContent = "Read";
+      launch.setAttribute("type", "button");
+      launch.setAttribute("aria-haspopup", "dialog");
+      bar.append(eye, foot, launch);
+    } else {
+      launch.textContent = "Right foot";
+      launch.href = "https://nestgate.io/?read=1";
+      launch.setAttribute("aria-haspopup", "dialog");
+      bar.append(launch);
+    }
+    document.body.appendChild(bar);
     let loading = false;
     function openReader() {
       const reader = document.getElementById("gaia-corpus");
@@ -308,9 +336,9 @@
       if (loading) return;
       loading = true;
       const script = document.createElement("script");
-      script.src = "/static/js/redox/emitted/corpus-reader.js?v=73";
+      script.src = "/static/js/redox/emitted/corpus-reader.js?v=76";
       const failed = () => {
-        launch.textContent = "Open corpus map";
+        launch.textContent = "Open the corpus";
         launch.removeEventListener("click", clicked);
         launch.removeAttribute("aria-haspopup");
       };

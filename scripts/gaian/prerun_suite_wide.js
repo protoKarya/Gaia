@@ -40,18 +40,22 @@ function edges(spec) {
   return { lo: spec.mu - 2 * spec.sd, hi: spec.mu + 2 * spec.sd, mu: spec.mu, sd: spec.sd, metric: spec.metric };
 }
 
+const audit = require("./suite_journal.cjs")(ROOT, __filename, N, BAND);
+const local = process.argv.includes("--local");
+
 function load(file) {
-  return require(path.join(STATIC, file));
+  return audit.load(file);
 }
 
-function trial(lab, i, params, result, seconds) {
+function trial(attempt, lab, i, params, result, seconds) {
+  params = { ...params, batch: audit.batch, attempt };
   return {
-    id: "suitewide-" + lab + "-" + String(i).padStart(4, "0"),
+    id: audit.batch + "-suitewide-" + lab + "-" + String(i).padStart(4, "0"),
     lab,
     kind: "suite-wide",
     source: "prerun-suite-wide",
     interaction: "prerun",
-    seed: String(params.seed == null ? i : params.seed),
+    seed: params.seed == null ? "" : String(params.seed),
     seconds: seconds || 0,
     params,
     result
@@ -102,7 +106,9 @@ function andersonWide(core, band) {
   const probes = [];
   for (let i = 0; i <= 40; i++) {
     const W = 0.5 + ((32 - 0.5) * i) / 40;
-    const m = core.measure({ dim: 3, L: 6, W: W, reals: 8, seed: 2026 });
+    const spec = { dim: 3, L: 6, W: W, reals: 8, seed: 2026 };
+    const { id, result: m, keep } = audit.attempt("anderson-lab", core, spec,
+      () => core.measure(spec), null, "probe", null);
     probes.push({ W: W, r: m.r });
   }
   const reached = probes.map(function (p) { return p.r; });
@@ -116,9 +122,11 @@ function andersonWide(core, band) {
     for (let s = 0; s < 25; s++) {
       const seed = 30000 + step * 80 + s * 13;
       const t0 = Date.now();
-      const m = core.measure({ dim: 3, L: 6, W: W, reals: 8, seed: seed });
-      if (!inside(m.r, band)) continue;
-      rows.push(trial("anderson-lab", rows.length, {
+      const spec = { dim: 3, L: 6, W: W, reals: 8, seed: seed };
+      const { id, result: m, keep } = audit.attempt("anderson-lab", core, spec,
+        () => core.measure(spec), band, "grid", null);
+      if (!keep) continue;
+      rows.push(trial(id, "anderson-lab", rows.length, {
         dim: 3, L: 6, W: +W.toFixed(4), reals: 8, seed: seed,
         source: "anderson-core", assortment: "wide-disorder-by-seed", band: "mean-pm-2sd"
       }, { mean_ratio: m.r, err: m.err, ms: m.ms }, (Date.now() - t0) / 1e3));
@@ -128,9 +136,11 @@ function andersonWide(core, band) {
   let guard = 0;
   while (rows.length < N && guard < 2500) {
     const W = probes[guard % probes.length].W;
-    const m = core.measure({ dim: 3, L: 6, W: W, reals: 8, seed: seed });
-    if (inside(m.r, band)) {
-      rows.push(trial("anderson-lab", rows.length, {
+    const spec = { dim: 3, L: 6, W: W, reals: 8, seed: seed };
+    const { id, result: m, keep } = audit.attempt("anderson-lab", core, spec,
+      () => core.measure(spec), band, "fill", null);
+    if (keep) {
+      rows.push(trial(id, "anderson-lab", rows.length, {
         dim: 3, L: 6, W: +W.toFixed(4), reals: 8, seed: seed,
         source: "anderson-core", assortment: "wide-disorder-by-seed", band: "mean-pm-2sd"
       }, { mean_ratio: m.r, err: m.err, ms: m.ms }, 0));
@@ -147,9 +157,11 @@ function gonzalesWide(core, band) {
   let seed = 20000;
   let guard = 0;
   while (rows.length < N && guard < 6000) {
-    const m = core.measure({ dim: 3, L: 6, W: 16, reals: 8, seed: seed });
-    if (inside(m.r, band)) {
-      rows.push(trial("gonzales", rows.length, {
+    const spec = { dim: 3, L: 6, W: 16, reals: 8, seed: seed };
+    const { id, result: m, keep } = audit.attempt("gonzales", core, spec,
+      () => core.measure(spec), band, "seed", null);
+    if (keep) {
+      rows.push(trial(id, "gonzales", rows.length, {
         dim: 3, L: 6, W: 16, reals: 8, seed: seed,
         source: "anderson-core", assortment: "seed-at-disorder-16", band: "mean-pm-2sd"
       }, { mean_ratio: m.r, err: m.err, ms: m.ms }, 0));
@@ -162,7 +174,7 @@ function gonzalesWide(core, band) {
 }
 
 function lteeWide(core, band) {
-  const buf = fs.readFileSync(path.join(STATIC, "ltee-data", "Concatenated.LTEE.data.all.csv"));
+  const buf = audit.read(path.join(STATIC, "ltee-data", "Concatenated.LTEE.data.all.csv"));
   const chk = core.selfCheck(buf);
   const passed = chk.results.filter(function (row) { return row.pass; }).length;
   const checks = passed + "/" + chk.results.length;
@@ -170,12 +182,12 @@ function lteeWide(core, band) {
   const rows = [];
   let round = 0;
   while (rows.length < N && round < 8) {
-    const draws = core.resample(parsed, "all", 2000, 4242 + round);
-    draws.forEach(function (draw) {
-      if (rows.length >= N) return;
-      const fitness = core.MODELS.power.f(50000, [draw.pa, draw.pb]);
-      if (!inside(fitness, band)) return;
-      rows.push(trial("ltee", rows.length, {
+    const draws = audit.draws(core, parsed, 2000, 4242 + round);
+    draws.forEach(function (item) {
+      const { draw } = item;
+      const { id, fitness, keep } = audit.score(core, item, band, rows.length >= N, item.ordinal);
+      if (!keep) return;
+      rows.push(trial(id, "ltee", rows.length, {
         file: "Concatenated.LTEE.data.all.csv", md5: core.DATA_MD5, seed: 4242 + round,
         source: "ltee-core", assortment: "population-bootstrap", band: "mean-pm-2sd"
       }, {
@@ -198,9 +210,12 @@ function molsearchWide(core, band) {
   let seed = 40000;
   let guard = 0;
   while (rows.length < N && guard < 8000) {
-    const run = core.optimize(core.lead(), { iterations: 100, maxDepth: 4, target: 0.5, seed: seed });
-    if (run.best_reward != null && inside(run.best_reward, band)) {
-      rows.push(trial("gps-molsearch", rows.length, {
+    const lead = core.lead();
+    const spec = { iterations: 100, maxDepth: 4, target: 0.5, seed };
+    const { id, result: run, keep } = audit.attempt("gps-molsearch", core,
+      { ...spec, lead, version: check.version }, () => core.optimize(lead, spec), band, "seed", null);
+    if (keep) {
+      rows.push(trial(id, "gps-molsearch", rows.length, {
         source: "molsearch-core", version: check.version, iterations: 100, seed: seed,
         assortment: "mcts-seed", band: "mean-pm-2sd"
       }, {
@@ -221,7 +236,8 @@ function molsearchWide(core, band) {
 
 function flatRows(lab, params, result) {
   const rows = [];
-  for (let i = 0; i < N; i++) rows.push(trial(lab, i, Object.assign({ trial: i, of: N, assortment: "fixed-point", band: "mean-pm-2sd" }, params), result, 0));
+  const attempt = audit.fixed(lab, params, result);
+  for (let i = 0; i < N; i++) rows.push(trial(attempt, lab, i, Object.assign({ trial: i, of: N, assortment: "fixed-point", band: "mean-pm-2sd" }, params), result, 0));
   return rows;
 }
 
@@ -269,15 +285,15 @@ async function main() {
   console.log("molsearch seeds inside the band");
   all.push.apply(all, molsearchWide(load("molsearch-core.js"), edges(BAND["gps-molsearch"])));
 
-  const gps = load("gps-core.js").selfCheck();
+  const gps = audit.battery(load("gps-core.js"));
   const gpsBase = { checks: gps.passed + "/" + gps.total, ok: gps.ok, r2: gps.r2 };
   all.push.apply(all, flatRows("gps-zenodo", { source: "gps-core", version: gps.version }, Object.assign({ ks_top: gps.ks_top, ks_bottom: gps.ks_bottom }, gpsBase)));
   all.push.apply(all, flatRows("gps-rcl", { source: "gps-core", version: gps.version }, Object.assign({ snr_consistent: gps.snr_consistent, snr_variable: gps.snr_variable }, gpsBase)));
   all.push.apply(all, flatRows("gps4drug", { source: "gps-core", version: gps.version }, Object.assign({ log2fc: gps.log2fc }, gpsBase)));
-  all.push.apply(all, flatRows("lithium-bioinformatics", { source: "fastq-core" }, { files: 20, ok: true }));
-  const suite = await (await fetch("https://hud.primals.eco/api/lithium", { headers: { "User-Agent": "Mozilla/5.0" } })).json();
-  const thesis = await (await fetch("https://hud.primals.eco/api/lithium/thesis", { headers: { "User-Agent": "Mozilla/5.0" } })).json();
-  const pages = await (await fetch("https://hud.primals.eco/api/lithium/pages", { headers: { "User-Agent": "Mozilla/5.0" } })).json();
+  all.push.apply(all, flatRows("lithium-bioinformatics", { source: "declared-constant" }, { files: 20, ok: true }));
+  const suite = await audit.catalog("https://hud.primals.eco/api/lithium");
+  const thesis = await audit.catalog("https://hud.primals.eco/api/lithium/thesis");
+  const pages = await audit.catalog("https://hud.primals.eco/api/lithium/pages");
   const pkgs = suite.packages || [];
   all.push.apply(all, flatRows("lithium-suite", { source: "/api/lithium" }, { packages: pkgs.length, ok: pkgs.length > 0 }));
   const present = (thesis.chapters || []).filter(function (c) { return c && c.present; }).length;
@@ -309,6 +325,8 @@ async function main() {
     console.log(lab, vals.length, "empty-bins", occ.empty, "span", Math.min.apply(null, vals).toFixed(4), Math.max.apply(null, vals).toFixed(4));
   });
 
+  audit.finish(all);
+  if (local) return;
   fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
   fs.mkdirSync(path.dirname(OUT_JSONL), { recursive: true });
   fs.writeFileSync(OUT_JSON, JSON.stringify({
@@ -322,6 +340,7 @@ async function main() {
 }
 
 main().catch(function (err) {
+  audit.fail(err);
   console.error(err && err.stack ? err.stack : err);
   process.exit(1);
 });

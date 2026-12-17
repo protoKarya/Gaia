@@ -26,15 +26,41 @@
     const V = () => window.GaiaViz;
     const EXPERIMENTS = [
       {
+        id: "gps",
+        lab: "gps-zenodo",
+        title: "Bin Chen GPS",
+        tease: "RGES \xB7 RCL \xB7 structure to expression",
+        kind: "solver",
+        href: "/gps",
+        metric: "ks_top",
+        lo: -1,
+        hi: 1,
+        loLabel: "bottom",
+        hiLabel: "top"
+      },
+      {
+        id: "molsearch",
+        lab: "gps-molsearch",
+        title: "MolSearch",
+        tease: "MCTS on the LEAD descriptors",
+        kind: "solver",
+        href: "/gps#molsearch",
+        metric: "score",
+        lo: 0.4,
+        hi: 1,
+        loLabel: "start",
+        hiLabel: "best"
+      },
+      {
         id: "gray-scott",
         lab: "tideglass-gray-scott",
         title: "Gray\u2013Scott",
-        tease: "reaction\u2013diffusion \xB7 skin morphogen",
-        kind: "render",
+        tease: "reaction\u2013diffusion \xB7 48\xB2 \xB7 80 steps",
+        kind: "solver",
         src: "https://nestgate.io/play?room=gray-scott&embed=1&from=tideglass",
-        metric: "score",
+        metric: "mean_v",
         lo: 0,
-        hi: 1
+        hi: 0.3
       },
       {
         id: "menagerie",
@@ -51,12 +77,12 @@
         id: "cellular-automata",
         lab: "tideglass-cellular-automata",
         title: "cellular automata",
-        tease: "cell lattice \xB7 tissue",
-        kind: "render",
+        tease: "Conway blinker \xB7 period 2",
+        kind: "solver",
         src: "https://nestgate.io/play?room=cellular-automata&embed=1&from=tideglass",
-        metric: "score",
+        metric: "period",
         lo: 0,
-        hi: 1
+        hi: 4
       },
       {
         id: "murmuration",
@@ -73,10 +99,10 @@
         id: "wireworld",
         lab: "tideglass-wireworld",
         title: "Wireworld",
-        tease: "signal on tissue grid",
-        kind: "render",
+        tease: "one electron along a conductor",
+        kind: "solver",
         src: "https://nestgate.io/play?room=wireworld&embed=1&from=tideglass",
-        metric: "score",
+        metric: "moved",
         lo: 0,
         hi: 1
       },
@@ -84,14 +110,14 @@
         id: "gonzales",
         lab: "gonzales",
         title: "Gonzales",
-        tease: "dose \xD7 assay pharmacology",
+        tease: "Anderson lattice on the Gonzales page",
         kind: "viz",
         href: "https://primals.eco/gonzales",
-        metric: "response",
-        lo: 0,
-        hi: 1,
-        loLabel: "quiet",
-        hiLabel: "hot"
+        metric: "mean_ratio",
+        lo: 0.3863,
+        hi: 0.5307,
+        loLabel: "localized",
+        hiLabel: "spread"
       },
       {
         id: "anderson",
@@ -112,7 +138,7 @@
         title: "LTEE",
         tease: "fitness climbs",
         kind: "viz",
-        href: "/lenski",
+        href: "/ltee",
         metric: "fitness",
         lo: 1,
         hi: 2.5,
@@ -206,14 +232,157 @@
         state.runs = [];
       }
     }
-    function rollResult(exp) {
-      if (exp.lab === "anderson-lab") {
-        const mean = +(0.38 + Math.random() * 0.16).toFixed(4);
-        return { mean_ratio: mean, regime: mean > 0.45 ? "spread" : "localized" };
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const prior = document.querySelector('script[src="' + src + '"]');
+        if (prior) {
+          resolve();
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error("could not load " + src));
+        document.head.appendChild(s);
+      });
+    }
+    function grayScott() {
+      var n = 48, steps = 80, F = 0.04, k = 0.06, du = 0.16, dv = 0.08;
+      var u = new Float64Array(n * n), v = new Float64Array(n * n);
+      var nu = new Float64Array(n * n), nv = new Float64Array(n * n);
+      var i, y, x, p, s, uvv, sum, swap;
+      for (i = 0; i < u.length; i++) u[i] = 1;
+      for (y = 20; y < 28; y++) for (x = 20; x < 28; x++) {
+        p = y * n + x;
+        u[p] = 0.5;
+        v[p] = 0.25;
       }
-      if (exp.lab === "ltee") return { fitness: +(1 + Math.random() * 1.5).toFixed(4) };
-      if (exp.lab === "gonzales") return { response: +Math.random().toFixed(4) };
-      return { score: +Math.random().toFixed(4), ok: true };
+      function lap(arr, idx) {
+        var yy = idx / n | 0, xx = idx % n;
+        function at(dy, dx) {
+          return arr[(yy + dy + n) % n * n + (xx + dx + n) % n];
+        }
+        return at(-1, 0) + at(1, 0) + at(0, -1) + at(0, 1) - 4 * arr[idx];
+      }
+      for (s = 0; s < steps; s++) {
+        for (i = 0; i < u.length; i++) {
+          uvv = u[i] * v[i] * v[i];
+          nu[i] = u[i] + du * lap(u, i) - uvv + F * (1 - u[i]);
+          nv[i] = v[i] + dv * lap(v, i) + uvv - (F + k) * v[i];
+        }
+        swap = u;
+        u = nu;
+        nu = swap;
+        swap = v;
+        v = nv;
+        nv = swap;
+      }
+      sum = 0;
+      for (i = 0; i < v.length; i++) sum += v[i];
+      return { mean_v: sum / v.length, steps, n, ok: sum > 0 };
+    }
+    function wireworld() {
+      var cells = [2, 1, 3, 3, 3, 3, 3, 3];
+      var start = 1, steps = 4, s, i, j, heads, next;
+      for (s = 0; s < steps; s++) {
+        next = cells.slice();
+        for (i = 0; i < cells.length; i++) {
+          if (cells[i] === 1) next[i] = 2;
+          else if (cells[i] === 2) next[i] = 3;
+          else if (cells[i] === 3) {
+            heads = 0;
+            for (j = i - 1; j <= i + 1; j += 2) {
+              if (j >= 0 && j < cells.length && cells[j] === 1) heads++;
+            }
+            if (heads === 1 || heads === 2) next[i] = 1;
+          }
+        }
+        cells = next;
+      }
+      var head = cells.indexOf(1);
+      return { moved: head > start ? 1 : 0, head, steps, ok: head > start };
+    }
+    function blinker() {
+      var w = 5;
+      var a = [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0];
+      function step(g) {
+        var n = g.slice(), y, x, c2, dy, dx, yy, xx, alive;
+        for (y = 0; y < w; y++) for (x = 0; x < w; x++) {
+          c2 = 0;
+          for (dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            yy = y + dy;
+            xx = x + dx;
+            if (yy < 0 || xx < 0 || yy >= w || xx >= w) continue;
+            c2 += g[yy * w + xx];
+          }
+          alive = g[y * w + x];
+          n[y * w + x] = alive && (c2 === 2 || c2 === 3) || !alive && c2 === 3 ? 1 : 0;
+        }
+        return n;
+      }
+      var b = step(a), c = step(b), i, same = true, flipped = false;
+      for (i = 0; i < a.length; i++) {
+        if (a[i] !== c[i]) same = false;
+        if (a[i] !== b[i]) flipped = true;
+      }
+      return { period: same && flipped ? 2 : 0, ok: same && flipped };
+    }
+    async function execute(exp) {
+      if (exp.id === "gps") {
+        await loadScript("/static/gps-core.js");
+        const g = window.GpsCore.selfCheck();
+        return {
+          ks_top: g.ks_top,
+          ks_bottom: g.ks_bottom,
+          snr_consistent: g.snr_consistent,
+          snr_variable: g.snr_variable,
+          r2: g.r2,
+          log2fc: g.log2fc,
+          checks: g.passed + "/" + g.total,
+          ok: g.ok,
+          lines: g.results.map((r) => (r.pass ? "pass" : "FAIL") + " \xB7 " + r.what + " \xB7 " + r.detail)
+        };
+      }
+      if (exp.id === "anderson" || exp.id === "gonzales") {
+        await loadScript("/static/anderson-core.js");
+        const m = window.AndersonCore.measure({ dim: 3, L: 6, W: 16, reals: 8, seed: 2026 });
+        return { mean_ratio: m.r, err: m.err, W: m.W, L: m.L, reals: m.reals, seed: m.seed, ms: m.ms };
+      }
+      if (exp.id === "ltee") {
+        await loadScript("/static/ltee-core.js");
+        const res = await fetch("/static/ltee-data/Concatenated.LTEE.data.all.csv");
+        if (!res.ok) throw new Error("LTEE file HTTP " + res.status);
+        const buf = new Uint8Array(await res.arrayBuffer());
+        const chk = window.LteeCore.selfCheck(buf);
+        const passed = chk.results.filter((r) => r.pass).length;
+        const text = new TextDecoder().decode(buf);
+        const fit = window.LteeCore.compare(window.LteeCore.popPoints(window.LteeCore.parse(text), "all"));
+        const fitness = window.LteeCore.MODELS.power.f(5e4, [fit.power.a, fit.power.b]);
+        return {
+          fitness,
+          dBIC: fit.dBIC,
+          better: fit.better,
+          checks: passed + "/" + chk.results.length,
+          ok: passed === chk.results.length
+        };
+      }
+      if (exp.id === "molsearch") {
+        await loadScript("/static/molsearch-core.js");
+        const ms = window.MolSearchCore.selfCheck();
+        return {
+          score: ms.best_reward,
+          initial_score: ms.initial_score,
+          mw: ms.mw,
+          logP: ms.logP,
+          checks: ms.passed + "/" + ms.total,
+          ok: ms.ok
+        };
+      }
+      if (exp.id === "gray-scott") return grayScott();
+      if (exp.id === "wireworld") return wireworld();
+      if (exp.id === "cellular-automata") return blinker();
+      return { viewed: exp.id, kind: exp.kind };
     }
     async function postRun(exp, kind, result) {
       const seed = Math.random() * 1e9 | 0;
@@ -224,7 +393,7 @@
         interaction: "human",
         seed: String(seed),
         params_json: JSON.stringify({ experiment: exp.id, seed, render: exp.kind }),
-        result_json: JSON.stringify(result || rollResult(exp))
+        result_json: JSON.stringify(result || { viewed: exp.id })
       };
       const r = await fetch("/api/experiments/runs", {
         method: "POST",
@@ -245,7 +414,7 @@
       const viz = V();
       const vals = state.runs.map((r) => metricOf(r, exp)).filter((v) => v != null && !isNaN(v));
       if (!viz || !vals.length) {
-        box.innerHTML = '<p class="muted">No signal runs yet \u2014 hit <b>Run live</b> to stamp, or dwell the render above.</p>';
+        box.innerHTML = '<p class="muted">No solver runs yet. Run live executes this instrument.</p>';
         return;
       }
       const s = new viz.Series(exp.metric || "score", vals);
@@ -302,7 +471,7 @@
       paint();
       setStatus("live \xB7 " + exp.title + " \xB7 " + state.runs.length + " signal runs", true);
       try {
-        await postRun(exp, "render-view", { score: 1, viewed: exp.id, kind: exp.kind });
+        if (exp.kind !== "solver") await postRun(exp, "render-view", { viewed: exp.id, kind: exp.kind });
       } catch (_) {
       }
     }
@@ -312,8 +481,11 @@
       state.busy = true;
       setStatus((kind === "dwell" ? "stamping dwell \xB7 " : "running \xB7 ") + exp.title + "\u2026", null);
       try {
-        const j = await postRun(exp, kind, rollResult(exp));
-        setStatus("heard \xB7 " + (j.id || "?") + " \xB7 gate=" + (j.gate || "?"), true);
+        const result = kind === "dwell" ? { viewed: exp.id, kind: "dwell" } : await execute(exp);
+        const j = await postRun(exp, kind, result);
+        const headline = result.checks ? result.checks + " checks" : result.mean_ratio != null ? "ratio " + Number(result.mean_ratio).toFixed(4) : result.fitness != null ? "fitness " + Number(result.fitness).toFixed(4) : result.score != null ? "reward " + Number(result.score).toFixed(4) : result.mean_v != null ? "V " + Number(result.mean_v).toFixed(4) : result.period != null ? "period " + result.period : result.moved != null ? "moved " + result.moved : "heard";
+        const detail = result.lines ? "\n" + result.lines.join("\n") : "";
+        setStatus("heard \xB7 " + headline + " \xB7 " + (j.id || "?") + detail, result.ok === false ? false : true);
         await loadRuns(exp.lab);
         paintRuns();
         paintViz(exp);
@@ -351,7 +523,7 @@
 
 .tg-viz-hero h3{margin:0 0 6px;color:#f5f0e8}
 
-.tg-live-status{margin:0 0 10px;color:#9a958d;font-size:.85rem}
+.tg-live-status{margin:0 0 10px;color:#9a958d;font-size:.85rem;white-space:pre-wrap}
 
 .tg-live-status.ok{color:#86efac}
 

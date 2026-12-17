@@ -45,18 +45,22 @@ function linspace(lo, hi, n) {
   return out;
 }
 
+const audit = require("./suite_journal.cjs")(ROOT, __filename, N, null);
+const local = process.argv.includes("--local");
+
 function load(file) {
-  return require(path.join(STATIC, file));
+  return audit.load(file);
 }
 
-function trial(lab, i, params, result, seconds) {
+function trial(attempt, lab, i, params, result, seconds) {
+  params = { ...params, batch: audit.batch, attempt };
   return {
-    id: "suite100-" + lab + "-" + String(i).padStart(3, "0"),
+    id: audit.batch + "-suite100-" + lab + "-" + String(i).padStart(3, "0"),
     lab,
     kind: "suite-100",
     source: "prerun-suite-100",
     interaction: "prerun",
-    seed: String(params.seed == null ? i : params.seed),
+    seed: params.seed == null ? "" : String(params.seed),
     seconds: seconds || 0,
     params,
     result
@@ -65,8 +69,9 @@ function trial(lab, i, params, result, seconds) {
 
 function repeat(lab, params, result, seconds) {
   const rows = [];
+  const attempt = audit.fixed(lab, params, result);
   for (let i = 0; i < N; i++) {
-    rows.push(trial(lab, i, Object.assign({ trial: i, of: N }, params), result, seconds));
+    rows.push(trial(attempt, lab, i, Object.assign({ trial: i, of: N }, params), result, seconds));
   }
   return rows;
 }
@@ -78,8 +83,10 @@ function andersonSweep(core) {
   });
   return shuffle(pairs, 2026).map(function (pair, i) {
     const t0 = Date.now();
-    const m = core.measure({ dim: 3, L: 6, W: pair.W, reals: 8, seed: pair.seed });
-    return trial(
+    const spec = { dim: 3, L: 6, W: pair.W, reals: 8, seed: pair.seed };
+    const { id, result: m, keep } = audit.attempt("anderson-lab", core, spec,
+      () => core.measure(spec), null, "sweep", 2026);
+    return trial(id,
       "anderson-lab",
       i,
       { dim: 3, L: 6, W: pair.W, reals: 8, seed: pair.seed, source: "anderson-core", assortment: "disorder-by-seed" },
@@ -96,8 +103,10 @@ function gonzalesDeep(core) {
   );
   return seeds.map(function (seed, i) {
     const t0 = Date.now();
-    const m = core.measure({ dim: 3, L: 6, W: 16, reals: 8, seed: seed });
-    return trial(
+    const spec = { dim: 3, L: 6, W: 16, reals: 8, seed: seed };
+    const { id, result: m, keep } = audit.attempt("gonzales", core, spec,
+      () => core.measure(spec), null, "seed", 2027);
+    return trial(id,
       "gonzales",
       i,
       { dim: 3, L: 6, W: 16, reals: 8, seed: seed, source: "anderson-core", assortment: "seed-at-disorder-16" },
@@ -108,19 +117,21 @@ function gonzalesDeep(core) {
 }
 
 function lteeDraws(core) {
-  const buf = fs.readFileSync(path.join(STATIC, "ltee-data", "Concatenated.LTEE.data.all.csv"));
+  const buf = audit.read(path.join(STATIC, "ltee-data", "Concatenated.LTEE.data.all.csv"));
   const chk = core.selfCheck(buf);
   const passed = chk.results.filter(function (row) { return row.pass; }).length;
   const checks = passed + "/" + chk.results.length;
   const rows = core.parse(buf.toString("utf8"));
-  const draws = core.resample(rows, "all", N, 2026);
-  return shuffle(draws, 2028).map(function (draw, i) {
-    return trial(
+  const draws = audit.draws(core, rows, N, 2026);
+  return shuffle(draws, 2028).map(function (item, i) {
+    const { draw } = item;
+    const { id, fitness } = audit.score(core, item, null, false, i);
+    return trial(id,
       "ltee",
       i,
       { file: "Concatenated.LTEE.data.all.csv", md5: core.DATA_MD5, seed: 2026, draw: i, source: "ltee-core", assortment: "population-bootstrap" },
       {
-        fitness: core.MODELS.power.f(50000, [draw.pa, draw.pb]),
+        fitness,
         dBIC: draw.dBIC,
         better: draw.dBIC > 0 ? "power" : "hyperbolic",
         checks: checks,
@@ -132,7 +143,7 @@ function lteeDraws(core) {
 }
 
 function gpsLabs(core) {
-  const g = core.selfCheck();
+  const g = audit.battery(core);
   const base = { checks: g.passed + "/" + g.total, ok: g.ok, r2: g.r2 };
   const zenodo = Object.assign({ ks_top: g.ks_top, ks_bottom: g.ks_bottom }, base);
   const rcl = Object.assign({ snr_consistent: g.snr_consistent, snr_variable: g.snr_variable }, base);
@@ -152,8 +163,11 @@ function molsearchSeeds(core) {
   const check = core.selfCheck();
   return seeds.map(function (seed, i) {
     const t0 = Date.now();
-    const run = core.optimize(core.lead(), { iterations: 100, maxDepth: 4, target: 0.5, seed: seed });
-    return trial(
+    const lead = core.lead();
+    const spec = { iterations: 100, maxDepth: 4, target: 0.5, seed };
+    const { id, result: run, keep } = audit.attempt("gps-molsearch", core,
+      { ...spec, lead, version: check.version }, () => core.optimize(lead, spec), null, "seed", 2029);
+    return trial(id,
       "gps-molsearch",
       i,
       { source: "molsearch-core", version: check.version, iterations: 100, seed: seed, assortment: "mcts-seed" },
@@ -171,13 +185,13 @@ function molsearchSeeds(core) {
 }
 
 async function fastqOnce(core) {
-  const pack = JSON.parse(fs.readFileSync(path.join(STATIC, "fastq", "pack.json"), "utf8"));
-  const ncbi = JSON.parse(fs.readFileSync(path.join(STATIC, "fastq", "ncbi-head.json"), "utf8"));
+  const pack = JSON.parse(audit.read(path.join(STATIC, "fastq", "pack.json"), "utf8"));
+  const ncbi = JSON.parse(audit.read(path.join(STATIC, "fastq", "ncbi-head.json"), "utf8"));
   const fqCheck = core.selfCheck();
   const rows = [];
   const seqs = {};
   for (const item of pack.files) {
-    const bytes = fs.readFileSync(path.join(STATIC, "fastq", item.name));
+    const bytes = audit.read(path.join(STATIC, "fastq", item.name));
     let text;
     if (/\.gz$/i.test(item.name)) {
       const inflated = await core.inflate(bytes);
@@ -249,14 +263,6 @@ async function fastqOnce(core) {
   return result;
 }
 
-async function lithiumOnce(url) {
-  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
-  if (!res.ok) throw new Error(url + " HTTP " + res.status);
-  const live = await res.json();
-  if (!live || live.ok === false) throw new Error(url + " catalog missing");
-  return live;
-}
-
 async function postOne(row) {
   const body = {
     id: row.id,
@@ -314,12 +320,12 @@ async function main() {
   console.log("molsearch seeds");
   all.push.apply(all, molsearchSeeds(load("molsearch-core.js")));
   console.log("fastq pack");
-  const fq = await fastqOnce(load("fastq-core.js"));
+  const fq = await audit.pack(load("fastq-core.js"), fastqOnce);
   all.push.apply(all, repeat("lithium-bioinformatics", { source: "fastq-core", assortment: "fixed-pack", files: fq.pack }, fq, 0));
   console.log("lithium catalogs");
-  const suite = await lithiumOnce("https://hud.primals.eco/api/lithium");
-  const thesis = await lithiumOnce("https://hud.primals.eco/api/lithium/thesis");
-  const pages = await lithiumOnce("https://hud.primals.eco/api/lithium/pages");
+  const suite = await audit.catalog("https://hud.primals.eco/api/lithium");
+  const thesis = await audit.catalog("https://hud.primals.eco/api/lithium/thesis");
+  const pages = await audit.catalog("https://hud.primals.eco/api/lithium/pages");
   const pkgs = suite.packages || [];
   all.push.apply(all, repeat("lithium-suite", { source: "/api/lithium", assortment: "fixed-catalog" }, {
     packages: pkgs.length,
@@ -341,7 +347,7 @@ async function main() {
     methodology: methodN,
     ok: scienceN + methodN > 0
   }, 0));
-  const gps = load("gps-core.js").selfCheck();
+  const gps = audit.battery(load("gps-core.js"));
   ["tideglass", "tideglass-human", "tideglass-dog", "tideglass-cat"].forEach(function (lab) {
     const kingdom = lab === "tideglass" ? "one-health" : lab.replace("tideglass-", "");
     all.push.apply(all, repeat(lab, { kingdom: kingdom, source: "gps-core", version: gps.version, assortment: "fixture-battery" }, {
@@ -352,6 +358,8 @@ async function main() {
     }, 0));
   });
 
+  audit.finish(all);
+  if (local) return;
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, all.map(function (row) { return JSON.stringify(row); }).join("\n") + "\n");
   const byLab = {};
@@ -386,6 +394,7 @@ async function main() {
 }
 
 main().catch(function (err) {
+  audit.fail(err);
   console.error(err && err.stack ? err.stack : err);
   process.exit(1);
 });

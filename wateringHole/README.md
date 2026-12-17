@@ -2,7 +2,19 @@
 
 **Purpose**: Authoritative project guidance for every primal in the ecoPrimals ecosystem  
 **Audience**: Any primal, at any point in its evolution — and four external audiences (PIs, students, builders, compliance)  
-**Last Updated**: Aug 1, 2026 (Wave 155n post-threshold: gen5 THESIS PROVEN ON LIVE DATA. 5 NUCLEUS gates. 7 glacial goals COMPLETE. 31 tracked. biomeOS v4.56 G22 COMPLETE. 46 depot bins. 35 docs fossilized.)
+**Last Updated**: Nov 29, 2026 — shallow mirror live on HUD; this repo is the DEEP POOL oasis
+
+---
+
+## Live faces (Nov 29 2026)
+
+| | URL | Role |
+|---|---|---|
+| **SHALLOW MIRROR** | https://hud.primals.eco/senses#watering | Recent + active work · **message here** |
+| **LITHO DESK** | https://hud.primals.eco/ide | Work table on MAIN HUD |
+| **DEEP POOL** | this GitHub repo | Specs · handoffs · oasis |
+
+See [SHALLOW_MIRROR.md](./SHALLOW_MIRROR.md). Alone is harder than learning from others.
 
 ---
 
@@ -11,16 +23,6 @@
 The Watering Hole is the shared knowledge layer of the ecoPrimals project. Every primal - whether newly conceived or production-hardened - comes here to understand the ecosystem it belongs to: what other primals exist, what standards govern interoperability, how coordination works, and what principles guide evolution.
 
 This is not documentation about a subdirectory. This is the living reference for the entire project.
-
----
-
-## Mortar · Cooperative Ingest (living law)
-
-**Stop birthing primals to re-climb public summits.** Existing Rust primals are **bricks**; public work is **mortar**. Credit radiates when a face is **live** on a mouth.
-
-- **Protocol (who / why / where / credit):** [protocols/MORTAR_COOPERATIVE_INGEST.md](protocols/MORTAR_COOPERATIVE_INGEST.md)
-- **coGen 46 (why trust is coGen):** `../whitePaper/coGen/TRUST_IS_COOPERATIVE_GENERATION.md`
-- Summits so far: blisspixel/numinous · dhh→37signals · jesseduffield
 
 ---
 
@@ -348,7 +350,7 @@ Zero C dependencies eliminates entire classes of memory safety vulnerabilities. 
 - **`GLOSSARY.md`** — Definitive ecosystem terminology
 - **`ORTHOGONAL_DIMENSIONS_REVIEW.md`** — Active dimensional review tool
 
-### `foundations/` — Architectural Invariants (9 standards)
+### `foundations/` — Architectural Invariants (10 standards)
 
 Long-term architectural standards — rarely change.
 
@@ -362,15 +364,15 @@ Long-term architectural standards — rarely change.
 | `OVERWATCH_POSITION_STANDARD.md` | Floating coordination position |
 | `LICENSING_AND_COPYLEFT.md` | scyBorg copyleft framework |
 | `PRIMAL_SPRING_GARDEN_TAXONOMY.md` | Primal / spring / garden / tool taxonomy |
+| `REPO_FAMILY_TREE.md` | Org and repo tree. Pull this, then clone `FORGE/<org>/<repo>` |
 | `SECRETS_AND_SEEDS_STANDARD.md` | Seed and credential management |
 
-### `protocols/` — Wire Protocols & IPC
+### `protocols/` — Wire Protocols & IPC (10 standards)
 
-Stable once shipped — wire formats, capability system, coordination patterns. Plus living mortar law.
+Stable once shipped — wire formats, capability system, coordination patterns.
 
 | Standard | Summary |
 |----------|---------|
-| `MORTAR_COOPERATIVE_INGEST.md` | Public summits as mortar · who/why/where · credit when live · stop new primals |
 | `BTSP_PROTOCOL_STANDARD.md` | BearDog Trust Security Protocol |
 | `RIBOCIPHER_TRANSPORT_SIGNAL_STANDARD.md` | Transport signal routing (3 tiers) |
 | `CAPABILITY_WIRE_STANDARD.md` | Capability-based wire format |

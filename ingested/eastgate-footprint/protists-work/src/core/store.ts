@@ -217,14 +217,11 @@ export class EntityStore {
   }
 
   withComponent(key: ComponentKey): Iter<EntityId> {
-    const entries = this.entities.entries();
-    return Iter.from(function* () {
-      for (const [id, entity] of entries) {
-        if (entity.components[key] != null) {
-          yield id;
-        }
-      }
-    });
+    const ids: EntityId[] = [];
+    for (const [id, entity] of this.entities.entries()) {
+      if (entity.components[key] != null) ids.push(id);
+    }
+    return Iter.fromArray(ids);
   }
 
   all(): Iter<Entity> {

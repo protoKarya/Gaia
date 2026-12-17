@@ -42,4 +42,8 @@ That repository contains `wateringHole/` content from the earliest waves.
 
 ---
 
-*Last updated*: Sep 28, 2026 — Wave 159 rewake. 26 handoffs fossilized from standby-to-rewake transition. Windows 16/16 primals compile.
+*Last updated*: Dec 15, 2026 — pre-modern handoff crush.
+
+## epoch_pre_modern_through_2026-12-12
+
+404 handoffs from the desk, through the night of 2026-12-12, crushed into `epoch_pre_modern_through_2026-12-12/handoffs/`. Catalog: `INDEX.md`. The living desk is `handoffs/MODERN_PHASE.md`: work from 2026-12-13 (Waves I through S) plus the notes the organism still names.

@@ -109,22 +109,73 @@ function syncVisibility(): void {
   }
 }
 
+function openBookmark(dest: string): void {
+  const seat = window as unknown as { GaiaRingVisit?: { open?: (key: string) => void } };
+  if (seat.GaiaRingVisit?.open) {
+    seat.GaiaRingVisit.open(dest);
+    return;
+  }
+  ensure(protein("hud-vitruvian-live"));
+  document.querySelector('script[src*="hud-vitruvian-live.js"]')?.addEventListener(
+    "load",
+    () => seat.GaiaRingVisit?.open?.(dest),
+    { once: true },
+  );
+}
+
+function pinHash(hash: string): void {
+  const u = new URL(location.href);
+  u.hash = hash.replace(/^#/, "");
+  try {
+    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  } catch {
+    /* ignore */
+  }
+}
+
+function keepReading(): void {
+  const q = new URLSearchParams(location.search);
+  if (q.get("read") !== "1") return;
+  const eye = q.get("eye");
+  if (eye === "left" || eye === "right") document.body.dataset.eyeRole = eye;
+  const seated = document.getElementById("gaia-corpus");
+  if (seated) {
+    seated.dispatchEvent(new Event("gaia-read"));
+    return;
+  }
+  if (!document.querySelector('script[src*="corpus-reader.js"]')) {
+    const reader = document.createElement("script");
+    reader.src = "/static/js/redox/emitted/corpus-reader.js?v=76";
+    document.head.appendChild(reader);
+  }
+}
+
 function fly(to: string): void {
   const dest = (to || "").toLowerCase();
   const face = faceProtein(dest);
   if (face) ensure(face);
-  if (["vitruvian", "vitruvius", "live", "corona", "mesh", "body", "full"].includes(dest)) {
+  if (dest === "willis") {
+    pinHash("#willis");
+    syncVisibility();
+    return;
+  }
+  if (["mesh", "self-fp", "primals"].includes(dest)) {
+    st.spot = dest;
+    st.tab = dest === "primals" ? "desk" : dest;
+    pinHash("#" + dest);
+    openBookmark(dest);
+    syncVisibility();
+    return;
+  }
+  if (["vitruvian", "vitruvius", "live", "corona", "body", "full"].includes(dest)) {
     st.spot = "vitruvian";
     st.tab = "vitruvian";
     st.layer = 1;
-    try {
-      history.replaceState(null, "", "#vitruvian");
-    } catch {
-      /* ignore */
-    }
+    pinHash("#vitruvian");
     const Vl = (window as unknown as { GaiaVitruvianLive?: { mount?: () => HTMLElement | null } })
       .GaiaVitruvianLive;
     Vl?.mount?.();
+    keepReading();
     syncVisibility();
     return;
   }
@@ -135,11 +186,7 @@ function fly(to: string): void {
     st.spot = sp.id;
     st.tab = sp.tab || sp.id;
     st.layer = sp.layer;
-    try {
-      history.replaceState(null, "", `#${sp.tab || sp.id}`);
-    } catch {
-      /* ignore */
-    }
+    pinHash(`#${sp.tab || sp.id}`);
   }
   syncVisibility();
 }
@@ -193,6 +240,18 @@ function pickTab(): string | null {
   const atHome = /^(home|1|true|yes)$/i.test(q.get("at") || "");
   const h = (location.hash || "").replace("#", "").toLowerCase();
   const path = location.pathname;
+  if (h === "watering") {
+    try {
+      const next = new URL(location.href);
+      next.searchParams.set("sovereign", "1");
+      next.hash = "desks";
+      location.replace(next.pathname + next.search + next.hash);
+    } catch {
+      /* ignore */
+    }
+    return null;
+  }
+  if (h === "willis") return "willis";
   if (
     ["dual", "dualide", "dual-ide", "pi-ide", "piide"].includes(h) ||
     /\/dual(-ide)?\/?$/.test(path) ||
@@ -212,14 +271,14 @@ function pickTab(): string | null {
   }
   if (["desks", "desk", "pixel", "eyes", "litho", "lithodesk", "brain"].includes(h)) return "desk";
   if (["mirror", "browse", "above", "below", "aasb"].includes(h)) return "mirror";
+  if (["mesh", "crosstalk", "self-fp", "primals"].includes(h)) return h === "crosstalk" ? "mesh" : h;
   if (["vitruvian", "vitruvius", "live", "corona", "full", "body"].includes(h)) return "vitruvian";
-  if (["mesh", "crosstalk", "spore"].includes(h)) return "vitruvian";
   if (["detroit", "record", "publicrecord", "walk", "surface", "tuebor"].includes(h)) return "detroit";
   if (["flybrain", "fly-brain", "compound-eye", "ommatidia", "npu-eye", "npu"].includes(h)) {
     try { location.replace("/flybrain"); } catch { /* */ }
     return null;
   }
-  if (["primals", "nucleus", "dogfood", "roster"].includes(h)) return "desk";
+  if (["nucleus", "dogfood", "roster"].includes(h)) return "desk";
   if (["university", "forehead", "gaiau", "gaia", "msu"].includes(h)) return "university";
   if (["rain", "thymus", "water", "drops"].includes(h)) return h === "water" ? "water" : "rain";
   if (["anderson", "research"].includes(h)) return "skunky";
@@ -245,9 +304,9 @@ function ensure(src: string): void {
 
 /** The shell is constant. A face is one more protein, never the catalog. */
 function openShell(spot: string): void {
-  for (const name of HUD_SHELL) ensure(protein(name));
   const face = faceProtein(spot);
   if (face) ensure(face);
+  for (const name of HUD_SHELL) ensure(protein(name));
 }
 
 function isEyeChild(): boolean {
@@ -315,6 +374,7 @@ function invertCenterFootprint(): boolean {
   stage.style.cssText =
     (stage.getAttribute("style") || "") +
     ";display:block!important;position:relative;z-index:35;min-height:58vh;padding:8px;opacity:1;visibility:visible";
+  if (document.getElementById("hud-vitruvian-live")?.classList.contains("face-one")) return true;
   if (!document.getElementById("sn-footprint-live")) {
     const box = document.createElement("div");
     box.id = "sn-footprint-live";
@@ -475,6 +535,12 @@ function boot(): void {
   });
   const Nest2 = (window as unknown as { GaiaNest?: NestApi }).GaiaNest;
   Nest2?.resolve?.();
+  window.addEventListener("popstate", () => {
+    const h = (location.hash || "").replace(/^#/, "").toLowerCase();
+    if (h === "mesh" || h === "crosstalk" || h === "self-fp" || h === "primals") {
+      fly(h === "crosstalk" ? "mesh" : h);
+    }
+  });
   window.setInterval(() => {
     void refresh(false);
   }, 15000);

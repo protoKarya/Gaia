@@ -128,7 +128,7 @@
     "btsp.capabilities",
     "method.describe"
   ],
-  "pid": 29468,
+  "pid": 23884,
   "primal": "barraCuda",
   "provides": [
     "gpu.compute",

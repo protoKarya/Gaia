@@ -110,6 +110,15 @@
       var t = (azi % TAU + TAU) % TAU;
       return Math.floor(t / TAU * 12) % 12;
     }
+    function validPosition(lon, lat) {
+      return Number.isFinite(lon) && Math.abs(lon) <= 180 && Number.isFinite(lat) && Math.abs(lat) <= 90;
+    }
+    function isSeed(g) {
+      return g && g.type === "Point" && Array.isArray(g.coordinates) && validPosition(g.coordinates[0], g.coordinates[1]);
+    }
+    function validBounds(w2, s, e, n) {
+      return validPosition(w2, s) && validPosition(e, n) && w2 < e && s < n;
+    }
     function buildPoints() {
       var pts = [];
       var crust = state.crust;
@@ -117,8 +126,8 @@
         var max = Math.min(crust.features.length, 520);
         for (var i = 0; i < max; i++) {
           var f = crust.features[i];
-          var g = f.geometry;
-          if (!g || g.type !== "Point") continue;
+          var g = f && f.geometry;
+          if (!isSeed(g)) continue;
           var c = g.coordinates;
           var p = f.properties || {};
           var layer = p.geode_layer || "city";
@@ -132,8 +141,8 @@
       if (ill && ill.features) {
         for (var j = 0; j < ill.features.length; j++) {
           var feat = ill.features[j];
-          var gg = feat.geometry;
-          if (!gg || !gg.coordinates) continue;
+          var gg = feat && feat.geometry;
+          if (!isSeed(gg)) continue;
           var pp = feat.properties || {};
           var zz = pp.alive ? 0.9 : 0.4;
           if (pp.ping && typeof pp.ping.avg_ms === "number") {
@@ -201,27 +210,20 @@
         var geode = arr[2];
         var proj = arr[3];
         if (geode && geode.city) {
-          if (geode.city.surface_null) state.home = { lat: geode.city.surface_null.lat, lon: geode.city.surface_null.lon };
-          if (geode.city.bbox) {
-            state.bbox = {
-              w: geode.city.bbox.west,
-              s: geode.city.bbox.south,
-              e: geode.city.bbox.east,
-              n: geode.city.bbox.north
-            };
+          var origin = geode.city.surface_null;
+          if (origin && validPosition(origin.lon, origin.lat)) state.home = { lat: origin.lat, lon: origin.lon };
+          var box = geode.city.bbox;
+          if (box && validBounds(box.west, box.south, box.east, box.north)) {
+            state.bbox = { w: box.west, s: box.south, e: box.east, n: box.north };
           }
         }
         if (proj && proj.realitySeed && proj.realitySeed.cornerBR) {
           var br = proj.realitySeed.cornerBR;
-          if (typeof br.lat === "number") state.home = { lat: br.lat, lon: br.lon };
+          if (validPosition(br.lon, br.lat)) state.home = { lat: br.lat, lon: br.lon };
         }
-        if (state.crust && state.crust.bbox) {
-          state.bbox = {
-            w: state.crust.bbox[0],
-            s: state.crust.bbox[1],
-            e: state.crust.bbox[2],
-            n: state.crust.bbox[3]
-          };
+        var bounds = state.crust && state.crust.bbox;
+        if (Array.isArray(bounds) && bounds.length === 4 && validBounds(bounds[0], bounds[1], bounds[2], bounds[3])) {
+          state.bbox = { w: bounds[0], s: bounds[1], e: bounds[2], n: bounds[3] };
         }
         buildPoints();
         syncPill();

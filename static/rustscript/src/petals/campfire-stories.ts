@@ -6,55 +6,151 @@
 import { register } from "../amalgam-bus";
 import { STACK_LAW } from "../types/common";
 
-function card(t) {
-    const trail = (t.paths || []).slice(0, 4).join(' → ') || 'the path';
-    const ret = t.returns ? ` · return ${t.returns}` : '';
-    return `<div class="sn-box"><b>${t.archetype || 'traveler'}</b> · ${t.veil || 'π'} · ${t.where || 'WAN'}${ret}<div class="text-muted">${trail}</div></div>`;
+  function living(path) {
+    const p = String(path || "").toLowerCase();
+    if (!p || p === "/") return "the door";
+    if (p.indexOf("corona") >= 0) return "the corona";
+    if (p.indexOf("neuronod") >= 0 || p.indexOf("/gut") >= 0) return "the gut";
+    if (p.indexOf("chipmunk") >= 0) return "chipmunk";
+    if (p.indexOf("berry") >= 0 || p.indexOf("nightbox") >= 0) return "berry";
+    if (p.indexOf("campfire") >= 0) return "the fire";
+    if (p.indexOf("spore") >= 0 || p.indexOf("cogen") >= 0) return "the crown";
+    if (p.indexOf("detroit") >= 0) return "the left hand";
+    if (p.indexOf("tuebor") >= 0 || p.indexOf("library") >= 0) return "the right hand";
+    if (p.indexOf("nestgate") >= 0) return "the body";
+    if (p.indexOf("right-foot") >= 0 || p.indexOf("footprint") >= 0 || p.indexOf("orrery") >= 0) return "the left foot";
+    if (p.indexOf("/senses") >= 0 || p.indexOf("hud") >= 0) return "the face";
+    if (p.indexOf("water") >= 0) return "water";
+    if (p.indexOf("rain") >= 0) return "rain";
+    if (p.indexOf("skunky") >= 0) return "skunky";
+    if (p.indexOf("play") >= 0) return "play";
+    const tail = p.split("/").filter(Boolean).pop() || "the path";
+    return tail.replace(/\.(json|js|html)$/, "").replace(/[-_]/g, " ");
   }
+
+  function seatsOf(paths) {
+    const out = [];
+    (paths || []).forEach((path) => {
+      const seat = living(path);
+      if (out.indexOf(seat) < 0) out.push(seat);
+    });
+    return out.slice(0, 3);
+  }
+
+  function card(t) {
+    const seats = seatsOf(t.paths);
+    const trail = seats.join(" → ") || "the fire";
+    const ret = t.returns ? ` · returned ${t.returns}` : "";
+    return `<div class="sn-box" data-seat="${trail}"><b>${t.archetype || "traveler"}</b> · ${t.where || "WAN"}${ret}<div>${trail}</div></div>`;
+  }
+  function entryCss() {
+    if (document.getElementById("cf-entry-css")) return;
+    const s = document.createElement("style");
+    s.id = "cf-entry-css";
+    s.textContent = [
+      "#sn-campfire.cf-entry{position:fixed;z-index:40;top:8px;bottom:8px;left:8px;right:auto;width:220px;max-width:220px;max-height:none;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 10px;box-sizing:border-box;border:1px solid #5aad7266;border-radius:12px;background:#071018f2;color:#e0dcd6;font:12px/1.35 ui-monospace,monospace}",
+      "body.exp-desk{padding-left:236px;box-sizing:border-box}",
+      "#sn-campfire.cf-entry .cf-head{display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:4px}",
+      "#sn-campfire.cf-entry .cf-head b{color:#d4a574}",
+      "#sn-campfire.cf-entry .cf-sit{color:#fde68a}",
+      "#sn-campfire.cf-entry .cf-story{margin:0}",
+      "#sn-campfire.cf-entry .cf-quiet{color:#8a857e}",
+      "#sn-campfire.cf-entry .cf-body{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}",
+      "#sn-campfire.cf-entry .cf-body p,#sn-campfire.cf-entry .sn-box,#sn-campfire.cf-entry .sn-pill{display:block;margin:0;max-width:100%;overflow-wrap:anywhere}",
+      "#cf-ember{position:fixed;z-index:45;left:0;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#f0883e;box-shadow:0 0 8px #f0883e;pointer-events:none}",
+      "@media(max-width:720px){#sn-campfire.cf-entry{width:42vw;max-width:42vw}body.exp-desk{padding-left:calc(42vw + 16px)}}",
+    ].join("");
+    document.head.appendChild(s);
+  }
+
+  function seatName(hit) {
+    const node = hit && hit.closest ? hit.closest("[id^='vl-joint-'], [data-who], [data-zone], a[href], button") : null;
+    if (!node) return "the fire";
+    const named = node.getAttribute("data-seat") || node.getAttribute("aria-label") || node.getAttribute("data-who") || node.getAttribute("data-zone") || (node.id || "").replace("vl-joint-", "");
+    if (named) return named.indexOf("/") >= 0 ? living(named) : named;
+    const raw = (node.textContent || "the fire").trim().slice(0, 80);
+    return raw.indexOf("/") >= 0 ? living(raw) : raw.slice(0, 32);
+  }
+
+  function follow(el) {
+    if (document.documentElement.dataset.cfFollow === "1") return;
+    document.documentElement.dataset.cfFollow = "1";
+    const ember = document.createElement("i");
+    ember.id = "cf-ember";
+    ember.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ember);
+    let x = window.innerWidth / 2;
+    let y = 72;
+    let tx = x;
+    let ty = y;
+    document.addEventListener("pointermove", (ev) => {
+      tx = ev.clientX;
+      ty = ev.clientY;
+      const sit = el.querySelector(".cf-sit");
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      if (sit) sit.textContent = "you · " + seatName(under);
+    }, { passive: true });
+    const step = () => {
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      ember.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   function mount(el) {
     if (!el) return;
-    el.innerHTML = '<b>CAMPFIRE</b><p>who sits here now…</p>';
-    const here = location.pathname || '/';
-    let hud = (location.hostname || '').indexOf('github.io') >= 0 ? 'https://hud.primals.eco' : '';
+    entryCss();
+    el.classList.add("cf-entry");
+    el.dataset.entry = "human";
+    el.innerHTML = '<div class="cf-head"><b>CAMPFIRE</b> <span class="cf-sit">you · the fire</span></div><p class="cf-story cf-quiet">the old fire is the door. the coal stays on this page.</p><div class="cf-body"></div>';
+    follow(el);
+    const here = location.pathname || "/";
+    const hud = (location.hostname || "").indexOf("github.io") >= 0 ? "https://hud.primals.eco" : "";
     Promise.all([
-      fetch(hud + '/api/campfire', { cache: 'no-store', mode: 'cors' }).then((r) => r.json()).catch(() => ({})),
-      fetch(hud + '/api/shadow', { cache: 'no-store', mode: 'cors' }).then((r) => r.json()).catch(() => ({}))
+      fetch(hud + "/api/campfire", { cache: "no-store", mode: "cors" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch(hud + "/api/shadow", { cache: "no-store", mode: "cors" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})),
     ]).then(([c, sh]) => {
-      const now = (c.now && c.now.humans) || 0;
-      const then = (c.then && c.then.humans) || 98412;
-      const you = ((sh.pins || []).find((p) => p.you) || {}).cc || '';
+      const story = ((c.stories || [])[0] || {}).story || "";
+      const now = c.now && typeof c.now.humans === "number" ? c.now.humans : null;
+      const then = c.then && typeof c.then.humans === "number" ? c.then.humans : null;
+      const era = [c.era, c.predates ? "predates " + c.predates : ""].filter(Boolean).join(" · ");
+      const you = ((sh.pins || []).find((p) => p.you) || {}).cc || "";
       const near = (c.nearby || []).map((n) => {
         const mine = you && n.where === you;
-        return `<span class="sn-pill"${mine ? ' style="border-color:#4ade80"' : ''}>${mine ? 'you · ' : ''}${n.where} · ${n.n}</span>`;
-      }).join(' ');
+        return `<span class="sn-pill"${mine ? ' style="border-color:#4ade80"' : ""}>${mine ? "you · " : ""}${n.where} · ${n.n}</span>`;
+      }).join(" ");
       const walked = (c.paths || []).find((p) => p.why === here) || (c.paths || [])[0] || {};
-      const nPath = walked.humans || 0;
-      const why = walked.why || here;
-      const em = c.ember || {};
-      const coal = em.heat ? ` · ember <b>${em.heat}</b>${em.ready ? ' · ready' : ''}` : '';
-      el.innerHTML = `<b>CAMPFIRE · NOW ${now} travelers${coal}</b>`
-        + `<p>${nPath} humans have walked <code>${why}</code>${c.now && c.now.returning ? ` · ${c.now.returning} returning` : ''}</p>`
-        + `<div>${near || '<span class="sn-pill">NEARBY waiting WAN country</span>'}</div>`
-        + (c.stories || []).map((s) => `<p>${s.story || ''}</p>`).join('')
-        + (c.travelers || []).map(card).join('')
-        + `<p class="text-muted">then ${then} sat here · golgiBody · archetypes kept for return · never IPs · leave a hot coal</p>`
-        + `<p><a class="grx-vbtn" href="https://hud.primals.eco/senses#rain">rain ↗</a> <a class="grx-vbtn" href="https://hud.primals.eco/senses#skunky">skunky ↗</a> <a class="grx-vbtn" href="https://protokarya.github.io/sporePrint/cogen/p-np-modalities/">P≠NP ↗</a></p>`;
+      const head = el.querySelector(".cf-head b");
+      if (head) head.textContent = now === null ? "CAMPFIRE" : "CAMPFIRE · NOW " + now;
+      const line = el.querySelector(".cf-story");
+      if (line) {
+        line.classList.remove("cf-quiet");
+        line.textContent = story || "the WAN count is quiet";
+        if (era) line.title = era;
+      }
+      const body = el.querySelector(".cf-body");
+      if (!body) return;
+      const walkedLine = walked.why ? `<p data-seat="${living(walked.why)}">${walked.humans || 0} humans have walked ${living(walked.why)}</p>` : "";
+      const thenLine = then === null ? "" : `<p class="cf-quiet">then ${then} sat here · the membrane keeps the path, not the name</p>`;
+      body.innerHTML = walkedLine + `<div>${near}</div>` + (c.stories || []).slice(1).map((s) => `<p>${s.story || ""}</p>`).join("") + (c.travelers || []).slice(0, 8).map(card).join("") + thenLine;
     });
   }
+
   function boot() {
-    const h = (location.hostname || '').toLowerCase();
-    const hash = (location.hash || '').replace('#', '');
-    let el = document.getElementById('sn-campfire');
-    const physics = h.startsWith('spore') || h.startsWith('cogen') || h.startsWith('hypothesis') || h.startsWith('hud.');
-    if (!el && physics) {
-      const host = document.getElementById('sn-clutch-pane') || document.getElementById('sn-bottom') || document.querySelector('main.sn-wrap');
-      if (host) { el = document.createElement('div'); el.id = 'sn-campfire'; host.appendChild(el); }
+    const h = (location.hostname || "").toLowerCase();
+    const mesh = h.endsWith("primals.eco") || h.endsWith("nestgate.io") || h.endsWith("github.io") || h.startsWith("hud.");
+    if (!mesh && !document.getElementById("sn-campfire")) return;
+    const skin = (window as unknown as { GaiaCampfireSkin?: { ensure?: () => void } }).GaiaCampfireSkin;
+    skin?.ensure?.();
+    let el = document.getElementById("sn-campfire");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "sn-campfire";
+      document.body.appendChild(el);
     }
-    if (!el && (hash === 'skunky' || hash === 'rain' || hash === 'thymus')) {
-      const stage = document.querySelector('main.sn-wrap') || document.body;
-      el = document.createElement('div'); el.id = 'sn-campfire'; stage.insertBefore(el, stage.firstChild);
-    }
-    if (el) mount(el);
+    mount(el);
   }
 
 const api = {

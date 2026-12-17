@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/nestgate-body-organs.ts
   var boot = () => {
@@ -28,7 +25,7 @@
       { id: "head", idx: 2, color: "#ff8c6b", cisLabel: "senses \xB7 eyes \xB7 ear", transLabel: "space deck \xB7 mouth" },
       { id: "brain", idx: 3, color: "#9b7ed4", cisLabel: "neurons \xB7 cortex", transLabel: "klein triad \xB7 fold" },
       { id: "heart", idx: 4, color: "#e056fd", cisLabel: "pulse \xB7 big band", transLabel: "polaris \xB7 north star" },
-      { id: "guts", idx: 5, color: "#ffd93d", cisLabel: "reedit \xB7 intake", transLabel: "cis\u25C9trans hub \xB7 tract" },
+      { id: "guts", idx: 5, color: "#ffd93d", cisLabel: "bingoCube \xB7 engine", transLabel: "cis\u25C9trans hub \xB7 tract" },
       { id: "metabolism", idx: 6, color: "#f0883e", cisLabel: "cron rings \xB7 O", transLabel: "beats+breaths HOTP" },
       { id: "muscle", idx: 7, color: "#d45b5b", cisLabel: "neural APU \xB7 17 rust", transLabel: "spacedock \xB7 models" },
       { id: "ground", idx: 8, color: "#58a6ff", cisLabel: "earth \xB7 seismic", transLabel: "terra 1.00 \xB7 mesh" }
@@ -46,6 +43,7 @@
       { id: "klein", label: "klein", say: "sensation: the klein triad //\\\\ fold", layer: "brain", face: "trans", url: "/static/klein.html", hook: "??" },
       { id: "bigband", label: "big band", say: "rapping chipmunk \xB7 6-VPS GA sorter \xB7 beat/breath OTP", layer: "heart", face: "cis", url: "/chipmunk-song-live.html", hook: "???" },
       { id: "polaris", label: "polaris", say: "north star: heartbeat, compute, tissues", layer: "heart", face: "trans", url: "/polaris", hook: "?" },
+      { id: "bingo", label: "bingoCube", say: "gut engine of the Vitruvian \xB7 5\xD75\xD75", layer: "guts", face: "cis", url: "/bingo", hook: "???" },
       { id: "reedit", label: "reedit", say: "fermented RSS/science/code/legal bolus", layer: "guts", face: "cis", url: "/reedit", hook: "?" },
       { id: "hub", label: "cis\u25C9trans", say: "the tract: what came in, where it goes", layer: "guts", face: "trans", url: "/static/hub.html", hook: "???" },
       { id: "crons", label: "cron \xB7 O", say: "active cron rings, base-12 sexagesimal & \u03C6 phase", layer: "metabolism", face: "cis", url: "/nestgate#layers", hook: "O" },

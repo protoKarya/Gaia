@@ -1,0 +1,6 @@
+role=cousin
+seat=willis
+accept=family-publications
+push_to_lan=rare
+push_to_lan_guard=refuse 192.168.4.0/24, 192.168.9.0/24, and 10.13.37.0/24
+note=Willis serves what the house publishes. The tend may still stamp other VPS faces. It does not hold the house nuclear seed.

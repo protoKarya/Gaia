@@ -51,7 +51,7 @@ export function paintSphere(): void {
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI;
     ctx.beginPath();
-    ctx.ellipse(cx, cy, R * Math.cos(a) * 0.92 || 1, R * 0.92, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy, Math.abs(R * Math.cos(a)) * 0.92 || 1, R * 0.92, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.beginPath();
     ctx.ellipse(cx, cy, R * 0.92, Math.abs(R * Math.sin(a)) * 0.92 || 1, 0, 0, Math.PI * 2);
@@ -77,6 +77,20 @@ export function paintSphere(): void {
   ctx.fillText(`viz ⟂ feel · overlaid compositional · ${STACK_LAW}`, cx, cy + 26);
 }
 
+// RGB nests the two live layers in an aperture which is hidden in other modes.
+const apertureHosts = new WeakMap<HTMLElement, HTMLElement>();
+function placePane(stage: HTMLElement, pane: HTMLElement | null, rgb: boolean) {
+  if (!pane) return;
+  const parent = pane.parentElement;
+  if (parent?.classList.contains("ap-unify")) apertureHosts.set(pane, parent);
+  const target = rgb ? apertureHosts.get(pane) : stage;
+  if (!target?.isConnected || parent === target || !apertureHosts.has(pane)) return;
+  // Preserve iframe documents on engines with state-preserving moves.
+  if ("moveBefore" in target && typeof target.moveBefore === "function") target.moveBefore(pane, null);
+  else target.appendChild(pane);
+  pane.classList.toggle("in-aperture", rgb);
+}
+
 export function applyCompose(): void {
   const e = els();
   if (!e.stage) return;
@@ -89,6 +103,8 @@ export function applyCompose(): void {
   e.stage.classList.toggle("mode-viz", st.mode === "viz");
   e.stage.classList.toggle("mode-feel", st.mode === "feel");
   e.stage.classList.toggle("mode-rgb", st.mode === "rgb");
+  placePane(e.stage, e.viz, st.mode === "rgb");
+  placePane(e.stage, e.feel, st.mode === "rgb");
   if (e.viz) e.viz.style.setProperty("--pi-blend", String(1 - st.blend * 0.35));
   if (e.feel) e.feel.style.setProperty("--pi-blend", String(0.55 + st.blend * 0.4));
   const rgb = (window as unknown as {
@@ -117,6 +133,15 @@ export function setMode(m?: string): void {
 }
 
 function boot(): void {
+  const style = document.createElement("style");
+  style.textContent = `
+    #pi-compose.mode-feel > #pi-viz, #pi-compose.mode-viz > #pi-feel {display:none!important}
+    #pi-compose.mode-viz > #pi-viz, #pi-compose.mode-feel > #pi-feel {inset:0!important;width:100%!important;height:100%!important}
+    @media(max-width:820px){
+      #pi-compose.mode-split > #pi-viz, #pi-compose.mode-split > #pi-feel {left:0;width:100%;height:50%}
+      #pi-compose.mode-split > #pi-feel {top:50%}
+    }`;
+  document.head.append(style);
   applyCompose();
   document.addEventListener("click", (ev) => {
     const t = (ev.target as HTMLElement | null)?.closest("[data-pi-mode]");

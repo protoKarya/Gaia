@@ -10,7 +10,7 @@ import { STACK_LAW } from "../types/common";
 const LAW =
   "FULL GOGGLES OF EARTH · view of Gaia from ABOVE · FootPrint BELOW · NUCLEUS dogfood · nestgate.io BODY";
 
-type UnifyApi = { setView?: (v: string) => void; boot?: () => void };
+type UnifyApi = { setView?: (root: HTMLElement | null, v: string) => void; boot?: () => void };
 type LithoApi = { boot?: () => void; reloadHome?: () => Promise<unknown> };
 type FootApi = { mount?: (h: HTMLElement | null) => void; fpEmbed?: () => string };
 type BodyOrigin = {
@@ -145,7 +145,7 @@ export function mount(host: HTMLElement | null): void {
   frame(host);
 
   const Unify = (window as unknown as { GaiaUnifyOne?: UnifyApi }).GaiaUnifyOne;
-  Unify?.setView?.("earth");
+  Unify?.setView?.(document.getElementById("hud-aperture-cross"), "earth");
 
   const Litho = (window as unknown as { GaiaLithosphere?: LithoApi }).GaiaLithosphere;
   void Litho?.reloadHome?.();

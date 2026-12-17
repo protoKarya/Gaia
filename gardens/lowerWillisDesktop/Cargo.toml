@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+[package]
+name = "lower-willis-desktop"
+version = "0.3.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+[workspace]
+[dependencies]
+petal-tongue-ui = { path = "../../primals/petalTongue/crates/petal-tongue-ui" }
+[profile.release]
+strip = true
+opt-level = "s"

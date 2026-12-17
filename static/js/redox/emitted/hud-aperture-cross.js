@@ -58,7 +58,9 @@
       /* unified-front (z:50) was eating aperture chrome clicks — keep Steam Frame above spots */
       /* rgb-planes sits at z:8 under unified-front z:50 — lift whole host so chrome is clickable */
       'html[data-aperture-cross="1"] #hud-unified-front{z-index:25}',
-      'html[data-aperture-cross="1"] #pi-compose.mode-rgb #hud-rgb-planes{z-index:60}',
+      'html[data-aperture-cross="1"] #pi-compose.mode-rgb #hud-rgb-planes{z-index:60;top:var(--ap-toolbar-bottom,0px)!important;height:auto!important;bottom:0!important}',
+      '#hud-aperture-cross:is([data-unify="body"],[data-unify="colony"],[data-unify="steam"]) .ap-klein{pointer-events:none!important}',
+      '#hud-aperture-cross:is([data-unify="body"],[data-unify="colony"],[data-unify="steam"]) .ap-klein *{pointer-events:none!important}',
       'html[data-aperture-cross="1"] #hud-rgb-host.aperture-mode{position:relative;z-index:60}',
       "#hud-aperture-cross .ap-layer{position:absolute;inset:0}",
       "#hud-aperture-cross .ap-void{z-index:0;background:radial-gradient(90% 90% at 50% 50%,#0b1220 0%,#02040a 62%)}",
@@ -414,6 +416,18 @@
       }
     }
     mountKlein(klein);
+    const stage = box.closest("#pi-compose");
+    const front = stage?.querySelector("#hud-unified-front");
+    if (front && typeof ResizeObserver !== "undefined") {
+      const fit = () => {
+        const y = front.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+        stage.style.setProperty("--ap-toolbar-bottom", Math.max(0, Math.ceil(y)) + "px");
+      };
+      const observer = new ResizeObserver(fit);
+      observer.observe(front);
+      observer.observe(stage);
+      fit();
+    }
     let fr = box.querySelector("#ap-fp-frame");
     if (fr) fr.removeAttribute("src");
     applyVars(box);
@@ -436,7 +450,7 @@
       broadcastFocus();
     });
     box.querySelector(".ap-chrome").addEventListener("click", function(ev) {
-      let tierBtn = ev.target.closest("[data-tier]");
+      let tierBtn = ev.target.closest("button[data-tier]");
       if (tierBtn) {
         setTier(box, tierBtn.getAttribute("data-tier"));
         applyVars(box);

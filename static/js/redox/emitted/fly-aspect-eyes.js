@@ -172,6 +172,15 @@
       }
     }
     function mount() {
+      const hash = (location.hash || "").replace(/^#/, "").toLowerCase();
+      const oneFace = /hud\.primals\.eco$/i.test(location.hostname) && /\/senses\/?$/.test(location.pathname) && (hash === "" || hash === "senses" || ["vitruvian", "vitruvius", "eye", "live", "body", "full"].includes(hash));
+      if (oneFace) {
+        document.getElementById("fly-aspect-eyes")?.remove();
+        document.getElementById("fly-aspect-law")?.remove();
+        document.body.removeAttribute("data-fly-aspect");
+        document.body.removeAttribute("data-trinocular");
+        return;
+      }
       const root = document.getElementById("hud-one") || document.getElementById("fly-compound");
       if (!root) return;
       ensureCss();

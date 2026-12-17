@@ -245,6 +245,7 @@ runtime/_staging_sporegarden_fp/
 runtime/_staging_willis_spore/
 runtime/mise_en_place_biomegate/stage/*.tgz
 data/gut/experiment-runs.jsonl
+data/gut/suite-batches/
 
 # dirt-crush secrets / radio plans (LAN keys)
 data/reality/lan1-wire-radio-trace.json
@@ -301,6 +302,9 @@ gaia/sovereign-local/engines/**/*.dll
 gaia/sovereign-local/engines/**/*.basalt
 gaia/sovereign-local/engines/**/*.ninfer
 depot/steam-frame/releases/
+
+# OpenCode, ingested as the IDE shell. The wire is config/opencode.nucleus.json.
+ingested/opencode/
 gaia/sovereign-local/engines/**/.venv/
 **/.venv/
 data/gut/pixel-gen0/

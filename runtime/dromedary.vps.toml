@@ -75,6 +75,20 @@ path = "/ext/*"
 type = "proxy"
 upstream = "http://127.0.0.1:3002"
 
+# HUD keeps the living skin on :8095. The Right Foot corpus GIS is a static map on the thin mouth.
+[[sites]]
+hostnames = ["hud.primals.eco"]
+compress = true
+[sites.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8095"
+
+[[sites.routes]]
+path = "/right-foot"
+[sites.routes.backend]
+type = "proxy"
+upstream = "http://127.0.0.1:8097"
+
 [[sites]]
 hostnames = [
   "hud.primals.eco",

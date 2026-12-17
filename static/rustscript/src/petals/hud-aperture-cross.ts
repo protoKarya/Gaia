@@ -93,7 +93,9 @@ import { STACK_LAW } from "../types/common";
 
       'html[data-aperture-cross="1"] #hud-unified-front{z-index:25}',
 
-      'html[data-aperture-cross="1"] #pi-compose.mode-rgb #hud-rgb-planes{z-index:60}',
+      'html[data-aperture-cross="1"] #pi-compose.mode-rgb #hud-rgb-planes{z-index:60;top:var(--ap-toolbar-bottom,0px)!important;height:auto!important;bottom:0!important}',
+      '#hud-aperture-cross:is([data-unify="body"],[data-unify="colony"],[data-unify="steam"]) .ap-klein{pointer-events:none!important}',
+      '#hud-aperture-cross:is([data-unify="body"],[data-unify="colony"],[data-unify="steam"]) .ap-klein *{pointer-events:none!important}',
 
       'html[data-aperture-cross="1"] #hud-rgb-host.aperture-mode{position:relative;z-index:60}',
 
@@ -979,6 +981,20 @@ import { STACK_LAW } from "../types/common";
 
     mountKlein(klein);
 
+    // Reserve space for the dual IDE toolbar above the RGB plane.
+    const stage = box.closest('#pi-compose');
+    const front = stage?.querySelector('#hud-unified-front');
+    if (front && typeof ResizeObserver !== 'undefined') {
+      const fit = () => {
+        const y = front.getBoundingClientRect().bottom - stage.getBoundingClientRect().top;
+        stage.style.setProperty('--ap-toolbar-bottom', Math.max(0, Math.ceil(y)) + 'px');
+      };
+      const observer = new ResizeObserver(fit);
+      observer.observe(front);
+      observer.observe(stage);
+      fit();
+    }
+
 
 
     let fr = box.querySelector('#ap-fp-frame');
@@ -1027,7 +1043,7 @@ import { STACK_LAW } from "../types/common";
 
     box.querySelector('.ap-chrome').addEventListener('click', function (ev) {
 
-      let tierBtn = ev.target.closest('[data-tier]');
+      let tierBtn = ev.target.closest('button[data-tier]');
 
       if (tierBtn) {
 

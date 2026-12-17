@@ -35,6 +35,7 @@ import { register } from "../amalgam-bus";
     { id: "desk", label: "desk ↑", layer: "brain", hemi: "R", url: "https://primals.eco/", path: "/" },
     { id: "kevin", label: "kevin", layer: "heart", hemi: "L", url: "https://kevin.primals.eco/", path: "/" },
     { id: "polaris", label: "pulse", layer: "heart", hemi: "R", url: "/polaris", path: "/polaris" },
+    { id: "bingo", label: "bingoCube", layer: "guts", hemi: "3", url: "/bingo", path: "/bingo" },
     { id: "reedit", label: "reedit", layer: "guts", hemi: "L", url: "/reedit", path: "/reedit" },
     { id: "land", label: "primals", layer: "guts", hemi: "L", url: "https://primals.eco/", path: "/" },
     { id: "water", label: "water", layer: "guts", hemi: "R", url: "https://water.primals.eco/", path: "/" },
@@ -120,6 +121,8 @@ import { register } from "../amalgam-bus";
     try { window.open(url, "_blank", "noopener"); } catch { location.href = url; }
   }
 
+  // Other chrome also uses data-wired. Bind once per actual host, not per paint.
+  const listening = new WeakSet();
   function paint() {
     const root = document.getElementById("fly-nerve-cluster");
     if (!root) return;
@@ -134,7 +137,7 @@ import { register } from "../amalgam-bus";
       return `<button type="button" class="fn-facet${on}${near}" data-nerve="${n.id}" data-hemi="${n.hemi}" style="--lc:${lc}" title="${n.label} · ${n.layer} · ${n.hemi}"><span>${n.label}</span><span class="fn-ly">${n.layer}</span></button>`;
     }).join("");
     const rings = LAYERS.map((l) => `<button type="button" class="fn-ring${st.layer === l.id ? " on" : ""}" data-layer="${l.id}" style="border-color:${l.color}55">${l.id}</button>`).join("");
-    if (!root.dataset.wired) {
+    if (!listening.has(root) || !["#fn-rings", '[data-bank="L"]', '[data-bank="R"]', '[data-bank="3"]', "#fn-pull", "#fn-push"].every(sel => root.querySelector(sel))) {
       root.innerHTML = `
         <p class="fn-law">${LAW}</p>
         <div id="fn-rings">${rings}</div>
@@ -150,8 +153,11 @@ import { register } from "../amalgam-bus";
           <a class="grx-vbtn" href="/flybrain">flyBrain ↗</a>
         </div>
         <div id="fn-status">gaze → pick a nerve · L/R portal · 3rd holds focus</div>`;
-      root.dataset.wired = "1";
+      if (listening.has(root)) return;
+      listening.add(root);
       root.addEventListener("click", (ev) => {
+        if (ev.target.closest("#fn-pull")) return pullUp(st.focus || NERVES.find(x=>x.hemi==="3") || NERVES[0]);
+        if (ev.target.closest("#fn-push")) return pushDown();
         const facet = ev.target && ev.target.closest && ev.target.closest(".fn-facet");
         if (facet) {
           const n = NERVES.find((x) => x.id === facet.getAttribute("data-nerve"));
@@ -166,13 +172,14 @@ import { register } from "../amalgam-bus";
           if (hit) pullUp(hit); else paint();
         }
       });
-      document.getElementById("fn-pull")?.addEventListener("click", () => pullUp(st.focus || NERVES.find((x) => x.hemi === "3") || NERVES[0]));
-      document.getElementById("fn-push")?.addEventListener("click", () => pushDown());
     } else {
-      root.querySelector('[data-bank="L"]').innerHTML = mk(L);
-      root.querySelector('[data-bank="R"]').innerHTML = mk(R);
-      root.querySelector('[data-bank="3"]').innerHTML = mk(T);
-      root.querySelector("#fn-rings").innerHTML = rings;
+      const banks = ["L", "R", "3"].map((id) => root.querySelector(`[data-bank="${id}"]`));
+      const ringHost = root.querySelector("#fn-rings");
+      if (banks.some((node) => !node) || !ringHost) return;
+      banks[0]!.innerHTML = mk(L);
+      banks[1]!.innerHTML = mk(R);
+      banks[2]!.innerHTML = mk(T);
+      ringHost.innerHTML = rings;
     }
   }
 

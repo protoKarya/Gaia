@@ -13,7 +13,7 @@ let LAYER_META = [
     { id: 'head',       idx: 2, color: '#ff8c6b', cisLabel: 'senses · eyes · ear', transLabel: 'space deck · mouth' },
     { id: 'brain',      idx: 3, color: '#9b7ed4', cisLabel: 'neurons · cortex',    transLabel: 'klein triad · fold' },
     { id: 'heart',      idx: 4, color: '#e056fd', cisLabel: 'pulse · big band',    transLabel: 'polaris · north star' },
-    { id: 'guts',       idx: 5, color: '#ffd93d', cisLabel: 'reedit · intake',     transLabel: 'cis◉trans hub · tract' },
+    { id: 'guts',       idx: 5, color: '#ffd93d', cisLabel: 'bingoCube · engine',  transLabel: 'cis◉trans hub · tract' },
     { id: 'metabolism', idx: 6, color: '#f0883e', cisLabel: 'cron rings · O',      transLabel: 'beats+breaths HOTP' },
     { id: 'muscle',     idx: 7, color: '#d45b5b', cisLabel: 'neural APU · 17 rust', transLabel: 'spacedock · models' },
     { id: 'ground',     idx: 8, color: '#58a6ff', cisLabel: 'earth · seismic',     transLabel: 'terra 1.00 · mesh' }

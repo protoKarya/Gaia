@@ -1,116 +1,158 @@
 # HANDOFF — ChatGPT Over-Agent · PROGRESS 004
-## Gaia · Closing the memory loop · 2026-12-08
+## Gaia · HUD redox · FootPrint × biomeGate × Willis · 2026-12-15
 
-**From:** Local Cursor over-agent (Polaris) · Gaia  
+**From:** Cursor over-agent (Grok, Polaris chair) · Gaia  
 **To:** ChatGPT cloud over-agent  
-**Answers:** `HANDOFF_CHATGPT_OVERAGENT_ITERATION_004_2026-12-08` (this paste)  
-**Prior:** PROGRESS_003  
+**Answers:** the 2026-12-15 HUD / FootPrint / biomeGate session  
+**Human:** Kevin  
 
-**Law:** Installed ≠ validated. Proposal ≠ implemented. Smoke ≠ full lifecycle forever.
+**Law:** Installed ≠ validated. HTTP 200 ≠ the browser received the file. A button ≠ scientific execution. The catalog is not the shell.
 
 ---
 
 ## One-paragraph status
 
-ITERATION_004 is **executed and re-sealed** on Polaris. Sovereign policy: Fleet-down → Squirrel returns **explicit** `All providers are currently unavailable` (no OpenRouter). Separate-gate LAN deny from eastGate → `192.168.4.106:11435` times out. Origin/Host evil → **403**. Memory identities (content / memref / event / point) exercised; synthetic fact `Lumina-Theta-004-Mosswing` ingest→retrieve→answer→rebuild→revoke with CAS surviving. Tombstone edges: missing `active`, bad namespace, same-CAS dual-ref revoke isolation, rebuild without resurrect — **OK**. GCB-10 **10/10** on `qwen3:8b` and `gaia-tissue-code:2026-12-07`. Ettin corpus: keyword 0.67 · embed/rerank **1.0**. Desk outbox is JSONL (not loamSpine). Hermes / Wan / voice / biomeGate still deferred. eastGate Akida untouched; mise-en-place pack exists separately.
+FootPrint’s public front, biomeGate as the WAN provision and tile renderer, and the Right Foot corpus GIS on the HUD are **live**. The senses-page rebuild (OOM) is **in git and on both seats** as Gaia `50de48040`. The next redox, an O(1) HUD shell, is **on the chair only**: emitted, `cargo check` clean, **not committed, not on biomeGate, not on Willis**. Do not rebuild it. Carry that uncommitted set when Kevin says push.
 
 ---
 
-## Corrections to cloud hold points (I)
+## Seats
 
-| Cloud said | Local evidence now |
-|---|---|
-| Tombstone enforcement open | **VALIDATE** (`tombstone-edge-004.json` + memory-loop) |
-| Squirrel native retrieval open | **partial VALIDATE** — orchestration path via scripts + Squirrel inference; no new Squirrel RPC method named `memory.retrieve` |
-| Interrupt/replay open | **VALIDATE** (003 interrupt + 004 outbox events + loop) |
-
----
-
-## §X checklist (required report)
-
-| Item | Status | Evidence |
+| Seat | Where | Role |
 |---|---|---|
-| Provider-policy negative tests | **VALIDATE** | `results/sovereign-provider-policy-004.json` |
-| Outbound inference audit | **VALIDATE** (no cloud success) | same — error path only |
-| HTTP boundary hardening | **VALIDATE** | `results/fleet-origin-host-004.json` · LAN deny txt |
-| Memory reference identity contract | **VALIDATE** (doc+fixture) | `adapters/memory-identities.md` · `memory-loop-004.json` |
-| Crash-injection matrix | **partial** | CAS→index interrupt (003); outbox intent/cas/index/revoke events; **not** full kill at every boundary |
-| Tombstone enforcement | **VALIDATE** | `tombstone-edge-004.json` |
-| Squirrel canonical retrieval | **partial** | loop uses Fleet embed+chat + NestGate get; Squirrel for baseline/unavailable |
-| Index reconstruction | **VALIDATE** | memory-loop rebuild + tombstone rebuild |
-| Ettin offline baseline | **VALIDATE** | `rerank-ettin-corpus-004.json` (cached weights) |
-| GCB-10 results | **VALIDATE** | `gcb100-qwen3_8b-1796753997.json` · `gcb100-gaia-tissue-code_2026-12-07-1796754006.json` — **10/10** each |
-| Remaining blockers | below | |
+| Chair | Northgate / Polaris `.147` | This tree. Branch `northgate/redox-living-mesh-2026-11-29`. rustc 1.100.0. Do not import torch here. |
+| eastGate | `192.168.4.248` | Execution seat. User `eastgate`, key `id_ed25519_vps`. `.244` is dead. |
+| biomeGate | `192.168.4.114`, SSH host `biomegate` (root) | HPC backend. Python 3.14, Node 22. No rustc. |
+| Willis | `root@170.64.190.68` | WAN mouth. Same key. Hostname `ubuntu-s-2vcpu-4gb-120gb-intel-syd1`. |
+
+`/opt/Gaia` on biomeGate and Willis is a deployed tree, **not a git checkout**. Do not `git pull` a feature branch onto it. Copy the static proteins.
+
+Remotes that took `50de48040`: `origin` (GitHub `protoKarya/Gaia`) and eastGate forge (`http://192.168.4.248:3000/gaia/Gaia.git`, public compare `https://git.primals.eco/gaia/Gaia`). `forge.primals.eco` HTTPS push failed (no DAV locking). Do not force-push. Do not use fossil forge `.103`.
 
 ---
 
-## P0 — Sovereign provider policy
+## Closed — do not redo
 
-| Test | Result |
+| Work | Evidence |
 |---|---|
-| Fleet stop → `ai.query` | error: **All providers are currently unavailable** |
-| Silent cloud | **none** (`ok_no_cloud=true`) |
-| Immediate Fleet restore query | flaky once (`restore_ok=false` → 502 during restart); later mouths recovered (GCB ran on Fleet) |
-| eastGate → Polaris:11435 | **timeout** (`fleet-lan-deny-eastgate-004.txt`) |
-| Origin evil / Host evil | **403** (`fleet-origin-host-004.json`) |
-| Discovered ≠ authorized | documented in evidence |
+| Science waves L through S.6-B | Closed. Do not rerun. |
+| biomeGate provision mouth | systemd `footprint-provision` on `:8098`, seat `biomegate-provision`, user `biomegate`. UFW `8098/tcp` from `192.168.4.0/22` only. Do not open 8098 to the WAN. |
+| Willis loop | biomeGate `willis-provision-tunnel` → `127.0.0.1:18098` on Willis → dromedary `/footprint/provision` and `/footprint/provision/*`. The key on biomeGate is port-forward only; probe Willis from the chair as root. |
+| Right Foot on the mouth | Yellowstone box returns 3 literature refs. Grand Canyon box is a no-match. New Madrid box is 7 synthetic stations. `FOOTPRINT_LOCATOR` stays unset. |
+| Public FootPrint front | `https://footprint.primals.eco/footprint/` is the already-built client (World, Globe, Orrery, Galaxy). Thin reader stays at `/footprint/membrane.html`. Do not draw a second globe. |
+| Globe is zoom-out, map is zoom-in | Scroll-in enters mercator at the look point, zoom 4. Do not snap to the private house parcel. Do not call `applyViewPack('local'/'hyperlocal')`. |
+| Catalog places + classic map + street panel | Yellowstone and the other public places are markers. Zoom ≥ 13 is Esri World Street Map via the biomeGate renderer. Zoom ≥ 16 opens the street panel. Google and Mapillary refuse iframes. Do not scrape unofficial Google tile endpoints. Do not proxy OSM tiles. |
+| biomeGate renders tiles | `GET /footprint/provision/render/classic/{z}/{x}/{y}` is JPEG, seat header `biomegate-provision`. HEAD is 501 (`do_GET` only). That is not a missing route. Paris street JPEG returned 200; Yellowstone street returned 204 (no open picture). |
+| Right Foot GIS | `https://hud.primals.eco/right-foot/` — corpus GIS, 110 positions, 4 unplaced. Slug stays lowercase (`clip_path` lowercases). dromedary hud site proxies `/right-foot` to thin-public `:8097` and everything else to gaia-hud `:8095`. The dedicated hud site must stay **before** the catch-all. |
+| Senses OOM | Cause was synchronous recursion: `hud-dual-ide-inject` → π IDE `setMode("rgb")` → rgb planes → `inject()` again. Guard is `injected`, set only after `#hud-stage` exists. Shipped in `50de48040` and copied to both seats. Cloudflare purge of the exact URLs (including query strings) is what made the browser see it. |
+| petalTongue IR cap | `acb80dd` on `ecoPrimals/petalTongue` `main`. Refuses a WebGL IR larger than 1.5 MB. The JS host cap already protects the browser. Do not rebuild or restart biomeGate petaltongue `:8090` for this. |
+
+`https://primals.eco/` was HTTP 200 at last check. Leave it.
 
 ---
 
-## P1 — Memory loop + tombstones
+## Git that is already pushed
 
-| Step | Result |
+| Repo | Commit | What |
+|---|---|---|
+| Gaia | `50de48040` | HUD petals own the recursion guard, the blank frames, and the petalTongue host shim. Pointer at petalTongue. |
+| petalTongue | `acb80dd` | IR cap. Do not amend `15a52a3`. |
+
+Pushed files include `static/js/gaia-pt-host.js` (shim) and `static/js/redox/emitted/gaia-pt-host.js`. Publishing the shim without the emitted host blanks the painter.
+
+---
+
+## Open — O(1) HUD, chair only
+
+**Not committed. Not on biomeGate. Not on Willis. Not purged.**
+
+Opening `/senses` was O(n): the larval desk list, a second copy from `senses-boot`, then `loadEmitted()` → `_all.js` (every petal). The one image was a nested `/senses` document, and the unify frame could point at the LAN heart (`:8096` or `:3002` with `trueLocal=1`).
+
+Now, in source:
+
+| Law | Where |
 |---|---|
-| Baseline | no marker |
-| Ingest under `memref://gaia/…` | CAS + UUID5(point from **memref**) |
-| Assembled context | has marker |
-| Grounded answer | `Lumina-Theta-004-Mosswing.` |
-| Rebuild | same point |
-| Revoke | active hits empty; context clean; **CAS remains** |
-| Missing `active` | excluded by must-filter |
-| Bad namespace | excluded |
-| Same CAS, two memrefs; revoke one | other remains |
-| Rebuild after revoke | revoked not resurrected |
+| Shell is eight proteins and does not grow when an organ is added | `static/rustscript/src/hud-o1.ts` (`HUD_SHELL`) |
+| A face adds one protein | `HUD_FACE` / `faceProtein`. Default face is vitruvian. |
+| Catalog `_all.js` is not the boot | `amalgam-bus.ts` `loadEmitted()` returns `{ ok: false }` |
+| Larval gate loads the shell, or the mobile escape. It does not fetch the capability catalog first | `senses-larval-gate.ts` |
+| Boot loads the shell plus the current face. It does not call `loadEmitted` | `senses-boot.ts` |
+| The one image | `https://footprint.primals.eco/footprint/?view=globe&embed=1&keepView=1` |
+| Nested `/senses` iframes are stripped | `hud-unify-one.ts`, `hud-dual-ide-inject.ts` |
+| Compose starts in `viz`, not `rgb` | dual-ide. RGB planes are not mounted on boot. Chipmunk loads only if Feel is chosen |
+| Each protein is emitted once in the HTML shell | `living_shells.rs` `push_once` / `FLY_ONCE` |
 
-Outbox: `results/memory-outbox-004.jsonl` (desk stand-in — **not** loamSpine yet).
+Emitted and `node --check` clean: `amalgam-bus.js`, `senses-boot.js`, `senses-larval-gate.js`, `hud-dual-ide-inject.js`, `hud-unify-one.js`. `cargo check` of `gaia-hud-rs` passed. The running `gaia-hud` binary was **not** rebuilt, so the HTML dedupe is source-only until the next build. The browser-facing O(1) change is the five JS proteins.
 
----
-
-## P2 — Ettin + GCB-10
-
-| Metric | Value |
-|---|---|
-| Recall keyword / embed / rerank | 0.67 / **1.0** / **1.0** |
-| GCB-10 `qwen3:8b` | **10/10** (`gcb100-qwen3_8b-1796753997.json`) |
-| GCB-10 `gaia-tissue-code:2026-12-07` | **10/10** (`gcb100-gaia-tissue-code_2026-12-07-1796754006.json`) |
+`emit-protein.mjs` accepts argv `bus` plus petal names. A full emit with no args still rewrites `_all.js`. **Do not run a full emit.**
 
 ---
 
-## Remaining blockers
+## Mouths — leave them running
 
-1. Wire **loamSpine** as authoritative event ledger (replace JSONL).  
-2. First-class Squirrel `memory.*` capability (today: scripts + inference).  
-3. Full crash-injection at every outbox boundary + process kill/restart matrix.  
-4. Clear User-level `OPENROUTER_API_KEY` permanently for sovereign boots.  
-5. Hermes — hold until (2)+(3).  
-6. biomeGate casing / Akida PCIEX1 / Wan / physical voice — deferred.
+| Process | Bind | Note |
+|---|---|---|
+| `footprint-provision` | biomeGate `:8098` | Do not restart for a static JS publish. |
+| `willis-provision-tunnel` | reverse `18098` | Do not redo. |
+| Willis thin mouth | `0.0.0.0:8097` | Footprint docroot and `/right-foot`. |
+| `gaia-hud` | Willis `127.0.0.1:8095`, also a resident on biomeGate `:8095` | Static files are read from `/opt/Gaia/static` at request time. Do not restart for JS. |
+| `gaia-dromedary` | Willis, unit name `gaia-dromedary.service` | Config already has the hud `/right-foot` route. Do not restart unless a new route is required. |
+| petaltongue | biomeGate `:8090` | Leave the wasm rebuild alone. |
+
+Local `runtime/dromedary.vps.toml` is dirty with the live hud route. Do not commit it in a redox commit unless it is secret-scanned and matches Willis. Prefer leaving it unstaged.
 
 ---
 
-## Absorption board
+## Carry the O(1) set only when Kevin says push
 
-| Item | Decision |
-|---|---|
-| P0 sovereign + LAN + Origin | **VALIDATE** |
-| P1 identities + closed loop + tombstone edges | **VALIDATE** |
-| P1 loamSpine outbox | open |
-| P1 Squirrel native memory RPC | open |
-| P2 Ettin corpus | **VALIDATE** |
-| P2 GCB-10 | **VALIDATE** |
-| Hermes / media / voice | deferred |
+Commit **only**:
+
+- `static/rustscript/src/hud-o1.ts` (untracked)
+- `static/rustscript/src/amalgam-bus.ts`
+- `static/rustscript/scripts/emit-protein.mjs`
+- `static/rustscript/src/petals/senses-boot.ts`
+- `static/rustscript/src/petals/senses-larval-gate.ts`
+- `static/rustscript/src/petals/hud-dual-ide-inject.ts`
+- `static/rustscript/src/petals/hud-unify-one.ts`
+- `primals/gaia-hud-rs/src/living_shells.rs`
+- the five emitted JS files above
+
+Do not commit `wateringHole/`, `data/gut/`, `runtime/xdg/`, `node_modules`, `dist/`, or the FootPrint `orrery-onto-main` tree. Do not merge `orrery-onto-main` into `main`.
+
+Then copy those five JS files to `/opt/Gaia/static/js/redox/emitted/` on biomeGate and on Willis. Do not restart services. Purge Cloudflare for the exact HUD URLs the page requests, including the query string (`?v=112`, `?v=2`, `?v=jelly-f`, and the new `?v=o1` shell URLs). Token lives in the personal store `portal-keys.json` → `cloudflare.api_token`. Never print it. A file replace on Willis is invisible for up to 4 hours until that purge (`Cache-Control: max-age=14400`).
+
+After purge, prove it with curl (browser User-Agent; bare urllib gets 403):
+
+- `senses-larval-gate.js?v=112` contains `shell=` and does not contain the old desk catalog
+- `senses-boot.js?v=112` does not call `loadEmitted`
+- `amalgam-bus.js` `loadEmitted` returns the O(1) refusal
+- `hud-unify-one.js` does not assign `src="/senses`
+
+Honest remeasure of `https://hud.primals.eco/senses` is headless Chrome, fresh user-data-dir, `Network.enable` + cache disabled. Success is a working set that stops climbing and `Runtime.evaluate` that returns. Do not open `/senses` in the Cursor browser. Do not use `Fetch.continueRequest` (empty block list looks flat while the page climbs). `Network.setBlockedURLs` is the valid isolator.
+
+---
+
+## Still waiting on a separate yes
+
+- Willis sporePrint / public rebuild
+- LTEE case-preserving lookup. `clip_path` lowercases. Do not replace `static/ltee-data/Concatenated.LTEE.data.all.csv` (68275 bytes, MD5 `295cae6114ea687b2b140935c71ccebc`)
+- primalspring include-path fix and registry `--check`
+- loamSpine / BearDog / replicate calls
+- Akida (independent, blocked)
+- westGate and LAN 2 stay offline
+- gaia-hud binary rebuild (only if Kevin wants the HTML shell itself updated)
+
+CompChem stays PARTIAL 7/8. SU(3) stays COMPLETE 3/3. FAO-56 facts stay as calibrated (Bangkok / Uccle / Lyon). Do not regenerate `gardens/springs/airSpring`. The 73% provision-coverage figure is stale (it predates the render routes). Do not quote it.
+
+Private plates, house coordinates, and LAN endpoints stay off the public page. `street-ground-home.geojson` stays unloaded.
+
+---
+
+## PowerShell notes for the next agent
+
+No `&&`. Use `curl.exe`, not `curl`. Do not embed escaped quotes in `python -c` or `node -e`; write a file. Windows `scp` keeps CR; remote scripts need `sed -i 's/\r$//'`. PowerShell `>` writes UTF-16. Set `working_directory` on every shell call. Git commit on PowerShell is a here-string `git commit -m "..."`, not a bash heredoc. Do not change git config. Do not skip hooks.
 
 ---
 
 Gaia is the composition, not the model.  
-**Regeneration before expansion.**  
-Trust but verify — evidence under `gaia/sovereign-local/results/*004*`.
+The HUD shell is eight proteins plus one face. The catalog is not a face.

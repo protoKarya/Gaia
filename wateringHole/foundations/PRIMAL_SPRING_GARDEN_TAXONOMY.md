@@ -289,3 +289,4 @@ The pattern is standard; the domain science differs.
 - **SPOREGARDEN_DEPLOYMENT_STANDARD.md**: BYOB model for gardens
 - **SPRING_INTEROP_LESSONS.md**: Practical interop learnings from the first compositions
 - **PRIMALSPRING_COMPOSITION_GUIDANCE.md**: primalSpring-specific composition capabilities
+- **REPO_FAMILY_TREE.md**: Where each repo lives (2 December 2026) and the clone layout another team uses

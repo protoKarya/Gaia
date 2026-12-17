@@ -89,6 +89,14 @@ body.exp-desk { margin: 0; background: var(--exp-bg); color: var(--exp-text); fo
 .li-comp em { font-style: normal; color: var(--exp-amber); font-size: .72rem; margin-left: 6px; }
 .li-comp p { margin: 0 0 10px; color: var(--exp-muted); font-size: .85rem; }
 .li-chapters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.li-phi { display: grid; grid-template-columns: 14.6% 61.8% 23.6%; gap: 12px; align-items: start; }
+.li-side { min-width: 0; max-height: 70vh; overflow: auto; }
+.li-side .li-chapters { flex-direction: column; align-items: stretch; }
+.li-read { min-width: 0; max-height: 70vh; }
+.li-context { color: var(--exp-muted); font-size: .85rem; }
+.li-context b { display: block; color: var(--exp-bright); margin: 0 0 8px; }
+.li-context p { margin: 0 0 8px; }
+@media (max-width: 860px) { .li-phi { grid-template-columns: 1fr; } .li-side { max-height: 28vh; } }
 .li-ch { background: #0a0c0f; border: 1px solid var(--exp-line); color: var(--exp-text); border-radius: 8px; padding: 7px 10px; font: inherit; cursor: pointer; font-size: .8rem; }
 .li-ch.hot { border-color: var(--exp-amber); color: var(--exp-amber); }
 .li-ch.miss { opacity: .4; cursor: not-allowed; }
@@ -167,4 +175,69 @@ body.exp-desk #exp-hero,body.exp-desk #exp-run-now {scroll-margin-block:12px}
 @media(max-width:860px){
  body.exp-desk #hud-aspect-triad {height:auto!important;min-height:0!important;padding:4px!important}
  body.exp-desk #hud-aspect-triad .hat-pane {height:auto!important;aspect-ratio:auto!important;min-height:48px!important;max-height:60px!important}
+}
+#exp-history {order:-2;margin:0 0 12px;padding:0 12px;border:1px solid #385166;background:#0d151d;border-radius:12px;overflow-wrap:anywhere;min-width:0;box-sizing:border-box}
+#exp-history summary {padding:14px 0;color:#a9d4ff;cursor:pointer;font-weight:600}
+.exp-history-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(218px,100%),1fr));gap:8px}
+#exp-history button {display:grid;gap:5px;min-width:0;text-align:left;color:#bfd0de;padding:12px;border:1px solid #314656;border-radius:9px;background:#111b23;cursor:pointer;font:inherit;font-size:.86rem;font-variant-numeric:tabular-nums;min-height:44px}
+#exp-history button[aria-pressed=true],#exp-history button:hover {border-color:#82b9ef;background:#172937}
+#exp-history button:focus-visible {outline:2px solid #ffd28c}
+#exp-history strong {color:#eff6fc;font-size:1rem}
+#exp-history b {color:#ffd28c}
+#exp-history small {font-size:.8rem;color:#a6baca}
+#exp-history #exp-clear {margin:12px 0;color:#ffbba6}
+.exp-track { display:block;position:relative;background:#304251;height:2px;margin:9px 0 }
+.exp-track i:first-child { position:absolute;top:-2px;height:6px;background:#83b7e6;border-radius:3px;min-width:4px;margin-left:-1px }
+.exp-track i+i { position:absolute;top:-5px;width:10px;height:10px;background:#ffd28c;border:1px solid #101a21;border-radius:50%;transform:translateX(-50%) }
+.exp-track i:first-child[style*="width:0%"] {height:16px;top:-7px;margin-left:-2px}
+
+#exp-audit,.exp-proof {background:#101d26;border:1px solid #395465;color:#c5d8e6;border-radius:10px;padding:0 12px;margin:0 0 10px;font-size:14px;overflow-wrap:anywhere;line-height:1.45}
+#exp-audit {order:-2}
+#exp-audit summary {cursor:pointer;padding:13px 0;color:#a6dbd6;font-weight:600}
+#exp-audit button,.exp-proof button {min-height:44px;cursor:pointer;background:#172936;color:#b9e1ff;border:1px solid #4e738a;border-radius:8px;padding:8px 12px;margin:8px 6px 8px 0;font:inherit}
+.audit-list {display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.audit-list div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:7px;background:#0b141d}
+.exp-proof {padding-top:10px}
+.exp-proof strong {color:#fff}
+
+/* Plot first. Keep the chooser and local evidence reachable at all widths. */
+body.exp-desk .exp-shell {display:flex;flex-direction:column}
+.exp-shell > :is(.exp-kicker,h1,.exp-lead,.exp-jumps,#exp-status,#exp-meta,.exp-grid){order:-1}
+.exp-grid > section {display:flex;flex-direction:column;min-width:0}
+.exp-grid #exp-hero {order:-3}
+.exp-grid #exp-audit,.exp-grid #exp-history {order:-2}
+.exp-grid #exp-band-index {order:0}
+.exp-grid .exp-viz-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px}
+.exp-grid .exp-viz-grid > svg {width:100%!important;height:auto!important;display:block}
+.exp-grid .exp-viz-grid > svg:last-of-type:nth-child(odd) {grid-column:1/-1}
+.exp-hero-card .exp-compare {margin:0 0 12px}
+.exp-pair {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;text-align:center;font-weight:650;font-size:14px;color:#99cefa}
+.exp-pair span:first-child,.exp-mint {color:#79e2c5}
+.exp-origin,.exp-metadata {margin:14px 0;border-top:1px solid #304554;overflow-wrap:anywhere;color:#b5cddd}
+.exp-origin summary,.exp-metadata summary {padding:13px 2px;cursor:pointer;color:#accfee}
+.exp-origin a,.exp-origin code {display:block;overflow-wrap:anywhere;color:#99cefa}
+.exp-origin a {padding:12px 0}
+.exp-hero-card .exp-cta-row {display:flex;flex-wrap:wrap;margin:6px 0 10px}
+.exp-hero-card .exp-cta-row .exp-cta {flex:1 1 110px;min-height:44px}
+.exp-hero-card #exp-run-status:empty {display:none}
+.exp-hero-card .exp-stat-row {margin-top:12px}
+.exp-hero-card .exp-stat-row,.exp-hero-card .exp-viz-grid {min-width:0}
+.exp-hero-card #exp-viz {margin-bottom:14px}
+.exp-hero-card .exp-series {font-size:1rem}
+.exp-grid .exp-origin code {font-size:.8rem}
+@media(max-width:1100px) {
+ .exp-grid {display:flex!important;flex-direction:column}
+ .exp-desk #exp-rail {display:flex;flex-direction:row;overflow-x:auto;max-width:100%;min-height:0;height:auto;padding:5px 0;gap:8px}
+ .exp-desk #exp-rail button {flex:0 0 min(200px,60vw);margin:0}
+ .exp-desk #exp-rail p {display:none}
+ .exp-shell .exp-lead {font-size:14px}
+}
+.exp-topline {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.exp-topline h2 {margin:0}
+#exp-lab-choice {background:#142535;border:1px solid #396084;border-radius:8px;min-height:44px;padding:0 12px;color:#c6e5ff;font:inherit;min-width:135px;max-width:100%}
+.exp-grid .exp-viz-grid svg text {font-size:13px}
+@media(max-width:550px) {
+ .exp-topline h2 {font-size:17px}
+ .exp-hero-card .exp-cta-row .exp-cta {font-size:13px;min-width:0;padding:6px;flex:1 1 82px}
+ .exp-desk .exp-grid .exp-lab {font-size:13px}
 }

@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/earth-goggles.ts
   var LAW = "FULL GOGGLES OF EARTH \xB7 view of Gaia from ABOVE \xB7 FootPrint BELOW \xB7 NUCLEUS dogfood \xB7 nestgate.io BODY";
@@ -133,7 +130,7 @@
     chrome(host);
     frame(host);
     const Unify = window.GaiaUnifyOne;
-    Unify?.setView?.("earth");
+    Unify?.setView?.(document.getElementById("hud-aperture-cross"), "earth");
     const Litho = window.GaiaLithosphere;
     void Litho?.reloadHome?.();
     const Foot = window.GaiaFootLive;

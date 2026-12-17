@@ -1,9 +1,9 @@
 ﻿{
-    "ok":  true,
+    "ok":  false,
     "organ":  "node-atomic-facade",
     "role":  "Rust COMPUTE backend for all local AI",
     "law":  "NODE=compute · Ollama=tongue · Comfy=media · ATOMIC=:7780 tip",
-    "ts":  "2026-12-12T23:08:44.2459524Z",
+    "ts":  "2026-12-17T20:32:04.2779756Z",
     "family":  "polaris",
     "tip":  {
                 "openai":  "http://127.0.0.1:7780/v1",
@@ -50,42 +50,42 @@
               },
     "mouths":  {
                    "basalt_gpu":  {
-                                      "ok":  true,
-                                      "status":  200
+                                      "error":  "Unable to connect to the remote server",
+                                      "ok":  false
                                   },
                    "fleet_spine":  {
-                                       "ok":  true,
-                                       "status":  200
+                                       "error":  "Unable to connect to the remote server",
+                                       "ok":  false
                                    },
                    "atomic_mouth":  {
-                                        "ok":  true,
-                                        "status":  200
+                                        "error":  "Unable to connect to the remote server",
+                                        "ok":  false
                                     },
                    "comfy_media":  {
                                        "error":  "Unable to connect to the remote server",
                                        "ok":  false
                                    },
                    "polaris_tongue":  {
-                                          "ok":  true,
-                                          "status":  200
+                                          "error":  "Unable to connect to the remote server",
+                                          "ok":  false
                                       }
                },
     "started":  [
                     {
                         "name":  "coralreef",
-                        "pid":  14244,
+                        "pid":  21556,
                         "port":  7794,
                         "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\coralreef.exe"
                     },
                     {
                         "name":  "toadstool",
-                        "pid":  32556,
+                        "pid":  17660,
                         "port":  7792,
                         "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\toadstool.exe"
                     },
                     {
                         "name":  "barracuda",
-                        "pid":  29468,
+                        "pid":  23884,
                         "port":  7793,
                         "exe":  "C:\\Users\\mokke\\AppData\\Local\\Gaia\\bin\\barracuda.exe"
                     }

@@ -11,12 +11,114 @@ import { register } from "../amalgam-bus";
 "use strict";
 
   const LAW =
-    "Every page/room has a static bingoCube QR id · bag of holding · Site Tree FULL W×H ≤3° · scan L eye (grapheneGate) · 3rd never sleeps";
+    "The die is the local bingoCube. The one dot is the free space. Press it to walk the content on this page. The label is the room.";
   const BAG_KEY = "gaiaBingoBag";
   const MAX_BAG = 48;
   const SITE_ATLAS = "/data/gut/site-tree-bag.json";
   const SITE_HUB = "/static/site/";
   let siteAtlas = null;
+  /** 0 is the free space. 1..n are the landmarks on this page, in reading order. */
+  let step = 0;
+
+  const DIE_PIPS = {
+    1: [[1, 1]],
+    2: [[0, 0], [2, 2]],
+    3: [[0, 0], [1, 1], [2, 2]],
+    4: [[0, 0], [0, 2], [2, 0], [2, 2]],
+    5: [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]],
+    6: [[0, 0], [0, 1], [0, 2], [2, 0], [2, 1], [2, 2]]
+  };
+
+  function faceFor(at) {
+    if (at <= 0) return 1;
+    return ((at - 1) % 5) + 2;
+  }
+
+  function dieSvg(face) {
+    const pips = DIE_PIPS[face] || DIE_PIPS[1];
+    const dots = pips.map(([col, row]) => {
+      const free = face === 1;
+      const cx = 5 + col * 7;
+      const cy = 5 + row * 7;
+      return `<circle cx="${cx}" cy="${cy}" r="${free ? 2.6 : 1.7}" fill="${free ? "#fde68a" : "#e9d5ff"}"/>`;
+    }).join("");
+    const freeRing = face === 1
+      ? ""
+      : `<circle cx="12" cy="12" r="2.3" fill="none" stroke="#fde68a" stroke-width="1.1"/>`;
+    return `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1.2" y="1.2" width="21.6" height="21.6" rx="4" fill="#140c22" stroke="#a78bfa"/>${dots}${freeRing}</svg>`;
+  }
+
+  function contentRoot() {
+    return document.querySelector("main, [role='main'], article") || document.body;
+  }
+
+  function contentMarks() {
+    const root = contentRoot();
+    const seen = new Set();
+    const out = [];
+    root.querySelectorAll("h1, h2, h3, section[id], article[id]").forEach((el) => {
+      if (seen.has(el)) return;
+      if (el.closest("#bingo-bag-dock, #bingo-bag-modal, #bingo-bag-chip")) return;
+      seen.add(el);
+      out.push(el);
+    });
+    return out.slice(0, 24);
+  }
+
+  function paintDie() {
+    const die = document.getElementById("bb-die");
+    if (!die) return;
+    const face = faceFor(step);
+    die.innerHTML = dieSvg(face);
+    const say = step === 0
+      ? "Free space. The one dot. Click to walk into the content."
+      : `Face ${face}. The center ring is the free space. Click to walk on. Shift-click steps back.`;
+    die.title = say;
+    die.setAttribute("aria-label", say);
+  }
+
+  function walk(next, scroll) {
+    const list = contentMarks();
+    step = Math.max(0, Math.min(list.length, next));
+    paintDie();
+    paintBoard();
+    if (!scroll) return;
+    if (step === 0) {
+      contentRoot().scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    list[step - 1].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function paintBoard() {
+    const host = document.getElementById("bb-board");
+    if (!host) return;
+    const list = contentMarks();
+    let n = 0;
+    let html = "";
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        if (r === 2 && c === 2) {
+          html += `<button type="button" class="bb-free${step === 0 ? " on" : ""}" data-free="1" title="Free space. The one dot. Back to the start of this page.">1</button>`;
+          continue;
+        }
+        if (n < list.length) {
+          const el = list[n];
+          const name = (el.getAttribute("aria-label") || el.textContent || el.id || "section").replace(/\s+/g, " ").trim().slice(0, 16);
+          html += `<button type="button" data-mark="${n}" class="${step === n + 1 ? "on" : ""}" title="${name}">${name || "·"}</button>`;
+          n += 1;
+        } else {
+          html += `<button type="button" disabled>·</button>`;
+        }
+      }
+    }
+    host.innerHTML = html;
+    const free = host.querySelector("[data-free]");
+    if (free) free.addEventListener("click", () => walk(0, true));
+    host.querySelectorAll("[data-mark]").forEach((btn) => {
+      btn.addEventListener("click", () => walk(Number(btn.getAttribute("data-mark")) + 1, true));
+    });
+  }
 
   // Same FNV-1a as stereo-chiasm.renderBingoCubeQr — STABLE coords for a URL
   function bingoHashCoords(str) {
@@ -153,7 +255,15 @@ import { register } from "../amalgam-bus";
     st.textContent = [
       "#bingo-bag-dock{position:fixed;right:10px;bottom:max(64px,calc(env(safe-area-inset-bottom,0px)+56px));z-index:10040;display:flex;flex-direction:column;gap:6px;align-items:flex-end;font:11px ui-monospace,monospace;touch-action:manipulation}",
       ".sn-bottom #bingo-bag-chip,.sn-bottom>#bingo-bag-dock{position:static}",
-      "#bingo-bag-chip{border:1px solid #a78bfa88;background:rgba(12,8,20,.94);color:#e9d5ff;border-radius:12px;padding:10px 14px;min-height:44px;min-width:44px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;touch-action:manipulation}",
+      "#bingo-bag-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #a78bfa88;background:rgba(12,8,20,.94);color:#e9d5ff;border-radius:12px;padding:6px 12px 6px 6px;min-height:44px;min-width:44px;box-shadow:0 8px 24px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;touch-action:manipulation}",
+      "#bb-die,#bb-label{background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}",
+      "#bb-die{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}",
+      "#bb-die:hover,#bb-label:hover{color:#fde68a}",
+      "#bb-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:8px 0}",
+      "#bb-board button{min-height:40px;padding:3px;font:9px ui-monospace,monospace;color:#94a3b8;background:#0b1220;border:1px solid #334155;border-radius:6px;cursor:pointer;overflow:hidden}",
+      "#bb-board button.bb-free{color:#1a1028;background:#fde68a;border-color:#fde68a;font:700 13px ui-monospace,monospace}",
+      "#bb-board button.on{border-color:#fde68a;color:#fde68a}",
+      "#bb-board button:disabled{opacity:.35;cursor:default}",
       "#bingo-bag-chip b{color:#fde68a}",
       "#bingo-bag-chip:active{transform:scale(.97)}",
       ".sn-bottom #bingo-bag-dock{order:-2;flex:0 0 auto;align-self:stretch;right:auto;bottom:auto;box-shadow:none}",
@@ -264,24 +374,24 @@ import { register } from "../amalgam-bus";
     }
     let chip = document.getElementById("bingo-bag-chip");
     if (!chip) {
-      chip = document.createElement("button");
-      chip.type = "button";
+      chip = document.createElement("div");
       chip.id = "bingo-bag-chip";
-      chip.title = LAW + " · tap/click · Alt+B";
-      chip.setAttribute("aria-label", "Open bag of holding");
-      chip.addEventListener("click", () => toggleModal());
-      chip.addEventListener(
-        "pointerup",
-        (e) => {
-          if (e.pointerType === "touch") {
-            /* click follows; ensure modal opens on stubborn mobiles */
-          }
-        },
-        { passive: true }
-      );
+      chip.innerHTML =
+        `<button type="button" id="bb-die" title="Free space. The one dot."></button>` +
+        `<button type="button" id="bb-label" title="${LAW} · Alt+B"></button>`;
+      chip.querySelector("#bb-die").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const list = contentMarks();
+        if (e.shiftKey) walk(step - 1, true);
+        else walk(step >= list.length ? 0 : step + 1, true);
+      });
+      chip.querySelector("#bb-label").addEventListener("click", () => toggleModal());
     }
     knitBagChip(dock, chip);
-    chip.innerHTML = `\u{1F3B2} <b>${room.label}</b>`;
+    const label = document.getElementById("bb-label");
+    if (label) label.innerHTML = `<b>${room.label}</b>`;
+    step = 0;
+    paintDie();
 
     let modal = document.getElementById("bingo-bag-modal");
     if (!modal) {
@@ -290,6 +400,7 @@ import { register } from "../amalgam-bus";
       modal.innerHTML =
         `<h4><span>\u{1F3B2} bag of holding · room QR</span><button type="button" class="grx-vbtn" id="bb-close">\u2715</button></h4>` +
         `<p style="font-size:10px;color:#94a3b8;margin:0 0 8px">${LAW}</p>` +
+        `<div id="bb-board" aria-label="Bingo board. The center one-dot is the free space."></div>` +
         `<div class="bb-grid"><canvas id="bb-qr" width="180" height="180" aria-label="bingoCube room QR"></canvas>` +
         `<div><div id="bb-meta" style="color:#fde68a;font-size:11px;margin-bottom:6px"></div>` +
         `<input id="bb-url" readonly /><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">` +
@@ -321,6 +432,7 @@ import { register } from "../amalgam-bus";
     if (meta) meta.textContent = `bingoCube ${room.label} · ${room.title.slice(0, 48)}`;
     if (inp) inp.value = pair;
     drawQr(cv, pair);
+    paintBoard();
     paintSiteAtlas(document.getElementById("bingo-bag-site"));
     if (list) {
       const bag = loadBag();
@@ -389,6 +501,8 @@ import { register } from "../amalgam-bus";
     loadBag,
     pairUrl,
     toggleModal,
+    walk,
+    faceFor,
     loadSiteAtlas,
     siteAtlas: () => siteAtlas,
     siteHub: SITE_HUB,

@@ -14,6 +14,15 @@ let D = document;
   let roleStorageKey = isSubframe ? 'gaia_sub_eye_role' : 'gaia_top_eye_role';
 
   // ── 1. Eye Role & Chiasm Room Detection ──────────────────────────────────
+  function thirdEyeFace() {
+    if (!/hud\.primals\.eco$/i.test(W.location.hostname || '')) return false;
+    let path = W.location.pathname || '';
+    if (path !== '/' && !/\/senses\/?$/.test(path)) return false;
+    let hash = (W.location.hash || '').replace(/^#/, '').toLowerCase();
+    return hash === '' || hash === 'senses' || ['vitruvian', 'vitruvius', 'eye', 'live', 'body', 'full'].indexOf(hash) >= 0
+      || !!D.getElementById('hud-vitruvian-live');
+  }
+
   function detectEyeRole() {
     let qEye = (params.get('eye') || '').toLowerCase();
     if (qEye === 'left' || qEye === 'right') {
@@ -180,6 +189,15 @@ let D = document;
     paintAspectTriad();
   }
   function detectAspectChiasm() {
+    if (thirdEyeFace()) {
+      state.aspectMode = 'square';
+      state.aspect = '1:1';
+      state.aspectShiftDeg = 0;
+      state.aspectSeat = 'Gaia';
+      applyAspectDom();
+      ensureAspectTriad();
+      return state;
+    }
     let w = W.innerWidth || 1024;
     let h = W.innerHeight || 768;
     let portrait = h > w;
@@ -680,6 +698,13 @@ let D = document;
       'html[data-face-mirror="1"][data-eye-hemi="left"] body {',
       '  clip-path: inset(0 calc(var(--sc-hemi) - 12%) 0 0);',
       '}',
+      'html[data-eye-hemi="chiasm"] body, html[data-eye-hemi="chiasm"] #hud-one, html[data-eye-hemi="chiasm"] #hud-trefoil-sovereign {',
+      '  clip-path: none !important; transform: none !important;',
+      '}',
+      'html[data-eye-hemi="chiasm"] #hud-stage { clip-path: none !important; transform: none !important; }',
+      'html[data-eye-hemi="chiasm"] #chiasm-focus-reticle {',
+      '  left: calc(var(--sc-nose-x, 50) * 1%); top: calc(var(--sc-nose-y, 50) * 1%);',
+      '}',
       'html[data-face-mirror="1"] #optic-chiasm.stereo-chiasm-bar {',
       '  position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: min(720px, 92vw);',
       '  border-radius: 999px; border: 1.5px solid rgba(250,204,21,.55);',
@@ -736,8 +761,25 @@ let D = document;
       '  gap: 8px; padding: 6px 10px; background: rgba(20, 14, 34, .94); border-bottom: 1px solid rgba(163, 113, 247, .45);',
       '  font: 10.5px ui-monospace, monospace; color: #d2a8ff;',
       '}',
+      'button[data-sky].on { outline: 1px solid #fde047; color: #fde68a; }',
+      '#sc-eyes-view { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 1000; display: flex; flex-direction: column; gap: 4px; padding: 16px 22px; background: rgba(8,10,14,.94); border: 1px solid rgba(250,204,21,.65); color: #fde68a; font: 600 13px ui-monospace, monospace; }',
+      '#sc-eyes-view[hidden] { display: none !important; }',
       '@media (max-width: 820px) {',
-      '  #optic-chiasm.stereo-chiasm-bar { gap: 4px !important; padding: 4px 8px !important; font-size: 9.5px !important; }',
+      '  #optic-chiasm.stereo-chiasm-bar {',
+      '    gap: 4px !important; padding: 4px 8px !important; font-size: 9.5px !important;',
+      '    flex-wrap: wrap !important; justify-content: center;',
+      '    left: 6px !important; right: 6px !important; width: auto !important; max-width: none !important;',
+      '    transform: none !important; border-radius: 16px !important;',
+      '  }',
+      '  #hud-aspect-triad {',
+      '    position: fixed !important; top: auto !important; bottom: 78px !important;',
+      '    left: 8px !important; right: 36px !important; z-index: 1001 !important;',
+      '  }',
+      '  button[data-sky].on { outline: 1px solid #fde047; color: #fde68a; }',
+      '  #hud-aspect-triad .hat-pane {',
+      '    aspect-ratio: auto !important; height: 44px !important; min-height: 0 !important;',
+      '    max-width: none !important; flex: 1 !important;',
+      '  }',
       '  .sc-hide-sm { display: none !important; }',
       '  html[data-face-mirror="1"] #sc-left-twin.open { width: min(92vw, 360px); transform: none; }',
       '}'
@@ -797,6 +839,14 @@ let D = document;
   let unlockedAnnounced = false;
   function applyStereoState() {
     if (!D.body) return;
+    if (thirdEyeFace()) {
+      state.comparator = false;
+      state.autoBlinkL = false;
+      state.autoBlinkR = false;
+      state.winkLeft = false;
+      state.winkRight = false;
+      if (comparatorTimer) { clearInterval(comparatorTimer); comparatorTimer = null; }
+    }
     let bL = isLeftBlinked();
     let bR = isRightBlinked();
     let winkMode = (bL && bR) ? 'both' : (bL ? 'left' : (bR ? 'right' : 'none'));
@@ -839,6 +889,24 @@ let D = document;
     let root = D.documentElement;
     if (!root) return;
     let on = !!state.faceMirror;
+    if (thirdEyeFace()) {
+      root.dataset.faceMirror = '1';
+      root.dataset.eyeHemi = 'chiasm';
+      if (D.body) D.body.dataset.faceMirror = '1';
+      let lx = (state.leftPeer && state.leftPeer.gx != null) ? state.leftPeer.gx : 0.35;
+      let rx = (state.rightPeer && state.rightPeer.gx != null) ? state.rightPeer.gx : 0.65;
+      let ly = (state.leftPeer && state.leftPeer.gy != null) ? state.leftPeer.gy : 0.55;
+      let ry = (state.rightPeer && state.rightPeer.gy != null) ? state.rightPeer.gy : 0.45;
+      root.style.setProperty('--sc-gaze-l', String(+lx.toFixed(3)));
+      root.style.setProperty('--sc-gaze-r', String(+rx.toFixed(3)));
+      root.style.setProperty('--sc-nose-x', String(+(((lx + rx) / 2) * 100).toFixed(1)));
+      root.style.setProperty('--sc-nose-y', '50');
+      root.style.setProperty('--sc-near', '0.82');
+      root.style.setProperty('--sc-far', '0.18');
+      root.style.setProperty('--sc-depth', '50');
+      root.style.setProperty('--sc-hemi', '0%');
+      return;
+    }
     root.dataset.faceMirror = on ? '1' : '0';
     root.dataset.eyeHemi = state.eye === 'left' ? 'left' : 'right';
     if (D.body) D.body.dataset.faceMirror = on ? '1' : '0';
@@ -951,6 +1019,10 @@ let D = document;
       fx = 0.5;
       fy = 0.5;
     }
+    if (thirdEyeFace()) {
+      fx = (lx + rx) / 2;
+      fy = (ly + ry) / 2;
+    }
     state.focus.x = +fx.toFixed(4);
     state.focus.y = +fy.toFixed(4);
 
@@ -970,6 +1042,7 @@ let D = document;
   }
 
   function mirrorPeerHook(hook, organ, peerView) {
+    if (thirdEyeFace()) return;
     if (W.NestGateHooks && typeof W.NestGateHooks.pull === 'function') {
       W.NestGateHooks.pull(hook, organ || 'chipmunk', { foldKlein: organ === 'klein' });
     }
@@ -1221,6 +1294,7 @@ let D = document;
   }
 
   function scheduleAutonomicBlink() {
+    if (thirdEyeFace()) return;
     if (autoBlinkTimer) clearTimeout(autoBlinkTimer);
     // Natural calm blink every ~1.5π seconds (4.3s – 5.6s); Left & Right blink, 3rd Eye stays wide open!
     let delayMs = Math.round(4300 + Math.random() * 1300);
@@ -1322,6 +1396,21 @@ let D = document;
         if (ev && ev.shiftKey) launchThirdEyeTriangle();
         else if (W.hudOne && typeof W.hudOne.show === 'function') W.hudOne.show('eyes');
         else launchThirdEyeTriangle();
+        D.body.setAttribute('data-third-eye', 'open');
+        D.body.setAttribute('data-eyes-view', (ev && ev.shiftKey) ? 'third-eye' : 'eyes');
+        let one = D.getElementById('hud-one');
+        if (one) one.setAttribute('data-eyes-open', '1');
+        else if (!(W.hudOne && typeof W.hudOne.show === 'function')) {
+          let panel = D.getElementById('sc-eyes-view');
+          if (!panel) {
+            panel = D.createElement('aside');
+            panel.id = 'sc-eyes-view';
+            panel.setAttribute('aria-label', 'eyes');
+            panel.innerHTML = '<strong>eyes</strong><span>third eye</span>';
+            D.body.appendChild(panel);
+          }
+          panel.hidden = false;
+        }
       };
       D.getElementById('sc-blink-btn').onclick = function () { toggleComparator(); };
       let p3btn = D.getElementById('sc-pure3rd-btn');
@@ -1340,6 +1429,26 @@ let D = document;
         };
       }
     }
+    D.querySelectorAll('button[data-sky="sun"], button[data-sky="moon"]').forEach(function (btn) {
+      if (btn.dataset.skyWired === '1') return;
+      btn.dataset.skyWired = '1';
+      let name = btn.getAttribute('data-sky') || '';
+      btn.title = name + ' · sky reference';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', function () {
+        D.querySelectorAll('button[data-sky]').forEach(function (other) {
+          let on = other === btn;
+          other.classList.toggle('on', on);
+          other.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        D.documentElement.dataset.sky = name;
+        try {
+          let u = new URL(W.location.href);
+          u.searchParams.set('sky', name);
+          W.history.replaceState(null, '', u.toString());
+        } catch (e) {}
+      });
+    });
 
     // bingoCube QR Pairing Modal (First Mobile = Pixel 8a on grapheneGate; NEVER 127.0.0.1 — always π-Body IP!)
     if (!D.getElementById('sc-pair-modal')) {
@@ -1415,7 +1524,7 @@ let D = document;
     }
 
     // Embedded Mobile Left-Eye Twin
-    if (state.eye === 'right' && params.get('twin') !== '1' && !D.getElementById('sc-left-twin')) {
+    if (!thirdEyeFace() && state.eye === 'right' && params.get('twin') !== '1' && !D.getElementById('sc-left-twin')) {
       let tw = D.createElement('aside');
       tw.id = 'sc-left-twin';
       tw.innerHTML = ''

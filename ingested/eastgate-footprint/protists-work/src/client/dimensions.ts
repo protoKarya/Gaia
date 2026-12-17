@@ -15,7 +15,6 @@ import type { Command } from '../core/commands.js';
 import { registerComputation } from '../core/reactive.js';
 import type { DerivedComputation } from '../core/reactive.js';
 import { extractCoords } from '../core/geometry.js';
-import { Some, None } from '@protokarya/rustscript';
 
 let map: L.Map | null = null;
 const dimensionLayer: L.LayerGroup = L.layerGroup();
@@ -117,14 +116,14 @@ const dimensionReactiveComputation: DerivedComputation<Command[]> = {
   watchComponents: ['geometry'],
 
   dependencies(): EntityId[] {
-    return store
-      .withComponent('dimension')
-      .filterMap((dimId) => {
-        const res = store.get(dimId);
-        if (!res.ok || res.value.kind !== 'dimension') return None();
-        return Some(res.value.components.dimension.targetEntityId);
-      })
-      .collect();
+    const ids: EntityId[] = [];
+    for (const dimId of store.withComponent('dimension')) {
+      const res = store.get(dimId);
+      if (res.ok && res.value.kind === 'dimension') {
+        ids.push(res.value.components.dimension.targetEntityId);
+      }
+    }
+    return ids;
   },
 
   compute(): Command[] {

@@ -24,7 +24,7 @@
       { id: "head", y: 7, color: "#ff8c6b", say: "sensors \xB7 compound eye" },
       { id: "brain", y: 6, color: "#9b7ed4", say: "flyBrain \xB7 NPU \xB7 desk" },
       { id: "heart", y: 5, color: "#fb923c", say: "pulse \xB7 Polaris \xB7 ME" },
-      { id: "guts", y: 4, color: "#ffd93d", say: "land \xB7 water \xB7 reedit" },
+      { id: "guts", y: 4, color: "#ffd93d", say: "bingoCube \xB7 land \xB7 water" },
       { id: "metabolism", y: 3, color: "#f0883e", say: "PLAY \xB7 time \xB7 rooms" },
       { id: "muscle", y: 2, color: "#d45b5b", say: "detroit \xB7 models" },
       { id: "ground", y: 1, color: "#fde047", say: "atlas \xB7 terra \xB7 spine" }
@@ -40,7 +40,7 @@
       { id: "flybrain", label: "flyBrain", layer: "brain", x: 0.5, path: "/flybrain", hemi: "3", local: true },
       { id: "neurons", label: "neurons", layer: "brain", x: 0.22, path: "/neural", hemi: "L" },
       { id: "desk", label: "desk \u2191", layer: "brain", x: 0.78, path: "https://primals.eco/", hemi: "R", external: true },
-      { id: "bingo", label: "bingoCube", layer: "brain", x: 0.35, path: "/bingo", hemi: "L", local: true },
+      { id: "bingo", label: "bingoCube", layer: "guts", x: 0.5, path: "/bingo", hemi: "3", local: true },
       { id: "animat", label: "SNN", layer: "brain", x: 0.65, path: "/flybrain#animat", hemi: "R", local: true },
       { id: "kevin", label: "kevin", layer: "heart", x: 0.28, path: "https://kevin.primals.eco/", hemi: "L", external: true },
       { id: "polaris", label: "Polaris", layer: "heart", x: 0.55, path: "/polaris", hemi: "3" },
@@ -77,7 +77,7 @@
   background:radial-gradient(circle at 50% 42%,#0b1620 0%,#05080c 62%,#02040a 100%);border-radius:8px}
 #sfp-map .sfp-node{cursor:pointer}
 #sfp-map .sfp-node:hover circle{stroke-width:3;filter:drop-shadow(0 0 6px currentColor)}
-#sfp-map .sfp-node.active circle{stroke:#fde68a;stroke-width:3}
+#sfp-map .sfp-node.active circle,#sfp-map .sfp-pi.active circle{stroke:#fde68a;stroke-width:3}
 #sfp-status{font:var(--hud-fs-kv,11px) ui-monospace,monospace;color:#94a3b8;text-align:center;margin:0}
 #sfp-actions{display:flex;flex-wrap:wrap;gap:var(--hud-gap,6px);justify-content:center;margin:0}
 body[data-self-fp="1"] #sn-footprint-live{outline:1px dashed #334155;opacity:.45}
@@ -87,6 +87,11 @@ body[data-self-fp="1"] #sn-footprint-live::before{
 html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
   min-height:calc((100dvh - var(--rail-t,32px) - var(--rail-b,32px)) * var(--pi-content-min,.68));
 }
+.sfp-flat{position:fixed!important;z-index:44;width:min(34vh,280px)!important;height:min(34vh,280px)!important;min-height:0!important;margin:0!important;padding:6px 6px 16px!important;border:1px solid #5aad72!important;border-radius:14px!important;overflow:hidden!important;box-shadow:0 12px 32px #000c}
+.sfp-flat .sfp-law,.sfp-flat .sfp-warn,.sfp-flat #sfp-status,.sfp-flat #sfp-actions{display:none!important}
+.sfp-flat #sfp-map{min-height:0!important;max-height:none!important;height:100%!important;aspect-ratio:auto!important}
+.sfp-flat::after{content:'FLAT MAP';position:absolute;left:10px;bottom:6px;z-index:2;color:#86efac;font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}
+.sfp-flat::before{content:'SHE';position:absolute;right:10px;bottom:6px;z-index:2;color:#fde68a;font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}
 `;
     function ensureCss() {
       if (document.getElementById("self-footprint-css")) return;
@@ -116,21 +121,29 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
       g += `<line x1="320" y1="36" x2="320" y2="600" stroke="#5aad72" stroke-opacity="0.4" stroke-width="2"/>`;
       g += `<ellipse cx="320" cy="260" rx="78" ry="110" fill="none" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.5"/>`;
       g += `<ellipse cx="320" cy="420" rx="78" ry="110" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5"/>`;
+      g += `<g id="sfp-pi" class="sfp-node sfp-pi" data-layer="guts" data-home="GAIA@HOME">`;
       g += `<circle cx="320" cy="340" r="40" fill="#0b0f16" stroke="#fde68a" stroke-opacity="0.7" stroke-width="1.5"/>`;
-      g += `<text x="320" y="336" text-anchor="middle" fill="#fde68a" font-size="12" font-family="ui-monospace,monospace">\u03C0 BODY</text>`;
-      g += `<text x="320" y="352" text-anchor="middle" fill="#86efac" font-size="9" font-family="ui-monospace,monospace">nestgate</text>`;
-      g += `<text x="110" y="32" fill="#a78bfa" font-size="11" font-family="ui-monospace,monospace">CIS \xB7 L \xB7 9:16</text>`;
-      g += `<text x="530" y="32" text-anchor="end" fill="#38bdf8" font-size="11" font-family="ui-monospace,monospace">TRANS \xB7 R \xB7 16:9</text>`;
+      g += `<text x="320" y="336" text-anchor="middle" fill="#fde68a" font-size="11" font-family="ui-monospace,monospace">GAIA@HOME</text>`;
+      g += `<text x="320" y="352" text-anchor="middle" fill="#86efac" font-size="8" font-family="ui-monospace,monospace">full \u03C0 body</text>`;
+      g += `<title>GAIA@HOME \xB7 full \u03C0 body</title></g>`;
+      g += `<g data-cant="left" transform="translate(108,188) rotate(90)">`;
+      g += `<rect x="-72" y="-40.5" width="144" height="81" fill="none" stroke="#a78bfa" stroke-width="1.3"/>`;
+      g += `<text x="0" y="3" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="ui-monospace,monospace" transform="rotate(-90)">16:9</text>`;
+      g += `</g>`;
+      g += `<text x="108" y="276" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="ui-monospace,monospace">90\xB0 \u2192 9:16</text>`;
+      g += `<rect x="456" y="148" width="144" height="81" fill="none" stroke="#38bdf8" stroke-width="1.2"/>`;
+      g += `<text x="528" y="194" text-anchor="middle" fill="#38bdf8" font-size="8" font-family="ui-monospace,monospace">16:9</text>`;
       g += `<text x="320" y="628" text-anchor="middle" fill="#64748b" font-size="9" font-family="ui-monospace,monospace">NOT Earth \xB7 Gaia self map</text>`;
       PATHS.forEach((p) => {
+        if (p.id === "nest") return;
         const cx = 56 + p.x * 528;
         const cy = layerY(p.layer);
         const L = LAYERS.find((l) => l.id === p.layer);
         const col = L && L.color || "#5aad72";
         const on = st.focus && st.focus.id === p.id ? " active" : "";
-        g += `<g class="sfp-node${on}" data-path="${p.id}" transform="translate(${cx},${cy})" style="color:${col}"><circle r="${on ? 15 : 11}" fill="#0b0f16" stroke="${col}" stroke-width="2"/><text y="3" text-anchor="middle" fill="${col}" font-size="7" font-family="ui-monospace,monospace">${p.label.slice(0, 9)}</text><title>${p.label} \xB7 ${p.layer} \xB7 ${hrefFor(p)}</title></g>`;
+        g += `<g class="sfp-node${on}" data-path="${p.id}" data-layer="${p.layer}" transform="translate(${cx},${cy})" style="color:${col}"><circle r="${on ? 15 : 11}" fill="#0b0f16" stroke="${col}" stroke-width="2"/><text y="3" text-anchor="middle" fill="${col}" font-size="7" font-family="ui-monospace,monospace">${p.label.slice(0, 9)}</text><title>${p.label} \xB7 ${p.layer} \xB7 ${hrefFor(p)}</title></g>`;
       });
-      return `<svg id="sfp-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${LAW}">${g}</svg>`;
+      return `<svg id="sfp-map" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${LAW}">${g}</svg>`;
     }
     function pull(p) {
       st.focus = p;
@@ -204,14 +217,34 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
       map.replaceWith(div.firstChild);
       wireMap(host);
     }
+    function highlight(layer) {
+      const map = document.getElementById("sfp-map");
+      if (!map || !layer) return;
+      map.querySelectorAll("[data-layer]").forEach((g) => {
+        g.classList.toggle("active", g.getAttribute("data-layer") === layer);
+      });
+    }
     function wireMap(host) {
       host.querySelectorAll(".sfp-node").forEach((g) => {
         g.onclick = () => {
+          if (g.getAttribute("data-home") === "GAIA@HOME") {
+            window.dispatchEvent(new CustomEvent("gaia-home", { detail: { home: "GAIA@HOME" } }));
+            return;
+          }
           const p = PATHS.find((x) => x.id === g.getAttribute("data-path"));
           if (p) pull(p);
         };
       });
+      if (st.focus) highlight(st.layer);
     }
+    window.addEventListener("gaia-tube", (ev) => {
+      const layer = ev.detail && ev.detail.layer;
+      if (!layer || ev.detail && ev.detail.source === "tube") return;
+      st.layer = layer;
+      highlight(layer);
+      const status = document.getElementById("sfp-status");
+      if (status) status.textContent = `tube \xB7 ${layer} \xB7 the man and nestgate share this stratum`;
+    });
     function fillHost(host, opts) {
       const compact = !!(opts && opts.compact);
       host.classList.add("sfp-host");
@@ -224,6 +257,7 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
       host.innerHTML = `<p class="sfp-law"><b>SELF FootPrint</b> \xB7 GAIA \xB7 nestgate \u03C0 BODY \xB7 HUD GIS</p>` + (compact ? "" : `<p class="sfp-warn">NOT World Earth \u2014 globe stays at <a href="${WORLD_FP}" rel="noopener">footprint.primals.eco</a></p>`) + renderSvg() + `<div id="sfp-status">tap a node \xB7 nestgate / HUD path \xB7 not lat/lon Earth</div><div id="sfp-actions"><a class="grx-vbtn" href="${BODY}/?from=self-fp">nestgate BODY \u2197</a><a class="grx-vbtn" href="/senses#self-fp">SELF FP desk \u2197</a><a class="grx-vbtn" href="${WORLD_FP}" rel="noopener" title="OTHER organ \xB7 Earth globe">World Earth GIS \u2197</a></div>`;
       wireMap(host);
       st.host = host;
+      if (wantCorner(host)) seatFlat(host);
       try {
         const raw = sessionStorage.getItem("gaiaSelfFp");
         if (raw) {
@@ -238,6 +272,17 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
       } catch (_) {
       }
       return host;
+    }
+    function wantCorner(host) {
+      if (!host) return false;
+      if (host.id === "self-footprint" && !document.querySelector(".sn-dissolve-fold")) return false;
+      return !!(document.querySelector(".sn-dissolve-fold") || document.getElementById("hud-vitruvian-live") || /^hud\./.test(location.hostname || ""));
+    }
+    function seatFlat(host) {
+      host.classList.add("sfp-flat");
+      host.setAttribute("data-map", "flat");
+      if (host.parentElement !== document.body) document.body.appendChild(host);
+      window.dispatchEvent(new CustomEvent("gaia-tube-flat", { detail: { id: host.id || "self-footprint" } }));
     }
     function mountInto(el, opts) {
       ensureCss();
