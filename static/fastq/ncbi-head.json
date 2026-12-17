@@ -1,0 +1,1239 @@
+{
+  "seat": "biomeGate",
+  "method": "NCBI eutils + local blastn 16S_ribosomal_RNA",
+  "database": "16S_ribosomal_RNA",
+  "head_n": 48,
+  "evalue": "1e-5",
+  "quality": {
+    "min_qual": 20,
+    "window": 4,
+    "min_len": 50
+  },
+  "fixtures": "unassigned",
+  "projects": [
+    {
+      "run": "SRR5452557",
+      "bioproject": "PRJNA382322",
+      "title": "bacterial community growing along Nannochloropsis sp. CCAP211/78 in outdoor pilot-scale reactors Raw sequence reads",
+      "organism": "",
+      "description": "bacterial community analysis",
+      "data_type": "Raw sequence reads",
+      "runinfo": {
+        "Run": "SRR5452557",
+        "spots": "12605885",
+        "bases": "7588742770",
+        "avgLength": "602",
+        "Experiment": "SRX2741214",
+        "LibraryStrategy": "AMPLICON",
+        "LibrarySelection": "PCR",
+        "LibrarySource": "GENOMIC",
+        "LibraryLayout": "PAIRED",
+        "BioProject": "PRJNA382322",
+        "BioSample": "SAMN06704584",
+        "TaxID": "5748",
+        "ScientificName": "Nannochloropsis",
+        "SampleName": "AlgaeParc_reactors"
+      },
+      "head_reads": 48,
+      "head_kept": 46,
+      "head_hits": 43,
+      "first_id": "SRR5452557.1",
+      "first_seq": "AAGGTAAGCTGAGCCGTAGCCAGTCTGCGTTCGATTATGGCTCAGGATGAACGCTGGCGG",
+      "first_hit": {
+        "read": "SRR5452557.1",
+        "accession": "NR_102468",
+        "pident": 84.337,
+        "length": 166,
+        "evalue": "5.01e-39",
+        "bitscore": 159.0,
+        "name": "Stanieria cyanosphaera PCC 7437",
+        "taxid": "111780"
+      },
+      "mode_name": "Stigonema lichenoides",
+      "mode_n": 16,
+      "names": [
+        {
+          "name": "Stigonema lichenoides",
+          "n": 16
+        },
+        {
+          "name": "Stanieria cyanosphaera PCC 7437",
+          "n": 5
+        },
+        {
+          "name": "Cereibacter changlensis JA139",
+          "n": 2
+        },
+        {
+          "name": "Parabacteroides distasonis ATCC 8503",
+          "n": 2
+        },
+        {
+          "name": "Roseivirga thermotolerans",
+          "n": 1
+        },
+        {
+          "name": "Megasphaera jansseni",
+          "n": 1
+        },
+        {
+          "name": "Roseovarius tibetensis",
+          "n": 1
+        },
+        {
+          "name": "Affixifilum floridanum",
+          "n": 1
+        },
+        {
+          "name": "Bifidobacterium adolescentis ATCC 15703",
+          "n": 1
+        },
+        {
+          "name": "Marinicella litoralis",
+          "n": 1
+        },
+        {
+          "name": "Parasedimentitalea huanghaiensis",
+          "n": 1
+        },
+        {
+          "name": "Blautia producta ATCC 27340 = DSM 2950",
+          "n": 1
+        }
+      ],
+      "hits": [
+        {
+          "read": "SRR5452557.1",
+          "accession": "NR_102468",
+          "pident": 84.337,
+          "length": 166,
+          "evalue": "5.01e-39",
+          "bitscore": 159.0,
+          "name": "Stanieria cyanosphaera PCC 7437",
+          "taxid": "111780"
+        },
+        {
+          "read": "SRR5452557.2",
+          "accession": "NR_148597",
+          "pident": 96.552,
+          "length": 87,
+          "evalue": "2.03e-35",
+          "bitscore": 147.0,
+          "name": "Roseivirga thermotolerans",
+          "taxid": "1758176"
+        },
+        {
+          "read": "SRR5452557.3",
+          "accession": "NR_201793",
+          "pident": 97.5,
+          "length": 120,
+          "evalue": "1.24e-53",
+          "bitscore": 207.0,
+          "name": "Megasphaera jansseni",
+          "taxid": "3345340"
+        },
+        {
+          "read": "SRR5452557.4",
+          "accession": "NR_189723",
+          "pident": 95.522,
+          "length": 134,
+          "evalue": "8.10e-57",
+          "bitscore": 219.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.6",
+          "accession": "NR_165701",
+          "pident": 94.706,
+          "length": 170,
+          "evalue": "7.93e-72",
+          "bitscore": 268.0,
+          "name": "Roseovarius tibetensis",
+          "taxid": "2685897"
+        },
+        {
+          "read": "SRR5452557.7",
+          "accession": "NR_189723",
+          "pident": 94.776,
+          "length": 134,
+          "evalue": "3.81e-55",
+          "bitscore": 213.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.8",
+          "accession": "NR_177658",
+          "pident": 88.55,
+          "length": 262,
+          "evalue": "1.58e-85",
+          "bitscore": 315.0,
+          "name": "Affixifilum floridanum",
+          "taxid": "2769867"
+        },
+        {
+          "read": "SRR5452557.9",
+          "accession": "NR_189723",
+          "pident": 95.62,
+          "length": 137,
+          "evalue": "1.53e-58",
+          "bitscore": 224.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.10",
+          "accession": "NR_042564",
+          "pident": 97.778,
+          "length": 225,
+          "evalue": "7.55e-108",
+          "bitscore": 388.0,
+          "name": "Cereibacter changlensis JA139",
+          "taxid": "1188249"
+        },
+        {
+          "read": "SRR5452557.11",
+          "accession": "NR_074376",
+          "pident": 98.837,
+          "length": 172,
+          "evalue": "1.31e-84",
+          "bitscore": 311.0,
+          "name": "Parabacteroides distasonis ATCC 8503",
+          "taxid": "435591"
+        },
+        {
+          "read": "SRR5452557.12",
+          "accession": "NR_102468",
+          "pident": 84.94,
+          "length": 166,
+          "evalue": "5.12e-40",
+          "bitscore": 163.0,
+          "name": "Stanieria cyanosphaera PCC 7437",
+          "taxid": "111780"
+        },
+        {
+          "read": "SRR5452557.13",
+          "accession": "NR_189723",
+          "pident": 97.015,
+          "length": 134,
+          "evalue": "7.61e-59",
+          "bitscore": 226.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.14",
+          "accession": "NR_074802",
+          "pident": 97.647,
+          "length": 170,
+          "evalue": "3.68e-80",
+          "bitscore": 296.0,
+          "name": "Bifidobacterium adolescentis ATCC 15703",
+          "taxid": "367928"
+        },
+        {
+          "read": "SRR5452557.15",
+          "accession": "NR_189723",
+          "pident": 95.62,
+          "length": 137,
+          "evalue": "1.73e-58",
+          "bitscore": 224.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.16",
+          "accession": "NR_189723",
+          "pident": 96.154,
+          "length": 130,
+          "evalue": "2.91e-55",
+          "bitscore": 213.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.17",
+          "accession": "NR_189723",
+          "pident": 96.269,
+          "length": 134,
+          "evalue": "9.70e-58",
+          "bitscore": 222.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.18",
+          "accession": "NR_112913",
+          "pident": 99.419,
+          "length": 172,
+          "evalue": "3.59e-85",
+          "bitscore": 313.0,
+          "name": "Marinicella litoralis",
+          "taxid": "644220"
+        },
+        {
+          "read": "SRR5452557.19",
+          "accession": "NR_189723",
+          "pident": 94.891,
+          "length": 137,
+          "evalue": "8.14e-57",
+          "bitscore": 219.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.20",
+          "accession": "NR_180992",
+          "pident": 100.0,
+          "length": 64,
+          "evalue": "3.27e-27",
+          "bitscore": 119.0,
+          "name": "Parasedimentitalea huanghaiensis",
+          "taxid": "2682100"
+        },
+        {
+          "read": "SRR5452557.21",
+          "accession": "NR_113270",
+          "pident": 94.403,
+          "length": 268,
+          "evalue": "5.34e-115",
+          "bitscore": 412.0,
+          "name": "Blautia producta ATCC 27340 = DSM 2950",
+          "taxid": "1121114"
+        },
+        {
+          "read": "SRR5452557.22",
+          "accession": "NR_201849",
+          "pident": 99.405,
+          "length": 168,
+          "evalue": "6.04e-83",
+          "bitscore": 305.0,
+          "name": "Phytobacter cepae",
+          "taxid": "3458728"
+        },
+        {
+          "read": "SRR5452557.23",
+          "accession": "NR_113152",
+          "pident": 100.0,
+          "length": 244,
+          "evalue": "1.04e-126",
+          "bitscore": 451.0,
+          "name": "Alistipes putredinis",
+          "taxid": "28117"
+        },
+        {
+          "read": "SRR5452557.24",
+          "accession": "NR_102468",
+          "pident": 86.145,
+          "length": 166,
+          "evalue": "2.28e-43",
+          "bitscore": 174.0,
+          "name": "Stanieria cyanosphaera PCC 7437",
+          "taxid": "111780"
+        },
+        {
+          "read": "SRR5452557.25",
+          "accession": "NR_074376",
+          "pident": 99.634,
+          "length": 273,
+          "evalue": "4.06e-141",
+          "bitscore": 499.0,
+          "name": "Parabacteroides distasonis ATCC 8503",
+          "taxid": "435591"
+        },
+        {
+          "read": "SRR5452557.27",
+          "accession": "NR_189723",
+          "pident": 96.35,
+          "length": 137,
+          "evalue": "6.21e-59",
+          "bitscore": 226.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.28",
+          "accession": "NR_175449",
+          "pident": 98.387,
+          "length": 62,
+          "evalue": "1.97e-24",
+          "bitscore": 110.0,
+          "name": "Roseicyclus persicicus",
+          "taxid": "2650661"
+        },
+        {
+          "read": "SRR5452557.29",
+          "accession": "NR_074784",
+          "pident": 98.246,
+          "length": 171,
+          "evalue": "2.81e-81",
+          "bitscore": 300.0,
+          "name": "Bacteroides fragilis NCTC 9343",
+          "taxid": "272559"
+        },
+        {
+          "read": "SRR5452557.30",
+          "accession": "NR_042776",
+          "pident": 100.0,
+          "length": 270,
+          "evalue": "4.06e-141",
+          "bitscore": 499.0,
+          "name": "Streptococcus salivarius",
+          "taxid": "1304"
+        },
+        {
+          "read": "SRR5452557.31",
+          "accession": "NR_189723",
+          "pident": 97.08,
+          "length": 137,
+          "evalue": "1.64e-60",
+          "bitscore": 231.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.32",
+          "accession": "NR_189723",
+          "pident": 96.269,
+          "length": 134,
+          "evalue": "3.54e-57",
+          "bitscore": 220.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.33",
+          "accession": "NR_116737",
+          "pident": 98.238,
+          "length": 227,
+          "evalue": "1.28e-110",
+          "bitscore": 398.0,
+          "name": "Alteromonas australica",
+          "taxid": "589873"
+        },
+        {
+          "read": "SRR5452557.34",
+          "accession": "NR_189723",
+          "pident": 95.62,
+          "length": 137,
+          "evalue": "2.78e-57",
+          "bitscore": 220.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.36",
+          "accession": "NR_026185",
+          "pident": 100.0,
+          "length": 257,
+          "evalue": "6.62e-134",
+          "bitscore": 475.0,
+          "name": "Rhodococcus ruber",
+          "taxid": "1830"
+        },
+        {
+          "read": "SRR5452557.37",
+          "accession": "NR_117642",
+          "pident": 95.928,
+          "length": 221,
+          "evalue": "5.90e-99",
+          "bitscore": 359.0,
+          "name": "Fluviimonas pallidilutea",
+          "taxid": "1165102"
+        },
+        {
+          "read": "SRR5452557.38",
+          "accession": "NR_044437",
+          "pident": 98.431,
+          "length": 255,
+          "evalue": "3.89e-126",
+          "bitscore": 449.0,
+          "name": "Seohaeicola saemankumensis",
+          "taxid": "481181"
+        },
+        {
+          "read": "SRR5452557.39",
+          "accession": "NR_102468",
+          "pident": 86.747,
+          "length": 166,
+          "evalue": "5.53e-45",
+          "bitscore": 180.0,
+          "name": "Stanieria cyanosphaera PCC 7437",
+          "taxid": "111780"
+        },
+        {
+          "read": "SRR5452557.41",
+          "accession": "NR_189723",
+          "pident": 97.08,
+          "length": 137,
+          "evalue": "1.38e-60",
+          "bitscore": 231.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.42",
+          "accession": "NR_042564",
+          "pident": 100.0,
+          "length": 262,
+          "evalue": "1.06e-136",
+          "bitscore": 484.0,
+          "name": "Cereibacter changlensis JA139",
+          "taxid": "1188249"
+        },
+        {
+          "read": "SRR5452557.43",
+          "accession": "NR_189723",
+          "pident": 97.015,
+          "length": 134,
+          "evalue": "6.78e-59",
+          "bitscore": 226.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.45",
+          "accession": "NR_102468",
+          "pident": 86.145,
+          "length": 166,
+          "evalue": "2.23e-43",
+          "bitscore": 174.0,
+          "name": "Stanieria cyanosphaera PCC 7437",
+          "taxid": "111780"
+        },
+        {
+          "read": "SRR5452557.46",
+          "accession": "NR_189723",
+          "pident": 97.08,
+          "length": 137,
+          "evalue": "1.39e-60",
+          "bitscore": 231.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR5452557.47",
+          "accession": "NR_118555",
+          "pident": 98.333,
+          "length": 60,
+          "evalue": "2.99e-23",
+          "bitscore": 106.0,
+          "name": "Komvophoron kgarii",
+          "taxid": "1434068"
+        },
+        {
+          "read": "SRR5452557.48",
+          "accession": "NR_189723",
+          "pident": 97.08,
+          "length": 137,
+          "evalue": "1.64e-60",
+          "bitscore": 231.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        }
+      ],
+      "species_calls": [
+        {
+          "read": "SRR5452557.25",
+          "accession": "NR_074376",
+          "pident": 99.634,
+          "length": 273,
+          "evalue": "4.06e-141",
+          "bitscore": 499.0,
+          "name": "Parabacteroides distasonis ATCC 8503",
+          "taxid": "435591"
+        },
+        {
+          "read": "SRR5452557.30",
+          "accession": "NR_042776",
+          "pident": 100.0,
+          "length": 270,
+          "evalue": "4.06e-141",
+          "bitscore": 499.0,
+          "name": "Streptococcus salivarius",
+          "taxid": "1304"
+        },
+        {
+          "read": "SRR5452557.36",
+          "accession": "NR_026185",
+          "pident": 100.0,
+          "length": 257,
+          "evalue": "6.62e-134",
+          "bitscore": 475.0,
+          "name": "Rhodococcus ruber",
+          "taxid": "1830"
+        },
+        {
+          "read": "SRR5452557.38",
+          "accession": "NR_044437",
+          "pident": 98.431,
+          "length": 255,
+          "evalue": "3.89e-126",
+          "bitscore": 449.0,
+          "name": "Seohaeicola saemankumensis",
+          "taxid": "481181"
+        },
+        {
+          "read": "SRR5452557.42",
+          "accession": "NR_042564",
+          "pident": 100.0,
+          "length": 262,
+          "evalue": "1.06e-136",
+          "bitscore": 484.0,
+          "name": "Cereibacter changlensis JA139",
+          "taxid": "1188249"
+        }
+      ],
+      "species_call_n": 5
+    },
+    {
+      "run": "SRR7760408",
+      "bioproject": "PRJNA488170",
+      "title": "Bacterial composition of Nannochloropsis sp. CCAP211/78 in outdoor reactors Raw sequence reads",
+      "organism": "",
+      "description": "Bacterial profile of Nannochloropsis sp. CCAP211/78 in outdoor cultivation",
+      "data_type": "Raw sequence reads",
+      "runinfo": {
+        "Run": "SRR7760408",
+        "spots": "11891123",
+        "bases": "7158456046",
+        "avgLength": "602",
+        "Experiment": "SRX4616069",
+        "LibraryStrategy": "AMPLICON",
+        "LibrarySelection": "PCR",
+        "LibrarySource": "GENOMIC",
+        "LibraryLayout": "PAIRED",
+        "BioProject": "PRJNA488170",
+        "BioSample": "SAMN09926139",
+        "TaxID": "5748",
+        "ScientificName": "Nannochloropsis",
+        "SampleName": "Bacterial composition of Nannochloropsis sp. CCAP211/78 from two outdoor bioreactors"
+      },
+      "head_reads": 48,
+      "head_kept": 48,
+      "head_hits": 48,
+      "first_id": "SRR7760408.1",
+      "first_seq": "TAATACGTCTAGCCGTGACCGTGACATCGGGACTACTGGGGTTTCTAATCCTGTTCGATC",
+      "first_hit": {
+        "read": "SRR7760408.1",
+        "accession": "NR_180177",
+        "pident": 88.235,
+        "length": 238,
+        "evalue": "1.09e-76",
+        "bitscore": 285.0,
+        "name": "Puteibacter caeruleilacunae",
+        "taxid": "2528631"
+      },
+      "mode_name": "Thiovirga sulfuroxydans",
+      "mode_n": 3,
+      "names": [
+        {
+          "name": "Thiovirga sulfuroxydans",
+          "n": 3
+        },
+        {
+          "name": "Lactonifactor longoviformis",
+          "n": 2
+        },
+        {
+          "name": "Acetobacter suratthaniensis",
+          "n": 2
+        },
+        {
+          "name": "Isosphaera pallida",
+          "n": 2
+        },
+        {
+          "name": "Puteibacter caeruleilacunae",
+          "n": 1
+        },
+        {
+          "name": "Tichowtungia aerotolerans",
+          "n": 1
+        },
+        {
+          "name": "Xinfangfangia pollutisoli",
+          "n": 1
+        },
+        {
+          "name": "Chryseolinea soli",
+          "n": 1
+        },
+        {
+          "name": "Lentilitoribacter donghaensis",
+          "n": 1
+        },
+        {
+          "name": "Kosakonia quasisacchari",
+          "n": 1
+        },
+        {
+          "name": "Stigonema lichenoides",
+          "n": 1
+        },
+        {
+          "name": "Smithella propionica",
+          "n": 1
+        }
+      ],
+      "hits": [
+        {
+          "read": "SRR7760408.1",
+          "accession": "NR_180177",
+          "pident": 88.235,
+          "length": 238,
+          "evalue": "1.09e-76",
+          "bitscore": 285.0,
+          "name": "Puteibacter caeruleilacunae",
+          "taxid": "2528631"
+        },
+        {
+          "read": "SRR7760408.2",
+          "accession": "NR_181042",
+          "pident": 85.401,
+          "length": 274,
+          "evalue": "1.60e-75",
+          "bitscore": 281.0,
+          "name": "Tichowtungia aerotolerans",
+          "taxid": "2697043"
+        },
+        {
+          "read": "SRR7760408.3",
+          "accession": "NR_043551",
+          "pident": 78.421,
+          "length": 190,
+          "evalue": "5.25e-25",
+          "bitscore": 113.0,
+          "name": "Lactonifactor longoviformis",
+          "taxid": "341220"
+        },
+        {
+          "read": "SRR7760408.4",
+          "accession": "NR_040986",
+          "pident": 95.618,
+          "length": 251,
+          "evalue": "2.99e-112",
+          "bitscore": 403.0,
+          "name": "Thiovirga sulfuroxydans",
+          "taxid": "243838"
+        },
+        {
+          "read": "SRR7760408.5",
+          "accession": "NR_181815",
+          "pident": 98.438,
+          "length": 256,
+          "evalue": "1.07e-126",
+          "bitscore": 451.0,
+          "name": "Xinfangfangia pollutisoli",
+          "taxid": "2865960"
+        },
+        {
+          "read": "SRR7760408.6",
+          "accession": "NR_040986",
+          "pident": 90.991,
+          "length": 222,
+          "evalue": "1.81e-79",
+          "bitscore": 294.0,
+          "name": "Thiovirga sulfuroxydans",
+          "taxid": "243838"
+        },
+        {
+          "read": "SRR7760408.7",
+          "accession": "NR_165708",
+          "pident": 91.81,
+          "length": 232,
+          "evalue": "2.82e-87",
+          "bitscore": 320.0,
+          "name": "Chryseolinea soli",
+          "taxid": "2321403"
+        },
+        {
+          "read": "SRR7760408.8",
+          "accession": "NR_132291",
+          "pident": 98.343,
+          "length": 181,
+          "evalue": "9.08e-87",
+          "bitscore": 318.0,
+          "name": "Lentilitoribacter donghaensis",
+          "taxid": "1215923"
+        },
+        {
+          "read": "SRR7760408.9",
+          "accession": "NR_169476",
+          "pident": 99.618,
+          "length": 262,
+          "evalue": "5.21e-135",
+          "bitscore": 479.0,
+          "name": "Kosakonia quasisacchari",
+          "taxid": "2529380"
+        },
+        {
+          "read": "SRR7760408.10",
+          "accession": "NR_189723",
+          "pident": 97.08,
+          "length": 137,
+          "evalue": "1.54e-60",
+          "bitscore": 231.0,
+          "name": "Stigonema lichenoides",
+          "taxid": "3085358"
+        },
+        {
+          "read": "SRR7760408.11",
+          "accession": "NR_024989",
+          "pident": 90.0,
+          "length": 160,
+          "evalue": "6.61e-54",
+          "bitscore": 209.0,
+          "name": "Smithella propionica",
+          "taxid": "92485"
+        },
+        {
+          "read": "SRR7760408.12",
+          "accession": "NR_146709",
+          "pident": 87.045,
+          "length": 247,
+          "evalue": "9.39e-73",
+          "bitscore": 272.0,
+          "name": "Acetobacter suratthaniensis",
+          "taxid": "1502841"
+        },
+        {
+          "read": "SRR7760408.13",
+          "accession": "NR_025795",
+          "pident": 85.965,
+          "length": 228,
+          "evalue": "1.13e-61",
+          "bitscore": 235.0,
+          "name": "Desulfatibacillum alkenivorans",
+          "taxid": "259354"
+        },
+        {
+          "read": "SRR7760408.14",
+          "accession": "NR_147747",
+          "pident": 98.805,
+          "length": 251,
+          "evalue": "5.37e-125",
+          "bitscore": 446.0,
+          "name": "Sulfuricaulis limicola",
+          "taxid": "1620215"
+        },
+        {
+          "read": "SRR7760408.15",
+          "accession": "NR_173563",
+          "pident": 94.915,
+          "length": 59,
+          "evalue": "7.73e-19",
+          "bitscore": 93.5,
+          "name": "Pirellulimonas nuda",
+          "taxid": "2528009"
+        },
+        {
+          "read": "SRR7760408.16",
+          "accession": "NR_074634",
+          "pident": 97.222,
+          "length": 252,
+          "evalue": "1.78e-119",
+          "bitscore": 427.0,
+          "name": "Agathobacter rectalis ATCC 33656",
+          "taxid": "515619"
+        },
+        {
+          "read": "SRR7760408.17",
+          "accession": "NR_112931",
+          "pident": 90.545,
+          "length": 275,
+          "evalue": "1.52e-100",
+          "bitscore": 364.0,
+          "name": "Bacteroides acidifaciens",
+          "taxid": "85831"
+        },
+        {
+          "read": "SRR7760408.18",
+          "accession": "NR_074534",
+          "pident": 88.542,
+          "length": 96,
+          "evalue": "1.72e-25",
+          "bitscore": 115.0,
+          "name": "Isosphaera pallida",
+          "taxid": "128"
+        },
+        {
+          "read": "SRR7760408.19",
+          "accession": "NR_109657",
+          "pident": 90.968,
+          "length": 155,
+          "evalue": "5.45e-54",
+          "bitscore": 209.0,
+          "name": "Dehalogenimonas alkenigignens",
+          "taxid": "1217799"
+        },
+        {
+          "read": "SRR7760408.20",
+          "accession": "NR_117174",
+          "pident": 88.298,
+          "length": 94,
+          "evalue": "2.22e-24",
+          "bitscore": 111.0,
+          "name": "Paraclostridium tenue",
+          "taxid": "1737"
+        },
+        {
+          "read": "SRR7760408.21",
+          "accession": "NR_074606",
+          "pident": 91.667,
+          "length": 276,
+          "evalue": "5.44e-105",
+          "bitscore": 379.0,
+          "name": "Thermovirga lienii",
+          "taxid": "336261"
+        },
+        {
+          "read": "SRR7760408.22",
+          "accession": "NR_199931",
+          "pident": 98.678,
+          "length": 227,
+          "evalue": "2.73e-112",
+          "bitscore": 403.0,
+          "name": "Acetobacterium malicum subsp. dehalogenans DSM 11527",
+          "taxid": "1068975"
+        },
+        {
+          "read": "SRR7760408.23",
+          "accession": "NR_156139",
+          "pident": 94.69,
+          "length": 113,
+          "evalue": "7.41e-44",
+          "bitscore": 176.0,
+          "name": "Pseudactinotalea terrae",
+          "taxid": "1743262"
+        },
+        {
+          "read": "SRR7760408.24",
+          "accession": "NR_134014",
+          "pident": 98.047,
+          "length": 256,
+          "evalue": "5.02e-125",
+          "bitscore": 446.0,
+          "name": "Albidovulum aquaemixtae",
+          "taxid": "1542388"
+        },
+        {
+          "read": "SRR7760408.25",
+          "accession": "NR_043551",
+          "pident": 78.421,
+          "length": 190,
+          "evalue": "5.34e-25",
+          "bitscore": 113.0,
+          "name": "Lactonifactor longoviformis",
+          "taxid": "341220"
+        },
+        {
+          "read": "SRR7760408.26",
+          "accession": "NR_146709",
+          "pident": 86.8,
+          "length": 250,
+          "evalue": "9.01e-73",
+          "bitscore": 272.0,
+          "name": "Acetobacter suratthaniensis",
+          "taxid": "1502841"
+        },
+        {
+          "read": "SRR7760408.27",
+          "accession": "NR_189261",
+          "pident": 88.073,
+          "length": 218,
+          "evalue": "8.24e-68",
+          "bitscore": 255.0,
+          "name": "Fontisphaera persica",
+          "taxid": "2974023"
+        },
+        {
+          "read": "SRR7760408.28",
+          "accession": "NR_181576",
+          "pident": 75.595,
+          "length": 168,
+          "evalue": "2.41e-13",
+          "bitscore": 75.0,
+          "name": "Methyloterricola oryzae",
+          "taxid": "1495050"
+        },
+        {
+          "read": "SRR7760408.29",
+          "accession": "NR_180824",
+          "pident": 80.252,
+          "length": 238,
+          "evalue": "2.46e-43",
+          "bitscore": 174.0,
+          "name": "Victivallis lenta",
+          "taxid": "2606640"
+        },
+        {
+          "read": "SRR7760408.30",
+          "accession": "NR_148655",
+          "pident": 73.43,
+          "length": 207,
+          "evalue": "4.65e-10",
+          "bitscore": 63.9,
+          "name": "Pseudoflavitalea soli",
+          "taxid": "1542729"
+        },
+        {
+          "read": "SRR7760408.31",
+          "accession": "NR_133813",
+          "pident": 84.667,
+          "length": 150,
+          "evalue": "4.63e-36",
+          "bitscore": 150.0,
+          "name": "Pelolinea submarina",
+          "taxid": "913107"
+        },
+        {
+          "read": "SRR7760408.32",
+          "accession": "NR_146023",
+          "pident": 95.819,
+          "length": 287,
+          "evalue": "1.48e-130",
+          "bitscore": 464.0,
+          "name": "Stenotrophobacter terrae",
+          "taxid": "1458337"
+        },
+        {
+          "read": "SRR7760408.33",
+          "accession": "NR_156102",
+          "pident": 93.151,
+          "length": 73,
+          "evalue": "2.88e-23",
+          "bitscore": 108.0,
+          "name": "Racemicystis persica",
+          "taxid": "1885912"
+        },
+        {
+          "read": "SRR7760408.34",
+          "accession": "NR_180834",
+          "pident": 90.0,
+          "length": 60,
+          "evalue": "1.91e-14",
+          "bitscore": 78.7,
+          "name": "Stecheria intestinalis",
+          "taxid": "2606630"
+        },
+        {
+          "read": "SRR7760408.35",
+          "accession": "NR_126176",
+          "pident": 90.566,
+          "length": 159,
+          "evalue": "2.39e-53",
+          "bitscore": 207.0,
+          "name": "Desulfatiglans parachlorophenolica",
+          "taxid": "1261393"
+        },
+        {
+          "read": "SRR7760408.36",
+          "accession": "NR_074784",
+          "pident": 99.145,
+          "length": 234,
+          "evalue": "7.61e-118",
+          "bitscore": 422.0,
+          "name": "Bacteroides fragilis NCTC 9343",
+          "taxid": "272559"
+        },
+        {
+          "read": "SRR7760408.37",
+          "accession": "NR_180841",
+          "pident": 95.455,
+          "length": 264,
+          "evalue": "8.65e-118",
+          "bitscore": 422.0,
+          "name": "Tritonibacter litoralis",
+          "taxid": "2662264"
+        },
+        {
+          "read": "SRR7760408.38",
+          "accession": "NR_158080",
+          "pident": 85.417,
+          "length": 144,
+          "evalue": "3.97e-36",
+          "bitscore": 150.0,
+          "name": "Streptomyces xylanilyticus",
+          "taxid": "1807871"
+        },
+        {
+          "read": "SRR7760408.39",
+          "accession": "NR_040986",
+          "pident": 94.161,
+          "length": 274,
+          "evalue": "4.21e-116",
+          "bitscore": 416.0,
+          "name": "Thiovirga sulfuroxydans",
+          "taxid": "243838"
+        },
+        {
+          "read": "SRR7760408.40",
+          "accession": "NR_074534",
+          "pident": 88.043,
+          "length": 92,
+          "evalue": "2.83e-23",
+          "bitscore": 108.0,
+          "name": "Isosphaera pallida",
+          "taxid": "128"
+        },
+        {
+          "read": "SRR7760408.41",
+          "accession": "NR_152674",
+          "pident": 74.793,
+          "length": 242,
+          "evalue": "1.52e-20",
+          "bitscore": 99.0,
+          "name": "Haoranjiania flava",
+          "taxid": "1856322"
+        },
+        {
+          "read": "SRR7760408.42",
+          "accession": "NR_116388",
+          "pident": 99.627,
+          "length": 268,
+          "evalue": "2.28e-138",
+          "bitscore": 490.0,
+          "name": "Denitrificimonas caeni",
+          "taxid": "521720"
+        },
+        {
+          "read": "SRR7760408.43",
+          "accession": "NR_074420",
+          "pident": 86.777,
+          "length": 121,
+          "evalue": "1.26e-31",
+          "bitscore": 135.0,
+          "name": "Haliscomenobacter hydrossis",
+          "taxid": "2350"
+        },
+        {
+          "read": "SRR7760408.44",
+          "accession": "NR_029161",
+          "pident": 98.955,
+          "length": 287,
+          "evalue": "1.45e-145",
+          "bitscore": 514.0,
+          "name": "Comamonas testosteroni",
+          "taxid": "285"
+        },
+        {
+          "read": "SRR7760408.45",
+          "accession": "NR_201717",
+          "pident": 98.305,
+          "length": 236,
+          "evalue": "1.31e-115",
+          "bitscore": 414.0,
+          "name": "Cognatiyoonia denitrificans",
+          "taxid": "3237238"
+        },
+        {
+          "read": "SRR7760408.46",
+          "accession": "NR_164634",
+          "pident": 98.276,
+          "length": 58,
+          "evalue": "1.27e-21",
+          "bitscore": 102.0,
+          "name": "Bifidobacterium rousetti",
+          "taxid": "2045439"
+        },
+        {
+          "read": "SRR7760408.47",
+          "accession": "NR_074116",
+          "pident": 81.081,
+          "length": 259,
+          "evalue": "9.91e-53",
+          "bitscore": 206.0,
+          "name": "Dehalococcoides mccartyi 195",
+          "taxid": "243164"
+        },
+        {
+          "read": "SRR7760408.48",
+          "accession": "NR_132293",
+          "pident": 90.038,
+          "length": 261,
+          "evalue": "4.26e-91",
+          "bitscore": 333.0,
+          "name": "Thermomarinilinea lacunifontana",
+          "taxid": "1081799"
+        }
+      ],
+      "species_calls": [
+        {
+          "read": "SRR7760408.5",
+          "accession": "NR_181815",
+          "pident": 98.438,
+          "length": 256,
+          "evalue": "1.07e-126",
+          "bitscore": 451.0,
+          "name": "Xinfangfangia pollutisoli",
+          "taxid": "2865960"
+        },
+        {
+          "read": "SRR7760408.9",
+          "accession": "NR_169476",
+          "pident": 99.618,
+          "length": 262,
+          "evalue": "5.21e-135",
+          "bitscore": 479.0,
+          "name": "Kosakonia quasisacchari",
+          "taxid": "2529380"
+        },
+        {
+          "read": "SRR7760408.14",
+          "accession": "NR_147747",
+          "pident": 98.805,
+          "length": 251,
+          "evalue": "5.37e-125",
+          "bitscore": 446.0,
+          "name": "Sulfuricaulis limicola",
+          "taxid": "1620215"
+        },
+        {
+          "read": "SRR7760408.16",
+          "accession": "NR_074634",
+          "pident": 97.222,
+          "length": 252,
+          "evalue": "1.78e-119",
+          "bitscore": 427.0,
+          "name": "Agathobacter rectalis ATCC 33656",
+          "taxid": "515619"
+        },
+        {
+          "read": "SRR7760408.24",
+          "accession": "NR_134014",
+          "pident": 98.047,
+          "length": 256,
+          "evalue": "5.02e-125",
+          "bitscore": 446.0,
+          "name": "Albidovulum aquaemixtae",
+          "taxid": "1542388"
+        },
+        {
+          "read": "SRR7760408.42",
+          "accession": "NR_116388",
+          "pident": 99.627,
+          "length": 268,
+          "evalue": "2.28e-138",
+          "bitscore": 490.0,
+          "name": "Denitrificimonas caeni",
+          "taxid": "521720"
+        },
+        {
+          "read": "SRR7760408.44",
+          "accession": "NR_029161",
+          "pident": 98.955,
+          "length": 287,
+          "evalue": "1.45e-145",
+          "bitscore": 514.0,
+          "name": "Comamonas testosteroni",
+          "taxid": "285"
+        }
+      ],
+      "species_call_n": 7
+    }
+  ],
+  "call_rule": "A 16S top hit is reported as a species-rank call only when percent identity is at least 97 and the alignment covers at least 250 bases. Every other hit stays a top hit with its identity and length.",
+  "blast": "blastn 2.16.0 local, db 16S_ribosomal_RNA, max_target_seqs 1, evalue 1e-5, 32 threads"
+}

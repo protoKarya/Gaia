@@ -1,6 +1,6 @@
 /**
  * ltee-core — evolved from static/ltee-core.js (RNA).
- * Protein: emitted/ltee-core.js
+ * Protein: emitted/ltee-core.js, copied to /static/ltee-core.js for the desk and Node.
  */
 // @ts-nocheck
 import { register } from "../amalgam-bus";

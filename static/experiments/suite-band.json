@@ -1,0 +1,260 @@
+{
+  "layer": "band",
+  "bins": 20,
+  "rule": "1000 trials inside the mean \u00b1 2 sd of the first 100",
+  "read": "Twenty slices of the first hundred's mean \u00b1 2 sd. A gap is an empty slice. A thin slice is under a quarter of the typical slice. A peak is taller than both neighbors and at least that typical slice.",
+  "order": [
+    "anderson-lab",
+    "gonzales",
+    "ltee",
+    "gps-molsearch"
+  ],
+  "labs": {
+    "anderson-lab": {
+      "kind": "work",
+      "title": "Anderson",
+      "metric": "spacing ratio",
+      "n": 1000,
+      "band": "0.439\u20130.568",
+      "peaks": [
+        {
+          "label": "0.465\u20130.472",
+          "n": 60
+        },
+        {
+          "label": "0.485\u20130.491",
+          "n": 77
+        },
+        {
+          "label": "0.498\u20130.504",
+          "n": 76
+        }
+      ],
+      "gaps": [
+        {
+          "label": "0.562\u20130.568",
+          "n": 0
+        }
+      ],
+      "thin": [
+        {
+          "label": "0.549\u20130.556",
+          "n": 11
+        },
+        {
+          "label": "0.556\u20130.562",
+          "n": 5
+        }
+      ],
+      "next": "The middle of the band is full. The shoulder 0.549\u20130.556 (11), 0.556\u20130.562 (5) is thin, and 0.562\u20130.568 is empty. The next trials are low disorder, with more than 8 realizations, or a larger lattice, so the spacing ratio can reach the top of this band (0.568)."
+    },
+    "gonzales": {
+      "kind": "filled",
+      "title": "Gonzales",
+      "metric": "spacing ratio",
+      "n": 1000,
+      "band": "0.493\u20130.546",
+      "peaks": [
+        {
+          "label": "0.512\u20130.514",
+          "n": 77
+        },
+        {
+          "label": "0.517\u20130.520",
+          "n": 99
+        },
+        {
+          "label": "0.522\u20130.525",
+          "n": 86
+        }
+      ],
+      "gaps": [],
+      "thin": [
+        {
+          "label": "0.541\u20130.543",
+          "n": 13
+        },
+        {
+          "label": "0.543\u20130.546",
+          "n": 6
+        }
+      ],
+      "next": "The band is filled. The peak is 0.517\u20130.520 (99 trials), on the first hundred's mean at disorder 16. The right edge 0.543\u20130.546 holds 6. A small step in disorder moves the mass into that edge."
+    },
+    "ltee": {
+      "kind": "filled",
+      "title": "LTEE",
+      "metric": "fitness",
+      "n": 1000,
+      "band": "1.629\u20131.753",
+      "peaks": [
+        {
+          "label": "1.672\u20131.679",
+          "n": 76
+        },
+        {
+          "label": "1.691\u20131.697",
+          "n": 89
+        },
+        {
+          "label": "1.710\u20131.716",
+          "n": 79
+        }
+      ],
+      "gaps": [],
+      "thin": [
+        {
+          "label": "1.629\u20131.635",
+          "n": 11
+        }
+      ],
+      "next": "The band is filled. The peak is 1.691\u20131.697 (89 trials), the pooled power-law fitness at generation 50,000. The left edge 1.629\u20131.635 holds 11. The next data is the populations separately, mutator and nonmutator, from the same LTEE table."
+    },
+    "gps-molsearch": {
+      "kind": "work",
+      "title": "MolSearch",
+      "metric": "reward",
+      "n": 1000,
+      "band": "0.790\u20130.963",
+      "peaks": [
+        {
+          "label": "0.816\u20130.825",
+          "n": 72
+        },
+        {
+          "label": "0.859\u20130.868",
+          "n": 112
+        },
+        {
+          "label": "0.885\u20130.894",
+          "n": 133
+        },
+        {
+          "label": "0.911\u20130.920",
+          "n": 67
+        },
+        {
+          "label": "0.929\u20130.937",
+          "n": 157
+        }
+      ],
+      "gaps": [
+        {
+          "label": "0.894\u20130.903",
+          "n": 0
+        },
+        {
+          "label": "0.937\u20130.946",
+          "n": 0
+        },
+        {
+          "label": "0.946\u20130.955",
+          "n": 0
+        },
+        {
+          "label": "0.955\u20130.963",
+          "n": 0
+        }
+      ],
+      "thin": [
+        {
+          "label": "0.842\u20130.851",
+          "n": 7
+        },
+        {
+          "label": "0.920\u20130.929",
+          "n": 1
+        }
+      ],
+      "next": "The reward lands in spikes. 0.894\u20130.903 is a hole, and the search stops at 0.931. The slice from 0.937\u20130.946 upward is empty through 0.963. The next trials are a longer search, aimed at that hole and at rewards above 0.931."
+    },
+    "gps-zenodo": {
+      "kind": "point",
+      "title": "GPS",
+      "metric": "weighted KS",
+      "n": 1000,
+      "point": "1.000",
+      "next": "This instrument returns one number, 1.000 weighted KS. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "gps-rcl": {
+      "kind": "point",
+      "title": "RCL",
+      "metric": "signal-to-noise",
+      "n": 1000,
+      "point": "43.134",
+      "next": "This instrument returns one number, 43.134 signal-to-noise. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "gps4drug": {
+      "kind": "point",
+      "title": "GPS4Drug",
+      "metric": "log2 fold change",
+      "n": 1000,
+      "point": "3.735",
+      "next": "This instrument returns one number, 3.735 log2 fold change. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "lithium-bioinformatics": {
+      "kind": "point",
+      "title": "FASTQ",
+      "metric": "files",
+      "n": 1000,
+      "point": "20",
+      "next": "This instrument returns one number, 20 files. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "lithium-suite": {
+      "kind": "point",
+      "title": "LiTHIUM suite",
+      "metric": "packages",
+      "n": 1000,
+      "point": "6",
+      "next": "This instrument returns one number, 6 packages. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "lithium-thesis": {
+      "kind": "point",
+      "title": "Thesis",
+      "metric": "chapters",
+      "n": 1000,
+      "point": "18",
+      "next": "This instrument returns one number, 18 chapters. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "lithium-pages": {
+      "kind": "point",
+      "title": "Pages",
+      "metric": "pages",
+      "n": 1000,
+      "point": "171",
+      "next": "This instrument returns one number, 171 pages. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "tideglass": {
+      "kind": "point",
+      "title": "tideGlass",
+      "metric": "checks",
+      "n": 1000,
+      "point": "1.000",
+      "next": "This instrument returns one number, 1.000 checks. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "tideglass-human": {
+      "kind": "point",
+      "title": "tideglass-human",
+      "metric": "score",
+      "n": 1000,
+      "point": "1.000",
+      "next": "This instrument returns one number, 1.000 score. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "tideglass-dog": {
+      "kind": "point",
+      "title": "tideglass-dog",
+      "metric": "score",
+      "n": 1000,
+      "point": "1.000",
+      "next": "This instrument returns one number, 1.000 score. 1000 copies sit on that point. The next work is a different instrument."
+    },
+    "tideglass-cat": {
+      "kind": "point",
+      "title": "tideglass-cat",
+      "metric": "score",
+      "n": 1000,
+      "point": "1.000",
+      "next": "This instrument returns one number, 1.000 score. 1000 copies sit on that point. The next work is a different instrument."
+    }
+  }
+}

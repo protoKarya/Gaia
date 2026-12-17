@@ -160,6 +160,7 @@
              err: reals > 1 ? Math.sqrt(v / (reals - 1) / reals) : null, ratios: count, hist: hist, ms: Date.now() - t0 };
   }
 
+  /* One measurement as CSV. Does not run a lattice. The caller already holds `m` from measure(). */
   function measurementCsv(m) {
     return 'dim,L,W,sites,reals,seed,window,r,err,ratios,ms\n'
       + [m.dim, m.L, m.W, m.sites, m.reals, m.seed, m.window, m.r, m.err, m.ratios, m.ms].join(',') + '\n';

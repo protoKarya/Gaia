@@ -16,7 +16,7 @@
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">", "&gt;", '"': "&quot;", "'": "&#39;" }[c])
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
     );
   }
 
@@ -102,19 +102,33 @@
     el.querySelectorAll("[data-gps-run]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const lab = btn.getAttribute("data-gps-run") || "gps-zenodo";
-        void postRun(lab, "preprint-dwell", { score: 1, component: lab, doi: DOI });
-        btn.textContent = "stamped ✓";
+        btn.disabled = true;
+        btn.textContent = "running…";
+        const go = () => {
+          const g = window.GpsCore.selfCheck();
+          void postRun(lab, "gps-fixture", {
+            ks_top: g.ks_top,
+            ks_bottom: g.ks_bottom,
+            snr_consistent: g.snr_consistent,
+            snr_variable: g.snr_variable,
+            r2: g.r2,
+            log2fc: g.log2fc,
+            checks: g.passed + "/" + g.total,
+            ok: g.ok,
+            component: lab,
+            doi: DOI
+          });
+          btn.textContent = (g.ok ? "passed " : "failed ") + g.passed + "/" + g.total;
+        };
+        if (window.GpsCore) { go(); return; }
+        const s = document.createElement("script");
+        s.src = "/static/gps-core.js";
+        s.onload = go;
+        s.onerror = () => { btn.textContent = "core missing"; };
+        document.head.appendChild(s);
       });
     });
-    el.querySelectorAll("a[data-gps]").forEach((a) => {
-      a.addEventListener("click", () => {
-        void postRun("gps-zenodo", "preprint-open", {
-          score: 1,
-          target: a.getAttribute("data-gps"),
-          href: a.getAttribute("href")
-        });
-      });
-    });
+
   }
 
   async function load() {
@@ -142,7 +156,6 @@
     await load();
     const el = host();
     paint(el);
-    void postRun("gps-zenodo", "preprint-view", { score: 0.5, viewed: true });
   }
 
   const css = document.createElement("style");

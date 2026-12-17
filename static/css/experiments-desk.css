@@ -35,6 +35,23 @@ body.exp-desk { margin: 0; background: var(--exp-bg); color: var(--exp-text); fo
 .exp-stat-row span { color: var(--exp-muted); font-size: .75rem; }
 .exp-spark { display: block; margin: 8px 0 4px; background: #0a0c0f; border-radius: 8px; border: 1px solid var(--exp-line); }
 .exp-cap { font-size: .8rem; color: var(--exp-muted); margin: 6px 0 0; }
+.exp-band-index { margin: 0 0 14px; }
+.exp-band-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.exp-band-card { text-align: left; background: var(--exp-card); border: 1px solid var(--exp-line); border-radius: 10px; padding: 10px 12px; color: var(--exp-text); cursor: pointer; font: inherit; }
+.exp-band-card.on, .exp-band-card:hover { border-color: var(--exp-amber); }
+.exp-band-card strong { display: block; color: var(--exp-bright); }
+.exp-band-card em { font-style: normal; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--exp-amber); }
+.exp-band-card span { display: block; color: var(--exp-muted); font-size: .8rem; margin-top: 4px; }
+.exp-band { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--exp-line); }
+.exp-band p { margin: 0 0 8px; }
+.exp-band-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.exp-band-row b { display: block; color: var(--exp-amber); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.exp-band-row ul { margin: 6px 0 0; padding-left: 18px; }
+.exp-band-row li { margin: 2px 0; }
+.exp-band-row em { font-style: normal; color: var(--exp-green); }
+@media (max-width: 700px) {
+  .exp-band-cards, .exp-band-row { grid-template-columns: 1fr; }
+}
 .exp-table-wrap { overflow: auto; border: 1px solid var(--exp-line); border-radius: 10px; background: var(--exp-card); }
 .exp-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .exp-table th, .exp-table td { padding: 8px 10px; border-bottom: 1px solid var(--exp-line); text-align: left; vertical-align: middle; }
@@ -95,3 +112,59 @@ body.exp-desk { margin: 0; background: var(--exp-bg); color: var(--exp-text); fo
 .li-md kbd, .li-chapter-body kbd { background: #111417; border: 1px solid var(--exp-line); border-radius: 4px; padding: 0 4px; font-size: .8em; }
 .tgx-door.tgx-suite { border-color: #3d6b4f; }
 .tgx-door.tgx-suite b { color: #8fd4a8; }
+
+/* Keep measurements separate from the catalog and the scrollable ledger. */
+.exp-desk .exp-shell { min-width:0; box-sizing:border-box }
+.exp-desk .exp-grid { grid-template-columns:260px minmax(0,1fr) }
+.exp-grid > *, .exp-stat-row > *, .exp-viz-grid > *, .exp-diff-grid > * { min-width:0; overflow-wrap:anywhere }
+.exp-grid svg.vf-plot { width:100%; max-width:100%; height:auto; box-sizing:border-box }
+.exp-jumps, .exp-series, .exp-axis { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.exp-jumps { margin:8px 0 16px }
+.exp-jumps a { color:#a2cdf8; padding:11px 12px; border:1px solid #36526c; border-radius:8px; text-decoration:none }
+.exp-jumps a:hover { background:#1c303e }
+.exp-compare { padding:14px; background:#0b121a; border:1px solid #31475a; border-radius:12px }
+.exp-compare svg { display:block; width:100%; height:auto }
+.exp-axis, .exp-series { justify-content:space-between; font-variant-numeric:tabular-nums }
+.exp-axis,.exp-note { color:#b7c5d1; font-size:.85rem }
+.exp-note { margin:7px 0 }
+.exp-blue { color:#92cafa }
+.exp-gold, .exp-latest strong { color:#ffd28c }
+.exp-latest { margin:10px 0; font-variant-numeric:tabular-nums }
+.exp-receipt { margin:6px 0; border-bottom:1px solid #32404b }
+.exp-receipt summary { padding:12px 2px; color:#b4dcce; cursor:pointer }
+.exp-receipt pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size: .8rem; padding:12px; background:#080c12; max-height:40vh; overflow:auto }
+.exp-failure { color:#ffac9c }
+.exp-desk :is(#exp-workbench,#lithium-lab) { scroll-margin-top:16px }
+@media(max-width:1100px){
+ .exp-desk .exp-grid { grid-template-columns:minmax(0,1fr); gap:10px }
+ .exp-desk #exp-rail { max-height:min(26dvh,220px); min-height:90px; overscroll-behavior:contain; border-block:1px solid #3d4c54 }
+ .exp-desk #exp-rail button { min-height:44px; flex-shrink:0 }
+ .exp-desk #exp-rail p {margin:4px 0}
+}
+@media(max-width:860px){
+ body.exp-desk { padding-left:0!important; margin:0!important; width:auto!important }
+ body.exp-desk #sn-campfire.cf-entry { position:relative!important; inset:auto!important; margin:8px auto!important; width:calc(100% - 24px)!important; max-width:none!important; max-height:116px!important; overflow:auto!important; min-height:0!important }
+ body.exp-desk .exp-shell { padding:10px 12px 60px; width:100%; display:flex; flex-direction:column; overflow-wrap:anywhere }
+ .exp-shell > :is(.exp-kicker,h1,.exp-lead,.exp-jumps,#exp-status,#exp-meta,.exp-grid) { order:-1 }
+ .exp-desk .exp-shell > * { min-width:0; max-width:100%; box-sizing:border-box }
+ .exp-shell > [data-petal] { overflow-x:auto }
+ .exp-desk .exp-hero-card { padding:12px }
+ .exp-cta-row > .exp-cta { flex:1 1 100%; min-height:44px; display:flex; align-items:center; justify-content:center; box-sizing:border-box }
+ .exp-compare { padding:10px }
+ .exp-grid pre {max-width:100%;box-sizing:border-box}
+ .exp-grid .exp-stat-row {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .exp-grid .exp-viz-grid {grid-template-columns:minmax(0,1fr)}
+ .exp-grid .exp-viz-grid > svg {width:100%!important;height:auto!important}
+}
+@media(max-width:860px){
+ .exp-grid > section {display:flex;flex-direction:column}
+ #exp-hero {order:-1}
+ .exp-grid > section > * {min-width:0;max-width:100%}
+ .exp-band-cards {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+}
+body.exp-desk #hud-aspect-triad {position:relative!important;inset:auto!important}
+body.exp-desk #exp-hero,body.exp-desk #exp-run-now {scroll-margin-block:12px}
+@media(max-width:860px){
+ body.exp-desk #hud-aspect-triad {height:auto!important;min-height:0!important;padding:4px!important}
+ body.exp-desk #hud-aspect-triad .hat-pane {height:auto!important;aspect-ratio:auto!important;min-height:48px!important;max-height:60px!important}
+}

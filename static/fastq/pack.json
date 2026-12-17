@@ -1,0 +1,131 @@
+{
+  "pack": "lithium-fastq-20",
+  "files": [
+    {
+      "name": "srr5452557_1.head.fastq",
+      "url": "/static/fastq/srr5452557_1.head.fastq",
+      "kind": "public-head",
+      "bytes": 30030
+    },
+    {
+      "name": "uc01_plain_se.fastq",
+      "url": "/static/fastq/uc01_plain_se.fastq",
+      "kind": "fixture",
+      "bytes": 9459
+    },
+    {
+      "name": "uc02_gzip_se.fastq.gz",
+      "url": "/static/fastq/uc02_gzip_se.fastq.gz",
+      "kind": "fixture",
+      "bytes": 210
+    },
+    {
+      "name": "uc03_paired_r1.fastq",
+      "url": "/static/fastq/uc03_paired_r1.fastq",
+      "kind": "fixture",
+      "bytes": 3867
+    },
+    {
+      "name": "uc03_paired_r1.fastq.gz",
+      "url": "/static/fastq/uc03_paired_r1.fastq.gz",
+      "kind": "fixture",
+      "bytes": 172
+    },
+    {
+      "name": "uc03_paired_r2.fastq",
+      "url": "/static/fastq/uc03_paired_r2.fastq",
+      "kind": "fixture",
+      "bytes": 3867
+    },
+    {
+      "name": "uc03_paired_r2.fastq.gz",
+      "url": "/static/fastq/uc03_paired_r2.fastq.gz",
+      "kind": "fixture",
+      "bytes": 178
+    },
+    {
+      "name": "uc04_qc_trim.fastq",
+      "url": "/static/fastq/uc04_qc_trim.fastq",
+      "kind": "fixture",
+      "bytes": 4161
+    },
+    {
+      "name": "uc05_qc_low.fastq",
+      "url": "/static/fastq/uc05_qc_low.fastq",
+      "kind": "fixture",
+      "bytes": 3231
+    },
+    {
+      "name": "uc08_sparse.fastq",
+      "url": "/static/fastq/uc08_sparse.fastq",
+      "kind": "fixture",
+      "bytes": 11060
+    },
+    {
+      "name": "uc09_rich.fastq",
+      "url": "/static/fastq/uc09_rich.fastq",
+      "kind": "fixture",
+      "bytes": 15071
+    },
+    {
+      "name": "uc10_truncated.fastq.gz",
+      "url": "/static/fastq/uc10_truncated.fastq.gz",
+      "kind": "fixture",
+      "bytes": 64
+    },
+    {
+      "name": "uc11_empty.fastq",
+      "url": "/static/fastq/uc11_empty.fastq",
+      "kind": "fixture",
+      "bytes": 0
+    },
+    {
+      "name": "uc13_miseq_amplicon.fastq",
+      "url": "/static/fastq/uc13_miseq_amplicon.fastq",
+      "kind": "fixture",
+      "bytes": 15771
+    },
+    {
+      "name": "uc13_miseq_amplicon.fastq.gz",
+      "url": "/static/fastq/uc13_miseq_amplicon.fastq.gz",
+      "kind": "fixture",
+      "bytes": 290
+    },
+    {
+      "name": "uc14_algae_pond.fastq.gz",
+      "url": "/static/fastq/uc14_algae_pond.fastq.gz",
+      "kind": "fixture",
+      "bytes": 585
+    },
+    {
+      "name": "uc15_soil_amplicon.fastq",
+      "url": "/static/fastq/uc15_soil_amplicon.fastq",
+      "kind": "fixture",
+      "bytes": 12916
+    },
+    {
+      "name": "uc16_overlap_r1.fastq",
+      "url": "/static/fastq/uc16_overlap_r1.fastq",
+      "kind": "fixture",
+      "bytes": 3401
+    },
+    {
+      "name": "uc16_overlap_r2.fastq",
+      "url": "/static/fastq/uc16_overlap_r2.fastq",
+      "kind": "fixture",
+      "bytes": 3401
+    },
+    {
+      "name": "uc17_chimeras.fastq",
+      "url": "/static/fastq/uc17_chimeras.fastq",
+      "kind": "fixture",
+      "bytes": 3264
+    },
+    {
+      "name": "uc17_parents.fastq",
+      "url": "/static/fastq/uc17_parents.fastq",
+      "kind": "fixture",
+      "bytes": 1636
+    }
+  ]
+}
