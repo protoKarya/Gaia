@@ -463,5 +463,18 @@
     window.GaiaKleinFold = api;
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mount());
     else mount();
+    const hostName = (location.hostname || "").toLowerCase();
+    const path = location.pathname || "";
+    if (hostName === "hud.primals.eco" && (path === "/" || /^\/senses\/?$/.test(path)) && !document.querySelector('script[src*="hud-vitruvian-live.js?v=foot12"]')) {
+      const cross = document.createElement("script");
+      cross.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot12";
+      cross.onload = () => {
+        try {
+          window.GaiaVitruvianLive?.mount?.();
+        } catch {
+        }
+      };
+      (document.head || document.documentElement).appendChild(cross);
+    }
   })();
 })();

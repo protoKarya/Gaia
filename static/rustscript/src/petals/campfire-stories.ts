@@ -18,7 +18,8 @@ import { STACK_LAW } from "../types/common";
     if (p.indexOf("detroit") >= 0) return "the left hand";
     if (p.indexOf("tuebor") >= 0 || p.indexOf("library") >= 0) return "the right hand";
     if (p.indexOf("nestgate") >= 0) return "the body";
-    if (p.indexOf("right-foot") >= 0 || p.indexOf("footprint") >= 0 || p.indexOf("orrery") >= 0) return "the left foot";
+    if (p.indexOf("right-foot") >= 0) return "the left foot";
+    if (p.indexOf("footprint") >= 0 || p.indexOf("orrery") >= 0) return "the right foot";
     if (p.indexOf("/senses") >= 0 || p.indexOf("hud") >= 0) return "the face";
     if (p.indexOf("water") >= 0) return "water";
     if (p.indexOf("rain") >= 0) return "rain";
@@ -48,8 +49,9 @@ import { STACK_LAW } from "../types/common";
     const s = document.createElement("style");
     s.id = "cf-entry-css";
     s.textContent = [
-      "#sn-campfire.cf-entry{position:fixed;z-index:40;top:8px;bottom:8px;left:8px;right:auto;width:220px;max-width:220px;max-height:none;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 10px;box-sizing:border-box;border:1px solid #5aad7266;border-radius:12px;background:#071018f2;color:#e0dcd6;font:12px/1.35 ui-monospace,monospace}",
-      "body.exp-desk{padding-left:236px;box-sizing:border-box}",
+      "html:has(#sn-campfire.cf-entry){--mesh-side:min(220px,calc(100vw / 5.236))}",
+      "#sn-campfire.cf-entry{position:fixed;z-index:40;top:8px;bottom:52px;left:8px;right:auto;width:var(--mesh-side);max-width:var(--mesh-side);max-height:none;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 10px;box-sizing:border-box;border:1px solid #5aad7266;border-radius:12px;background:#071018f2;color:#e0dcd6;font:12px/1.35 ui-monospace,monospace}",
+      "html:has(#sn-campfire.cf-entry) body{padding-left:calc(var(--mesh-side) + 20px);box-sizing:border-box}",
       "#sn-campfire.cf-entry .cf-head{display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:4px}",
       "#sn-campfire.cf-entry .cf-head b{color:#d4a574}",
       "#sn-campfire.cf-entry .cf-sit{color:#fde68a}",
@@ -58,7 +60,7 @@ import { STACK_LAW } from "../types/common";
       "#sn-campfire.cf-entry .cf-body{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}",
       "#sn-campfire.cf-entry .cf-body p,#sn-campfire.cf-entry .sn-box,#sn-campfire.cf-entry .sn-pill{display:block;margin:0;max-width:100%;overflow-wrap:anywhere}",
       "#cf-ember{position:fixed;z-index:45;left:0;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#f0883e;box-shadow:0 0 8px #f0883e;pointer-events:none}",
-      "@media(max-width:720px){#sn-campfire.cf-entry{width:42vw;max-width:42vw}body.exp-desk{padding-left:calc(42vw + 16px)}}",
+      "@media(max-width:720px){#sn-campfire.cf-entry{width:var(--mesh-side);max-width:var(--mesh-side)}}",
     ].join("");
     document.head.appendChild(s);
   }
@@ -165,4 +167,14 @@ register("campfire-stories", api);
 (window as unknown as Record<string, unknown>).GaiaCampfire = api;
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
+const hostName = (location.hostname || "").toLowerCase();
+const path = location.pathname || "";
+if (hostName === "hud.primals.eco" && (path === "/" || /^\/senses\/?$/.test(path)) && !document.querySelector('script[src*="hud-vitruvian-live.js?v=foot12"]')) {
+  const cross = document.createElement("script");
+  cross.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot12";
+  cross.onload = () => {
+    try { (window as unknown as { GaiaVitruvianLive?: { mount?: () => void } }).GaiaVitruvianLive?.mount?.(); } catch { /* the seated face stays */ }
+  };
+  (document.head || document.documentElement).appendChild(cross);
+}
 export { api as campfireStories };

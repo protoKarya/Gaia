@@ -78,8 +78,26 @@ const ALIAS: Record<string, string> = {
   "https://primals.eco/senses#mesh": MAP.mesh,
   "https://primals.eco/senses#membrane": MAP.membrane,
   "https://primals.eco/hire": "https://kevin.primals.eco/hire",
+  "https://primals.eco/resume": "https://kevin.primals.eco/resume",
+  "https://primals.eco/cv": "https://kevin.primals.eco/hire",
   "https://primals.eco/hud": MAP.dissolve,
-  "https://primals.eco/gis": MAP.footprint,
+  "https://primals.eco/gis": "https://gis.primals.eco/",
+  "https://primals.eco/stories": "https://hud.primals.eco/stories",
+  "https://primals.eco/api": "https://hud.primals.eco/api",
+  "https://primals.eco/lee": "https://primals.eco/ltee",
+  "https://primals.eco/static/anderson.html": "https://primals.eco/anderson-lab",
+  "https://primals.eco/static/ltee.html": "https://primals.eco/ltee",
+  "https://primals.eco/static/resume.html": "https://kevin.primals.eco/resume",
+  "https://academy.primals.eco/": "https://hud.primals.eco/academy",
+  "https://academy.primals.eco": "https://hud.primals.eco/academy",
+  "https://fossil.primals.eco/": "https://hud.primals.eco/fossil",
+  "https://fossil.primals.eco": "https://hud.primals.eco/fossil",
+  "https://game.primals.eco/": "https://primals.eco/games",
+  "https://game.primals.eco": "https://primals.eco/games",
+  "https://sporeprint.primals.eco/thesis/": "https://thesis.primals.eco/",
+  "https://sporeprint.primals.eco/thesis": "https://thesis.primals.eco/",
+  "https://pulse.primals.eco/": "https://primals.eco/pulse",
+  "https://api.primals.eco/": "https://hud.primals.eco/api",
 };
 
 function pick(k: string): string | null {
@@ -226,13 +244,38 @@ function stampRoot(): void {
 function rewriteAlias(href: string): string {
   if (ALIAS[href]) return ALIAS[href];
   const noHash = href.split("#")[0] || href;
+  const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
   if (ALIAS[noHash]) {
-    const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
     // senses hashes stay on HUD home
     if (noHash.includes("hud.home.primals.eco/senses") || noHash.includes("primals.eco/senses")) {
       return MAP.head + hash;
     }
     return ALIAS[noHash] + hash;
+  }
+  // Relative doors on mouths whose /senses and /resume hang. HUD keeps its own /senses.
+  const host = location.hostname;
+  const land = host === "primals.eco" || host === "www.primals.eco" || (host.endsWith(".primals.eco") && host !== "hud.primals.eco" && !host.endsWith(".hud.primals.eco"));
+  if (land) {
+    const rel: Record<string, string> = {
+      "/resume": "https://kevin.primals.eco/resume",
+      "/hire": "https://kevin.primals.eco/hire",
+      "/cv": "https://kevin.primals.eco/hire",
+      "/static/resume.html": "https://kevin.primals.eco/resume",
+      "/static/anderson.html": "https://primals.eco/anderson-lab",
+      "/static/ltee.html": "https://primals.eco/ltee",
+      "/hud": "https://hud.primals.eco/",
+      "/senses": "https://hud.primals.eco/senses",
+      "/gis": "https://gis.primals.eco/",
+      "/stories": "https://hud.primals.eco/stories",
+      "/api": "https://hud.primals.eco/api",
+      "/lee": "https://primals.eco/ltee",
+    };
+    if (rel[noHash]) return rel[noHash] + hash;
+    if (noHash === "/sporeprint" || noHash.startsWith("/sporeprint/")) {
+      const rest = noHash.slice("/sporeprint".length) || "/";
+      if (rest === "/thesis" || rest === "/thesis/") return "https://thesis.primals.eco/" + hash;
+      return "https://sporeprint.primals.eco" + rest + hash;
+    }
   }
   // Bare protokarya.github.io/{section}/… → /sporePrint/{section}/… (project Pages base)
   const m = noHash.match(
@@ -322,6 +365,12 @@ export function wire(): void {
     }
   }
   placeRightFoot();
+  document.querySelectorAll<HTMLAnchorElement>("a[href='/right-foot/'], a[href$='/right-foot/']").forEach((a) => {
+    if ((a.textContent || "").trim() === "Right Foot") {
+      a.textContent = "Left foot";
+      a.title = "left foot · inner root";
+    }
+  });
 }
 
 function placeRightFoot(): void {
@@ -333,7 +382,7 @@ function placeRightFoot(): void {
 
   const bar = document.createElement("nav");
   bar.id = "gaia-eye-foot";
-  bar.setAttribute("aria-label", "Left eye and Right Foot");
+  bar.setAttribute("aria-label", "Left eye, inner root, and outer root");
   bar.style.cssText = "position:fixed;z-index:2147483645;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center";
   const pill = "display:inline-flex;align-items:center;justify-content:center;padding:0 16px;min-height:44px;border-radius:24px;border:1px solid #88ddbd;background:#0d302e;color:#d8fff0;font:600 14px system-ui;text-decoration:none;box-shadow:0 3px 18px #001b1b55";
 
@@ -350,22 +399,30 @@ function placeRightFoot(): void {
     if (location.pathname.startsWith("/senses")) eye.setAttribute("aria-current", "page");
     const foot = document.createElement("a");
     foot.href = "/right-foot/";
-    foot.textContent = "Left foot";
+    foot.textContent = "inner root";
     foot.style.cssText = pill;
     if (location.pathname === "/right-foot" || location.pathname.startsWith("/right-foot/")) foot.setAttribute("aria-current", "page");
-    const corpus = document.createElement("a");
-    corpus.href = "https://nestgate.io/?read=1";
-    corpus.textContent = "Right foot";
-    corpus.style.cssText = pill;
+    const outer = document.createElement("a");
+    outer.href = "/senses#fp";
+    outer.textContent = "outer root";
+    outer.style.cssText = pill;
     launch.textContent = "Read";
     launch.setAttribute("type", "button");
     launch.setAttribute("aria-haspopup", "dialog");
-    bar.append(eye, foot, launch);
+    bar.append(eye, foot, outer, launch);
   } else {
-    launch.textContent = "Right foot";
+    const inner = document.createElement("a");
+    inner.href = "https://hud.primals.eco/right-foot/";
+    inner.textContent = "inner root";
+    inner.style.cssText = pill;
+    launch.textContent = "corpus";
     launch.href = "https://nestgate.io/?read=1";
     launch.setAttribute("aria-haspopup", "dialog");
-    bar.append(launch);
+    const outer = document.createElement("a");
+    outer.href = "https://footprint.primals.eco/footprint/?view=globe";
+    outer.textContent = "outer root";
+    outer.style.cssText = pill;
+    bar.append(inner, launch, outer);
   }
   document.body.appendChild(bar);
 

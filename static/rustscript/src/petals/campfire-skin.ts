@@ -39,4 +39,21 @@ register('campfire-skin', api);
 const w = window as unknown as Record<string, unknown>;
 if (!w.GaiaCampfireSkin) w.GaiaCampfireSkin = api;
 ensure();
+
+function seatCross(): void {
+  const host = (location.hostname || "").toLowerCase();
+  if (host !== "hud.primals.eco") return;
+  const path = location.pathname || "";
+  if (path !== "/" && !/^\/senses\/?$/.test(path)) return;
+  if (document.querySelector('script[src*="hud-vitruvian-live.js?v=foot12"]')) return;
+  const s = document.createElement("script");
+  s.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot12";
+  s.onload = () => {
+    const live = (window as unknown as { GaiaVitruvianLive?: { mount?: () => void } }).GaiaVitruvianLive;
+    try { live?.mount?.(); } catch { /* the seated face stays */ }
+  };
+  (document.head || document.documentElement).appendChild(s);
+}
+seatCross();
+
 export { api as campfireSkin };

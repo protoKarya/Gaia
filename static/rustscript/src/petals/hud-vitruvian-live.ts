@@ -8,7 +8,7 @@ import { register } from "../amalgam-bus";
 import { STACK_LAW } from "../types/common";
 
 const LAW =
-  "FULL LIVE HUD · nestgate Vitruvian · tags redox onto body · vue down · corona beats";
+  "CROSS · hologram. Three axes. The focal sits on the HUD. Lower Willis is the left eye. Upper Willis is the right eye. This desk holds their confocal image.";
 
 type Zone = {
   id: string;
@@ -33,6 +33,9 @@ const ZONES: Zone[] = [
       { id: "thesis", href: "https://protokarya.github.io/sporePrint/thesis/", say: "UPPER thesis" },
       { id: "lab", href: "https://hypothesis.primals.eco/", say: "science ethics" },
       { id: "membrane", href: "/senses#membrane", say: "at-home membrane" },
+      { id: "left", href: "/ide", say: "left eye · lower willis" },
+      { id: "right", href: "/ide", say: "right eye · upper willis" },
+      { id: "focal", href: "/senses#eye", say: "focal on the hud" },
     ],
   },
   {
@@ -46,6 +49,8 @@ const ZONES: Zone[] = [
       { id: "echo", href: "/senses#mirror", say: "as above · so below" },
       { id: "med", href: "/neural", say: "neural APU" },
       { id: "dev", href: "/ide", say: "IDE braid" },
+      { id: "mouth", href: "/ide", say: "squirrel carries the local model" },
+      { id: "hologram", href: "/ide", say: "this desk is the hologram of the cross" },
     ],
   },
   {
@@ -57,6 +62,7 @@ const ZONES: Zone[] = [
     tags: [
       { id: "mesh", href: "/senses#mesh", say: "mesh catch" },
       { id: "primals", href: "/senses#primals", say: "15/15 NUCLEUS" },
+      { id: "willis", href: "/ide", say: "tri-axis · lower, upper, cross" },
     ],
   },
   {
@@ -93,6 +99,7 @@ const ZONES: Zone[] = [
       { id: "detroit", href: "https://detroit.primals.eco/", say: "wide body L" },
       { id: "tuebor", href: "https://tuebor.primals.eco/", say: "defend R" },
       { id: "library", href: "https://library.primals.eco/", say: "Alexandria" },
+      { id: "studio", href: "/paintings", say: "the painter's hands" },
     ],
   },
   {
@@ -103,7 +110,7 @@ const ZONES: Zone[] = [
     strand: "body",
     tags: [
       { id: "earth", href: "/senses#earth", say: "EARTH goggles" },
-      { id: "fp", href: "/senses#fp", say: "FootPrint" },
+      { id: "fp", href: "/senses#fp", say: "right foot · outer root" },
       { id: "walk", href: "/senses#detroit", say: "surface walk" },
     ],
   },
@@ -116,7 +123,8 @@ const ZONES: Zone[] = [
     tags: [
       { id: "365", href: "/paintings", say: "art skin" },
       { id: "kevin", href: "https://kevin.primals.eco/", say: "ME face" },
-      { id: "ground", href: "/right-foot/", say: "left foot · map" },
+      { id: "ground", href: "/right-foot/", say: "left foot · inner root" },
+      { id: "easel", href: "/paintings", say: "the easel keeps the paintings" },
     ],
   },
 ];
@@ -197,9 +205,12 @@ function wantLive(): boolean {
 }
 
 function ensureCss(): void {
-  if (document.getElementById("hud-vitruvian-live-css")) return;
-  const s = document.createElement("style");
-  s.id = "hud-vitruvian-live-css";
+  let s = document.getElementById("hud-vitruvian-live-css") as HTMLStyleElement | null;
+  if (!s) {
+    s = document.createElement("style");
+    s.id = "hud-vitruvian-live-css";
+    document.head.appendChild(s);
+  }
   s.textContent = [
     'html[data-vitruvian-live="1"]{--vl-gold:#fde047;--vl-gut:#5aad72;--vl-brain:#9b7ed4;--vl-body:#fb923c}',
     'html[data-vitruvian-live="1"] #hud-tabs .sn-tab:not([data-vit="1"]),',
@@ -218,7 +229,7 @@ function ensureCss(): void {
     "#vl-anchors i.on{background:#fde68a55}",
     "#hud-vitruvian-live.face-one .vl-near,#hud-vitruvian-live.face-one .vl-far{left:50%;top:46%;width:118%;height:108%}",
     "#hud-vitruvian-live.face-one .vl-pole,#hud-vitruvian-live.face-one .vl-bar,#hud-vitruvian-live.face-one .vl-panel,#hud-vitruvian-live.face-one #vl-orbits,#hud-vitruvian-live.face-one .vl-out,#hud-vitruvian-live.face-one #gaia-right-foot{display:none!important}",
-    "#hud-vitruvian-live.face-one::after{content:'RIGHT FOOT';position:absolute;left:10px;bottom:8px;z-index:9;color:#fde68a;font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}",
+    "#hud-vitruvian-live.face-one::after{content:'INNER ROOT';position:absolute;left:10px;bottom:8px;z-index:9;color:#fde68a;font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}",
     "#hud-vitruvian-live.face-one::before{content:'ME';position:absolute;right:10px;bottom:8px;z-index:9;color:#93c5fd;font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;pointer-events:none}",
     "#vl-corpus{position:fixed;z-index:45;left:50%;bottom:64px;transform:translateX(-50%);padding:6px 10px;border:1px solid #4ade80;border-radius:999px;background:#071018f2;color:#86efac;font:700 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-decoration:none}",
     "[data-held].home-on{outline:1px solid #fde68a;outline-offset:2px}",
@@ -271,7 +282,18 @@ function ensureCss(): void {
     "html[data-vitruvian-live='1'] #hud-tabs,html[data-vitruvian-live='1'] #hud-unified-front,html[data-vitruvian-live='1'] #fly-nerve-cluster{display:none!important}",
     "#vl-phi{position:fixed;z-index:70;top:72px;left:0;right:0;bottom:0;display:grid;grid-template-columns:14.6% 61.8% 23.6%;background:#070b10;pointer-events:none}",
     "#vl-phi>*{pointer-events:auto;min-width:0;min-height:0;overflow:auto;border-left:1px solid #203547}",
-    "#vl-phi-main{padding:22px 28px;color:#d7e4ea;font:16px/1.5 system-ui}",
+    "#vl-phi-main{display:flex;flex-direction:column;padding:22px 28px;color:#d7e4ea;font:16px/1.5 system-ui}",
+    "#vl-left-foot{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;z-index:1!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:auto!important;margin:8px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important}",
+    "body:has(#vl-left-foot) .sfp-flat{display:none!important}",
+    "#vl-left-foot .sfp-law{display:block!important;margin:0 0 8px;color:#d7e4ea;font:15px/1.45 system-ui}",
+    "#vl-left-foot .sfp-law b{color:#fde68a}",
+    "#vl-left-foot .sfp-warn,#vl-left-foot #sfp-actions,#vl-left-foot .vl-grip{display:none!important}",
+    "#vl-left-foot #sfp-status{display:block!important;margin:6px 0 0;color:#94a3b8;font:12px/1.4 ui-monospace,monospace;text-align:center}",
+    "#vl-left-foot .sfp-mode{display:flex;gap:8px;margin:0 0 8px}",
+    "#vl-left-foot .sfp-mode button{border:1px solid #345;background:#0b1218;color:#d7e4ea;border-radius:999px;padding:4px 10px;font:12px/1.2 ui-monospace,monospace;cursor:pointer}",
+    "#vl-left-foot .sfp-mode button.on{border-color:#fde68a;color:#fde68a}",
+    "#vl-left-foot::before,#vl-left-foot::after{content:none!important}",
+    "#vl-left-foot svg{display:block;width:min(100%,78vh);height:auto;aspect-ratio:1;margin:0 auto;max-height:none;min-height:0;border-radius:0;background:radial-gradient(circle at 50% 46%,#123044 0%,#071018 58%,#05080c 100%)}",
     "#vl-phi-main .vl-bar{position:static;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:auto;max-height:none;transform:none;margin:12px 0 18px;font:13px/1.3 ui-monospace,monospace;color:#cbd5e1}",
     "#vl-phi #vl-panel{position:static;max-height:none;overflow:visible;background:transparent}",
     "#vl-phi #vl-rings,#vl-phi #vl-science{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;border-radius:0;box-shadow:none}",
@@ -284,7 +306,6 @@ function ensureCss(): void {
     "@media (max-width:860px){#vl-phi{grid-template-columns:1fr;grid-template-rows:32vh auto 28vh}#hud-vitruvian-live[data-surface='torus']{right:12px!important;width:min(22vh,28vw)!important;height:min(22vh,28vw)!important}}",
     "@media (max-width:1140px),(max-height:650px){#hud-vitruvian-live[data-surface='torus']{top:auto!important;left:auto!important;right:calc(23.6vw + 12px)!important;bottom:12px!important;width:min(28vh,18vw)!important;height:min(28vh,18vw)!important}}",
   ].join("");
-  document.head.appendChild(s);
 }
 
 /** Gut sits on the null. viewBox is framed so this point is the center of each half. */
@@ -428,8 +449,9 @@ function zonePanel(z: Zone): string {
   const chips = z.tags
     .map((t) => `<a class="vl-chip" href="${t.href}" title="${t.say}" data-tag="${t.id}">${t.id}</a>`)
     .join("");
+  const names = z.tags.map((t) => `${t.id} · ${t.say}`).join("<br>");
   return `<h3>${z.label}</h3>
-    <p class="sn-kv">${z.strand.toUpperCase()} strand · redox of tag sprawl · vue onto body · ${z.tags.length} organs</p>
+    <p class="sn-kv">${names}</p>
     <div class="vl-tags">${chips}</div>
     <p class="sn-kv vl-beat" style="margin-top:8px"></p>`;
 }
@@ -918,7 +940,7 @@ export function mount(host?: HTMLElement | null): HTMLElement | null {
       <div class="vl-far" aria-hidden="true">${figureSvg()}<span class="vl-out">out</span></div>
       <div class="vl-near">
         <div class="vl-fig" id="vl-fig">${figureSvg()}
-          <section id="gaia-right-foot" aria-label="Right foot"></section>
+          <section id="gaia-right-foot" aria-label="Left foot"></section>
         </div>
       </div>
       </div>
@@ -988,13 +1010,19 @@ export function mount(host?: HTMLElement | null): HTMLElement | null {
   });
   box.querySelector("#vl-mine [data-route='berry']")?.addEventListener("click", () => openBerry());
   box.querySelector("#vl-mine [data-route='campfire']")?.addEventListener("click", () => openCampfire());
+  const phiHtml = `<div id="vl-phi-side"></div><main id="vl-phi-main"><div class="vl-bar"><b>HUD</b><span class="vl-chip on" id="vl-live-pill">LIVE</span><a class="vl-chip" href="/experiments">desk</a><a class="vl-chip" href="/right-foot/">inner root</a><a class="vl-chip" href="/senses#fp">outer root</a>${zoneJumps}</div><div class="vl-panel" id="vl-panel"></div><section id="vl-left-foot" aria-label="Left foot · inner root"></section></main><aside id="vl-science" aria-label="cross willis"><b>CROSS · hologram</b><p>Three axes. The focal sits on the HUD. Lower Willis is the left eye. Upper Willis is the right eye. This desk holds their confocal image.</p><p>Nine rings, far to near. Geosync is the far view. Ground is the near ring. The seats below are the body.</p></aside>`;
   let phi = document.getElementById("vl-phi");
   if (!phi) {
     phi = document.createElement("div");
     phi.id = "vl-phi";
-    phi.innerHTML = `<div id="vl-phi-side"></div><main id="vl-phi-main"><div class="vl-bar"><b>HUD</b><span class="vl-chip on" id="vl-live-pill">LIVE</span><a class="vl-chip" href="/lithium">science</a><a class="vl-chip" href="/experiments">desk</a><a class="vl-chip" href="/right-foot/">Left foot</a>${zoneJumps}</div><div class="vl-panel" id="vl-panel"></div></main><aside id="vl-science" aria-label="science"><b>Science</b><a href="/lithium">Living papers</a></aside>`;
     document.body.appendChild(phi);
   }
+  const scienceNow = phi.querySelector("#vl-science");
+  if (!scienceNow || !(scienceNow.textContent || "").includes("CROSS") || !phi.querySelector("#vl-left-foot")) {
+    phi.innerHTML = phiHtml;
+  }
+  const panelNow = document.getElementById("vl-panel");
+  if (panelNow) delete panelNow.dataset.zone;
   phi.querySelectorAll("[data-zone-jump]").forEach((b) => {
     b.addEventListener("click", () => setZone(b.getAttribute("data-zone-jump") || "heart"));
   });
@@ -1035,6 +1063,9 @@ export function mount(host?: HTMLElement | null): HTMLElement | null {
   if (!reading) seated?.dispatchEvent(new Event("gaia-dock"));
   else seated?.dispatchEvent(new Event("gaia-read"));
   seatSquare();
+  seatLeftFoot();
+  window.setTimeout(seatLeftFoot, 400);
+  window.setTimeout(seatLeftFoot, 1200);
   knitHeart();
   bindTube();
   if (slot && !seated && !document.querySelector('script[src*="corpus-reader.js"]')) {
@@ -1249,6 +1280,51 @@ function clearFold(): void {
   fold.style.paddingTop = padT + "px";
   fold.style.paddingRight = padR + "px";
   fold.style.paddingBottom = padB + "px";
+}
+
+function seatLeftFoot(): void {
+  const main = document.getElementById("vl-phi-main");
+  if (!main) return;
+  let host = document.getElementById("vl-left-foot");
+  if (!host) {
+    host = document.createElement("section");
+    host.id = "vl-left-foot";
+    host.setAttribute("aria-label", "Left foot · inner root");
+    const panel = document.getElementById("vl-panel");
+    if (panel) panel.after(host);
+    else main.appendChild(host);
+  }
+  const paint = () => {
+    const api = (window as unknown as { GaiaSelfFootPrint?: { mountInto?: (el: HTMLElement, opts?: { compact?: boolean }) => unknown } }).GaiaSelfFootPrint;
+    try { api?.mountInto?.(host, { compact: true }); } catch { /* the globe stays */ }
+    host.classList.remove("sfp-flat");
+    host.removeAttribute("data-map");
+    host.style.position = "relative";
+    host.style.left = "auto";
+    host.style.right = "auto";
+    host.style.top = "auto";
+    host.style.bottom = "auto";
+    host.style.width = "100%";
+    host.style.height = "auto";
+    host.style.zIndex = "1";
+    host.style.transform = "none";
+    host.style.margin = "8px 0 0";
+    if (host.parentElement !== main) {
+      const panel = document.getElementById("vl-panel");
+      if (panel) panel.after(host);
+      else main.appendChild(host);
+    }
+    const law = host.querySelector(".sfp-law");
+    if (law) law.innerHTML = "<b>GLOBE OF GAIA</b> · left foot · inner root. wateringHole is the null center. The entire world seats the left foot. Walked links route between those seats. The Earth globe is the right foot.";
+  };
+  if (!document.querySelector('script[src*="self-footprint.js?v=walk6"]')) {
+    const s = document.createElement("script");
+    s.src = "/static/js/redox/emitted/self-footprint.js?v=walk6";
+    s.onload = () => paint();
+    (document.head || document.documentElement).appendChild(s);
+    return;
+  }
+  paint();
 }
 
 function seatSquare(): void {

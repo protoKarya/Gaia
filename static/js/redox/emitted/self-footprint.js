@@ -40,7 +40,7 @@
       { id: "flybrain", label: "flyBrain", layer: "brain", x: 0.5, path: "/flybrain", hemi: "3", local: true },
       { id: "neurons", label: "neurons", layer: "brain", x: 0.22, path: "/neural", hemi: "L" },
       { id: "desk", label: "desk \u2191", layer: "brain", x: 0.78, path: "https://primals.eco/", hemi: "R", external: true },
-      { id: "bingo", label: "bingoCube", layer: "guts", x: 0.5, path: "/bingo", hemi: "3", local: true },
+      { id: "bingo", label: "bingoCube", layer: "brain", x: 0.35, path: "/bingo", hemi: "L", local: true },
       { id: "animat", label: "SNN", layer: "brain", x: 0.65, path: "/flybrain#animat", hemi: "R", local: true },
       { id: "kevin", label: "kevin", layer: "heart", x: 0.28, path: "https://kevin.primals.eco/", hemi: "L", external: true },
       { id: "polaris", label: "Polaris", layer: "heart", x: 0.55, path: "/polaris", hemi: "3" },
@@ -210,7 +210,7 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
     function paintFocus() {
       const host = st.host || document.getElementById("self-footprint") || document.getElementById("klein-fold-fp");
       if (!host) return;
-      const map = host.querySelector("#sfp-map");
+      const map = host.querySelector("#sfp-map") || host.querySelector("svg");
       if (!map) return;
       const div = document.createElement("div");
       div.innerHTML = renderSvg();
@@ -218,7 +218,8 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
       wireMap(host);
     }
     function highlight(layer) {
-      const map = document.getElementById("sfp-map");
+      const host = st.host;
+      const map = host && (host.querySelector("#sfp-map") || host.querySelector("svg")) || document.getElementById("sfp-map");
       if (!map || !layer) return;
       map.querySelectorAll("[data-layer]").forEach((g) => {
         g.classList.toggle("active", g.getAttribute("data-layer") === layer);
@@ -245,7 +246,474 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
       const status = document.getElementById("sfp-status");
       if (status) status.textContent = `tube \xB7 ${layer} \xB7 the man and nestgate share this stratum`;
     });
+    const BANDS = {
+      LAND: { lat: 62, color: "#86efac" },
+      ATLAS: { lat: 44, color: "#d8b4fe" },
+      HEAD: { lat: 28, color: "#c4b5fd" },
+      COGEN: { lat: 14, color: "#f9a8d4" },
+      NULL: { lat: 0, color: "#fde68a" },
+      BODY: { lat: 8, color: "#38bdf8" },
+      THESIS: { lat: -16, color: "#f59e0b" },
+      CROWN: { lat: -30, color: "#fde68a" },
+      SPORE: { lat: -44, color: "#34d399" },
+      LAB: { lat: -62, color: "#fb923c" },
+      OTHER: { lat: 78, color: "#94a3b8" },
+      REPO: { lat: 86, color: "#93c5fd" },
+      PAGES: { lat: -78, color: "#6ee7b7" }
+    };
+    function hashUnit(id) {
+      let h = 2166136261;
+      const s = String(id || "");
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) / 4294967295;
+    }
+    function bandOf(href, kind) {
+      const u = String(href || "");
+      const k = String(kind || "");
+      if (/footprint\.primals\.eco/i.test(u) || k === "head" && /footprint/i.test(u)) return "OTHER";
+      if (/github\.io|sporeprint|hypothesis\.|cogen\.|thesis\./i.test(u) || k === "crown" || k === "paper" || k === "science") return "CROWN";
+      if (/nestgate\.io/i.test(u) || k === "organ" && /play|rooms/i.test(u)) return "BODY";
+      if (/^lab|experiment|lithium/i.test(k)) return "LAB";
+      if (/hud\.primals\.eco/i.test(u) || k === "skin" || k === "walker" || k === "lab") return /experiment|gps|tide/i.test(u) ? "LAB" : "HEAD";
+      if (/primals\.eco|primal\.eco|kevin\./i.test(u)) return "LAND";
+      return "HEAD";
+    }
+    function addPlace(list, place) {
+      if (!place || !place.id || !place.href) return;
+      if (list.some((p) => p.id === place.id)) return;
+      if (list.length >= 2600) return;
+      const band = BANDS[place.band] ? place.band : "HEAD";
+      const u = hashUnit(place.id);
+      const jitter = (hashUnit(place.id + ":j") - 0.5) * 14;
+      place.band = band;
+      place.lat = Math.max(-82, Math.min(82, BANDS[band].lat + jitter));
+      place.lon = u * 360 - 180;
+      place.color = BANDS[band].color;
+      list.push(place);
+    }
+    function seedPlaces() {
+      const list = [];
+      PATHS.forEach((p) => {
+        addPlace(list, {
+          id: p.id,
+          label: p.label,
+          href: hrefFor(p),
+          band: bandOf(hrefFor(p), p.layer)
+        });
+      });
+      return list;
+    }
+    function projectPlace(lat, lon, cx, cy, R) {
+      const g = st.globe || { rotX: 0.4, rotY: 0.6 };
+      const phi = lat * Math.PI / 180;
+      const lam = lon * Math.PI / 180;
+      const cp = Math.cos(phi);
+      const sp = Math.sin(phi);
+      const cl = Math.cos(lam + g.rotY);
+      const sl = Math.sin(lam + g.rotY);
+      const x = cp * sl;
+      const y = sp * Math.cos(g.rotX) - cp * cl * Math.sin(g.rotX);
+      const z = sp * Math.sin(g.rotX) + cp * cl * Math.cos(g.rotX);
+      const scale = 2.6 / (2.6 - z * 0.75);
+      return { x: cx + x * R * scale, y: cy - y * R * scale, z, visible: z > -0.08 };
+    }
+    function limbPath(samples) {
+      let d = "";
+      let pen = false;
+      samples.forEach((s) => {
+        const p = projectPlace(s.lat, s.lon, 320, 300, 228);
+        if (!p.visible) {
+          pen = false;
+          return;
+        }
+        d += (pen ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1) + " ";
+        pen = true;
+      });
+      return d;
+    }
+    function nullRing(places) {
+      const nulls = places.filter((p) => p.band === "NULL");
+      const hub = nulls.find((p) => p.id === "null-wateringhole") || nulls[0];
+      const rest = nulls.filter((p) => p !== hub);
+      const esc = (s) => String(s || "").replace(/[<>&"]/g, "");
+      let ring = "";
+      rest.forEach((p, i) => {
+        const a = i / Math.max(rest.length, 1) * Math.PI * 2 - Math.PI / 2;
+        const x = 320 + Math.cos(a) * 58;
+        const y = 300 + Math.sin(a) * 58;
+        ring += `<g class="sfp-node" data-href="${esc(p.href)}" data-id="${esc(p.id)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#0b0f16" stroke="#fde68a" stroke-width="1.4"/><title>${esc(p.label)} \xB7 wateringHole \xB7 ${esc(p.href)}</title></g>`;
+      });
+      if (!hub) return ring;
+      return ring + `<g class="sfp-node" data-href="${esc(hub.href)}" data-id="${esc(hub.id)}"><circle cx="320" cy="300" r="18" fill="#0b0f16" stroke="#fde68a" stroke-width="2"/><text x="320" y="296" text-anchor="middle" fill="#fde68a" font-size="8" font-family="ui-monospace,monospace">null</text><text x="320" y="308" text-anchor="middle" fill="#fde68a" font-size="7" font-family="ui-monospace,monospace">wateringHole</text><title>${esc(hub.label)} \xB7 null center \xB7 ${esc(hub.href)}</title></g>`;
+    }
+    function normHref(url) {
+      try {
+        const u = new URL(url, location.href);
+        let path = u.pathname || "/";
+        if (path !== "/" && path.endsWith("/")) path = path.slice(0, -1);
+        return "https://" + u.hostname.toLowerCase() + path;
+      } catch (_) {
+        return "";
+      }
+    }
+    function pathLines(places, walk) {
+      if (!walk) return "";
+      const byKey = {};
+      places.forEach((p) => {
+        byKey[normHref(p.href)] = p;
+      });
+      const point = (key) => {
+        if (key === walk.null) return { x: 320, y: 300, visible: true };
+        const p = byKey[key];
+        if (!p || p.band === "NULL") return { x: 320, y: 300, visible: true };
+        return projectPlace(p.lat, p.lon, 320, 300, 228);
+      };
+      const draw = (pairs, stroke, opacity, cap) => {
+        let out = "";
+        let n = 0;
+        (pairs || []).forEach((e) => {
+          if (n >= cap) return;
+          const a = point(e.from);
+          const b = point(e.to);
+          if (!a.visible || !b.visible) return;
+          out += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="0.7"/>`;
+          n += 1;
+        });
+        return out;
+      };
+      return draw(walk.links, "#5aad72", "0.22", 420) + draw(walk.cross_links, "#fde68a", "0.45", 280);
+    }
+    function mapPaths(places, walk) {
+      if (!walk) return "";
+      const byKey = {};
+      places.forEach((p) => {
+        byKey[normHref(p.href)] = p;
+      });
+      const point = (key) => {
+        if (key === walk.null) return { x: 320, y: 300 };
+        const p = byKey[key];
+        if (!p || p.band === "NULL") return { x: 320, y: 300 };
+        return { x: 40 + (p.lon + 180) / 360 * 560, y: 70 + (82 - p.lat) / 164 * 500 };
+      };
+      const draw = (pairs, stroke, opacity, cap) => {
+        let out = "";
+        let n = 0;
+        (pairs || []).forEach((e) => {
+          if (n >= cap) return;
+          const a = point(e.from);
+          const b = point(e.to);
+          out += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="0.7"/>`;
+          n += 1;
+        });
+        return out;
+      };
+      return draw(walk.links, "#5aad72", "0.22", 420) + draw(walk.cross_links, "#fde68a", "0.45", 280);
+    }
+    function topoMarks(places, topo, mode) {
+      if (!topo) return "";
+      const byKey = {};
+      places.forEach((p) => {
+        byKey[normHref(p.href)] = p;
+      });
+      const at = (key) => {
+        const p = byKey[key];
+        if (!p || p.band === "NULL") return null;
+        if (mode === "map") {
+          return { x: 40 + (p.lon + 180) / 360 * 560, y: 70 + (82 - p.lat) / 164 * 500, p, visible: true };
+        }
+        const q = projectPlace(p.lat, p.lon, 320, 300, 228);
+        return { x: q.x, y: q.y, p, visible: q.visible, z: q.z };
+      };
+      const elev = topo.elevation || {};
+      let relief = "";
+      Object.keys(elev).forEach((key) => {
+        const n = elev[key] || 0;
+        if (n < 12) return;
+        const q = at(key);
+        if (!q || !q.visible) return;
+        const r = 5 + Math.min(16, Math.log(n) * 2.2);
+        relief += `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r.toFixed(1)}" fill="#5aad72" fill-opacity="0.08" stroke="#5aad72" stroke-opacity="0.18" stroke-width="0.6"/>`;
+      });
+      let beacons = "";
+      (topo.beacons || []).forEach((b) => {
+        const q = at(b.href);
+        if (!q || !q.visible) return;
+        const x = q.x;
+        const y = q.y;
+        beacons += `<g class="sfp-node" data-href="${q.p.href}" data-id="${q.p.id}"><polygon points="${x.toFixed(1)},${(y - 5).toFixed(1)} ${(x + 4).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + 5).toFixed(1)} ${(x - 4).toFixed(1)},${y.toFixed(1)}" fill="#fde68a" fill-opacity="0.9"/><title>beacon \xB7 ${q.p.label} \xB7 ${q.p.href}</title></g>`;
+      });
+      let cities = "";
+      (topo.cities || []).forEach((c) => {
+        const q = at(c.href);
+        if (!q || !q.visible) return;
+        const name = String(c.label || q.p.label || "").replace(/[<>&"]/g, "").slice(0, 18);
+        const r = 7 + Math.min(8, Math.log(c.degree || 24));
+        cities += `<g class="sfp-node" data-href="${q.p.href}" data-id="${q.p.id}"><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r.toFixed(1)}" fill="#0b0f16" stroke="#f8fafc" stroke-width="2"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(r + 3).toFixed(1)}" fill="none" stroke="#fde68a" stroke-width="1"/><text x="${(q.x + r + 4).toFixed(1)}" y="${(q.y - 4).toFixed(1)}" fill="#f8fafc" font-size="9" font-family="ui-monospace,monospace">${name}</text><title>city \xB7 ${c.degree} links \xB7 ${q.p.label} \xB7 ${q.p.href}</title></g>`;
+      });
+      return relief + beacons + cities;
+    }
+    function routeFoot(places, myth) {
+      if (!myth || !myth.pins || !myth.pins.length) return;
+      const pins = myth.pins;
+      const byId = {};
+      pins.forEach((pin) => {
+        byId[pin.id] = pin;
+      });
+      places.forEach((place) => {
+        if (!place || place.band === "NULL" || place.myth) return;
+        const href = String(place.href || "").toLowerCase();
+        let pin = null;
+        for (let i = 0; i < pins.length && !pin; i++) {
+          const bits = pins[i].match || [];
+          if (bits.some((bit) => href.indexOf(String(bit).toLowerCase()) >= 0)) pin = pins[i];
+        }
+        if (!pin) pin = pins[Math.floor(hashUnit(place.id + ":seat") * pins.length) % pins.length];
+        const ang = hashUnit(place.id + ":earth") * Math.PI * 2;
+        const spread = 0.35 + hashUnit(place.id + ":mix") * 2.4;
+        place.lat = Math.max(-82, Math.min(82, pin.lat + Math.cos(ang) * spread));
+        place.lon = (pin.lon + Math.sin(ang) * spread + 540) % 360 - 180;
+        place.pin = pin.id;
+        place.earth = pin.href;
+      });
+      pins.forEach((pin) => {
+        addPlace(places, { id: pin.id, label: pin.label, href: pin.href, band: "OTHER" });
+        const seated = places.find((p) => p.id === pin.id);
+        if (!seated) return;
+        seated.lat = pin.lat;
+        seated.lon = pin.lon;
+        seated.myth = true;
+        seated.color = "#f8fafc";
+        seated.say = pin.say;
+        seated.meta = pin.meta;
+        seated.kind = pin.kind;
+        seated.pop = 0;
+      });
+      places.forEach((place) => {
+        if (!place || !place.pin || !byId[place.pin]) return;
+        const seat = places.find((p) => p.id === place.pin);
+        if (seat) seat.pop = (seat.pop || 0) + 1;
+      });
+    }
+    function mythMarks(places, mode) {
+      const pins = places.filter((p) => p.myth);
+      return pins.map((p) => {
+        const q = mode === "map" ? { x: 40 + (p.lon + 180) / 360 * 560, y: 70 + (82 - p.lat) / 164 * 500, visible: true } : projectPlace(p.lat, p.lon, 320, 300, 228);
+        if (!q.visible) return "";
+        const name = String(p.label || p.id).replace(/[<>&"]/g, "");
+        const say = String(p.say || "").replace(/[<>&"]/g, "");
+        const pop = p.pop || 0;
+        if (p.kind === "country") {
+          return `<g class="sfp-node" data-href="${p.href}" data-id="${p.id}"><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="3.2" fill="#0b0f16" stroke="#f8fafc" stroke-width="1.1"/><title>${name} \xB7 ${pop} places \xB7 country \xB7 real globe \xB7 ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</title></g>`;
+        }
+        return `<g class="sfp-node" data-href="${p.href}" data-id="${p.id}"><line x1="${q.x.toFixed(1)}" y1="${q.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${(q.y - 16).toFixed(1)}" stroke="#f8fafc" stroke-width="1.4"/><circle cx="${q.x.toFixed(1)}" cy="${(q.y - 18).toFixed(1)}" r="5.5" fill="#0b0f16" stroke="#f8fafc" stroke-width="1.8"/><text x="${(q.x + 8).toFixed(1)}" y="${(q.y - 20).toFixed(1)}" fill="#f8fafc" font-size="10" font-family="ui-monospace,monospace">${name} ${pop}</text><title>${name} \xB7 ${pop} places \xB7 ${say} \xB7 real globe \xB7 ${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</title></g>`;
+      }).join("");
+    }
+    function mythRoutes(places, walk, mode) {
+      const pins = places.filter((p) => p.myth);
+      const seats = {};
+      pins.forEach((p) => {
+        seats[p.id] = p;
+      });
+      const byKey = {};
+      places.forEach((p) => {
+        byKey[normHref(p.href)] = p;
+      });
+      const counts = {};
+      (walk && walk.links || []).forEach((e) => {
+        const a = byKey[e.from];
+        const b = byKey[e.to];
+        if (!a || !b || !a.pin || !b.pin || a.pin === b.pin) return;
+        const key = a.pin < b.pin ? a.pin + "|" + b.pin : b.pin + "|" + a.pin;
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      const at = (p) => mode === "map" ? { x: 40 + (p.lon + 180) / 360 * 560, y: 70 + (82 - p.lat) / 164 * 500, visible: true } : projectPlace(p.lat, p.lon, 320, 300, 228);
+      const ranked = Object.keys(counts).map((k) => ({ k, n: counts[k] })).sort((a, b) => b.n - a.n).slice(0, 90);
+      let out = "";
+      ranked.forEach((row) => {
+        const ids = row.k.split("|");
+        const a = seats[ids[0]] && at(seats[ids[0]]);
+        const b = seats[ids[1]] && at(seats[ids[1]]);
+        if (!a || !b || !a.visible || !b.visible) return;
+        const w = Math.min(3.2, 0.6 + Math.log(row.n + 1) * 0.45);
+        out += `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#f8fafc" stroke-opacity="0.42" stroke-width="${w.toFixed(2)}"><title>${row.n} walked links</title></line>`;
+      });
+      return out;
+    }
+    function paintGlobe(host) {
+      const g = st.globe;
+      if (!g || !host) return;
+      const svg = host.querySelector("#vl-left-map");
+      if (!svg) return;
+      const places = g.places || [];
+      if (g.mode === "map") {
+        const dots = places.filter((p) => p.band !== "NULL").map((p) => {
+          const x = 40 + (p.lon + 180) / 360 * 560;
+          const y = 70 + (82 - p.lat) / 164 * 500;
+          return `<g class="sfp-node" data-href="${p.href}" data-id="${p.id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#0b0f16" stroke="${p.color}" stroke-width="1.6"/><title>${p.label} \xB7 ${p.band} \xB7 ${p.href}</title></g>`;
+        }).join("") + nullRing(places);
+        svg.innerHTML = `<rect x="28" y="58" width="584" height="524" rx="18" fill="#071018" stroke="#5aad7255"/><text x="320" y="48" text-anchor="middle" fill="#fde68a" font-size="13" font-family="ui-monospace,monospace">MAP OF SELF \xB7 REAL GLOBE</text><text x="40" y="78" fill="#f8fafc" font-size="10" font-family="ui-monospace,monospace">universities \xB7 cities \xB7 myth</text>` + mapPaths(places, g.walk) + dots + topoMarks(places, g.topo, "map") + mythRoutes(places, g.walk, "map") + mythMarks(places, "map");
+      } else {
+        let grid = "";
+        [-60, -30, 0, 30, 60].forEach((lat) => {
+          const row = [];
+          for (let lon = -180; lon <= 180; lon += 6) row.push({ lat, lon });
+          grid += `<path d="${limbPath(row)}" fill="none" stroke="#5aad72" stroke-opacity="0.28" stroke-width="1"/>`;
+        });
+        for (let lon = -180; lon < 180; lon += 30) {
+          const col = [];
+          for (let lat = -80; lat <= 80; lat += 6) col.push({ lat, lon });
+          grid += `<path d="${limbPath(col)}" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1"/>`;
+        }
+        const drawn = places.filter((p) => p.band !== "NULL").map((p) => ({ p, q: projectPlace(p.lat, p.lon, 320, 300, 228) })).filter((d) => d.q.visible).sort((a, b) => a.q.z - b.q.z);
+        const dots = drawn.map((d, i) => {
+          const show = d.q.z > 0.45 && i % 7 === 0;
+          const name = String(d.p.label || d.p.id).replace(/[<>&"]/g, "").slice(0, 16);
+          return `<g class="sfp-node" data-href="${d.p.href}" data-id="${d.p.id}"><circle cx="${d.q.x.toFixed(1)}" cy="${d.q.y.toFixed(1)}" r="${d.q.z > 0.2 ? 4.2 : 2.4}" fill="#0b0f16" stroke="${d.p.color}" stroke-width="1.5"/>${show ? `<text x="${(d.q.x + 6).toFixed(1)}" y="${(d.q.y - 6).toFixed(1)}" fill="${d.p.color}" font-size="8" font-family="ui-monospace,monospace">${name}</text>` : ""}<title>${d.p.label} \xB7 ${d.p.band} \xB7 ${d.p.href}</title></g>`;
+        }).join("");
+        svg.innerHTML = `<defs><radialGradient id="gaia-limb" cx="42%" cy="38%" r="68%"><stop offset="0%" stop-color="#1a3a4a"/><stop offset="55%" stop-color="#0c1822"/><stop offset="100%" stop-color="#05080c"/></radialGradient></defs><circle cx="320" cy="300" r="248" fill="url(#gaia-limb)" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1.4"/>` + grid + pathLines(places, g.walk) + dots + topoMarks(places, g.topo, "globe") + mythRoutes(places, g.walk, "globe") + mythMarks(places, "globe") + nullRing(places);
+      }
+      const status = host.querySelector("#sfp-status");
+      if (status) {
+        const counts = {};
+        places.forEach((p) => {
+          counts[p.band] = (counts[p.band] || 0) + 1;
+        });
+        const bits = Object.keys(counts).map((k) => `${k} ${counts[k]}`).join(" \xB7 ");
+        const walk = g.walk;
+        const path = walk ? ` \xB7 walked ${walk.edges} links \xB7 ${walk.cross} cross-links \xB7 hop ${walk.hop_max} \xB7 diameter ${walk.diameter} \xB7 ${walk.within_3 ? "within 3 degrees" : "past 3 degrees"}` : "";
+        const topo = g.topo ? ` \xB7 ${g.topo.city_count} cities \xB7 ${g.topo.beacon_count} beacons` : "";
+        const myth = g.myth ? ` \xB7 ${(g.myth.pins || []).length} seats \xB7 entire world \xB7 walked routes between seats \xB7 reality and meta reality` : "";
+        status.textContent = `${places.length} places \xB7 ${g.mode === "map" ? "map" : "globe"} \xB7 null center wateringHole \xB7 ${bits || "SELF"}${path}${topo}${myth} \xB7 drag to turn \xB7 the Earth globe stays the right foot`;
+      }
+      host.querySelectorAll(".sfp-mode button").forEach((btn) => {
+        btn.classList.toggle("on", btn.getAttribute("data-mode") === g.mode);
+      });
+      host.querySelectorAll("#vl-left-map .sfp-node").forEach((node) => {
+        node.onclick = (ev) => {
+          if (g.dragged) return;
+          const href = node.getAttribute("data-href");
+          if (!href) return;
+          ev.preventDefault();
+          try {
+            location.assign(href);
+          } catch (_) {
+          }
+        };
+      });
+    }
+    function wireGlobe(host) {
+      const svg = host.querySelector("#vl-left-map");
+      if (!svg || svg.dataset.wired === "1") return;
+      svg.dataset.wired = "1";
+      svg.style.touchAction = "none";
+      svg.style.cursor = "grab";
+      let drag = null;
+      svg.addEventListener("pointerdown", (ev) => {
+        const g = st.globe;
+        if (!g || g.mode === "map") return;
+        drag = { x: ev.clientX, y: ev.clientY, rotX: g.rotX, rotY: g.rotY, moved: false };
+        svg.setPointerCapture(ev.pointerId);
+      });
+      svg.addEventListener("pointermove", (ev) => {
+        if (!drag || !st.globe) return;
+        const dx = ev.clientX - drag.x;
+        const dy = ev.clientY - drag.y;
+        if (Math.hypot(dx, dy) > 4) drag.moved = true;
+        st.globe.rotY = drag.rotY + dx * 8e-3;
+        st.globe.rotX = Math.max(-1.15, Math.min(1.15, drag.rotX - dy * 6e-3));
+        st.globe.dragged = drag.moved;
+        paintGlobe(host);
+      });
+      const end = () => {
+        drag = null;
+        window.setTimeout(() => {
+          if (st.globe) st.globe.dragged = false;
+        }, 40);
+      };
+      svg.addEventListener("pointerup", end);
+      svg.addEventListener("pointercancel", end);
+      host.querySelectorAll(".sfp-mode button").forEach((btn) => {
+        btn.onclick = () => {
+          if (!st.globe) return;
+          st.globe.mode = btn.getAttribute("data-mode") === "map" ? "map" : "globe";
+          paintGlobe(host);
+        };
+      });
+    }
+    async function loadMesh(host) {
+      const g = st.globe;
+      if (!g || g.loading) return;
+      g.loading = true;
+      const take = async (url, read) => {
+        try {
+          const r = await fetch(url, { cache: /left-foot-walk|left-foot-topo|left-foot-myth/.test(url) ? "no-store" : "force-cache" });
+          if (!r.ok) return;
+          read(await r.json());
+        } catch (_) {
+        }
+      };
+      await Promise.all([
+        take("/data/gut/site-tree-inventory.json", (data) => {
+          const organs = data && data.organs || {};
+          Object.keys(organs).forEach((name) => {
+            const faces = organs[name] && organs[name].faces || [];
+            faces.forEach((face) => {
+              addPlace(g.places, {
+                id: face.id || face.slug,
+                label: face.note || face.slug || face.id,
+                href: face.url,
+                band: name
+              });
+            });
+          });
+        }),
+        take("/data/gut/live-labs.json", (data) => {
+          (data && data.labs || []).forEach((lab) => {
+            const href = lab.href ? /^https?:/i.test(lab.href) ? lab.href : "https://hud.primals.eco" + (lab.href.charAt(0) === "/" ? lab.href : "/" + lab.href) : "https://hud.primals.eco/experiments";
+            addPlace(g.places, { id: lab.id || lab.slug, label: lab.title || lab.slug || lab.id, href, band: "LAB" });
+          });
+        }),
+        take("/data/gut/left-foot-knit.json?v=crown", (data) => {
+          (data && data.places || []).forEach((p) => {
+            addPlace(g.places, { id: p.id, label: p.label, href: p.href, band: p.band });
+          });
+        }),
+        take("/data/gut/left-foot-walk.json?v=walk", (data) => {
+          g.walk = data || null;
+        }),
+        take("/data/gut/left-foot-topo.json?v=topo", (data) => {
+          g.topo = data || null;
+        }),
+        take("/data/gut/left-foot-myth.json?v=myth3", (data) => {
+          g.myth = data || null;
+        }),
+        take("/api/self-walk", (data) => {
+          (data && data.nodes || []).forEach((n) => {
+            addPlace(g.places, { id: "walk-" + n.id, label: n.label || n.id, href: n.href, band: bandOf(n.href, n.kind) });
+          });
+        })
+      ]);
+      routeFoot(g.places, g.myth);
+      g.loading = false;
+      g.ready = true;
+      paintGlobe(host);
+    }
+    function fillGlobe(host) {
+      if (host.dataset.gaiaGlobe === "1" && host.querySelector("#vl-left-map") && st.globe) return host;
+      host.dataset.gaiaGlobe = "1";
+      host.innerHTML = `<p class="sfp-law"><b>GLOBE OF GAIA</b> \xB7 left foot \xB7 inner root. wateringHole is the null center. The entire world seats the left foot. Walked links route between those seats. The Earth globe is the right foot.</p><div class="sfp-mode" role="group" aria-label="Globe of Gaia"><button type="button" data-mode="globe" class="on">globe</button><button type="button" data-mode="map">map</button></div><svg id="vl-left-map" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Globe of Gaia \xB7 left foot \xB7 map of SELF"></svg><div id="sfp-status">opening the mesh\u2026</div>`;
+      st.globe = { rotX: 0.42, rotY: 0.65, mode: "globe", places: seedPlaces(), dragged: false, ready: false, loading: false };
+      st.host = host;
+      paintGlobe(host);
+      wireGlobe(host);
+      loadMesh(host);
+      return host;
+    }
     function fillHost(host, opts) {
+      if (host && host.id === "vl-left-foot") return fillGlobe(host);
       const compact = !!(opts && opts.compact);
       host.classList.add("sfp-host");
       host.setAttribute("data-petal", "self-footprint");
@@ -275,6 +743,7 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
     }
     function wantCorner(host) {
       if (!host) return false;
+      if (host.id === "vl-left-foot") return false;
       if (host.id === "self-footprint" && !document.querySelector(".sn-dissolve-fold")) return false;
       return !!(document.querySelector(".sn-dissolve-fold") || document.getElementById("hud-vitruvian-live") || /^hud\./.test(location.hostname || ""));
     }
@@ -365,7 +834,18 @@ html[data-hud-view="1"] #klein-fold-fp.sfp-host,#klein-fold-fp.sfp-host{
         }
       }, 800);
     }
+    function holdGlobe() {
+      window.GaiaSelfFootPrint = api;
+      const host = document.getElementById("vl-left-foot");
+      if (!host) return;
+      const status = host.querySelector("#sfp-status");
+      if (status && /SPORE|ATLAS|coGen|thesis/.test(status.textContent || "") && host.querySelector("#vl-left-map")) return;
+      host.dataset.gaiaGlobe = "";
+      fillGlobe(host);
+    }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();
+    window.setTimeout(holdGlobe, 600);
+    window.setTimeout(holdGlobe, 1700);
   })();
 })();

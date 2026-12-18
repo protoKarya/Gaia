@@ -89,6 +89,22 @@ pub fn location(host: &str, path: &str) -> Option<String> {
         }
     }
     let s = slug(&clipped);
+    // Dead mouths. The page that answers lives on the host that already serves it.
+    if host == "academy.primals.eco" { return Some("https://hud.primals.eco/academy".into()); }
+    if host == "fossil.primals.eco" { return Some("https://hud.primals.eco/fossil".into()); }
+    if host == "game.primals.eco" { return Some("https://primals.eco/games".into()); }
+    if host == "pulse.primals.eco" { return Some("https://primals.eco/pulse".into()); }
+    if host == "api.primals.eco" { return Some("https://hud.primals.eco/api".into()); }
+    if host == "hud.home.primals.eco" || host.ends_with(".hud.home.primals.eco") {
+        let tail = if s.is_empty() { "senses".into() } else { clipped.trim_start_matches('/').to_string() };
+        return Some(format!("https://hud.primals.eco/{tail}"));
+    }
+    if s == "lee" { return Some("https://primals.eco/ltee".into()); }
+    if s == "stories" && host != "hud.primals.eco" { return Some("https://hud.primals.eco/stories".into()); }
+    if s == "api" && host != "hud.primals.eco" { return Some("https://hud.primals.eco/api".into()); }
+    if s == "academy" && host != "hud.primals.eco" { return Some("https://hud.primals.eco/academy".into()); }
+    if s == "fossil" && host != "hud.primals.eco" { return Some("https://hud.primals.eco/fossil".into()); }
+    if s == "game" { return Some("https://primals.eco/games".into()); }
     // HUD root stays dissolve (handled in living_organs) — do not redirect away science pulls
     if host == "hud.primals.eco" {
         if s.is_empty() || s == "dissolve" { return None; }

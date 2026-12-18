@@ -36,7 +36,8 @@ html[data-hud-view="3"]{--hud-view-tint:#fbbf24}
 #hud-layer-dock button{
   appearance:none;border:0;border-right:1px solid #1e293b;background:transparent;
   color:#94a3b8;padding:calc(var(--hud-pad,8px)*.55) calc(var(--hud-pad,8px)*.85);
-  cursor:pointer;min-width:2.2em;
+  cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
 }
 #hud-layer-dock button:last-child{border-right:0}
 #hud-layer-dock button.on{
@@ -86,10 +87,18 @@ html[data-hud-view="2"] .sn-fold-body{top:var(--hud-fold-upper,38.2%);height:var
 html[data-hud-view="2"] .sn-fold-horizon{top:var(--hud-fold-upper,38.2%)}
 html[data-hud-view="2"] #klein-fold-hud .loc,
 html[data-hud-view="2"] #object-membrane-panel,
-html[data-hud-view="2"] #hud-tabs .sn-tab:nth-child(n+8),
+html[data-hud-view="2"] #hud-tabs,
+html[data-hud-view="2"] #hud-tabs .sn-tab,
 html[data-hud-view="2"] .sn-links a:nth-child(n+10),
 html[data-hud-view="2"] [data-hud-bury="3"]{
   display:none!important;
+}
+/* L2 may show the single active facet only (not full strip) */
+html[data-hud-view="2"] #hud-tabs .sn-tab.active{
+  display:inline-flex!important;
+}
+html[data-hud-view="2"] #hud-tabs:has(.sn-tab.active){
+  display:flex!important;flex-wrap:wrap;gap:4px;
 }
 
 /* L3 BURIED \u2014 full reveal \xB7 localities \xB7 membrane \xB7 all tabs */
@@ -138,13 +147,20 @@ html[data-hud-view="1"] #hud-display{isolation:isolate}
         "#coding-agent-hud",
         "#biome-heart",
         "#fly-nerve-cluster",
-        "#hud-ouroboros"
+        "#hud-ouroboros",
+        "#hud-tabs",
+        "#fly-compound",
+        "#hud-body-klein"
       ];
       bury3.forEach((sel) => {
         D.querySelectorAll(sel).forEach((el) => {
           el.setAttribute("data-hud-bury", "3");
           el.setAttribute("data-pi-tier", "2");
         });
+      });
+      D.querySelectorAll("#hud-tabs .sn-tab").forEach((tab) => {
+        tab.setAttribute("data-hud-bury", "3");
+        if (!tab.classList.contains("active")) tab.setAttribute("data-pi-tier", "2");
       });
       const content = [
         ".sn-fold-body",
@@ -243,5 +259,18 @@ html[data-hud-view="1"] #hud-display{isolation:isolate}
     if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", () => mount());
     else mount();
     W.addEventListener("hashchange", () => apply(readLayer()));
+    const hostName = (location.hostname || "").toLowerCase();
+    const path = location.pathname || "";
+    if (hostName === "hud.primals.eco" && (path === "/" || /^\/senses\/?$/.test(path)) && !document.querySelector('script[src*="hud-vitruvian-live.js?v=foot3"]')) {
+      const cross = document.createElement("script");
+      cross.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot3";
+      cross.onload = () => {
+        try {
+          W.GaiaVitruvianLive?.mount?.();
+        } catch {
+        }
+      };
+      (document.head || document.documentElement).appendChild(cross);
+    }
   })();
 })();

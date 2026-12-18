@@ -17,3 +17,19 @@ Use a matching Gaia checkout with the edited petalTongue module. Run cargo build
 Run cargo run --release --locked --example check_pages -- --offline-render for a renderer test using a fixture connection state and real local files. Omit the trailing argument to use the nest session. These checks do not save a note. The separate check_routes example sends two bounded prompts to the local agent, and can retry a work question with hermes4:14b. It prints route and success flags only. Run it explicitly when agent compute is wanted. The work check expects package version 0.3.0.
 
 The original 0.2.0 package is a separate installed program. Source changes belong in the nest. No rebuild of the public HUD is required.
+
+## Historical plots and native HTTPS
+
+Experiments and Middle read data/gut/hud-history/<lab>.json alongside live HUD receipts. Each history file is a JSON array from the Willis producer ledger with the original IDs, times, seed fields, parameters and results. Keep the export out of Git. Each lab needs exactly 100 suite-100 records and 1,000 suite-wide records. The loader checks the lab, gate, source, ID uniqueness and expected finite metric. It merges human receipts by ID and refuses conflicting copies. Legacy run IDs must match the producer timestamp and first twelve lab characters. A missing batch is reported as unavailable. The live endpoint still has a 500-row window per lab.
+
+The blue and green histograms show the fraction of each batch in each bin. Gold marks the reported human values, with individual IDs below. One occupied bin with no spread is a fixed value. Receipt times and import times are distinct.
+
+Build the sync_hud and check_pages examples with cargo build --release --locked --example sync_hud --example check_pages. The primary watcher loads sync_hud.exe from the primary release directory under examples. Watch-NestReceipts.ps1 -ClientId <primary PID> uses SongBird IPC by default, stops with the primary, and does not install a service. The operator capture switch is only for an explicit HTTPS fallback. Run check_pages.exe --windows to exercise all fifteen selectors and both histogram series on both native pages. Add --watch when providing a fresh pull during each page check.
+
+## Upper to Lower continuity
+
+The regular SongBird importer tracks the total row count plus the most recent ID and producer timestamp per lab. Under append-only ordering, the previous head has to appear at the offset given by the increase in total rows. A reset, missing overlap or a truncated initial window keeps the lab unlinked until a complete producer check. The missing count is a lower bound on unseen ledger rows, including non-scientific traffic. It is not an estimate of missing experiments. The display warns after 12 minutes without a successful import.
+
+Repair-NestReceipts.ps1 is a foreground operator command. Pass the configured producer Destination and IdentityFile. It streams a bounded read-only export of the fifteen labs through sync_hud.exe --producer-stdin and never schedules SSH. Use an account with read access to the Willis producer ledger. Routine polling uses the native SongBird path. Both paths take the same exclusive file lock and refuse conflicting identities. The producer path also refuses snapshots omitting any cached receipt. Keep the report with the archive. A failed import retains the previous checkpoint, and a retry can reconcile records already written before a report failure.
+
+This detects continuity of the observed tail under the producer's append-only contract. It cannot prove an unchanged prefix or detect substitution of an older row that leaves the count and head intact. The immutable reference distributions have their own independent archive manifest.

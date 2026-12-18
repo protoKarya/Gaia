@@ -109,14 +109,14 @@ function halves(): { left: string; right: string; sayL: string; sayR: string } {
       left: "Left half · brain · left eye",
       right: "Right half · brain · right eye",
       sayL: "This desk is the left half.",
-      sayR: "The right eye is this half. The corpus is its right foot.",
+      sayR: "The right eye is this half. The globe is the right foot, the outer root.",
     };
   }
   return {
     left: "Left half · left eye",
     right: "Right half · right eye",
     sayL: "Left half of this page.",
-    sayR: "Right half of this page. The corpus is the right foot.",
+    sayR: "Right half of this page. The globe is the right foot, the outer root. The corpus is the left foot, the inner root.",
   };
 }
 
@@ -156,7 +156,7 @@ export function mount(host: HTMLElement | null): void {
             <a class="grx-vbtn" href="https://library.primals.eco/">library.primals.eco</a>
             <a class="grx-vbtn" href="/senses#alexandria">Alexandria pin</a>
             <a class="grx-vbtn hot" href="https://footprint.primals.eco/?view=globe&suppressGuide=1" rel="noopener">FootPrint · GLOBE IDE</a>
-            <a class="grx-vbtn" id="fp-live-open" href="/right-foot/">Left foot · map</a>
+            <a class="grx-vbtn" id="fp-live-open" href="/right-foot/">left foot · inner root</a>
             <a class="grx-vbtn" href="https://footprint.primals.eco/footprint/" rel="noopener">embed · ${wantAlexandria() ? "ABOVE ancient" : wantMsu() ? "over MSU" : "globe"}</a>
           </div>
         </section>
@@ -175,7 +175,7 @@ export function mount(host: HTMLElement | null): void {
             <a class="grx-vbtn" href="/senses?unify=fp#earth">FootPrint unify</a>
             <span class="sn-pill" id="fp-live-health">pore …</span>
           </div>
-          <section id="gaia-right-foot" aria-label="Right foot" style="flex:1;min-height:18vh;min-width:0"></section>
+          <section id="gaia-right-foot" aria-label="Left foot" style="flex:1;min-height:18vh;min-width:0"></section>
         </section>
       </div>
       <p class="sn-kv" style="margin-top:6px">organism ${org} · water π IP · no raw octets in chrome</p>

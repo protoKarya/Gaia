@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/stereo-chiasm.ts
   var D = document;
@@ -25,6 +22,13 @@
   var params = new URLSearchParams(W.location.search || "");
   var isSubframe = W !== W.top;
   var roleStorageKey = isSubframe ? "gaia_sub_eye_role" : "gaia_top_eye_role";
+  function thirdEyeFace() {
+    if (!/hud\.primals\.eco$/i.test(W.location.hostname || "")) return false;
+    let path = W.location.pathname || "";
+    if (path !== "/" && !/\/senses\/?$/.test(path)) return false;
+    let hash = (W.location.hash || "").replace(/^#/, "").toLowerCase();
+    return hash === "" || hash === "senses" || ["vitruvian", "vitruvius", "eye", "live", "body", "full"].indexOf(hash) >= 0 || !!D.getElementById("hud-vitruvian-live");
+  }
   function detectEyeRole() {
     let qEye = (params.get("eye") || "").toLowerCase();
     if (qEye === "left" || qEye === "right") {
@@ -143,7 +147,7 @@
   };
   state.device = detectDeviceLabel(state.eye);
   state.faceMirror = params.get("face") === "1" || params.get("twin") === "1" || !isSubframe && state.eye === "right";
-    function applyAspectDom() {
+  function applyAspectDom() {
     try {
       let root = D.documentElement;
       if (root) {
@@ -177,11 +181,8 @@
       dock = D.createElement("div");
       dock.id = "hud-aspect-triad";
       dock.setAttribute("role", "group");
-      dock.setAttribute("aria-label", "L mobile 9:16 · Gaia square · R desk 16:9");
-      dock.innerHTML =
-        '<button type="button" class="hat-pane hat-L" data-seat="L" title="L · mobile 9:16">L<br><em>9:16</em></button>' +
-        '<button type="button" class="hat-pane hat-G" data-seat="Gaia" title="Gaia · square 9:9 ≡ 16:16">Gaia<br><em>9:9 · 16:16</em></button>' +
-        '<button type="button" class="hat-pane hat-R" data-seat="R" title="R · desk 16:9">R<br><em>16:9</em></button>';
+      dock.setAttribute("aria-label", "L mobile 9:16 \xB7 Gaia square \xB7 R desk 16:9");
+      dock.innerHTML = '<button type="button" class="hat-pane hat-L" data-seat="L" title="L \xB7 mobile 9:16">L<br><em>9:16</em></button><button type="button" class="hat-pane hat-G" data-seat="Gaia" title="Gaia \xB7 square 9:9 \u2261 16:16">Gaia<br><em>9:9 \xB7 16:16</em></button><button type="button" class="hat-pane hat-R" data-seat="R" title="R \xB7 desk 16:9">R<br><em>16:9</em></button>';
       let host = D.getElementById("optic-chiasm") || D.getElementById("hud-stage") || D.body;
       if (host && host.parentNode) host.parentNode.insertBefore(dock, host.nextSibling);
       else D.body.appendChild(dock);
@@ -204,6 +205,15 @@
     paintAspectTriad();
   }
   function detectAspectChiasm() {
+    if (thirdEyeFace()) {
+      state.aspectMode = "square";
+      state.aspect = "1:1";
+      state.aspectShiftDeg = 0;
+      state.aspectSeat = "Gaia";
+      applyAspectDom();
+      ensureAspectTriad();
+      return state;
+    }
     let w = W.innerWidth || 1024;
     let h = W.innerHeight || 768;
     let portrait = h > w;
@@ -717,6 +727,13 @@
       'html[data-face-mirror="1"][data-eye-hemi="left"] body {',
       "  clip-path: inset(0 calc(var(--sc-hemi) - 12%) 0 0);",
       "}",
+      'html[data-eye-hemi="chiasm"] body, html[data-eye-hemi="chiasm"] #hud-one, html[data-eye-hemi="chiasm"] #hud-trefoil-sovereign {',
+      "  clip-path: none !important; transform: none !important;",
+      "}",
+      'html[data-eye-hemi="chiasm"] #hud-stage { clip-path: none !important; transform: none !important; }',
+      'html[data-eye-hemi="chiasm"] #chiasm-focus-reticle {',
+      "  left: calc(var(--sc-nose-x, 50) * 1%); top: calc(var(--sc-nose-y, 50) * 1%);",
+      "}",
       'html[data-face-mirror="1"] #optic-chiasm.stereo-chiasm-bar {',
       "  position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: min(720px, 92vw);",
       "  border-radius: 999px; border: 1.5px solid rgba(250,204,21,.55);",
@@ -744,12 +761,12 @@
       'html[data-hud-aspect="landscape"] { --hud-frame: 16/9; --hud-aspect-label: "16:9"; }',
       'html[data-hud-aspect="portrait"] { --hud-frame: 9/16; --hud-aspect-label: "9:16"; }',
       'html[data-hud-aspect="square"] { --hud-frame: 1/1; --hud-aspect-label: "1:1"; }',
-      "#hud-aspect-triad{display:flex;gap:6px;justify-content:center;align-items:stretch;padding:6px 8px;position:sticky;top:0;z-index:998;background:rgba(8,10,14,.92);border-bottom:1px solid #243040}",
-      '#hud-aspect-triad .hat-pane{flex:1;min-height:52px;border:1px solid #334155;border-radius:10px;background:#0a0c0f;color:#9a958d;font:600 11px/1.2 ui-monospace,monospace;cursor:pointer;padding:8px 6px}',
-      "#hud-aspect-triad .hat-pane em{display:block;font-style:normal;font-weight:500;color:#64748b;margin-top:4px;font-size:10px}",
-      "#hud-aspect-triad .hat-L{aspect-ratio:9/16;max-width:72px}",
-      "#hud-aspect-triad .hat-R{aspect-ratio:16/9;max-width:120px}",
-      "#hud-aspect-triad .hat-G{aspect-ratio:1/1;max-width:72px;border-color:#fde04755;color:#fde68a}",
+      "#hud-aspect-triad{display:flex;gap:6px;justify-content:flex-end;align-items:center;padding:6px 8px;position:sticky;top:0;z-index:998;max-height:52px;overflow:hidden;background:rgba(8,10,14,.92);border-bottom:1px solid #243040}",
+      "#hud-aspect-triad .hat-pane{flex:0 0 auto;height:40px;min-height:0;aspect-ratio:auto;max-width:none;border:1px solid #334155;border-radius:10px;background:#0a0c0f;color:#9a958d;font:600 11px/1.2 ui-monospace,monospace;cursor:pointer;padding:4px 8px}",
+      "#hud-aspect-triad .hat-pane em{display:block;font-style:normal;font-weight:500;color:#64748b;margin-top:2px;font-size:10px}",
+      "#hud-aspect-triad .hat-L{aspect-ratio:auto}",
+      "#hud-aspect-triad .hat-R{aspect-ratio:auto}",
+      "#hud-aspect-triad .hat-G{aspect-ratio:auto;border-color:#fde04755;color:#fde68a}",
       "#hud-aspect-triad .hat-pane.on{border-color:#7ea6dc;color:#e0dcd6;box-shadow:0 0 0 1px #7ea6dc inset}",
       "#hud-aspect-triad .hat-G.on{border-color:#fde047;box-shadow:0 0 0 1px #fde047 inset}",
       "@media (min-width:900px){#hud-aspect-triad{justify-content:flex-end}#hud-aspect-triad .hat-pane{flex:0 0 auto}}",
@@ -774,8 +791,25 @@
       "  gap: 8px; padding: 6px 10px; background: rgba(20, 14, 34, .94); border-bottom: 1px solid rgba(163, 113, 247, .45);",
       "  font: 10.5px ui-monospace, monospace; color: #d2a8ff;",
       "}",
+      "button[data-sky].on { outline: 1px solid #fde047; color: #fde68a; }",
+      "#sc-eyes-view { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 1000; display: flex; flex-direction: column; gap: 4px; padding: 16px 22px; background: rgba(8,10,14,.94); border: 1px solid rgba(250,204,21,.65); color: #fde68a; font: 600 13px ui-monospace, monospace; }",
+      "#sc-eyes-view[hidden] { display: none !important; }",
       "@media (max-width: 820px) {",
-      "  #optic-chiasm.stereo-chiasm-bar { gap: 4px !important; padding: 4px 8px !important; font-size: 9.5px !important; }",
+      "  #optic-chiasm.stereo-chiasm-bar {",
+      "    gap: 4px !important; padding: 4px 8px !important; font-size: 9.5px !important;",
+      "    flex-wrap: wrap !important; justify-content: center;",
+      "    left: 6px !important; right: 6px !important; width: auto !important; max-width: none !important;",
+      "    transform: none !important; border-radius: 16px !important;",
+      "  }",
+      "  #hud-aspect-triad {",
+      "    position: sticky !important; top: 0 !important; bottom: auto !important;",
+      "    left: auto !important; right: auto !important; z-index: 998 !important;",
+      "  }",
+      "  button[data-sky].on { outline: 1px solid #fde047; color: #fde68a; }",
+      "  #hud-aspect-triad .hat-pane {",
+      "    aspect-ratio: auto !important; height: 40px !important; min-height: 0 !important;",
+      "    max-width: none !important; flex: 0 0 auto !important;",
+      "  }",
       "  .sc-hide-sm { display: none !important; }",
       '  html[data-face-mirror="1"] #sc-left-twin.open { width: min(92vw, 360px); transform: none; }',
       "}"
@@ -829,6 +863,17 @@
   var unlockedAnnounced = false;
   function applyStereoState() {
     if (!D.body) return;
+    if (thirdEyeFace()) {
+      state.comparator = false;
+      state.autoBlinkL = false;
+      state.autoBlinkR = false;
+      state.winkLeft = false;
+      state.winkRight = false;
+      if (comparatorTimer) {
+        clearInterval(comparatorTimer);
+        comparatorTimer = null;
+      }
+    }
     let bL = isLeftBlinked();
     let bR = isRightBlinked();
     let winkMode = bL && bR ? "both" : bL ? "left" : bR ? "right" : "none";
@@ -869,6 +914,24 @@
     let root = D.documentElement;
     if (!root) return;
     let on = !!state.faceMirror;
+    if (thirdEyeFace()) {
+      root.dataset.faceMirror = "1";
+      root.dataset.eyeHemi = "chiasm";
+      if (D.body) D.body.dataset.faceMirror = "1";
+      let lx2 = state.leftPeer && state.leftPeer.gx != null ? state.leftPeer.gx : 0.35;
+      let rx2 = state.rightPeer && state.rightPeer.gx != null ? state.rightPeer.gx : 0.65;
+      let ly = state.leftPeer && state.leftPeer.gy != null ? state.leftPeer.gy : 0.55;
+      let ry = state.rightPeer && state.rightPeer.gy != null ? state.rightPeer.gy : 0.45;
+      root.style.setProperty("--sc-gaze-l", String(+lx2.toFixed(3)));
+      root.style.setProperty("--sc-gaze-r", String(+rx2.toFixed(3)));
+      root.style.setProperty("--sc-nose-x", String(+((lx2 + rx2) / 2 * 100).toFixed(1)));
+      root.style.setProperty("--sc-nose-y", "50");
+      root.style.setProperty("--sc-near", "0.82");
+      root.style.setProperty("--sc-far", "0.18");
+      root.style.setProperty("--sc-depth", "50");
+      root.style.setProperty("--sc-hemi", "0%");
+      return;
+    }
     root.dataset.faceMirror = on ? "1" : "0";
     root.dataset.eyeHemi = state.eye === "left" ? "left" : "right";
     if (D.body) D.body.dataset.faceMirror = on ? "1" : "0";
@@ -961,6 +1024,10 @@
       fx = 0.5;
       fy = 0.5;
     }
+    if (thirdEyeFace()) {
+      fx = (lx + rx) / 2;
+      fy = (ly + ry) / 2;
+    }
     state.focus.x = +fx.toFixed(4);
     state.focus.y = +fy.toFixed(4);
     if (srv && srv.focus) {
@@ -977,6 +1044,7 @@
     applyStereoState();
   }
   function mirrorPeerHook(hook, organ, peerView) {
+    if (thirdEyeFace()) return;
     if (W.NestGateHooks && typeof W.NestGateHooks.pull === "function") {
       W.NestGateHooks.pull(hook, organ || "chipmunk", { foldKlein: organ === "klein" });
     }
@@ -1202,6 +1270,7 @@
     }, 155);
   }
   function scheduleAutonomicBlink() {
+    if (thirdEyeFace()) return;
     if (autoBlinkTimer) clearTimeout(autoBlinkTimer);
     let delayMs = Math.round(4300 + Math.random() * 1300);
     autoBlinkTimer = setTimeout(function() {
@@ -1276,6 +1345,21 @@
         if (ev && ev.shiftKey) launchThirdEyeTriangle();
         else if (W.hudOne && typeof W.hudOne.show === "function") W.hudOne.show("eyes");
         else launchThirdEyeTriangle();
+        D.body.setAttribute("data-third-eye", "open");
+        D.body.setAttribute("data-eyes-view", ev && ev.shiftKey ? "third-eye" : "eyes");
+        let one = D.getElementById("hud-one");
+        if (one) one.setAttribute("data-eyes-open", "1");
+        else if (!(W.hudOne && typeof W.hudOne.show === "function")) {
+          let panel = D.getElementById("sc-eyes-view");
+          if (!panel) {
+            panel = D.createElement("aside");
+            panel.id = "sc-eyes-view";
+            panel.setAttribute("aria-label", "eyes");
+            panel.innerHTML = "<strong>eyes</strong><span>third eye</span>";
+            D.body.appendChild(panel);
+          }
+          panel.hidden = false;
+        }
       };
       D.getElementById("sc-blink-btn").onclick = function() {
         toggleComparator();
@@ -1304,6 +1388,27 @@
         };
       }
     }
+    D.querySelectorAll('button[data-sky="sun"], button[data-sky="moon"]').forEach(function(btn) {
+      if (btn.dataset.skyWired === "1") return;
+      btn.dataset.skyWired = "1";
+      let name = btn.getAttribute("data-sky") || "";
+      btn.title = name + " \xB7 sky reference";
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function() {
+        D.querySelectorAll("button[data-sky]").forEach(function(other) {
+          let on = other === btn;
+          other.classList.toggle("on", on);
+          other.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        D.documentElement.dataset.sky = name;
+        try {
+          let u = new URL(W.location.href);
+          u.searchParams.set("sky", name);
+          W.history.replaceState(null, "", u.toString());
+        } catch (e) {
+        }
+      });
+    });
     if (!D.getElementById("sc-pair-modal")) {
       let pm = D.createElement("div");
       pm.id = "sc-pair-modal";
@@ -1360,7 +1465,7 @@
         toggleLeftTwin(true);
       };
     }
-    if (state.eye === "right" && params.get("twin") !== "1" && !D.getElementById("sc-left-twin")) {
+    if (!thirdEyeFace() && state.eye === "right" && params.get("twin") !== "1" && !D.getElementById("sc-left-twin")) {
       let tw = D.createElement("aside");
       tw.id = "sc-left-twin";
       tw.innerHTML = '<div class="sc-twin-bar"><span>\u{1F48E}\u{1F441}L MOBILE LEFT EYE \xB7 face socket</span><button type="button" class="sc-btn" id="sc-twin-close">\u2715</button></div><iframe id="sc-twin-frame" title="Mobile Left Eye \xB7 partial hemifield"></iframe>';
@@ -1726,7 +1831,7 @@
       current: state.aspect,
       mode: state.aspectMode,
       seat: state.aspectSeat,
-      say: "L mobile 9:16 · R desk 16:9 · Gaia square 9:9≡16:16"
+      say: "L mobile 9:16 \xB7 R desk 16:9 \xB7 Gaia square 9:9\u226116:16"
     }),
     openPair: () => togglePairModal(true),
     pulse: (hook, organ) => {

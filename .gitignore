@@ -326,3 +326,16 @@ wateringHole/commercial/
 /gardens/protoKarya/
 /gardens/ecoPrimals/
 /runtime/_tmp_*
+
+# Local HUD receipt mirror
+data/gut/hud-instruments.json
+data/gut/hud-instruments.pending
+data/gut/hud-check.json
+data/gut/hud-check.pending
+data/gut/hud-history/
+data/gut/hud-sync.lock
+data/gut/lower-trials/
+
+data/gut/hud-check.*.pending
+data/gut/hud-instruments.*.pending
+data/gut/lower-trials.lock

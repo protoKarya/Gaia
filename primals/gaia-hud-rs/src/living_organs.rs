@@ -53,7 +53,7 @@ fn map_alias(host: &str, raw_slug: &str) -> String {
         "michigan-map" => "tuebor-map".into(),
         "term" | "console" => "terminal".into(),
         "anderson-lab" => "anderson".into(),
-        "lenski" => "ltee".into(),
+        "lenski" | "lee" => "ltee".into(),
         "gonzalez" => "gonzales".into(),
         "experiments" | "live-labs" | "labs" | "experiment-runs" => "experiments".into(),
         "gps" | "gps4drug" | "gps-zenodo" | "tideglass" | "zenodo-gps" | "molsearch" | "gps-rcl" => "gps".into(),

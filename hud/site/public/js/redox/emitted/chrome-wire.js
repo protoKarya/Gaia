@@ -13,9 +13,6 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // node_modules/@protokarya/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
   var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
@@ -26,7 +23,7 @@
   var HEAD_TOTALITY = "hud|footprint|numinous";
   var MAP = {
     gut: "https://nestgate.io/?from=hud-trefoil",
-    brain: "https://hud.primals.eco/senses#watering",
+    brain: "https://hud.primals.eco/senses?sovereign=1#desks",
     body: "https://nestgate.io/atlas?from=hud-trefoil",
     nest: "https://nestgate.io/?from=hud-trefoil",
     play: "https://nestgate.io/play?from=hud-trefoil",
@@ -88,8 +85,26 @@
     "https://primals.eco/senses#mesh": MAP.mesh,
     "https://primals.eco/senses#membrane": MAP.membrane,
     "https://primals.eco/hire": "https://kevin.primals.eco/hire",
+    "https://primals.eco/resume": "https://kevin.primals.eco/resume",
+    "https://primals.eco/cv": "https://kevin.primals.eco/hire",
     "https://primals.eco/hud": MAP.dissolve,
-    "https://primals.eco/gis": MAP.footprint
+    "https://primals.eco/gis": "https://gis.primals.eco/",
+    "https://primals.eco/stories": "https://hud.primals.eco/stories",
+    "https://primals.eco/api": "https://hud.primals.eco/api",
+    "https://primals.eco/lee": "https://primals.eco/ltee",
+    "https://primals.eco/static/anderson.html": "https://primals.eco/anderson-lab",
+    "https://primals.eco/static/ltee.html": "https://primals.eco/ltee",
+    "https://primals.eco/static/resume.html": "https://kevin.primals.eco/resume",
+    "https://academy.primals.eco/": "https://hud.primals.eco/academy",
+    "https://academy.primals.eco": "https://hud.primals.eco/academy",
+    "https://fossil.primals.eco/": "https://hud.primals.eco/fossil",
+    "https://fossil.primals.eco": "https://hud.primals.eco/fossil",
+    "https://game.primals.eco/": "https://primals.eco/games",
+    "https://game.primals.eco": "https://primals.eco/games",
+    "https://sporeprint.primals.eco/thesis/": "https://thesis.primals.eco/",
+    "https://sporeprint.primals.eco/thesis": "https://thesis.primals.eco/",
+    "https://pulse.primals.eco/": "https://primals.eco/pulse",
+    "https://api.primals.eco/": "https://hud.primals.eco/api"
   };
   function pick(k) {
     return MAP[k] || null;
@@ -210,19 +225,43 @@
   function rewriteAlias(href) {
     if (ALIAS[href]) return ALIAS[href];
     const noHash = href.split("#")[0] || href;
+    const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
     if (ALIAS[noHash]) {
-      const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
       if (noHash.includes("hud.home.primals.eco/senses") || noHash.includes("primals.eco/senses")) {
         return MAP.head + hash;
       }
       return ALIAS[noHash] + hash;
     }
+    const host = location.hostname;
+    const land = host === "primals.eco" || host === "www.primals.eco" || host.endsWith(".primals.eco") && host !== "hud.primals.eco" && !host.endsWith(".hud.primals.eco");
+    if (land) {
+      const rel = {
+        "/resume": "https://kevin.primals.eco/resume",
+        "/hire": "https://kevin.primals.eco/hire",
+        "/cv": "https://kevin.primals.eco/hire",
+        "/static/resume.html": "https://kevin.primals.eco/resume",
+        "/static/anderson.html": "https://primals.eco/anderson-lab",
+        "/static/ltee.html": "https://primals.eco/ltee",
+        "/hud": "https://hud.primals.eco/",
+        "/senses": "https://hud.primals.eco/senses",
+        "/gis": "https://gis.primals.eco/",
+        "/stories": "https://hud.primals.eco/stories",
+        "/api": "https://hud.primals.eco/api",
+        "/lee": "https://primals.eco/ltee"
+      };
+      if (rel[noHash]) return rel[noHash] + hash;
+      if (noHash === "/sporeprint" || noHash.startsWith("/sporeprint/")) {
+        const rest = noHash.slice("/sporeprint".length) || "/";
+        if (rest === "/thesis" || rest === "/thesis/") return "https://thesis.primals.eco/" + hash;
+        return "https://sporeprint.primals.eco" + rest + hash;
+      }
+    }
     const m = noHash.match(
       /^https:\/\/protokarya\.github\.io\/(springs|science|thesis|primals|guidestone|certification)(\/.*)?$/i
     );
     if (m) {
-      const hash = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
-      return `https://protokarya.github.io/sporePrint/${m[1]}${m[2] || "/"}${hash}`;
+      const hash2 = href.includes("#") ? "#" + href.split("#").slice(1).join("#") : "";
+      return `https://protokarya.github.io/sporePrint/${m[1]}${m[2] || "/"}${hash2}`;
     }
     return href;
   }
@@ -286,6 +325,93 @@
         document.body.appendChild(up);
       }
     }
+    placeRightFoot();
+    document.querySelectorAll("a[href='/right-foot/'], a[href$='/right-foot/']").forEach((a) => {
+      if ((a.textContent || "").trim() === "Right Foot") {
+        a.textContent = "Left foot";
+        a.title = "left foot \xB7 inner root";
+      }
+    });
+  }
+  function placeRightFoot() {
+    const hud = location.hostname === "hud.primals.eco" && /^\/(senses?\/?)?$/.test(location.pathname);
+    const body = location.hostname === "nestgate.io" && location.pathname === "/";
+    const q = new URLSearchParams(location.search);
+    if (!hud && !body || window.top !== window || q.get("embed") === "1" || document.getElementById("gaia-eye-foot")) return;
+    const bar = document.createElement("nav");
+    bar.id = "gaia-eye-foot";
+    bar.setAttribute("aria-label", "Left eye, inner root, and outer root");
+    bar.style.cssText = "position:fixed;z-index:2147483645;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center";
+    const pill = "display:inline-flex;align-items:center;justify-content:center;padding:0 16px;min-height:44px;border-radius:24px;border:1px solid #88ddbd;background:#0d302e;color:#d8fff0;font:600 14px system-ui;text-decoration:none;box-shadow:0 3px 18px #001b1b55";
+    const launch = document.createElement(hud ? "button" : "a");
+    launch.id = "right-foot-hud";
+    launch.dataset.chromePreserve = "1";
+    launch.style.cssText = pill;
+    if (hud) {
+      const eye = document.createElement("a");
+      eye.id = "gaia-left-eye";
+      eye.href = "/senses#eye";
+      eye.textContent = "Left eye";
+      eye.style.cssText = pill;
+      if (location.pathname.startsWith("/senses")) eye.setAttribute("aria-current", "page");
+      const foot = document.createElement("a");
+      foot.href = "/right-foot/";
+      foot.textContent = "inner root";
+      foot.style.cssText = pill;
+      if (location.pathname === "/right-foot" || location.pathname.startsWith("/right-foot/")) foot.setAttribute("aria-current", "page");
+      const outer = document.createElement("a");
+      outer.href = "/senses#fp";
+      outer.textContent = "outer root";
+      outer.style.cssText = pill;
+      launch.textContent = "Read";
+      launch.setAttribute("type", "button");
+      launch.setAttribute("aria-haspopup", "dialog");
+      bar.append(eye, foot, outer, launch);
+    } else {
+      const inner = document.createElement("a");
+      inner.href = "https://hud.primals.eco/right-foot/";
+      inner.textContent = "inner root";
+      inner.style.cssText = pill;
+      launch.textContent = "corpus";
+      launch.href = "https://nestgate.io/?read=1";
+      launch.setAttribute("aria-haspopup", "dialog");
+      const outer = document.createElement("a");
+      outer.href = "https://footprint.primals.eco/footprint/?view=globe";
+      outer.textContent = "outer root";
+      outer.style.cssText = pill;
+      bar.append(inner, launch, outer);
+    }
+    document.body.appendChild(bar);
+    let loading = false;
+    function openReader() {
+      const reader = document.getElementById("gaia-corpus");
+      if (reader) {
+        reader.dispatchEvent(new Event("gaia-read"));
+        return;
+      }
+      if (loading) return;
+      loading = true;
+      const script = document.createElement("script");
+      script.src = "/static/js/redox/emitted/corpus-reader.js?v=76";
+      const failed = () => {
+        launch.textContent = "Open the corpus";
+        launch.removeEventListener("click", clicked);
+        launch.removeAttribute("aria-haspopup");
+      };
+      script.onerror = failed;
+      script.onload = () => {
+        loading = false;
+        if (!document.getElementById("gaia-corpus")) failed();
+      };
+      document.head.appendChild(script);
+    }
+    function clicked(e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openReader();
+    }
+    launch.addEventListener("click", clicked);
+    if (q.get("read") === "1") openReader();
   }
   var api = {
     wire,

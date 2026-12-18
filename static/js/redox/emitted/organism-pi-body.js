@@ -13,11 +13,8 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/organism-pi-body.ts
   var TAU = Math.PI * 2;
@@ -332,5 +329,18 @@
   });
   else {
     boot();
+  }
+  var hostName = (location.hostname || "").toLowerCase();
+  var path = location.pathname || "";
+  if (hostName === "hud.primals.eco" && (path === "/" || /^\/senses\/?$/.test(path)) && !document.querySelector('script[src*="hud-vitruvian-live.js?v=foot12"]')) {
+    const cross = document.createElement("script");
+    cross.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot12";
+    cross.onload = () => {
+      try {
+        window.GaiaVitruvianLive?.mount?.();
+      } catch {
+      }
+    };
+    (document.head || document.documentElement).appendChild(cross);
   }
 })();

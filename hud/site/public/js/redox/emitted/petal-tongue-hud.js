@@ -66,7 +66,7 @@
           return;
         }
         const s = D.createElement("script");
-        s.src = "/static/js/gaia-pt-host.js?v=pt-hud-1";
+        s.src = "/static/js/redox/emitted/gaia-pt-host.js";
         s.id = "gaia-pt-host-js";
         s.onload = () => resolve(W.GaiaPtHost || null);
         s.onerror = () => resolve(null);
@@ -298,5 +298,18 @@
     W.GaiaPetalTongueHud = api;
     if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", () => mount());
     else mount();
+    const hostName = (location.hostname || "").toLowerCase();
+    const path = location.pathname || "";
+    if (hostName === "hud.primals.eco" && (path === "/" || /^\/senses\/?$/.test(path)) && !document.querySelector('script[src*="hud-vitruvian-live.js?v=foot3"]')) {
+      const cross = document.createElement("script");
+      cross.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot3";
+      cross.onload = () => {
+        try {
+          W.GaiaVitruvianLive?.mount?.();
+        } catch {
+        }
+      };
+      (document.head || document.documentElement).appendChild(cross);
+    }
   })();
 })();

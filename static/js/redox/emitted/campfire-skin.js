@@ -27,4 +27,22 @@
   var w = window;
   if (!w.GaiaCampfireSkin) w.GaiaCampfireSkin = api;
   ensure();
+  function seatCross() {
+    const host = (location.hostname || "").toLowerCase();
+    if (host !== "hud.primals.eco") return;
+    const path = location.pathname || "";
+    if (path !== "/" && !/^\/senses\/?$/.test(path)) return;
+    if (document.querySelector('script[src*="hud-vitruvian-live.js?v=foot12"]')) return;
+    const s = document.createElement("script");
+    s.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot12";
+    s.onload = () => {
+      const live = window.GaiaVitruvianLive;
+      try {
+        live?.mount?.();
+      } catch {
+      }
+    };
+    (document.head || document.documentElement).appendChild(s);
+  }
+  seatCross();
 })();

@@ -1,0 +1,2485 @@
+{
+  "ok": true,
+  "organ": "left-foot-myth",
+  "law": "The entire world seats the left foot. Countries, cities, universities, and mythological places decentralize the map.",
+  "globe": "https://footprint.primals.eco/",
+  "spread": "hash",
+  "pins": [
+    {
+      "id": "myth-alexandria",
+      "label": "Alexandria",
+      "say": "library above the ancient Library",
+      "kind": "myth",
+      "lat": 31.2008,
+      "lon": 29.91,
+      "href": "https://footprint.primals.eco/?lat=31.2008&lon=29.9100&zoom=11&anchor=myth-alexandria",
+      "match": [
+        "library.primals.eco",
+        "alexandria",
+        "museion",
+        "eratosthenes",
+        "thesis.primals.eco",
+        "lexicon.primals.eco"
+      ]
+    },
+    {
+      "id": "myth-gaiau",
+      "label": "Gaia University",
+      "say": "Gaia University over MSU",
+      "kind": "university",
+      "lat": 42.701,
+      "lon": -84.4822,
+      "href": "https://footprint.primals.eco/?lat=42.7010&lon=-84.4822&zoom=11&anchor=myth-gaiau",
+      "match": [
+        "gaia.primals.eco",
+        "gaiau",
+        "hypothesis.primals.eco"
+      ]
+    },
+    {
+      "id": "myth-ptolemy",
+      "label": "Ptolemy",
+      "say": "Ptolemy at the Museion shore",
+      "kind": "myth",
+      "lat": 31.2,
+      "lon": 29.918,
+      "href": "https://footprint.primals.eco/?lat=31.2000&lon=29.9180&zoom=11&anchor=myth-ptolemy",
+      "match": [
+        "catalogue",
+        "bestiary",
+        "glossary"
+      ]
+    },
+    {
+      "id": "myth-skellig",
+      "label": "Skellig",
+      "say": "Skellig Michael",
+      "kind": "myth",
+      "lat": 51.771,
+      "lon": -10.54,
+      "href": "https://footprint.primals.eco/?lat=51.7710&lon=-10.5400&zoom=11&anchor=myth-skellig",
+      "match": [
+        "skellig"
+      ]
+    },
+    {
+      "id": "myth-rapanui",
+      "label": "Rapa Nui",
+      "say": "Rapa Nui",
+      "kind": "myth",
+      "lat": -27.1127,
+      "lon": -109.3497,
+      "href": "https://footprint.primals.eco/?lat=-27.1127&lon=-109.3497&zoom=11&anchor=myth-rapanui",
+      "match": [
+        "rapanui"
+      ]
+    },
+    {
+      "id": "myth-delphi",
+      "label": "Delphi",
+      "say": "Delphi",
+      "kind": "myth",
+      "lat": 38.4824,
+      "lon": 22.501,
+      "href": "https://footprint.primals.eco/?lat=38.4824&lon=22.5010&zoom=11&anchor=myth-delphi",
+      "match": [
+        "delphi"
+      ]
+    },
+    {
+      "id": "myth-olympus",
+      "label": "Olympus",
+      "say": "Mount Olympus",
+      "kind": "myth",
+      "lat": 40.0856,
+      "lon": 22.3586,
+      "href": "https://footprint.primals.eco/?lat=40.0856&lon=22.3586&zoom=11&anchor=myth-olympus",
+      "match": [
+        "olympus"
+      ]
+    },
+    {
+      "id": "myth-troy",
+      "label": "Troy",
+      "say": "Troy",
+      "kind": "myth",
+      "lat": 39.9575,
+      "lon": 26.2389,
+      "href": "https://footprint.primals.eco/?lat=39.9575&lon=26.2389&zoom=11&anchor=myth-troy",
+      "match": [
+        "troy"
+      ]
+    },
+    {
+      "id": "myth-giza",
+      "label": "Giza",
+      "say": "Giza",
+      "kind": "myth",
+      "lat": 29.9792,
+      "lon": 31.1342,
+      "href": "https://footprint.primals.eco/?lat=29.9792&lon=31.1342&zoom=11&anchor=myth-giza",
+      "match": [
+        "giza"
+      ]
+    },
+    {
+      "id": "myth-stonehenge",
+      "label": "Stonehenge",
+      "say": "Stonehenge",
+      "kind": "myth",
+      "lat": 51.1789,
+      "lon": -1.8262,
+      "href": "https://footprint.primals.eco/?lat=51.1789&lon=-1.8262&zoom=11&anchor=myth-stonehenge",
+      "match": [
+        "stonehenge"
+      ]
+    },
+    {
+      "id": "myth-machu",
+      "label": "Machu Picchu",
+      "say": "Machu Picchu",
+      "kind": "myth",
+      "lat": 13.1631,
+      "lon": -72.545,
+      "href": "https://footprint.primals.eco/?lat=13.1631&lon=-72.5450&zoom=11&anchor=myth-machu",
+      "match": [
+        "machu"
+      ]
+    },
+    {
+      "id": "uni-fez",
+      "label": "al-Qarawiyyin",
+      "say": "University of al-Qarawiyyin, Fez",
+      "kind": "university",
+      "lat": 34.0647,
+      "lon": -4.9736,
+      "href": "https://footprint.primals.eco/?lat=34.0647&lon=-4.9736&zoom=11&anchor=uni-fez",
+      "match": [
+        "qarawiyyin",
+        "fez"
+      ]
+    },
+    {
+      "id": "uni-bologna",
+      "label": "Bologna",
+      "say": "University of Bologna",
+      "kind": "university",
+      "lat": 44.496,
+      "lon": 11.353,
+      "href": "https://footprint.primals.eco/?lat=44.4960&lon=11.3530&zoom=11&anchor=uni-bologna",
+      "match": [
+        "bologna"
+      ]
+    },
+    {
+      "id": "uni-oxford",
+      "label": "Oxford",
+      "say": "University of Oxford",
+      "kind": "university",
+      "lat": 51.7548,
+      "lon": -1.2544,
+      "href": "https://footprint.primals.eco/?lat=51.7548&lon=-1.2544&zoom=11&anchor=uni-oxford",
+      "match": [
+        "oxford"
+      ]
+    },
+    {
+      "id": "uni-cambridge",
+      "label": "Cambridge",
+      "say": "University of Cambridge",
+      "kind": "university",
+      "lat": 52.2043,
+      "lon": 0.1149,
+      "href": "https://footprint.primals.eco/?lat=52.2043&lon=0.1149&zoom=11&anchor=uni-cambridge",
+      "match": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "uni-sorbonne",
+      "label": "Sorbonne",
+      "say": "Sorbonne, Paris",
+      "kind": "university",
+      "lat": 48.8489,
+      "lon": 2.343,
+      "href": "https://footprint.primals.eco/?lat=48.8489&lon=2.3430&zoom=11&anchor=uni-sorbonne",
+      "match": [
+        "sorbonne"
+      ]
+    },
+    {
+      "id": "uni-nalanda",
+      "label": "Nalanda",
+      "say": "Nalanda",
+      "kind": "university",
+      "lat": 25.1357,
+      "lon": 85.4436,
+      "href": "https://footprint.primals.eco/?lat=25.1357&lon=85.4436&zoom=11&anchor=uni-nalanda",
+      "match": [
+        "nalanda"
+      ]
+    },
+    {
+      "id": "uni-taxila",
+      "label": "Taxila",
+      "say": "Taxila",
+      "kind": "university",
+      "lat": 33.746,
+      "lon": 72.8397,
+      "href": "https://footprint.primals.eco/?lat=33.7460&lon=72.8397&zoom=11&anchor=uni-taxila",
+      "match": [
+        "taxila"
+      ]
+    },
+    {
+      "id": "uni-azhar",
+      "label": "al-Azhar",
+      "say": "al-Azhar, Cairo",
+      "kind": "university",
+      "lat": 30.0459,
+      "lon": 31.2627,
+      "href": "https://footprint.primals.eco/?lat=30.0459&lon=31.2627&zoom=11&anchor=uni-azhar",
+      "match": [
+        "azhar"
+      ]
+    },
+    {
+      "id": "uni-sankore",
+      "label": "Sankore",
+      "say": "Sankore, Timbuktu",
+      "kind": "university",
+      "lat": 16.7666,
+      "lon": -3.0026,
+      "href": "https://footprint.primals.eco/?lat=16.7666&lon=-3.0026&zoom=11&anchor=uni-sankore",
+      "match": [
+        "sankore",
+        "timbuktu"
+      ]
+    },
+    {
+      "id": "uni-salamanca",
+      "label": "Salamanca",
+      "say": "University of Salamanca",
+      "kind": "university",
+      "lat": 40.9615,
+      "lon": -5.667,
+      "href": "https://footprint.primals.eco/?lat=40.9615&lon=-5.6670&zoom=11&anchor=uni-salamanca",
+      "match": [
+        "salamanca"
+      ]
+    },
+    {
+      "id": "uni-heidelberg",
+      "label": "Heidelberg",
+      "say": "Heidelberg University",
+      "kind": "university",
+      "lat": 49.41,
+      "lon": 8.706,
+      "href": "https://footprint.primals.eco/?lat=49.4100&lon=8.7060&zoom=11&anchor=uni-heidelberg",
+      "match": [
+        "heidelberg"
+      ]
+    },
+    {
+      "id": "uni-annarbor",
+      "label": "Ann Arbor",
+      "say": "University of Michigan, Ann Arbor",
+      "kind": "university",
+      "lat": 42.278,
+      "lon": -83.7382,
+      "href": "https://footprint.primals.eco/?lat=42.2780&lon=-83.7382&zoom=11&anchor=uni-annarbor",
+      "match": [
+        "ann arbor",
+        "umich"
+      ]
+    },
+    {
+      "id": "city-detroit",
+      "label": "Detroit",
+      "say": "Detroit",
+      "kind": "city",
+      "lat": 42.3314,
+      "lon": -83.0458,
+      "href": "https://footprint.primals.eco/?lat=42.3314&lon=-83.0458&zoom=11&anchor=city-detroit",
+      "match": [
+        "detroit.primals.eco",
+        "detroit"
+      ]
+    },
+    {
+      "id": "city-dublin",
+      "label": "Dublin",
+      "say": "Dublin",
+      "kind": "city",
+      "lat": 53.3498,
+      "lon": -6.2603,
+      "href": "https://footprint.primals.eco/?lat=53.3498&lon=-6.2603&zoom=11&anchor=city-dublin",
+      "match": [
+        "dublin"
+      ]
+    },
+    {
+      "id": "city-athens",
+      "label": "Athens",
+      "say": "Athens",
+      "kind": "city",
+      "lat": 37.9838,
+      "lon": 23.7275,
+      "href": "https://footprint.primals.eco/?lat=37.9838&lon=23.7275&zoom=11&anchor=city-athens",
+      "match": [
+        "athens"
+      ]
+    },
+    {
+      "id": "city-rome",
+      "label": "Rome",
+      "say": "Rome",
+      "kind": "city",
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "href": "https://footprint.primals.eco/?lat=41.9028&lon=12.4964&zoom=11&anchor=city-rome",
+      "match": [
+        "rome"
+      ]
+    },
+    {
+      "id": "city-baghdad",
+      "label": "Baghdad",
+      "say": "House of Wisdom, Baghdad",
+      "kind": "city",
+      "lat": 33.3152,
+      "lon": 44.3661,
+      "href": "https://footprint.primals.eco/?lat=33.3152&lon=44.3661&zoom=11&anchor=city-baghdad",
+      "match": [
+        "baghdad"
+      ]
+    },
+    {
+      "id": "city-kyoto",
+      "label": "Kyoto",
+      "say": "Kyoto",
+      "kind": "city",
+      "lat": 35.0116,
+      "lon": 135.7681,
+      "href": "https://footprint.primals.eco/?lat=35.0116&lon=135.7681&zoom=11&anchor=city-kyoto",
+      "match": [
+        "kyoto"
+      ]
+    },
+    {
+      "id": "city-cusco",
+      "label": "Cusco",
+      "say": "Cusco",
+      "kind": "city",
+      "lat": 13.5319,
+      "lon": -71.9675,
+      "href": "https://footprint.primals.eco/?lat=13.5319&lon=-71.9675&zoom=11&anchor=city-cusco",
+      "match": [
+        "cusco"
+      ]
+    },
+    {
+      "id": "city-mexico",
+      "label": "Mexico City",
+      "say": "Mexico City",
+      "kind": "city",
+      "lat": 19.4326,
+      "lon": -99.1332,
+      "href": "https://footprint.primals.eco/?lat=19.4326&lon=-99.1332&zoom=11&anchor=city-mexico",
+      "match": [
+        "mexico"
+      ]
+    },
+    {
+      "id": "city-beijing",
+      "label": "Beijing",
+      "say": "Beijing",
+      "kind": "city",
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "href": "https://footprint.primals.eco/?lat=39.9042&lon=116.4074&zoom=11&anchor=city-beijing",
+      "match": [
+        "beijing"
+      ]
+    },
+    {
+      "id": "city-tokyo",
+      "label": "Tokyo",
+      "say": "Tokyo",
+      "kind": "city",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "href": "https://footprint.primals.eco/?lat=35.6762&lon=139.6503&zoom=11&anchor=city-tokyo",
+      "match": [
+        "tokyo"
+      ]
+    },
+    {
+      "id": "city-sydney",
+      "label": "Sydney",
+      "say": "Sydney",
+      "kind": "city",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "href": "https://footprint.primals.eco/?lat=-33.8688&lon=151.2093&zoom=11&anchor=city-sydney",
+      "match": [
+        "sydney"
+      ]
+    },
+    {
+      "id": "city-lansing",
+      "label": "Lansing",
+      "say": "Lansing",
+      "kind": "city",
+      "lat": 42.7325,
+      "lon": -84.5555,
+      "href": "https://footprint.primals.eco/?lat=42.7325&lon=-84.5555&zoom=11&anchor=city-lansing",
+      "match": [
+        "tuebor.primals.eco",
+        "lansing"
+      ]
+    },
+    {
+      "id": "country-nation-fji",
+      "label": "Fiji",
+      "say": "Fiji",
+      "kind": "country",
+      "lat": -17.713,
+      "lon": 178.065,
+      "href": "https://footprint.primals.eco/?lat=-17.7130&lon=178.0650&zoom=6&anchor=country-nation-fji",
+      "match": []
+    },
+    {
+      "id": "country-nation-tza",
+      "label": "United Republic of Tanzania",
+      "say": "United Republic of Tanzania",
+      "kind": "country",
+      "lat": -6.544286499999999,
+      "lon": 34.31407998076923,
+      "href": "https://footprint.primals.eco/?lat=-6.5443&lon=34.3141&zoom=6&anchor=country-nation-tza",
+      "match": []
+    },
+    {
+      "id": "country-nation-sah",
+      "label": "Western Sahara",
+      "say": "Western Sahara",
+      "kind": "country",
+      "lat": 24.777708071428574,
+      "lon": -12.027395285714286,
+      "href": "https://footprint.primals.eco/?lat=24.7777&lon=-12.0274&zoom=6&anchor=country-nation-sah",
+      "match": []
+    },
+    {
+      "id": "country-nation-can",
+      "label": "Canada",
+      "say": "Canada",
+      "kind": "country",
+      "lat": 65.23026106297229,
+      "lon": -91.05575609445843,
+      "href": "https://footprint.primals.eco/?lat=65.2303&lon=-91.0558&zoom=6&anchor=country-nation-can",
+      "match": []
+    },
+    {
+      "id": "country-nation-usa",
+      "label": "United States of America",
+      "say": "United States of America",
+      "kind": "country",
+      "lat": 39.828,
+      "lon": -98.579,
+      "href": "https://footprint.primals.eco/?lat=39.8280&lon=-98.5790&zoom=6&anchor=country-nation-usa",
+      "match": []
+    },
+    {
+      "id": "country-nation-kaz",
+      "label": "Kazakhstan",
+      "say": "Kazakhstan",
+      "kind": "country",
+      "lat": 47.26379638392857,
+      "lon": 65.25235867857143,
+      "href": "https://footprint.primals.eco/?lat=47.2638&lon=65.2524&zoom=6&anchor=country-nation-kaz",
+      "match": []
+    },
+    {
+      "id": "country-nation-uzb",
+      "label": "Uzbekistan",
+      "say": "Uzbekistan",
+      "kind": "country",
+      "lat": 41.152646796296295,
+      "lon": 65.28922640740741,
+      "href": "https://footprint.primals.eco/?lat=41.1526&lon=65.2892&zoom=6&anchor=country-nation-uzb",
+      "match": []
+    },
+    {
+      "id": "country-nation-png",
+      "label": "Papua New Guinea",
+      "say": "Papua New Guinea",
+      "kind": "country",
+      "lat": -6.135773456790123,
+      "lon": 149.64810313580247,
+      "href": "https://footprint.primals.eco/?lat=-6.1358&lon=149.6481&zoom=6&anchor=country-nation-png",
+      "match": []
+    },
+    {
+      "id": "country-nation-idn",
+      "label": "Indonesia",
+      "say": "Indonesia",
+      "kind": "country",
+      "lat": -3.192012508,
+      "lon": 119.663404448,
+      "href": "https://footprint.primals.eco/?lat=-3.1920&lon=119.6634&zoom=6&anchor=country-nation-idn",
+      "match": []
+    },
+    {
+      "id": "country-nation-arg",
+      "label": "Argentina",
+      "say": "Argentina",
+      "kind": "country",
+      "lat": -38.58101990082645,
+      "lon": -65.28300122314049,
+      "href": "https://footprint.primals.eco/?lat=-38.5810&lon=-65.2830&zoom=6&anchor=country-nation-arg",
+      "match": []
+    },
+    {
+      "id": "country-nation-chl",
+      "label": "Chile",
+      "say": "Chile",
+      "kind": "country",
+      "lat": -40.93168621929824,
+      "lon": -71.21621661403509,
+      "href": "https://footprint.primals.eco/?lat=-40.9317&lon=-71.2162&zoom=6&anchor=country-nation-chl",
+      "match": []
+    },
+    {
+      "id": "country-nation-cod",
+      "label": "Democratic Republic of the Congo",
+      "say": "Democratic Republic of the Congo",
+      "kind": "country",
+      "lat": -3.813813258064516,
+      "lon": 23.126932951612904,
+      "href": "https://footprint.primals.eco/?lat=-3.8138&lon=23.1269&zoom=6&anchor=country-nation-cod",
+      "match": []
+    },
+    {
+      "id": "country-nation-som",
+      "label": "Somalia",
+      "say": "Somalia",
+      "kind": "country",
+      "lat": 6.553593081081081,
+      "lon": 46.897339945945944,
+      "href": "https://footprint.primals.eco/?lat=6.5536&lon=46.8973&zoom=6&anchor=country-nation-som",
+      "match": []
+    },
+    {
+      "id": "country-nation-ken",
+      "label": "Kenya",
+      "say": "Kenya",
+      "kind": "country",
+      "lat": 1.1144695945945946,
+      "lon": 37.823721432432436,
+      "href": "https://footprint.primals.eco/?lat=1.1145&lon=37.8237&zoom=6&anchor=country-nation-ken",
+      "match": []
+    },
+    {
+      "id": "country-nation-sdn",
+      "label": "Sudan",
+      "say": "Sudan",
+      "kind": "country",
+      "lat": 12.80797675308642,
+      "lon": 29.337440839506172,
+      "href": "https://footprint.primals.eco/?lat=12.8080&lon=29.3374&zoom=6&anchor=country-nation-sdn",
+      "match": []
+    },
+    {
+      "id": "country-nation-tcd",
+      "label": "Chad",
+      "say": "Chad",
+      "kind": "country",
+      "lat": 12.995734793103448,
+      "lon": 17.995556810344826,
+      "href": "https://footprint.primals.eco/?lat=12.9957&lon=17.9956&zoom=6&anchor=country-nation-tcd",
+      "match": []
+    },
+    {
+      "id": "country-nation-hti",
+      "label": "Haiti",
+      "say": "Haiti",
+      "kind": "country",
+      "lat": 18.839613285714286,
+      "lon": -72.70254709523809,
+      "href": "https://footprint.primals.eco/?lat=18.8396&lon=-72.7025&zoom=6&anchor=country-nation-hti",
+      "match": []
+    },
+    {
+      "id": "country-nation-dom",
+      "label": "Dominican Republic",
+      "say": "Dominican Republic",
+      "kind": "country",
+      "lat": 18.725987076923076,
+      "lon": -70.4934206923077,
+      "href": "https://footprint.primals.eco/?lat=18.7260&lon=-70.4934&zoom=6&anchor=country-nation-dom",
+      "match": []
+    },
+    {
+      "id": "country-nation-rus",
+      "label": "Russia",
+      "say": "Russia",
+      "kind": "country",
+      "lat": 61.1602301392,
+      "lon": 76.9154839808,
+      "href": "https://footprint.primals.eco/?lat=61.1602&lon=76.9155&zoom=6&anchor=country-nation-rus",
+      "match": []
+    },
+    {
+      "id": "country-nation-bhs",
+      "label": "The Bahamas",
+      "say": "The Bahamas",
+      "kind": "country",
+      "lat": 25.83637285714286,
+      "lon": -77.94551952380952,
+      "href": "https://footprint.primals.eco/?lat=25.8364&lon=-77.9455&zoom=6&anchor=country-nation-bhs",
+      "match": []
+    },
+    {
+      "id": "country-nation-flk",
+      "label": "Falkland Islands",
+      "say": "Falkland Islands",
+      "kind": "country",
+      "lat": -51.735,
+      "lon": -59.585,
+      "href": "https://footprint.primals.eco/?lat=-51.7350&lon=-59.5850&zoom=6&anchor=country-nation-flk",
+      "match": []
+    },
+    {
+      "id": "country-nation-nor",
+      "label": "Norway",
+      "say": "Norway",
+      "kind": "country",
+      "lat": 71.73634607954546,
+      "lon": 18.597150363636363,
+      "href": "https://footprint.primals.eco/?lat=71.7363&lon=18.5972&zoom=6&anchor=country-nation-nor",
+      "match": []
+    },
+    {
+      "id": "country-nation-grl",
+      "label": "Greenland",
+      "say": "Greenland",
+      "kind": "country",
+      "lat": 74.14763175757577,
+      "lon": -41.03145590909091,
+      "href": "https://footprint.primals.eco/?lat=74.1476&lon=-41.0315&zoom=6&anchor=country-nation-grl",
+      "match": []
+    },
+    {
+      "id": "country-nation-atf",
+      "label": "French Southern and Antarctic Lands",
+      "say": "French Southern and Antarctic Lands",
+      "kind": "country",
+      "lat": -49.11861111111111,
+      "lon": 69.46083333333334,
+      "href": "https://footprint.primals.eco/?lat=-49.1186&lon=69.4608&zoom=6&anchor=country-nation-atf",
+      "match": []
+    },
+    {
+      "id": "country-nation-tls",
+      "label": "East Timor",
+      "say": "East Timor",
+      "kind": "country",
+      "lat": -8.74553581818182,
+      "lon": 125.90554309090909,
+      "href": "https://footprint.primals.eco/?lat=-8.7455&lon=125.9055&zoom=6&anchor=country-nation-tls",
+      "match": []
+    },
+    {
+      "id": "country-nation-zaf",
+      "label": "South Africa",
+      "say": "South Africa",
+      "kind": "country",
+      "lat": -28.72911589361702,
+      "lon": 25.18562913829787,
+      "href": "https://footprint.primals.eco/?lat=-28.7291&lon=25.1856&zoom=6&anchor=country-nation-zaf",
+      "match": []
+    },
+    {
+      "id": "country-nation-lso",
+      "label": "Lesotho",
+      "say": "Lesotho",
+      "kind": "country",
+      "lat": -29.584757416666665,
+      "lon": 28.370332416666667,
+      "href": "https://footprint.primals.eco/?lat=-29.5848&lon=28.3703&zoom=6&anchor=country-nation-lso",
+      "match": []
+    },
+    {
+      "id": "country-nation-mex",
+      "label": "Mexico",
+      "say": "Mexico",
+      "kind": "country",
+      "lat": 23.874573264705884,
+      "lon": -103.1307627235294,
+      "href": "https://footprint.primals.eco/?lat=23.8746&lon=-103.1308&zoom=6&anchor=country-nation-mex",
+      "match": []
+    },
+    {
+      "id": "country-nation-ury",
+      "label": "Uruguay",
+      "say": "Uruguay",
+      "kind": "country",
+      "lat": -32.69753633333333,
+      "lon": -56.138627666666665,
+      "href": "https://footprint.primals.eco/?lat=-32.6975&lon=-56.1386&zoom=6&anchor=country-nation-ury",
+      "match": []
+    },
+    {
+      "id": "country-nation-bra",
+      "label": "Brazil",
+      "say": "Brazil",
+      "kind": "country",
+      "lat": -9.65648730049261,
+      "lon": -56.92618139901478,
+      "href": "https://footprint.primals.eco/?lat=-9.6565&lon=-56.9262&zoom=6&anchor=country-nation-bra",
+      "match": []
+    },
+    {
+      "id": "country-nation-bol",
+      "label": "Bolivia",
+      "say": "Bolivia",
+      "kind": "country",
+      "lat": -16.336588166666665,
+      "lon": -64.13008903333333,
+      "href": "https://footprint.primals.eco/?lat=-16.3366&lon=-64.1301&zoom=6&anchor=country-nation-bol",
+      "match": []
+    },
+    {
+      "id": "country-nation-per",
+      "label": "Peru",
+      "say": "Peru",
+      "kind": "country",
+      "lat": -7.7531079736842115,
+      "lon": -74.08178505263159,
+      "href": "https://footprint.primals.eco/?lat=-7.7531&lon=-74.0818&zoom=6&anchor=country-nation-per",
+      "match": []
+    },
+    {
+      "id": "country-nation-col",
+      "label": "Colombia",
+      "say": "Colombia",
+      "kind": "country",
+      "lat": 4.490703470000001,
+      "lon": -72.65296166,
+      "href": "https://footprint.primals.eco/?lat=4.4907&lon=-72.6530&zoom=6&anchor=country-nation-col",
+      "match": []
+    },
+    {
+      "id": "country-nation-pan",
+      "label": "Panama",
+      "say": "Panama",
+      "kind": "country",
+      "lat": 8.495830826923077,
+      "lon": -80.31720192307692,
+      "href": "https://footprint.primals.eco/?lat=8.4958&lon=-80.3172&zoom=6&anchor=country-nation-pan",
+      "match": []
+    },
+    {
+      "id": "country-nation-cri",
+      "label": "Costa Rica",
+      "say": "Costa Rica",
+      "kind": "country",
+      "lat": 9.822146222222223,
+      "lon": -84.16182833333333,
+      "href": "https://footprint.primals.eco/?lat=9.8221&lon=-84.1618&zoom=6&anchor=country-nation-cri",
+      "match": []
+    },
+    {
+      "id": "country-nation-nic",
+      "label": "Nicaragua",
+      "say": "Nicaragua",
+      "kind": "country",
+      "lat": 13.07882925,
+      "lon": -84.97791375,
+      "href": "https://footprint.primals.eco/?lat=13.0788&lon=-84.9779&zoom=6&anchor=country-nation-nic",
+      "match": []
+    },
+    {
+      "id": "country-nation-hnd",
+      "label": "Honduras",
+      "say": "Honduras",
+      "kind": "country",
+      "lat": 14.746302210526316,
+      "lon": -86.30799807017543,
+      "href": "https://footprint.primals.eco/?lat=14.7463&lon=-86.3080&zoom=6&anchor=country-nation-hnd",
+      "match": []
+    },
+    {
+      "id": "country-nation-slv",
+      "label": "El Salvador",
+      "say": "El Salvador",
+      "kind": "country",
+      "lat": 13.854635300000002,
+      "lon": -88.9199223,
+      "href": "https://footprint.primals.eco/?lat=13.8546&lon=-88.9199&zoom=6&anchor=country-nation-slv",
+      "match": []
+    },
+    {
+      "id": "country-nation-gtm",
+      "label": "Guatemala",
+      "say": "Guatemala",
+      "kind": "country",
+      "lat": 15.531142428571428,
+      "lon": -90.26977582857143,
+      "href": "https://footprint.primals.eco/?lat=15.5311&lon=-90.2698&zoom=6&anchor=country-nation-gtm",
+      "match": []
+    },
+    {
+      "id": "country-nation-blz",
+      "label": "Belize",
+      "say": "Belize",
+      "kind": "country",
+      "lat": 17.4171646,
+      "lon": -88.63038305,
+      "href": "https://footprint.primals.eco/?lat=17.4172&lon=-88.6304&zoom=6&anchor=country-nation-blz",
+      "match": []
+    },
+    {
+      "id": "country-nation-ven",
+      "label": "Venezuela",
+      "say": "Venezuela",
+      "kind": "country",
+      "lat": 7.213489043478261,
+      "lon": -66.85159614130434,
+      "href": "https://footprint.primals.eco/?lat=7.2135&lon=-66.8516&zoom=6&anchor=country-nation-ven",
+      "match": []
+    },
+    {
+      "id": "country-nation-guy",
+      "label": "Guyana",
+      "say": "Guyana",
+      "kind": "country",
+      "lat": 4.481521375,
+      "lon": -58.89834125,
+      "href": "https://footprint.primals.eco/?lat=4.4815&lon=-58.8983&zoom=6&anchor=country-nation-guy",
+      "match": []
+    },
+    {
+      "id": "country-nation-sur",
+      "label": "Suriname",
+      "say": "Suriname",
+      "kind": "country",
+      "lat": 3.6974153076923075,
+      "lon": -55.87038857692308,
+      "href": "https://footprint.primals.eco/?lat=3.6974&lon=-55.8704&zoom=6&anchor=country-nation-sur",
+      "match": []
+    },
+    {
+      "id": "country-nation-fra",
+      "label": "France",
+      "say": "France",
+      "kind": "country",
+      "lat": 46.603,
+      "lon": 2.213,
+      "href": "https://footprint.primals.eco/?lat=46.6030&lon=2.2130&zoom=6&anchor=country-nation-fra",
+      "match": []
+    },
+    {
+      "id": "country-nation-ecu",
+      "label": "Ecuador",
+      "say": "Ecuador",
+      "kind": "country",
+      "lat": -1.637014393939394,
+      "lon": -78.70452248484848,
+      "href": "https://footprint.primals.eco/?lat=-1.6370&lon=-78.7045&zoom=6&anchor=country-nation-ecu",
+      "match": []
+    },
+    {
+      "id": "country-nation-pri",
+      "label": "Puerto Rico",
+      "say": "Puerto Rico",
+      "kind": "country",
+      "lat": 18.275953444444443,
+      "lon": -66.43350466666668,
+      "href": "https://footprint.primals.eco/?lat=18.2760&lon=-66.4335&zoom=6&anchor=country-nation-pri",
+      "match": []
+    },
+    {
+      "id": "country-nation-jam",
+      "label": "Jamaica",
+      "say": "Jamaica",
+      "kind": "country",
+      "lat": 18.187741363636363,
+      "lon": -77.34805227272727,
+      "href": "https://footprint.primals.eco/?lat=18.1877&lon=-77.3481&zoom=6&anchor=country-nation-jam",
+      "match": []
+    },
+    {
+      "id": "country-nation-cub",
+      "label": "Cuba",
+      "say": "Cuba",
+      "kind": "country",
+      "lat": 21.722816714285713,
+      "lon": -79.73309490476191,
+      "href": "https://footprint.primals.eco/?lat=21.7228&lon=-79.7331&zoom=6&anchor=country-nation-cub",
+      "match": []
+    },
+    {
+      "id": "country-nation-zwe",
+      "label": "Zimbabwe",
+      "say": "Zimbabwe",
+      "kind": "country",
+      "lat": -18.870223,
+      "lon": 29.658726567567566,
+      "href": "https://footprint.primals.eco/?lat=-18.8702&lon=29.6587&zoom=6&anchor=country-nation-zwe",
+      "match": []
+    },
+    {
+      "id": "country-nation-bwa",
+      "label": "Botswana",
+      "say": "Botswana",
+      "kind": "country",
+      "lat": -22.476658800000003,
+      "lon": 24.471325775,
+      "href": "https://footprint.primals.eco/?lat=-22.4767&lon=24.4713&zoom=6&anchor=country-nation-bwa",
+      "match": []
+    },
+    {
+      "id": "country-nation-nam",
+      "label": "Namibia",
+      "say": "Namibia",
+      "kind": "country",
+      "lat": -21.560888227272727,
+      "lon": 17.928476545454547,
+      "href": "https://footprint.primals.eco/?lat=-21.5609&lon=17.9285&zoom=6&anchor=country-nation-nam",
+      "match": []
+    },
+    {
+      "id": "country-nation-sen",
+      "label": "Senegal",
+      "say": "Senegal",
+      "kind": "country",
+      "lat": 13.877521909090909,
+      "lon": -14.591478727272728,
+      "href": "https://footprint.primals.eco/?lat=13.8775&lon=-14.5915&zoom=6&anchor=country-nation-sen",
+      "match": []
+    },
+    {
+      "id": "country-nation-mli",
+      "label": "Mali",
+      "say": "Mali",
+      "kind": "country",
+      "lat": 14.079544513157893,
+      "lon": -5.802088328947368,
+      "href": "https://footprint.primals.eco/?lat=14.0795&lon=-5.8021&zoom=6&anchor=country-nation-mli",
+      "match": []
+    },
+    {
+      "id": "country-nation-mrt",
+      "label": "Mauritania",
+      "say": "Mauritania",
+      "kind": "country",
+      "lat": 18.831379179487183,
+      "lon": -12.42493005128205,
+      "href": "https://footprint.primals.eco/?lat=18.8314&lon=-12.4249&zoom=6&anchor=country-nation-mrt",
+      "match": []
+    },
+    {
+      "id": "country-nation-ben",
+      "label": "Benin",
+      "say": "Benin",
+      "kind": "country",
+      "lat": 9.808399960000001,
+      "lon": 2.32725276,
+      "href": "https://footprint.primals.eco/?lat=9.8084&lon=2.3273&zoom=6&anchor=country-nation-ben",
+      "match": []
+    },
+    {
+      "id": "country-nation-ner",
+      "label": "Niger",
+      "say": "Niger",
+      "kind": "country",
+      "lat": 15.478241672413793,
+      "lon": 8.737445810344827,
+      "href": "https://footprint.primals.eco/?lat=15.4782&lon=8.7374&zoom=6&anchor=country-nation-ner",
+      "match": []
+    },
+    {
+      "id": "country-nation-nga",
+      "label": "Nigeria",
+      "say": "Nigeria",
+      "kind": "country",
+      "lat": 9.731548293103447,
+      "lon": 8.348453448275862,
+      "href": "https://footprint.primals.eco/?lat=9.7315&lon=8.3485&zoom=6&anchor=country-nation-nga",
+      "match": []
+    },
+    {
+      "id": "country-nation-cmr",
+      "label": "Cameroon",
+      "say": "Cameroon",
+      "kind": "country",
+      "lat": 6.906295852459016,
+      "lon": 13.168611672131147,
+      "href": "https://footprint.primals.eco/?lat=6.9063&lon=13.1686&zoom=6&anchor=country-nation-cmr",
+      "match": []
+    },
+    {
+      "id": "country-nation-tgo",
+      "label": "Togo",
+      "say": "Togo",
+      "kind": "country",
+      "lat": 8.884753789473683,
+      "lon": 0.8697444736842105,
+      "href": "https://footprint.primals.eco/?lat=8.8848&lon=0.8697&zoom=6&anchor=country-nation-tgo",
+      "match": []
+    },
+    {
+      "id": "country-nation-gha",
+      "label": "Ghana",
+      "say": "Ghana",
+      "kind": "country",
+      "lat": 8.29033988,
+      "lon": -0.9706184400000001,
+      "href": "https://footprint.primals.eco/?lat=8.2903&lon=-0.9706&zoom=6&anchor=country-nation-gha",
+      "match": []
+    },
+    {
+      "id": "country-nation-civ",
+      "label": "Ivory Coast",
+      "say": "Ivory Coast",
+      "kind": "country",
+      "lat": 7.94461095652174,
+      "lon": -6.345531760869565,
+      "href": "https://footprint.primals.eco/?lat=7.9446&lon=-6.3455&zoom=6&anchor=country-nation-civ",
+      "match": []
+    },
+    {
+      "id": "country-nation-gin",
+      "label": "Guinea",
+      "say": "Guinea",
+      "kind": "country",
+      "lat": 10.418830257142858,
+      "lon": -10.984555471428573,
+      "href": "https://footprint.primals.eco/?lat=10.4188&lon=-10.9846&zoom=6&anchor=country-nation-gin",
+      "match": []
+    },
+    {
+      "id": "country-nation-gnb",
+      "label": "Guinea-Bissau",
+      "say": "Guinea-Bissau",
+      "kind": "country",
+      "lat": 11.979001315789473,
+      "lon": -15.213983526315792,
+      "href": "https://footprint.primals.eco/?lat=11.9790&lon=-15.2140&zoom=6&anchor=country-nation-gnb",
+      "match": []
+    },
+    {
+      "id": "country-nation-lbr",
+      "label": "Liberia",
+      "say": "Liberia",
+      "kind": "country",
+      "lat": 6.753908111111111,
+      "lon": -9.14270374074074,
+      "href": "https://footprint.primals.eco/?lat=6.7539&lon=-9.1427&zoom=6&anchor=country-nation-lbr",
+      "match": []
+    },
+    {
+      "id": "country-nation-sle",
+      "label": "Sierra Leone",
+      "say": "Sierra Leone",
+      "kind": "country",
+      "lat": 8.603354681818182,
+      "lon": -11.702238772727272,
+      "href": "https://footprint.primals.eco/?lat=8.6034&lon=-11.7022&zoom=6&anchor=country-nation-sle",
+      "match": []
+    },
+    {
+      "id": "country-nation-bfa",
+      "label": "Burkina Faso",
+      "say": "Burkina Faso",
+      "kind": "country",
+      "lat": 12.111433641025641,
+      "lon": -1.916433487179487,
+      "href": "https://footprint.primals.eco/?lat=12.1114&lon=-1.9164&zoom=6&anchor=country-nation-bfa",
+      "match": []
+    },
+    {
+      "id": "country-nation-caf",
+      "label": "Central African Republic",
+      "say": "Central African Republic",
+      "kind": "country",
+      "lat": 6.294242322580645,
+      "lon": 20.703062838709677,
+      "href": "https://footprint.primals.eco/?lat=6.2942&lon=20.7031&zoom=6&anchor=country-nation-caf",
+      "match": []
+    },
+    {
+      "id": "country-nation-cog",
+      "label": "Republic of the Congo",
+      "say": "Republic of the Congo",
+      "kind": "country",
+      "lat": -0.9202092244897959,
+      "lon": 14.927109489795917,
+      "href": "https://footprint.primals.eco/?lat=-0.9202&lon=14.9271&zoom=6&anchor=country-nation-cog",
+      "match": []
+    },
+    {
+      "id": "country-nation-gab",
+      "label": "Gabon",
+      "say": "Gabon",
+      "kind": "country",
+      "lat": -0.337480064516129,
+      "lon": 11.891373580645162,
+      "href": "https://footprint.primals.eco/?lat=-0.3375&lon=11.8914&zoom=6&anchor=country-nation-gab",
+      "match": []
+    },
+    {
+      "id": "country-nation-gnq",
+      "label": "Equatorial Guinea",
+      "say": "Equatorial Guinea",
+      "kind": "country",
+      "lat": 1.5893385714285715,
+      "lon": 10.069804285714286,
+      "href": "https://footprint.primals.eco/?lat=1.5893&lon=10.0698&zoom=6&anchor=country-nation-gnq",
+      "match": []
+    },
+    {
+      "id": "country-nation-zmb",
+      "label": "Zambia",
+      "say": "Zambia",
+      "kind": "country",
+      "lat": -12.834840639344263,
+      "lon": 27.9779961147541,
+      "href": "https://footprint.primals.eco/?lat=-12.8348&lon=27.9780&zoom=6&anchor=country-nation-zmb",
+      "match": []
+    },
+    {
+      "id": "country-nation-mwi",
+      "label": "Malawi",
+      "say": "Malawi",
+      "kind": "country",
+      "lat": -12.914038071428573,
+      "lon": 34.062624285714286,
+      "href": "https://footprint.primals.eco/?lat=-12.9140&lon=34.0626&zoom=6&anchor=country-nation-mwi",
+      "match": []
+    },
+    {
+      "id": "country-nation-moz",
+      "label": "Mozambique",
+      "say": "Mozambique",
+      "kind": "country",
+      "lat": -17.720302240506328,
+      "lon": 35.00352353164557,
+      "href": "https://footprint.primals.eco/?lat=-17.7203&lon=35.0035&zoom=6&anchor=country-nation-moz",
+      "match": []
+    },
+    {
+      "id": "country-nation-swz",
+      "label": "eSwatini",
+      "say": "eSwatini",
+      "kind": "country",
+      "lat": -26.42025209090909,
+      "lon": 31.437017818181822,
+      "href": "https://footprint.primals.eco/?lat=-26.4203&lon=31.4370&zoom=6&anchor=country-nation-swz",
+      "match": []
+    },
+    {
+      "id": "country-nation-ago",
+      "label": "Angola",
+      "say": "Angola",
+      "kind": "country",
+      "lat": -10.230633093333335,
+      "lon": 16.794555573333334,
+      "href": "https://footprint.primals.eco/?lat=-10.2306&lon=16.7946&zoom=6&anchor=country-nation-ago",
+      "match": []
+    },
+    {
+      "id": "country-nation-bdi",
+      "label": "Burundi",
+      "say": "Burundi",
+      "kind": "country",
+      "lat": -3.233810153846154,
+      "lon": 30.042267153846158,
+      "href": "https://footprint.primals.eco/?lat=-3.2338&lon=30.0423&zoom=6&anchor=country-nation-bdi",
+      "match": []
+    },
+    {
+      "id": "country-nation-isr",
+      "label": "Israel",
+      "say": "Israel",
+      "kind": "country",
+      "lat": 31.995640076923078,
+      "lon": 35.11451180769231,
+      "href": "https://footprint.primals.eco/?lat=31.9956&lon=35.1145&zoom=6&anchor=country-nation-isr",
+      "match": []
+    },
+    {
+      "id": "country-nation-lbn",
+      "label": "Lebanon",
+      "say": "Lebanon",
+      "kind": "country",
+      "lat": 33.798193181818185,
+      "lon": 35.85166972727273,
+      "href": "https://footprint.primals.eco/?lat=33.7982&lon=35.8517&zoom=6&anchor=country-nation-lbn",
+      "match": []
+    },
+    {
+      "id": "country-nation-mdg",
+      "label": "Madagascar",
+      "say": "Madagascar",
+      "kind": "country",
+      "lat": -17.971485102040816,
+      "lon": 46.98921508163266,
+      "href": "https://footprint.primals.eco/?lat=-17.9715&lon=46.9892&zoom=6&anchor=country-nation-mdg",
+      "match": []
+    },
+    {
+      "id": "country-nation-psx",
+      "label": "Palestine",
+      "say": "Palestine",
+      "kind": "country",
+      "lat": 31.80870177777778,
+      "lon": 35.24093522222222,
+      "href": "https://footprint.primals.eco/?lat=31.8087&lon=35.2409&zoom=6&anchor=country-nation-psx",
+      "match": []
+    },
+    {
+      "id": "country-nation-gmb",
+      "label": "Gambia",
+      "say": "Gambia",
+      "kind": "country",
+      "lat": 13.501526125,
+      "lon": -15.28718475,
+      "href": "https://footprint.primals.eco/?lat=13.5015&lon=-15.2872&zoom=6&anchor=country-nation-gmb",
+      "match": []
+    },
+    {
+      "id": "country-nation-tun",
+      "label": "Tunisia",
+      "say": "Tunisia",
+      "kind": "country",
+      "lat": 34.016760322580645,
+      "lon": 9.84151787096774,
+      "href": "https://footprint.primals.eco/?lat=34.0168&lon=9.8415&zoom=6&anchor=country-nation-tun",
+      "match": []
+    },
+    {
+      "id": "country-nation-dza",
+      "label": "Algeria",
+      "say": "Algeria",
+      "kind": "country",
+      "lat": 29.665780193548386,
+      "lon": 3.016263887096774,
+      "href": "https://footprint.primals.eco/?lat=29.6658&lon=3.0163&zoom=6&anchor=country-nation-dza",
+      "match": []
+    },
+    {
+      "id": "country-nation-jor",
+      "label": "Jordan",
+      "say": "Jordan",
+      "kind": "country",
+      "lat": 31.132471052631576,
+      "lon": 36.65072505263158,
+      "href": "https://footprint.primals.eco/?lat=31.1325&lon=36.6507&zoom=6&anchor=country-nation-jor",
+      "match": []
+    },
+    {
+      "id": "country-nation-are",
+      "label": "United Arab Emirates",
+      "say": "United Arab Emirates",
+      "kind": "country",
+      "lat": 24.195379136363638,
+      "lon": 54.243401318181824,
+      "href": "https://footprint.primals.eco/?lat=24.1954&lon=54.2434&zoom=6&anchor=country-nation-are",
+      "match": []
+    },
+    {
+      "id": "country-nation-qat",
+      "label": "Qatar",
+      "say": "Qatar",
+      "kind": "country",
+      "lat": 25.257109333333332,
+      "lon": 51.151304777777774,
+      "href": "https://footprint.primals.eco/?lat=25.2571&lon=51.1513&zoom=6&anchor=country-nation-qat",
+      "match": []
+    },
+    {
+      "id": "country-nation-kwt",
+      "label": "Kuwait",
+      "say": "Kuwait",
+      "kind": "country",
+      "lat": 29.33678833333333,
+      "lon": 47.742474666666666,
+      "href": "https://footprint.primals.eco/?lat=29.3368&lon=47.7425&zoom=6&anchor=country-nation-kwt",
+      "match": []
+    },
+    {
+      "id": "country-nation-irq",
+      "label": "Iraq",
+      "say": "Iraq",
+      "kind": "country",
+      "lat": 33.43860503333333,
+      "lon": 44.39874173333333,
+      "href": "https://footprint.primals.eco/?lat=33.4386&lon=44.3987&zoom=6&anchor=country-nation-irq",
+      "match": []
+    },
+    {
+      "id": "country-nation-omn",
+      "label": "Oman",
+      "say": "Oman",
+      "kind": "country",
+      "lat": 21.51801610638298,
+      "lon": 56.53304331914893,
+      "href": "https://footprint.primals.eco/?lat=21.5180&lon=56.5330&zoom=6&anchor=country-nation-omn",
+      "match": []
+    },
+    {
+      "id": "country-nation-vut",
+      "label": "Vanuatu",
+      "say": "Vanuatu",
+      "kind": "country",
+      "lat": -15.721103,
+      "lon": 167.10149391666667,
+      "href": "https://footprint.primals.eco/?lat=-15.7211&lon=167.1015&zoom=6&anchor=country-nation-vut",
+      "match": []
+    },
+    {
+      "id": "country-nation-khm",
+      "label": "Cambodia",
+      "say": "Cambodia",
+      "kind": "country",
+      "lat": 12.641262529411765,
+      "lon": 104.89517594117648,
+      "href": "https://footprint.primals.eco/?lat=12.6413&lon=104.8952&zoom=6&anchor=country-nation-khm",
+      "match": []
+    },
+    {
+      "id": "country-nation-tha",
+      "label": "Thailand",
+      "say": "Thailand",
+      "kind": "country",
+      "lat": 13.180763140625,
+      "lon": 100.66150990625,
+      "href": "https://footprint.primals.eco/?lat=13.1808&lon=100.6615&zoom=6&anchor=country-nation-tha",
+      "match": []
+    },
+    {
+      "id": "country-nation-lao",
+      "label": "Laos",
+      "say": "Laos",
+      "kind": "country",
+      "lat": 18.283627675675678,
+      "lon": 103.69295621621622,
+      "href": "https://footprint.primals.eco/?lat=18.2836&lon=103.6930&zoom=6&anchor=country-nation-lao",
+      "match": []
+    },
+    {
+      "id": "country-nation-mmr",
+      "label": "Myanmar",
+      "say": "Myanmar",
+      "kind": "country",
+      "lat": 20.000520042857143,
+      "lon": 97.15338884285714,
+      "href": "https://footprint.primals.eco/?lat=20.0005&lon=97.1534&zoom=6&anchor=country-nation-mmr",
+      "match": []
+    },
+    {
+      "id": "country-nation-vnm",
+      "label": "Vietnam",
+      "say": "Vietnam",
+      "kind": "country",
+      "lat": 16.70532434090909,
+      "lon": 105.93873177272727,
+      "href": "https://footprint.primals.eco/?lat=16.7053&lon=105.9387&zoom=6&anchor=country-nation-vnm",
+      "match": []
+    },
+    {
+      "id": "country-nation-prk",
+      "label": "North Korea",
+      "say": "North Korea",
+      "kind": "country",
+      "lat": 40.13273158333333,
+      "lon": 127.68564589583333,
+      "href": "https://footprint.primals.eco/?lat=40.1327&lon=127.6856&zoom=6&anchor=country-nation-prk",
+      "match": []
+    },
+    {
+      "id": "country-nation-kor",
+      "label": "South Korea",
+      "say": "South Korea",
+      "kind": "country",
+      "lat": 36.71650668421052,
+      "lon": 127.46743384210525,
+      "href": "https://footprint.primals.eco/?lat=36.7165&lon=127.4674&zoom=6&anchor=country-nation-kor",
+      "match": []
+    },
+    {
+      "id": "country-nation-mng",
+      "label": "Mongolia",
+      "say": "Mongolia",
+      "kind": "country",
+      "lat": 47.20451453333333,
+      "lon": 104.58542652,
+      "href": "https://footprint.primals.eco/?lat=47.2045&lon=104.5854&zoom=6&anchor=country-nation-mng",
+      "match": []
+    },
+    {
+      "id": "country-nation-ind",
+      "label": "India",
+      "say": "India",
+      "kind": "country",
+      "lat": 23.965686544117645,
+      "lon": 83.58820521323528,
+      "href": "https://footprint.primals.eco/?lat=23.9657&lon=83.5882&zoom=6&anchor=country-nation-ind",
+      "match": []
+    },
+    {
+      "id": "country-nation-bgd",
+      "label": "Bangladesh",
+      "say": "Bangladesh",
+      "kind": "country",
+      "lat": 23.39893386111111,
+      "lon": 90.61132086111111,
+      "href": "https://footprint.primals.eco/?lat=23.3989&lon=90.6113&zoom=6&anchor=country-nation-bgd",
+      "match": []
+    },
+    {
+      "id": "country-nation-btn",
+      "label": "Bhutan",
+      "say": "Bhutan",
+      "kind": "country",
+      "lat": 27.467787,
+      "lon": 90.61513261538462,
+      "href": "https://footprint.primals.eco/?lat=27.4678&lon=90.6151&zoom=6&anchor=country-nation-btn",
+      "match": []
+    },
+    {
+      "id": "country-nation-npl",
+      "label": "Nepal",
+      "say": "Nepal",
+      "kind": "country",
+      "lat": 28.209141304347828,
+      "lon": 84.55865391304349,
+      "href": "https://footprint.primals.eco/?lat=28.2091&lon=84.5587&zoom=6&anchor=country-nation-npl",
+      "match": []
+    },
+    {
+      "id": "country-nation-pak",
+      "label": "Pakistan",
+      "say": "Pakistan",
+      "kind": "country",
+      "lat": 30.790385772727273,
+      "lon": 69.44356336363637,
+      "href": "https://footprint.primals.eco/?lat=30.7904&lon=69.4436&zoom=6&anchor=country-nation-pak",
+      "match": []
+    },
+    {
+      "id": "country-nation-afg",
+      "label": "Afghanistan",
+      "say": "Afghanistan",
+      "kind": "country",
+      "lat": 34.82847544927536,
+      "lon": 67.76801111594203,
+      "href": "https://footprint.primals.eco/?lat=34.8285&lon=67.7680&zoom=6&anchor=country-nation-afg",
+      "match": []
+    },
+    {
+      "id": "country-nation-tjk",
+      "label": "Tajikistan",
+      "say": "Tajikistan",
+      "kind": "country",
+      "lat": 38.512878585365854,
+      "lon": 70.78717973170733,
+      "href": "https://footprint.primals.eco/?lat=38.5129&lon=70.7872&zoom=6&anchor=country-nation-tjk",
+      "match": []
+    },
+    {
+      "id": "country-nation-kgz",
+      "label": "Kyrgyzstan",
+      "say": "Kyrgyzstan",
+      "kind": "country",
+      "lat": 41.3637508,
+      "lon": 73.9767592,
+      "href": "https://footprint.primals.eco/?lat=41.3638&lon=73.9768&zoom=6&anchor=country-nation-kgz",
+      "match": []
+    },
+    {
+      "id": "country-nation-tkm",
+      "label": "Turkmenistan",
+      "say": "Turkmenistan",
+      "kind": "country",
+      "lat": 39.330051999999995,
+      "lon": 58.456921611111106,
+      "href": "https://footprint.primals.eco/?lat=39.3301&lon=58.4569&zoom=6&anchor=country-nation-tkm",
+      "match": []
+    },
+    {
+      "id": "country-nation-irn",
+      "label": "Iran",
+      "say": "Iran",
+      "kind": "country",
+      "lat": 33.35402038157895,
+      "lon": 53.23184946052631,
+      "href": "https://footprint.primals.eco/?lat=33.3540&lon=53.2318&zoom=6&anchor=country-nation-irn",
+      "match": []
+    },
+    {
+      "id": "country-nation-syr",
+      "label": "Syria",
+      "say": "Syria",
+      "kind": "country",
+      "lat": 35.146206925925924,
+      "lon": 37.95019829629629,
+      "href": "https://footprint.primals.eco/?lat=35.1462&lon=37.9502&zoom=6&anchor=country-nation-syr",
+      "match": []
+    },
+    {
+      "id": "country-nation-arm",
+      "label": "Armenia",
+      "say": "Armenia",
+      "kind": "country",
+      "lat": 39.9454859,
+      "lon": 45.31039225,
+      "href": "https://footprint.primals.eco/?lat=39.9455&lon=45.3104&zoom=6&anchor=country-nation-arm",
+      "match": []
+    },
+    {
+      "id": "country-nation-swe",
+      "label": "Sweden",
+      "say": "Sweden",
+      "kind": "country",
+      "lat": 62.73938845,
+      "lon": 16.5632801,
+      "href": "https://footprint.primals.eco/?lat=62.7394&lon=16.5633&zoom=6&anchor=country-nation-swe",
+      "match": []
+    },
+    {
+      "id": "country-nation-blr",
+      "label": "Belarus",
+      "say": "Belarus",
+      "kind": "country",
+      "lat": 53.34756866666667,
+      "lon": 28.30033811111111,
+      "href": "https://footprint.primals.eco/?lat=53.3476&lon=28.3003&zoom=6&anchor=country-nation-blr",
+      "match": []
+    },
+    {
+      "id": "country-nation-ukr",
+      "label": "Ukraine",
+      "say": "Ukraine",
+      "kind": "country",
+      "lat": 48.68698113978494,
+      "lon": 30.45089034408602,
+      "href": "https://footprint.primals.eco/?lat=48.6870&lon=30.4509&zoom=6&anchor=country-nation-ukr",
+      "match": []
+    },
+    {
+      "id": "country-nation-pol",
+      "label": "Poland",
+      "say": "Poland",
+      "kind": "country",
+      "lat": 51.74479997777778,
+      "lon": 19.475697044444445,
+      "href": "https://footprint.primals.eco/?lat=51.7448&lon=19.4757&zoom=6&anchor=country-nation-pol",
+      "match": []
+    },
+    {
+      "id": "country-nation-aut",
+      "label": "Austria",
+      "say": "Austria",
+      "kind": "country",
+      "lat": 47.64469881081081,
+      "lon": 13.48457318918919,
+      "href": "https://footprint.primals.eco/?lat=47.6447&lon=13.4846&zoom=6&anchor=country-nation-aut",
+      "match": []
+    },
+    {
+      "id": "country-nation-hun",
+      "label": "Hungary",
+      "say": "Hungary",
+      "kind": "country",
+      "lat": 47.4161563125,
+      "lon": 19.23192871875,
+      "href": "https://footprint.primals.eco/?lat=47.4162&lon=19.2319&zoom=6&anchor=country-nation-hun",
+      "match": []
+    },
+    {
+      "id": "country-nation-mda",
+      "label": "Moldova",
+      "say": "Moldova",
+      "kind": "country",
+      "lat": 47.04663955555556,
+      "lon": 28.47035211111111,
+      "href": "https://footprint.primals.eco/?lat=47.0466&lon=28.4704&zoom=6&anchor=country-nation-mda",
+      "match": []
+    },
+    {
+      "id": "country-nation-rou",
+      "label": "Romania",
+      "say": "Romania",
+      "kind": "country",
+      "lat": 45.856761931818184,
+      "lon": 25.18828361363636,
+      "href": "https://footprint.primals.eco/?lat=45.8568&lon=25.1883&zoom=6&anchor=country-nation-rou",
+      "match": []
+    },
+    {
+      "id": "country-nation-ltu",
+      "label": "Lithuania",
+      "say": "Lithuania",
+      "kind": "country",
+      "lat": 55.20095163157894,
+      "lon": 24.016552684210527,
+      "href": "https://footprint.primals.eco/?lat=55.2010&lon=24.0166&zoom=6&anchor=country-nation-ltu",
+      "match": []
+    },
+    {
+      "id": "country-nation-lva",
+      "label": "Latvia",
+      "say": "Latvia",
+      "kind": "country",
+      "lat": 56.857665545454545,
+      "lon": 24.940212136363638,
+      "href": "https://footprint.primals.eco/?lat=56.8577&lon=24.9402&zoom=6&anchor=country-nation-lva",
+      "match": []
+    },
+    {
+      "id": "country-nation-est",
+      "label": "Estonia",
+      "say": "Estonia",
+      "kind": "country",
+      "lat": 58.69707121052632,
+      "lon": 26.14205405263158,
+      "href": "https://footprint.primals.eco/?lat=58.6971&lon=26.1421&zoom=6&anchor=country-nation-est",
+      "match": []
+    },
+    {
+      "id": "country-nation-deu",
+      "label": "Germany",
+      "say": "Germany",
+      "kind": "country",
+      "lat": 51.04436703448276,
+      "lon": 10.69112601724138,
+      "href": "https://footprint.primals.eco/?lat=51.0444&lon=10.6911&zoom=6&anchor=country-nation-deu",
+      "match": []
+    },
+    {
+      "id": "country-nation-bgr",
+      "label": "Bulgaria",
+      "say": "Bulgaria",
+      "kind": "country",
+      "lat": 42.893661214285714,
+      "lon": 24.687321107142857,
+      "href": "https://footprint.primals.eco/?lat=42.8937&lon=24.6873&zoom=6&anchor=country-nation-bgr",
+      "match": []
+    },
+    {
+      "id": "country-nation-grc",
+      "label": "Greece",
+      "say": "Greece",
+      "kind": "country",
+      "lat": 38.87339761111111,
+      "lon": 23.539715666666666,
+      "href": "https://footprint.primals.eco/?lat=38.8734&lon=23.5397&zoom=6&anchor=country-nation-grc",
+      "match": []
+    },
+    {
+      "id": "country-nation-tur",
+      "label": "Turkey",
+      "say": "Turkey",
+      "kind": "country",
+      "lat": 38.97033538235294,
+      "lon": 34.88401897058824,
+      "href": "https://footprint.primals.eco/?lat=38.9703&lon=34.8840&zoom=6&anchor=country-nation-tur",
+      "match": []
+    },
+    {
+      "id": "country-nation-alb",
+      "label": "Albania",
+      "say": "Albania",
+      "kind": "country",
+      "lat": 41.28046204166667,
+      "lon": 20.116781083333333,
+      "href": "https://footprint.primals.eco/?lat=41.2805&lon=20.1168&zoom=6&anchor=country-nation-alb",
+      "match": []
+    },
+    {
+      "id": "country-nation-hrv",
+      "label": "Croatia",
+      "say": "Croatia",
+      "kind": "country",
+      "lat": 44.84539930232558,
+      "lon": 16.431294511627907,
+      "href": "https://footprint.primals.eco/?lat=44.8454&lon=16.4313&zoom=6&anchor=country-nation-hrv",
+      "match": []
+    },
+    {
+      "id": "country-nation-che",
+      "label": "Switzerland",
+      "say": "Switzerland",
+      "kind": "country",
+      "lat": 46.79685429166667,
+      "lon": 8.306507541666667,
+      "href": "https://footprint.primals.eco/?lat=46.7969&lon=8.3065&zoom=6&anchor=country-nation-che",
+      "match": []
+    },
+    {
+      "id": "country-nation-lux",
+      "label": "Luxembourg",
+      "say": "Luxembourg",
+      "kind": "country",
+      "lat": 49.81208742857143,
+      "lon": 5.981349285714286,
+      "href": "https://footprint.primals.eco/?lat=49.8121&lon=5.9813&zoom=6&anchor=country-nation-lux",
+      "match": []
+    },
+    {
+      "id": "country-nation-bel",
+      "label": "Belgium",
+      "say": "Belgium",
+      "kind": "country",
+      "lat": 50.715869352941176,
+      "lon": 4.432619117647058,
+      "href": "https://footprint.primals.eco/?lat=50.7159&lon=4.4326&zoom=6&anchor=country-nation-bel",
+      "match": []
+    },
+    {
+      "id": "country-nation-nld",
+      "label": "Netherlands",
+      "say": "Netherlands",
+      "kind": "country",
+      "lat": 52.10253546666667,
+      "lon": 5.489893666666666,
+      "href": "https://footprint.primals.eco/?lat=52.1025&lon=5.4899&zoom=6&anchor=country-nation-nld",
+      "match": []
+    },
+    {
+      "id": "country-nation-prt",
+      "label": "Portugal",
+      "say": "Portugal",
+      "kind": "country",
+      "lat": 39.764078545454545,
+      "lon": -8.038668363636363,
+      "href": "https://footprint.primals.eco/?lat=39.7641&lon=-8.0387&zoom=6&anchor=country-nation-prt",
+      "match": []
+    },
+    {
+      "id": "country-nation-esp",
+      "label": "Spain",
+      "say": "Spain",
+      "kind": "country",
+      "lat": 40.17528431372549,
+      "lon": -4.450721470588236,
+      "href": "https://footprint.primals.eco/?lat=40.1753&lon=-4.4507&zoom=6&anchor=country-nation-esp",
+      "match": []
+    },
+    {
+      "id": "country-nation-irl",
+      "label": "Ireland",
+      "say": "Ireland",
+      "kind": "country",
+      "lat": 53.53152307692308,
+      "lon": -7.723323615384615,
+      "href": "https://footprint.primals.eco/?lat=53.5315&lon=-7.7233&zoom=6&anchor=country-nation-irl",
+      "match": []
+    },
+    {
+      "id": "country-nation-ncl",
+      "label": "New Caledonia",
+      "say": "New Caledonia",
+      "kind": "country",
+      "lat": -21.177657615384614,
+      "lon": 165.51165784615384,
+      "href": "https://footprint.primals.eco/?lat=-21.1777&lon=165.5117&zoom=6&anchor=country-nation-ncl",
+      "match": []
+    },
+    {
+      "id": "country-nation-slb",
+      "label": "Solomon Islands",
+      "say": "Solomon Islands",
+      "kind": "country",
+      "lat": -8.775086567567568,
+      "lon": 159.83026716216216,
+      "href": "https://footprint.primals.eco/?lat=-8.7751&lon=159.8303&zoom=6&anchor=country-nation-slb",
+      "match": []
+    },
+    {
+      "id": "country-nation-nzl",
+      "label": "New Zealand",
+      "say": "New Zealand",
+      "kind": "country",
+      "lat": -40.62537837878788,
+      "lon": 173.4352786060606,
+      "href": "https://footprint.primals.eco/?lat=-40.6254&lon=173.4353&zoom=6&anchor=country-nation-nzl",
+      "match": []
+    },
+    {
+      "id": "country-nation-aus",
+      "label": "Australia",
+      "say": "Australia",
+      "kind": "country",
+      "lat": -25.085047921161827,
+      "lon": 134.19523174688797,
+      "href": "https://footprint.primals.eco/?lat=-25.0850&lon=134.1952&zoom=6&anchor=country-nation-aus",
+      "match": []
+    },
+    {
+      "id": "country-nation-lka",
+      "label": "Sri Lanka",
+      "say": "Sri Lanka",
+      "kind": "country",
+      "lat": 7.6314413000000005,
+      "lon": 80.8638191,
+      "href": "https://footprint.primals.eco/?lat=7.6314&lon=80.8638&zoom=6&anchor=country-nation-lka",
+      "match": []
+    },
+    {
+      "id": "country-nation-chn",
+      "label": "China",
+      "say": "China",
+      "kind": "country",
+      "lat": 36.55212426666667,
+      "lon": 105.84168287916667,
+      "href": "https://footprint.primals.eco/?lat=36.5521&lon=105.8417&zoom=6&anchor=country-nation-chn",
+      "match": []
+    },
+    {
+      "id": "country-nation-twn",
+      "label": "Taiwan",
+      "say": "Taiwan",
+      "kind": "country",
+      "lat": 23.86140066666667,
+      "lon": 121.10506533333334,
+      "href": "https://footprint.primals.eco/?lat=23.8614&lon=121.1051&zoom=6&anchor=country-nation-twn",
+      "match": []
+    },
+    {
+      "id": "country-nation-ita",
+      "label": "Italy",
+      "say": "Italy",
+      "kind": "country",
+      "lat": 42.05340951724138,
+      "lon": 12.413561574712643,
+      "href": "https://footprint.primals.eco/?lat=42.0534&lon=12.4136&zoom=6&anchor=country-nation-ita",
+      "match": []
+    },
+    {
+      "id": "country-nation-dnk",
+      "label": "Denmark",
+      "say": "Denmark",
+      "kind": "country",
+      "lat": 56.115871999999996,
+      "lon": 10.194906541666667,
+      "href": "https://footprint.primals.eco/?lat=56.1159&lon=10.1949&zoom=6&anchor=country-nation-dnk",
+      "match": []
+    },
+    {
+      "id": "country-nation-gbr",
+      "label": "United Kingdom",
+      "say": "United Kingdom",
+      "kind": "country",
+      "lat": 53.97084519642857,
+      "lon": -3.612795589285714,
+      "href": "https://footprint.primals.eco/?lat=53.9708&lon=-3.6128&zoom=6&anchor=country-nation-gbr",
+      "match": []
+    },
+    {
+      "id": "country-nation-isl",
+      "label": "Iceland",
+      "say": "Iceland",
+      "kind": "country",
+      "lat": 65.27802870000001,
+      "lon": -19.2659774,
+      "href": "https://footprint.primals.eco/?lat=65.2780&lon=-19.2660&zoom=6&anchor=country-nation-isl",
+      "match": []
+    },
+    {
+      "id": "country-nation-aze",
+      "label": "Azerbaijan",
+      "say": "Azerbaijan",
+      "kind": "country",
+      "lat": 40.14727493181818,
+      "lon": 47.01059147727273,
+      "href": "https://footprint.primals.eco/?lat=40.1473&lon=47.0106&zoom=6&anchor=country-nation-aze",
+      "match": []
+    },
+    {
+      "id": "country-nation-geo",
+      "label": "Georgia",
+      "say": "Georgia",
+      "kind": "country",
+      "lat": 42.258454291666666,
+      "lon": 43.36364137499999,
+      "href": "https://footprint.primals.eco/?lat=42.2585&lon=43.3636&zoom=6&anchor=country-nation-geo",
+      "match": []
+    },
+    {
+      "id": "country-nation-phl",
+      "label": "Philippines",
+      "say": "Philippines",
+      "kind": "country",
+      "lat": 11.490990718181818,
+      "lon": 122.80196064545454,
+      "href": "https://footprint.primals.eco/?lat=11.4910&lon=122.8020&zoom=6&anchor=country-nation-phl",
+      "match": []
+    },
+    {
+      "id": "country-nation-mys",
+      "label": "Malaysia",
+      "say": "Malaysia",
+      "kind": "country",
+      "lat": 3.9504085,
+      "lon": 109.64985419354839,
+      "href": "https://footprint.primals.eco/?lat=3.9504&lon=109.6499&zoom=6&anchor=country-nation-mys",
+      "match": []
+    },
+    {
+      "id": "country-nation-brn",
+      "label": "Brunei",
+      "say": "Brunei",
+      "kind": "country",
+      "lat": 4.743645,
+      "lon": 114.998464,
+      "href": "https://footprint.primals.eco/?lat=4.7436&lon=114.9985&zoom=6&anchor=country-nation-brn",
+      "match": []
+    },
+    {
+      "id": "country-nation-svn",
+      "label": "Slovenia",
+      "say": "Slovenia",
+      "kind": "country",
+      "lat": 46.10708266666667,
+      "lon": 14.99537788888889,
+      "href": "https://footprint.primals.eco/?lat=46.1071&lon=14.9954&zoom=6&anchor=country-nation-svn",
+      "match": []
+    },
+    {
+      "id": "country-nation-fin",
+      "label": "Finland",
+      "say": "Finland",
+      "kind": "country",
+      "lat": 65.228398075,
+      "lon": 25.886752050000002,
+      "href": "https://footprint.primals.eco/?lat=65.2284&lon=25.8868&zoom=6&anchor=country-nation-fin",
+      "match": []
+    },
+    {
+      "id": "country-nation-svk",
+      "label": "Slovakia",
+      "say": "Slovakia",
+      "kind": "country",
+      "lat": 48.76384075757576,
+      "lon": 19.351837454545453,
+      "href": "https://footprint.primals.eco/?lat=48.7638&lon=19.3518&zoom=6&anchor=country-nation-svk",
+      "match": []
+    },
+    {
+      "id": "country-nation-cze",
+      "label": "Czechia",
+      "say": "Czechia",
+      "kind": "country",
+      "lat": 49.77865917142857,
+      "lon": 15.848031200000001,
+      "href": "https://footprint.primals.eco/?lat=49.7787&lon=15.8480&zoom=6&anchor=country-nation-cze",
+      "match": []
+    },
+    {
+      "id": "country-nation-eri",
+      "label": "Eritrea",
+      "say": "Eritrea",
+      "kind": "country",
+      "lat": 14.712020642857143,
+      "lon": 39.588338178571426,
+      "href": "https://footprint.primals.eco/?lat=14.7120&lon=39.5883&zoom=6&anchor=country-nation-eri",
+      "match": []
+    },
+    {
+      "id": "country-nation-jpn",
+      "label": "Japan",
+      "say": "Japan",
+      "kind": "country",
+      "lat": 37.21981550769231,
+      "lon": 137.15591315384614,
+      "href": "https://footprint.primals.eco/?lat=37.2198&lon=137.1559&zoom=6&anchor=country-nation-jpn",
+      "match": []
+    },
+    {
+      "id": "country-nation-pry",
+      "label": "Paraguay",
+      "say": "Paraguay",
+      "kind": "country",
+      "lat": -23.30197578787879,
+      "lon": -57.56991790909091,
+      "href": "https://footprint.primals.eco/?lat=-23.3020&lon=-57.5699&zoom=6&anchor=country-nation-pry",
+      "match": []
+    },
+    {
+      "id": "country-nation-yem",
+      "label": "Yemen",
+      "say": "Yemen",
+      "kind": "country",
+      "lat": 15.511892840909091,
+      "lon": 46.47150418181818,
+      "href": "https://footprint.primals.eco/?lat=15.5119&lon=46.4715&zoom=6&anchor=country-nation-yem",
+      "match": []
+    },
+    {
+      "id": "country-nation-sau",
+      "label": "Saudi Arabia",
+      "say": "Saudi Arabia",
+      "kind": "country",
+      "lat": 24.040204026315788,
+      "lon": 43.59399496052632,
+      "href": "https://footprint.primals.eco/?lat=24.0402&lon=43.5940&zoom=6&anchor=country-nation-sau",
+      "match": []
+    },
+    {
+      "id": "country-nation-ata",
+      "label": "Antarctica",
+      "say": "Antarctica",
+      "kind": "country",
+      "lat": -73.40760337972769,
+      "lon": -16.337642384266264,
+      "href": "https://footprint.primals.eco/?lat=-73.4076&lon=-16.3376&zoom=6&anchor=country-nation-ata",
+      "match": []
+    },
+    {
+      "id": "country-nation-cyn",
+      "label": "Northern Cyprus",
+      "say": "Northern Cyprus",
+      "kind": "country",
+      "lat": 35.177307375,
+      "lon": 33.4265471875,
+      "href": "https://footprint.primals.eco/?lat=35.1773&lon=33.4265&zoom=6&anchor=country-nation-cyn",
+      "match": []
+    },
+    {
+      "id": "country-nation-cyp",
+      "label": "Cyprus",
+      "say": "Cyprus",
+      "kind": "country",
+      "lat": 35.024599800000004,
+      "lon": 33.24416573333333,
+      "href": "https://footprint.primals.eco/?lat=35.0246&lon=33.2442&zoom=6&anchor=country-nation-cyp",
+      "match": []
+    },
+    {
+      "id": "country-nation-mar",
+      "label": "Morocco",
+      "say": "Morocco",
+      "kind": "country",
+      "lat": 28.769843365079367,
+      "lon": -9.42593634920635,
+      "href": "https://footprint.primals.eco/?lat=28.7698&lon=-9.4259&zoom=6&anchor=country-nation-mar",
+      "match": []
+    },
+    {
+      "id": "country-nation-egy",
+      "label": "Egypt",
+      "say": "Egypt",
+      "kind": "country",
+      "lat": 28.17505597727273,
+      "lon": 31.69790109090909,
+      "href": "https://footprint.primals.eco/?lat=28.1751&lon=31.6979&zoom=6&anchor=country-nation-egy",
+      "match": []
+    },
+    {
+      "id": "country-nation-lby",
+      "label": "Libya",
+      "say": "Libya",
+      "kind": "country",
+      "lat": 28.476834160714283,
+      "lon": 16.638207714285716,
+      "href": "https://footprint.primals.eco/?lat=28.4768&lon=16.6382&zoom=6&anchor=country-nation-lby",
+      "match": []
+    },
+    {
+      "id": "country-nation-eth",
+      "label": "Ethiopia",
+      "say": "Ethiopia",
+      "kind": "country",
+      "lat": 8.983416983050848,
+      "lon": 39.20915761016949,
+      "href": "https://footprint.primals.eco/?lat=8.9834&lon=39.2092&zoom=6&anchor=country-nation-eth",
+      "match": []
+    },
+    {
+      "id": "country-nation-dji",
+      "label": "Djibouti",
+      "say": "Djibouti",
+      "kind": "country",
+      "lat": 11.800378733333334,
+      "lon": 42.52214946666666,
+      "href": "https://footprint.primals.eco/?lat=11.8004&lon=42.5221&zoom=6&anchor=country-nation-dji",
+      "match": []
+    },
+    {
+      "id": "country-nation-sol",
+      "label": "Somaliland",
+      "say": "Somaliland",
+      "kind": "country",
+      "lat": 10.47035746153846,
+      "lon": 46.35218169230769,
+      "href": "https://footprint.primals.eco/?lat=10.4704&lon=46.3522&zoom=6&anchor=country-nation-sol",
+      "match": []
+    },
+    {
+      "id": "country-nation-uga",
+      "label": "Uganda",
+      "say": "Uganda",
+      "kind": "country",
+      "lat": 1.3389631785714287,
+      "lon": 31.95123182142857,
+      "href": "https://footprint.primals.eco/?lat=1.3390&lon=31.9512&zoom=6&anchor=country-nation-uga",
+      "match": []
+    },
+    {
+      "id": "country-nation-rwa",
+      "label": "Rwanda",
+      "say": "Rwanda",
+      "kind": "country",
+      "lat": -2.0071987142857144,
+      "lon": 29.929474642857144,
+      "href": "https://footprint.primals.eco/?lat=-2.0072&lon=29.9295&zoom=6&anchor=country-nation-rwa",
+      "match": []
+    },
+    {
+      "id": "country-nation-bih",
+      "label": "Bosnia and Herzegovina",
+      "say": "Bosnia and Herzegovina",
+      "kind": "country",
+      "lat": 44.185040173913045,
+      "lon": 17.92135656521739,
+      "href": "https://footprint.primals.eco/?lat=44.1850&lon=17.9214&zoom=6&anchor=country-nation-bih",
+      "match": []
+    },
+    {
+      "id": "country-nation-mkd",
+      "label": "North Macedonia",
+      "say": "North Macedonia",
+      "kind": "country",
+      "lat": 41.683540444444446,
+      "lon": 21.6265665,
+      "href": "https://footprint.primals.eco/?lat=41.6835&lon=21.6266&zoom=6&anchor=country-nation-mkd",
+      "match": []
+    },
+    {
+      "id": "country-nation-srb",
+      "label": "Republic of Serbia",
+      "say": "Republic of Serbia",
+      "kind": "country",
+      "lat": 43.89467185416667,
+      "lon": 20.855446520833333,
+      "href": "https://footprint.primals.eco/?lat=43.8947&lon=20.8554&zoom=6&anchor=country-nation-srb",
+      "match": []
+    },
+    {
+      "id": "country-nation-mne",
+      "label": "Montenegro",
+      "say": "Montenegro",
+      "kind": "country",
+      "lat": 42.741404333333335,
+      "lon": 19.446579166666666,
+      "href": "https://footprint.primals.eco/?lat=42.7414&lon=19.4466&zoom=6&anchor=country-nation-mne",
+      "match": []
+    },
+    {
+      "id": "country-nation-kos",
+      "label": "Kosovo",
+      "say": "Kosovo",
+      "kind": "country",
+      "lat": 42.54599414285714,
+      "lon": 20.957034285714286,
+      "href": "https://footprint.primals.eco/?lat=42.5460&lon=20.9570&zoom=6&anchor=country-nation-kos",
+      "match": []
+    },
+    {
+      "id": "country-nation-tto",
+      "label": "Trinidad and Tobago",
+      "say": "Trinidad and Tobago",
+      "kind": "country",
+      "lat": 10.47875,
+      "lon": -61.459375,
+      "href": "https://footprint.primals.eco/?lat=10.4787&lon=-61.4594&zoom=6&anchor=country-nation-tto",
+      "match": []
+    },
+    {
+      "id": "country-nation-sds",
+      "label": "South Sudan",
+      "say": "South Sudan",
+      "kind": "country",
+      "lat": 8.009772507936509,
+      "lon": 30.092555126984127,
+      "href": "https://footprint.primals.eco/?lat=8.0098&lon=30.0926&zoom=6&anchor=country-nation-sds",
+      "match": []
+    },
+    {
+      "id": "world-city-place-san-francisco--122.40",
+      "label": "San Francisco",
+      "say": "San Francisco",
+      "kind": "city",
+      "lat": 37.784263,
+      "lon": -122.3996,
+      "href": "https://footprint.primals.eco/?lat=37.7843&lon=-122.3996&zoom=6&anchor=world-city-place-san-francisco--122.40",
+      "match": []
+    },
+    {
+      "id": "world-city-place-denver--104.99",
+      "label": "Denver",
+      "say": "Denver",
+      "kind": "city",
+      "lat": 39.741134,
+      "lon": -104.985962,
+      "href": "https://footprint.primals.eco/?lat=39.7411&lon=-104.9860&zoom=6&anchor=world-city-place-denver--104.99",
+      "match": []
+    },
+    {
+      "id": "world-city-place-houston--95.35",
+      "label": "Houston",
+      "say": "Houston",
+      "kind": "city",
+      "lat": 29.741273,
+      "lon": -95.348436,
+      "href": "https://footprint.primals.eco/?lat=29.7413&lon=-95.3484&zoom=6&anchor=world-city-place-houston--95.35",
+      "match": []
+    },
+    {
+      "id": "world-city-place-miami--80.23",
+      "label": "Miami",
+      "say": "Miami",
+      "kind": "city",
+      "lat": 25.789557,
+      "lon": -80.226052,
+      "href": "https://footprint.primals.eco/?lat=25.7896&lon=-80.2261&zoom=6&anchor=world-city-place-miami--80.23",
+      "match": []
+    },
+    {
+      "id": "world-city-place-atlanta--84.37",
+      "label": "Atlanta",
+      "say": "Atlanta",
+      "kind": "city",
+      "lat": 33.739457,
+      "lon": -84.367642,
+      "href": "https://footprint.primals.eco/?lat=33.7395&lon=-84.3676&zoom=6&anchor=world-city-place-atlanta--84.37",
+      "match": []
+    },
+    {
+      "id": "world-city-place-chicago--87.64",
+      "label": "Chicago",
+      "say": "Chicago",
+      "kind": "city",
+      "lat": 41.847961,
+      "lon": -87.635237,
+      "href": "https://footprint.primals.eco/?lat=41.8480&lon=-87.6352&zoom=6&anchor=world-city-place-chicago--87.64",
+      "match": []
+    },
+    {
+      "id": "world-city-place-dubai-55.29",
+      "label": "Dubai",
+      "say": "Dubai",
+      "kind": "city",
+      "lat": 25.214912,
+      "lon": 55.286946,
+      "href": "https://footprint.primals.eco/?lat=25.2149&lon=55.2869&zoom=6&anchor=world-city-place-dubai-55.29",
+      "match": []
+    },
+    {
+      "id": "world-city-place-geneva-6.14",
+      "label": "Geneva",
+      "say": "Geneva",
+      "kind": "city",
+      "lat": 46.210008,
+      "lon": 6.140028,
+      "href": "https://footprint.primals.eco/?lat=46.2100&lon=6.1400&zoom=6&anchor=world-city-place-geneva-6.14",
+      "match": []
+    },
+    {
+      "id": "world-city-place-casablanca--7.62",
+      "label": "Casablanca",
+      "say": "Casablanca",
+      "kind": "city",
+      "lat": 33.601922,
+      "lon": -7.618313,
+      "href": "https://footprint.primals.eco/?lat=33.6019&lon=-7.6183&zoom=6&anchor=world-city-place-casablanca--7.62",
+      "match": []
+    },
+    {
+      "id": "world-city-place-monterrey--100.33",
+      "label": "Monterrey",
+      "say": "Monterrey",
+      "kind": "city",
+      "lat": 25.671941,
+      "lon": -100.331931,
+      "href": "https://footprint.primals.eco/?lat=25.6719&lon=-100.3319&zoom=6&anchor=world-city-place-monterrey--100.33",
+      "match": []
+    },
+    {
+      "id": "world-city-place-ürümqi-87.57",
+      "label": "Ürümqi",
+      "say": "Ürümqi",
+      "kind": "city",
+      "lat": 43.806958,
+      "lon": 87.57306,
+      "href": "https://footprint.primals.eco/?lat=43.8070&lon=87.5731&zoom=6&anchor=world-city-place-ürümqi-87.57",
+      "match": []
+    },
+    {
+      "id": "world-city-place-chengdu-104.07",
+      "label": "Chengdu",
+      "say": "Chengdu",
+      "kind": "city",
+      "lat": 30.671946,
+      "lon": 104.068074,
+      "href": "https://footprint.primals.eco/?lat=30.6719&lon=104.0681&zoom=6&anchor=world-city-place-chengdu-104.07",
+      "match": []
+    },
+    {
+      "id": "world-city-place-ōsaka-135.50",
+      "label": "Ōsaka",
+      "say": "Ōsaka",
+      "kind": "city",
+      "lat": 34.691095,
+      "lon": 135.503754,
+      "href": "https://footprint.primals.eco/?lat=34.6911&lon=135.5038&zoom=6&anchor=world-city-place-ōsaka-135.50",
+      "match": []
+    },
+    {
+      "id": "world-city-place-bengaluru-77.56",
+      "label": "Bengaluru",
+      "say": "Bengaluru",
+      "kind": "city",
+      "lat": 12.971941,
+      "lon": 77.558064,
+      "href": "https://footprint.primals.eco/?lat=12.9719&lon=77.5581&zoom=6&anchor=world-city-place-bengaluru-77.56",
+      "match": []
+    },
+    {
+      "id": "world-city-place-vancouver--123.12",
+      "label": "Vancouver",
+      "say": "Vancouver",
+      "kind": "city",
+      "lat": 49.275362,
+      "lon": -123.12359,
+      "href": "https://footprint.primals.eco/?lat=49.2754&lon=-123.1236&zoom=6&anchor=world-city-place-vancouver--123.12",
+      "match": []
+    },
+    {
+      "id": "world-city-place-toronto--79.39",
+      "label": "Toronto",
+      "say": "Toronto",
+      "kind": "city",
+      "lat": 43.664645,
+      "lon": -79.389459,
+      "href": "https://footprint.primals.eco/?lat=43.6646&lon=-79.3895&zoom=6&anchor=world-city-place-toronto--79.39",
+      "match": []
+    },
+    {
+      "id": "world-city-place-melbourne-144.97",
+      "label": "Melbourne",
+      "say": "Melbourne",
+      "kind": "city",
+      "lat": -37.818086,
+      "lon": 144.97307,
+      "href": "https://footprint.primals.eco/?lat=-37.8181&lon=144.9731&zoom=6&anchor=world-city-place-melbourne-144.97",
+      "match": []
+    },
+    {
+      "id": "world-city-place-auckland-174.76",
+      "label": "Auckland",
+      "say": "Auckland",
+      "kind": "city",
+      "lat": -36.848055,
+      "lon": 174.763027,
+      "href": "https://footprint.primals.eco/?lat=-36.8481&lon=174.7630&zoom=6&anchor=world-city-place-auckland-174.76",
+      "match": []
+    },
+    {
+      "id": "world-city-place-los-angeles--118.23",
+      "label": "Los Angeles",
+      "say": "Los Angeles",
+      "kind": "city",
+      "lat": 34.049219,
+      "lon": -118.231986,
+      "href": "https://footprint.primals.eco/?lat=34.0492&lon=-118.2320&zoom=6&anchor=world-city-place-los-angeles--118.23",
+      "match": []
+    },
+    {
+      "id": "world-city-place-new-york--74.00",
+      "label": "New York",
+      "say": "New York",
+      "kind": "city",
+      "lat": 40.721562,
+      "lon": -73.995718,
+      "href": "https://footprint.primals.eco/?lat=40.7216&lon=-73.9957&zoom=6&anchor=world-city-place-new-york--74.00",
+      "match": []
+    },
+    {
+      "id": "world-city-place-istanbul-28.97",
+      "label": "Istanbul",
+      "say": "Istanbul",
+      "kind": "city",
+      "lat": 41.017602,
+      "lon": 28.974277,
+      "href": "https://footprint.primals.eco/?lat=41.0176&lon=28.9743&zoom=6&anchor=world-city-place-istanbul-28.97",
+      "match": []
+    },
+    {
+      "id": "world-city-place-shanghai-121.43",
+      "label": "Shanghai",
+      "say": "Shanghai",
+      "kind": "city",
+      "lat": 31.218398,
+      "lon": 121.434559,
+      "href": "https://footprint.primals.eco/?lat=31.2184&lon=121.4346&zoom=6&anchor=world-city-place-shanghai-121.43",
+      "match": []
+    },
+    {
+      "id": "world-city-place-mumbai-72.88",
+      "label": "Mumbai",
+      "say": "Mumbai",
+      "kind": "city",
+      "lat": 19.068408,
+      "lon": 72.875839,
+      "href": "https://footprint.primals.eco/?lat=19.0684&lon=72.8758&zoom=6&anchor=world-city-place-mumbai-72.88",
+      "match": []
+    },
+    {
+      "id": "world-city-place-kolkata-88.37",
+      "label": "Kolkata",
+      "say": "Kolkata",
+      "kind": "city",
+      "lat": 22.569579,
+      "lon": 88.369126,
+      "href": "https://footprint.primals.eco/?lat=22.5696&lon=88.3691&zoom=6&anchor=world-city-place-kolkata-88.37",
+      "match": []
+    },
+    {
+      "id": "world-city-place-rio-de-janeiro--43.21",
+      "label": "Rio de Janeiro",
+      "say": "Rio de Janeiro",
+      "kind": "city",
+      "lat": -22.907308,
+      "lon": -43.212117,
+      "href": "https://footprint.primals.eco/?lat=-22.9073&lon=-43.2121&zoom=6&anchor=world-city-place-rio-de-janeiro--43.21",
+      "match": []
+    },
+    {
+      "id": "world-city-place-são-paulo--46.63",
+      "label": "São Paulo",
+      "say": "São Paulo",
+      "kind": "city",
+      "lat": -23.556734,
+      "lon": -46.626966,
+      "href": "https://footprint.primals.eco/?lat=-23.5567&lon=-46.6270&zoom=6&anchor=world-city-place-são-paulo--46.63",
+      "match": []
+    },
+    {
+      "id": "world-city-place-hong-kong-114.18",
+      "label": "Hong Kong",
+      "say": "Hong Kong",
+      "kind": "city",
+      "lat": 22.306927,
+      "lon": 114.183064,
+      "href": "https://footprint.primals.eco/?lat=22.3069&lon=114.1831&zoom=6&anchor=world-city-place-hong-kong-114.18",
+      "match": []
+    }
+  ],
+  "pin_count": 239,
+  "world": "data/reality/world-cad.geojson"
+}

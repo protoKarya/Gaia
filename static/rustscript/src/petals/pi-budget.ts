@@ -407,4 +407,14 @@ import { register } from "../amalgam-bus";
   try {
     register("pi-budget", api);
   } catch (_) {}
+  const hostName = (location.hostname || "").toLowerCase();
+  const path = location.pathname || "";
+  if (hostName === "hud.primals.eco" && (path === "/" || /^\/senses\/?$/.test(path)) && !document.querySelector('script[src*="hud-vitruvian-live.js?v=foot12"]')) {
+    const cross = document.createElement("script");
+    cross.src = "/static/js/redox/emitted/hud-vitruvian-live.js?v=foot12";
+    cross.onload = () => {
+      try { W.GaiaVitruvianLive?.mount?.(); } catch { /* the seated face stays */ }
+    };
+    (document.head || document.documentElement).appendChild(cross);
+  }
 })();

@@ -209,7 +209,7 @@ footer{font-size:13px}#count{font-size:12px}h2{font-size:19px}.filters button{mi
     history.replaceState(history.state,"",url);
   }
   el("surface").textContent = isBody ? "NestGate / Body" : "HUD / Head";
-  el("title").textContent = dock ? "Right foot" : isBody ? "Right foot · corpus" : "Corpus";
+  el("title").textContent = dock ? "Left foot · inner root" : isBody ? "Left foot · corpus" : "Corpus";
   link("world",MAP);
   link("gis",CORPUS);
   if (dock) {

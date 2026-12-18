@@ -30,7 +30,7 @@ table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.95rem; }
 th,td { padding:.55rem .75rem; border:1px solid var(--border); text-align:left; }
 th { background:var(--bg-card); color:var(--amber); }
 .gaia-nav { position:sticky; top:0; z-index:100; background:rgba(8,9,11,.94); border-bottom:1px solid var(--border); backdrop-filter:blur(8px); }
-.gaia-nav-inner { max-width:none; width:100%; margin:0; padding:0 var(--gap); display:flex; align-items:center; gap:var(--gap); height:52px; overflow-x:auto; }
+.gaia-nav-inner { max-width:none; width:100%; margin:0; padding:0 var(--gap); display:flex; align-items:center; gap:var(--gap); height:44px; max-height:44px; overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap; }
 .gaia-nav-brand { font-weight:500; color:var(--amber)!important; font-size:1.1rem; white-space:nowrap; margin-right:8px; }
 .gaia-nav a { color:var(--text-muted); font-size:.88rem; white-space:nowrap; padding:4px 0; border-bottom:2px solid transparent; }
 .gaia-nav a:hover,.gaia-nav a.active { color:var(--text); border-bottom-color:var(--amber); }
@@ -38,7 +38,8 @@ th { background:var(--bg-card); color:var(--amber); }
 .gaia-shell.phi-face[data-tri='1'] { width:100%; margin:0; padding:.382rem; border-radius:0; height:calc(100dvh - 5.236rem); max-height:calc(100dvh - 5.236rem); overflow:hidden; }
 .phi-banner, .gaia-shell > svg { max-height:calc(100vh / var(--phi-2)); overflow:hidden; margin:0 0 var(--gap); border:1px solid var(--border); border-radius:var(--radius-lg); }
 .phi-banner svg { width:100%; height:auto; max-height:calc(100vh / var(--phi-2)); display:block; }
-.sn-self-wide, #sn-self-sort, #sn-cogen-facets { display:flex; flex-wrap:wrap; align-items:center; gap:4px; width:100%; max-width:none; padding:8px var(--gap); background:var(--bg-raised); border-bottom:1px solid var(--border); }
+#sn-self-sort, #sn-cogen-facets { display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:4px; width:100%; max-width:none; padding:8px var(--gap); background:var(--bg-raised); border-bottom:1px solid var(--border); }
+.sn-self-wide { display:flex; flex-wrap:nowrap; align-items:center; gap:4px; width:100%; max-width:none; max-height:44px; overflow-x:auto; overflow-y:hidden; }
 .sn-self-wide b { color:var(--green); font-size:.75rem; letter-spacing:.08em; margin-right:8px; }
 .gaia-hero,.hero { padding:40px 0 28px; text-align:center; }
 .gaia-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:var(--gap); }
@@ -98,8 +99,8 @@ th { background:var(--bg-card); color:var(--amber); }
 @media (max-width:640px) {
   h1{font-size:1.5rem;}
   .gaia-grid{grid-template-columns:1fr;}
-  .gaia-nav-inner{gap:10px; height:auto; min-height:52px; flex-wrap:wrap; padding:8px var(--gap);}
-  .gaia-nav a, .gaia-nav-brand { white-space:normal; font-size:.95rem; }
+  .gaia-nav-inner{gap:10px; height:44px; max-height:44px; flex-wrap:nowrap; overflow-x:auto; padding:0 var(--gap);}
+  .gaia-nav a, .gaia-nav-brand { white-space:nowrap; font-size:.95rem; }
   .gaia-shell { width:calc(100% - .8rem); padding:.8rem; }
   .zh-body { font-size:1.08rem; line-height:1.55; }
   .cat-card { min-height:auto; }

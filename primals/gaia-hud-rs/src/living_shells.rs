@@ -3,7 +3,7 @@
 use crate::json_min::esc;
 
 /// Thru-nav for corpus / book / museum shells (lossy oral→written).
-pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy' data-face='human'><div class='gaia-nav-inner'><a class='gaia-nav-brand' href='https://primals.eco/'>gaia · primals land</a><a href='https://kevin.primals.eco/'>kevin · ME</a><a href='https://water.primals.eco/'>water · below</a><a href='https://gaia.primals.eco/'>gaia · FOREHEAD</a><a href='https://hud.home.primals.eco/senses#university'>university</a><a href='https://detroit.primals.eco/'>detroit · wide body</a><a href='https://tuebor.primals.eco/'>tuebor · tail</a><a href='https://hud.home.primals.eco/senses#detroit'>surface walk</a><a href='https://github.com/defendDetroit/publicRecord'>publicRecord</a><a href='https://protokarya.github.io/sporePrint/'>sporePrint · birth</a><a href='https://nestgate.io/' rel='noopener'>nestgate · fly BODY</a><a href='https://nestgate.io/play' rel='noopener' title='Numinous rooms THROUGH nestgate'>PLAY · rooms</a><a href='/senses#mesh'>mesh · catch</a><a href='https://hud.primals.eco/' title='DISSOLVE page'>hud · dissolve</a><a href='https://library.primals.eco/'>000 · library</a></div></nav>";
+pub const THRU: &str = "<nav class='gaia-nav' data-sort='lossy' data-face='human'><div class='gaia-nav-inner'><a class='gaia-nav-brand' href='https://primals.eco/'>gaia · primals land</a><a href='https://kevin.primals.eco/'>kevin · ME</a><a href='https://water.primals.eco/'>water · below</a><a href='https://gaia.primals.eco/'>gaia · FOREHEAD</a><a href='https://hud.primals.eco/senses#university'>university</a><a href='https://detroit.primals.eco/'>detroit · wide body</a><a href='https://tuebor.primals.eco/'>tuebor · tail</a><a href='https://hud.primals.eco/senses#detroit'>surface walk</a><a href='https://github.com/defendDetroit/publicRecord'>publicRecord</a><a href='https://protokarya.github.io/sporePrint/'>sporePrint · birth</a><a href='https://nestgate.io/' rel='noopener'>nestgate · fly BODY</a><a href='https://nestgate.io/play' rel='noopener' title='Numinous rooms THROUGH nestgate'>PLAY · rooms</a><a href='https://hud.primals.eco/senses#mesh'>mesh · catch</a><a href='https://hud.primals.eco/' title='DISSOLVE page'>hud · dissolve</a><a href='https://library.primals.eco/'>000 · library</a></div></nav>";
 
 // TRIPTYCH ≡ TREFOIL ≡ GUT·BRAIN·BODY — shared across every core shell
 // OUTER public Trefoil (persistent) → click INNER nestgate.io → pull ↑ HUD sovereign browser
@@ -41,7 +41,7 @@ const OBTUSE: &str = "<div class='sn-obtuse' data-desk='np' data-hud-layer='shad
 <a href='/static/site/index.html' data-strand='site' title='Taxus Site Tree · browsable mesh'>Site</a>\
 <a href='https://nestgate.io/?from=hud-trefoil' data-strand='nest' data-tf-dive='nest'>nest</a>\
 <a href='https://nestgate.io/play?from=hud-trefoil' data-strand='play' data-tf-dive='nest' data-nest-path='/play'>play</a>\
-<a href='https://primals.eco/senses#mesh' data-strand='mesh'>mesh</a><a href='https://nestgate.io/rss' data-strand='rss'>rss</a><a href='https://primals.eco/senses#membrane' data-strand='membrane'>membrane</a>\
+<a href='https://hud.primals.eco/senses#mesh' data-strand='mesh'>mesh</a><a href='https://nestgate.io/rss' data-strand='rss'>rss</a><a href='https://hud.primals.eco/senses#membrane' data-strand='membrane'>membrane</a>\
 <a href='https://primals.eco/' data-tf-dive='up' data-strand='desk' title='primals.eco'>⧉ desk ↑</a></footer>";
 
 /// PLAY / experiment faces — side rails → labs + sporePrint, NOT HUD flybrain/senses.
@@ -243,7 +243,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
 <a href='https://nestgate.io/' data-hud-size='chrome'>nestgate</a><a href='/bingo' data-hud-size='chrome'>bingoCube</a>\
 <a href='/senses#self-fp' data-hud-size='chrome'>SELF FP</a>\
 <a href='https://footprint.primals.eco/' rel='noopener' data-hud-size='chrome' title='OTHER organ · Earth globe'>World Earth ↗</a>\
-<a id='right-foot-hud' href='/right-foot/' data-hud-size='chrome' title='corpus GIS'>Right Foot</a>\
+<a id='right-foot-hud' href='/right-foot/' data-hud-size='chrome' title='left foot · inner root'>Left foot</a>\
 <button type='button' class='grx-vbtn' id='kf-fold-btn' data-hud-size='control'>fold Klein ↓</button></div>\
 <div class='sn-fold-split'>\
 <aside class='sn-fold-bingo' id='klein-fold-bingo' data-hud-size='kv' aria-label='bingoCube π BODY'></aside>\
@@ -258,7 +258,7 @@ pub fn render_core_shell(slug: &str) -> Option<String> {
             "₃₁ COMPOUND EYE · flyBrain",
             "Gaia=brain · HUD=eye · nestgate=body",
             "<main id='hud-one' class='sn-wrap' data-sovereign='1' data-fly='1' data-fly-part='eye' data-fly-body='https://nestgate.io/' data-fly-brain='/flybrain'>\
-<p class='sn-kv' id='fly-law' style='margin:6px 0 10px'>Gaia = <b>flyBrain</b> · this HUD = <b>compound eye</b> · <a href='https://nestgate.io/?from=fly-eye'>nestgate.io</a> = <b>fly BODY</b> · <a id='right-foot-hud' href='/right-foot/' title='corpus GIS'>Right Foot</a></p>\
+<p class='sn-kv' id='fly-law' style='margin:6px 0 10px'>Gaia = <b>flyBrain</b> · this HUD = <b>compound eye</b> · <a href='https://nestgate.io/?from=fly-eye'>nestgate.io</a> = <b>fly BODY</b> · <a id='right-foot-hud' href='/right-foot/' title='left foot · inner root'>Left foot</a></p>\
 <div class='sn-triptych' aria-label='fly organism · brain · eye · body' data-fly-tri='1'>\
 <a class='sn-tri gut' href='/flybrain' data-strand='brain' data-fly-part='brain' data-spot='flybrain' data-layer='2'><b>BRAIN</b><span>Gaia flyBrain · NPU</span></a>\
 <a class='sn-tri brain' href='/senses#eye' data-strand='eye' data-fly-part='eye' data-spot='vitruvian' data-layer='1'><b>EYE</b><span>compound HUD · ommatidia</span></a>\
@@ -405,14 +405,14 @@ pub fn render_unmapped(path: &str) -> String {
     let shown = xml_esc(path);
     let hint = if path.contains("gonzales") || path.contains("gonzalez") {
         "<p>This path is not flyBrain. The Gonzales notes are separate publications.</p><ul><li><a href=\"https://protokarya.github.io/sporePrint/lab/notebooks/gonzales-jak-pharmacology/\">JAK pharmacology notebook</a></li><li><a href=\"https://protokarya.github.io/sporePrint/lab/notebooks/03-gonzales-deep-dive/\">Gonzales deep dive</a></li><li><a href=\"https://protokarya.github.io/sporePrint/collaborators/gonzales_nf/\">Collaborator note</a></li></ul>"
-    } else if path.contains("ltee") {
+    } else if path.contains("ltee") || path.contains("lee") {
         "<p>No file is bound here. The LTEE page is <a href=\"/ltee\">/ltee</a>.</p>"
     } else if path.contains("anderson") {
         "<p>No file is bound here. The Anderson lab page is <a href=\"/anderson-lab\">/anderson-lab</a>.</p>"
     } else {
         "<p>Catch-and-release records the miss. It does not substitute another organ. The GUT pool is a separate page: <a href=\"/encounter\">/encounter</a>.</p>"
     };
-    format!("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Missing · {shown}</title></head><body><h1>Missing resource</h1><p>Requested <code>{shown}</code>.</p><p>This response is not flyBrain, not the LTEE instrument, and not the Anderson instrument.</p>{hint}</body></html>")
+    format!("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Missing · {shown}</title><style>html{{background:#08090b;color:#e0dcd6}}body{{margin:0;font:16px/1.5 ui-sans-serif,system-ui,sans-serif}}main{{max-width:40rem;margin:8vh auto;padding:24px}}h1{{font-size:1.6rem;color:#f5f0e8;margin:0 0 12px}}code{{color:#fde68a}}a{{color:#7ea6dc}}nav{{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}}nav a{{border:1px solid #334155;border-radius:999px;padding:6px 10px;text-decoration:none}}</style></head><body><main><h1>Missing resource</h1><p>Requested <code>{shown}</code>.</p><p>This response is not flyBrain, not the LTEE instrument, and not the Anderson instrument.</p>{hint}<nav><a href=\"/\">land</a><a href=\"/ltee\">LTEE</a><a href=\"/anderson-lab\">Anderson</a><a href=\"/encounter\">catch</a></nav></main></body></html>")
 }
 
 pub fn render_catch_release_shell() -> String {
