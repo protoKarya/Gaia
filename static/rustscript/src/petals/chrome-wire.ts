@@ -38,6 +38,7 @@ const MAP: Record<string, string> = {
   kevin: "https://kevin.primals.eco/",
   detroit: "https://detroit.primals.eco/",
   tuebor: "https://tuebor.primals.eco/",
+  clutch: "https://detroit.primals.eco/#investigation-graph",
   dissolve: "https://hud.primals.eco/",
   fold: "https://hud.primals.eco/senses#klein-fold",
   mesh: "https://hud.primals.eco/senses#mesh",
@@ -126,6 +127,7 @@ function strandOf(a: HTMLAnchorElement): string | null {
   if (txt === "kevin") return "kevin";
   if (txt === "detroit") return "detroit";
   if (txt === "tuebor") return "tuebor";
+  if (txt === "clutch" || txt.includes("clutch explorer")) return "clutch";
   if (txt === "mesh" || href.includes("#mesh")) return "mesh";
   if (txt === "membrane" || href.includes("#membrane")) return "membrane";
   if (txt === "365" || href.includes("paintings")) return "paintings";
@@ -301,8 +303,63 @@ function scrubDest(u: string): string {
   return MAP.land;
 }
 
+const SHIELD_HOST = /^(detroit|publicrecord|record|clutch|tuebor|gorilla|lansing|barry)\./i;
+
+function knitShield(): void {
+  const host = (location.hostname || "").toLowerCase();
+  if (!SHIELD_HOST.test(host)) return;
+  if (document.getElementById("tuebor-shield")) return;
+  const bar = document.createElement("div");
+  bar.id = "tuebor-shield";
+  bar.setAttribute("data-layer", "peptidoglycan");
+  bar.style.cssText =
+    "position:sticky;top:0;z-index:80;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 12px;border-bottom:2px solid #c4a574;background:linear-gradient(90deg,#1a1408ee,#0b1220ee);color:#fde68a;font:11px/1.35 ui-monospace,monospace";
+  bar.innerHTML =
+    "<b>TUEBOR · peptidoglycan shield</b>" +
+    "<span style='color:#e6d7c3'>around Defend Detroit · publicRecord · gorilla · barry · lansing · clutch explorer</span>" +
+    "<a href='https://tuebor.primals.eco/' style='color:#f6bb46;margin-left:auto'>tuebor ↗</a>" +
+    "<a href='https://detroit.primals.eco/#investigation-graph' style='color:#86efac'>explore detroit graph</a>";
+  document.body.insertBefore(bar, document.body.firstChild);
+  document.documentElement.style.boxShadow = "inset 0 0 0 3px #c4a57488";
+}
+
+function ensurePageClutch(): void {
+  const host = (location.hostname || "").toLowerCase();
+  if (host.startsWith("clutch.") || host.startsWith("detroit.") || host.startsWith("publicrecord.") || host.startsWith("record.") || host.startsWith("tuebor.")) return;
+  const live = (window as unknown as { GaiaPageClutch?: { v?: number; boot?: () => void } }).GaiaPageClutch;
+  if (live && (live.v || 0) >= 1) {
+    live.boot?.();
+    return;
+  }
+  if (document.querySelector("script[data-page-clutch='1']") || document.querySelector("script[src*='page-clutch.js']")) return;
+  const s = document.createElement("script");
+  s.src = "/static/js/redox/emitted/page-clutch.js?v=1";
+  s.dataset.pageClutch = "1";
+  s.defer = true;
+  document.head.appendChild(s);
+}
+
+function ensureClutchExplorer(): void {
+  const host = (location.hostname || "").toLowerCase();
+  if (!(host.startsWith("clutch.") || host.startsWith("detroit.") || host.startsWith("publicrecord."))) return;
+  const live = (window as unknown as { GaiaClutchGraph?: { v?: number; boot?: () => void } }).GaiaClutchGraph;
+  if (live && (live.v || 0) >= 104) {
+    live.boot?.();
+    return;
+  }
+  if (document.querySelector("script[data-clutch-knit='104']") || document.querySelector("script[src*='clutch-graph.js']")) return;
+  const s = document.createElement("script");
+  s.src = "/static/js/redox/emitted/clutch-graph.js?v=104";
+  s.dataset.clutchKnit = "104";
+  s.defer = true;
+  document.head.appendChild(s);
+}
+
 export function wire(): void {
   stampRoot();
+  knitShield();
+  ensureClutchExplorer();
+  ensurePageClutch();
   document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
     const cur0 = a.getAttribute("href") || "";
     const aliased = rewriteAlias(cur0);
@@ -365,11 +422,21 @@ export function wire(): void {
     }
   }
   placeRightFoot();
-  document.querySelectorAll<HTMLAnchorElement>("a[href='/right-foot/'], a[href$='/right-foot/']").forEach((a) => {
-    if ((a.textContent || "").trim() === "Right Foot") {
+  const desk = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  const leftHref = desk ? (location.port === "8097" ? "/left-foot/" : "http://127.0.0.1:8097/left-foot/") : "/right-foot/";
+  const rightHref = desk ? (location.port === "8097" ? "/footprint/?view=globe" : "http://127.0.0.1:8097/footprint/?view=globe") : "https://footprint.primals.eco/footprint/?view=globe";
+  document.querySelectorAll<HTMLAnchorElement>("a[href='/right-foot/'], a[href$='/right-foot/'], a[href='/left-foot/'], a[href$='/left-foot/']").forEach((a) => {
+    const label = (a.textContent || "").trim();
+    if (label === "Right Foot" || label === "Left foot" || label === "inner root") {
+      a.href = leftHref;
       a.textContent = "Left foot";
-      a.title = "left foot · inner root";
+      a.title = "left foot · corpus GIS";
     }
+  });
+  document.querySelectorAll<HTMLAnchorElement>("a[title='OTHER organ · Earth globe'], a[href='https://footprint.primals.eco/']").forEach((a) => {
+    if (desk) a.href = rightHref;
+    if ((a.textContent || "").indexOf("World Earth") >= 0) a.textContent = "Right foot";
+    a.title = "right foot · globe GIS";
   });
 }
 
@@ -398,13 +465,13 @@ function placeRightFoot(): void {
     eye.style.cssText = pill;
     if (location.pathname.startsWith("/senses")) eye.setAttribute("aria-current", "page");
     const foot = document.createElement("a");
-    foot.href = "/right-foot/";
-    foot.textContent = "inner root";
+    foot.href = (location.hostname === "127.0.0.1" || location.hostname === "localhost") ? "/left-foot/" : "/right-foot/";
+    foot.textContent = "Left foot";
     foot.style.cssText = pill;
     if (location.pathname === "/right-foot" || location.pathname.startsWith("/right-foot/")) foot.setAttribute("aria-current", "page");
     const outer = document.createElement("a");
-    outer.href = "/senses#fp";
-    outer.textContent = "outer root";
+    outer.href = (location.hostname === "127.0.0.1" || location.hostname === "localhost") ? "http://127.0.0.1:8097/footprint/?view=globe" : "https://footprint.primals.eco/footprint/?view=globe";
+    outer.textContent = "Right foot";
     outer.style.cssText = pill;
     launch.textContent = "Read";
     launch.setAttribute("type", "button");
@@ -413,7 +480,7 @@ function placeRightFoot(): void {
   } else {
     const inner = document.createElement("a");
     inner.href = "https://hud.primals.eco/right-foot/";
-    inner.textContent = "inner root";
+    inner.textContent = "Left foot";
     inner.style.cssText = pill;
     launch.textContent = "corpus";
     launch.href = "https://nestgate.io/?read=1";

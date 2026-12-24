@@ -214,7 +214,7 @@ pub fn render_any_living_page_q(repo: &Path, host: &str, path: &str, query: &str
                 if !html.contains("chrome-wire.js") {
                     html = html.replacen(
                         "</body>",
-                        "<script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script></body>",
+                        "<script src='/static/js/redox/emitted/chrome-wire.js?v=114'></script></body>",
                         1,
                     );
                 }
@@ -300,7 +300,7 @@ pub fn render_any_living_page_q(repo: &Path, host: &str, path: &str, query: &str
     Some(format!(
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>\
 <title>{}</title>{seo}{json_ld}<link rel='stylesheet' href='/static/css/gaia-unify.css?v=73'><style>{styles}</style></head>\
-<body data-hud-ide='browser' data-experiment-lab='{slug}'>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script><script src='/static/js/redox/emitted/epitope-sort.js?v=73'></script><script src='/static/js/redox/emitted/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script><script src='/static/js/redox/emitted/tube-feet.js?v=73'></script><script src='/static/js/redox/emitted/chrome-wire.js?v=102'></script><script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script><script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script></body></html>",
+<body data-hud-ide='browser' data-experiment-lab='{slug}'>{THRU}<div id='sn-self-sort'></div>{body_inner}<script src='/static/js/redox/emitted/aspect-stabilize.js?v=1'></script><script src='/static/js/redox/emitted/epitope-sort.js?v=73'></script><script src='/static/js/redox/emitted/cogen-facets.js?v=73'></script><script src='/static/js/redox/shadow-cast.js?v=73'></script><script src='/static/js/redox/emitted/tube-feet.js?v=73'></script><script src='/static/js/redox/emitted/chrome-wire.js?v=114'></script><script src='/static/js/redox/emitted/hud-persistent-ide.js?v=50'></script><script src='/static/js/redox/emitted/experiment-run-bridge.js?v=9'></script></body></html>",
         esc(&title)
     ))
 }

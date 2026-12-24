@@ -1,0 +1,10 @@
+Chair desk feet
+Left foot · corpus GIS
+  http://127.0.0.1:8097/left-foot/
+Right foot · globe GIS
+  http://127.0.0.1:8097/footprint/?view=globe
+/right-foot/ opens the globe.
+
+Start: IDE/bin/start-desk-feet.ps1
+Nest: N:\Gaia
+IDE roots: Desktop\Gaia holds the same faces.

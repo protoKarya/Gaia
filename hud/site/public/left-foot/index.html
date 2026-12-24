@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-foot="left">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Left foot · corpus GIS</title>
+  <link rel="canonical" href="https://hud.primals.eco/left-foot/">
+  <style>
+    html, body { margin: 0; height: 100%; background: #070b10; color: #e4e4e7; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+    body { display: grid; grid-template-rows: auto 1fr; }
+    header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.55rem 0.8rem; background: #101828; border-bottom: 1px solid #1e293b; }
+    header a { color: #f6bb46; text-decoration: none; margin-right: 0.7rem; }
+    h1 { font-size: 1rem; margin: 0; letter-spacing: 0.04em; }
+    main { min-height: 0; }
+    #vl-left-foot { min-height: 0; overflow: auto; padding: 12px 14px 18px; background: #071018; }
+    #vl-left-foot .sfp-head { display: flex; justify-content: space-between; gap: 12px; align-items: end; margin: 0 0 10px; }
+    #vl-left-foot .sfp-head small { display: block; color: #c4a574; letter-spacing: .08em; font: 11px/1.2 ui-monospace, monospace; }
+    #vl-left-foot .sfp-head b { display: block; color: #f8fafc; font: 28px/1.1 Georgia, serif; }
+    #vl-left-foot .sfp-mode { display: flex; flex-wrap: wrap; gap: 8px; }
+    #vl-left-foot .sfp-mode button, #vl-left-foot .sfp-filters button { border: 1px solid #345; background: #0b1218; color: #d7e4ea; border-radius: 999px; padding: 4px 10px; font: 12px/1.2 ui-monospace, monospace; cursor: pointer; }
+    #vl-left-foot .sfp-mode button.on, #vl-left-foot .sfp-filters button.on { border-color: #1f6f68; background: #1f6f68; color: #f8fafc; }
+    #vl-left-foot .sfp-shell { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: stretch; }
+    #vl-left-foot .sfp-index { border: 1px solid #203547; background: #071018; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 280px; }
+    #vl-left-foot #sfp-find { width: 100%; box-sizing: border-box; border: 1px solid #345; background: #0b1218; color: #d7e4ea; border-radius: 8px; padding: 6px 8px; }
+    #vl-left-foot .sfp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    #vl-left-foot #sfp-index-list { overflow: auto; max-height: 420px; display: flex; flex-direction: column; }
+    #vl-left-foot .sfp-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; text-align: left; border: 0; border-bottom: 1px solid #203547; background: transparent; color: #d7e4ea; padding: 8px 2px; cursor: pointer; }
+    #vl-left-foot .sfp-row span { grid-column: 1; color: #94a3b8; font: 11px/1.2 ui-monospace, monospace; }
+    #vl-left-foot .sfp-row i { grid-row: 1 / span 2; align-self: center; color: #f5c16c; font-style: normal; }
+    #vl-left-foot svg { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #071820; }
+    #vl-left-foot .sfp-node { cursor: pointer; }
+    #vl-left-foot .sfp-hit { pointer-events: all; }
+    #vl-left-foot .sfp-law, #vl-left-foot .sfp-hint, #vl-left-foot #sfp-status { color: #94a3b8; font: 12px/1.4 ui-monospace, monospace; }
+    #vl-left-foot .sfp-law a { color: #f5c16c; }
+    @media (max-width: 860px) { #vl-left-foot .sfp-shell { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LEFT FOOT · CORPUS GIS</h1>
+    <nav>
+      <a href="https://hud.primals.eco/">HUD</a>
+      <a href="https://hud.primals.eco/senses#eye">Left eye</a>
+      <a href="/footprint/?view=globe">Right foot · globe GIS</a>
+      <a href="https://hud.primals.eco/static/site/mobile-eye.html">Mobile eye</a>
+      <a href="https://github.com/ecoPrimals/wateringHole">wateringHole</a>
+    </nav>
+  </header>
+  <main>
+    <section id="vl-left-foot" aria-label="Left foot · corpus GIS"></section>
+  </main>
+  <script src="/static/js/redox/emitted/aspect-stabilize.js?v=foot2"></script>
+  <script src="/static/js/redox/emitted/self-footprint.js?v=spread6"></script>
+</body>
+</html>

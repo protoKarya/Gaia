@@ -85,7 +85,7 @@ pub fn json(repo: &Path) -> String {
     format!(
         "{{\"ok\":true,\"organ\":\"clutch\",\"live\":true,\"eaten\":\"detroit network\",\"law\":\"webpages stay on detroit · clutch eats the graph · proximity≠wrongdoing\",\
 \"scope\":{{\"dataset\":\"publicRecord/site/content/network\",\"namespaces\":[\"investigation\",\"science-reference\",\"shared\",\"conceptual\"],\
-\"revision\":\"eat_network+seed\",\"observed\":\"2026-12-10\",\"claim\":\"graph proximity ≠ wrongdoing · counts are scope-bound\"}},\
+\"revision\":\"eat_network+alias+dedupe\",\"observed\":\"2026-12-23\",\"claim\":\"graph proximity ≠ wrongdoing · counts are scope-bound\"}},\
 \"stats\":{{\"nodes\":{n},\"edges\":{e},\"investigation_nodes\":{inv_n},\"science_reference_nodes\":{sci_n}}},\
 \"nodes\":[{}],\"edges\":[{}]}}",
         nodes.join(","), edges.join(",")

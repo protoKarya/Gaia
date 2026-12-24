@@ -1,0 +1,4041 @@
+{
+  "ok": true,
+  "organ": "left-foot-hiit",
+  "law": "HIIT graph \u00b7 Defend Detroit \u00b7 left foot corpus GIS \u00b7 proximity \u2260 wrongdoing \u00b7 clutch eats the living graph",
+  "source": {
+    "packed": "C:\\Development\\FORGE\\defendDetroit\\publicRecord\\site\\static\\graph.json",
+    "living": "https://detroit.primals.eco/api/graph.json",
+    "hud": "http://127.0.0.1:8095/api/graph.json",
+    "walk": "data/gut/left-foot-walk.json"
+  },
+  "stats": {
+    "packed_nodes": 12816,
+    "packed_edges": 113551,
+    "packed_zones": {
+      "TEMPO": 14121,
+      "RECOVERY": 97321,
+      "SPRINT": 2109
+    },
+    "packed_types_top": [
+      [
+        "structural_proximity",
+        87076
+      ],
+      [
+        "tethered",
+        6043
+      ],
+      [
+        "triadic-closure",
+        2800
+      ],
+      [
+        "associate",
+        1729
+      ],
+      [
+        "potential-false-face",
+        1714
+      ],
+      [
+        "structural_relation",
+        1432
+      ],
+      [
+        "tethered_single",
+        1068
+      ],
+      [
+        "provenance_braid",
+        954
+      ],
+      [
+        "self_connection",
+        929
+      ],
+      [
+        "epitope-locality",
+        773
+      ],
+      [
+        "bingo-money",
+        757
+      ],
+      [
+        "epitope-triple",
+        660
+      ]
+    ],
+    "living_nodes": 232,
+    "living_edges": 54,
+    "living_zones": {
+      "SPRINT": 18,
+      "TEMPO": 36
+    },
+    "places": 265,
+    "hiit_edges": 54,
+    "mesh_edges": 55
+  },
+  "zones": {
+    "RECOVERY": "high-permeability lattice \u00b7 proximity / tether / locality",
+    "TEMPO": "medium membranes \u00b7 influence / position / typed record",
+    "SPRINT": "low-permeability \u00b7 money / power / mesh bridges into tuebor and clutch"
+  },
+  "mesh": [
+    {
+      "id": "mesh-detroit",
+      "label": "detroit \u00b7 wide body",
+      "href": "https://detroit.primals.eco/",
+      "role": "publicRecord investigation",
+      "status": 200,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-detroit-network",
+      "label": "detroit network",
+      "href": "https://detroit.primals.eco/network/",
+      "role": "living HIIT graph pages",
+      "status": 200,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-detroit-graph",
+      "label": "detroit graph.json",
+      "href": "https://detroit.primals.eco/graph.json",
+      "role": "clutch-eaten living graph",
+      "status": 200,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-tuebor",
+      "label": "tuebor \u00b7 tail",
+      "href": "https://tuebor.primals.eco/",
+      "role": "defend Detroit statewide",
+      "status": 404,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-barry",
+      "label": "barry \u00b7 tuebor alias",
+      "href": "https://barry.primals.eco/",
+      "role": "tuebor graph face",
+      "status": 404,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-clutch",
+      "label": "clutch \u00b7 graph eater",
+      "href": "https://clutch.primals.eco/",
+      "role": "graph absorption",
+      "status": 404,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-hud-detroit",
+      "label": "HUD detroit",
+      "href": "https://hud.primals.eco/detroit",
+      "role": "skin alias",
+      "status": 200,
+      "band": "HEAD",
+      "hiit": true
+    },
+    {
+      "id": "mesh-hud-tuebor",
+      "label": "HUD tuebor",
+      "href": "https://hud.primals.eco/tuebor",
+      "role": "skin alias",
+      "status": 200,
+      "band": "HEAD",
+      "hiit": true
+    },
+    {
+      "id": "mesh-left-foot",
+      "label": "left foot \u00b7 corpus GIS",
+      "href": "https://hud.primals.eco/left-foot/",
+      "role": "inner root",
+      "status": 200,
+      "band": "HEAD",
+      "hiit": true
+    },
+    {
+      "id": "mesh-right-foot",
+      "label": "right foot \u00b7 globe GIS",
+      "href": "https://footprint.primals.eco/footprint/?view=globe",
+      "role": "outer root",
+      "status": 200,
+      "band": "OTHER",
+      "hiit": true
+    },
+    {
+      "id": "mesh-hud",
+      "label": "HUD",
+      "href": "https://hud.primals.eco/",
+      "role": "skin",
+      "status": 200,
+      "band": "HEAD",
+      "hiit": true
+    },
+    {
+      "id": "mesh-nestgate",
+      "label": "nestgate",
+      "href": "https://nestgate.io/",
+      "role": "body",
+      "status": 200,
+      "band": "BODY",
+      "hiit": true
+    },
+    {
+      "id": "mesh-sporeprint",
+      "label": "sporePrint",
+      "href": "https://sporeprint.primals.eco/",
+      "role": "crown",
+      "status": 200,
+      "band": "CROWN",
+      "hiit": true
+    },
+    {
+      "id": "mesh-publicrecord",
+      "label": "defendDetroit/publicRecord",
+      "href": "https://github.com/defendDetroit/publicRecord",
+      "role": "source repo",
+      "status": 200,
+      "band": "CROWN",
+      "hiit": true
+    },
+    {
+      "id": "mesh-primals",
+      "label": "primals land",
+      "href": "https://primals.eco/",
+      "role": "land",
+      "status": 200,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-water",
+      "label": "water",
+      "href": "https://water.primals.eco/",
+      "role": "intake",
+      "status": 200,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-kevin",
+      "label": "kevin",
+      "href": "https://kevin.primals.eco/",
+      "role": "heart",
+      "status": 200,
+      "band": "LAND",
+      "hiit": true
+    },
+    {
+      "id": "mesh-gaia",
+      "label": "gaia forehead",
+      "href": "https://gaia.primals.eco/",
+      "role": "university",
+      "status": 200,
+      "band": "LAND",
+      "hiit": true
+    }
+  ],
+  "places": [
+    {
+      "id": "hiit-ag-dana-nessel",
+      "label": "AG Dana Nessel",
+      "href": "https://detroit.primals.eco/network/actors/ag-dana-nessel",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-albert-einstein",
+      "label": "Albert Einstein",
+      "href": "https://detroit.primals.eco/network/actors/albert-einstein",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-alexey-pajitnov",
+      "label": "Alexey Pajitnov",
+      "href": "https://detroit.primals.eco/network/actors/alexey-pajitnov",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-alj-michael-rice",
+      "label": "ALJ Michael Rice",
+      "href": "https://detroit.primals.eco/network/actors/alj-michael-rice",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-banks",
+      "label": "Brian Roderick Banks",
+      "href": "https://detroit.primals.eco/network/actors/banks",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-betsy-devos",
+      "label": "Betsy DeVos",
+      "href": "https://detroit.primals.eco/network/actors/betsy-devos",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-bill-lichwalla",
+      "label": "Bill Lichwalla",
+      "href": "https://detroit.primals.eco/network/actors/bill-lichwalla",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-brian-banks",
+      "label": "Brian Roderick Banks \u2014 Enterprise Leader",
+      "href": "https://detroit.primals.eco/network/actors/brian-banks",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-charles-darwin",
+      "label": "Charles Darwin",
+      "href": "https://detroit.primals.eco/network/actors/charles-darwin",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-chief-justice-megan-k-cavanagh",
+      "label": "Chief Justice Megan K. Cavanagh",
+      "href": "https://detroit.primals.eco/network/actors/chief-justice-megan-k-cavanagh",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-chris-nelson",
+      "label": "Chris Nelson",
+      "href": "https://detroit.primals.eco/network/actors/chris-nelson",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-corey-northrop",
+      "label": "Corey Northrop",
+      "href": "https://detroit.primals.eco/network/actors/corey-northrop",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-cynthia-c-bullington",
+      "label": "Cynthia C. Bullington",
+      "href": "https://detroit.primals.eco/network/actors/cynthia-c-bullington",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dasean-mitchell",
+      "label": "DaSean Mitchell",
+      "href": "https://detroit.primals.eco/network/actors/dasean-mitchell",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-david-t-doyle",
+      "label": "David T. Doyle",
+      "href": "https://detroit.primals.eco/network/actors/david-t-doyle",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dawn-n-ison-esq",
+      "label": "Dawn N. Ison, Esq.",
+      "href": "https://detroit.primals.eco/network/actors/dawn-n-ison-esq",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dennis-archer",
+      "label": "Dennis Archer",
+      "href": "https://detroit.primals.eco/network/actors/dennis-archer",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dennis-graham",
+      "label": "Dennis Graham",
+      "href": "https://detroit.primals.eco/network/actors/dennis-graham",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dick-devos",
+      "label": "Dick DeVos",
+      "href": "https://detroit.primals.eco/network/actors/dick-devos",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-donald-trump",
+      "label": "Donald Trump",
+      "href": "https://detroit.primals.eco/network/actors/donald-trump",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-donna-hanson",
+      "label": "Donna Hanson",
+      "href": "https://detroit.primals.eco/network/actors/donna-hanson",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dr-chalena-beasley",
+      "label": "Dr. Chalena Beasley",
+      "href": "https://detroit.primals.eco/network/actors/dr-chalena-beasley",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dr-chalena-yancey-beasley",
+      "label": "Dr. Chalena Yancey Beasley",
+      "href": "https://detroit.primals.eco/network/actors/dr-chalena-yancey-beasley",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dr-glenn-maleyko",
+      "label": "Dr. Glenn Maleyko",
+      "href": "https://detroit.primals.eco/network/actors/dr-glenn-maleyko",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dr-jolia-hill",
+      "label": "Dr. Jolia Hill",
+      "href": "https://detroit.primals.eco/network/actors/dr-jolia-hill",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-elizabeth-magie",
+      "label": "Elizabeth Magie",
+      "href": "https://detroit.primals.eco/network/actors/elizabeth-magie",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-emmy-noether",
+      "label": "Emmy Noether",
+      "href": "https://detroit.primals.eco/network/actors/emmy-noether",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-erno-rubik",
+      "label": "Erno Rubik",
+      "href": "https://detroit.primals.eco/network/actors/erno-rubik",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gary-gygax",
+      "label": "Gary Gygax",
+      "href": "https://detroit.primals.eco/network/actors/gary-gygax",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gary-naeyaert",
+      "label": "Gary Naeyaert",
+      "href": "https://detroit.primals.eco/network/actors/gary-naeyaert",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-glenn-j-page",
+      "label": "Glenn J. Page",
+      "href": "https://detroit.primals.eco/network/actors/glenn-j-page",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gordon-krater",
+      "label": "Gordon Krater",
+      "href": "https://detroit.primals.eco/network/actors/gordon-krater",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gov-john-engler",
+      "label": "Gov. John Engler",
+      "href": "https://detroit.primals.eco/network/actors/gov-john-engler",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-greg-vankirk",
+      "label": "Greg VanKirk",
+      "href": "https://detroit.primals.eco/network/actors/greg-vankirk",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gregory-meihn",
+      "label": "Gregory Meihn",
+      "href": "https://detroit.primals.eco/network/actors/gregory-meihn",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gunpei-yokoi",
+      "label": "Gunpei Yokoi",
+      "href": "https://detroit.primals.eco/network/actors/gunpei-yokoi",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-henri-o-harmon",
+      "label": "Henri O. Harmon",
+      "href": "https://detroit.primals.eco/network/actors/henri-o-harmon",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-henrietta-lacks",
+      "label": "Henrietta Lacks",
+      "href": "https://detroit.primals.eco/network/actors/henrietta-lacks",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-holland",
+      "label": "Joseph Holland Jr.",
+      "href": "https://detroit.primals.eco/network/actors/holland",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jason-drake",
+      "label": "Jason Drake",
+      "href": "https://detroit.primals.eco/network/actors/jason-drake",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jefferey-bailey",
+      "label": "Jefferey Bailey",
+      "href": "https://detroit.primals.eco/network/actors/jefferey-bailey",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jehan-crump-gibson",
+      "label": "Jehan Crump-Gibson",
+      "href": "https://detroit.primals.eco/network/actors/jehan-crump-gibson",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jennifer-chambers",
+      "label": "Jennifer Chambers",
+      "href": "https://detroit.primals.eco/network/actors/jennifer-chambers",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jennifer-crump",
+      "label": "Jennifer Crump",
+      "href": "https://detroit.primals.eco/network/actors/jennifer-crump",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jim-proppe",
+      "label": "Jim Proppe",
+      "href": "https://detroit.primals.eco/network/actors/jim-proppe",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-john-b-goodenough",
+      "label": "John B. Goodenough",
+      "href": "https://detroit.primals.eco/network/actors/john-b-goodenough",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-john-mccarroll",
+      "label": "John McCarroll",
+      "href": "https://detroit.primals.eco/network/actors/john-mccarroll",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jonas-salk",
+      "label": "Jonas Salk",
+      "href": "https://detroit.primals.eco/network/actors/jonas-salk",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-joseph-holland",
+      "label": "Joseph Holland Jr. \u2014 Financial Gatekeeper, Romantic Partner",
+      "href": "https://detroit.primals.eco/network/actors/joseph-holland",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-katherine-johnson",
+      "label": "Katherine Johnson",
+      "href": "https://detroit.primals.eco/network/actors/katherine-johnson",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-kevin-mok",
+      "label": "Kevin Mok",
+      "href": "https://detroit.primals.eco/network/actors/kevin-mok",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-kimber-smail",
+      "label": "Kimber Smail",
+      "href": "https://detroit.primals.eco/network/actors/kimber-smail",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-kwame-kilpatrick",
+      "label": "Kwame Kilpatrick",
+      "href": "https://detroit.primals.eco/network/actors/kwame-kilpatrick",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-kym-l-worthy",
+      "label": "Kym L. Worthy",
+      "href": "https://detroit.primals.eco/network/actors/kym-l-worthy",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-len-wolfe",
+      "label": "Leonard C. 'Len' Wolfe",
+      "href": "https://detroit.primals.eco/network/actors/len-wolfe",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-lisa-moreland",
+      "label": "Lisa Moreland",
+      "href": "https://detroit.primals.eco/network/actors/lisa-moreland",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-mae-c-jemison",
+      "label": "Mae C. Jemison",
+      "href": "https://detroit.primals.eco/network/actors/mae-c-jemison",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-markus-notch-persson",
+      "label": "Markus 'Notch' Persson",
+      "href": "https://detroit.primals.eco/network/actors/markus-notch-persson",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-matthew-kelly",
+      "label": "Matthew Kelly",
+      "href": "https://detroit.primals.eco/network/actors/matthew-kelly",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-mayor-mary-sheffield",
+      "label": "Mayor Mary Sheffield",
+      "href": "https://detroit.primals.eco/network/actors/mayor-mary-sheffield",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-michael-v-goetz",
+      "label": "Michael V. Goetz",
+      "href": "https://detroit.primals.eco/network/actors/michael-v-goetz",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-miller",
+      "label": "Judge Cylenthia Miller",
+      "href": "https://detroit.primals.eco/network/actors/miller",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-misha-stallworth-west",
+      "label": "Misha Stallworth West",
+      "href": "https://detroit.primals.eco/network/actors/misha-stallworth-west",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-ms-perkins-pca",
+      "label": "Ms. Perkins (PCA)",
+      "href": "https://detroit.primals.eco/network/actors/ms-perkins-pca",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-nathan-buchalski",
+      "label": "Nathan Buchalski",
+      "href": "https://detroit.primals.eco/network/actors/nathan-buchalski",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-neil-degrasse-tyson",
+      "label": "Neil deGrasse Tyson",
+      "href": "https://detroit.primals.eco/network/actors/neil-degrasse-tyson",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-nicole-blocker",
+      "label": "Nicole Blocker",
+      "href": "https://detroit.primals.eco/network/actors/nicole-blocker",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-paul-theriault",
+      "label": "Paul Theriault",
+      "href": "https://detroit.primals.eco/network/actors/paul-theriault",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-paul-wills",
+      "label": "Paul Wills",
+      "href": "https://detroit.primals.eco/network/actors/paul-wills",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-renae-moore",
+      "label": "Renae Moore",
+      "href": "https://detroit.primals.eco/network/actors/renae-moore",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-richard-d-mclellan",
+      "label": "Richard D. McLellan",
+      "href": "https://detroit.primals.eco/network/actors/richard-d-mclellan",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-richard-garfield",
+      "label": "Richard Garfield",
+      "href": "https://detroit.primals.eco/network/actors/richard-garfield",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-roland-s-martin",
+      "label": "Roland S. Martin",
+      "href": "https://detroit.primals.eco/network/actors/roland-s-martin",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-romy-drucker",
+      "label": "Romy Drucker",
+      "href": "https://detroit.primals.eco/network/actors/romy-drucker",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-ron-zuhorski",
+      "label": "Ron Zuhorski",
+      "href": "https://detroit.primals.eco/network/actors/ron-zuhorski",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-rosalind-franklin",
+      "label": "Rosalind Franklin",
+      "href": "https://detroit.primals.eco/network/actors/rosalind-franklin",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-satoshi-tajiri",
+      "label": "Satoshi Tajiri",
+      "href": "https://detroit.primals.eco/network/actors/satoshi-tajiri",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-scott-smith-pmr",
+      "label": "Scott Smith (PMR)",
+      "href": "https://detroit.primals.eco/network/actors/scott-smith-pmr",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-sheriff-raphael-washington",
+      "label": "Sheriff Raphael Washington",
+      "href": "https://detroit.primals.eco/network/actors/sheriff-raphael-washington",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-shigeru-miyamoto",
+      "label": "Shigeru Miyamoto",
+      "href": "https://detroit.primals.eco/network/actors/shigeru-miyamoto",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-srinivasa-ramanujan",
+      "label": "Srinivasa Ramanujan",
+      "href": "https://detroit.primals.eco/network/actors/srinivasa-ramanujan",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tawanesha-jones-williams",
+      "label": "Tawanesha Jones-Williams",
+      "href": "https://detroit.primals.eco/network/actors/tawanesha-jones-williams",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tim-berners-lee",
+      "label": "Tim Berners-Lee",
+      "href": "https://detroit.primals.eco/network/actors/tim-berners-lee",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tony-sorgi",
+      "label": "Tony Sorgi",
+      "href": "https://detroit.primals.eco/network/actors/tony-sorgi",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-verkeydia-hall",
+      "label": "Verkeydia Hall",
+      "href": "https://detroit.primals.eco/network/actors/verkeydia-hall",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-vitti",
+      "label": "Dr. Nikolai Vitti",
+      "href": "https://detroit.primals.eco/network/actors/vitti",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-wilk",
+      "label": "W. Alan Wilk",
+      "href": "https://detroit.primals.eco/network/actors/wilk",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-yancey",
+      "label": "Judge Tenisha Yancey",
+      "href": "https://detroit.primals.eco/network/actors/yancey",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-adam-sabree",
+      "label": "Judge Adam Sabree \u2014 36th District Court",
+      "href": "https://detroit.primals.eco/network/judges/adam-sabree",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-aliyah-sabree",
+      "label": "Judge Aliyah Sabree",
+      "href": "https://detroit.primals.eco/network/judges/aliyah-sabree",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-cylenthia-miller",
+      "label": "Judge Cylenthia Miller",
+      "href": "https://detroit.primals.eco/network/judges/cylenthia-miller",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-david-perkins",
+      "label": "Judge David Perkins",
+      "href": "https://detroit.primals.eco/network/judges/david-perkins",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-denise-langford-morris",
+      "label": "Judge Denise Langford Morris (Retired)",
+      "href": "https://detroit.primals.eco/network/judges/denise-langford-morris",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-kelly-ramsey",
+      "label": "Judge Kelly Ramsey \u2014 Criminal Division",
+      "href": "https://detroit.primals.eco/network/judges/kelly-ramsey",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-sean-perkins",
+      "label": "Judge Sean Perkins \u2014 36th District Court",
+      "href": "https://detroit.primals.eco/network/judges/sean-perkins",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tenisha-yancey",
+      "label": "Judge Tenisha Yancey \u2014 The Bridge",
+      "href": "https://detroit.primals.eco/network/judges/tenisha-yancey",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-vonda-evans",
+      "label": "Judge Vonda Evans (Retired) \u2014 Mentor",
+      "href": "https://detroit.primals.eco/network/judges/vonda-evans",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-billy-mckinney",
+      "label": "Billy McKinney \u2014 Political Operative",
+      "href": "https://detroit.primals.eco/network/political/billy-mckinney",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-eric-sabree",
+      "label": "Eric Sabree \u2014 Wayne County Treasurer",
+      "href": "https://detroit.primals.eco/network/political/eric-sabree",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-kilpatrick-dynasty",
+      "label": "The Kilpatrick Dynasty \u2014 Next Generation Playbook",
+      "href": "https://detroit.primals.eco/network/political/kilpatrick-dynasty",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-sherry-gay-dagnogo",
+      "label": "Sherry Gay-Dagnogo \u2014 The Golden Parachute",
+      "href": "https://detroit.primals.eco/network/political/sherry-gay-dagnogo",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-stallworth-alma",
+      "label": "Alma Stallworth \u2014 Dynasty Matriarch",
+      "href": "https://detroit.primals.eco/network/political/stallworth-alma",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-stallworth-keith",
+      "label": "Keith 'K.B.' Stallworth \u2014 Federal Money Laundering",
+      "href": "https://detroit.primals.eco/network/political/stallworth-keith",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-stallworth-thomas",
+      "label": "Thomas Stallworth III \u2014 Political Dynasty",
+      "href": "https://detroit.primals.eco/network/political/stallworth-thomas",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-stallworth-west-misha",
+      "label": "Misha Stallworth West \u2014 DPSCD Board (Authorization Conflict)",
+      "href": "https://detroit.primals.eco/network/political/stallworth-west-misha",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-vaughn-corletta",
+      "label": "Bishop Corletta Vaughn \u2014 DPSCD Board President",
+      "href": "https://detroit.primals.eco/network/political/vaughn-corletta",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-albert-einstein",
+      "label": "Albert Einstein",
+      "href": "https://detroit.primals.eco/network/entities/albert-einstein",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-american-federation-for-children",
+      "label": "American Federation for Children",
+      "href": "https://detroit.primals.eco/network/entities/american-federation-for-children",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-amway-alticor",
+      "label": "Amway / Alticor",
+      "href": "https://detroit.primals.eco/network/entities/amway-alticor",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-amway",
+      "label": "Amway / Alticor",
+      "href": "https://detroit.primals.eco/network/entities/amway",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-anchor-rock-foundation",
+      "label": "Anchor Rock Foundation \u2014 Judge Miller Board Chair",
+      "href": "https://detroit.primals.eco/network/entities/anchor-rock-foundation",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-attorney-grievance-commission",
+      "label": "Attorney Grievance Commission",
+      "href": "https://detroit.primals.eco/network/entities/attorney-grievance-commission",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-banks-strategy-llc",
+      "label": "Banks Strategy & Consultants LLC \u2014 Judge Payments",
+      "href": "https://detroit.primals.eco/network/entities/banks-strategy-llc",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-barton-malow",
+      "label": "Barton Malow",
+      "href": "https://detroit.primals.eco/network/entities/barton-malow",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-black-caucus-foundation",
+      "label": "Black Caucus Foundation of Michigan \u2014 Reunion of Felons",
+      "href": "https://detroit.primals.eco/network/entities/black-caucus-foundation",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-black-mafia-family-bmf",
+      "label": "Black Mafia Family (BMF)",
+      "href": "https://detroit.primals.eco/network/entities/black-mafia-family-bmf",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-bmf",
+      "label": "Black Mafia Family (BMF)",
+      "href": "https://detroit.primals.eco/network/entities/bmf",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-calculus",
+      "label": "Calculus",
+      "href": "https://detroit.primals.eco/network/entities/calculus",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-central-michigan-university",
+      "label": "Central Michigan University",
+      "href": "https://detroit.primals.eco/network/entities/central-michigan-university",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-charles-darwin",
+      "label": "Charles Darwin",
+      "href": "https://detroit.primals.eco/network/entities/charles-darwin",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-charter-law-1993",
+      "label": "PA 362 \u2014 Michigan Charter School Law (1993)",
+      "href": "https://detroit.primals.eco/network/entities/charter-law-1993",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-chess",
+      "label": "Chess",
+      "href": "https://detroit.primals.eco/network/entities/chess",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-city-hill-church",
+      "label": "City Hill Church \u2014 Banks Religious Entity",
+      "href": "https://detroit.primals.eco/network/entities/city-hill-church",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-city-of-detroit",
+      "label": "City of Detroit",
+      "href": "https://detroit.primals.eco/network/entities/city-of-detroit",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-crayola-crayons",
+      "label": "Crayola Crayons",
+      "href": "https://detroit.primals.eco/network/entities/crayola-crayons",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-crispr",
+      "label": "CRISPR",
+      "href": "https://detroit.primals.eco/network/entities/crispr",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-detroit-police-department",
+      "label": "Detroit Police Department",
+      "href": "https://detroit.primals.eco/network/entities/detroit-police-department",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-detroit-public-schools-community-district",
+      "label": "Detroit Public Schools Community District",
+      "href": "https://detroit.primals.eco/network/entities/detroit-public-schools-community-district",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-devos-foundation",
+      "label": "Dick & Betsy DeVos Family Foundation",
+      "href": "https://detroit.primals.eco/network/entities/devos-foundation",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dick-betsy-devos-family-foundation",
+      "label": "Dick & Betsy DeVos Family Foundation",
+      "href": "https://detroit.primals.eco/network/entities/dick-betsy-devos-family-foundation",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dna",
+      "label": "DNA",
+      "href": "https://detroit.primals.eco/network/entities/dna",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dungeons-dragons",
+      "label": "Dungeons & Dragons",
+      "href": "https://detroit.primals.eco/network/entities/dungeons-dragons",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dykema-gossett-federal-pac",
+      "label": "Dykema Gossett Federal PAC",
+      "href": "https://detroit.primals.eco/network/entities/dykema-gossett-federal-pac",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dykema",
+      "label": "Dykema Gossett",
+      "href": "https://detroit.primals.eco/network/entities/dykema",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-earth",
+      "label": "Earth",
+      "href": "https://detroit.primals.eco/network/entities/earth",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-eastern-michigan-university",
+      "label": "Eastern Michigan University",
+      "href": "https://detroit.primals.eco/network/entities/eastern-michigan-university",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-emmy-noether",
+      "label": "Emmy Noether",
+      "href": "https://detroit.primals.eco/network/entities/emmy-noether",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-evolution-by-natural-selection",
+      "label": "Evolution by Natural Selection",
+      "href": "https://detroit.primals.eco/network/entities/evolution-by-natural-selection",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-game-boy",
+      "label": "Game Boy",
+      "href": "https://detroit.primals.eco/network/entities/game-boy",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gasper-fiore-wiretap",
+      "label": "Gasper Fiore Wiretap",
+      "href": "https://detroit.primals.eco/network/entities/gasper-fiore-wiretap",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-general-relativity",
+      "label": "General Relativity",
+      "href": "https://detroit.primals.eco/network/entities/general-relativity",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-glep",
+      "label": "Great Lakes Education Project (GLEP)",
+      "href": "https://detroit.primals.eco/network/entities/glep",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gps",
+      "label": "GPS",
+      "href": "https://detroit.primals.eco/network/entities/gps",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-great-lakes-education-project-glep",
+      "label": "Great Lakes Education Project (GLEP)",
+      "href": "https://detroit.primals.eco/network/entities/great-lakes-education-project-glep",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-henrietta-lacks",
+      "label": "Henrietta Lacks",
+      "href": "https://detroit.primals.eco/network/entities/henrietta-lacks",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-human-genome",
+      "label": "Human Genome",
+      "href": "https://detroit.primals.eco/network/entities/human-genome",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-inner-link-graphics",
+      "label": "Inner Link Graphics \u2014 Campaign Finance Vendor",
+      "href": "https://detroit.primals.eco/network/entities/inner-link-graphics",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-iphone",
+      "label": "iPhone",
+      "href": "https://detroit.primals.eco/network/entities/iphone",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-jonas-salk",
+      "label": "Jonas Salk",
+      "href": "https://detroit.primals.eco/network/entities/jonas-salk",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-judicial-tenure-commission",
+      "label": "Judicial Tenure Commission",
+      "href": "https://detroit.primals.eco/network/entities/judicial-tenure-commission",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-katherine-johnson",
+      "label": "Katherine Johnson",
+      "href": "https://detroit.primals.eco/network/entities/katherine-johnson",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-koch-political-network",
+      "label": "Koch Political Network",
+      "href": "https://detroit.primals.eco/network/entities/koch-political-network",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-lego",
+      "label": "LEGO",
+      "href": "https://detroit.primals.eco/network/entities/lego",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-linux",
+      "label": "Linux",
+      "href": "https://detroit.primals.eco/network/entities/linux",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-macdowell-prep",
+      "label": "MacDowell Preparatory Academy \u2014 Financial Extraction",
+      "href": "https://detroit.primals.eco/network/entities/macdowell-prep",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-macdowell",
+      "label": "MacDowell Preparatory Academy",
+      "href": "https://detroit.primals.eco/network/entities/macdowell",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-mackinac-center-for-public-policy",
+      "label": "Mackinac Center for Public Policy",
+      "href": "https://detroit.primals.eco/network/entities/mackinac-center-for-public-policy",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-magic-the-gathering",
+      "label": "Magic: The Gathering",
+      "href": "https://detroit.primals.eco/network/entities/magic-the-gathering",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-mapsa",
+      "label": "MAPSA",
+      "href": "https://detroit.primals.eco/network/entities/mapsa",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-marygrove-conservancy",
+      "label": "Marygrove Conservancy / P-20 Campus",
+      "href": "https://detroit.primals.eco/network/entities/marygrove-conservancy",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-michigan-council-of-charter-school-authorizers",
+      "label": "Michigan Council of Charter School Authorizers",
+      "href": "https://detroit.primals.eco/network/entities/michigan-council-of-charter-school-authorizers",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-michigan-department-of-education",
+      "label": "Michigan Department of Education",
+      "href": "https://detroit.primals.eco/network/entities/michigan-department-of-education",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-michigan-state-board-of-education",
+      "label": "Michigan State Board of Education",
+      "href": "https://detroit.primals.eco/network/entities/michigan-state-board-of-education",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-michigan-state-university",
+      "label": "Michigan State University",
+      "href": "https://detroit.primals.eco/network/entities/michigan-state-university",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-michigan-supreme-court",
+      "label": "Michigan Supreme Court",
+      "href": "https://detroit.primals.eco/network/entities/michigan-supreme-court",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-michigan",
+      "label": "Michigan",
+      "href": "https://detroit.primals.eco/network/entities/michigan",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-milky-way-galaxy",
+      "label": "Milky Way Galaxy",
+      "href": "https://detroit.primals.eco/network/entities/milky-way-galaxy",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-minecraft",
+      "label": "Minecraft",
+      "href": "https://detroit.primals.eco/network/entities/minecraft",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-monopoly",
+      "label": "Monopoly",
+      "href": "https://detroit.primals.eco/network/entities/monopoly",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-ncsi",
+      "label": "National Charter Schools Institute",
+      "href": "https://detroit.primals.eco/network/entities/ncsi",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-network-for-public-education-fund",
+      "label": "Network for Public Education Fund",
+      "href": "https://detroit.primals.eco/network/entities/network-for-public-education-fund",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-pa-362-michigan-charter-school-law-1993",
+      "label": "PA 362 \u2014 Michigan Charter School Law (1993)",
+      "href": "https://detroit.primals.eco/network/entities/pa-362-michigan-charter-school-law-1993",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-periodic-table-of-elements",
+      "label": "Periodic Table of Elements",
+      "href": "https://detroit.primals.eco/network/entities/periodic-table-of-elements",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-plante-moran",
+      "label": "Plante Moran",
+      "href": "https://detroit.primals.eco/network/entities/plante-moran",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-pokemon",
+      "label": "Pokemon",
+      "href": "https://detroit.primals.eco/network/entities/pokemon",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-political-action-committees",
+      "label": "PACs \u2014 Dark Money and Felon Treasurers",
+      "href": "https://detroit.primals.eco/network/entities/political-action-committees",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-public-education-the-commons",
+      "label": "Public Education (The Commons)",
+      "href": "https://detroit.primals.eco/network/entities/public-education-the-commons",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-public-education",
+      "label": "Public Education (The Commons)",
+      "href": "https://detroit.primals.eco/network/entities/public-education",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-purpose-charter-academy",
+      "label": "Purpose Charter Academy \u2014 K-8 Charter School",
+      "href": "https://detroit.primals.eco/network/entities/purpose-charter-academy",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-purpose-foundation",
+      "label": "Purpose Foundation \u2014 Two Felons, Four Positions",
+      "href": "https://detroit.primals.eco/network/entities/purpose-foundation",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-purpose-group-llc",
+      "label": "The Purpose Group, LLC \u2014 The Extraction Engine",
+      "href": "https://detroit.primals.eco/network/entities/purpose-group-llc",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-purpose-group",
+      "label": "The Purpose Group, LLC",
+      "href": "https://detroit.primals.eco/network/entities/purpose-group",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-quantum-mechanics",
+      "label": "Quantum Mechanics",
+      "href": "https://detroit.primals.eco/network/entities/quantum-mechanics",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-rosalind-franklin",
+      "label": "Rosalind Franklin",
+      "href": "https://detroit.primals.eco/network/entities/rosalind-franklin",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-rubik-s-cube",
+      "label": "Rubik's Cube",
+      "href": "https://detroit.primals.eco/network/entities/rubik-s-cube",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-save-detroit-jobs",
+      "label": "Save Detroit Jobs",
+      "href": "https://detroit.primals.eco/network/entities/save-detroit-jobs",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-school-choice-is-the-black-choice-tour",
+      "label": "School Choice Is The Black Choice Tour",
+      "href": "https://detroit.primals.eco/network/entities/school-choice-is-the-black-choice-tour",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-serenity-guardianship",
+      "label": "Serenity Guardianship Services \u2014 UPL Red Flag",
+      "href": "https://detroit.primals.eco/network/entities/serenity-guardianship",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-srinivasa-ramanujan",
+      "label": "Srinivasa Ramanujan",
+      "href": "https://detroit.primals.eco/network/entities/srinivasa-ramanujan",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-state-bar-of-michigan",
+      "label": "State Bar of Michigan",
+      "href": "https://detroit.primals.eco/network/entities/state-bar-of-michigan",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-state-bar-upl-department",
+      "label": "State Bar UPL Department",
+      "href": "https://detroit.primals.eco/network/entities/state-bar-upl-department",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-state-bar-upl",
+      "label": "State Bar of Michigan \u2014 UPL Department",
+      "href": "https://detroit.primals.eco/network/entities/state-bar-upl",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-sun-community-development",
+      "label": "Sun Community Development Corp",
+      "href": "https://detroit.primals.eco/network/entities/sun-community-development",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-super-mario-bros",
+      "label": "Super Mario Bros.",
+      "href": "https://detroit.primals.eco/network/entities/super-mario-bros",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tetris",
+      "label": "Tetris",
+      "href": "https://detroit.primals.eco/network/entities/tetris",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-the-74-the-seventy-four",
+      "label": "The 74 (The Seventy Four)",
+      "href": "https://detroit.primals.eco/network/entities/the-74-the-seventy-four",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-the-74",
+      "label": "The 74 (The Seventy Four)",
+      "href": "https://detroit.primals.eco/network/entities/the-74",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-the-internet",
+      "label": "The Internet",
+      "href": "https://detroit.primals.eco/network/entities/the-internet",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-the-playground",
+      "label": "The Playground",
+      "href": "https://detroit.primals.eco/network/entities/the-playground",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tim-berners-lee",
+      "label": "Tim Berners-Lee",
+      "href": "https://detroit.primals.eco/network/entities/tim-berners-lee",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-us-dept-of-education",
+      "label": "US Dept of Education",
+      "href": "https://detroit.primals.eco/network/entities/us-dept-of-education",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-usa-v-flenory-et-al-2-05-cr-80955",
+      "label": "USA v. Flenory et al (2:05-cr-80955)",
+      "href": "https://detroit.primals.eco/network/entities/usa-v-flenory-et-al-2-05-cr-80955",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-vaccination",
+      "label": "Vaccination",
+      "href": "https://detroit.primals.eco/network/entities/vaccination",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-walton-family-foundation",
+      "label": "Walton Family Foundation",
+      "href": "https://detroit.primals.eco/network/entities/walton-family-foundation",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-warhammer-40-000",
+      "label": "Warhammer 40,000",
+      "href": "https://detroit.primals.eco/network/entities/warhammer-40-000",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-wayne-county",
+      "label": "Wayne County",
+      "href": "https://detroit.primals.eco/network/entities/wayne-county",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-wayne-resa-financial-oversight",
+      "label": "Wayne RESA Financial Oversight",
+      "href": "https://detroit.primals.eco/network/entities/wayne-resa-financial-oversight",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-wayne-resa",
+      "label": "Wayne RESA",
+      "href": "https://detroit.primals.eco/network/entities/wayne-resa",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-wayne-state-university-law-school",
+      "label": "Wayne State University Law School",
+      "href": "https://detroit.primals.eco/network/entities/wayne-state-university-law-school",
+      "band": "LAND",
+      "kind": "entity",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-ag-office",
+      "label": "ag office",
+      "href": "https://detroit.primals.eco/network/institutional/ag-office",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-alan-young-associates",
+      "label": "Alan C. Young & Associates \u2014 Auditor",
+      "href": "https://detroit.primals.eco/network/institutional/alan-young-associates",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-breen-leah",
+      "label": "Leah Breen \u2014 MDE Official",
+      "href": "https://detroit.primals.eco/network/institutional/breen-leah",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-court-36th",
+      "label": "court 36th",
+      "href": "https://detroit.primals.eco/network/institutional/court-36th",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-court-3rd",
+      "label": "court 3rd",
+      "href": "https://detroit.primals.eco/network/institutional/court-3rd",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-daniels-alexandria",
+      "label": "Alexandria Daniels \u2014 MacDowell Staff",
+      "href": "https://detroit.primals.eco/network/institutional/daniels-alexandria",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-msu-college-of-law",
+      "label": "MSU College of Law",
+      "href": "https://detroit.primals.eco/network/institutional/msu-college-of-law",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "science-reference",
+      "hiit": true
+    },
+    {
+      "id": "hiit-perkins-d",
+      "label": "perkins d",
+      "href": "https://detroit.primals.eco/network/institutional/perkins-d",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-perkins-sean",
+      "label": "perkins sean",
+      "href": "https://detroit.primals.eco/network/institutional/perkins-sean",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-schmiedeknecht-katie",
+      "label": "Katie Schmiedeknecht \u2014 MDE Analyst",
+      "href": "https://detroit.primals.eco/network/institutional/schmiedeknecht-katie",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-scott-reginald",
+      "label": "Reginald B. Scott II \u2014 MDE Official",
+      "href": "https://detroit.primals.eco/network/institutional/scott-reginald",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tcr-22-12-enablers",
+      "label": "TCR 22-12 \u2014 The People Who Vouched",
+      "href": "https://detroit.primals.eco/network/institutional/tcr-22-12-enablers",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-vitti-nicolai",
+      "label": "Nicolai Vitti \u2014 DPSCD Superintendent Who Authorized PCA",
+      "href": "https://detroit.primals.eco/network/institutional/vitti-nicolai",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-wells-stallworth-nicole",
+      "label": "Nicole Wells-Stallworth \u2014 MacDowell Board President",
+      "href": "https://detroit.primals.eco/network/institutional/wells-stallworth-nicole",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-leno-michele",
+      "label": "Dr. Michele Leno \u2014 Court-Ordered Evaluator",
+      "href": "https://detroit.primals.eco/network/professional-enablers/leno-michele",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-meihn-gregory",
+      "label": "Gregory M. Meihn \u2014 Hall of Fame Attorney, Weekly Meetings, Missed Everyt\u2026",
+      "href": "https://detroit.primals.eco/network/professional-enablers/meihn-gregory",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-shulman-terrence",
+      "label": "Terrence D. Shulman \u2014 State Bar Referral Therapist",
+      "href": "https://detroit.primals.eco/network/professional-enablers/shulman-terrence",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-todd-perkins",
+      "label": "Todd Perkins \u2014 Banks' Attorney",
+      "href": "https://detroit.primals.eco/network/professional-enablers/todd-perkins",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-ellison",
+      "label": "Philip L. Ellison",
+      "href": "https://detroit.primals.eco/network/actors/ellison",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "saginaw",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-schipper",
+      "label": "Judge Michael Schipper",
+      "href": "https://detroit.primals.eco/network/judges/schipper",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "barry",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-nakfoor",
+      "label": "Julie Nakfoor Pratt",
+      "href": "https://detroit.primals.eco/network/actors/nakfoor",
+      "band": "LAND",
+      "kind": "political",
+      "investigation": "barry",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-galen",
+      "label": "Judge Kathleen Galen",
+      "href": "https://detroit.primals.eco/network/judges/galen",
+      "band": "LAND",
+      "kind": "judge",
+      "investigation": "eastpointe",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-clutch",
+      "label": "CLUTCH",
+      "href": "https://detroit.primals.eco/network/institutions/clutch",
+      "band": "LAND",
+      "kind": "institutional",
+      "investigation": "shared",
+      "namespace": "shared",
+      "hiit": true
+    },
+    {
+      "id": "hiit-state",
+      "label": "state",
+      "href": "https://detroit.primals.eco/network/actors/state",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-mac",
+      "label": "mac",
+      "href": "https://detroit.primals.eco/network/actors/mac",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-bsc",
+      "label": "bsc",
+      "href": "https://detroit.primals.eco/network/actors/bsc",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-todd",
+      "label": "todd",
+      "href": "https://detroit.primals.eco/network/actors/todd",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-nws",
+      "label": "nws",
+      "href": "https://detroit.primals.eco/network/actors/nws",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-shulman",
+      "label": "shulman",
+      "href": "https://detroit.primals.eco/network/actors/shulman",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-leno",
+      "label": "leno",
+      "href": "https://detroit.primals.eco/network/actors/leno",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-keith-s",
+      "label": "keith-s",
+      "href": "https://detroit.primals.eco/network/actors/keith-s",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-bcf",
+      "label": "bcf",
+      "href": "https://detroit.primals.eco/network/actors/bcf",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-gay",
+      "label": "gay",
+      "href": "https://detroit.primals.eco/network/actors/gay",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-bcf-org",
+      "label": "bcf-org",
+      "href": "https://detroit.primals.eco/network/actors/bcf-org",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-tommy",
+      "label": "tommy",
+      "href": "https://detroit.primals.eco/network/actors/tommy",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-banks-bcf",
+      "label": "banks-bcf",
+      "href": "https://detroit.primals.eco/network/actors/banks-bcf",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-smith",
+      "label": "smith",
+      "href": "https://detroit.primals.eco/network/actors/smith",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "hiit-dpscd",
+      "label": "dpscd",
+      "href": "https://detroit.primals.eco/network/actors/dpscd",
+      "band": "LAND",
+      "kind": "actor",
+      "investigation": "detroit",
+      "namespace": "investigation",
+      "hiit": true
+    },
+    {
+      "id": "mesh-detroit",
+      "label": "detroit \u00b7 wide body",
+      "href": "https://detroit.primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-detroit-network",
+      "label": "detroit network",
+      "href": "https://detroit.primals.eco/network/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-detroit-graph",
+      "label": "detroit graph.json",
+      "href": "https://detroit.primals.eco/graph.json",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-tuebor",
+      "label": "tuebor \u00b7 tail",
+      "href": "https://tuebor.primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 404
+    },
+    {
+      "id": "mesh-barry",
+      "label": "barry \u00b7 tuebor alias",
+      "href": "https://barry.primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 404
+    },
+    {
+      "id": "mesh-clutch",
+      "label": "clutch \u00b7 graph eater",
+      "href": "https://clutch.primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 404
+    },
+    {
+      "id": "mesh-hud-detroit",
+      "label": "HUD detroit",
+      "href": "https://hud.primals.eco/detroit",
+      "band": "HEAD",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-hud-tuebor",
+      "label": "HUD tuebor",
+      "href": "https://hud.primals.eco/tuebor",
+      "band": "HEAD",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-left-foot",
+      "label": "left foot \u00b7 corpus GIS",
+      "href": "https://hud.primals.eco/left-foot/",
+      "band": "HEAD",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-right-foot",
+      "label": "right foot \u00b7 globe GIS",
+      "href": "https://footprint.primals.eco/footprint/?view=globe",
+      "band": "OTHER",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-hud",
+      "label": "HUD",
+      "href": "https://hud.primals.eco/",
+      "band": "HEAD",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-nestgate",
+      "label": "nestgate",
+      "href": "https://nestgate.io/",
+      "band": "BODY",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-sporeprint",
+      "label": "sporePrint",
+      "href": "https://sporeprint.primals.eco/",
+      "band": "CROWN",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-publicrecord",
+      "label": "defendDetroit/publicRecord",
+      "href": "https://github.com/defendDetroit/publicRecord",
+      "band": "CROWN",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-primals",
+      "label": "primals land",
+      "href": "https://primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-water",
+      "label": "water",
+      "href": "https://water.primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-kevin",
+      "label": "kevin",
+      "href": "https://kevin.primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    },
+    {
+      "id": "mesh-gaia",
+      "label": "gaia forehead",
+      "href": "https://gaia.primals.eco/",
+      "band": "LAND",
+      "kind": "mesh",
+      "hiit": true,
+      "status": 200
+    }
+  ],
+  "edges": [
+    {
+      "from": "https://detroit.primals.eco/network/actors/state",
+      "to": "https://detroit.primals.eco/network/actors/ms-perkins-pca",
+      "from_id": "state",
+      "to_id": "ms-perkins-pca",
+      "flow": "money",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/state",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "state",
+      "to_id": "mac",
+      "flow": "money",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/ms-perkins-pca",
+      "to": "https://detroit.primals.eco/network/entities/banks-strategy-llc",
+      "from_id": "ms-perkins-pca",
+      "to_id": "banks-strategy-llc",
+      "flow": "money",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/mac",
+      "to": "https://detroit.primals.eco/network/entities/banks-strategy-llc",
+      "from_id": "mac",
+      "to_id": "banks-strategy-llc",
+      "flow": "money",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/entities/banks-strategy-llc",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "banks-strategy-llc",
+      "to_id": "banks",
+      "flow": "money",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/banks",
+      "to": "https://detroit.primals.eco/network/actors/ms-perkins-pca",
+      "from_id": "banks",
+      "to_id": "ms-perkins-pca",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/banks",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "banks",
+      "to_id": "mac",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/banks",
+      "to": "https://detroit.primals.eco/network/entities/anchor-rock-foundation",
+      "from_id": "banks",
+      "to_id": "anchor-rock-foundation",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/holland",
+      "to": "https://detroit.primals.eco/network/entities/anchor-rock-foundation",
+      "from_id": "holland",
+      "to_id": "anchor-rock-foundation",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/holland",
+      "to": "https://detroit.primals.eco/network/actors/bsc",
+      "from_id": "holland",
+      "to_id": "bsc",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/bsc",
+      "to": "https://detroit.primals.eco/network/actors/yancey",
+      "from_id": "bsc",
+      "to_id": "yancey",
+      "flow": "money",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/miller",
+      "to": "https://detroit.primals.eco/network/actors/ms-perkins-pca",
+      "from_id": "miller",
+      "to_id": "ms-perkins-pca",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/yancey",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "yancey",
+      "to_id": "mac",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/miller",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "miller",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/judges/adam-sabree",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "adam-sabree",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/todd",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "todd",
+      "to_id": "banks",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/todd",
+      "to": "https://detroit.primals.eco/network/judges/david-perkins",
+      "from_id": "todd",
+      "to_id": "david-perkins",
+      "flow": "position",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/gregory-meihn",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "gregory-meihn",
+      "to_id": "banks",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/gregory-meihn",
+      "to": "https://detroit.primals.eco/network/actors/nws",
+      "from_id": "gregory-meihn",
+      "to_id": "nws",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/gregory-meihn",
+      "to": "https://detroit.primals.eco/network/entities/banks-strategy-llc",
+      "from_id": "gregory-meihn",
+      "to_id": "banks-strategy-llc",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/vitti",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "vitti",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/vitti",
+      "to": "https://detroit.primals.eco/network/actors/ms-perkins-pca",
+      "from_id": "vitti",
+      "to_id": "ms-perkins-pca",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/vitti",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "vitti",
+      "to_id": "mac",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/shulman",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "shulman",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/leno",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "leno",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/judges/adam-sabree",
+      "to": "https://detroit.primals.eco/network/judges/adam-sabree",
+      "from_id": "adam-sabree",
+      "to_id": "adam-sabree",
+      "flow": "position",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/judges/adam-sabree",
+      "to": "https://detroit.primals.eco/network/judges/adam-sabree",
+      "from_id": "adam-sabree",
+      "to_id": "adam-sabree",
+      "flow": "position",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/judges/adam-sabree",
+      "to": "https://detroit.primals.eco/network/actors/miller",
+      "from_id": "adam-sabree",
+      "to_id": "miller",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/nws",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "nws",
+      "to_id": "mac",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/nws",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "nws",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/keith-s",
+      "to": "https://detroit.primals.eco/network/actors/bcf",
+      "from_id": "keith-s",
+      "to_id": "bcf",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/banks",
+      "to": "https://detroit.primals.eco/network/actors/bcf",
+      "from_id": "banks",
+      "to_id": "bcf",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/political/stallworth-west-misha",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "stallworth-west-misha",
+      "to_id": "mac",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/nws",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "nws",
+      "to_id": "banks",
+      "flow": "money",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/gay",
+      "to": "https://detroit.primals.eco/network/actors/ms-perkins-pca",
+      "from_id": "gay",
+      "to_id": "ms-perkins-pca",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/gay",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "gay",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/political/stallworth-alma",
+      "to": "https://detroit.primals.eco/network/actors/bcf-org",
+      "from_id": "stallworth-alma",
+      "to_id": "bcf-org",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/political/stallworth-alma",
+      "to": "https://detroit.primals.eco/network/political/stallworth-keith",
+      "from_id": "stallworth-alma",
+      "to_id": "stallworth-keith",
+      "flow": "position",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/political/stallworth-alma",
+      "to": "https://detroit.primals.eco/network/actors/tommy",
+      "from_id": "stallworth-alma",
+      "to_id": "tommy",
+      "flow": "position",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/political/stallworth-keith",
+      "to": "https://detroit.primals.eco/network/actors/bcf-org",
+      "from_id": "stallworth-keith",
+      "to_id": "bcf-org",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/tommy",
+      "to": "https://detroit.primals.eco/network/actors/bcf-org",
+      "from_id": "tommy",
+      "to_id": "bcf-org",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/tommy",
+      "to": "https://detroit.primals.eco/network/institutional/wells-stallworth-nicole",
+      "from_id": "tommy",
+      "to_id": "wells-stallworth-nicole",
+      "flow": "position",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/tommy",
+      "to": "https://detroit.primals.eco/network/political/stallworth-west-misha",
+      "from_id": "tommy",
+      "to_id": "stallworth-west-misha",
+      "flow": "position",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/banks-bcf",
+      "to": "https://detroit.primals.eco/network/actors/bcf-org",
+      "from_id": "banks-bcf",
+      "to_id": "bcf-org",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/smith",
+      "to": "https://detroit.primals.eco/network/actors/bcf-org",
+      "from_id": "smith",
+      "to_id": "bcf-org",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/entities/katherine-johnson",
+      "to": "https://detroit.primals.eco/network/actors/bcf-org",
+      "from_id": "katherine-johnson",
+      "to_id": "bcf-org",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/institutional/wells-stallworth-nicole",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "wells-stallworth-nicole",
+      "to_id": "mac",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/political/stallworth-west-misha",
+      "to": "https://detroit.primals.eco/network/actors/dpscd",
+      "from_id": "stallworth-west-misha",
+      "to_id": "dpscd",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/dpscd",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "dpscd",
+      "to_id": "mac",
+      "flow": "power",
+      "zone": "SPRINT",
+      "score": 0.9,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/actors/banks-bcf",
+      "to": "https://detroit.primals.eco/network/actors/mac",
+      "from_id": "banks-bcf",
+      "to_id": "mac",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/institutions/clutch",
+      "to": "https://detroit.primals.eco/network/actors/banks",
+      "from_id": "clutch",
+      "to_id": "banks",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/institutions/clutch",
+      "to": "https://detroit.primals.eco/network/actors/ellison",
+      "from_id": "clutch",
+      "to_id": "ellison",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/institutions/clutch",
+      "to": "https://detroit.primals.eco/network/judges/schipper",
+      "from_id": "clutch",
+      "to_id": "schipper",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://detroit.primals.eco/network/institutions/clutch",
+      "to": "https://detroit.primals.eco/network/judges/galen",
+      "from_id": "clutch",
+      "to_id": "galen",
+      "flow": "influence",
+      "zone": "TEMPO",
+      "score": 0.55,
+      "kind": "hiit"
+    },
+    {
+      "from": "https://github.com/defendDetroit/publicRecord",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 521
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 513
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 513
+    },
+    {
+      "from": "https://sporeprint.primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 513
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://detroit.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 218
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 123
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://nestgate.io/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 85
+    },
+    {
+      "from": "https://hud.primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 82
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://github.com/defendDetroit/publicRecord",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 58
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 55
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 43
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://detroit.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 42
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://gaia.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 42
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://kevin.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 42
+    },
+    {
+      "from": "https://detroit.primals.eco/",
+      "to": "https://water.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 42
+    },
+    {
+      "from": "https://github.com/defendDetroit/publicRecord",
+      "to": "https://primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 17
+    },
+    {
+      "from": "https://primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 14
+    },
+    {
+      "from": "https://github.com/defendDetroit/publicRecord",
+      "to": "https://github.com/defendDetroit/publicRecord",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 9
+    },
+    {
+      "from": "https://hud.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 8
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://detroit.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 5
+    },
+    {
+      "from": "https://github.com/defendDetroit/publicRecord",
+      "to": "https://hud.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 4
+    },
+    {
+      "from": "https://hud.primals.eco/",
+      "to": "https://nestgate.io/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 4
+    },
+    {
+      "from": "https://nestgate.io/",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 4
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 3
+    },
+    {
+      "from": "https://nestgate.io/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 3
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://nestgate.io/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://nestgate.io/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://github.com/defendDetroit/publicRecord",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://gaia.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://hud.primals.eco/",
+      "to": "https://kevin.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://hud.primals.eco/",
+      "to": "https://primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://hud.primals.eco/",
+      "to": "https://water.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://gaia.primals.eco/",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://hud.primals.eco/",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://kevin.primals.eco/",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://primals.eco/",
+      "to": "https://sporeprint.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://sporeprint.primals.eco/",
+      "to": "https://water.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 2
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://gaia.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://github.com/defendDetroit/publicRecord",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://kevin.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://water.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://gaia.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://github.com/defendDetroit/publicRecord",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://hud.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://kevin.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://defenddetroit.github.io/publicRecord/graph.json",
+      "to": "https://water.primals.eco/",
+      "flow": "mesh",
+      "zone": "TEMPO",
+      "score": 0.6,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://gaia.primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://kevin.primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://tuebor.primals.eco/",
+      "to": "https://tuebor.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    },
+    {
+      "from": "https://tuebor.primals.eco/",
+      "to": "https://water.primals.eco/",
+      "flow": "mesh",
+      "zone": "SPRINT",
+      "score": 0.82,
+      "kind": "mesh",
+      "walked": 1
+    }
+  ],
+  "mesh_pairs": [
+    {
+      "a": "github.com",
+      "b": "sporeprint.primals.eco",
+      "walked": 521
+    },
+    {
+      "a": "clutch.primals.eco",
+      "b": "sporeprint.primals.eco",
+      "walked": 513
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "sporeprint.primals.eco",
+      "walked": 513
+    },
+    {
+      "a": "sporeprint.primals.eco",
+      "b": "tuebor.primals.eco",
+      "walked": 513
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "detroit.primals.eco",
+      "walked": 218
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "hud.primals.eco",
+      "walked": 123
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "nestgate.io",
+      "walked": 85
+    },
+    {
+      "a": "hud.primals.eco",
+      "b": "tuebor.primals.eco",
+      "walked": 82
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "github.com",
+      "walked": 58
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "primals.eco",
+      "walked": 55
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "tuebor.primals.eco",
+      "walked": 43
+    },
+    {
+      "a": "clutch.primals.eco",
+      "b": "detroit.primals.eco",
+      "walked": 42
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "gaia.primals.eco",
+      "walked": 42
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "kevin.primals.eco",
+      "walked": 42
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "protokarya.github.io",
+      "walked": 42
+    },
+    {
+      "a": "detroit.primals.eco",
+      "b": "water.primals.eco",
+      "walked": 42
+    },
+    {
+      "a": "github.com",
+      "b": "primals.eco",
+      "walked": 17
+    },
+    {
+      "a": "amicuscontra.github.io",
+      "b": "github.com",
+      "walked": 15
+    },
+    {
+      "a": "primals.eco",
+      "b": "tuebor.primals.eco",
+      "walked": 14
+    },
+    {
+      "a": "github.com",
+      "b": "github.com",
+      "walked": 9
+    },
+    {
+      "a": "hud.primals.eco",
+      "b": "hud.primals.eco",
+      "walked": 8
+    },
+    {
+      "a": "defenddetroit.github.io",
+      "b": "detroit.primals.eco",
+      "walked": 5
+    },
+    {
+      "a": "github.com",
+      "b": "hud.primals.eco",
+      "walked": 4
+    },
+    {
+      "a": "hud.primals.eco",
+      "b": "nestgate.io",
+      "walked": 4
+    }
+  ]
+}

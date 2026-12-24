@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-foot="left">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Left foot · Globe of Gaia</title>
+  <link rel="canonical" href="https://hud.primals.eco/right-foot/">
+  <link rel="stylesheet" href="https://footprint.primals.eco/footprint/vendor/leaflet/leaflet.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: #070b10; color: #e4e4e7; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+    body { display: grid; grid-template-rows: auto 1fr; }
+    header { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.55rem 0.8rem; background: #101828; border-bottom: 1px solid #1e293b; }
+    header a { color: #f6bb46; text-decoration: none; margin-right: 0.7rem; }
+    h1 { font-size: 1rem; margin: 0; letter-spacing: 0.04em; }
+    main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 0; }
+    html[data-aspect-seat="L"] main,
+    html[data-hud-aspect="portrait"] main { grid-template-columns: minmax(0, 1fr); }
+    html[data-aspect-seat="L"] #rf-earth-map,
+    html[data-hud-aspect="portrait"] #rf-earth-map { min-height: 42vh; }
+    #vl-left-foot { min-height: 0; overflow: auto; padding: 12px 14px 18px; background: #071018; }
+    #vl-left-foot .sfp-head { display: flex; justify-content: space-between; gap: 12px; align-items: end; margin: 0 0 10px; }
+    #vl-left-foot .sfp-head small { display: block; color: #c4a574; letter-spacing: .08em; font: 11px/1.2 ui-monospace, monospace; }
+    #vl-left-foot .sfp-head b { display: block; color: #f8fafc; font: 28px/1.1 Georgia, serif; }
+    #vl-left-foot .sfp-mode { display: flex; flex-wrap: wrap; gap: 8px; }
+    #vl-left-foot .sfp-mode button, #vl-left-foot .sfp-filters button { border: 1px solid #345; background: #0b1218; color: #d7e4ea; border-radius: 999px; padding: 4px 10px; font: 12px/1.2 ui-monospace, monospace; cursor: pointer; }
+    #vl-left-foot .sfp-mode button.on, #vl-left-foot .sfp-filters button.on { border-color: #1f6f68; background: #1f6f68; color: #f8fafc; }
+    #vl-left-foot .sfp-shell { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: stretch; }
+    #vl-left-foot .sfp-index { border: 1px solid #203547; background: #071018; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 280px; }
+    #vl-left-foot #sfp-find { width: 100%; box-sizing: border-box; border: 1px solid #345; background: #0b1218; color: #d7e4ea; border-radius: 8px; padding: 6px 8px; }
+    #vl-left-foot .sfp-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    #vl-left-foot #sfp-index-list { overflow: auto; max-height: 420px; display: flex; flex-direction: column; }
+    #vl-left-foot .sfp-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; text-align: left; border: 0; border-bottom: 1px solid #203547; background: transparent; color: #d7e4ea; padding: 8px 2px; cursor: pointer; }
+    #vl-left-foot .sfp-row span { grid-column: 1; color: #94a3b8; font: 11px/1.2 ui-monospace, monospace; }
+    #vl-left-foot .sfp-row i { grid-row: 1 / span 2; align-self: center; color: #f5c16c; font-style: normal; }
+    #vl-left-foot svg { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #071820; }
+    #vl-left-foot .sfp-node { cursor: pointer; }
+    #vl-left-foot .sfp-hit { pointer-events: all; }
+    #vl-left-foot .sfp-law, #vl-left-foot .sfp-hint, #vl-left-foot #sfp-status { color: #94a3b8; font: 12px/1.4 ui-monospace, monospace; }
+    #vl-left-foot .sfp-law a { color: #f5c16c; }
+    @media (max-width: 860px) { #vl-left-foot .sfp-shell { grid-template-columns: 1fr; } }
+    #rf-earth { min-height: 0; display: grid; grid-template-rows: auto 1fr auto; border-left: 1px solid #1e293b; background: #050a14; }
+    #rf-earth header { background: #0b1220; }
+    #rf-earth h2 { margin: 0; font-size: 0.95rem; color: #7dd3fc; letter-spacing: 0.04em; }
+    #rf-earth-map { min-height: 0; }
+    #rf-earth-status { margin: 0; padding: 8px 12px; color: #94a3b8; font: 12px/1.4 ui-monospace, monospace; }
+    .rf-law { margin: 0; padding: 8px 12px 12px; color: #94a3b8; font: 12px/1.45 ui-monospace, monospace; }
+    .rf-law a { color: #f6bb46; }
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; grid-template-rows: auto 62vh; }
+      #rf-earth { border-left: 0; border-top: 1px solid #1e293b; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CONFOCAL GIS · LEFT FOOT AND RIGHT FOOT</h1>
+    <nav>
+      <a href="https://hud.primals.eco/">HUD</a>
+      <a href="https://hud.primals.eco/senses#eye">Left eye</a>
+      <a href="https://footprint.primals.eco/">Right foot · Earth</a>
+      <a href="https://hud.primals.eco/static/site/mobile-eye.html">Mobile eye</a>
+      <a href="https://github.com/ecoPrimals/wateringHole">wateringHole</a>
+    </nav>
+  </header>
+  <main>
+    <section id="vl-left-foot" aria-label="Left foot · Globe of Gaia"></section>
+    <section id="rf-earth" aria-label="Right foot · Earth">
+      <header>
+        <h2>RIGHT FOOT · EARTH</h2>
+        <nav>
+          <a href="https://footprint.primals.eco/">Open globe ↗</a>
+        </nav>
+      </header>
+      <div id="rf-earth-map"></div>
+      <p id="rf-earth-status">Opening Earth at the same seats…</p>
+      <p class="rf-law">The two feet share Earth. Hover a mark on either face and the other face draws the same links. Click a place to open its page. Click a seat to open the Earth globe at that lat/lon. The ocean is the null. Land carries the catalog.</p>
+    </section>
+  </main>
+  <script src="https://footprint.primals.eco/footprint/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/js/redox/emitted/aspect-stabilize.js?v=foot1"></script>
+  <script src="/static/js/redox/emitted/self-footprint.js?v=spread6"></script>
+  <script>
+    const WORLD = "https://footprint.primals.eco/footprint/";
+    const status = document.getElementById("rf-earth-status");
+    const map = L.map("rf-earth-map", { zoomControl: true, minZoom: 2, maxZoom: 16 }).setView([18.4, -38.2], 3);
+    L.tileLayer("https://footprint.primals.eco/footprint/provision/render/imagery/{z}/{x}/{y}", {
+      attribution: "Tiles © Esri · rendered by biomeGate", maxZoom: 19
+    }).addTo(map);
+    const marks = {};
+    const lines = L.layerGroup().addTo(map);
+    let catalog = null;
+    let quiet = false;
+
+    function earthHref(place) {
+      if (!place || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return WORLD;
+      const zoom = place.myth && place.kind === "country" ? 6 : 11;
+      return WORLD + "?lat=" + Number(place.lat).toFixed(4) + "&lon=" + Number(place.lon).toFixed(4) + "&zoom=" + zoom + "&anchor=" + encodeURIComponent(place.id || "seat");
+    }
+    function tell(kind, id) {
+      if (quiet) return;
+      window.dispatchEvent(new CustomEvent("gaia-foot-" + kind, { detail: { id: id || "", organ: "right" } }));
+    }
+    function byId(id) {
+      return ((catalog && catalog.places) || []).find((p) => p.id === id);
+    }
+    function drawHover(id) {
+      lines.clearLayers();
+      Object.keys(marks).forEach((key) => {
+        const row = marks[key];
+        row.marker.setStyle({ weight: key === id ? 3 : row.baseWeight, color: key === id ? "#fde68a" : row.baseColor });
+      });
+      const origin = byId(id);
+      if (!origin || !catalog) return;
+      const adj = catalog.adj || {};
+      const key = String(origin.href || "").replace(/\/$/, "").toLowerCase();
+      const neigh = (adj[key] || []).slice(0, 36);
+      const hrefMap = {};
+      (catalog.places || []).forEach((p) => { hrefMap[String(p.href || "").replace(/\/$/, "").toLowerCase()] = p; });
+      let n = 0;
+      neigh.forEach((row) => {
+        const other = hrefMap[row.href];
+        if (!other || !Number.isFinite(other.lat) || origin.band === "NULL") return;
+        L.polyline([[origin.lat, origin.lon], [other.lat, other.lon]], {
+          color: row.cross ? "#fde68a" : "#7dcdc0", weight: 1.4, opacity: 0.85, interactive: false
+        }).addTo(lines);
+        n += 1;
+      });
+      if (origin.myth) {
+        (catalog.places || []).filter((p) => p.seat === origin.id).slice(0, 36 - n).forEach((p) => {
+          L.polyline([[origin.lat, origin.lon], [p.lat, p.lon]], {
+            color: "#7dcdc0", weight: 1.1, opacity: 0.8, interactive: false
+          }).addTo(lines);
+          n += 1;
+        });
+      }
+      status.textContent = (origin.label || origin.id) + " · " + n + " links · Earth " + Number(origin.lat).toFixed(2) + ", " + Number(origin.lon).toFixed(2);
+      if (Number.isFinite(origin.lat) && Number.isFinite(origin.lon)) map.panTo([origin.lat, origin.lon], { animate: true });
+    }
+    function paint(cat) {
+      catalog = cat;
+      Object.keys(marks).forEach((id) => map.removeLayer(marks[id].marker));
+      Object.keys(marks).forEach((id) => delete marks[id]);
+      (cat.places || []).forEach((place) => {
+        if (!place || place.band === "NULL" || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return;
+        const seat = !!place.myth;
+        const country = seat && place.kind === "country";
+        const marker = L.circleMarker([place.lat, place.lon], {
+          radius: seat ? (country ? 4 : 6) : 3,
+          color: seat ? "#f8fafc" : "#f5c16c",
+          weight: seat ? 2 : 1,
+          fillColor: seat ? "#f8fafc" : "#f5c16c",
+          fillOpacity: 0.85
+        });
+        marker.bindTooltip((place.label || place.id) + (seat ? " · seat" : " · " + (place.band || "place")), { direction: "top" });
+        marker.on("mouseover", () => {
+          tell("hover", place.id);
+          drawHover(place.id);
+        });
+        marker.on("mouseout", () => {
+          tell("hover", "");
+          lines.clearLayers();
+        });
+        marker.on("click", () => {
+          tell("select", place.id);
+          if (place.myth) location.assign(earthHref(place));
+          else if (place.href) location.assign(place.href);
+        });
+        marker.addTo(map);
+        marks[place.id] = { marker, baseWeight: seat ? 2 : 1, baseColor: seat ? "#f8fafc" : "#f5c16c" };
+      });
+      L.circleMarker([18.4, -38.2], { radius: 8, color: "#f5c16c", weight: 2, fillColor: "#f5c16c", fillOpacity: 0.9 })
+        .bindTooltip("wateringHole · ocean null", { direction: "top" })
+        .on("click", () => location.assign("https://github.com/ecoPrimals/wateringHole"))
+        .addTo(map);
+      const seats = (cat.places || []).filter((p) => p.myth).length;
+      status.textContent = (cat.places || []).length + " places · " + seats + " seats · mirrored to the left foot";
+      const q = new URLSearchParams(location.search);
+      const lat = parseFloat(q.get("lat"));
+      const lon = parseFloat(q.get("lon"));
+      const id = q.get("id") || q.get("anchor") || "";
+      const hit = byId(id);
+      if (hit) {
+        map.setView([hit.lat, hit.lon], 6);
+        drawHover(hit.id);
+      } else if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        map.setView([lat, lon], 6);
+      }
+    }
+    function waitCatalog() {
+      const api = window.GaiaSelfFootPrint;
+      const cat = api && api.catalog ? api.catalog() : null;
+      if (cat && cat.places && cat.places.length > 200 && cat.places.some((p) => p.myth)) {
+        paint(cat);
+        return;
+      }
+      setTimeout(waitCatalog, 250);
+    }
+    window.addEventListener("gaia-foot-ready", waitCatalog);
+    window.addEventListener("gaia-foot-hover", (ev) => {
+      if (!ev.detail || ev.detail.organ === "right") return;
+      quiet = true;
+      drawHover(ev.detail.id);
+      quiet = false;
+    });
+    window.addEventListener("gaia-foot-select", (ev) => {
+      if (!ev.detail || ev.detail.organ === "right") return;
+      const hit = byId(ev.detail.id);
+      if (hit) map.setView([hit.lat, hit.lon], Math.max(map.getZoom(), 5));
+    });
+    waitCatalog();
+    setTimeout(() => map.invalidateSize(), 400);
+    window.addEventListener("resize", () => map.invalidateSize());
+    window.addEventListener("footprint:aspect-changed", () => map.invalidateSize());
+  </script>
+</body>
+</html>

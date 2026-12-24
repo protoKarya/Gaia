@@ -1,5 +1,5 @@
 /**
- * surface-walk — Gaia WIDE BODY + TAIL · detroit/tuebor/publicRecord readable surface (RNA).
+ * surface-walk — detroit readable surface · tuebor peptidoglycan shield · clutch graph explorer (RNA).
  * Protein: emitted/surface-walk.js
  * LAW: raw IP = data leak · doors are named faces · walk facts, not slogans.
  */
@@ -7,7 +7,7 @@ import { register } from "../amalgam-bus";
 import { STACK_LAW } from "../types/common";
 
 const LAW =
-  "WIDE BODY = detroit + publicRecord · TAIL = tuebor + paths + clutch · readable surface walk · nestgate BODY · HUD SKIN";
+  "WIDE BODY = detroit + publicRecord · SHIELD = tuebor peptidoglycan around defend organs · CLUTCH = graph explorer on detroit · nestgate BODY · HUD SKIN";
 
 type Step = {
   n?: number;
@@ -33,10 +33,10 @@ const FALLBACK_WALK: Step[] = [
   { n: 3, organ: "wide-body", lab: "Network", href: "https://detroit.primals.eco/network/", note: "graph" },
   { n: 4, organ: "wide-body", lab: "Evidence", href: "https://detroit.primals.eco/evidence/", note: "docs" },
   { n: 5, organ: "wide-body", lab: "Clone", href: "https://github.com/defendDetroit/publicRecord", note: "verify" },
-  { n: 6, organ: "tail", lab: "Tuebor", href: "https://tuebor.primals.eco/", note: "I will defend" },
+  { n: 6, organ: "shield", lab: "Tuebor", href: "https://tuebor.primals.eco/", note: "peptidoglycan shield" },
   { n: 7, organ: "tail", lab: "Parents", href: "https://detroit.primals.eco/path/parents/", note: "path" },
   { n: 8, organ: "tail", lab: "Voters", href: "https://detroit.primals.eco/path/voters/", note: "path" },
-  { n: 9, organ: "tail", lab: "Clutch", href: "https://clutch.primals.eco/", note: "game" },
+  { n: 9, organ: "wide-body", lab: "Clutch", href: "https://detroit.primals.eco/#investigation-graph", note: "graph explorer" },
   { n: 10, organ: "spine", lab: "nestgate.io", href: "https://nestgate.io/", note: "BODY" },
 ];
 
@@ -59,6 +59,7 @@ function ensureCss(): void {
     "#sn-surface-walk .sw-step:hover{border-color:#f87171;box-shadow:0 0 0 1px #f8717133}",
     "#sn-surface-walk .sw-step[data-organ='wide-body']{border-color:#2dd4bf33}",
     "#sn-surface-walk .sw-step[data-organ='tail']{border-color:#fbbf2433}",
+    "#sn-surface-walk .sw-step[data-organ='shield']{border-color:#c4a57466}",
     "#sn-surface-walk .sw-step[data-organ='spine']{border-color:#38bdf833}",
     "#sn-surface-walk .sw-step .n{color:#64748b;font-size:9px}",
     "#sn-surface-walk .sw-step .lab{color:#86efac;font-weight:600}",
@@ -96,10 +97,10 @@ function paint(d: Bill): void {
   const ch = d.chiasm || {};
   el.innerHTML = `
     <div class="sw-head">
-      <b>SURFACE WALK · WIDE BODY + TAIL</b>
+      <b>SURFACE WALK · BODY + SHIELD + GRAPH</b>
       <span class="sw-pill body">BODY · detroit / publicRecord</span>
-      <span class="sw-pill tail">TAIL · tuebor / paths</span>
-      <span class="sw-pill">readable · verify</span>
+      <span class="sw-pill tail">SHIELD · tuebor peptidoglycan</span>
+      <span class="sw-pill">CLUTCH · detroit graph explorer</span>
     </div>
     <p class="sw-law">${bt.law || LAW} · ${STACK_LAW}</p>
     <p class="sw-law">${ch.visitor || ch.artisan || "Walk facts. Clone the record. Structure is the proof."}</p>
@@ -117,7 +118,8 @@ function paint(d: Bill): void {
     </div>
     <div class="sw-actions">
       <a href="https://detroit.primals.eco/" rel="noopener">detroit door</a>
-      <a href="https://tuebor.primals.eco/" rel="noopener">tuebor defend</a>
+      <a href="https://tuebor.primals.eco/" rel="noopener">tuebor shield</a>
+      <a href="https://detroit.primals.eco/#investigation-graph" rel="noopener">clutch explorer</a>
       <a href="https://github.com/defendDetroit/publicRecord" rel="noopener">publicRecord clone</a>
       <a href="https://nestgate.io/" rel="noopener">nestgate BODY</a>
       <a href="/senses#detroit">HUD · #detroit</a>

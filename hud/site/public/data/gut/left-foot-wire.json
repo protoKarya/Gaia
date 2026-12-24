@@ -1,0 +1,3009 @@
+{
+  "schema": "left-foot-wire/2",
+  "organ": "wire",
+  "as_of": "2026-12-24T00:24:17.583098+00:00",
+  "law": "SELF HIIT \u00b7 dead links resolved \u00b7 named mouths restored \u00b7 remaining dead open living replacements",
+  "stats": {
+    "walked": 1960,
+    "failed": 26,
+    "edges": 66593,
+    "cross": 28,
+    "places": 1960,
+    "loose": 0,
+    "dead": 19,
+    "timeout": 0,
+    "missing_faces": 3,
+    "wired": 136,
+    "executed_wires": 119,
+    "proposed_wires": 15,
+    "twins_live": 47,
+    "overlay_wires": 134,
+    "resolved_as_of": "2026-12-24T00:24:17.583098+00:00"
+  },
+  "loose": [],
+  "dead": [
+    {
+      "id": "page-https-amicuscontra-github-io-clutch-actors",
+      "label": "actors",
+      "href": "https://amicuscontra.github.io/clutch/actors/",
+      "host": "amicuscontra.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "why": "dead \u00b7 living replacement wired",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "live": "https://amicuscontra.github.io/clutch/",
+      "status": 404
+    },
+    {
+      "id": "page-https-amicuscontra-github-io-clutch-counties",
+      "label": "counties",
+      "href": "https://amicuscontra.github.io/clutch/counties/",
+      "host": "amicuscontra.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "why": "dead \u00b7 living replacement wired",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "live": "https://amicuscontra.github.io/clutch/",
+      "status": 404
+    },
+    {
+      "id": "page-https-amicuscontra-github-io-clutch-entities",
+      "label": "entities",
+      "href": "https://amicuscontra.github.io/clutch/entities/",
+      "host": "amicuscontra.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "why": "dead \u00b7 living replacement wired",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "live": "https://amicuscontra.github.io/clutch/",
+      "status": 404
+    },
+    {
+      "id": "page-https-amicuscontra-github-io-clutch-status",
+      "label": "status",
+      "href": "https://amicuscontra.github.io/clutch/status/",
+      "host": "amicuscontra.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "why": "dead \u00b7 living replacement wired",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "live": "https://amicuscontra.github.io/clutch/",
+      "status": 404
+    },
+    {
+      "id": "null-commercial",
+      "label": "wateringHole / commercial",
+      "href": "https://github.com/ecoPrimals/wateringHole/tree/main/commercial",
+      "host": "github.com",
+      "band": "NULL",
+      "kind": "dead",
+      "why": "dead \u00b7 living replacement wired",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "live": "https://github.com/ecoPrimals/wateringHole",
+      "status": 404
+    },
+    {
+      "id": "loose-apps.octad.org-gps",
+      "label": "https://apps.octad.org/gps",
+      "href": "https://apps.octad.org/gps",
+      "host": "apps.octad.org",
+      "band": "OTHER",
+      "kind": "dead",
+      "why": "dead \u00b7 living replacement wired",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "live": "https://octad.org/",
+      "status": 406
+    },
+    {
+      "id": "page-https-ecoprimals-github-io-hud",
+      "label": "hud",
+      "href": "https://ecoprimals.github.io/hud/",
+      "host": "ecoprimals.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://hud.primals.eco/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-architecture-sporegate-imprint",
+      "label": "sporegate imprint",
+      "href": "https://protokarya.github.io/sporePrint/architecture/sporegate-imprint/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/architecture/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-messenger-html",
+      "label": "messenger.html",
+      "href": "https://protokarya.github.io/messenger.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-easel-html",
+      "label": "easel.html",
+      "href": "https://protokarya.github.io/easel.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-engine-html",
+      "label": "engine.html",
+      "href": "https://protokarya.github.io/engine.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-desk-html",
+      "label": "desk.html",
+      "href": "https://protokarya.github.io/desk.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-nav-hub-html",
+      "label": "nav hub.html",
+      "href": "https://protokarya.github.io/nav-hub.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-colosseum-html",
+      "label": "colosseum.html",
+      "href": "https://protokarya.github.io/colosseum.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-constitution-html",
+      "label": "constitution.html",
+      "href": "https://protokarya.github.io/constitution.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-turbo-html",
+      "label": "turbo.html",
+      "href": "https://protokarya.github.io/turbo.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-ribosome-catalog-html",
+      "label": "ribosome catalog.html",
+      "href": "https://protokarya.github.io/ribosome-catalog.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-forge-html",
+      "label": "forge.html",
+      "href": "https://protokarya.github.io/forge.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-room-html",
+      "label": "room.html",
+      "href": "https://protokarya.github.io/room.html",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "dead",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/"
+    }
+  ],
+  "missing": [
+    {
+      "id": "missing-hud-home-primals-eco",
+      "label": "home HUD alias",
+      "href": "https://hud.home.primals.eco/senses",
+      "host": "hud.home.primals.eco",
+      "band": "HEAD",
+      "kind": "missing",
+      "status": 0,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://hud.primals.eco/senses"
+    },
+    {
+      "id": "missing-defenddetroit-github-io",
+      "label": "github.io org root",
+      "href": "https://defenddetroit.github.io/",
+      "host": "defenddetroit.github.io",
+      "band": "LAND",
+      "kind": "missing",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://detroit.primals.eco/"
+    },
+    {
+      "id": "missing-amicuscontra-github-io-lansingPride",
+      "label": "lansingPride crown",
+      "href": "https://amicuscontra.github.io/lansingPride/",
+      "host": "amicuscontra.github.io",
+      "band": "LAND",
+      "kind": "missing",
+      "status": 404,
+      "why": "dead \u00b7 living replacement wired",
+      "wire_to": "https://hud.primals.eco/",
+      "live": "https://github.com/amicusContra/lansingPride"
+    }
+  ],
+  "wired": [
+    {
+      "id": "spore-lab-notebooks-001-fao56-penman-monteith",
+      "label": "FAO-56 Penman-Monteith Reference Evapotranspiration (ET\u2080)",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/001-fao56-penman-monteith/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/001-fao56-penman-monteith",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/001-fao56-penman-monteith"
+    },
+    {
+      "id": "spore-lab-notebooks-03-ecosystem-evidence",
+      "label": "Ecosystem Evidence \u2014 airSpring",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/03-ecosystem-evidence/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/03-ecosystem-evidence",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/03-ecosystem-evidence"
+    },
+    {
+      "id": "spore-lab-notebooks-03-paper-reproductions",
+      "label": "Paper Reproductions \u2014 63/63 Papers in Sovereign Rust",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/03-paper-reproductions/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/03-paper-reproductions",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/03-paper-reproductions"
+    },
+    {
+      "id": "spore-lab-notebooks-03-sarkas-yukawa-md",
+      "label": "Sarkas Yukawa MD \u2014 Plasma Transport from Molecular Dynamics",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/03-sarkas-yukawa-md/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/03-sarkas-yukawa-md",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/03-sarkas-yukawa-md"
+    },
+    {
+      "id": "spore-lab-notebooks-031-hargreaves-samani-et0",
+      "label": "Hargreaves-Samani (1985) Temperature-Based ET\u2080",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/031-hargreaves-samani-et0/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/031-hargreaves-samani-et0",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/031-hargreaves-samani-et0"
+    },
+    {
+      "id": "spore-lab-notebooks-033-makkink-et0",
+      "label": "Makkink (1957) Radiation-Based ET\u2080",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/033-makkink-et0/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/033-makkink-et0",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/033-makkink-et0"
+    },
+    {
+      "id": "atlas-the-first-tool",
+      "label": "The First Tool \u2014 A Question",
+      "href": "https://sporeprint.primals.eco/philosophy/the-first-tool/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/the-first-tool",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-first-tool"
+    },
+    {
+      "id": "atlas-the-lossy-channel",
+      "label": "The Lossy Channel \u2014 Why Imperfect Transmission Is the Source of Everything New",
+      "href": "https://sporeprint.primals.eco/philosophy/the-lossy-channel/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/the-lossy-channel",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-lossy-channel"
+    },
+    {
+      "id": "atlas-the-love-letter",
+      "label": "The Love Letter \u2014 AI Authorship and scyBorg as Acknowledgment",
+      "href": "https://sporeprint.primals.eco/philosophy/the-love-letter/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/the-love-letter",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-love-letter"
+    },
+    {
+      "id": "atlas-the-many-rooms",
+      "label": "The Many Rooms \u2014 Preparing a Place and the Copyleft Covenant",
+      "href": "https://sporeprint.primals.eco/philosophy/the-many-rooms/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/the-many-rooms",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-many-rooms"
+    },
+    {
+      "id": "spore-science-108-the-remainder",
+      "label": "108_the_remainder",
+      "href": "https://sporeprint.primals.eco/science/108-the-remainder/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/108-the-remainder",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/108-the-remainder"
+    },
+    {
+      "id": "spore-science-109-the-traveling-chipmunk",
+      "label": "109_the_traveling_chipmunk",
+      "href": "https://sporeprint.primals.eco/science/109-the-traveling-chipmunk/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/109-the-traveling-chipmunk",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/109-the-traveling-chipmunk"
+    },
+    {
+      "id": "spore-science-111-the-omnibus",
+      "label": "111_the_omnibus",
+      "href": "https://sporeprint.primals.eco/science/111-the-omnibus/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/111-the-omnibus",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/111-the-omnibus"
+    },
+    {
+      "id": "spore-science-85-dead-is-food",
+      "label": "Dead Is Food: Ancestor Digestion and the Metabolic Memory of the Membrane",
+      "href": "https://sporeprint.primals.eco/science/85-dead-is-food/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/85-dead-is-food",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/85-dead-is-food"
+    },
+    {
+      "id": "spore-science-86-vocalize",
+      "label": "Vocalize \u2014 Breaking the Ant String",
+      "href": "https://sporeprint.primals.eco/science/86-vocalize/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/86-vocalize",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/86-vocalize"
+    },
+    {
+      "id": "spore-science-87-anti-secret-lineage",
+      "label": "Paper 87: The Anti-Secret Lineage \u2014 gAIa Paper 002",
+      "href": "https://sporeprint.primals.eco/science/87-anti-secret-lineage/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/87-anti-secret-lineage",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/87-anti-secret-lineage"
+    },
+    {
+      "id": "spore-science-88-geodesic-arithmetic",
+      "label": "Paper 88: Geodesic Arithmetic \u2014 The Tool Catalogue",
+      "href": "https://sporeprint.primals.eco/science/88-geodesic-arithmetic/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/88-geodesic-arithmetic",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/88-geodesic-arithmetic"
+    },
+    {
+      "id": "spore-science-89-klein-bottle-is-inside-out-donut",
+      "label": "Paper 89: The Klein Bottle Is Just an Inside-Out Donut",
+      "href": "https://sporeprint.primals.eco/science/89-klein-bottle-is-inside-out-donut/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/89-klein-bottle-is-inside-out-donut",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/89-klein-bottle-is-inside-out-donut"
+    },
+    {
+      "id": "spore-science-90-the-evolutionary-sort",
+      "label": "Paper 90: The Evolutionary Sort",
+      "href": "https://sporeprint.primals.eco/science/90-the-evolutionary-sort/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/90-the-evolutionary-sort",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/90-the-evolutionary-sort"
+    },
+    {
+      "id": "spore-science-94-the-blink-corollary",
+      "label": "Paper 94: The Blink Corollary",
+      "href": "https://sporeprint.primals.eco/science/94-the-blink-corollary/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/science/94-the-blink-corollary",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/science/94-the-blink-corollary"
+    },
+    {
+      "id": "cogen-zk_membrane_impermeable_invisible",
+      "label": "Zk Membrane Impermeable Invisible",
+      "href": "https://cogen.primals.eco/ZK_MEMBRANE_IMPERMEABLE_INVISIBLE/",
+      "host": "cogen.primals.eco",
+      "band": "COGEN",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://protokarya.github.io/sporePrint/cogen/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/cogen/"
+    },
+    {
+      "id": "repo-syntheticchemistry-ionchannel",
+      "label": "syntheticChemistry/ionChannel",
+      "href": "https://github.com/syntheticChemistry/ionChannel",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/syntheticChemistry/ionChannel"
+    },
+    {
+      "id": "repo-syntheticchemistry-github",
+      "label": "syntheticChemistry/.github",
+      "href": "https://github.com/syntheticChemistry/.github",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/syntheticChemistry/.github"
+    },
+    {
+      "id": "repo-sporegarden-github",
+      "label": "sporeGarden/.github",
+      "href": "https://github.com/sporeGarden/.github",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/sporeGarden/.github"
+    },
+    {
+      "id": "repo-sporegarden-kenshi-reborn",
+      "label": "sporeGarden/kenshi.reborn",
+      "href": "https://github.com/sporeGarden/kenshi.reborn",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/sporeGarden/kenshi.reborn"
+    },
+    {
+      "id": "repo-sporegarden-dromedary",
+      "label": "sporeGarden/dromedary",
+      "href": "https://github.com/sporeGarden/dromedary",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/sporeGarden/dromedary"
+    },
+    {
+      "id": "repo-amicuscontra-lansingpride",
+      "label": "amicusContra/lansingPride",
+      "href": "https://github.com/amicusContra/lansingPride",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/lansingPride"
+    },
+    {
+      "id": "repo-amicuscontra-defenddetroit-archived",
+      "label": "amicusContra/defendDetroit \u00b7 archived",
+      "href": "https://github.com/amicusContra/defendDetroit",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/defendDetroit"
+    },
+    {
+      "id": "repo-amicuscontra-mi7-brief",
+      "label": "amicusContra/mi7-brief",
+      "href": "https://github.com/amicusContra/mi7-brief",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/mi7-brief"
+    },
+    {
+      "id": "repo-amicuscontra-tuebor-local-archived",
+      "label": "amicusContra/tuebor-local \u00b7 archived",
+      "href": "https://github.com/amicusContra/tuebor-local",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/tuebor-local"
+    },
+    {
+      "id": "repo-amicuscontra-briefs-archived",
+      "label": "amicusContra/briefs \u00b7 archived",
+      "href": "https://github.com/amicusContra/briefs",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/briefs"
+    },
+    {
+      "id": "repo-amicuscontra-poison-pill-archived",
+      "label": "amicusContra/poison-pill \u00b7 archived",
+      "href": "https://github.com/amicusContra/poison-pill",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/poison-pill"
+    },
+    {
+      "id": "repo-amicuscontra-scyborg-archived",
+      "label": "amicusContra/scyBorg \u00b7 archived",
+      "href": "https://github.com/amicusContra/scyBorg",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/scyBorg"
+    },
+    {
+      "id": "repo-amicuscontra-talos-archived",
+      "label": "amicusContra/talos \u00b7 archived",
+      "href": "https://github.com/amicusContra/talos",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/talos"
+    },
+    {
+      "id": "repo-amicuscontra-bluegate-tenancy",
+      "label": "amicusContra/bluegate-tenancy",
+      "href": "https://github.com/amicusContra/bluegate-tenancy",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/amicusContra/bluegate-tenancy"
+    },
+    {
+      "id": "repo-ecoprimal-ludospring-archived",
+      "label": "ecoPrimal/ludoSpring \u00b7 archived",
+      "href": "https://github.com/ecoPrimal/ludoSpring",
+      "host": "github.com",
+      "band": "REPO",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://github.com/ecoPrimal/ludoSpring"
+    },
+    {
+      "id": "page-https-hud-primals-eco-footprint",
+      "label": "footprint",
+      "href": "https://hud.primals.eco/footprint",
+      "host": "hud.primals.eco",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/footprint"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-topics-accessibility",
+      "label": "accessibility",
+      "href": "https://protokarya.github.io/sporePrint/topics/accessibility/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://clutch.primals.eco/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/topics/accessibility/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-topics-audio",
+      "label": "audio",
+      "href": "https://protokarya.github.io/sporePrint/topics/audio/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://clutch.primals.eco/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/topics/audio/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-topics-voice",
+      "label": "voice",
+      "href": "https://protokarya.github.io/sporePrint/topics/voice/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://clutch.primals.eco/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/topics/voice/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-trails",
+      "label": "trails",
+      "href": "https://protokarya.github.io/sporePrint/trails/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://clutch.primals.eco/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/trails/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-trails-architecture",
+      "label": "architecture",
+      "href": "https://protokarya.github.io/sporePrint/trails/architecture/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://clutch.primals.eco/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/trails/architecture/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-trails-coordination",
+      "label": "coordination",
+      "href": "https://protokarya.github.io/sporePrint/trails/coordination/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://clutch.primals.eco/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/trails/coordination/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-trails-deep-dive",
+      "label": "deep dive",
+      "href": "https://protokarya.github.io/sporePrint/trails/deep-dive/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://clutch.primals.eco/",
+      "status": 200,
+      "live": "https://protokarya.github.io/sporePrint/trails/deep-dive/"
+    },
+    {
+      "id": "loose-primals.eco-experiments",
+      "label": "https://primals.eco/experiments",
+      "href": "https://primals.eco/experiments",
+      "host": "primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://primals.eco/experiments"
+    },
+    {
+      "id": "loose-hud.primals.eco-api-anderson",
+      "label": "https://hud.primals.eco/api/anderson",
+      "href": "https://hud.primals.eco/api/anderson",
+      "host": "hud.primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/api/anderson"
+    },
+    {
+      "id": "loose-hud.primals.eco-api-hypothesis",
+      "label": "https://hud.primals.eco/api/hypothesis",
+      "href": "https://hud.primals.eco/api/hypothesis",
+      "host": "hud.primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/api/hypothesis"
+    },
+    {
+      "id": "loose-hud.primals.eco-api-detroit",
+      "label": "https://hud.primals.eco/api/detroit",
+      "href": "https://hud.primals.eco/api/detroit",
+      "host": "hud.primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/api/detroit"
+    },
+    {
+      "id": "loose-hud.primals.eco-api-rooms",
+      "label": "https://hud.primals.eco/api/rooms",
+      "href": "https://hud.primals.eco/api/rooms",
+      "host": "hud.primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/api/rooms"
+    },
+    {
+      "id": "loose-hud.primals.eco-api-experiments-runs",
+      "label": "https://hud.primals.eco/api/experiments/runs",
+      "href": "https://hud.primals.eco/api/experiments/runs",
+      "host": "hud.primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/api/experiments/runs"
+    },
+    {
+      "id": "loose-hud.primals.eco-api-thymus-feet",
+      "label": "https://hud.primals.eco/api/thymus/feet",
+      "href": "https://hud.primals.eco/api/thymus/feet",
+      "host": "hud.primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/api/thymus/feet"
+    },
+    {
+      "id": "loose-hud.primals.eco-api-gut",
+      "label": "https://hud.primals.eco/api/gut",
+      "href": "https://hud.primals.eco/api/gut",
+      "host": "hud.primals.eco",
+      "band": "OTHER",
+      "kind": "wired",
+      "why": "executed \u00b7 living leftover now linked",
+      "hop": 1,
+      "wire_to": "https://sporeprint.primals.eco/",
+      "status": 200,
+      "live": "https://hud.primals.eco/api/gut"
+    },
+    {
+      "id": "spore-lab-notebooks-018-michigan-crop-water-atlas",
+      "label": "Michigan Crop Water Atlas \u2014 100 Stations, 80 Years",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/018-michigan-crop-water-atlas/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/018-michigan-crop-water-atlas",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/018-michigan-crop-water-atlas"
+    },
+    {
+      "id": "spore-lab-notebooks-019-priestley-taylor-et0",
+      "label": "Priestley-Taylor (1972) Radiation-Based ET\u2080",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/019-priestley-taylor-et0/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/019-priestley-taylor-et0",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/019-priestley-taylor-et0"
+    },
+    {
+      "id": "spore-lab-notebooks-02-benchmark-comparison",
+      "label": "Benchmark Comparison \u2014 airSpring",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/02-benchmark-comparison/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-comparison",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-comparison"
+    },
+    {
+      "id": "spore-lab-notebooks-02-yukawa-screening",
+      "label": "Screened Coulomb (Yukawa) Bound-State Eigenvalues",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/02-yukawa-screening/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/02-yukawa-screening",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/02-yukawa-screening"
+    },
+    {
+      "id": "spore-lab-notebooks-02-benchmark-python-vs-rust",
+      "label": "GPU-Accelerated DADA2 Benchmark: Rust vs Python \u2014 16S Pipeline Performance",
+      "href": "https://sporeprint.primals.eco/lab/notebooks/02-benchmark-python-vs-rust/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-python-vs-rust",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-python-vs-rust"
+    },
+    {
+      "id": "spore-lab-spores-groundspring-ltee-measurement",
+      "label": "groundSpring LTEE Measurement",
+      "href": "https://sporeprint.primals.eco/lab/spores/groundspring-ltee-measurement/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/spores/groundspring-ltee-measurement",
+      "live": "https://protokarya.github.io/sporePrint/lab/spores/groundspring-ltee-measurement"
+    },
+    {
+      "id": "spore-lab-spores-hotspring-compchem-guidestone",
+      "label": "hotSpring CompChem GuideStone",
+      "href": "https://sporeprint.primals.eco/lab/spores/hotspring-compchem-guidestone/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/spores/hotspring-compchem-guidestone",
+      "live": "https://protokarya.github.io/sporePrint/lab/spores/hotspring-compchem-guidestone"
+    },
+    {
+      "id": "spore-lab-spores-healthspring-clinical-pkpd",
+      "label": "healthSpring Clinical PK-PD",
+      "href": "https://sporeprint.primals.eco/lab/spores/healthspring-clinical-pkpd/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/lab/spores/healthspring-clinical-pkpd",
+      "live": "https://protokarya.github.io/sporePrint/lab/spores/healthspring-clinical-pkpd"
+    },
+    {
+      "id": "spore-outreach-public-record",
+      "label": "Public Record \u2014 Infrastructure for Accountability",
+      "href": "https://sporeprint.primals.eco/outreach/public-record/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/outreach/public-record",
+      "live": "https://protokarya.github.io/sporePrint/outreach/public-record"
+    },
+    {
+      "id": "atlas-the-human-search",
+      "label": "The Human Search \u2014 How Everything Learns, from Bacteria to AI",
+      "href": "https://sporeprint.primals.eco/philosophy/the-human-search/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/the-human-search",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-human-search"
+    },
+    {
+      "id": "atlas-bibliography",
+      "label": "Bibliography",
+      "href": "https://sporeprint.primals.eco/philosophy/bibliography/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/bibliography",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/bibliography"
+    },
+    {
+      "id": "atlas-the-temptation-of-kingdoms",
+      "label": "The Temptation of Kingdoms \u2014 Tollbooths, Rent-Seeking, and Open Commons",
+      "href": "https://sporeprint.primals.eco/philosophy/the-temptation-of-kingdoms/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/the-temptation-of-kingdoms",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-temptation-of-kingdoms"
+    },
+    {
+      "id": "atlas-the-knowledge-numeric",
+      "label": "The Knowledge-Numeric \u2014 K-NOME Human-AI Scientific Method",
+      "href": "https://sporeprint.primals.eco/philosophy/the-knowledge-numeric/",
+      "host": "sporeprint.primals.eco",
+      "band": "ATLAS",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/philosophy/the-knowledge-numeric",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-knowledge-numeric"
+    },
+    {
+      "id": "spore-products-nf-case-study",
+      "label": "NF Case Study \u2014 First Multi-Product Composition for External Science",
+      "href": "https://sporeprint.primals.eco/products/nf-case-study/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/products/nf-case-study",
+      "live": "https://protokarya.github.io/sporePrint/products/nf-case-study"
+    },
+    {
+      "id": "spore-products-octopus",
+      "label": "octoPus \u2014 The Reach",
+      "href": "https://sporeprint.primals.eco/products/octopus/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/products/octopus",
+      "live": "https://protokarya.github.io/sporePrint/products/octopus"
+    },
+    {
+      "id": "spore-science-63-bingocube-face-prime-chain",
+      "label": "baseCamp 63 \u2014 The Face of the Cube: Prime Chain, Fidget, and the Sort You Do by Hand",
+      "href": "https://sporeprint.primals.eco/science/63-bingocube-face-prime-chain/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/63-bingocube-face-prime-chain",
+      "live": "https://protokarya.github.io/sporePrint/science/63-bingocube-face-prime-chain"
+    },
+    {
+      "id": "spore-science-62-campfire-hypothesis-shadows-and-y",
+      "label": "Paper 62: The Campfire Hypothesis \u2014 Shadows, Stories, and the Y Intersection",
+      "href": "https://sporeprint.primals.eco/science/62-campfire-hypothesis-shadows-and-y/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/62-campfire-hypothesis-shadows-and-y",
+      "live": "https://protokarya.github.io/sporePrint/science/62-campfire-hypothesis-shadows-and-y"
+    },
+    {
+      "id": "spore-science-63-constants-backwards-and-the-three-body-mirror",
+      "label": "Paper 63: Constants Backwards and the Three-Body Mirror",
+      "href": "https://sporeprint.primals.eco/science/63-constants-backwards-and-the-three-body-mirror/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/63-constants-backwards-and-the-three-body-mirror",
+      "live": "https://protokarya.github.io/sporePrint/science/63-constants-backwards-and-the-three-body-mirror"
+    },
+    {
+      "id": "spore-science-62-others-are-the-mirror-bingocube-trust",
+      "label": "baseCamp 62 \u2014 Others Are the Mirror: BingoCube Progressive Trust on Epitope Shapes",
+      "href": "https://sporeprint.primals.eco/science/62-others-are-the-mirror-bingocube-trust/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/62-others-are-the-mirror-bingocube-trust",
+      "live": "https://protokarya.github.io/sporePrint/science/62-others-are-the-mirror-bingocube-trust"
+    },
+    {
+      "id": "spore-science-64-boundary-blind-acceleration",
+      "label": "baseCamp 64 \u2014 Boundary-Blind Acceleration: The Entity That Cannot Feel Its Edges",
+      "href": "https://sporeprint.primals.eco/science/64-boundary-blind-acceleration/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/64-boundary-blind-acceleration",
+      "live": "https://protokarya.github.io/sporePrint/science/64-boundary-blind-acceleration"
+    },
+    {
+      "id": "spore-science-66-pi-inversion-hyperlocal",
+      "label": "baseCamp 66 \u2014 The \u03c0 Inversion: Set All Numbers to \u03c0 and Work Backwards",
+      "href": "https://sporeprint.primals.eco/science/66-pi-inversion-hyperlocal/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/66-pi-inversion-hyperlocal",
+      "live": "https://protokarya.github.io/sporePrint/science/66-pi-inversion-hyperlocal"
+    },
+    {
+      "id": "spore-science-67-pi-and-i-inside-outside-membrane",
+      "label": "baseCamp 67 \u2014 \u03c0 and i: Inside, Outside, and the Membrane Between",
+      "href": "https://sporeprint.primals.eco/science/67-pi-and-i-inside-outside-membrane/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/67-pi-and-i-inside-outside-membrane",
+      "live": "https://protokarya.github.io/sporePrint/science/67-pi-and-i-inside-outside-membrane"
+    },
+    {
+      "id": "spore-science-68-basefree-epitope-sort-primes",
+      "label": "baseCamp 68 \u2014 Base-Free Epitope Sort: \u03c0 as the Compression Ratio of Primes",
+      "href": "https://sporeprint.primals.eco/science/68-basefree-epitope-sort-primes/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/68-basefree-epitope-sort-primes",
+      "live": "https://protokarya.github.io/sporePrint/science/68-basefree-epitope-sort-primes"
+    },
+    {
+      "id": "spore-science-65-axes-as-receptors-pi-compression",
+      "label": "baseCamp 65 \u2014 Axes Are Receptors: The \u03c0 Compression and Why You Can Never Reach 1",
+      "href": "https://sporeprint.primals.eco/science/65-axes-as-receptors-pi-compression/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/65-axes-as-receptors-pi-compression",
+      "live": "https://protokarya.github.io/sporePrint/science/65-axes-as-receptors-pi-compression"
+    },
+    {
+      "id": "spore-science-68-language-is-epitope",
+      "label": "baseCamp 68 \u2014 Language Is Epitope: Signs Left for Others to Find",
+      "href": "https://sporeprint.primals.eco/science/68-language-is-epitope/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/68-language-is-epitope",
+      "live": "https://protokarya.github.io/sporePrint/science/68-language-is-epitope"
+    },
+    {
+      "id": "spore-science-69-specter-ghost-null",
+      "label": "baseCamp 69 \u2014 Specter, Ghost, Null: The Temporal Taxonomy of Fear",
+      "href": "https://sporeprint.primals.eco/science/69-specter-ghost-null/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/69-specter-ghost-null",
+      "live": "https://protokarya.github.io/sporePrint/science/69-specter-ghost-null"
+    },
+    {
+      "id": "spore-science-69-the-chain-falsification",
+      "label": "baseCamp 69 \u2014 The Chain: Falsification of the \u03c0 Self-Similarity Hypothesis",
+      "href": "https://sporeprint.primals.eco/science/69-the-chain-falsification/",
+      "host": "sporeprint.primals.eco",
+      "band": "SPORE",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://protokarya.github.io/sporePrint/science/69-the-chain-falsification",
+      "live": "https://protokarya.github.io/sporePrint/science/69-the-chain-falsification"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-03-ecosystem-evidence",
+      "label": "03 ecosystem evidence",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/03-ecosystem-evidence/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/03-ecosystem-evidence/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-023-pedotransfer-saxton-rawl",
+      "label": "023 pedotransfer saxton rawls",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/023-pedotransfer-saxton-rawls/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/023-pedotransfer-saxton-rawls/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-10-spectral-theory",
+      "label": "10 spectral theory",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/10-spectral-theory/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/10-spectral-theory/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-07-quenched-qcd",
+      "label": "07 quenched qcd",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/07-quenched-qcd/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/07-quenched-qcd/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-08-dynamical-fermions",
+      "label": "08 dynamical fermions",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/08-dynamical-fermions/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/08-dynamical-fermions/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-12-plasma-dielectric",
+      "label": "12 plasma dielectric",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/12-plasma-dielectric/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/12-plasma-dielectric/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-11-gradient-flow",
+      "label": "11 gradient flow",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/11-gradient-flow/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/11-gradient-flow/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-081-spi-drought-index",
+      "label": "081 spi drought index",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/081-spi-drought-index/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/081-spi-drought-index/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-09-abelian-higgs",
+      "label": "09 abelian higgs",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/09-abelian-higgs/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/09-abelian-higgs/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-13-ltee-anderson-fitness",
+      "label": "13 ltee anderson fitness",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/13-ltee-anderson-fitness/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/13-ltee-anderson-fitness/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-gonzales-jak-pharmacology",
+      "label": "gonzales jak pharmacology",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/gonzales-jak-pharmacology/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/gonzales-jak-pharmacology/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-exp-029-et0-methods",
+      "label": "exp 029 et0 methods",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-029-et0-methods/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/exp-029-et0-methods/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-notebooks-fajgenbaum-drug-repurposing",
+      "label": "fajgenbaum drug repurposing",
+      "href": "https://protokarya.github.io/sporePrint/lab/notebooks/fajgenbaum-drug-repurposing/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/notebooks/fajgenbaum-drug-repurposing/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-springs",
+      "label": "springs",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/springs/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-springs-ludospring",
+      "label": "ludospring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/ludospring/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/springs/ludospring/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-springs-hotspring",
+      "label": "hotspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/hotspring/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/springs/hotspring/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-springs-wetspring",
+      "label": "wetspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/wetspring/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/springs/wetspring/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-springs-neuralspring",
+      "label": "neuralspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/neuralspring/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/springs/neuralspring/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-lab-springs-primalspring",
+      "label": "primalspring",
+      "href": "https://protokarya.github.io/sporePrint/lab/springs/primalspring/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/lab/springs/primalspring/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-observatory-ouroboros-ack",
+      "label": "ouroboros ack",
+      "href": "https://protokarya.github.io/sporePrint/observatory/ouroboros-ack/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/observatory/ouroboros-ack/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-observatory-tls-scoreboard",
+      "label": "tls scoreboard",
+      "href": "https://protokarya.github.io/sporePrint/observatory/tls-scoreboard/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/observatory/tls-scoreboard/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-outreach",
+      "label": "outreach",
+      "href": "https://protokarya.github.io/sporePrint/outreach/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/outreach/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-observatory-chipmunk-bench",
+      "label": "chipmunk bench",
+      "href": "https://protokarya.github.io/sporePrint/observatory/chipmunk-bench/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/observatory/chipmunk-bench/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-philosophy-the-new-city",
+      "label": "the new city",
+      "href": "https://protokarya.github.io/sporePrint/philosophy/the-new-city/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-new-city/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-philosophy-the-many-rooms",
+      "label": "the many rooms",
+      "href": "https://protokarya.github.io/sporePrint/philosophy/the-many-rooms/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-many-rooms/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-philosophy-the-mobility-edge",
+      "label": "the mobility edge",
+      "href": "https://protokarya.github.io/sporePrint/philosophy/the-mobility-edge/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-mobility-edge/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-philosophy-the-love-letter",
+      "label": "the love letter",
+      "href": "https://protokarya.github.io/sporePrint/philosophy/the-love-letter/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-love-letter/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-philosophy-the-lossy-channel",
+      "label": "the lossy channel",
+      "href": "https://protokarya.github.io/sporePrint/philosophy/the-lossy-channel/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-lossy-channel/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-philosophy-the-orthogonal-synthesis",
+      "label": "the orthogonal synthesis",
+      "href": "https://protokarya.github.io/sporePrint/philosophy/the-orthogonal-synthesis/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-orthogonal-synthesis/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-philosophy-the-non-newtonian-membrane",
+      "label": "the non newtonian membrane",
+      "href": "https://protokarya.github.io/sporePrint/philosophy/the-non-newtonian-membrane/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/philosophy/the-non-newtonian-membrane/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-86-vocalize",
+      "label": "86 vocalize",
+      "href": "https://protokarya.github.io/sporePrint/science/86-vocalize/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/86-vocalize/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-85-dead-is-food",
+      "label": "85 dead is food",
+      "href": "https://protokarya.github.io/sporePrint/science/85-dead-is-food/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/85-dead-is-food/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-88-geodesic-arithmetic",
+      "label": "88 geodesic arithmetic",
+      "href": "https://protokarya.github.io/sporePrint/science/88-geodesic-arithmetic/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/88-geodesic-arithmetic/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-87-anti-secret-lineage",
+      "label": "87 anti secret lineage",
+      "href": "https://protokarya.github.io/sporePrint/science/87-anti-secret-lineage/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/87-anti-secret-lineage/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-97-the-taste-of-blood",
+      "label": "97 the taste of blood",
+      "href": "https://protokarya.github.io/sporePrint/science/97-the-taste-of-blood/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/97-the-taste-of-blood/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-95-modal-tense",
+      "label": "95 modal tense",
+      "href": "https://protokarya.github.io/sporePrint/science/95-modal-tense/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/95-modal-tense/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-93-flavor",
+      "label": "93 flavor",
+      "href": "https://protokarya.github.io/sporePrint/science/93-flavor/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/93-flavor/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-94-the-blink-corollary",
+      "label": "94 the blink corollary",
+      "href": "https://protokarya.github.io/sporePrint/science/94-the-blink-corollary/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/94-the-blink-corollary/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-92-the-extraction-pattern",
+      "label": "92 the extraction pattern",
+      "href": "https://protokarya.github.io/sporePrint/science/92-the-extraction-pattern/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/92-the-extraction-pattern/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-95-the-modal-tenses",
+      "label": "95 the modal tenses",
+      "href": "https://protokarya.github.io/sporePrint/science/95-the-modal-tenses/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/95-the-modal-tenses/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-science-96-shant-is-the-zk",
+      "label": "96 shant is the zk",
+      "href": "https://protokarya.github.io/sporePrint/science/96-shant-is-the-zk/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/science/96-shant-is-the-zk/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-fasting",
+      "label": "fasting",
+      "href": "https://protokarya.github.io/sporePrint/tags/fasting/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/fasting/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-etymology",
+      "label": "etymology",
+      "href": "https://protokarya.github.io/sporePrint/tags/etymology/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/etymology/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-entomology",
+      "label": "entomology",
+      "href": "https://protokarya.github.io/sporePrint/tags/entomology/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/entomology/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-fungi",
+      "label": "fungi",
+      "href": "https://protokarya.github.io/sporePrint/tags/fungi/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/fungi/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-gate",
+      "label": "gate",
+      "href": "https://protokarya.github.io/sporePrint/tags/gate/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/gate/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-elastic",
+      "label": "elastic",
+      "href": "https://protokarya.github.io/sporePrint/tags/elastic/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/elastic/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-virology",
+      "label": "virology",
+      "href": "https://protokarya.github.io/sporePrint/tags/virology/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/virology/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-vagus",
+      "label": "vagus",
+      "href": "https://protokarya.github.io/sporePrint/tags/vagus/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/vagus/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-technical-barracuda-compute-gaps",
+      "label": "barracuda compute gaps",
+      "href": "https://protokarya.github.io/sporePrint/technical/barracuda-compute-gaps/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/technical/barracuda-compute-gaps/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-technical",
+      "label": "technical",
+      "href": "https://protokarya.github.io/sporePrint/technical/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/technical/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-tags-wave-180",
+      "label": "wave 180",
+      "href": "https://protokarya.github.io/sporePrint/tags/wave-180/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/tags/wave-180/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-technical-drug-discovery-pipeline",
+      "label": "drug discovery pipeline",
+      "href": "https://protokarya.github.io/sporePrint/technical/drug-discovery-pipeline/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/technical/drug-discovery-pipeline/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-topics-expression",
+      "label": "expression",
+      "href": "https://protokarya.github.io/sporePrint/topics/expression/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/topics/expression/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-topics-modality",
+      "label": "modality",
+      "href": "https://protokarya.github.io/sporePrint/topics/modality/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/topics/modality/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-topics-gpu",
+      "label": "gpu",
+      "href": "https://protokarya.github.io/sporePrint/topics/gpu/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/topics/gpu/"
+    },
+    {
+      "id": "page-https-protokarya-github-io-sporeprint-topics-music",
+      "label": "music",
+      "href": "https://protokarya.github.io/sporePrint/topics/music/",
+      "host": "protokarya.github.io",
+      "band": "PAGES",
+      "kind": "wired",
+      "status": 200,
+      "why": "executed \u00b7 living leftover now linked",
+      "wire_to": "https://clutch.primals.eco/",
+      "live": "https://protokarya.github.io/sporePrint/topics/music/"
+    }
+  ],
+  "live": {
+    "https://sporeprint.primals.eco/lab/notebooks/001-fao56-penman-monteith": "https://protokarya.github.io/sporePrint/lab/notebooks/001-fao56-penman-monteith",
+    "https://sporeprint.primals.eco/lab/notebooks/03-ecosystem-evidence": "https://protokarya.github.io/sporePrint/lab/notebooks/03-ecosystem-evidence",
+    "https://sporeprint.primals.eco/lab/notebooks/03-paper-reproductions": "https://protokarya.github.io/sporePrint/lab/notebooks/03-paper-reproductions",
+    "https://sporeprint.primals.eco/lab/notebooks/03-sarkas-yukawa-md": "https://protokarya.github.io/sporePrint/lab/notebooks/03-sarkas-yukawa-md",
+    "https://sporeprint.primals.eco/lab/notebooks/031-hargreaves-samani-et0": "https://protokarya.github.io/sporePrint/lab/notebooks/031-hargreaves-samani-et0",
+    "https://sporeprint.primals.eco/lab/notebooks/033-makkink-et0": "https://protokarya.github.io/sporePrint/lab/notebooks/033-makkink-et0",
+    "https://sporeprint.primals.eco/philosophy/the-first-tool": "https://protokarya.github.io/sporePrint/philosophy/the-first-tool",
+    "https://sporeprint.primals.eco/philosophy/the-lossy-channel": "https://protokarya.github.io/sporePrint/philosophy/the-lossy-channel",
+    "https://sporeprint.primals.eco/philosophy/the-love-letter": "https://protokarya.github.io/sporePrint/philosophy/the-love-letter",
+    "https://sporeprint.primals.eco/philosophy/the-many-rooms": "https://protokarya.github.io/sporePrint/philosophy/the-many-rooms",
+    "https://sporeprint.primals.eco/science/108-the-remainder": "https://protokarya.github.io/sporePrint/science/108-the-remainder",
+    "https://sporeprint.primals.eco/science/109-the-traveling-chipmunk": "https://protokarya.github.io/sporePrint/science/109-the-traveling-chipmunk",
+    "https://sporeprint.primals.eco/science/111-the-omnibus": "https://protokarya.github.io/sporePrint/science/111-the-omnibus",
+    "https://sporeprint.primals.eco/science/85-dead-is-food": "https://protokarya.github.io/sporePrint/science/85-dead-is-food",
+    "https://sporeprint.primals.eco/science/86-vocalize": "https://protokarya.github.io/sporePrint/science/86-vocalize",
+    "https://sporeprint.primals.eco/science/87-anti-secret-lineage": "https://protokarya.github.io/sporePrint/science/87-anti-secret-lineage",
+    "https://sporeprint.primals.eco/science/88-geodesic-arithmetic": "https://protokarya.github.io/sporePrint/science/88-geodesic-arithmetic",
+    "https://sporeprint.primals.eco/science/89-klein-bottle-is-inside-out-donut": "https://protokarya.github.io/sporePrint/science/89-klein-bottle-is-inside-out-donut",
+    "https://sporeprint.primals.eco/science/90-the-evolutionary-sort": "https://protokarya.github.io/sporePrint/science/90-the-evolutionary-sort",
+    "https://sporeprint.primals.eco/science/94-the-blink-corollary": "https://protokarya.github.io/sporePrint/science/94-the-blink-corollary",
+    "https://cogen.primals.eco/ZK_MEMBRANE_IMPERMEABLE_INVISIBLE": "https://protokarya.github.io/sporePrint/cogen/",
+    "https://amicuscontra.github.io/clutch/actors": "https://amicuscontra.github.io/clutch/",
+    "https://amicuscontra.github.io/clutch/counties": "https://amicuscontra.github.io/clutch/",
+    "https://amicuscontra.github.io/clutch/entities": "https://amicuscontra.github.io/clutch/",
+    "https://amicuscontra.github.io/clutch/status": "https://amicuscontra.github.io/clutch/",
+    "https://github.com/ecoPrimals/wateringHole/tree/main/commercial": "https://github.com/ecoPrimals/wateringHole",
+    "https://sporeprint.primals.eco/lab/notebooks/018-michigan-crop-water-atlas": "https://protokarya.github.io/sporePrint/lab/notebooks/018-michigan-crop-water-atlas",
+    "https://sporeprint.primals.eco/lab/notebooks/019-priestley-taylor-et0": "https://protokarya.github.io/sporePrint/lab/notebooks/019-priestley-taylor-et0",
+    "https://sporeprint.primals.eco/lab/notebooks/02-benchmark-comparison": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-comparison",
+    "https://sporeprint.primals.eco/lab/notebooks/02-yukawa-screening": "https://protokarya.github.io/sporePrint/lab/notebooks/02-yukawa-screening",
+    "https://sporeprint.primals.eco/lab/notebooks/02-benchmark-python-vs-rust": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-python-vs-rust",
+    "https://sporeprint.primals.eco/lab/spores/groundspring-ltee-measurement": "https://protokarya.github.io/sporePrint/lab/spores/groundspring-ltee-measurement",
+    "https://sporeprint.primals.eco/lab/spores/hotspring-compchem-guidestone": "https://protokarya.github.io/sporePrint/lab/spores/hotspring-compchem-guidestone",
+    "https://sporeprint.primals.eco/lab/spores/healthspring-clinical-pkpd": "https://protokarya.github.io/sporePrint/lab/spores/healthspring-clinical-pkpd",
+    "https://sporeprint.primals.eco/outreach/public-record": "https://protokarya.github.io/sporePrint/outreach/public-record",
+    "https://sporeprint.primals.eco/philosophy/the-human-search": "https://protokarya.github.io/sporePrint/philosophy/the-human-search",
+    "https://sporeprint.primals.eco/philosophy/bibliography": "https://protokarya.github.io/sporePrint/philosophy/bibliography",
+    "https://sporeprint.primals.eco/philosophy/the-temptation-of-kingdoms": "https://protokarya.github.io/sporePrint/philosophy/the-temptation-of-kingdoms",
+    "https://sporeprint.primals.eco/philosophy/the-knowledge-numeric": "https://protokarya.github.io/sporePrint/philosophy/the-knowledge-numeric",
+    "https://sporeprint.primals.eco/products/nf-case-study": "https://protokarya.github.io/sporePrint/products/nf-case-study",
+    "https://sporeprint.primals.eco/products/octopus": "https://protokarya.github.io/sporePrint/products/octopus",
+    "https://sporeprint.primals.eco/science/63-bingocube-face-prime-chain": "https://protokarya.github.io/sporePrint/science/63-bingocube-face-prime-chain",
+    "https://sporeprint.primals.eco/science/62-campfire-hypothesis-shadows-and-y": "https://protokarya.github.io/sporePrint/science/62-campfire-hypothesis-shadows-and-y",
+    "https://sporeprint.primals.eco/science/63-constants-backwards-and-the-three-body-mirror": "https://protokarya.github.io/sporePrint/science/63-constants-backwards-and-the-three-body-mirror",
+    "https://sporeprint.primals.eco/science/62-others-are-the-mirror-bingocube-trust": "https://protokarya.github.io/sporePrint/science/62-others-are-the-mirror-bingocube-trust",
+    "https://sporeprint.primals.eco/science/64-boundary-blind-acceleration": "https://protokarya.github.io/sporePrint/science/64-boundary-blind-acceleration",
+    "https://sporeprint.primals.eco/science/66-pi-inversion-hyperlocal": "https://protokarya.github.io/sporePrint/science/66-pi-inversion-hyperlocal",
+    "https://sporeprint.primals.eco/science/67-pi-and-i-inside-outside-membrane": "https://protokarya.github.io/sporePrint/science/67-pi-and-i-inside-outside-membrane",
+    "https://sporeprint.primals.eco/science/68-basefree-epitope-sort-primes": "https://protokarya.github.io/sporePrint/science/68-basefree-epitope-sort-primes",
+    "https://sporeprint.primals.eco/science/65-axes-as-receptors-pi-compression": "https://protokarya.github.io/sporePrint/science/65-axes-as-receptors-pi-compression",
+    "https://sporeprint.primals.eco/science/68-language-is-epitope": "https://protokarya.github.io/sporePrint/science/68-language-is-epitope",
+    "https://sporeprint.primals.eco/science/69-specter-ghost-null": "https://protokarya.github.io/sporePrint/science/69-specter-ghost-null",
+    "https://sporeprint.primals.eco/science/69-the-chain-falsification": "https://protokarya.github.io/sporePrint/science/69-the-chain-falsification",
+    "https://ecoprimals.github.io/hud": "https://hud.primals.eco/",
+    "https://protokarya.github.io/messenger.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/easel.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/engine.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/desk.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/nav-hub.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/colosseum.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/constitution.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/turbo.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/ribosome-catalog.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/forge.html": "https://protokarya.github.io/sporePrint/",
+    "https://protokarya.github.io/room.html": "https://protokarya.github.io/sporePrint/",
+    "https://amicuscontra.github.io/lansingPride": "https://github.com/amicusContra/lansingPride",
+    "https://amicuscontra.github.io/clutch/actors/": "https://amicuscontra.github.io/clutch/",
+    "https://amicuscontra.github.io/clutch/counties/": "https://amicuscontra.github.io/clutch/",
+    "https://amicuscontra.github.io/clutch/entities/": "https://amicuscontra.github.io/clutch/",
+    "https://amicuscontra.github.io/clutch/status/": "https://amicuscontra.github.io/clutch/",
+    "https://amicuscontra.github.io/lansingPride/": "https://github.com/amicusContra/lansingPride",
+    "https://defenddetroit.github.io": "https://detroit.primals.eco/",
+    "https://defenddetroit.github.io/": "https://detroit.primals.eco/",
+    "https://ecoprimals.github.io/hud/": "https://hud.primals.eco/",
+    "https://protokarya.github.io/sporePrint/architecture/sporegate-imprint": "https://protokarya.github.io/sporePrint/architecture/",
+    "https://protokarya.github.io/sporePrint/architecture/sporegate-imprint/": "https://protokarya.github.io/sporePrint/architecture/",
+    "https://hud.home.primals.eco/senses": "https://hud.primals.eco/senses",
+    "https://apps.octad.org/gps": "https://octad.org/"
+  },
+  "wires": [
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/001-fao56-penman-monteith",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/001-fao56-penman-monteith",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/03-ecosystem-evidence",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/03-ecosystem-evidence",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/03-paper-reproductions",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/03-paper-reproductions",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/03-sarkas-yukawa-md",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/03-sarkas-yukawa-md",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/031-hargreaves-samani-et0",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/031-hargreaves-samani-et0",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/033-makkink-et0",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/033-makkink-et0",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/the-first-tool",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/the-first-tool",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/the-lossy-channel",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/the-lossy-channel",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/the-love-letter",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/the-love-letter",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/the-many-rooms",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/the-many-rooms",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/108-the-remainder",
+      "to": "https://protokarya.github.io/sporePrint/science/108-the-remainder",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/109-the-traveling-chipmunk",
+      "to": "https://protokarya.github.io/sporePrint/science/109-the-traveling-chipmunk",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/111-the-omnibus",
+      "to": "https://protokarya.github.io/sporePrint/science/111-the-omnibus",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/85-dead-is-food",
+      "to": "https://protokarya.github.io/sporePrint/science/85-dead-is-food",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/86-vocalize",
+      "to": "https://protokarya.github.io/sporePrint/science/86-vocalize",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/87-anti-secret-lineage",
+      "to": "https://protokarya.github.io/sporePrint/science/87-anti-secret-lineage",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/88-geodesic-arithmetic",
+      "to": "https://protokarya.github.io/sporePrint/science/88-geodesic-arithmetic",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/89-klein-bottle-is-inside-out-donut",
+      "to": "https://protokarya.github.io/sporePrint/science/89-klein-bottle-is-inside-out-donut",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/90-the-evolutionary-sort",
+      "to": "https://protokarya.github.io/sporePrint/science/90-the-evolutionary-sort",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/94-the-blink-corollary",
+      "to": "https://protokarya.github.io/sporePrint/science/94-the-blink-corollary",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://cogen.primals.eco/ZK_MEMBRANE_IMPERMEABLE_INVISIBLE",
+      "to": "https://protokarya.github.io/sporePrint/cogen",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "redirect lands on living face"
+    },
+    {
+      "from": "https://github.com/syntheticChemistry/ionChannel",
+      "to": "https://github.com/syntheticChemistry",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/syntheticChemistry/.github",
+      "to": "https://github.com/syntheticChemistry",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/sporeGarden/.github",
+      "to": "https://github.com/sporeGarden",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/sporeGarden/kenshi.reborn",
+      "to": "https://github.com/sporeGarden",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/sporeGarden/dromedary",
+      "to": "https://github.com/sporeGarden",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/lansingPride",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/defendDetroit",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/mi7-brief",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/tuebor-local",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/briefs",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/poison-pill",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/scyBorg",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/talos",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/amicusContra/bluegate-tenancy",
+      "to": "https://github.com/amicusContra",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://github.com/ecoPrimal/ludoSpring",
+      "to": "https://github.com/ecoPrimal",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "GitHub repo wired to living org"
+    },
+    {
+      "from": "https://hud.primals.eco/footprint",
+      "to": "https://footprint.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD footprint wired to Earth globe"
+    },
+    {
+      "from": "https://hud.primals.eco/footprint",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD footprint wired to HUD"
+    },
+    {
+      "from": "https://tuebor.primals.eco/llms.txt",
+      "to": "https://hud.primals.eco/tuebor",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/actors",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/counties",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/entities",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/status",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://github.com/ecoPrimals/wateringHole/tree/main/commercial",
+      "to": "https://github.com/ecoPrimals/wateringHole",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://primals.eco/experiments",
+      "to": "https://primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "primals experiments wired to primals.eco"
+    },
+    {
+      "from": "https://primals.eco/experiments",
+      "to": "https://primals.eco/lithium",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "primals experiments wired to lithium"
+    },
+    {
+      "from": "https://hud.primals.eco/api/anderson",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD API face wired to HUD"
+    },
+    {
+      "from": "https://hud.primals.eco/api/hypothesis",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD API face wired to HUD"
+    },
+    {
+      "from": "https://hud.primals.eco/api/detroit",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD API face wired to HUD"
+    },
+    {
+      "from": "https://hud.primals.eco/api/rooms",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD API face wired to HUD"
+    },
+    {
+      "from": "https://hud.primals.eco/api/experiments/runs",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD API face wired to HUD"
+    },
+    {
+      "from": "https://hud.primals.eco/api/thymus/feet",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD API face wired to HUD"
+    },
+    {
+      "from": "https://hud.primals.eco/api/gut",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "HUD API face wired to HUD"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/018-michigan-crop-water-atlas",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/018-michigan-crop-water-atlas",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/019-priestley-taylor-et0",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/019-priestley-taylor-et0",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/02-benchmark-comparison",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-comparison",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/02-yukawa-screening",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/02-yukawa-screening",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/notebooks/02-benchmark-python-vs-rust",
+      "to": "https://protokarya.github.io/sporePrint/lab/notebooks/02-benchmark-python-vs-rust",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/spores/groundspring-ltee-measurement",
+      "to": "https://protokarya.github.io/sporePrint/lab/spores/groundspring-ltee-measurement",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/spores/hotspring-compchem-guidestone",
+      "to": "https://protokarya.github.io/sporePrint/lab/spores/hotspring-compchem-guidestone",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/lab/spores/healthspring-clinical-pkpd",
+      "to": "https://protokarya.github.io/sporePrint/lab/spores/healthspring-clinical-pkpd",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/outreach/public-record",
+      "to": "https://protokarya.github.io/sporePrint/outreach/public-record",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/the-human-search",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/the-human-search",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/bibliography",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/bibliography",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/the-temptation-of-kingdoms",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/the-temptation-of-kingdoms",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/philosophy/the-knowledge-numeric",
+      "to": "https://protokarya.github.io/sporePrint/philosophy/the-knowledge-numeric",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/products/nf-case-study",
+      "to": "https://protokarya.github.io/sporePrint/products/nf-case-study",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/products/octopus",
+      "to": "https://protokarya.github.io/sporePrint/products/octopus",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/63-bingocube-face-prime-chain",
+      "to": "https://protokarya.github.io/sporePrint/science/63-bingocube-face-prime-chain",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/62-campfire-hypothesis-shadows-and-y",
+      "to": "https://protokarya.github.io/sporePrint/science/62-campfire-hypothesis-shadows-and-y",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/63-constants-backwards-and-the-three-body-mirror",
+      "to": "https://protokarya.github.io/sporePrint/science/63-constants-backwards-and-the-three-body-mirror",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/62-others-are-the-mirror-bingocube-trust",
+      "to": "https://protokarya.github.io/sporePrint/science/62-others-are-the-mirror-bingocube-trust",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/64-boundary-blind-acceleration",
+      "to": "https://protokarya.github.io/sporePrint/science/64-boundary-blind-acceleration",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/66-pi-inversion-hyperlocal",
+      "to": "https://protokarya.github.io/sporePrint/science/66-pi-inversion-hyperlocal",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/67-pi-and-i-inside-outside-membrane",
+      "to": "https://protokarya.github.io/sporePrint/science/67-pi-and-i-inside-outside-membrane",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/68-basefree-epitope-sort-primes",
+      "to": "https://protokarya.github.io/sporePrint/science/68-basefree-epitope-sort-primes",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/65-axes-as-receptors-pi-compression",
+      "to": "https://protokarya.github.io/sporePrint/science/65-axes-as-receptors-pi-compression",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/68-language-is-epitope",
+      "to": "https://protokarya.github.io/sporePrint/science/68-language-is-epitope",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/69-specter-ghost-null",
+      "to": "https://protokarya.github.io/sporePrint/science/69-specter-ghost-null",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://sporeprint.primals.eco/science/69-the-chain-falsification",
+      "to": "https://protokarya.github.io/sporePrint/science/69-the-chain-falsification",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "sporePrint WAN path redirects \u00b7 crown twin lives"
+    },
+    {
+      "from": "https://ecoprimals.github.io/hud",
+      "to": "https://hud.primals.eco/",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/messenger.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/easel.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/engine.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/desk.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/nav-hub.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/colosseum.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/constitution.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/turbo.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/ribosome-catalog.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/forge.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/room.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/lansingPride",
+      "to": "https://github.com/amicusContra/lansingPride",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://apps.octad.org/gps",
+      "to": "https://sporeprint.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "live in walk \u00b7 no native catalog link"
+    },
+    {
+      "from": "https://protokarya.github.io/sporePrint/architecture/sporegate-imprint/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "HTTP 404"
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "HTTP 404"
+    },
+    {
+      "from": "https://tuebor.primals.eco/",
+      "to": "https://hud.primals.eco/tuebor",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "HTTP 404"
+    },
+    {
+      "from": "https://barry.primals.eco/",
+      "to": "https://hud.primals.eco/tuebor",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "HTTP 404"
+    },
+    {
+      "from": "https://hud.primals.eco/cv",
+      "to": "https://sporeprint.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "still timeout or WAN 502"
+    },
+    {
+      "from": "https://hud.primals.eco/resume",
+      "to": "https://sporeprint.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "still timeout or WAN 502"
+    },
+    {
+      "from": "https://hud.primals.eco/hire",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "still timeout or WAN 502"
+    },
+    {
+      "from": "https://library.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "named mesh face \u00b7 not living at this URL"
+    },
+    {
+      "from": "https://publicrecord.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "named mesh face \u00b7 not living at this URL"
+    },
+    {
+      "from": "https://signal.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "named mesh face \u00b7 not living at this URL"
+    },
+    {
+      "from": "https://gorilla.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "named mesh face \u00b7 not living at this URL"
+    },
+    {
+      "from": "https://lansing.primals.eco/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "named mesh face \u00b7 not living at this URL"
+    },
+    {
+      "from": "https://hud.home.primals.eco/senses",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "named mesh face \u00b7 not living at this URL"
+    },
+    {
+      "from": "https://defenddetroit.github.io/",
+      "to": "https://hud.primals.eco/",
+      "kind": "proposed",
+      "zone": "SPRINT",
+      "why": "named mesh face \u00b7 not living at this URL"
+    },
+    {
+      "from": "https://tuebor.primals.eco/llms.txt",
+      "to": "https://hud.primals.eco/tuebor",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/actors/",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/counties/",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/entities/",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/clutch/status/",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://github.com/ecoPrimals/wateringHole/tree/main/commercial",
+      "to": "https://github.com/ecoPrimals/wateringHole",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://ecoprimals.github.io/hud/",
+      "to": "https://hud.primals.eco",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://clutch.primals.eco/",
+      "to": "https://amicuscontra.github.io/clutch",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/messenger.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/easel.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/engine.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/desk.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/nav-hub.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/colosseum.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://tuebor.primals.eco/",
+      "to": "https://hud.primals.eco/tuebor",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/constitution.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/turbo.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/ribosome-catalog.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/forge.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://protokarya.github.io/room.html",
+      "to": "https://protokarya.github.io/sporePrint",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://barry.primals.eco/",
+      "to": "https://hud.primals.eco/tuebor",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://library.primals.eco/",
+      "to": "https://hud.primals.eco/library",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://publicrecord.primals.eco/",
+      "to": "https://hud.primals.eco/publicrecord",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://signal.primals.eco/",
+      "to": "https://hud.primals.eco/signal",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://defenddetroit.github.io/",
+      "to": "https://detroit.primals.eco",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    },
+    {
+      "from": "https://amicuscontra.github.io/lansingPride/",
+      "to": "https://github.com/amicusContra/lansingPride",
+      "kind": "executed",
+      "zone": "SPRINT",
+      "why": "dead name wired to living replacement"
+    }
+  ],
+  "hosts": {
+    "wired": {},
+    "dead": {},
+    "timeout": {}
+  }
+}

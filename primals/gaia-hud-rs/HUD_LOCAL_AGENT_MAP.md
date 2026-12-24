@@ -42,6 +42,8 @@ Other core shells (from `render_core_shell`): `paintings`, `play`, `nestgate`, `
 3. **eye** — https://hud.primals.eco/senses (EYE LIVE tab)  
 4. **body** — https://nestgate.io/ then `/play`  
 5. **SELF FP** — dissolve lower pane or `/senses#self-fp` (not World Earth)
+6. **Left foot corpus GIS** — desk `http://127.0.0.1:8097/left-foot/`
+7. **Right foot globe GIS** — `https://footprint.primals.eco/footprint/?view=globe` or desk `http://127.0.0.1:8097/footprint/?view=globe`
 
 ## Files to open when coding chrome
 

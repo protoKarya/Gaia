@@ -139,9 +139,9 @@
       "label": "Machu Picchu",
       "say": "Machu Picchu",
       "kind": "myth",
-      "lat": 13.1631,
+      "lat": -13.1631,
       "lon": -72.545,
-      "href": "https://footprint.primals.eco/?lat=13.1631&lon=-72.5450&zoom=11&anchor=myth-machu",
+      "href": "https://footprint.primals.eco/?lat=-13.1631&lon=-72.5450&zoom=11&anchor=myth-machu",
       "match": [
         "machu"
       ]
@@ -371,9 +371,9 @@
       "label": "Cusco",
       "say": "Cusco",
       "kind": "city",
-      "lat": 13.5319,
+      "lat": -13.5319,
       "lon": -71.9675,
-      "href": "https://footprint.primals.eco/?lat=13.5319&lon=-71.9675&zoom=11&anchor=city-cusco",
+      "href": "https://footprint.primals.eco/?lat=-13.5319&lon=-71.9675&zoom=11&anchor=city-cusco",
       "match": [
         "cusco"
       ]

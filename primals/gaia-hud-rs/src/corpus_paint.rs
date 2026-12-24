@@ -35,32 +35,33 @@ html[data-paint] body>#sn-bottom{order:3}\
 <script src='/static/js/redox/emitted/hud-unify-one.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/footer-ring.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/epitope-sort.js?v=98' defer></script>\
-<script src='/static/js/redox/emitted/hiit-cadence.js?v=98' defer></script>\
+<script src='/static/js/redox/emitted/hiit-cadence.js?v=102' defer></script>\
 <script src='/static/js/redox/emitted/investigation-game.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/selective-perm.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/cogen-facets.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/desk-knn.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/neutrino-mesh-pass.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/tube-feet.js?v=98' defer></script>\
-<script src='/static/js/redox/emitted/clutch-graph.js?v=98' defer></script>\
+<script src='/static/js/redox/emitted/clutch-graph.js?v=104' defer></script>\
+<script src='/static/js/redox/emitted/page-clutch.js?v=1' defer></script>\
 <script src='/static/js/redox/emitted/campfire-stories.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/alexandria-book.js?v=98' defer></script>\
 <script src='/static/js/redox/emitted/history-atlas.js?v=98' defer></script>";
 
 pub fn clutch_pane() -> String {
-    "<div class='phi-minor' id='sn-clutch-pane' data-phase='3' data-ch='NP' data-food='graph' data-living-game='1'>\
-<b>CLUTCH · living game</b>\
+    "<div class='phi-minor' id='sn-clutch-pane' data-phase='3' data-ch='NP' data-food='graph' data-living-game='1' data-explorer='clutch'>\
+<b>CLUTCH · graph explorer</b>\
 <div id='sn-hiit'></div>\
 <div id='sn-clutch-graph'></div>\
 <section class='investigation-game' id='investigate' data-mhc='food' style='margin-top:6px'>\
-<p style='font:10px ui-monospace,monospace;color:#94a3b8'>HIIT cadence + epitope sort · detroit/tuebor/publicRecord · journal stays local</p>\
+<p style='font:10px ui-monospace,monospace;color:#94a3b8'>HIIT cadence + epitope sort · detroit graph · tuebor shield · journal stays local</p>\
 <div id='investigation-canvas' style='width:100%;min-height:140px;border:1px solid #30363d;border-radius:8px;background:#0b1220;overflow:hidden'>\
 <canvas id='game-canvas' width='480' height='160' style='width:100%;height:160px'></canvas></div>\
 </section>\
 <p style='font:10px ui-monospace,monospace;margin-top:6px'>\
-<a class='grx-vbtn' href='https://clutch.primals.eco/'>clutch ↗</a>\
+<a class='grx-vbtn' href='https://detroit.primals.eco/#investigation-graph'>clutch explorer ↗</a>\
 <a class='grx-vbtn' href='https://detroit.primals.eco/'>detroit ↗</a>\
-<a class='grx-vbtn' href='https://tuebor.primals.eco/'>tuebor ↗</a>\
+<a class='grx-vbtn' href='https://tuebor.primals.eco/'>tuebor shield ↗</a>\
 <a class='grx-vbtn' href='https://publicrecord.primals.eco/'>publicRecord ↗</a></p></div>".into()
 }
 fn clutch_unject() -> String {
@@ -91,6 +92,11 @@ pub fn article(title: &str, body: &str, sibs: &str, wan: &str) -> String {
     )
 }
 fn self_game(html: &str) -> bool {
+    // Detroit pages already carry the investigation canvas. Keep the clutch explorer slot.
+    let detroit = html.contains("detroit.primals.eco") || html.contains("Public Record");
+    if detroit {
+        return false;
+    }
     html.contains("investigation-game")
         || html.contains("id=investigate")
         || html.contains("id='investigate'")

@@ -247,6 +247,12 @@ pub fn dispatch(method: &str, path: &str, query: &str, repo: &Path, body: &str) 
         }
         "/api/snapshot" | "/snapshot.json" => Some((JSON, crate::rain_flow::membrane_json())),
         "/api/graph.json" | "/graph.json" | "/api/graph" | "/api/clutch" => Some((JSON, crate::clutch_graph::json(repo))),
+        "/api/pages.json" | "/pages.json" | "/api/pages" | "/api/spore-graph" | "/api/page-clutch" => Some((
+            JSON,
+            std::fs::read_to_string(repo.join("data/gut/spore-page-graph.json"))
+                .or_else(|_| std::fs::read_to_string(repo.join("static/js/redox/spore-page-graph.json")))
+                .unwrap_or_else(|_| "{\"ok\":false,\"organ\":\"page-clutch\",\"law\":\"sporePrint hub · page clutch · separate from detroit investigation\"}".into()),
+        )),
         "/api/gis/reality" | "/api/noaa" | "/api/nesdis" => Some((JSON, crate::noaa_reality::json())),
         "/api/gis/mesh" | "/api/footprint" | "/api/tideglass" | "/api/gis/local" | "/api/gates" => Some((JSON, crate::protist_mesh::json(repo))),
         "/api/kenshi/towns" | "/api/kenshi" => Some((JSON, crate::protist_mesh::kenshi())),

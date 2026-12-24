@@ -13,14 +13,11 @@
     return w.GaiaAmalgam.register(id, api2);
   }
 
-  // ../../../../../../Development/FORGE/sporeGarden/rustscript/src/option.ts
-  var NONE = Object.freeze({ some: false });
-
   // src/types/common.ts
-  var STACK_LAW = "github>hud-skin>nest-body~primals";
+  var STACK_LAW = "crown:github.io>HEAD:hud+footprint+numinous>BODY:nestgate~primals";
 
   // src/petals/surface-walk.ts
-  var LAW = "WIDE BODY = detroit + publicRecord \xB7 TAIL = tuebor + paths + clutch \xB7 readable surface walk \xB7 nestgate BODY \xB7 HUD SKIN";
+  var LAW = "WIDE BODY = detroit + publicRecord \xB7 SHIELD = tuebor peptidoglycan around defend organs \xB7 CLUTCH = graph explorer on detroit \xB7 nestgate BODY \xB7 HUD SKIN";
   var FALLBACK_WALK = [
     { n: 0, organ: "wide-body", lab: "SEO door", href: "https://detroit.primals.eco/", note: "Cash for Kids 2" },
     { n: 1, organ: "wide-body", lab: "Under Threat", href: "https://detroit.primals.eco/analysis/under-threat/", note: "alarm" },
@@ -28,10 +25,10 @@
     { n: 3, organ: "wide-body", lab: "Network", href: "https://detroit.primals.eco/network/", note: "graph" },
     { n: 4, organ: "wide-body", lab: "Evidence", href: "https://detroit.primals.eco/evidence/", note: "docs" },
     { n: 5, organ: "wide-body", lab: "Clone", href: "https://github.com/defendDetroit/publicRecord", note: "verify" },
-    { n: 6, organ: "tail", lab: "Tuebor", href: "https://tuebor.primals.eco/", note: "I will defend" },
+    { n: 6, organ: "shield", lab: "Tuebor", href: "https://tuebor.primals.eco/", note: "peptidoglycan shield" },
     { n: 7, organ: "tail", lab: "Parents", href: "https://detroit.primals.eco/path/parents/", note: "path" },
     { n: 8, organ: "tail", lab: "Voters", href: "https://detroit.primals.eco/path/voters/", note: "path" },
-    { n: 9, organ: "tail", lab: "Clutch", href: "https://clutch.primals.eco/", note: "game" },
+    { n: 9, organ: "wide-body", lab: "Clutch", href: "https://detroit.primals.eco/#investigation-graph", note: "graph explorer" },
     { n: 10, organ: "spine", lab: "nestgate.io", href: "https://nestgate.io/", note: "BODY" }
   ];
   function ensureCss() {
@@ -53,6 +50,7 @@
       "#sn-surface-walk .sw-step:hover{border-color:#f87171;box-shadow:0 0 0 1px #f8717133}",
       "#sn-surface-walk .sw-step[data-organ='wide-body']{border-color:#2dd4bf33}",
       "#sn-surface-walk .sw-step[data-organ='tail']{border-color:#fbbf2433}",
+      "#sn-surface-walk .sw-step[data-organ='shield']{border-color:#c4a57466}",
       "#sn-surface-walk .sw-step[data-organ='spine']{border-color:#38bdf833}",
       "#sn-surface-walk .sw-step .n{color:#64748b;font-size:9px}",
       "#sn-surface-walk .sw-step .lab{color:#86efac;font-weight:600}",
@@ -84,10 +82,10 @@
     const ch = d.chiasm || {};
     el.innerHTML = `
     <div class="sw-head">
-      <b>SURFACE WALK \xB7 WIDE BODY + TAIL</b>
+      <b>SURFACE WALK \xB7 BODY + SHIELD + GRAPH</b>
       <span class="sw-pill body">BODY \xB7 detroit / publicRecord</span>
-      <span class="sw-pill tail">TAIL \xB7 tuebor / paths</span>
-      <span class="sw-pill">readable \xB7 verify</span>
+      <span class="sw-pill tail">SHIELD \xB7 tuebor peptidoglycan</span>
+      <span class="sw-pill">CLUTCH \xB7 detroit graph explorer</span>
     </div>
     <p class="sw-law">${bt.law || LAW} \xB7 ${STACK_LAW}</p>
     <p class="sw-law">${ch.visitor || ch.artisan || "Walk facts. Clone the record. Structure is the proof."}</p>
@@ -103,7 +101,8 @@
     </div>
     <div class="sw-actions">
       <a href="https://detroit.primals.eco/" rel="noopener">detroit door</a>
-      <a href="https://tuebor.primals.eco/" rel="noopener">tuebor defend</a>
+      <a href="https://tuebor.primals.eco/" rel="noopener">tuebor shield</a>
+      <a href="https://detroit.primals.eco/#investigation-graph" rel="noopener">clutch explorer</a>
       <a href="https://github.com/defendDetroit/publicRecord" rel="noopener">publicRecord clone</a>
       <a href="https://nestgate.io/" rel="noopener">nestgate BODY</a>
       <a href="/senses#detroit">HUD \xB7 #detroit</a>
