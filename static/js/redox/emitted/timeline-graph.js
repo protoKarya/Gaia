@@ -67,7 +67,7 @@
       { date: "Aug 2026", event: "Complainant attends PCA \u2014 Banks denies access", era: "2026: Exposure", actors: ["banks", "pca"], source: "Police report" },
       { date: "Sep 2026", event: "ICHAT pulled \u2014 9 convictions confirmed", era: "2026: Exposure", actors: ["banks"], source: "MI ICHAT" },
       { date: "Sep 22, 2026", event: "Federal Master Packet \u2014 scheduled delivery to 8 agencies", era: "Upcoming", actors: ["banks", "holland", "miller", "yancey"], upcoming: true, source: "Prepared" },
-      { date: "Nov 3, 2026", event: "Judge Cylenthia Miller \u2014 election day", era: "Upcoming", actors: ["miller"], upcoming: true, source: "" }
+      { date: "Nov 3, 2026", event: "Judge Cylenthia Miller \u2014 re-elected", era: "2026: Exposure", actors: ["miller"], source: "Ballotpedia" }
     ];
     let NETWORK_NODES = {
       banks: { label: "Banks", color: COLORS.actor, url: "/network/actors/brian-banks/" },
