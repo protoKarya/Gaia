@@ -44,6 +44,9 @@ Other core shells (from `render_core_shell`): `paintings`, `play`, `nestgate`, `
 5. **SELF FP** — dissolve lower pane or `/senses#self-fp` (not World Earth)
 6. **Left foot corpus GIS** — desk `http://127.0.0.1:8097/left-foot/`
 7. **Right foot globe GIS** — `https://footprint.primals.eco/footprint/?view=globe` or desk `http://127.0.0.1:8097/footprint/?view=globe`
+8. **Clutch graph** — desk `http://127.0.0.1:8097/clutch/` · JSON `http://127.0.0.1:8097/graph.json`
+9. **Page clutch** — desk `http://127.0.0.1:8097/page-clutch/` · JSON `http://127.0.0.1:8097/api/pages.json`
+10. **Local walk pack** — `http://127.0.0.1:8097/walk.json`
 
 ## Files to open when coding chrome
 

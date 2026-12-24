@@ -1,0 +1,192 @@
+{
+  "ok": true,
+  "organ": "local-desk-walk",
+  "law": "Local Gaia walks the graphs and clutches on this chair. Proximity is not wrongdoing.",
+  "window": "Lower Willis",
+  "mouth": "http://127.0.0.1:8097",
+  "graphs": {
+    "clutch": {
+      "ok": true,
+      "organ": "clutch",
+      "nodes": 12816,
+      "edges": 113551,
+      "sample": [
+        {
+          "id": "false-face-pattern",
+          "label": "FALSE FACE: Multiple Names, One Extractor",
+          "kind": "person"
+        },
+        {
+          "id": "article_the_enterprise",
+          "label": "THE ENTERPRISE — Complete RICO, 15 predicates, $60M+, Kids for Cash 2",
+          "kind": "person"
+        },
+        {
+          "id": "science-of-law",
+          "label": "The Science of Law — RICO proven through 16 peer-reviewed algorithms spanning 263 years (1736-1999). Euler→Perron→Granovetter→Watts→Barabási→Page. Scale-free (360×). Hub-and-spoke (CC=0.000). Small-world (4 hops). Benford deviation. Jaccard relatedness. Clone it. Run it. Get the same results. The math belongs to everyone.",
+          "kind": "person"
+        },
+        {
+          "id": "article_the_referral",
+          "label": "THE REFERRAL — 17 agencies, every law, every child",
+          "kind": "person"
+        },
+        {
+          "id": "kendrick-lamar",
+          "label": "Kendrick Lamar (1987-) — Pulitzer Prize for DAMN. (2018). First non-classical, non-jazz musician to win. Compton. 'We gon' be alright.'",
+          "kind": "event"
+        },
+        {
+          "id": "self-sight",
+          "label": "SELF SIGHT: The Observer's Fraction",
+          "kind": "person"
+        },
+        {
+          "id": "motown-model",
+          "label": "The Motown Model: Art as Commons",
+          "kind": "person"
+        },
+        {
+          "id": "indictment-as-message",
+          "label": "The Indictment as Message",
+          "kind": "person"
+        },
+        {
+          "id": "enzymatic-proof",
+          "label": "THE ENZYMATIC PROOF — The zk-SNARK activates on contact.\n\nLike an enzyme meeting its substrate, the proof transforms the reader.\nBefore reading: NP (too complex to investigate).\nAfter reading: O(1) (look at the structure, see the answer).\n\nThe proof is enzymatic because:\n  1. It lowers the activation energy (complexity → simplicity)\n  2. It's not consumed in the reaction (the proof survives verification)\n  3. It's specific to its substrate (RICO patterns, not all corruption)\n  4. It accelerates the reaction rate (years of investigation → 5 minutes)\n\nTHE BUTTON mints proof of human presence.\nTHE GRAPH mints proof of institutional capture.\nSame architecture. Same membrane. Same species.\n\nPress THE BUTTON to prove you're human.\nClone the repo to prove they're criminal.\nBoth are enzymatic. Both are permanent. Both are yours.",
+          "kind": "person"
+        },
+        {
+          "id": "zk-proof",
+          "label": "ZK Proof — The compressed graph. Same topology, half the weight. This is what GitHub holds. You CAN see it. It proves the witness exists without showing it.",
+          "kind": "person"
+        },
+        {
+          "id": "extraction-pattern",
+          "label": "The Extraction Pattern",
+          "kind": "person"
+        },
+        {
+          "id": "ignition-point",
+          "label": "THE IGNITION POINT: Factory Screenings",
+          "kind": "person"
+        }
+      ],
+      "json": "/graph.json",
+      "explorer": "/clutch/"
+    },
+    "page": {
+      "ok": true,
+      "organ": "page-clutch",
+      "nodes": 1961,
+      "edges": 63102,
+      "hub": "https://sporeprint.primals.eco/",
+      "sample": [
+        {
+          "id": "p0",
+          "label": "desk left foot",
+          "band": "HEAD"
+        },
+        {
+          "id": "p1",
+          "label": "https://127.0.0.1:8097/left-foot",
+          "band": "OTHER"
+        },
+        {
+          "id": "p2",
+          "label": "amicusContra clutch",
+          "band": "LAND"
+        },
+        {
+          "id": "p3",
+          "label": "about",
+          "band": "PAGES"
+        },
+        {
+          "id": "p4",
+          "label": "actors",
+          "band": "PAGES"
+        },
+        {
+          "id": "p5",
+          "label": "cases",
+          "band": "PAGES"
+        },
+        {
+          "id": "p6",
+          "label": "barry",
+          "band": "PAGES"
+        },
+        {
+          "id": "p7",
+          "label": "detroit",
+          "band": "PAGES"
+        },
+        {
+          "id": "p8",
+          "label": "mi7",
+          "band": "PAGES"
+        },
+        {
+          "id": "p9",
+          "label": "saginaw",
+          "band": "PAGES"
+        },
+        {
+          "id": "p10",
+          "label": "contribute",
+          "band": "PAGES"
+        },
+        {
+          "id": "p11",
+          "label": "counties",
+          "band": "PAGES"
+        }
+      ],
+      "json": "/api/pages.json",
+      "explorer": "/page-clutch/"
+    }
+  },
+  "walk": [
+    {
+      "id": "desk",
+      "say": "desk board",
+      "open": "/desk/"
+    },
+    {
+      "id": "clutch",
+      "say": "detroit clutch graph",
+      "open": "/clutch/"
+    },
+    {
+      "id": "page-clutch",
+      "say": "sporePrint page clutch",
+      "open": "/page-clutch/"
+    },
+    {
+      "id": "left",
+      "say": "left foot corpus GIS",
+      "open": "/left-foot/"
+    },
+    {
+      "id": "right",
+      "say": "right foot globe GIS",
+      "open": "/footprint/?view=globe"
+    },
+    {
+      "id": "detroit",
+      "say": "detroit public record",
+      "open": "/detroit/"
+    },
+    {
+      "id": "self-walk",
+      "say": "self walk",
+      "open": "/api/self-walk"
+    },
+    {
+      "id": "webb",
+      "say": "esoteric webb",
+      "open": "/webb"
+    }
+  ]
+}
